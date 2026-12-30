@@ -259,8 +259,10 @@ export function finder(lists, lessons, said) {
     });
   }
 
-  // Lessons that share the rare words of a question, for when there is none on exactly that.
-  const bags = lessons.map((l) => new Set([l.title, l.topic, ...l.names, ...l.steps].flatMap(tidy).map(root))),
+  // Lessons whose names share the rare words of a question, for when there is none on exactly that. A word that only a step
+  // mentions is no reason: "limits" would bring up shortest paths.
+  const bags = lessons.map((l) => new Set([l.title, l.topic, ...l.names].flatMap(tidy).map(root))),
+    titles = lessons.map((l) => new Set(tidy(l.title).map(root))),
     often = new Map();
   for (const b of bags) for (const w of b) often.set(w, (often.get(w) || 0) + 1);
   const weight = (w) => Math.log(1 + lessons.length / (often.get(w) || 0.5));
@@ -270,8 +272,10 @@ export function finder(lists, lessons, said) {
     if (!all) return [];
     return bags
       .map((b, n) => [n, words.reduce((s, w) => s + (b.has(w) ? weight(w) : 0), 0) / all])
-      .filter(([, share]) => share >= 0.5)
-      .sort((a, b) => b[1] - a[1] || lessons[a[0]].names.length - lessons[b[0]].names.length)
+      .filter(([, share]) => share >= 0.6)
+      // Among equals the ones that carry the words in their title, where the visitor can see them.
+      .map(([n, share]) => [n, share, words.filter((w) => titles[n].has(w)).length])
+      .sort((a, b) => b[1] - a[1] || b[2] - a[2] || lessons[a[0]].names.length - lessons[b[0]].names.length)
       .slice(0, 3)
       .map(([n]) => n);
   }

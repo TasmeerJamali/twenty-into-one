@@ -474,7 +474,7 @@ export function ask(now = false) {
             ...[tube(q, "YouTube has tutorials on nearly everything. Let the app pick the steps they agree on.")].filter(
               Boolean,
             ),
-            closeBy(mine, "Close to it: "),
+            closeBy(mine, state.config.free ? "Maybe one of these: " : "Close to it: "),
           );
           tell(box.querySelector(".none").textContent);
         }
