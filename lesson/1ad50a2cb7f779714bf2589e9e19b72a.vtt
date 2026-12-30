@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.839
+But Django has a special build system for dealing with what are called static files,
+
+00:00:04.839 --> 00:00:06.818
+files that aren&#x27;t going to change.
+
+00:00:06.818 --> 00:00:11.013
+The HTML of this page, that&#x27;s not a static file, because it changes depending on
+
+00:00:11.013 --> 00:00:12.638
+whether it&#x27;s New Year&#x27;s or not.
+
+00:00:12.638 --> 00:00:14.558
+If I visit it on New Year&#x27;s, it says, yes.
+
+00:00:14.558 --> 00:00:17.627
+If I visit it when it&#x27;s not New Year&#x27;s, it says, no.
+
+00:00:17.627 --> 00:00:19.418
+And so this is a dynamic page.
+
+00:00:19.418 --> 00:00:24.009
+But static files, files that don&#x27;t change, like our CSS-- the CSS doesn&#x27;t change
+
+00:00:24.009 --> 00:00:25.788
+whether it&#x27;s New Year&#x27;s or not.
+
+00:00:25.788 --> 00:00:29.618
+And because that file is unchanging, Django calls it a static file.
+
+00:00:29.618 --> 00:00:32.618
+And it means that Django can be a little bit cleverer about it.
+
+00:00:32.618 --> 00:00:36.408
+If you start to think about projects of scale, you might store your static file
+
+00:00:36.408 --> 00:00:40.295
+somewhere separate just in some place that makes it easy to access, where they&#x27;re
+
+00:00:40.295 --> 00:00:41.878
+cached for faster reads later on.
+
+00:00:41.878 --> 00:00:45.419
+We&#x27;ll talk about that a little more later in the course as we start to delve into
+
+00:00:45.419 --> 00:00:47.910
+topics like scalability, as you begin to build larger web
+
+00:00:47.910 --> 00:00:49.178
+applications on the internet.
+
+00:00:49.178 --> 00:00:54.243
+But long story short, Django contains a lot of features that make it easy for us to
+
+00:00:54.243 --> 00:00:57.740
+deal with static files, files that don&#x27;t change like CSS files.
+
+00:00:57.795 --> 00:01:03.879
+Inside of static, I&#x27;ll create a new folder called newyear, inside of which is a new
+
+00:01:03.879 --> 00:01:05.565
+file called styles.css.
+
+00:01:05.565 --> 00:01:09.571
+And so inside of styles.css, I can now write all of the same CSS that I would want
+
+00:01:09.571 --> 00:01:10.695
+to have written before.
+
+00:01:10.695 --> 00:01:16.866
+So maybe I want all my h1s to have a font family of sans serif, a font size of 90
+
+00:01:16.866 --> 00:01:23.036
+pixels, maybe, and I want the text alignment to be centered, just a couple of CSS
+
+00:01:23.036 --> 00:01:29.360
+properties and values, same as we&#x27;ve already seen, just to say I would like to give
+
+00:01:29.360 --> 00:01:31.645
+h1 tags this particular style.
+
+00:01:31.645 --> 00:01:38.111
+Now what&#x27;s left to do inside of index.html is, at the top of our page, I&#x27;ll go ahead
+
+00:01:38.111 --> 00:01:44.424
+and add a command that says load static to mean go ahead and load static files for
+
+00:01:44.424 --> 00:01:46.425
+this particular HTML page.
+
+00:01:46.425 --> 00:01:51.055
+And now I&#x27;ll go ahead and link a style sheet.
+
+00:01:51.055 --> 00:01:56.760
+You&#x27;ll recall that this type of command inside the head section of my web page where
+
+00:01:56.760 --> 00:02:01.514
+I would like to link some particular URL as a style sheet is how I add
+
+00:02:01.514 --> 00:02:02.465
+CSS to a page.
+
+00:02:02.465 --> 00:02:07.040
+But what I&#x27;m going to include in here as the link is, I&#x27;m going to include, rather
+
+00:02:07.040 --> 00:02:11.559
+than hardcoding a URL, which I could do, Django best practice says that, instead,
+
+00:02:11.559 --> 00:02:14.125
+let&#x27;s just say it&#x27;s going to be a static file.
+
+00:02:14.125 --> 00:02:17.205
+And the static file is called newyear/styles.css.
+
+00:02:19.845 --> 00:02:24.693
+So I&#x27;m not specifying exactly what the URL is, but I&#x27;m saying it is a static file
+
+00:02:24.693 --> 00:02:27.865
+that is inside of a newyear folder called styles.css.
+
+00:02:27.865 --> 00:02:31.705
+And Django is going to figure out what that URL ought to be.
+
+00:02:31.705 --> 00:02:35.569
+And this is often better than hardcoding a specific URL, because maybe you might
+
+00:02:35.569 --> 00:02:39.385
+imagine in larger web applications, where you&#x27;re static files are might change.
+
+00:02:39.385 --> 00:02:42.815
+You might move your static files to a different domain or to a different route.
+
+00:02:42.815 --> 00:02:47.771
+And so in order to deal with that, this static keyword just means Django will figure
+
+00:02:47.771 --> 00:02:52.551
+out where your static files are located and will replace this command here in the
+
+00:02:52.551 --> 00:02:56.917
+curly braces and percent signs with the actual URL for this particular file.

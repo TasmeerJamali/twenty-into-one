@@ -1,0 +1,283 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.629
+And one such vulnerability is this notion of cross-site scripting-- that, in
+
+00:00:04.629 --> 00:00:09.426
+general, when on your web application, you only want JavaScript to run if you,
+
+00:00:09.426 --> 00:00:10.964
+yourself have written it.
+
+00:00:10.964 --> 00:00:15.644
+Cross-site scripting is a potential threat where someone else might be able to get
+
+00:00:15.644 --> 00:00:20.325
+JavaScript code to run on your website when it&#x27;s JavaScript code that someone else
+
+00:00:20.325 --> 00:00:22.094
+wrote instead of you, yourself.
+
+00:00:22.094 --> 00:00:25.796
+And this is a potential vulnerability because, if someone else can write the
+
+00:00:25.796 --> 00:00:29.108
+JavaScript code, they can manipulate the contents of what happens to
+
+00:00:29.108 --> 00:00:30.034
+be on your website.
+
+00:00:30.034 --> 00:00:33.746
+They can potentially manipulate the user experience to get a result
+
+00:00:33.746 --> 00:00:35.464
+that is not, actually, desired.
+
+00:00:35.936 --> 00:00:39.216
+So why is cross-site scripting so prevalent?
+
+00:00:39.216 --> 00:00:41.906
+Why are these problems such a big deal?
+
+00:00:41.906 --> 00:00:46.217
+Well, the reason is that websites are increasingly more and more dynamic, and they
+
+00:00:46.217 --> 00:00:50.317
+want to incorporate a user content a lot of times, or they want to incorporate
+
+00:00:50.317 --> 00:00:51.736
+content from other domains.
+
+00:00:51.736 --> 00:00:54.936
+So think about the Comment section on a news article.
+
+00:00:54.936 --> 00:00:57.646
+Those comments come from untrusted folks, from the users.
+
+00:00:57.646 --> 00:01:01.989
+So somehow, these sites have to figure out, what are the rules for composing those
+
+00:01:01.989 --> 00:01:02.836
+types of things?
+
+00:01:02.836 --> 00:01:07.808
+And also, the websites might host user-submitted documents, a thing like Google Docs
+
+00:01:07.808 --> 00:01:09.406
+or Office 365, for example.
+
+00:01:09.406 --> 00:01:14.439
+Those documents all come from untrusted folks, but somehow, they have to live with
+
+00:01:14.439 --> 00:01:18.060
+each other and with the large infrastructure from Google or
+
+00:01:18.060 --> 00:01:18.608
+from Microsoft or whatnot.
+
+00:01:18.625 --> 00:01:22.933
+So let&#x27;s go ahead and take a look at one example of cross-site scripting.
+
+00:01:22.933 --> 00:01:27.953
+All right, so I&#x27;ve prepared a web application in advance-- it&#x27;s called security--
+
+00:01:27.953 --> 00:01:32.663
+inside of which is a single Django app called XXS, for Cross-Site Scripting.
+
+00:01:32.663 --> 00:01:35.743
+And inside of here, we&#x27;ll first take a look at the URLs.
+
+00:01:35.743 --> 00:01:40.363
+So there&#x27;s a single URL that just allows us to provide any path.
+
+00:01:40.363 --> 00:01:43.403
+And then it&#x27;s going to load the Index view.
+
+00:01:43.403 --> 00:01:47.983
+And on the Index view, we&#x27;re going to display in HTTP response.
+
+00:01:47.983 --> 00:01:51.283
+It says, here was the path that just happened to be requested.
+
+00:01:51.283 --> 00:01:55.582
+So you might imagine this is a simplified version of what you might see on other
+
+00:01:55.582 --> 00:01:59.880
+websites, for example, where websites might show you on any particular page what
+
+00:01:59.880 --> 00:02:04.393
+path you&#x27;re on in order to get to that page, some indication of where you are inside
+
+00:02:04.393 --> 00:02:05.683
+of this web application.
+
+00:02:05.683 --> 00:02:11.005
+So I&#x27;d go ahead and see the security and run the server--
+
+00:02:11.005 --> 00:02:13.713
+Python manage.py, run server.
+
+00:02:13.713 --> 00:02:15.393
+So I am now running the server.
+
+00:02:15.393 --> 00:02:22.493
+And now I&#x27;ll go ahead and go into my web application, /hello, for example.
+
+00:02:22.493 --> 00:02:26.114
+And so what I see here is the requested path hello, which is what I
+
+00:02:26.114 --> 00:02:27.303
+would expect it to be.
+
+00:02:27.303 --> 00:02:30.033
+I can change it to something else, like hi.
+
+00:02:30.033 --> 00:02:31.343
+So here&#x27;s requested path hi.
+
+00:02:31.343 --> 00:02:33.833
+Here&#x27;s hi/2, for example.
+
+00:02:33.833 --> 00:02:39.105
+Whatever page I visit, it gives me a page that says, requested path, and then
+
+00:02:39.105 --> 00:02:41.843
+whatever path I happened to be visiting.
+
+00:02:41.843 --> 00:02:45.593
+But watch what happens if I try and visit this URL instead.
+
+00:02:45.593 --> 00:02:55.673
+I&#x27;m going to visit URL /script alert hi, and then end script.
+
+00:02:55.673 --> 00:02:56.723
+So I run it.
+
+00:02:56.723 --> 00:03:01.063
+And suddenly, an alert shows up on my page that says, hi.
+
+00:03:01.063 --> 00:03:01.923
+And I press OK.
+
+00:03:01.923 --> 00:03:03.863
+And it says, all right, requested path.
+
+00:03:03.863 --> 00:03:05.753
+That alert was a JavaScript alert.
+
+00:03:05.753 --> 00:03:09.323
+It was JavaScript code running on my web application.
+
+00:03:09.323 --> 00:03:13.013
+But it was not code that was JavaScript code inside of my web application.
+
+00:03:13.013 --> 00:03:17.526
+It was someone else who wrote based on the URL to run particular
+
+00:03:17.526 --> 00:03:19.853
+JavaScript on my particular page.
+
+00:03:20.167 --> 00:03:24.323
+Well, it turns out there&#x27;s another class of attacks known as stored attacks,
+
+00:03:24.323 --> 00:03:29.045
+whereby, the adversary&#x27;s input isn&#x27;t just immediately reflected back from the server
+
+00:03:29.045 --> 00:03:32.756
+to some unsuspecting user as it might be when you&#x27;re using the URL
+
+00:03:32.756 --> 00:03:33.880
+to contain the code.
+
+00:03:33.880 --> 00:03:38.894
+But suppose that a website were vulnerable to actually storing the user&#x27;s input,
+
+00:03:38.894 --> 00:03:44.159
+even if the user&#x27;s input includes HTML with some JavaScript inside, well, that would
+
+00:03:44.159 --> 00:03:45.350
+be a stored attack.
+
+00:03:45.350 --> 00:03:46.550
+And it might work as follows.
+
+00:03:46.550 --> 00:03:51.099
+And at the risk of picking on Google, suppose that-- when using Gmail, suppose that
+
+00:03:51.099 --> 00:03:55.538
+you, if you sent someone an email with that exact same code, whereby, you&#x27;re just
+
+00:03:55.538 --> 00:03:59.210
+alerting, quote, unquote, &quot;attack--&quot; again, that, in and of itself,
+
+00:03:59.210 --> 00:04:00.690
+isn&#x27;t going to hurt anyone.
+
+00:04:00.690 --> 00:04:03.010
+But it&#x27;s representative of what you could do with code.
+
+00:04:03.010 --> 00:04:07.765
+Now, presumably, when you send an email in Gmail, or Outlook, or any other service,
+
+00:04:07.765 --> 00:04:12.577
+that email is going to be stored on a server until it&#x27;s read and until it&#x27;s deleted,
+
+00:04:12.577 --> 00:04:13.780
+perhaps, by the user.
+
+00:04:13.780 --> 00:04:16.730
+And if it&#x27;s never deleted, it&#x27;s going to stay stored on the server.
+
+00:04:16.730 --> 00:04:21.172
+So this type of attack assumes that the server might actually be saving in a
+
+00:04:21.172 --> 00:04:23.860
+database or a file somewhere the user&#x27;s input.
+
+00:04:23.860 --> 00:04:28.714
+Now, suppose that here, too, Google didn&#x27;t know about these kinds of cross-site
+
+00:04:28.714 --> 00:04:33.814
+scripting attacks, and they just allow you and me to input HTML and JavaScript into
+
+00:04:33.814 --> 00:04:37.500
+an email, and they just blindly save it into their database.
+
+00:04:37.500 --> 00:04:42.319
+And then when the recipient opens this email, they just show the recipient the
+
+00:04:42.319 --> 00:04:43.740
+contents of that email.
+
+00:04:43.740 --> 00:04:45.120
+Well, what could go wrong?
+
+00:04:45.120 --> 00:04:50.023
+Well, if the recipient opens that particular email and Google is literally rendering
+
+00:04:50.023 --> 00:04:54.751
+the script tag with the JavaScript inside, the recipient of that email, when they
+
+00:04:54.751 --> 00:04:58.370
+open their inbox, may very well suffer some kind of an attack.
+
+00:04:58.370 --> 00:05:00.300
+Again, it just says attack on the screen.
+
+00:05:00.300 --> 00:05:05.196
+But it represents being tricked into running code that someone else wrote, and in
+
+00:05:05.196 --> 00:05:07.190
+this case, someone else sent you.
+
+00:05:07.190 --> 00:05:12.443
+Ideally, what we would want to have happen instead is not have Google show us the
+
+00:05:12.443 --> 00:05:13.740
+attack message here.
+
+00:05:13.740 --> 00:05:17.911
+But rather, I would like my inbox to show me the code I was sent,
+
+00:05:17.911 --> 00:05:19.130
+but not execute it.

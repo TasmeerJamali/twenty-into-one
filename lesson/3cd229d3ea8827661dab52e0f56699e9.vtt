@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.304
+So we&#x27;re first going to include React itself, which is going to be the library
+
+00:00:03.304 --> 00:00:06.400
+that&#x27;s going to allow us to define these components and how they behave.
+
+00:00:06.400 --> 00:00:10.785
+Then it&#x27;s ReactDOM, a special package that&#x27;s going to allow us to take React
+
+00:00:10.785 --> 00:00:15.516
+components and insert them into the DOM, the document object model that represents
+
+00:00:15.516 --> 00:00:17.420
+the structure of the entire page.
+
+00:00:17.420 --> 00:00:21.745
+And then finally, Babel is going to be a package that we&#x27;re going to use in order to
+
+00:00:21.745 --> 00:00:24.010
+translate code from one language to another.
+
+00:00:24.010 --> 00:00:27.456
+It turns out that when we&#x27;re writing React code, we&#x27;re not actually
+
+00:00:27.456 --> 00:00:29.050
+going to be writing JavaScript.
+
+00:00:29.050 --> 00:00:33.250
+We&#x27;re going to be writing in an extension to JavaScript known as JSX.
+
+00:00:33.250 --> 00:00:37.286
+And JSX is going to be an extension to JavaScript that looks a lot like JavaScript,
+
+00:00:37.286 --> 00:00:38.890
+but has some additional features.
+
+00:00:38.890 --> 00:00:43.426
+In particular, it has the ability to effectively allow us to represent HTML inside
+
+00:00:43.426 --> 00:00:47.795
+of our JavaScript code in a way that&#x27;s much easier to read and it&#x27;s going to be
+
+00:00:47.795 --> 00:00:49.510
+convenient for us to deal with.
+
+00:00:49.510 --> 00:00:54.209
+Browsers, on the other hand, don&#x27;t understand JSX automatically, so what we&#x27;re going
+
+00:00:54.209 --> 00:00:58.853
+to use is a tool like Babel to convert that code into plain JavaScript that our web
+
+00:00:58.853 --> 00:01:01.625
+browsers are ultimately going to be able to understand.
+
+00:01:01.625 --> 00:01:06.485
+And so all of our React applications are going to be composed of components, where a
+
+00:01:06.485 --> 00:01:10.456
+component is just some part of my web application&#x27;s user interface.
+
+00:01:10.456 --> 00:01:14.186
+And to describe a component, I can write a JavaScript function.
+
+00:01:14.186 --> 00:01:17.617
+So I&#x27;ll create a function called App, which is going to
+
+00:01:17.617 --> 00:01:19.426
+represent this app component.
+
+00:01:19.426 --> 00:01:21.976
+And what&#x27;s going to go inside of this app component?
+
+00:01:21.976 --> 00:01:24.766
+Well, it&#x27;s a function, so it&#x27;s going to return something.
+
+00:01:24.766 --> 00:01:29.626
+And what it&#x27;s going to return is what should appear inside of that component.
+
+00:01:29.626 --> 00:01:33.955
+And this app component could really just be, for example, a div
+
+00:01:33.955 --> 00:01:36.016
+that says &quot;Hello!&quot;, let&#x27;s say.
+
+00:01:36.016 --> 00:01:41.552
+And this is where the power of JSX really starts to come in, that here I can write
+
+00:01:41.552 --> 00:01:46.008
+HTML-like syntax inside of my JavaScript code, and JSX is going to
+
+00:01:46.008 --> 00:01:47.696
+be able to understand it.
+
+00:01:47.696 --> 00:01:52.551
+So this function right here is a function called App that is representing a React
+
+00:01:52.551 --> 00:01:56.687
+component, and when this component is rendered onto my web page, it&#x27;s
+
+00:01:56.687 --> 00:01:57.917
+going to say &quot;Hello!&quot;
+
+00:01:57.917 --> 00:02:02.736
+Imagine, for example, that I had some variables like-- let&#x27;s create a variable x,
+
+00:02:02.736 --> 00:02:06.453
+which is equal to 1, and a variable y, which is equal to 2.
+
+00:02:06.453 --> 00:02:11.607
+Inside of this div, rather than just render some text, I can use curly braces to say
+
+00:02:11.607 --> 00:02:14.553
+plug in the value of some JavaScript expression.
+
+00:02:14.553 --> 00:02:20.527
+I could plug in the value of x plus y, for example, and now by including x plus y in
+
+00:02:20.527 --> 00:02:26.218
+these curly braces, JavaScript is going to evaluate what is x plus y and display
+
+00:02:26.218 --> 00:02:28.292
+that inside of the div instead.
+
+00:02:28.292 --> 00:02:33.547
+To do that, I&#x27;ll say ReactDOM.render, and the first argument to this function,
+
+00:02:33.547 --> 00:02:37.475
+ReactDOM.render, is what component would I like to render?
+
+00:02:37.475 --> 00:02:40.875
+The component is this app component that I just created.
+
+00:02:40.875 --> 00:02:45.035
+And so I&#x27;ll say App, again using this HTML-like syntax.
+
+00:02:45.035 --> 00:02:48.428
+And then the second argument is, where on the page would I like
+
+00:02:48.428 --> 00:02:49.775
+to render this component?
+
+00:02:49.775 --> 00:02:55.665
+And I want to render this component right here on line 10, where I have a div whose
+
+00:02:55.665 --> 00:02:56.375
+ID is app.
+
+00:02:56.375 --> 00:03:00.185
+So I&#x27;ll need to add some JavaScript code to find that particular div.
+
+00:03:00.185 --> 00:03:08.111
+And to do that, I can just say document.querySelector and then #app to say find the
+
+00:03:08.111 --> 00:03:13.842
+element with an ID of app, and that is where I would like to
+
+00:03:13.842 --> 00:03:16.325
+render this app component.
+
+00:03:16.325 --> 00:03:20.225
+So I first created this empty div, then I defined this function
+
+00:03:20.225 --> 00:03:22.145
+representing a React component.
+
+00:03:22.145 --> 00:03:27.154
+And then after that, we&#x27;re going to render that component inside of
+
+00:03:27.154 --> 00:03:28.452
+the HTML page itself.

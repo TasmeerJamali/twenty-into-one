@@ -1,0 +1,235 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.883
+Now, the other common representation is an adjacency list.
+
+00:00:13.043 --> 00:00:19.706
+In an adjacency list, for every node I list all of the edges
+
+00:00:19.706 --> 00:00:22.483
+emanating from that node.
+
+00:00:31.533 --> 00:00:33.413
+Which of these is better?
+
+00:00:33.413 --> 00:00:34.973
+Well, neither.
+
+00:00:34.973 --> 00:00:37.643
+It depends upon your application.
+
+00:00:37.643 --> 00:00:45.133
+An adjacency matrix is often the best choice when the connections are dense.
+
+00:00:45.133 --> 00:00:49.293
+Everything is connected to everything else.
+
+00:00:49.293 --> 00:00:53.023
+But is very wasteful if the connections are sparse.
+
+00:00:55.523 --> 00:01:00.245
+If there are no roads connecting most of your cities or no airplane flights
+
+00:01:00.245 --> 00:01:05.408
+connecting most of your cities, then you don&#x27;t want to have a matrix where most of
+
+00:01:05.408 --> 00:01:06.793
+the entries are empty.
+
+00:01:08.016 --> 00:01:14.176
+And the idea is, for every vertex we just store its neighbors, namely the vertices
+
+00:01:14.176 --> 00:01:16.794
+you can reach by one step from u.
+
+00:01:16.794 --> 00:01:18.758
+So I&#x27;m going to define that
+
+00:01:18.758 --> 00:01:20.486
+a little more formally.
+
+00:01:20.486 --> 00:01:29.766
+Adj of u is going to be the set of all vertices, V, such that u, v is an edge.
+
+00:01:38.656 --> 00:01:45.118
+So if I have a vertex like b, Adj of b is going to be both a and c because in one
+
+00:01:45.118 --> 00:01:49.346
+step there are outgoing edges from b to a and b to c.
+
+00:01:49.346 --> 00:01:52.066
+So Adj of b is a, c.
+
+00:01:59.596 --> 00:02:00.866
+In that graph.
+
+00:02:00.866 --> 00:02:03.956
+I should have labeled the vertices something different.
+
+00:02:03.956 --> 00:02:11.902
+Adj of a is going to be just c because you can&#x27;t get with one step from a to b.
+
+00:02:11.902 --> 00:02:12.300
+The
+
+00:02:12.300 --> 00:02:15.416
+edge is in the wrong direction.
+
+00:02:15.416 --> 00:02:20.576
+And Adj of c is b.
+
+00:02:24.816 --> 00:02:26.596
+I think that definition&#x27;s pretty clear.
+
+00:02:26.596 --> 00:02:30.626
+For undirected graphs, you just put braces here.
+
+00:02:30.626 --> 00:02:33.316
+Which means you store-- I mean, it&#x27;s the same thing.
+
+00:02:33.316 --> 00:02:38.246
+Here Adj of c is going to be a, b, and d, as you can get in one step from c to a,
+
+00:02:38.246 --> 00:02:40.538
+from c to b, from c to d.
+
+00:02:40.538 --> 00:02:43.116
+For pretty much every-- At least for graph exploration
+
+00:02:43.116 --> 00:02:45.916
+problems, this is the representation you want.
+
+00:02:45.916 --> 00:02:48.266
+Because you&#x27;re at some vertex, and you want to know, where can I go next.
+
+00:02:48.266 --> 00:02:51.625
+And Adj of that vertex tells you exactly where you can go next.
+
+00:02:51.625 --> 00:02:55.431
+You could have the vertices labeled zero to v minus 1, and then
+
+00:02:55.431 --> 00:02:57.190
+this is, literally, an array.
+
+00:02:57.190 --> 00:03:00.630
+And you have-- I guess I should draw.
+
+00:03:00.630 --> 00:03:05.900
+In this picture, Adj is an array.
+
+00:03:05.900 --> 00:03:09.250
+So you&#x27;ve got a, b, and c.
+
+00:03:09.250 --> 00:03:12.660
+Each one of them is a pointer to a linked list.
+
+00:03:12.660 --> 00:03:19.680
+This one&#x27;s actually going to be a, c, and we&#x27;re done.
+
+00:03:19.680 --> 00:03:21.683
+Sorry, that was b.
+
+00:03:21.683 --> 00:03:25.690
+Who said it had to be alphabetical order?
+
+00:03:25.690 --> 00:03:29.821
+A is a pointer to c, c is a pointer to b.
+
+00:03:29.821 --> 00:03:30.854
+That&#x27;s explicitly how
+
+00:03:30.854 --> 00:03:32.740
+you might represent it.
+
+00:03:32.740 --> 00:03:38.040
+This might be a hash table instead of an array, if you have weirder vertices.
+
+00:03:38.040 --> 00:03:40.540
+You can also do it in a more object-oriented fashion.
+
+00:03:47.760 --> 00:03:54.393
+For every vertex, v, you can make the vertices objects, and v dot neighbors could
+
+00:03:54.393 --> 00:03:58.615
+store what we&#x27;re defining over there to be Adj of v.
+
+00:03:58.615 --> 00:04:00.534
+This would be the more
+
+00:04:00.534 --> 00:04:07.085
+object-oriented way to do it I&#x27;ve thought a lot about this, and I like this, and
+
+00:04:07.085 --> 00:04:11.180
+usually when I implement graphs this is what I do.
+
+00:04:11.180 --> 00:04:15.370
+But it is actually convenient to have this representation.
+
+00:04:15.370 --> 00:04:17.830
+There&#x27;s a reason the textbook uses this representation.
+
+00:04:17.830 --> 00:04:22.481
+Because, if you&#x27;ve already got some vertices lying around and you want to have
+
+00:04:22.481 --> 00:04:25.880
+multiple graphs on those vertices, this lets you do that.
+
+00:04:25.880 --> 00:04:30.588
+You can define multiple Adj arrays, one for graph one, one for graph two, one for
+
+00:04:30.588 --> 00:04:33.960
+graph three but they can all talk about the same vertices.
+
+00:04:33.960 --> 00:04:37.580
+Whereas here, vertex can only belong to one graph.
+
+00:04:37.580 --> 00:04:41.560
+It can only have one neighbor structure that says what happens.
+
+00:04:41.560 --> 00:04:45.020
+If you&#x27;re only dealing with one graph, this is probably cleaner.
+
+00:04:45.020 --> 00:04:51.091
+But with multiple graphs, which will happen even in this class, adjacency lists are
+
+00:04:51.091 --> 00:04:52.115
+kind of the way to go.
+
+00:04:52.125 --> 00:04:54.764
+So here&#x27;s another way to represent a graph.
+
+00:04:54.764 --> 00:04:58.454
+This is known as the adjacency list format.
+
+00:04:58.454 --> 00:05:03.044
+And idea here is that we&#x27;re going to have an array of pointers, 1 per vertex.
+
+00:05:03.044 --> 00:05:08.624
+And each pointer points to a linked list storing the edges for that vertex.
+
+00:05:08.624 --> 00:05:13.634
+And the linked list is unordered in this example.
+
+00:05:13.634 --> 00:05:16.704
+So what&#x27;s the space requirement of this representation?
+
+00:05:23.624 --> 00:05:25.114
+It&#x27;s n plus m.
+
+00:05:25.114 --> 00:05:28.037
+Yeah, so it&#x27;s going to be order n plus m.
+
+00:05:28.037 --> 00:05:30.374
+And this is because we have n pointers.
+
+00:05:30.374 --> 00:05:36.874
+And the number of entries across all of the linked lists is just equal to the number
+
+00:05:36.874 --> 00:05:39.930
+of edges in the graph, which is m.
+
+00:05:39.930 --> 00:05:42.987
+What&#x27;s one potential issue with this sort of
+
+00:05:42.987 --> 00:05:46.906
+representation if you think in terms of cache performance?

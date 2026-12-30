@@ -1,0 +1,295 @@
+WEBVTT
+
+00:00:00.044 --> 00:00:04.042
+But of course, it&#x27;s going to be pretty annoying if every time I want to update the
+
+00:00:04.042 --> 00:00:08.039
+data, adding new data, manipulating the data, I need to go into the shell in order
+
+00:00:08.039 --> 00:00:11.598
+to run direct commands that are able to add new flights, add new airport,
+
+00:00:11.598 --> 00:00:12.524
+so on and so forth.
+
+00:00:12.524 --> 00:00:16.244
+What I&#x27;d really like to be able to do is just very simply to add it
+
+00:00:16.244 --> 00:00:17.354
+via a web interface.
+
+00:00:17.354 --> 00:00:21.602
+Via the web, be able to say, all right, let me add a new flight that goes from
+
+00:00:21.602 --> 00:00:22.964
+location 1 to location 2.
+
+00:00:22.964 --> 00:00:26.890
+And it&#x27;s possible, using the information we know now, to build a web
+
+00:00:26.890 --> 00:00:28.334
+page that does just this.
+
+00:00:28.334 --> 00:00:32.551
+But Django is built on this idea that it doesn&#x27;t want you, the programmer, to have
+
+00:00:32.551 --> 00:00:35.174
+to repeat work that other people have already done.
+
+00:00:35.174 --> 00:00:40.203
+And this process of trying to define models and very quickly be able to create and
+
+00:00:40.203 --> 00:00:45.049
+edit and manipulate models is so common that Django has already built for us an
+
+00:00:45.049 --> 00:00:49.894
+entire app that is just designed for the manipulation of these models, and it&#x27;s
+
+00:00:49.894 --> 00:00:51.734
+known as the Django admin app.
+
+00:00:52.227 --> 00:00:56.916
+And so in order to use the admin app, we need to create an administrative account
+
+00:00:56.916 --> 00:00:59.057
+inside of our Django web application.
+
+00:00:59.057 --> 00:01:01.397
+And the way to do that is via the command line.
+
+00:01:01.397 --> 00:01:06.177
+I can run python manage.py create super user.
+
+00:01:06.177 --> 00:01:07.547
+It&#x27;s going to ask me for my name.
+
+00:01:07.547 --> 00:01:12.205
+I&#x27;ll go in and type in my user name, my email address, and it&#x27;s also going to ask
+
+00:01:12.205 --> 00:01:13.067
+for a password.
+
+00:01:13.067 --> 00:01:15.857
+I can just make up a password that I would like to use.
+
+00:01:15.857 --> 00:01:17.717
+Retype it in just to confirm it.
+
+00:01:17.717 --> 00:01:23.054
+And now, Django has created a super user account for me in this web application so
+
+00:01:23.054 --> 00:01:28.522
+that I, using these credentials, have the ability to visit the web interface for the
+
+00:01:28.522 --> 00:01:32.563
+admin app and actually manipulate some of these underlying models.
+
+00:01:32.583 --> 00:01:37.381
+So in order to do this, the first thing I need to do is take my models and add those
+
+00:01:37.381 --> 00:01:38.772
+models to the admin app.
+
+00:01:38.772 --> 00:01:44.002
+So inside of models.py, I have a class called airport and a class called flight.
+
+00:01:44.002 --> 00:01:48.619
+And if we look at the files I have, there&#x27;s another file we haven&#x27;t really looked at
+
+00:01:48.619 --> 00:01:50.652
+yet called admin.py inside of my app.
+
+00:01:50.652 --> 00:01:56.892
+And inside of admin.py, I&#x27;ll first from my models import flight and airport.
+
+00:01:56.892 --> 00:02:01.302
+And now, I&#x27;m going to say, admin.site.register airport.
+
+00:02:01.302 --> 00:02:06.182
+And admin.site.register flight.
+
+00:02:06.182 --> 00:02:11.531
+And what this is going to do is it is going to tell Django&#x27;s admin app that I would
+
+00:02:11.531 --> 00:02:16.492
+like to use the admin app to be able to manipulate airports and to be able to
+
+00:02:16.492 --> 00:02:17.792
+manipulate flights as well.
+
+00:02:18.051 --> 00:02:21.521
+So let&#x27;s take a look at this admin app and see how it actually works.
+
+00:02:21.521 --> 00:02:25.871
+I can run python manage.py run server.
+
+00:02:25.871 --> 00:02:27.791
+That will start up the web server.
+
+00:02:27.791 --> 00:02:29.021
+I&#x27;ll now visit this URL.
+
+00:02:29.021 --> 00:02:32.411
+Instead of going to /flights I&#x27;ll go /admin.
+
+00:02:32.411 --> 00:02:37.481
+And this opens up this Django administration app that is not written by me.
+
+00:02:37.481 --> 00:02:40.301
+Django has written this, and it&#x27;s asking me to log in.
+
+00:02:40.301 --> 00:02:44.204
+I&#x27;ll go ahead and log in using those credentials I used a moment ago, typing in my
+
+00:02:44.204 --> 00:02:45.251
+username and password.
+
+00:02:45.251 --> 00:02:49.751
+And what I get here is Django&#x27;s site administration interface.
+
+00:02:49.751 --> 00:02:52.841
+Built for me by Django, where I didn&#x27;t need to design this at all.
+
+00:02:52.841 --> 00:02:56.941
+But importantly, if we noticed down here, I now have the ability to add and
+
+00:02:56.941 --> 00:02:59.948
+manipulate airports and flights via this web interface,
+
+00:02:59.948 --> 00:03:01.971
+this Django administrative interface.
+
+00:03:01.971 --> 00:03:04.633
+So now, using this interface, I have the ability to
+
+00:03:04.633 --> 00:03:06.461
+manipulate the underlying database.
+
+00:03:06.461 --> 00:03:11.201
+To manipulate my models to add and modify data that already exists.
+
+00:03:11.201 --> 00:03:15.073
+So if I click on airports, for example, I see here, here are all of the airports
+
+00:03:15.073 --> 00:03:16.961
+that I&#x27;ve already added to my database.
+
+00:03:16.961 --> 00:03:19.181
+Tokyo, Paris, London, and New York.
+
+00:03:19.181 --> 00:03:20.261
+And I can add a new one.
+
+00:03:20.261 --> 00:03:24.401
+I can say, let&#x27;s go ahead and add PVG which is Shanghai.
+
+00:03:24.401 --> 00:03:27.721
+And I can either save it, save and continue editing, save and add another.
+
+00:03:27.721 --> 00:03:30.591
+I&#x27;m going to add a couple, so I&#x27;ll go ahead and save and add another.
+
+00:03:30.591 --> 00:03:33.521
+Let&#x27;s go ahead and add Istanbul airport as well.
+
+00:03:33.521 --> 00:03:40.361
+Let&#x27;s add Moscow as an airport two, and maybe one more, we&#x27;ll add Lima as well.
+
+00:03:40.361 --> 00:03:41.981
+And I&#x27;ll just go ahead and click save.
+
+00:03:41.981 --> 00:03:45.581
+And now, I&#x27;ve added a whole bunch of airports all via this web interface.
+
+00:03:45.581 --> 00:03:49.728
+Django was originally created for news organization that very quickly wanted to be
+
+00:03:49.728 --> 00:03:52.661
+able to post articles and post new posts on their website.
+
+00:03:52.661 --> 00:03:56.650
+And it made it very easy via an interface like this to very quickly just say, here,
+
+00:03:56.650 --> 00:04:00.015
+add a new article and here&#x27;s the content of the article, to be able to
+
+00:04:00.015 --> 00:04:00.881
+display on a page.
+
+00:04:00.881 --> 00:04:05.667
+And now, we&#x27;ve been able to very quickly add new airports to our website as well.
+
+00:04:05.706 --> 00:04:11.636
+If I go into admin.py, here&#x27;s my configuration for Django&#x27;s admin interface.
+
+00:04:11.636 --> 00:04:16.386
+And I can say, I would like to configure the admin interface in a particular way.
+
+00:04:16.386 --> 00:04:19.809
+That in a flight, for example, by default all I saw was the
+
+00:04:19.809 --> 00:04:21.666
+flight&#x27;s origin and destination.
+
+00:04:21.666 --> 00:04:26.856
+If I want to be able to see more information about a flight, I can say, go ahead and
+
+00:04:26.856 --> 00:04:32.046
+give me a class called flight admin, which is going to be a subclass of model admin.
+
+00:04:32.046 --> 00:04:37.507
+Where I can specify any particular settings that I want to apply to how the flight
+
+00:04:37.507 --> 00:04:39.106
+admin page is displayed.
+
+00:04:39.106 --> 00:04:41.666
+So I can-- and all of this is documented on Django&#x27;s website.
+
+00:04:41.666 --> 00:04:45.303
+And you just have to read it to be able to know what configuration options are
+
+00:04:45.303 --> 00:04:46.096
+available to you.
+
+00:04:46.096 --> 00:04:50.317
+But I can say, in the list display, when you list all the flights and display them
+
+00:04:50.317 --> 00:04:52.686
+all to me, what field should I have access to?
+
+00:04:52.686 --> 00:04:58.431
+Well, go ahead and show me something like the origin and the destination and the
+
+00:04:58.431 --> 00:05:02.166
+duration and maybe also show me the ID, for example.
+
+00:05:02.166 --> 00:05:05.586
+So I want to see all of this information when you load a flight.
+
+00:05:05.586 --> 00:05:09.979
+And when I register the flight, I&#x27;ll say register this flight, but use the flight
+
+00:05:09.979 --> 00:05:11.606
+admin settings when you do so.
+
+00:05:11.606 --> 00:05:16.134
+So I can specify, I would like to use these particular settings when
+
+00:05:16.134 --> 00:05:18.066
+you view the admin interface.
+
+00:05:18.066 --> 00:05:22.788
+And so now, if I go back and go ahead and click on flights, then now in this list
+
+00:05:22.788 --> 00:05:27.336
+display, whereas before I only saw IDs and origins and destinations, now I can
+
+00:05:27.336 --> 00:05:31.243
+configure it to show me all of the IDs and origins and destinations
+
+00:05:31.243 --> 00:05:32.526
+and durations as well.
+
+00:05:32.526 --> 00:05:36.486
+I&#x27;ve been able to configure this display to work the way I would like it to.

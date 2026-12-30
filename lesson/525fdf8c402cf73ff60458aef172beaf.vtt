@@ -1,0 +1,451 @@
+WEBVTT
+
+00:00:00.053 --> 00:00:03.473
+So what then, actually, is a constraint satisfaction problem?
+
+00:00:03.473 --> 00:00:08.305
+Well, a constraint satisfaction problem is just some set of variables, x1 all the
+
+00:00:08.305 --> 00:00:12.123
+way through xn, some set of domains for each of those variables.
+
+00:00:12.123 --> 00:00:14.843
+So every variable needs to take on some values.
+
+00:00:14.843 --> 00:00:17.825
+Maybe every variable has the same domain, but maybe each variable
+
+00:00:17.825 --> 00:00:19.293
+has a slightly different domain.
+
+00:00:19.293 --> 00:00:20.873
+And then there&#x27;s a set of constraints.
+
+00:00:20.873 --> 00:00:25.345
+So we&#x27;ll just call a set C that has some constraints that are placed upon these
+
+00:00:25.345 --> 00:00:29.817
+variables, like x1 is not equal to x2, but there could be other forms too, like
+
+00:00:29.817 --> 00:00:34.571
+maybe x1 equals x2 plus 1 if you-- if these variables are taking on numerical values
+
+00:00:34.571 --> 00:00:36.213
+in their domain, for example.
+
+00:00:36.213 --> 00:00:40.463
+The types of constraints are going to vary based on the types of problems.
+
+00:00:40.463 --> 00:00:45.051
+And constraint satisfaction shows up all over the place as well in any situation
+
+00:00:45.051 --> 00:00:48.893
+where we have variables that are subject to particular constraints.
+
+00:00:48.893 --> 00:00:53.227
+So one popular game is Sudoku, for example, this 9-by-9 grid where you need to fill
+
+00:00:53.227 --> 00:00:57.405
+in numbers in each of these cells, but you don&#x27;t want to make sure there&#x27;s-- you
+
+00:00:57.405 --> 00:01:01.792
+want to make sure there is never a duplicate number in any row, or in any column, or
+
+00:01:01.792 --> 00:01:03.933
+in any grid of 3-by-3 cells, for example.
+
+00:01:03.933 --> 00:01:07.553
+So what might this look like as a constraint satisfaction problem?
+
+00:01:07.553 --> 00:01:12.119
+Well, my variables are all of the empty squares in the puzzle, so represented here
+
+00:01:12.119 --> 00:01:16.740
+is just like an x, y-coordinate, for example, as all of the squares where I need to
+
+00:01:16.740 --> 00:01:20.303
+plug in a value where I don&#x27;t know what value it should take on.
+
+00:01:20.303 --> 00:01:25.063
+The domain is just going to be all of the numbers from 1 through 9, any value that I
+
+00:01:25.063 --> 00:01:27.103
+could fill in to one of these cells.
+
+00:01:27.103 --> 00:01:30.033
+So that is going to be the domain for each of these variables.
+
+00:01:30.033 --> 00:01:33.900
+And then the constraints are going to be of the form like this cell can&#x27;t be equal
+
+00:01:33.900 --> 00:01:37.720
+to this cell, can&#x27;t be equal to this cell, can&#x27;t be-- and all of these need to be
+
+00:01:37.720 --> 00:01:41.398
+different, for example, and same for all of the rows, and the columns, and the
+
+00:01:41.398 --> 00:01:42.483
+3-by-3 squares as well.
+
+00:01:42.483 --> 00:01:47.653
+So those constraints are going to enforce what values are actually allowed.
+
+00:01:47.653 --> 00:01:52.048
+And we can formulate the same idea in the case of this exam scheduling problem where
+
+00:01:52.048 --> 00:01:55.344
+the variables we have are the different courses, A up through G.
+
+00:01:55.344 --> 00:01:56.442
+The domain for each
+
+00:01:56.442 --> 00:01:59.843
+of these variables is going to be Monday, Tuesday, and Wednesday.
+
+00:02:00.320 --> 00:02:04.734
+So it turns out that we can classify the constraints in a constraint satisfaction
+
+00:02:04.734 --> 00:02:07.240
+problem into a number of different categories.
+
+00:02:07.240 --> 00:02:11.445
+The first of those categories are perhaps the simplest of the types of constraints,
+
+00:02:11.445 --> 00:02:15.699
+which are known as &quot;unary constraints&quot; where a unary constraint is a constraint that
+
+00:02:15.699 --> 00:02:17.320
+just involves a single variable.
+
+00:02:17.320 --> 00:02:21.791
+For example, a unary constraint might be something like, A does not equal Monday,
+
+00:02:21.791 --> 00:02:24.440
+meaning course A cannot have its exam on Monday.
+
+00:02:24.440 --> 00:02:27.832
+If for some reason the instructor for the course isn&#x27;t available on Monday, you
+
+00:02:27.832 --> 00:02:31.309
+might have a constraint in your problem that looks like this, something that just
+
+00:02:31.309 --> 00:02:34.744
+has a single variable A in it, and maybe says, A is not equal to Monday, or A is
+
+00:02:34.744 --> 00:02:38.350
+equal to something, or, in the case of numbers, greater than or less than something.
+
+00:02:38.350 --> 00:02:43.030
+A constraint that just has one variable we consider to be a unary constraint.
+
+00:02:43.030 --> 00:02:47.311
+And this is in contrast to something like a binary constraint, which is a constraint
+
+00:02:47.311 --> 00:02:49.400
+that involves two variables, for example.
+
+00:02:49.400 --> 00:02:52.510
+So this would be a constraint like the ones we were looking at before.
+
+00:02:52.510 --> 00:02:57.610
+Something like A does not equal B is an example of a binary constraint because it is
+
+00:02:57.610 --> 00:03:01.435
+a constraint that has two variables involved in it, A and B.
+
+00:03:01.435 --> 00:03:02.710
+And we represented that
+
+00:03:02.710 --> 00:03:06.755
+using some arc or some edge that connects variable A to variable B.
+
+00:03:06.755 --> 00:03:07.688
+And using this
+
+00:03:07.688 --> 00:03:12.788
+knowledge of, OK, what is a unary constraint, what is a binary constraint, there are
+
+00:03:12.788 --> 00:03:15.460
+different types of things we can say about a
+
+00:03:15.460 --> 00:03:18.070
+particular constraint satisfaction problem.
+
+00:03:18.150 --> 00:03:21.420
+You&#x27;ll recall that a search problem generally consists of these parts.
+
+00:03:21.420 --> 00:03:26.449
+We have some initial state, some actions, a transition model that takes me from one
+
+00:03:26.449 --> 00:03:31.054
+state to another state, a goal test to tell me have I satisfied my objective
+
+00:03:31.054 --> 00:03:33.720
+correctly, and then some path cost function.
+
+00:03:33.720 --> 00:03:37.204
+Because in the case of maze-solving, I was trying to get to my goal
+
+00:03:37.204 --> 00:03:38.400
+as quickly as possible.
+
+00:03:38.400 --> 00:03:43.426
+So you could formulate a csp, or a constraint satisfaction problem, as one of these
+
+00:03:43.426 --> 00:03:44.940
+types of search problems.
+
+00:03:44.940 --> 00:03:49.800
+The initial state will just be an empty assignment where an &quot;assignment&quot; is just a
+
+00:03:49.800 --> 00:03:53.890
+way for me to assign any particular variable to any particular value.
+
+00:03:53.890 --> 00:03:59.234
+So if an empty assignment is no variables are assigned to any values yet, then the
+
+00:03:59.234 --> 00:04:04.578
+action I can take is adding some new variable equals value pair to that assignment
+
+00:04:04.578 --> 00:04:09.140
+saying, for this assignment, let me add a new value for this variable.
+
+00:04:09.140 --> 00:04:12.610
+And the transition model just defines what happens when you take that action.
+
+00:04:12.610 --> 00:04:17.220
+You get a new assignment that has that variable equal to that value inside of it.
+
+00:04:17.220 --> 00:04:21.327
+The goal test is just checking to make sure all the variables have been assigned and
+
+00:04:21.327 --> 00:04:23.870
+making sure all the constraints have been satisfied.
+
+00:04:23.870 --> 00:04:26.430
+And the path cost function is sort of irrelevant.
+
+00:04:26.430 --> 00:04:30.771
+I don&#x27;t really care about what the path really is, I just care about finding some
+
+00:04:30.771 --> 00:04:33.880
+assignment that actually satisfies all of the constraints.
+
+00:04:33.880 --> 00:04:35.790
+So really, all the paths have the same cost.
+
+00:04:35.790 --> 00:04:38.340
+I don&#x27;t really care about the path to the goal.
+
+00:04:38.340 --> 00:04:42.695
+I just care about the solution itself, much as we&#x27;ve talked about now before.
+
+00:04:42.708 --> 00:04:46.033
+And it turns out the search algorithm we&#x27;ll generally use when talking about
+
+00:04:46.033 --> 00:04:49.772
+constraint satisfaction problems is something known as &quot;backtracking search.&quot;
+
+00:04:49.772 --> 00:04:54.245
+And the big idea of backtracking search is we&#x27;ll go ahead and make assignments from
+
+00:04:54.245 --> 00:04:55.322
+variables to values.
+
+00:04:55.322 --> 00:05:00.074
+And if ever we get stuck, we arrive at a place where there is no way we can make any
+
+00:05:00.074 --> 00:05:04.599
+forward progress while still preserving the constraints that we need to enforce,
+
+00:05:04.599 --> 00:05:07.708
+we&#x27;ll go ahead and backtrack and try something else instead.
+
+00:05:07.739 --> 00:05:12.124
+So the very basic sketch of what backtracking search looks like is it looks like
+
+00:05:12.124 --> 00:05:16.235
+this, a function called &quot;backtrack&quot; that takes as input an assignment and a
+
+00:05:16.235 --> 00:05:17.989
+constraint satisfaction problem.
+
+00:05:17.989 --> 00:05:20.589
+So initially, we don&#x27;t have any assigned variables.
+
+00:05:20.589 --> 00:05:24.341
+So when we begin backtracking search, this assignment is just going to be the empty
+
+00:05:24.341 --> 00:05:26.239
+assignment with no variables inside of it.
+
+00:05:26.239 --> 00:05:29.569
+But we&#x27;ll see later this is going to be a recursive function.
+
+00:05:29.569 --> 00:05:33.469
+So backtrack takes as input the assignment and the problem.
+
+00:05:33.469 --> 00:05:37.897
+If the assignment is complete, meaning all of the variables have been assigned, we
+
+00:05:37.897 --> 00:05:39.409
+just return that assignment.
+
+00:05:39.409 --> 00:05:42.859
+That of course won&#x27;t be true initially because we start with an empty assignment.
+
+00:05:42.859 --> 00:05:45.109
+But over time, we might add things to that assignment.
+
+00:05:45.109 --> 00:05:48.169
+So if ever the assignment actually is complete, then we&#x27;re done.
+
+00:05:48.169 --> 00:05:51.119
+Then just go ahead and return that assignment.
+
+00:05:51.119 --> 00:05:53.599
+But otherwise, there is some work to be done.
+
+00:05:53.599 --> 00:05:57.227
+So what we&#x27;ll need to do is select an unassigned variable
+
+00:05:57.227 --> 00:05:59.009
+for this particular problem.
+
+00:05:59.009 --> 00:06:03.209
+So we need to take the problem, look at the variables that have already been
+
+00:06:03.209 --> 00:06:06.579
+assigned, and pick a variable that has not yet been assigned.
+
+00:06:06.579 --> 00:06:08.449
+And I&#x27;ll go ahead and take that variable.
+
+00:06:08.449 --> 00:06:12.449
+And then I need to consider all of the values in that variable&#x27;s domain.
+
+00:06:12.449 --> 00:06:16.608
+So we&#x27;ll go ahead and call this &quot;domain-values&quot; function-- we&#x27;ll talk a little more
+
+00:06:16.608 --> 00:06:20.716
+about that later-- that takes a variable and just gives me back an ordered list of
+
+00:06:20.716 --> 00:06:22.169
+all the values in its domain.
+
+00:06:22.169 --> 00:06:24.649
+So I&#x27;ve taken a random, unselected variable.
+
+00:06:24.649 --> 00:06:27.379
+I&#x27;m going to loop over all of the possible values.
+
+00:06:27.379 --> 00:06:31.707
+And the idea is, let me just try all of these values as possible
+
+00:06:31.707 --> 00:06:33.329
+values for the variable.
+
+00:06:33.329 --> 00:06:38.025
+So if the value is consistent with the assignment so far, it doesn&#x27;t violate any of
+
+00:06:38.025 --> 00:06:42.493
+the constraints, well, then let&#x27;s go ahead and add variable equals value to the
+
+00:06:42.493 --> 00:06:44.869
+assignment because it&#x27;s so far consistent.
+
+00:06:44.869 --> 00:06:48.886
+And now let&#x27;s recursively call backtrack to try and make the rest
+
+00:06:48.886 --> 00:06:51.049
+of the assignments also consistent.
+
+00:06:51.049 --> 00:06:55.435
+So we&#x27;ll ahead and call backtrack on this new assignment that I&#x27;ve added this
+
+00:06:55.435 --> 00:06:57.599
+newest-- the variable equals value to.
+
+00:06:57.599 --> 00:07:00.989
+And now I recursively call backtrack and see what the result is.
+
+00:07:00.989 --> 00:07:05.438
+And if the result isn&#x27;t a failure, well, then let me just return that result.
+
+00:07:05.458 --> 00:07:09.241
+And here then is what the backtracking function might look like.
+
+00:07:09.241 --> 00:07:14.866
+First, if the assignment is complete, if I&#x27;ve made an assignment of every variable
+
+00:07:14.866 --> 00:07:18.501
+to a value, go ahead and just return that assignment.
+
+00:07:18.501 --> 00:07:21.881
+Then we&#x27;ll select an unassigned variable from that assignment.
+
+00:07:21.881 --> 00:07:26.129
+Then for each of the possible values in the domain, Monday, Tuesday, Wednesday,
+
+00:07:26.129 --> 00:07:30.591
+let&#x27;s go ahead and create a new assignment that assigns the variable to that value.
+
+00:07:30.591 --> 00:07:33.421
+I&#x27;ll call this consistent function, which I&#x27;ll show you in a moment.
+
+00:07:33.421 --> 00:07:36.341
+That checks to make sure this new assignment is consistent.
+
+00:07:36.341 --> 00:07:40.491
+But if it is consistent, we&#x27;ll go ahead and call backtrack to go ahead and continue
+
+00:07:40.491 --> 00:07:42.191
+trying to run backtracking search.
+
+00:07:42.191 --> 00:07:47.297
+And as long as the result is not None, meaning it wasn&#x27;t a failure, we can go ahead
+
+00:07:47.297 --> 00:07:48.711
+and return that result.
+
+00:07:48.711 --> 00:07:52.871
+But if we make it through all the values and nothing works, then it is a failure.
+
+00:07:52.871 --> 00:07:54.131
+There&#x27;s no solution.
+
+00:07:54.131 --> 00:07:56.921
+We go ahead and return None here.
+
+00:07:56.921 --> 00:08:00.861
+What do these functions do? select_unassigned_variable is just going to choose a
+
+00:08:00.861 --> 00:08:02.141
+variable not yet assigned.
+
+00:08:02.141 --> 00:08:04.151
+So it&#x27;s going to loop over all the variables.
+
+00:08:04.151 --> 00:08:08.081
+And if it&#x27;s not already assigned, we&#x27;ll go ahead and just return that variable.
+
+00:08:08.081 --> 00:08:10.251
+And what does the consistent function do?
+
+00:08:10.251 --> 00:08:13.511
+Well, the consistent function goes through all the constraints.
+
+00:08:13.511 --> 00:08:18.476
+And if we have a situation where we&#x27;ve assigned both of those values to variables
+
+00:08:18.476 --> 00:08:23.441
+but they are the same, well, then that is a violation of the constraint, in which
+
+00:08:23.441 --> 00:08:24.851
+case will return False.
+
+00:08:24.851 --> 00:08:29.167
+But if nothing is inconsistent, then the assignment is consistent
+
+00:08:29.167 --> 00:08:29.828
+and will return True.

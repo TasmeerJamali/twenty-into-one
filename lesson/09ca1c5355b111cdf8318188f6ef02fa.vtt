@@ -1,0 +1,124 @@
+WEBVTT
+
+00:00:00.371 --> 00:00:02.441
+So what is Expo?
+
+00:00:02.441 --> 00:00:05.871
+Expo&#x27;s basically two things.
+
+00:00:05.871 --> 00:00:11.981
+One is it&#x27;s like a project and an effort that is basically trying to take the spirit
+
+00:00:11.981 --> 00:00:18.091
+of the web and the ideas of the web and the accessibility and the distribution power
+
+00:00:18.091 --> 00:00:23.910
+and things like that and fuse it with the sort of functionality and gestures and
+
+00:00:23.910 --> 00:00:29.874
+animations and capabilities and look and feel that you get with native mobile apps
+
+00:00:29.874 --> 00:00:32.711
+that people like using on their phones.
+
+00:00:32.711 --> 00:00:34.911
+Because people used to use the web.
+
+00:00:34.911 --> 00:00:37.331
+And there are lots of people that can develop for the web.
+
+00:00:37.331 --> 00:00:40.291
+And that&#x27;s probably the most popular development platform in the world.
+
+00:00:40.291 --> 00:00:44.235
+But it&#x27;s really hard to develop for mobile even though everyone in the world is
+
+00:00:44.235 --> 00:00:46.531
+carrying around their phones all the time now.
+
+00:00:46.531 --> 00:00:52.039
+And so then as part of that, what Expo is secondly is basically like a standard
+
+00:00:52.039 --> 00:00:57.827
+library of components that let you access basically everything on your phone device
+
+00:00:57.827 --> 00:01:03.056
+through JavaScript without having to worry about Xcode or Android Studio or
+
+00:01:03.056 --> 00:01:04.451
+libraries like that.
+
+00:01:04.451 --> 00:01:08.793
+And so when I say access everything on your phone through JavaScript, I mean
+
+00:01:08.793 --> 00:01:13.534
+basically all the hardware peripherals like accelerometer, gyroscope, GPS location,
+
+00:01:13.534 --> 00:01:18.276
+pushing notification, things like that, along with stuff on the screen, like native
+
+00:01:18.276 --> 00:01:23.074
+maps, native video player, sound, those kind of things, camera, and then some common
+
+00:01:23.074 --> 00:01:27.644
+libraries that people need to use a lot of the time, like Facebook login, Google
+
+00:01:27.644 --> 00:01:28.410
+login, ads, things like that.
+
+00:01:28.446 --> 00:01:32.492
+One great thing that you can do with Expo is to deploy
+
+00:01:32.492 --> 00:01:34.816
+new JavaScript by republishing.
+
+00:01:34.816 --> 00:01:36.396
+And that&#x27;s called over-the-air update.
+
+00:01:36.396 --> 00:01:41.009
+So you actually upload a new bundle because the way that your app works, it&#x27;s really
+
+00:01:41.009 --> 00:01:43.426
+just a shell that&#x27;s running JavaScript code.
+
+00:01:43.426 --> 00:01:48.129
+And so you can go ahead and download some new JavaScript from the web and run that
+
+00:01:48.129 --> 00:01:49.276
+as your application.
+
+00:01:49.276 --> 00:01:55.896
+And so by republishing from the XDE or using that exp script, you can deploy a new
+
+00:01:55.896 --> 00:02:02.193
+JavaScript bundle and push it over the air to your clients without having them
+
+00:02:02.193 --> 00:02:05.826
+redownload the app from the app store itself.
+
+00:02:05.826 --> 00:02:11.351
+Though if you want to change any application metadata, like the name of it, then
+
+00:02:11.351 --> 00:02:14.736
+you&#x27;re going to have to resubmit it to the store.
+
+00:02:14.736 --> 00:02:18.979
+So doing this over-the-air update thing is very, very powerful, but also slightly
+
+00:02:18.979 --> 00:02:22.384
+dangerous because you can actually upload JavaScript that crashes
+
+00:02:22.384 --> 00:02:23.746
+your app and doesn&#x27;t work.
+
+00:02:23.746 --> 00:02:28.968
+And it won&#x27;t actually be caught by their respective app store people because they
+
+00:02:28.968 --> 00:02:29.806
+never see it.
+
+00:02:29.806 --> 00:02:32.256
+It just goes straight to the cloud.
+
+00:02:32.256 --> 00:02:35.086
+And then your users go ahead and download that.

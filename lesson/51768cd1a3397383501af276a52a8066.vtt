@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.016 --> 00:00:04.660
+Python also has lists, which is another type of data, but wonderfully, this one is
+
+00:00:04.660 --> 00:00:06.076
+probably pretty familiar.
+
+00:00:06.076 --> 00:00:09.586
+A list of things in the real world is a list of things in Python.
+
+00:00:09.586 --> 00:00:14.687
+It&#x27;s a way of containing multiple values all in the same place, all
+
+00:00:14.687 --> 00:00:16.286
+in the same variable.
+
+00:00:16.286 --> 00:00:17.666
+So what do I mean by this?
+
+00:00:17.666 --> 00:00:22.914
+Well let me propose that we go back to our VS Code here, and let me start fresh with
+
+00:00:22.914 --> 00:00:28.036
+my code here and not use a while loop at all, but let me use this new keyword for.
+
+00:00:28.036 --> 00:00:33.706
+The way for loop works is that it allows you to iterate over a list of items.
+
+00:00:33.750 --> 00:00:37.009
+Python, for example, has a type for lists of data.
+
+00:00:37.009 --> 00:00:42.065
+So if I have a sequence of any type of data that I want to store, I can store that
+
+00:00:42.065 --> 00:00:44.469
+information inside of a list in Python.
+
+00:00:44.469 --> 00:00:48.669
+So maybe instead of storing one name, I have multiple names that I want to store.
+
+00:00:48.669 --> 00:00:54.149
+So I want to store names like Harry, and Ron, and Hermione, for example.
+
+00:00:54.149 --> 00:00:58.989
+So now I have three names all stored in the sequence inside of a Python list.
+
+00:00:58.989 --> 00:01:03.012
+And I can-- you know, I can print out all of the names, for example, just to print
+
+00:01:03.012 --> 00:01:06.789
+out all of the names to see what the value of the variable names is equal to.
+
+00:01:06.789 --> 00:01:10.419
+And we&#x27;ll see that when I do that, I get a printout of the contents of that list.
+
+00:01:10.419 --> 00:01:13.459
+Harry, Ron, Hermione, in that particular order.
+
+00:01:13.459 --> 00:01:18.526
+But you could also, much as you could index into a string, index into a list to say
+
+00:01:18.526 --> 00:01:23.592
+get me just the very first item inside of this names list, which in this case, when
+
+00:01:23.592 --> 00:01:26.339
+I run the program, is going to just be Harry.
+
+00:01:26.833 --> 00:01:30.923
+So to be clear, the square brackets, much like in C, are giving me a list of values,
+
+00:01:30.923 --> 00:01:32.064
+but it&#x27;s not an array.
+
+00:01:32.064 --> 00:01:33.714
+It&#x27;s indeed a Python list.
+
+00:01:33.714 --> 00:01:38.924
+And as we&#x27;ll see over time, a list in Python is nice versus an array in C because
+
+00:01:38.924 --> 00:01:42.654
+lists in Python can grow and shrink automatically for you.
+
+00:01:42.654 --> 00:01:46.757
+So not only are they linked lists of some sort, underneath the hood, you do not need
+
+00:01:46.757 --> 00:01:48.564
+to worry about resizing them anymore.

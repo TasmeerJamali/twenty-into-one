@@ -1,0 +1,247 @@
+WEBVTT
+
+00:00:00.218 --> 00:00:09.158
+So the first thing we&#x27;re going to do is we&#x27;re going to build a model of a neuron.
+
+00:00:09.158 --> 00:00:11.558
+This model is very particular.
+
+00:00:11.558 --> 00:00:17.898
+It uses electrical components to describe the neuron.
+
+00:00:17.898 --> 00:00:23.228
+Now that may not be surprising since a neuron is basically an electrical device.
+
+00:00:23.228 --> 00:00:26.741
+It has components that are sensitive to voltages, that
+
+00:00:26.741 --> 00:00:29.408
+generate currents, that control currents.
+
+00:00:29.408 --> 00:00:33.588
+And so we&#x27;re going to build our model using electrical circuit components.
+
+00:00:33.588 --> 00:00:38.764
+And one of the nice things about doing that is that every electrical circuit
+
+00:00:38.764 --> 00:00:44.144
+component, like a resistor or a capacitor, has a very well-defined mathematical
+
+00:00:44.144 --> 00:00:49.660
+relation between the current and the voltage, the current that flows through that
+
+00:00:49.660 --> 00:00:53.678
+device and the voltage across the terminals of that device.
+
+00:00:53.678 --> 00:00:58.955
+So you can write down very precisely, mathematically, what each
+
+00:00:58.955 --> 00:01:01.048
+of those components does.
+
+00:01:01.048 --> 00:01:07.749
+So then you can then take all those components and construct a set of equations or
+
+00:01:07.749 --> 00:01:14.531
+in general a set of differential equations that allows you to basically evolve that
+
+00:01:14.531 --> 00:01:21.149
+circuit over time and plot, let&#x27;s say, the voltage on the inside of the cell as a
+
+00:01:21.149 --> 00:01:22.538
+function of time.
+
+00:01:22.538 --> 00:01:30.083
+And you can see that that model neuron can actually very precisely replicate many of
+
+00:01:30.083 --> 00:01:30.833
+the properties of neurons.
+
+00:01:30.995 --> 00:01:40.524
+Now the next topic has to do with the diffusion of ions in the presence of voltage
+
+00:01:40.524 --> 00:01:46.335
+differences, in the presence of voltage gradients.
+
+00:01:46.335 --> 00:01:51.646
+The bottom line here that I want you to know, that I want you to understand, is that
+
+00:01:51.646 --> 00:01:54.175
+current flow in neurons obeys Ohm&#x27;s Law.
+
+00:01:54.175 --> 00:01:55.185
+Now what does that mean?
+
+00:01:55.185 --> 00:01:57.825
+Let&#x27;s imagine that we have a resistor.
+
+00:01:57.825 --> 00:02:05.336
+Let&#x27;s say across a membrane or in the intracellular or extracellular
+
+00:02:05.336 --> 00:02:07.325
+space of a neuron.
+
+00:02:07.325 --> 00:02:14.363
+The current flow through that resistive medium is proportional
+
+00:02:14.363 --> 00:02:17.315
+to the voltage difference.
+
+00:02:17.315 --> 00:02:18.785
+So that&#x27;s Ohm&#x27;s Law.
+
+00:02:18.785 --> 00:02:24.701
+The current is proportional to the voltage difference across the two terminals, the
+
+00:02:24.701 --> 00:02:26.555
+two sides of the resistor.
+
+00:02:26.555 --> 00:02:29.825
+And the proportionality constant is 1 over the resistance.
+
+00:02:33.495 --> 00:02:36.215
+So here current has units of amperes.
+
+00:02:38.795 --> 00:02:41.285
+The voltage difference is units of volts.
+
+00:02:41.285 --> 00:02:43.750
+And the resistance has units of ohms.
+
+00:02:43.750 --> 00:02:47.950
+OK, let&#x27;s talk about the origin of this-- the timescale of a neuron.
+
+00:02:47.950 --> 00:02:53.117
+So the tau of a neuron-- of most neurons is about 100 milliseconds to-- sorry, 10
+
+00:02:53.117 --> 00:02:56.690
+milliseconds to 100 milliseconds, kind of in that range.
+
+00:02:56.690 --> 00:03:01.430
+And it comes from the values of resistance and capacitance of a neuron.
+
+00:03:01.430 --> 00:03:11.210
+So a resistor-- the resistance of a neuron-- range of 100 million ohms, OK?
+
+00:03:11.210 --> 00:03:19.080
+And the capacitance is about 10 to the minus 10 ohms or about 100 picofarads.
+
+00:03:19.080 --> 00:03:24.220
+And you multiply those two things together and you get a time constant
+
+00:03:24.220 --> 00:03:26.350
+of about 10 milliseconds, OK?
+
+00:03:26.350 --> 00:03:33.900
+So what that means is if you inject current into a neuron, it takes about 10 to 100
+
+00:03:33.900 --> 00:03:39.450
+milliseconds for it to fully respond to that step of current.
+
+00:03:39.802 --> 00:03:46.802
+So we&#x27;re going to develop a model or look at a model now called, not surprisingly,
+
+00:03:46.802 --> 00:03:51.412
+&quot;integrate and fire,&quot; that captures exactly that idea.
+
+00:03:51.412 --> 00:03:56.233
+That a neuron spends most of its time integrating its inputs, making a decision
+
+00:03:56.233 --> 00:04:00.382
+about when to spike, and then spiking, and then starting over again.
+
+00:04:03.592 --> 00:04:10.321
+So the other crucial piece of this is that for most types of neurons the spikes are
+
+00:04:10.321 --> 00:04:11.942
+really all the same.
+
+00:04:11.942 --> 00:04:18.382
+The details of the spike wave form don&#x27;t carry extra information beyond the fact
+
+00:04:18.382 --> 00:04:20.072
+that there&#x27;s a spike.
+
+00:04:20.072 --> 00:04:27.021
+We&#x27;re going to treat our spikes as delta functions, just discrete events at a single
+
+00:04:27.021 --> 00:04:33.639
+time, and the spikes are going to occur when the voltage in the neuron reaches a
+
+00:04:33.639 --> 00:04:38.602
+particular membrane potential, called the &quot;spike threshold.&quot;
+
+00:04:38.602 --> 00:04:42.732
+Now, that&#x27;s a reasonable approximation for many neurons.
+
+00:04:42.732 --> 00:04:48.331
+It&#x27;s not absolutely the case, but many neurons spike when the neuron reaches a
+
+00:04:48.331 --> 00:04:50.412
+particular voltage threshold.
+
+00:04:51.127 --> 00:04:56.422
+So now let&#x27;s look at the case where our output neuron has not just one input but
+
+00:04:56.422 --> 00:04:59.797
+actually many inputs from a bunch of input neurons.
+
+00:04:59.797 --> 00:05:07.687
+So here we have what we call an input layer, a layer of neurons in the input layer.
+
+00:05:07.687 --> 00:05:13.267
+Each one of those neurons has a firing rate-- u1, u2, u3, u4, u5.
+
+00:05:17.407 --> 00:05:21.067
+Each of those neurons sends a synapse onto our output neuron.
+
+00:05:21.067 --> 00:05:24.497
+Each one of those synapses has a synaptic weight.
+
+00:05:24.497 --> 00:05:26.977
+This weight is w1.
+
+00:05:26.977 --> 00:05:29.797
+And that&#x27;s w2, w3, w4, and w5.
+
+00:05:32.717 --> 00:05:39.893
+Now you can see that the total input, the total current, to this output neuron is
+
+00:05:39.893 --> 00:05:45.917
+just going to be a sum of the inputs from each of the input neurons.
+
+00:05:45.917 --> 00:05:50.397
+The total input is just a sum of the inputs from each of the input neuron.
+
+00:05:50.397 --> 00:06:00.033
+So the synaptic current-- total synaptic current into this neuron is w1 times u1,
+
+00:06:00.033 --> 00:06:06.457
+plus w2 times u2, plus w3 times u3, plus all the rest.
+
+00:06:06.457 --> 00:06:17.699
+So the response of our linear neuron, the firing rate of our linear neuron, is just
+
+00:06:17.699 --> 00:06:21.897
+a sum over all of those inputs.
+
+00:06:21.897 --> 00:06:27.435
+So again, in this case, we&#x27;re going to say that the total input current to this
+
+00:06:27.435 --> 00:06:29.397
+neuron is the sum over this.
+
+00:06:29.397 --> 00:06:35.282
+But then because this is a linear neuron, the firing rate is just
+
+00:06:35.282 --> 00:06:37.817
+equal to that current input.
+
+00:06:37.817 --> 00:06:38.697
+Does that make sense?
+
+00:06:42.017 --> 00:06:47.874
+So you can see that this description of the firing rate of the output neuron is a
+
+00:06:47.874 --> 00:06:50.477
+sum over all of those contributions.

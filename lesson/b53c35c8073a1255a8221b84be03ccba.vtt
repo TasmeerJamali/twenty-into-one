@@ -1,0 +1,274 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.313
+So the great thing about object-oriented programming is that it allows us to add
+
+00:00:03.313 --> 00:00:05.351
+layers of abstraction to our code, all right?
+
+00:00:05.351 --> 00:00:09.477
+So we don&#x27;t need to know how very, very low-level things are implemented
+
+00:00:09.477 --> 00:00:10.681
+in order to use them.
+
+00:00:10.681 --> 00:00:17.210
+And we can build up our code to be more and more complex as we
+
+00:00:17.210 --> 00:00:21.001
+use up these different abstractions.
+
+00:00:21.001 --> 00:00:25.745
+So consider every one of these things on this slide as being a
+
+00:00:25.745 --> 00:00:27.811
+separate object, all right?
+
+00:00:27.811 --> 00:00:32.851
+Every one of these things can be considered to be an animal, OK?
+
+00:00:36.551 --> 00:00:40.339
+According to our implementation of an animal, the one thing that an animal
+
+00:00:40.339 --> 00:00:41.261
+has is an age, OK?
+
+00:00:41.261 --> 00:00:43.031
+And that&#x27;s probably true, right?
+
+00:00:43.031 --> 00:00:45.721
+Every one of these things has an age.
+
+00:00:45.721 --> 00:00:50.441
+But now I want to build up on this and create separate groups, right?
+
+00:00:50.441 --> 00:00:55.016
+And each one of these separate groups that I create on top of Animal is going to
+
+00:00:55.016 --> 00:00:56.961
+have its own functionality, right?
+
+00:00:56.961 --> 00:01:01.421
+They&#x27;re going to be a little bit more specific, a little more specialized.
+
+00:01:01.421 --> 00:01:07.221
+So I can create these three groups now, a cat, a rabbit, and a person group.
+
+00:01:07.221 --> 00:01:10.371
+And for example-- so they&#x27;re all animals, right?
+
+00:01:10.371 --> 00:01:12.611
+They all have an age.
+
+00:01:12.611 --> 00:01:18.404
+But for example, maybe a person&#x27;s going to have a list of friends whereas a cat and
+
+00:01:18.404 --> 00:01:19.521
+a rabbit do not.
+
+00:01:19.521 --> 00:01:25.465
+Maybe a cat has a data attribute for the number of lives they have left, right,
+
+00:01:25.465 --> 00:01:28.551
+whereas a person and a rabbit do not, OK?
+
+00:01:28.551 --> 00:01:34.556
+So you can think of adding these more specialized-- adding functionality to each one
+
+00:01:34.556 --> 00:01:36.201
+of these subgroups, OK?
+
+00:01:36.201 --> 00:01:39.941
+So they&#x27;re going to be more and more specialized, but all of them retaining the fact
+
+00:01:39.941 --> 00:01:40.921
+that they are animals.
+
+00:01:40.921 --> 00:01:45.021
+So they all have an age, for example.
+
+00:01:45.021 --> 00:01:52.018
+So on top of these, we can add another layer and say that a student is a person and
+
+00:01:52.018 --> 00:01:53.451
+is an animal, OK?
+
+00:01:53.451 --> 00:01:58.610
+But in addition to having an age and maybe also having a list of friends, a student
+
+00:01:58.610 --> 00:02:02.402
+might also have a major or-- they&#x27;re pretty, so maybe-- their
+
+00:02:02.402 --> 00:02:04.081
+favorite subject in school.
+
+00:02:04.878 --> 00:02:11.894
+So we can sort of abstract the previous slide into this one and say that we have
+
+00:02:11.894 --> 00:02:15.138
+parent classes and child classes, OK?
+
+00:02:15.138 --> 00:02:17.458
+The Animal class is like our parent class.
+
+00:02:17.458 --> 00:02:18.788
+It&#x27;s the highest-level class.
+
+00:02:23.048 --> 00:02:28.948
+Inheriting from the Animal class, we have these child classes or subclasses, OK?
+
+00:02:28.948 --> 00:02:31.248
+Whatever an animal can do, a person can do.
+
+00:02:31.248 --> 00:02:32.918
+Whatever an animal can do, a cat can do.
+
+00:02:32.918 --> 00:02:38.624
+And whatever an animal can do, a rabbit can do, OK-- that is, have an age and maybe
+
+00:02:38.624 --> 00:02:41.098
+some really basic functionality, OK?
+
+00:02:41.098 --> 00:02:44.740
+But between person, cat, and rabbit, they&#x27;re going to be varying wildly as to the
+
+00:02:44.740 --> 00:02:46.538
+kinds of things that they can do, right?
+
+00:02:46.538 --> 00:02:49.638
+But they can all do whatever Animal can do.
+
+00:02:49.638 --> 00:02:54.925
+So child classes inherit all of the data attributes and all of the methods, or
+
+00:02:54.925 --> 00:02:58.178
+behaviors, that their parent&#x27;s classes have, OK?
+
+00:02:58.178 --> 00:03:00.368
+But child classes can add more information.
+
+00:03:00.368 --> 00:03:03.431
+Like for example, a person can have a list of friends whereas a
+
+00:03:03.431 --> 00:03:04.598
+general animal will not.
+
+00:03:08.358 --> 00:03:09.708
+It can add more behavior.
+
+00:03:09.708 --> 00:03:15.388
+Like, maybe a cat can climb trees whereas people and rabbits cannot.
+
+00:03:15.388 --> 00:03:17.558
+Or you can also override behavior.
+
+00:03:17.558 --> 00:03:20.998
+So in the previous one, we had animal, person, student.
+
+00:03:20.998 --> 00:03:24.988
+So maybe we have, an animal doesn&#x27;t speak at all, but a person can speak.
+
+00:03:24.988 --> 00:03:27.988
+So that&#x27;s added functionality to the person.
+
+00:03:27.988 --> 00:03:29.908
+And maybe a person can only say hello.
+
+00:03:29.908 --> 00:03:34.911
+But then, when we talk to a student, we can override the fact-- override the speak()
+
+00:03:34.911 --> 00:03:39.795
+method of a person and say that a student can say, you know, I have homework, or I
+
+00:03:39.795 --> 00:03:42.118
+need sleep, or something like that, OK?
+
+00:03:42.118 --> 00:03:45.109
+So we have the same speak() method for both person and student,
+
+00:03:45.109 --> 00:03:46.438
+because they can both speak.
+
+00:03:46.438 --> 00:03:49.788
+But student will override the fact that they say hello with something else.
+
+00:03:50.333 --> 00:03:51.854
+I can say class Student.
+
+00:03:51.854 --> 00:03:57.525
+But before the colon, I can go in and say in parentheses, a student inherits from,
+
+00:03:57.525 --> 00:04:01.951
+or is a subclass of wizard, which, conversely, is the superclass
+
+00:04:01.951 --> 00:04:03.404
+of the student class.
+
+00:04:03.404 --> 00:04:08.323
+So this just means that, when I define a student class, go ahead and inherit all of
+
+00:04:08.323 --> 00:04:10.694
+the characteristics of a wizard as well.
+
+00:04:10.694 --> 00:04:13.614
+And I&#x27;m going to do the same thing for Professor.
+
+00:04:13.614 --> 00:04:18.596
+So (Wizard) after the class name Professor, and that&#x27;s going to give me access to
+
+00:04:18.596 --> 00:04:20.564
+some of that same functionality.
+
+00:04:20.564 --> 00:04:24.780
+But because my student class and my professor class still have their same init
+
+00:04:24.780 --> 00:04:28.024
+methods, those are the methods that are going to get called.
+
+00:04:28.024 --> 00:04:32.735
+Whenever I create a student in code or I create a professor in code, I need to
+
+00:04:32.735 --> 00:04:37.446
+somehow explicitly say that I also want to use the functionality in the Wizard
+
+00:04:37.446 --> 00:04:38.654
+class&#x27;s init method.
+
+00:04:38.654 --> 00:04:41.654
+And the way to do this in Python is as follows.
+
+00:04:41.654 --> 00:04:46.810
+Let me go into my init method for Student, and let me call super, with no arguments,
+
+00:04:46.810 --> 00:04:50.064
+which is a reference to the superclass of this class.
+
+00:04:50.064 --> 00:04:54.524
+So if this class is Student, the superclass-- that is, the parent class-- is Wizard.
+
+00:04:54.524 --> 00:05:00.614
+So super() will have the effect of accessing the superclass.
+
+00:05:00.614 --> 00:05:06.154
+And then I&#x27;m going to go ahead and explicitly call its init method, and I&#x27;m going to
+
+00:05:06.154 --> 00:05:11.694
+pass to the Wizard&#x27;s init method the name that the student&#x27;s init method was passed.
+
+00:05:11.694 --> 00:05:14.734
+And I&#x27;m going to go ahead and do the same down here in Wizard.
+
+00:05:14.734 --> 00:05:16.404
+This is one line of copy, paste.
+
+00:05:16.404 --> 00:05:20.536
+But I think I&#x27;m OK with it here because it&#x27;s still allowing me to do all of the name
+
+00:05:20.536 --> 00:05:23.734
+assignment and the error checking up in the Wizard class instead.
+
+00:05:23.734 --> 00:05:28.014
+I think we&#x27;re OK now by just calling super.init for both
+
+00:05:28.014 --> 00:05:30.154
+student and Professor alike.

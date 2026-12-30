@@ -1,0 +1,364 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.960
+This is an example of what you might call a search problem.
+
+00:00:02.960 --> 00:00:07.940
+The 15 puzzle begins in an initially mixed up state and we need some way of finding
+
+00:00:07.940 --> 00:00:11.780
+moves to make in order to return the puzzle to its solved state.
+
+00:00:11.780 --> 00:00:14.450
+But there are similar problems that you can frame in other ways.
+
+00:00:14.450 --> 00:00:17.540
+Trying to find your way through a maze, for example, is another example
+
+00:00:17.540 --> 00:00:18.410
+of a search problem.
+
+00:00:18.410 --> 00:00:22.548
+You begin in one place, you have some goal of where you&#x27;re trying to get to, and you
+
+00:00:22.548 --> 00:00:26.439
+need to figure out the correct sequence of actions that will take you from that
+
+00:00:26.439 --> 00:00:27.720
+initial state to the goal.
+
+00:00:27.720 --> 00:00:31.512
+And while this is a little bit abstract, anytime we talk about maze solving in this
+
+00:00:31.512 --> 00:00:34.207
+class, you can translate it to something a little more real
+
+00:00:34.207 --> 00:00:36.080
+world, something like driving directions.
+
+00:00:36.080 --> 00:00:39.996
+If you ever wonder how Google Maps is able to figure out what is the best way for
+
+00:00:39.996 --> 00:00:43.960
+you to get from point A to point B and what turns to make, at what time, depending
+
+00:00:43.960 --> 00:00:45.120
+on traffic, for example.
+
+00:00:45.120 --> 00:00:47.510
+It&#x27;s often some sort of search algorithm.
+
+00:00:47.510 --> 00:00:52.283
+You have an AI that is trying to get from an initial position to some sort of goal
+
+00:00:52.283 --> 00:00:54.320
+by taking some sequence of actions.
+
+00:00:54.393 --> 00:00:58.517
+But it turns out it&#x27;s actually quite important how we decide to structure our
+
+00:00:58.517 --> 00:01:01.463
+frontier, how we add them, and how we remove our nodes.
+
+00:01:01.463 --> 00:01:02.993
+The frontier is a data structure.
+
+00:01:02.993 --> 00:01:06.373
+And we need to make a choice about in what order are we going
+
+00:01:06.373 --> 00:01:07.703
+to be removing elements?
+
+00:01:07.703 --> 00:01:11.618
+And one of the simplest data structures for adding and removing elements is
+
+00:01:11.618 --> 00:01:12.923
+something called a stack.
+
+00:01:12.923 --> 00:01:17.583
+And a stack is a data structure that is a last in, first out data type.
+
+00:01:17.583 --> 00:01:22.580
+Which means the last thing that I add to the frontier is going to be the first thing
+
+00:01:22.580 --> 00:01:24.483
+that I remove from the frontier.
+
+00:01:24.483 --> 00:01:29.154
+So the most recent thing to go into the stack, or the frontier in this case, is
+
+00:01:29.154 --> 00:01:31.283
+going to be the node that I explore.
+
+00:01:31.283 --> 00:01:36.386
+So let&#x27;s see what happens if I apply this stack based approach to something like
+
+00:01:36.386 --> 00:01:39.257
+this problem, finding a path from A to E.
+
+00:01:39.257 --> 00:01:40.533
+What&#x27;s going to happen?
+
+00:01:40.533 --> 00:01:41.873
+Well, again we&#x27;ll start with A.
+
+00:01:41.873 --> 00:01:42.963
+And we&#x27;ll say, all right.
+
+00:01:42.963 --> 00:01:44.573
+Let&#x27;s go ahead and look at A first.
+
+00:01:44.573 --> 00:01:48.593
+And then, notice this time, we&#x27;ve added A to the explored set.
+
+00:01:48.593 --> 00:01:52.943
+A is something we&#x27;ve now explored, we have this data structure that&#x27;s keeping track.
+
+00:01:52.943 --> 00:01:55.481
+We then say from A we can get to B.
+
+00:01:55.481 --> 00:01:56.243
+And all right.
+
+00:01:56.243 --> 00:01:57.663
+From B what can we do?
+
+00:01:57.663 --> 00:02:01.390
+Well from B, we can explore B and get to both C and D.
+
+00:02:01.390 --> 00:02:03.254
+So we added C and then D.
+
+00:02:03.254 --> 00:02:03.520
+So
+
+00:02:03.520 --> 00:02:08.178
+now when we explore a node, we&#x27;re going to treat the frontier as a
+
+00:02:08.178 --> 00:02:10.013
+stack, last in, first out.
+
+00:02:10.013 --> 00:02:14.113
+D was the last one to come in so we&#x27;ll go ahead and explore that next.
+
+00:02:14.113 --> 00:02:16.073
+And say, all right, where can we get to from D?
+
+00:02:16.073 --> 00:02:17.387
+Well we can get to F.
+
+00:02:17.387 --> 00:02:18.263
+And so, all right.
+
+00:02:18.263 --> 00:02:20.843
+We&#x27;ll put F into the frontier.
+
+00:02:20.843 --> 00:02:24.783
+And now because the frontier is a stack, F is the most recent thing
+
+00:02:24.783 --> 00:02:26.253
+that&#x27;s gone in the stack.
+
+00:02:26.253 --> 00:02:27.623
+So F is what we&#x27;ll explore next.
+
+00:02:27.623 --> 00:02:29.583
+We&#x27;ll explore F and say, all right.
+
+00:02:29.583 --> 00:02:31.223
+Where can we get you from F?
+
+00:02:31.223 --> 00:02:34.593
+Well, we can&#x27;t get anywhere so nothing gets added to the frontier.
+
+00:02:34.593 --> 00:02:37.493
+So now what was the new most recent thing added to the frontier?
+
+00:02:37.493 --> 00:02:40.103
+Well it&#x27;s not C, the only thing left in the frontier.
+
+00:02:40.103 --> 00:02:43.518
+We&#x27;ll explore that from which we can say, all right, from C we can get to E.
+
+00:02:43.518 --> 00:02:43.919
+So E
+
+00:02:43.919 --> 00:02:45.003
+goes into the frontier.
+
+00:02:45.003 --> 00:02:46.133
+And then we say, all right.
+
+00:02:46.133 --> 00:02:48.843
+Let&#x27;s look at E and E is now the solution.
+
+00:02:48.843 --> 00:02:50.915
+And now we&#x27;ve solved the problem.
+
+00:02:50.930 --> 00:02:54.913
+It turns out that there is another algorithm called breadth first search, which
+
+00:02:54.913 --> 00:02:58.190
+behaves very similarly to depth first search with one difference.
+
+00:02:58.190 --> 00:03:02.762
+Instead of always exploring the deepest node in the search tree the way the depth
+
+00:03:02.762 --> 00:03:07.334
+first search does, breadth first search is always going to explore the shallowest
+
+00:03:07.334 --> 00:03:08.520
+node in the frontier.
+
+00:03:08.520 --> 00:03:09.510
+So what does that mean?
+
+00:03:09.510 --> 00:03:14.576
+Well, it means that instead of using a stack, which depth first search, or DFS, used
+
+00:03:14.576 --> 00:03:19.522
+where the most recent item added to the frontier is the one we&#x27;ll explore next, in
+
+00:03:19.522 --> 00:03:24.528
+breadth first search, or BFS, will instead use a queue where a queue is a first in,
+
+00:03:24.528 --> 00:03:29.534
+first out data type, where the very first thing we add to the frontier is the first
+
+00:03:29.534 --> 00:03:30.620
+one we&#x27;ll explore.
+
+00:03:30.620 --> 00:03:35.863
+And they effectively form a line or a queue, where the earlier you arrive in the
+
+00:03:35.863 --> 00:03:38.420
+frontier, the earlier you get explored.
+
+00:03:38.420 --> 00:03:43.100
+So what would that mean for the same exact problem finding a path from A to E?
+
+00:03:43.100 --> 00:03:45.350
+Well we start with A, same as before.
+
+00:03:45.350 --> 00:03:48.560
+Then we&#x27;ll go ahead and have explored A, and say, where can we get to from A?
+
+00:03:48.560 --> 00:03:50.501
+Well, from A we can get to B.
+
+00:03:50.501 --> 00:03:51.230
+Same as before.
+
+00:03:51.230 --> 00:03:52.490
+From B, same as before.
+
+00:03:52.490 --> 00:03:56.220
+We can get to C and D so C and D get added to the frontier.
+
+00:03:56.220 --> 00:04:01.820
+This time, though, we added C to the frontier before D so we&#x27;ll explore C first.
+
+00:04:01.820 --> 00:04:03.500
+So C gets explored.
+
+00:04:03.500 --> 00:04:05.170
+And from C, where can we get to?
+
+00:04:05.170 --> 00:04:06.864
+Well, we can get to E.
+
+00:04:06.864 --> 00:04:08.840
+So E gets added to the frontier.
+
+00:04:08.840 --> 00:04:13.440
+But because D was explored before E, we&#x27;ll look at D next.
+
+00:04:13.440 --> 00:04:15.740
+So we&#x27;ll explore D and say, where can we get to from D?
+
+00:04:15.740 --> 00:04:16.997
+We can get to F.
+
+00:04:16.997 --> 00:04:19.010
+And only then will we say, all right.
+
+00:04:19.010 --> 00:04:20.629
+Now we can get to E.
+
+00:04:20.629 --> 00:04:23.869
+And so what breadth first search, or BFS, did is we started
+
+00:04:23.869 --> 00:04:28.021
+here, we looked at both C and D, and then we looked at E.
+
+00:04:28.021 --> 00:04:28.910
+Effectively we&#x27;re looking
+
+00:04:28.910 --> 00:04:33.770
+at things one away from the initial state, then two away from the initial state.
+
+00:04:33.770 --> 00:04:37.650
+And only then, things that are three away from the initial state.
+
+00:04:37.650 --> 00:04:42.503
+Unlike depth first search, which just went as deep as possible into the search tree
+
+00:04:42.503 --> 00:04:45.750
+until it hit a dead end and then, ultimately, had to back up.
+
+00:04:45.750 --> 00:04:50.341
+Uninformed search algorithms are algorithms like DFS and BFS, the two algorithms
+
+00:04:50.341 --> 00:04:54.954
+that we just looked at, which are search strategies that don&#x27;t use any problem
+
+00:04:54.954 --> 00:04:57.970
+specific knowledge to be able to solve the problem.
+
+00:04:57.970 --> 00:05:02.978
+DFS and BFS didn&#x27;t really care about the structure of the maze or anything about the
+
+00:05:02.978 --> 00:05:05.900
+way that a maze is in order to solve the problem.
+
+00:05:05.900 --> 00:05:09.250
+They just look at the actions available and choose from those actions, and it
+
+00:05:09.250 --> 00:05:11.860
+doesn&#x27;t matter whether if it&#x27;s a maze or some other problem.
+
+00:05:11.860 --> 00:05:16.684
+The solution, or the way that it tries to solve the problem, is really fundamentally
+
+00:05:16.684 --> 00:05:17.890
+going to be the same.
+
+00:05:17.890 --> 00:05:21.940
+What we&#x27;re going to take a look at now is an improvement upon uninformed search.
+
+00:05:21.940 --> 00:05:24.400
+We&#x27;re going to take a look at informed search.
+
+00:05:24.400 --> 00:05:29.590
+Informed search are going to be search strategies that use knowledge specific to the
+
+00:05:29.590 --> 00:05:32.370
+problem to be able to better find a solution.
+
+00:05:32.370 --> 00:05:37.776
+And in the case of a maze, this problem specific knowledge is something like, if I&#x27;m
+
+00:05:37.776 --> 00:05:43.181
+going to square that is geographically closer to the goal, that is better than being
+
+00:05:43.181 --> 00:05:46.270
+in a square that is geographically further away.
+
+00:05:46.270 --> 00:05:51.328
+And this is something we can only know by thinking about this problem and reasoning
+
+00:05:51.328 --> 00:05:55.106
+about what knowledge might be helpful for our AI agent to know
+
+00:05:55.106 --> 00:05:56.458
+a little something about.

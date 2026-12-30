@@ -1,0 +1,223 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.059
+If we&#x27;re only using a relatively small key of 1 or 13 or 14 or 15, they could, if
+
+00:00:05.059 --> 00:00:08.739
+they really cared, just brute force their way through it.
+
+00:00:08.739 --> 00:00:12.647
+And this is actually a technical term, much like in yesteryear, using a battering
+
+00:00:12.647 --> 00:00:15.589
+ram to brute force your way into a castle door, for instance.
+
+00:00:15.589 --> 00:00:21.459
+Brute force digitally means try 1, try 2, try 3, try 4-- try all possible keys.
+
+00:00:21.459 --> 00:00:25.909
+And eventually, the plaintext is going to pop back out if you have enough time.
+
+00:00:25.958 --> 00:00:30.071
+But what I really want to do intuitively is try all possible digits for the first
+
+00:00:30.071 --> 00:00:33.612
+value, try all possible digits for the second, then for the third,
+
+00:00:33.612 --> 00:00:34.685
+then for the fourth.
+
+00:00:34.685 --> 00:00:37.515
+So one way of doing this might be as follows.
+
+00:00:37.515 --> 00:00:41.553
+I&#x27;m going to use a keyword in Python called for, which just means do something for
+
+00:00:41.553 --> 00:00:42.785
+as long as I want you to.
+
+00:00:42.785 --> 00:00:46.409
+And then I&#x27;m going to give myself a variable, like in math, just so I can use
+
+00:00:46.409 --> 00:00:48.245
+something to keep track of each number.
+
+00:00:48.245 --> 00:00:51.185
+And I&#x27;m going to use a default value of i for integer.
+
+00:00:51.185 --> 00:00:56.378
+And then I&#x27;m going to go ahead and say that for each value i in those 10 digits, I
+
+00:00:56.378 --> 00:00:58.785
+want to go ahead and do the following.
+
+00:00:58.785 --> 00:01:03.848
+Well, for each of those i digits, for the first value, I want to do for
+
+00:01:03.848 --> 00:01:05.275
+j in digits as well.
+
+00:01:05.275 --> 00:01:10.904
+And then for each value for my third placeholder, I might do something like
+
+00:01:10.904 --> 00:01:12.105
+for k in digits.
+
+00:01:12.105 --> 00:01:15.025
+And then lastly, I might do for l in digits.
+
+00:01:15.025 --> 00:01:16.905
+So this is admittedly not the best design.
+
+00:01:16.905 --> 00:01:20.674
+And those of you who&#x27;ve programmed before are probably cringing that I have this
+
+00:01:20.674 --> 00:01:22.465
+indentation, indentation, indentation.
+
+00:01:22.465 --> 00:01:26.173
+But it&#x27;s a simple way of demonstrating, especially for those unfamiliar with
+
+00:01:26.173 --> 00:01:30.028
+programming, how we can try all possible first digits, all possible second, all
+
+00:01:30.028 --> 00:01:31.785
+possible third, all possible fourth.
+
+00:01:31.785 --> 00:01:38.395
+And all I&#x27;m going to do, bury inside of this code now is print out the value of i,
+
+00:01:38.395 --> 00:01:45.005
+j, k, and l so that iteratively, we should see on the screen 0000 and then all the
+
+00:01:45.005 --> 00:01:46.215
+way up to 9999.
+
+00:01:46.215 --> 00:01:51.372
+So if you assume that I&#x27;ve connected my phone to this laptop, ideally, then, we&#x27;ll
+
+00:01:51.372 --> 00:01:55.585
+have an estimation of how long it might take until we actually have
+
+00:01:55.585 --> 00:01:57.095
+cracked into the device.
+
+00:01:57.095 --> 00:01:58.715
+So let&#x27;s go ahead and do this.
+
+00:01:58.715 --> 00:02:02.615
+I&#x27;m going to open up a separate window on my screen here called a terminal window.
+
+00:02:02.615 --> 00:02:06.395
+And I&#x27;m going to go ahead and run Python of crack.py.
+
+00:02:06.395 --> 00:02:11.073
+So in just a moment we&#x27;re going to see is it going to take a few minutes, a few
+
+00:02:11.073 --> 00:02:13.975
+milliseconds, a day, four hours, or-- here we go.
+
+00:02:13.975 --> 00:02:18.985
+1, 2, 3, go.
+
+00:02:18.985 --> 00:02:23.645
+So those of you who estimated just a few milliseconds were spot on.
+
+00:02:23.905 --> 00:02:25.335
+Now, what do we mean by this?
+
+00:02:25.335 --> 00:02:29.177
+Well, odds are this is something you yourselves might have experienced if, for
+
+00:02:29.177 --> 00:02:32.725
+instance, you forgot your password or you kept typing it slightly wrong.
+
+00:02:32.725 --> 00:02:36.835
+Maybe your phone screen was wet so it wasn&#x27;t registering your fingertips properly.
+
+00:02:36.835 --> 00:02:39.595
+It turns out you can lock yourself out of your own phone.
+
+00:02:39.595 --> 00:02:42.445
+And you might have, in fact, seen something like this on iPhone.
+
+00:02:42.445 --> 00:02:47.634
+Android has a similar screen, if, for instance, you type in the wrong passcode 10
+
+00:02:47.634 --> 00:02:48.595
+times in a row.
+
+00:02:48.595 --> 00:02:53.689
+The presumption, by Apple and Google and others, is that if after 10 times you still
+
+00:02:53.689 --> 00:02:58.602
+haven&#x27;t inputted your password correctly, it&#x27;s probably a higher probability that
+
+00:02:58.602 --> 00:03:03.636
+you are not David, that you are not you, but rather it&#x27;s someone else who has taken
+
+00:03:03.636 --> 00:03:07.275
+your phone, stolen your phone, and is trying to get into it.
+
+00:03:07.275 --> 00:03:09.205
+Now that&#x27;s not always the case.
+
+00:03:09.205 --> 00:03:12.285
+You can imagine situations where you just were being absent minded.
+
+00:03:12.285 --> 00:03:13.425
+You were half asleep.
+
+00:03:13.425 --> 00:03:16.855
+Maybe you weren&#x27;t really focusing on it, and you locked yourself out.
+
+00:03:16.855 --> 00:03:21.075
+And so there, too is, again, a trade off between usability and security.
+
+00:03:21.075 --> 00:03:25.594
+But the higher probability event after 10 wrong attempts probably tends to be that
+
+00:03:25.594 --> 00:03:28.185
+it&#x27;s an adversary trying to get in and not you.
+
+00:03:28.185 --> 00:03:30.135
+But what&#x27;s the point of this?
+
+00:03:30.135 --> 00:03:35.362
+Beyond annoying the adversary and maybe more significantly, really annoying you when
+
+00:03:35.362 --> 00:03:40.465
+it happens by accident, what this effectively does is it slows the adversary down.
+
+00:03:40.465 --> 00:03:44.235
+In other words, it increases the cost of this attack to the adversary.
+
+00:03:44.235 --> 00:03:44.775
+Why?
+
+00:03:44.775 --> 00:03:49.914
+Well, we saw a moment ago that a smart adversary who knows a little bit of Python
+
+00:03:49.914 --> 00:03:54.229
+code and steals your phone can try 10,000 possible passwords in just
+
+00:03:54.229 --> 00:03:55.435
+less than a second.
+
+00:03:55.435 --> 00:04:00.839
+However, if you now slow them down by having this feature on your iPhone or Android
+
+00:04:00.839 --> 00:04:06.244
+device that pumps the brakes, so to speak, that lets the adversary try no more than
+
+00:04:06.244 --> 00:04:09.565
+10 at a time, that&#x27;s significantly slows them down.
+
+00:04:09.565 --> 00:04:14.866
+Now they might have to spend at least 10 seconds, 20 seconds, an hour, a day, or
+
+00:04:14.866 --> 00:04:20.234
+longer, especially since what Android and iPhone also do is they tend to increase
+
+00:04:20.234 --> 00:04:21.295
+this time limit.

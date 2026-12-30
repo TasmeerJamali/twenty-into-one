@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.305
+But the way I think of it is, it&#x27;s the number guessing game, right?
+
+00:00:05.305 --> 00:00:09.525
+So I say to you, I&#x27;m thinking of a number between 0 and 100.
+
+00:00:09.525 --> 00:00:11.455
+Or in this case, maxVal.
+
+00:00:11.455 --> 00:00:15.675
+And your job is to guess, as quickly as possible, what number I&#x27;m thinking of.
+
+00:00:15.675 --> 00:00:20.675
+The only thing I can tell you is that you give me a guess and I&#x27;ll tell you if it&#x27;s
+
+00:00:20.675 --> 00:00:23.085
+higher or lower, or if it is the answer.
+
+00:00:23.085 --> 00:00:30.335
+So if I&#x27;m thinking of a number between 0 and 100, what&#x27;s the strategy?
+
+00:00:31.405 --> 00:00:32.315
+Binary search.
+
+00:00:32.315 --> 00:00:33.465
+Binary search, yeah.
+
+00:00:33.465 --> 00:00:34.505
+Binary search, right?
+
+00:00:34.505 --> 00:00:36.935
+So you&#x27;re going to start in the middle.
+
+00:00:36.935 --> 00:00:41.767
+You&#x27;re going to start at 50, and you&#x27;re going to say-- and I&#x27;m going to say, well,
+
+00:00:41.767 --> 00:00:44.125
+no, the number I&#x27;m thinking of is lower.
+
+00:00:44.125 --> 00:00:48.345
+So now you&#x27;re going to guess between 0 and 50, 25.
+
+00:00:48.345 --> 00:00:50.190
+And I&#x27;m going to say it&#x27;s higher.
+
+00:00:50.208 --> 00:00:55.768
+So notice, in bisection search, what I did was I eliminated half the search space
+
+00:00:55.768 --> 00:00:56.977
+with every guess.
+
+00:00:56.977 --> 00:01:01.086
+I said, well, she said it&#x27;s higher or lower, so I definitely cannot be in the other
+
+00:01:01.086 --> 00:01:02.077
+search space, right?
+
+00:01:02.077 --> 00:01:08.241
+If I was doing approximate solution or, in this case, guess and check, I would be
+
+00:01:08.241 --> 00:01:12.427
+asking Sophie, is your number 0, 1, 2, 3, 4, and so on?
+
+00:01:12.427 --> 00:01:19.737
+So with guess and check, it would have taken me 76 guesses to get to the number,
+
+00:01:19.737 --> 00:01:26.317
+whereas, with this bisection search, that I just did, it only took me 6.
+
+00:01:26.317 --> 00:01:27.357
+Isn&#x27;t that cool?
+
+00:01:27.357 --> 00:01:33.444
+So that means that the larger the space actually is, that I need to search, the
+
+00:01:33.444 --> 00:01:38.607
+better it is to use bisection search, this bisection search method.
+
+00:01:41.177 --> 00:01:43.527
+So that&#x27;s basically what I&#x27;m illustrating here.
+
+00:01:43.527 --> 00:01:46.697
+So we have our original search space.
+
+00:01:46.697 --> 00:01:50.297
+We&#x27;re going to choose a guess halfway, eliminate half of the guesses.
+
+00:01:50.297 --> 00:01:56.089
+Then we&#x27;re going look in the remaining interval, eliminate half the guesses, and so
+
+00:01:56.089 --> 00:01:56.875
+on and so on.
+
+00:01:57.005 --> 00:02:04.595
+So notice the search space originally being N, we&#x27;re halving it with each guess.
+
+00:02:04.595 --> 00:02:08.385
+So the first guess divides it by 2, the second guess divides it by 4, and so on.
+
+00:02:08.385 --> 00:02:14.230
+So by the time we get to the k-th guess, N/2k, the k-th guess, let&#x27;s say that&#x27;s the
+
+00:02:14.230 --> 00:02:16.625
+actual answer we&#x27;re interested in.
+
+00:02:16.625 --> 00:02:19.485
+There&#x27;s only one value in that little interval.
+
+00:02:19.485 --> 00:02:21.755
+And that&#x27;s the answer we want.
+
+00:02:21.755 --> 00:02:24.575
+So 2 to the k is equal to N.
+
+00:02:24.575 --> 00:02:32.195
+And then how many guesses did we make? k is equal to log base 2 of N.
+
+00:02:32.195 --> 00:02:37.235
+So when we are playing the guessing game of 100, my end was 100.
+
+00:02:37.235 --> 00:02:42.255
+Log base 2 of 100 is 6.-something, I think.
+
+00:02:42.255 --> 00:02:48.053
+So in fact, I could have said, if I don&#x27;t guess it within seven guesses, you would
+
+00:02:48.053 --> 00:02:49.255
+have won as well.
+
+00:02:49.255 --> 00:02:51.375
+So that&#x27;s why the game was rigged.
+
+00:02:51.375 --> 00:02:57.134
+So the guess, notice, it converges on the order of log base N instead of just
+
+00:02:57.134 --> 00:02:58.855
+linearly in terms of N.
+
+00:02:58.855 --> 00:03:00.250
+So that&#x27;s why it&#x27;s so powerful.

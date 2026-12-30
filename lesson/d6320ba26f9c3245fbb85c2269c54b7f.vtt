@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.174 --> 00:00:05.012
+Now, for this question, I can use my very first SQL keyword, which
+
+00:00:05.012 --> 00:00:06.624
+will be called SELECT.
+
+00:00:06.624 --> 00:00:12.894
+So SELECT is a way for me to select some rows in a table inside of my database.
+
+00:00:12.894 --> 00:00:17.702
+Using SELECT, I can get back certain rows or, in this case, perhaps all of them just
+
+00:00:17.702 --> 00:00:19.534
+to get a taste of what&#x27;s inside.
+
+00:00:19.534 --> 00:00:24.439
+So let&#x27;s try using SELECT on this database to understand what rows we
+
+00:00:24.439 --> 00:00:25.792
+have in our table here.
+
+00:00:25.792 --> 00:00:31.979
+It turns out that we can select one or more columns from a database table using
+
+00:00:31.979 --> 00:00:33.339
+syntax like this.
+
+00:00:33.339 --> 00:00:38.122
+Literally, the keyword select, then the name of one or more columns that are in that
+
+00:00:38.122 --> 00:00:41.709
+database, and then from the specific table that you care about.
+
+00:00:41.709 --> 00:00:46.096
+And notice that in capital letters here are all of the SQL specific keywords,
+
+00:00:46.096 --> 00:00:47.919
+select, and from, in particular.
+
+00:00:47.919 --> 00:00:52.147
+And in lowercase, by convention, here are the placeholders for the columns that you,
+
+00:00:52.147 --> 00:00:55.369
+or I, have created, and the tables that you, or I, have created.
+
+00:00:55.500 --> 00:01:00.534
+If I want to select everything from the table called favorites, here&#x27;s
+
+00:01:00.534 --> 00:01:01.554
+what I can do.
+
+00:01:01.554 --> 00:01:06.234
+Select star from favorites semicolon.
+
+00:01:06.234 --> 00:01:09.324
+And, do forgive me, semicolons are back for SQL, in this case.
+
+00:01:09.324 --> 00:01:13.344
+But select star from favorites uses a syntax you might not be familiar with.
+
+00:01:13.344 --> 00:01:15.324
+Star here has nothing to do with pointers.
+
+00:01:15.324 --> 00:01:16.764
+Star is a wild card.
+
+00:01:16.764 --> 00:01:21.144
+It means give me everything, no matter what it&#x27;s called, from this particular table.
+
+00:01:21.144 --> 00:01:26.442
+When I hit enter, what we&#x27;re going to see is the entire contents of the favorite
+
+00:01:26.442 --> 00:01:31.144
+table that&#x27;s the result of having imported that CSV into this database.
+
+00:01:31.144 --> 00:01:34.044
+So when I hit enter, there is all of that data.
+
+00:01:34.167 --> 00:01:40.986
+I could say, for instance, SELECT, let&#x27;s say, just the title column from my database
+
+00:01:40.986 --> 00:01:42.859
+for my table like this.
+
+00:01:42.859 --> 00:01:46.929
+I just know already that there is a column called title.
+
+00:01:46.929 --> 00:01:51.129
+So now, I&#x27;ll try this instead-- not select star, but select title instead.
+
+00:01:51.129 --> 00:01:52.149
+I&#x27;ll hit Enter.
+
+00:01:52.149 --> 00:01:54.399
+And now, this looks a little bit better.
+
+00:01:54.399 --> 00:02:00.417
+I can see the titles inside of this table from top to bottom.

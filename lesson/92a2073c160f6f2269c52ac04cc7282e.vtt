@@ -1,0 +1,181 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.303
+We have this notion of the hexadecimal system, which is base 16, instead of base 10
+
+00:00:05.303 --> 00:00:05.987
+or base 2.
+
+00:00:05.987 --> 00:00:10.567
+Which means that we have 16 digits to work with instead of 10 or 2.
+
+00:00:10.567 --> 00:00:15.320
+And it&#x27;s a much more concise way to express binary information on a computer system,
+
+00:00:15.320 --> 00:00:17.357
+it&#x27;s much more human understandable.
+
+00:00:17.357 --> 00:00:24.521
+So we have the digits 0 through 9, and then we also have these extra six digits-- a,
+
+00:00:24.521 --> 00:00:30.577
+b, c, d, e, and f, which represent 10, our notion of 10, 11, 12, 13, 14
+
+00:00:30.577 --> 00:00:32.197
+and 15, in decimal.
+
+00:00:32.197 --> 00:00:36.169
+Sometimes, by the way, you&#x27;ll also see these a through f&#x27;s as capital A through F,
+
+00:00:36.169 --> 00:00:37.767
+which is the way I tend to do it.
+
+00:00:37.767 --> 00:00:42.958
+It&#x27;s just my preferred style, but either is fine, they both represent pretty much
+
+00:00:42.958 --> 00:00:47.603
+Generally when we are expressing numbers into hexadecimal notation to clearly
+
+00:00:47.603 --> 00:00:52.621
+distinguish them from decimal notation, we usually prefix them with the prefix 0x.
+
+00:00:52.621 --> 00:00:57.818
+0x means nothing in reality, it&#x27;s just a clue to us as humans that what we&#x27;re about
+
+00:00:57.818 --> 00:01:01.511
+to see, or about to start parsing, is a hexadecimal number.
+
+00:01:01.511 --> 00:01:06.365
+Obviously for the higher digits a, b, c, d, and f, which correspond to 10-15 it&#x27;s
+
+00:01:06.365 --> 00:01:09.601
+pretty unambiguous that&#x27;s that&#x27;s a hexadecimal number.
+
+00:01:09.601 --> 00:01:13.714
+And in fact, any hexadecimal number that has letters in it, is probably pretty
+
+00:01:13.714 --> 00:01:15.401
+obvious as a hexadecimal number.
+
+00:01:15.401 --> 00:01:19.451
+But, still, for the sake of clarity, it&#x27;s always a good idea to prefix every time
+
+00:01:19.451 --> 00:01:22.601
+you refer to a digit as a hexadecimal number by prefixing a 0x.
+
+00:01:24.120 --> 00:01:26.560
+So, binary, as we said, has place values.
+
+00:01:26.560 --> 00:01:29.790
+There&#x27;s the ones place, a twos place, a fours place, and an eights place.
+
+00:01:29.790 --> 00:01:33.976
+And decimal also has place values, the ones, tens, hundreds, and thousands that we
+
+00:01:33.976 --> 00:01:35.660
+all may recall from grade school.
+
+00:01:35.660 --> 00:01:37.800
+And hexadecimal is no exception here, really.
+
+00:01:37.800 --> 00:01:43.842
+It also has place values but instead of being powers of 2 or powers of 10, they&#x27;re
+
+00:01:43.842 --> 00:01:44.800
+powers of 16.
+
+00:01:44.800 --> 00:01:49.160
+So we see a number like this we pretty clearly know it&#x27;s 397, right?
+
+00:01:49.160 --> 00:01:53.170
+Well if we see a number like this, we know this isn&#x27;t 397 anymore.
+
+00:01:53.170 --> 00:01:56.480
+This is the hexadecimal number three-nine-seven.
+
+00:01:56.480 --> 00:02:02.251
+It&#x27;s not 397, it means something different, because we&#x27;re using powers of 16 as all
+
+00:02:02.251 --> 00:02:05.310
+of our place values instead of powers of 10.
+
+00:02:05.310 --> 00:02:10.568
+In fact, the place values here would be the ones place, the sixteens place, and the
+
+00:02:10.568 --> 00:02:15.699
+two-hundred-fifty-sixes place, which correspond to our idea of a ones place, tens
+
+00:02:15.699 --> 00:02:18.930
+place, and a hundreds place, if the number was 397.
+
+00:02:18.930 --> 00:02:22.574
+But since it&#x27;s 0x 397, we have a ones place, sixteens
+
+00:02:22.574 --> 00:02:25.530
+place, and a two-hundred-fifty-sixes place.
+
+00:02:25.530 --> 00:02:29.210
+Or, a 16 to the 0 place, which is 1.
+
+00:02:29.210 --> 00:02:32.170
+A 16 to the first power place, 16.
+
+00:02:32.170 --> 00:02:36.450
+A 16 squared place, 256, and so on, and so on, and so on.
+
+00:02:36.608 --> 00:02:37.828
+So why is hexadecimal cool?
+
+00:02:37.828 --> 00:02:40.318
+Why do we need to use this other additional base?
+
+00:02:40.318 --> 00:02:43.048
+We already have 2 and 10, why do we need 16?
+
+00:02:43.048 --> 00:02:51.156
+Well 16 is a power of 2, and so each hexadecimal digit, 0 through f, corresponds to
+
+00:02:51.156 --> 00:02:57.798
+a unique ordering, or unique arrangement of 4 binary digits, 4 bits.
+
+00:02:57.798 --> 00:03:02.550
+And so in that sense, we can express very long, complex, binary numbers in
+
+00:03:02.550 --> 00:03:07.815
+hexadecimal in a much more concise way, without losing information or having to do
+
+00:03:07.815 --> 00:03:11.218
+particularly cumbersome conversions on those numbers.
+
+00:03:11.292 --> 00:03:14.728
+Well, OK, we&#x27;ve learned a new cool skill, what&#x27;s the point?
+
+00:03:14.728 --> 00:03:19.618
+We might not use this all the time, as we&#x27;re going to soon see, we use hexadecimal
+
+00:03:19.618 --> 00:03:21.228
+quite a lot as programmers.
+
+00:03:21.228 --> 00:03:25.799
+Not necessarily for the purpose of doing math with it, but because a lot of times
+
+00:03:25.799 --> 00:03:29.298
+memory addresses in our system are represented in hexadecimal.
+
+00:03:29.298 --> 00:03:33.248
+It&#x27;s a really concise way to express otherwise cumbersome, binary numbers.
+
+00:03:33.248 --> 00:03:36.667
+And so, again, you may not-- you&#x27;re probably not going to do any math with it, you
+
+00:03:36.667 --> 00:03:39.961
+are not going to be multiplying hexadecimal numbers together, or doing anything
+
+00:03:39.961 --> 00:03:40.628
+weird like that.
+
+00:03:40.628 --> 00:03:48.828
+But it is a useful skill to have so you can express and understand memory addresses,
+
+00:03:48.828 --> 00:03:51.667
+and other ways of using data in C.

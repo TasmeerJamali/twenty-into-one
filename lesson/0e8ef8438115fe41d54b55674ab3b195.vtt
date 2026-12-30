@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.083
+Like if I were to plot it, what should this look like?
+
+00:00:04.083 --> 00:00:05.903
+Bell curve.
+
+00:00:05.903 --> 00:00:08.243
+OK, it&#x27;ll be a bell curve.
+
+00:00:08.243 --> 00:00:09.863
+Where is its peak going to be?
+
+00:00:09.863 --> 00:00:11.633
+Exactly in the middle?
+
+00:00:11.633 --> 00:00:12.513
+At the mean.
+
+00:00:12.513 --> 00:00:13.053
+At the mean.
+
+00:00:13.053 --> 00:00:14.403
+Thank you.
+
+00:00:14.403 --> 00:00:16.393
+So the peak is going to be at the mean.
+
+00:00:16.393 --> 00:00:18.633
+We usually denote it with mu.
+
+00:00:18.633 --> 00:00:24.573
+And then it&#x27;s going to fall off asymmetrically or symmetrically off on either side?
+
+00:00:24.573 --> 00:00:25.823
+Symmetrically.
+
+00:00:29.533 --> 00:00:34.023
+Now, a Gaussian can be specified fully using two parameters.
+
+00:00:34.023 --> 00:00:36.933
+What are they?
+
+00:00:36.933 --> 00:00:40.123
+You have one here, and then you have standard deviation.
+
+00:00:40.123 --> 00:00:45.183
+So mean and sigma.
+
+00:00:46.167 --> 00:00:50.616
+Normal distributions are very easy to generate in Python.
+
+00:00:50.616 --> 00:00:55.921
+I have a little example here of generating, not a real normal distribution, but a
+
+00:00:55.921 --> 00:00:57.886
+discrete approximation of one.
+
+00:01:00.536 --> 00:01:07.746
+And the thing to really notice about it here is this line random.gauss.
+
+00:01:07.746 --> 00:01:13.086
+So that&#x27;s a built in function of the random library.
+
+00:01:13.086 --> 00:01:16.646
+The first argument is the mean.
+
+00:01:16.646 --> 00:01:21.034
+And the second argument is the standard deviation or a mu and
+
+00:01:21.034 --> 00:01:23.336
+sigma as they&#x27;re usually called.
+
+00:01:23.336 --> 00:01:30.481
+Every time I call that, I will get a different-- or usually a different random value
+
+00:01:30.481 --> 00:01:35.584
+drawn from a Gaussian with the mean, in this case of 0 and a
+
+00:01:35.584 --> 00:01:36.707
+standard deviation of 100.

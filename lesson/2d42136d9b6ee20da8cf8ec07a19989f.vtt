@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.146 --> 00:00:06.356
+The gist is you have a portal gun, a gun that shoots these elliptical portals.
+
+00:00:06.356 --> 00:00:10.105
+If you look through one, you can effectively see what is coming out the other one,
+
+00:00:10.105 --> 00:00:11.796
+which is pretty cool, and vise versa.
+
+00:00:11.796 --> 00:00:14.576
+And then, if you walk in between the portals, you&#x27;ll actually be
+
+00:00:14.576 --> 00:00:15.836
+teleported to the other side.
+
+00:00:15.836 --> 00:00:19.481
+And so, they achieve a lot of really interesting effects with some pretty cool
+
+00:00:19.481 --> 00:00:20.276
+tricks and stuff.
+
+00:00:20.276 --> 00:00:24.600
+And actually Valve themselves will be coming to give a talk on a lot of the
+
+00:00:24.600 --> 00:00:26.906
+technology that they used on the second.
+
+00:00:26.906 --> 00:00:29.726
+So we can get a glimpse into their version of &quot;Portal.&quot;
+
+00:00:29.726 --> 00:00:34.240
+My version of &quot;Portal&quot; is a bit simpler, but we&#x27;ll look at a lot of the same sort of
+
+00:00:34.240 --> 00:00:37.626
+principles and see how I accomplished a lot of the same things.
+
+00:00:37.626 --> 00:00:42.546
+So this is also the last lecture of the semester, and we&#x27;ve covered a lot of ground.
+
+00:00:42.546 --> 00:00:46.036
+I have a few screenshots here to show some of the games that we&#x27;ve talked about.
+
+00:00:46.036 --> 00:00:49.526
+The very first game was &quot;Pong,&quot; and we&#x27;ve come sort of a long way.
+
+00:00:49.526 --> 00:00:54.751
+We have gone through very simple arcadey Atari-like games like this, and have gone
+
+00:00:54.751 --> 00:00:56.726
+and created worlds effectively.
+
+00:00:57.328 --> 00:01:00.918
+Ray casting is the actual shooting out of a ray from your object
+
+00:01:00.918 --> 00:01:02.208
+to Z direction forward.
+
+00:01:02.208 --> 00:01:05.718
+So you have an X and a Y, which are sort of the angle at which you&#x27;re moving around.
+
+00:01:05.718 --> 00:01:10.983
+But then you have Z, which if you&#x27;re using the forward vector from your character,
+
+00:01:10.983 --> 00:01:15.798
+it&#x27;s going to be forward in the z-axis wherever you&#x27;re looking effectively.
+
+00:01:15.798 --> 00:01:19.783
+And so that allows us to cast a ray, in that sense, which just means shoot a
+
+00:01:19.783 --> 00:01:24.083
+straight line, an invisible straight line from that point, and wherever that point
+
+00:01:24.083 --> 00:01:28.120
+intersects with an object, we can get some information about that and then do
+
+00:01:28.120 --> 00:01:29.313
+whatever work we need to do.
+
+00:01:29.746 --> 00:01:34.665
+Decals is an idea in 3D games where a decal is just something that you affix a
+
+00:01:34.665 --> 00:01:38.006
+texture or some object that you affixed to a surface.
+
+00:01:38.006 --> 00:01:40.626
+In this case, we&#x27;ll be using decals to act as our portal.
+
+00:01:40.626 --> 00:01:42.796
+So our portals are actually just going to be decals.
+
+00:01:42.796 --> 00:01:45.826
+They&#x27;re just meshes with a render texture affixed to them.
+
+00:01:45.826 --> 00:01:49.998
+And then all we need to do is just slap them onto a wall whenever we shoot it, and
+
+00:01:49.998 --> 00:01:52.186
+we get a ray that intersects with the wall.
+
+00:01:52.186 --> 00:01:56.208
+And that will have the effect of actually making it look like we&#x27;re putting a portal
+
+00:01:56.208 --> 00:02:00.037
+on a wall, when in reality, we&#x27;re just taking a mesh and we&#x27;re kind of just like
+
+00:02:00.037 --> 00:02:00.953
+slapping it onto a wall.
+
+00:02:01.080 --> 00:02:04.150
+We have this model here is parenting to the camera.
+
+00:02:04.150 --> 00:02:07.110
+So it&#x27;s always going to look in the exact same direction as the camera.
+
+00:02:07.110 --> 00:02:13.503
+We shoot a ray from the tip of the gun, and then whenever that ray intersects with a
+
+00:02:13.503 --> 00:02:18.982
+plane, in this case any of these walls, we get the information about the
+
+00:02:18.982 --> 00:02:24.232
+intersection and we flip the portal decal so that it&#x27;s the same angle
+
+00:02:24.232 --> 00:02:25.533
+as the wall rotation.
+
+00:02:25.542 --> 00:02:30.410
+Now, it doesn&#x27;t include something like shooting blocks through it, but the same sort
+
+00:02:30.410 --> 00:02:35.117
+of principles would apply because all we&#x27;re effectively doing on the portal is
+
+00:02:35.117 --> 00:02:37.591
+saying-- it&#x27;s basically a trigger, right?
+
+00:02:37.591 --> 00:02:41.870
+It&#x27;s got a box collider on it, and it says if I collide with something, and in this
+
+00:02:41.870 --> 00:02:46.098
+case the player, I want to teleport that collider to the other portal, which means
+
+00:02:46.098 --> 00:02:49.141
+that the portals sort of have to link to each other, right?
+
+00:02:49.141 --> 00:02:53.040
+One portal has to have a reference to the other portal so that it can say, &quot;Teleport
+
+00:02:53.040 --> 00:02:54.061
+to the linked portal.&quot;
+
+00:02:54.061 --> 00:02:58.049
+And vise versa, the link portal should have a reference to the other portals that
+
+00:02:58.049 --> 00:03:00.511
+can say, &quot;Teleport back if you collide with this.&quot;
+
+00:03:00.511 --> 00:03:05.298
+And so, if we have another object-- like say, we shoot a cube into the portal, it
+
+00:03:05.298 --> 00:03:08.431
+would also get teleported to the other portal, right?
+
+00:03:08.431 --> 00:03:12.552
+And the other consideration for that is like if its a rigid body and it has physics
+
+00:03:12.552 --> 00:03:16.722
+applied to it, for example, let&#x27;s say its going like 10 on the X and it teleports to
+
+00:03:16.722 --> 00:03:20.793
+a portal that&#x27;s perpendicular to it and it&#x27;s still going 10 to the X, then as soon
+
+00:03:20.793 --> 00:03:24.567
+as it shoots out the portal, it&#x27;s going to go straight left, which isn&#x27;t the
+
+00:03:24.567 --> 00:03:25.411
+behavior we want.
+
+00:03:25.411 --> 00:03:26.891
+We want it to go forward.
+
+00:03:26.891 --> 00:03:34.381
+So linear velocity needs to be calibrated to go in a different direction.
+
+00:03:34.381 --> 00:03:38.781
+Didn&#x27;t have enough time to put a full demo of that together, but if you were
+
+00:03:38.781 --> 00:03:43.471
+curious, in a nutshell, that&#x27;s sort of like what you would need to do in order to
+
+00:03:43.471 --> 00:03:45.037
+implement some basic physics with &quot;Portal.&quot;

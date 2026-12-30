@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.152 --> 00:00:04.748
+But I think a larger problem here is that if I were to want to do more with this
+
+00:00:04.748 --> 00:00:09.458
+data set, I&#x27;d need to keep nesting and nesting and nesting my code, and that&#x27;s not
+
+00:00:09.458 --> 00:00:10.952
+exactly what I want to do.
+
+00:00:10.952 --> 00:00:13.892
+Already I have to read from the inside out.
+
+00:00:13.892 --> 00:00:18.838
+I first select my columns and I pass that to filter versus maybe from left to right,
+
+00:00:18.838 --> 00:00:21.782
+top to bottom, which is what I&#x27;m more used to now.
+
+00:00:21.782 --> 00:00:28.142
+So thankfully there is a solution in R, and this is called the pipe operator.
+
+00:00:28.142 --> 00:00:30.202
+The pipe operator looks like this.
+
+00:00:30.202 --> 00:00:31.582
+So one of these two options here.
+
+00:00:31.582 --> 00:00:33.342
+Either the top or the bottom.
+
+00:00:33.342 --> 00:00:38.973
+And it allows us to pipe some value on the left-hand side as the first argument into
+
+00:00:38.973 --> 00:00:41.252
+a function on the right-hand side.
+
+00:00:41.252 --> 00:00:44.222
+Now there are two versions of the pipe operator.
+
+00:00:44.222 --> 00:00:48.407
+The first one was this one down below here, which is part of a package called the
+
+00:00:48.407 --> 00:00:52.644
+magrittr package, and that allowed people to use this pipe for the very first time
+
+00:00:52.644 --> 00:00:53.522
+in R&#x27;s community.
+
+00:00:53.522 --> 00:00:57.475
+And people loved it so much they actually built it into R itself
+
+00:00:57.475 --> 00:00:59.142
+using this version up here.
+
+00:00:59.142 --> 00:01:03.947
+So nowadays, the most common version to use is this top one, but you might still see
+
+00:01:03.947 --> 00:01:05.492
+code using this bottom one.
+
+00:01:05.492 --> 00:01:08.402
+For our purposes, they are effectively equivalent.
+
+00:01:08.878 --> 00:01:12.028
+Now let&#x27;s see an example of using this pipe operator here.
+
+00:01:12.028 --> 00:01:16.782
+Let&#x27;s say I&#x27;m selecting some columns from storms, and I want to maybe do it like
+
+00:01:16.782 --> 00:01:18.208
+this, like I did before.
+
+00:01:18.208 --> 00:01:19.858
+I have storms as the first argument.
+
+00:01:19.858 --> 00:01:25.607
+I could rewrite this code as follows-- I could take the storms data set and pipe it
+
+00:01:25.607 --> 00:01:31.218
+into select, so now it is implicitly the first argument to select and I can still
+
+00:01:31.218 --> 00:01:34.958
+name all my other arguments after this first one here.
+
+00:01:34.958 --> 00:01:39.571
+So storms is going to be passed into select, and I can still name the columns now I
+
+00:01:39.571 --> 00:01:40.738
+want to keep or drop.
+
+00:01:40.738 --> 00:01:44.458
+But this gets really powerful when I want to chain functions together.
+
+00:01:44.458 --> 00:01:46.168
+So here I&#x27;m going to select some columns.
+
+00:01:46.168 --> 00:01:49.618
+What if at the same time I wanted to filter some rows?
+
+00:01:49.618 --> 00:01:53.698
+Well, I could do this-- I could say, first, pass storms to select.
+
+00:01:53.698 --> 00:01:55.588
+Pipe it to select as the first argument.
+
+00:01:55.588 --> 00:02:00.044
+Select the columns we want, and then pipe that result now to filter, which will
+
+00:02:00.044 --> 00:02:04.612
+filter through the rows we want, too, and in the end I&#x27;ll get back the data set I
+
+00:02:04.612 --> 00:02:05.458
+was hoping for.
+
+00:02:05.458 --> 00:02:10.045
+Now I can read top to bottom, left to right, as opposed to from the inside-most
+
+00:02:10.045 --> 00:02:11.583
+function to the outside most.

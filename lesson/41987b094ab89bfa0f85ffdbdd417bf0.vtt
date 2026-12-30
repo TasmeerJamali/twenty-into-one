@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.428 --> 00:00:05.592
+So I&#x27;ll call that matrix S now, as a reminder always that I&#x27;m
+
+00:00:05.592 --> 00:00:08.808
+talking here about symmetric matrices.
+
+00:00:08.808 --> 00:00:12.548
+So what do I-- what are the key facts to know?
+
+00:00:12.548 --> 00:00:23.198
+Eigenvalues are real numbers, if the matrix is.
+
+00:00:23.198 --> 00:00:26.167
+I&#x27;m thinking of real symmetric matrices.
+
+00:00:26.266 --> 00:00:35.360
+So the spectral theorem, of course, is that for a symmetric matrix S, the
+
+00:00:35.360 --> 00:00:42.586
+eigenvalues are real, and the eigenvectors are orthogonal.
+
+00:00:42.586 --> 00:00:52.351
+And don&#x27;t forget what the real, full statement is here, because there could be
+
+00:00:52.351 --> 00:00:55.606
+repeated real eigenvalues.
+
+00:00:55.606 --> 00:01:04.651
+And what does the spectral theorem tell me for symmetric matrices, if lambda equals
+
+00:01:04.651 --> 00:01:13.696
+5 is repeated four times-- if it&#x27;s a four times solution of the equation that gives
+
+00:01:13.696 --> 00:01:18.056
+eigenvalues, then what&#x27;s the conclusion?
+
+00:01:18.056 --> 00:01:25.086
+Then there are four independent, orthogonal eigenvectors to go with it.
+
+00:01:25.086 --> 00:01:28.796
+We can&#x27;t say that about matrices-- about all matrices.
+
+00:01:28.796 --> 00:01:33.026
+But we can say it about all symmetric matrices.
+
+00:01:33.026 --> 00:01:36.256
+And in fact, those eigenvectors are orthogonal.
+
+00:01:36.256 --> 00:01:38.216
+So we&#x27;re even saying more.
+
+00:01:38.216 --> 00:01:43.225
+We can find four orthogonal eigenvectors that go with
+
+00:01:43.225 --> 00:01:46.156
+a multiplicity for eigenvalues.
+
+00:01:46.156 --> 00:01:46.656
+OK.
+
+00:01:46.656 --> 00:01:48.292
+That&#x27;s spectral theorem.
+
+00:01:48.292 --> 00:01:52.149
+This is really a central one in math-- pure math,
+
+00:01:52.149 --> 00:01:55.344
+applied math, everywhere-- applications.
+
+00:01:55.344 --> 00:01:57.624
+So S stands for symmetric.
+
+00:01:57.624 --> 00:02:02.934
+So this is a special factorization for symmetric matrices.
+
+00:02:02.934 --> 00:02:04.614
+And you can see that it&#x27;s symmetric.
+
+00:02:04.614 --> 00:02:12.444
+This lambda is the diagonal eigenvalue matrix-- always lambda for eigenvalues.
+
+00:02:12.444 --> 00:02:16.814
+Q is like that Q-- different Q, of course.
+
+00:02:16.814 --> 00:02:22.284
+That Q you can find just straight forward from Gram-Schmidt.
+
+00:02:22.284 --> 00:02:25.704
+This Q has the eigenvectors.
+
+00:02:25.704 --> 00:02:29.224
+So you don&#x27;t find eigenvectors without some extra work.
+
+00:02:29.224 --> 00:02:29.724
+OK.
+
+00:02:29.724 --> 00:02:31.864
+So that&#x27;s eigenvectors.
+
+00:02:31.864 --> 00:02:32.364
+Yeah.
+
+00:02:32.364 --> 00:02:37.974
+So that would be worth expanding.
+
+00:02:37.974 --> 00:02:44.934
+So here are the eigenvectors of the matrix S-- n of them, normalized.
+
+00:02:44.934 --> 00:02:49.134
+Here are the eigenvalues lambda 1 to lambda n.
+
+00:02:49.134 --> 00:02:52.764
+And here are the eigenvectors now transposed.
+
+00:02:53.740 --> 00:02:56.610
+OK, so let me summarize.
+
+00:02:56.610 --> 00:03:04.850
+A symmetric matrix can always be written like this, where phi is a rotation matrix.
+
+00:03:04.850 --> 00:03:08.430
+And lambda is a diagonal matrix that tells you how much the
+
+00:03:08.430 --> 00:03:10.190
+different axes are stretched.
+
+00:03:13.330 --> 00:03:17.470
+The eigenvectors of this matrix A are the columns of phi.
+
+00:03:17.470 --> 00:03:24.510
+They are the basis vectors, the new basis vectors, in this rotated basis set.
+
+00:03:28.830 --> 00:03:38.420
+So remember, we can this rotation matrix as a set of basis vectors, as the columns.
+
+00:03:38.420 --> 00:03:45.019
+And that set of basis vectors are the eigenvectors of any matrix
+
+00:03:45.019 --> 00:03:48.010
+that you construct like this.
+
+00:03:48.010 --> 00:03:53.385
+And the eigenvalues are just the diagonal elements of the lambda that
+
+00:03:53.385 --> 00:03:53.575
+you put in there.
+
+00:03:54.379 --> 00:03:58.849
+So let&#x27;s consider a special case of a symmetric matrix.
+
+00:03:58.849 --> 00:04:04.391
+Let&#x27;s consider a matrix where the diagonal elements are equal, and the off-diagonal
+
+00:04:04.391 --> 00:04:05.659
+elements are equal.
+
+00:04:08.879 --> 00:04:14.979
+So we can update this equation for the case where the diagonal elements are equal.
+
+00:04:14.979 --> 00:04:16.761
+So a equals d.
+
+00:04:16.761 --> 00:04:23.444
+And what you find is that the eigenvalues are just a plus b and a
+
+00:04:23.444 --> 00:04:28.030
+minus b-- so a plus b and a minus b.
+
+00:04:28.030 --> 00:04:31.698
+And the eigenvectors can be found just by
+
+00:04:31.698 --> 00:04:37.941
+plugging these eigenvalues into the eigenvalue equation and
+
+00:04:37.941 --> 00:04:41.009
+solving for the eigenvectors.
+
+00:04:41.009 --> 00:04:45.059
+So I&#x27;ll just go through that real quick-- a times x.
+
+00:04:45.059 --> 00:04:49.769
+So we found two eigenvalues, so there are going to be two eigenvectors.
+
+00:04:49.769 --> 00:04:54.929
+We can just plug that first eigenvalue into here, call it lambda plus.
+
+00:04:54.929 --> 00:05:00.599
+And now, we can solve for the eigenvector associated with that eigenvalue.
+
+00:05:00.599 --> 00:05:03.119
+Just plug that in, solve for x.
+
+00:05:03.119 --> 00:05:10.825
+What you find is that the x associated with that eigenvalue is 1, 1-- if you just go
+
+00:05:10.825 --> 00:05:12.659
+through the algebra.
+
+00:05:12.659 --> 00:05:17.063
+So that&#x27;s the eigenvector associated with that eigenvalue.

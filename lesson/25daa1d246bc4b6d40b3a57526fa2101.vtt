@@ -1,0 +1,280 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.843
+So, obvious question is, what&#x27;s a graph?
+
+00:00:03.843 --> 00:00:07.423
+And a graph has two elements, two components.
+
+00:00:07.423 --> 00:00:11.913
+It has a set of nodes, sometimes called vertices.
+
+00:00:11.913 --> 00:00:15.353
+Those nodes probably are going to have some information associated with them.
+
+00:00:15.353 --> 00:00:17.223
+It could be as simple as it&#x27;s a name.
+
+00:00:17.223 --> 00:00:18.543
+It could be more complicated.
+
+00:00:18.543 --> 00:00:21.603
+A node might represent a student record-- the grades.
+
+00:00:21.603 --> 00:00:26.293
+And a graph might talk about putting together all of the grades for a class.
+
+00:00:26.293 --> 00:00:29.598
+Associated with that, we can&#x27;t just-- well, I should say, we could just have nodes,
+
+00:00:29.598 --> 00:00:30.633
+but that&#x27;s kind of boring.
+
+00:00:30.633 --> 00:00:35.233
+We want to know what are the connections between the elements in my system?
+
+00:00:35.233 --> 00:00:38.766
+And so the second thing we&#x27;re going to have is what we call
+
+00:00:38.766 --> 00:00:40.503
+edges, sometimes called arcs.
+
+00:00:40.503 --> 00:00:44.103
+And an edge will connect a pair of nodes.
+
+00:00:44.103 --> 00:00:49.953
+We&#x27;re going to see two different ways in which we could build graphs using edges.
+
+00:00:49.953 --> 00:00:53.403
+The first one, the simple one, is an edge is going to be undirected.
+
+00:00:53.403 --> 00:00:55.073
+And actually, I should show this to you.
+
+00:00:55.073 --> 00:00:57.153
+So there is the idea of just nodes.
+
+00:00:57.153 --> 00:01:01.083
+Those nodes, as I said, might have information in them, just labels or names.
+
+00:01:01.083 --> 00:01:03.333
+They might have other information in them.
+
+00:01:03.333 --> 00:01:08.513
+When I want to connect them up, the connections could be undirected.
+
+00:01:08.513 --> 00:01:10.803
+If you want to think of it this way, it goes both ways.
+
+00:01:10.803 --> 00:01:15.697
+An edge connects two nodes together, and that allows sharing of information between
+
+00:01:15.697 --> 00:01:16.463
+both of them.
+
+00:01:16.463 --> 00:01:21.510
+In some cases, we&#x27;re going to see that we actually want to use what we call a
+
+00:01:21.510 --> 00:01:26.885
+directed graph, sometimes called a digraph, in which case the edge has a direction
+
+00:01:26.885 --> 00:01:31.473
+from a source to a destination, or sometimes from a parent to a child.
+
+00:01:31.473 --> 00:01:37.183
+And in this case, the information can only flow from the source to the child.
+
+00:01:37.183 --> 00:01:41.608
+Now in the case I&#x27;ve drawn here, it looks like there&#x27;s only ever a single directed
+
+00:01:41.608 --> 00:01:42.633
+edge between nodes.
+
+00:01:42.633 --> 00:01:46.604
+I could, in fact, have them going both directions, from source to destination and a
+
+00:01:46.604 --> 00:01:49.953
+separate directed edge coming from the destination back to the source.
+
+00:01:49.953 --> 00:01:52.273
+And we&#x27;ll see some examples of that.
+
+00:01:52.273 --> 00:01:54.643
+But I&#x27;m going to have edges.
+
+00:01:54.643 --> 00:01:57.973
+Final thing is, those edges could just be connections.
+
+00:01:57.973 --> 00:02:02.506
+But in some cases, we&#x27;re going to put information on the
+
+00:02:02.506 --> 00:02:03.290
+edges, for example, weights.
+
+00:02:03.376 --> 00:02:05.466
+So here&#x27;s my definition of a node.
+
+00:02:05.466 --> 00:02:07.336
+It&#x27;s pretty straightforward.
+
+00:02:07.336 --> 00:02:11.710
+I&#x27;m going to assume that the only information for now I store in a node is just a
+
+00:02:11.710 --> 00:02:14.086
+name, which I&#x27;m going to assume is a string.
+
+00:02:14.086 --> 00:02:16.026
+So I&#x27;ve got a class definition for node.
+
+00:02:16.026 --> 00:02:19.776
+It inherits from the base Python object class.
+
+00:02:19.776 --> 00:02:23.766
+I need ways to create instances of nodes, so I&#x27;ve got an init function.
+
+00:02:23.766 --> 00:02:29.301
+And I&#x27;m simply going to store inside each instance, in other words, inside of self,
+
+00:02:29.301 --> 00:02:34.036
+under the variable name, whatever I passed in as the name of that node.
+
+00:02:34.036 --> 00:02:36.952
+Of course, if I&#x27;ve got ways to create things with a name, I need to
+
+00:02:36.952 --> 00:02:37.736
+get them back out.
+
+00:02:37.736 --> 00:02:39.526
+So I&#x27;ve got a way of selecting it back out.
+
+00:02:39.526 --> 00:02:42.466
+If I ask an instance of a node, what&#x27;s your name?
+
+00:02:42.466 --> 00:02:45.146
+By calling getName it will return that value.
+
+00:02:45.146 --> 00:02:47.686
+And to print things out, I&#x27;m just going to print out the name.
+
+00:02:47.686 --> 00:02:49.606
+This is pretty straightforward.
+
+00:02:49.606 --> 00:02:55.256
+And this, of course, lets me now create as many nodes as I would like.
+
+00:02:55.256 --> 00:02:56.586
+Edges?
+
+00:02:56.586 --> 00:02:59.186
+Well, an edge connects up two nodes.
+
+00:02:59.186 --> 00:03:04.126
+So again, I can do a fairly straightforward construction of a class.
+
+00:03:04.126 --> 00:03:07.546
+Again, it&#x27;s going to inherit from the base Python object.
+
+00:03:07.546 --> 00:03:11.568
+To create an instance of an edge, I&#x27;m going to make an assumption, an important one
+
+00:03:11.568 --> 00:03:13.216
+which we&#x27;re going to come back to.
+
+00:03:13.216 --> 00:03:18.673
+And the assumption is that the arguments passed in, source and destination, are
+
+00:03:18.673 --> 00:03:24.406
+nodes-- not names-- the nodes themselves, the actual instances of the object class.
+
+00:03:24.406 --> 00:03:25.236
+And what will I do?
+
+00:03:25.236 --> 00:03:29.076
+Inside of the edge, I&#x27;m going to set internal variables.
+
+00:03:29.076 --> 00:03:34.386
+For each instance of the edge, source and destination are going to point to those
+
+00:03:34.386 --> 00:03:37.542
+nodes, to those objects that I created out of the node class.
+
+00:03:37.588 --> 00:03:41.008
+I&#x27;m going to create a little function that&#x27;s going to build a city graph.
+
+00:03:41.008 --> 00:03:44.578
+I&#x27;m going to pass in a type of graph, which I will then call to create it.
+
+00:03:44.578 --> 00:03:46.098
+So I could make this as a digraph.
+
+00:03:46.098 --> 00:03:47.468
+I could make it as a graph.
+
+00:03:47.468 --> 00:03:49.888
+I&#x27;m going to start off with it as a digraph.
+
+00:03:49.888 --> 00:03:51.238
+And then notice what I do here.
+
+00:03:51.238 --> 00:03:57.549
+I just run over a little loop with a set of names, creating a node with that name
+
+00:03:57.549 --> 00:04:00.198
+and then adding it into the graph.
+
+00:04:00.198 --> 00:04:02.698
+All right, so node is a class instance.
+
+00:04:02.698 --> 00:04:05.758
+It creates-- or a class definition-- it creates an instance.
+
+00:04:05.758 --> 00:04:09.018
+And once I&#x27;ve got that, addNode as a method on the graph.
+
+00:04:09.018 --> 00:04:10.978
+It will simply add it in.
+
+00:04:10.978 --> 00:04:15.088
+And then this set here, is simply adding in the edges.
+
+00:04:15.088 --> 00:04:15.838
+And I can do that.
+
+00:04:15.838 --> 00:04:18.218
+I&#x27;m capturing what I had on that previous slide.
+
+00:04:18.218 --> 00:04:22.628
+And on a given name to getNode, it will get out the actual node.
+
+00:04:22.628 --> 00:04:25.521
+And I use that coming out of the graph g.
+
+00:04:25.521 --> 00:04:28.124
+I do the same thing with the getNode from
+
+00:04:28.124 --> 00:04:29.648
+graph g for Providence.
+
+00:04:29.648 --> 00:04:31.688
+And then I make an edge out of that.
+
+00:04:31.688 --> 00:04:35.858
+And then I use the method from the graph to add the edge.
+
+00:04:35.858 --> 00:04:38.798
+If this looks like a lot of code, yeah, it&#x27;s a lot of words.
+
+00:04:38.798 --> 00:04:40.128
+But it&#x27;s pretty straightforward.
+
+00:04:40.128 --> 00:04:44.940
+I&#x27;m literally creating nodes with the names, using the appropriate methods, creating
+
+00:04:44.940 --> 00:04:46.888
+an edge, adding it into the graph.
+
+00:04:46.888 --> 00:04:52.611
+And when I&#x27;m done, I&#x27;m just going to return the graph g.
+
+00:04:52.611 --> 00:04:52.992
+OK.

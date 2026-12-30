@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.892
+So, we have a function.
+
+00:00:04.202 --> 00:00:06.702
+Suppose it looks like this.
+
+00:00:06.702 --> 00:00:11.162
+So, what Newton helps us do is it helps us find a root of the function.
+
+00:00:11.162 --> 00:00:19.922
+And the root is a value x 0 so that f of x 0 equals 0.
+
+00:00:19.922 --> 00:00:20.992
+So this is what it does.
+
+00:00:20.992 --> 00:00:24.818
+So when you want to use Newton, you have to set up your function in such a way that
+
+00:00:24.818 --> 00:00:25.832
+your answer is a root.
+
+00:00:26.333 --> 00:00:33.507
+So the way Newton&#x27;s method works is it tries, geometrically speaking, it tries to
+
+00:00:33.507 --> 00:00:40.969
+find tangents-- and a different color chalk would be useful here but I don&#x27;t seem to
+
+00:00:40.969 --> 00:00:47.986
+see one-- So what would happen is, let&#x27;s say you are sitting out here, and it&#x27;s
+
+00:00:47.986 --> 00:00:53.582
+successive approximation method, so this would give you x of i.
+
+00:00:53.582 --> 00:00:57.252
+And now you want to compute x of i plus 1.
+
+00:00:57.252 --> 00:01:05.687
+And what you&#x27;re going to do is draw a tangent, like so, and find the intercept onto
+
+00:01:05.687 --> 00:01:08.532
+the x-axis, the x-intercept.
+
+00:01:08.532 --> 00:01:13.458
+And that is going to be your xi plus 1.
+
+00:01:13.798 --> 00:01:17.468
+So I&#x27;m going to compute the square root of x, a real simple example.
+
+00:01:17.468 --> 00:01:19.048
+You know, a square root&#x27;s pretty easy.
+
+00:01:19.048 --> 00:01:22.802
+I&#x27;m going to take one of the oldest algorithms known to mankind, the Babylonian
+
+00:01:22.802 --> 00:01:23.848
+square root algorithm.
+
+00:01:23.848 --> 00:01:25.703
+It says start with a starting guess t.
+
+00:01:25.703 --> 00:01:27.789
+Maybe it&#x27;s a little bit too low for the
+
+00:01:27.789 --> 00:01:28.648
+square root of x.
+
+00:01:28.648 --> 00:01:29.668
+Get x over t.
+
+00:01:29.668 --> 00:01:31.198
+So that would be too large.
+
+00:01:31.198 --> 00:01:33.008
+Go ahead and take the average, and repeat.
+
+00:01:33.008 --> 00:01:33.508
+OK.
+
+00:01:33.508 --> 00:01:36.908
+This is equivalent to a Newton&#x27;s method for taking the square root.
+
+00:01:36.908 --> 00:01:39.878
+And it&#x27;s been known for millennia to mankind.
+
+00:01:39.878 --> 00:01:46.798
+So it&#x27;s not the latest research, by any means, for computing square roots.
+
+00:01:46.798 --> 00:01:48.863
+But it works very effectively.
+
+00:01:48.875 --> 00:01:53.804
+And the way Newton&#x27;s method works is you go through an iteration.
+
+00:01:53.804 --> 00:02:06.410
+You start with x0 being one, which is your initial guess, and compute xi plus 1
+
+00:02:06.410 --> 00:02:12.474
+equals xi plus a divided by xi over 2.
+
+00:02:12.474 --> 00:02:16.654
+And as you can see, this requires division, because we&#x27;re computing a divided by xi.
+
+00:02:16.654 --> 00:02:19.904
+That&#x27;s the outer Newton iteration.
+
+00:02:19.904 --> 00:02:28.716
+And I said a couple of things that&#x27;s said you are going to have a
+
+00:02:28.716 --> 00:02:32.784
+quadratic rate of convergence.
+
+00:02:32.784 --> 00:02:41.898
+The precision with respect to the number of digits is going to increase by a factor
+
+00:02:41.898 --> 00:02:44.204
+of 2 every iteration.
+
+00:02:44.204 --> 00:02:48.855
+And so if you started out with one digit of precision, you go to two, then four,
+
+00:02:48.855 --> 00:02:49.844
+eight, et cetera.
+
+00:02:49.844 --> 00:02:51.814
+And so that&#x27;s a geometric progression.
+
+00:02:51.814 --> 00:02:58.369
+And that means that we&#x27;re going to have a logarithmic number of
+
+00:02:58.369 --> 00:03:00.125
+iterations, which is nice.
+
+00:03:00.125 --> 00:03:06.198
+And what&#x27;s nice about this, if you go compare it with what you have up there, is
+
+00:03:06.198 --> 00:03:10.975
+that you have quadratic convergence using the Newton&#x27;s method.
+
+00:03:10.975 --> 00:03:13.395
+And what do I mean by that?
+
+00:03:13.395 --> 00:03:16.305
+Well, quadratic convergence is a nice property.
+
+00:03:19.225 --> 00:03:21.315
+It&#x27;s much better than linear convergence.
+
+00:03:21.315 --> 00:03:26.888
+Linear convergence would mean that you get an extra digit of
+
+00:03:26.888 --> 00:03:29.675
+precision for every iteration.
+
+00:03:29.675 --> 00:03:32.315
+So in this case, actually, a quadratic is better.
+
+00:03:32.315 --> 00:03:35.755
+Usually we think of quadratic algorithms, and we are going to throw up.
+
+00:03:35.755 --> 00:03:39.135
+But linear algorithms is what we like.
+
+00:03:39.135 --> 00:03:41.445
+But in this case it&#x27;s actually a good thing.
+
+00:03:41.445 --> 00:03:47.244
+You have this extended this quadratic rate of convergence where the number of digits
+
+00:03:47.244 --> 00:03:51.525
+that are correct doubles with every iteration, as you can see.

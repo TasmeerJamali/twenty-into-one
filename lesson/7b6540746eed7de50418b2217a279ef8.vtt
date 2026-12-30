@@ -1,0 +1,199 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.950
+As Professor Grimson said, you can think of two broad classes.
+
+00:00:03.950 --> 00:00:10.565
+Supervised, where we have a set of examples and some label associated with the
+
+00:00:10.565 --> 00:00:17.349
+example-- Democrat, Republican, smart, dumb, whatever you want to associate with
+
+00:00:17.349 --> 00:00:21.080
+them-- and then we try and infer the labels.
+
+00:00:21.080 --> 00:00:28.736
+Or unsupervised, where we&#x27;re given a set of feature vectors without labels, and then
+
+00:00:28.736 --> 00:00:33.020
+we attempt to group them into natural clusters.
+
+00:00:33.020 --> 00:00:36.630
+That&#x27;s going to be today&#x27;s topic, clustering.
+
+00:00:36.818 --> 00:00:39.948
+It&#x27;s a strange algorithm.
+
+00:00:39.948 --> 00:00:46.708
+We start by assigning each item, each example, to its own cluster.
+
+00:00:46.708 --> 00:00:50.098
+So this is the trivial solution we talked about before.
+
+00:00:50.098 --> 00:00:54.768
+So if you have N items, you now have N clusters, each containing just one item.
+
+00:00:59.538 --> 00:01:06.570
+In the next step, we find the two most similar clusters we have and merge them into
+
+00:01:06.570 --> 00:01:13.348
+a single cluster, so that now instead of N clusters, we have N minus 1 clusters.
+
+00:01:18.698 --> 00:01:24.331
+And we continue this process until all items are clustered into a
+
+00:01:24.331 --> 00:01:26.498
+single cluster of size N.
+
+00:01:26.498 --> 00:01:30.800
+Now of course, that&#x27;s kind of silly, because if all I wanted to put them all it in
+
+00:01:30.800 --> 00:01:33.318
+is in a single cluster, I don&#x27;t need to iterate.
+
+00:01:33.318 --> 00:01:35.768
+I just go wham, right?
+
+00:01:35.768 --> 00:01:41.513
+But what&#x27;s interesting about hierarchical clustering is you stop it, typically,
+
+00:01:41.513 --> 00:01:43.258
+somewhere along the way.
+
+00:01:43.258 --> 00:01:47.728
+You produce something called a Let me write that down.
+
+00:01:55.448 --> 00:02:01.408
+At each step here, it shows you what you&#x27;ve merged thus far.
+
+00:02:01.408 --> 00:02:03.818
+We&#x27;ll see an example of that shortly.
+
+00:02:03.818 --> 00:02:06.658
+And then you can have some stopping criteria.
+
+00:02:06.658 --> 00:02:09.218
+We&#x27;ll talk about that.
+
+00:02:09.218 --> 00:02:14.498
+This is called agglomerative hierarchical clustering because we start with a bunch
+
+00:02:14.498 --> 00:02:16.688
+of things and we agglomerate them.
+
+00:02:16.688 --> 00:02:18.777
+That is to say, we put them together.
+
+00:02:19.209 --> 00:02:21.909
+What do we mean by distance?
+
+00:02:21.909 --> 00:02:27.293
+And there are multiple plausible definitions of distance, and you would get a
+
+00:02:27.293 --> 00:02:31.139
+different answer depending upon which measure you used.
+
+00:02:35.559 --> 00:02:38.499
+These are called linkage metrics.
+
+00:02:38.499 --> 00:02:44.526
+The most common one used is probably single-linkage, and that says the distance
+
+00:02:44.526 --> 00:02:50.858
+between a pair of clusters is equal to the shortest distance from any member of one
+
+00:02:50.858 --> 00:02:54.139
+cluster to any member of the other cluster.
+
+00:02:57.249 --> 00:03:04.010
+So if I have two clusters, here and here, and they have bunches of points in them,
+
+00:03:04.010 --> 00:03:10.689
+single-linkage distance would say, well, let&#x27;s use these two points which are the
+
+00:03:10.689 --> 00:03:17.369
+closest, and the distance between these two is the distance between the clusters.
+
+00:03:22.239 --> 00:03:30.309
+You can also use complete-linkage, and that says the distance between any two
+
+00:03:30.309 --> 00:03:38.589
+clusters is equal to the greatest distance from any member to any other member.
+
+00:03:38.589 --> 00:03:39.089
+OK?
+
+00:03:39.089 --> 00:03:41.299
+So if we had the same picture we had before--
+
+00:03:47.009 --> 00:03:49.959
+probably not the same picture, but it&#x27;s a picture.
+
+00:03:49.959 --> 00:03:52.599
+Whoops.
+
+00:03:52.599 --> 00:03:56.953
+Then we would say, well, I guess complete-linkage is probably the distance, maybe,
+
+00:03:56.953 --> 00:03:57.909
+between those two.
+
+00:04:04.229 --> 00:04:13.679
+And finally, not surprisingly, you can take the average distance.
+
+00:04:13.679 --> 00:04:15.952
+These are all plausible metrics.
+
+00:04:16.011 --> 00:04:20.455
+Notice, by the way, the answer might not be optimal with regards
+
+00:04:20.455 --> 00:04:22.191
+to that linkage criteria.
+
+00:04:22.191 --> 00:04:24.991
+Why not?
+
+00:04:24.991 --> 00:04:27.641
+What kind of algorithm is this?
+
+00:04:27.641 --> 00:04:28.351
+Greedy.
+
+00:04:28.351 --> 00:04:30.931
+It&#x27;s a greedy algorithm, exactly.
+
+00:04:30.931 --> 00:04:35.281
+And so I&#x27;m making locally optimal decisions at each point which may or
+
+00:04:35.281 --> 00:04:37.021
+may not be globally optimal.
+
+00:04:41.671 --> 00:04:42.961
+It&#x27;s flexible.
+
+00:04:42.961 --> 00:04:46.561
+Choosing different linkage criteria, I get different results.
+
+00:04:46.561 --> 00:04:52.171
+But it&#x27;s also potentially really, really slow.
+
+00:04:52.171 --> 00:04:57.121
+This is not something you want to do on a million examples.
+
+00:04:57.121 --> 00:05:04.241
+The naive algorithm, the one I just sort of showed you, is N cubed.
+
+00:05:04.241 --> 00:05:08.631
+N cubed is typically impractical.
+
+00:05:08.631 --> 00:05:14.394
+For some linkage criteria, for example, single-linkage, there exists
+
+00:05:14.394 --> 00:05:17.191
+very clever N squared algorithms.
+
+00:05:17.191 --> 00:05:19.891
+For others, you can&#x27;t beat N cubed.
+
+00:05:19.891 --> 00:05:24.792
+But even N squared is really not very good.

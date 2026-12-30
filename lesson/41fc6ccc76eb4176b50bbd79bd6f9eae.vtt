@@ -1,0 +1,424 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.244
+Well, anytime we try and translate this human concept, of playing a game, winning,
+
+00:00:04.244 --> 00:00:07.676
+and losing, to a computer, we want to translate it in terms that
+
+00:00:07.676 --> 00:00:09.177
+the computer can understand.
+
+00:00:09.177 --> 00:00:12.687
+And ultimately, the computer really just understands numbers.
+
+00:00:12.687 --> 00:00:16.931
+And so we want some way of translating a game of X&#x27;s and O&#x27;s on a grid to something
+
+00:00:16.931 --> 00:00:19.437
+numerical, something the computer can understand.
+
+00:00:19.437 --> 00:00:24.380
+The computer doesn&#x27;t normally understand notions of win or lose, but it does
+
+00:00:24.380 --> 00:00:27.307
+understand the concept of bigger and smaller.
+
+00:00:27.307 --> 00:00:32.104
+And so what we might yet do is, we might take each of the possible ways that a
+
+00:00:32.104 --> 00:00:36.347
+tic-tac-toe game can unfold and assign a value, or a utility, to each
+
+00:00:36.347 --> 00:00:38.007
+one of those possible ways.
+
+00:00:38.007 --> 00:00:41.239
+And in a tic-tac-toe game, and in many types of games, there
+
+00:00:41.239 --> 00:00:42.747
+are three possible outcomes.
+
+00:00:42.747 --> 00:00:47.157
+The outcomes are, O wins, X wins, or nobody wins.
+
+00:00:47.157 --> 00:00:51.387
+So player one wins, player two wins, or nobody wins.
+
+00:00:51.387 --> 00:00:55.151
+And for now, let&#x27;s go ahead and assign each of these possible
+
+00:00:55.151 --> 00:00:56.817
+outcomes a different value.
+
+00:00:56.817 --> 00:01:00.177
+We&#x27;ll say O winning-- that&#x27;ll have a value of negative 1.
+
+00:01:00.177 --> 00:01:02.577
+Nobody winning-- that&#x27;ll have a value of 0.
+
+00:01:02.577 --> 00:01:05.647
+And X winning-- that will have a value of 1.
+
+00:01:05.647 --> 00:01:09.807
+So we&#x27;ve just assigned numbers to each of these three possible outcomes.
+
+00:01:09.807 --> 00:01:12.427
+And now, we have two players.
+
+00:01:12.427 --> 00:01:15.207
+We have the X player and the O player.
+
+00:01:15.207 --> 00:01:19.237
+And we&#x27;re going to go ahead and call the X player the max player.
+
+00:01:19.237 --> 00:01:22.087
+And we&#x27;ll call the O player the min player.
+
+00:01:22.087 --> 00:01:27.237
+And the reason why is because in the Minimax algorithm, the max player, which in
+
+00:01:27.237 --> 00:01:30.327
+this case is X, is aiming to maximize the score.
+
+00:01:30.327 --> 00:01:33.607
+These are the possible options for the score, negative 1, 0, and 1.
+
+00:01:33.607 --> 00:01:38.758
+X wants to maximize the score, meaning if at all possible, X would like this
+
+00:01:38.758 --> 00:01:40.927
+situation where X wins the game.
+
+00:01:40.927 --> 00:01:42.537
+And we give it a score of 1.
+
+00:01:42.537 --> 00:01:48.281
+But if this isn&#x27;t possible, if X needs to choose between these two options, negative
+
+00:01:48.281 --> 00:01:53.888
+1 meaning O winning, or 0 meaning nobody winning, X would rather that nobody wins,
+
+00:01:53.888 --> 00:01:57.125
+score of 0, than a score of negative 1, O winning.
+
+00:01:57.460 --> 00:01:59.500
+So the game is going to need a couple of things.
+
+00:01:59.500 --> 00:02:04.091
+We&#x27;ll need some sort of initial state, that we&#x27;ll in this case call S0, which is how
+
+00:02:04.091 --> 00:02:07.480
+the game begins, like an empty tic-tac-toe board, for example.
+
+00:02:07.480 --> 00:02:13.533
+We&#x27;ll also need a function called player, where the player function is going to take
+
+00:02:13.533 --> 00:02:16.451
+as input a state, here represented by S.
+
+00:02:16.451 --> 00:02:19.370
+And the output of the player function is
+
+00:02:19.370 --> 00:02:22.180
+going to be, which player&#x27;s turn is it?
+
+00:02:22.180 --> 00:02:26.353
+We need to be able to give a tic-tac-toe board to the computer, run it through a
+
+00:02:26.353 --> 00:02:29.170
+function, and that function tells us whose turn it is.
+
+00:02:29.170 --> 00:02:31.600
+We&#x27;ll need some notion of actions that we can take.
+
+00:02:31.600 --> 00:02:33.710
+We&#x27;ll see examples of that in just a moment.
+
+00:02:33.710 --> 00:02:36.640
+We need some notion of a transition model-- same as before.
+
+00:02:36.640 --> 00:02:40.755
+If I have a state, and I take an action, I need to know what results as a
+
+00:02:40.755 --> 00:02:41.770
+consequence of it.
+
+00:02:41.770 --> 00:02:44.540
+I need some way of knowing when the game is over.
+
+00:02:44.540 --> 00:02:48.732
+So this is equivalent to kind of like a goal test, but I need some terminal test,
+
+00:02:48.732 --> 00:02:52.820
+some way to check to see if a state is a terminal state, where a terminal state
+
+00:02:52.820 --> 00:02:54.010
+means the game is over.
+
+00:02:54.010 --> 00:02:58.307
+In the classic game of tic-tac-toe , a terminal state means either someone has
+
+00:02:58.307 --> 00:03:02.770
+gotten three in a row, or all of the squares of the tic-tac-toe board are filled.
+
+00:03:02.958 --> 00:03:07.352
+So this is now the logic of Minimax, to consider all of the possible options that I
+
+00:03:07.352 --> 00:03:10.580
+can take, all of the actions that I can take, and then to put
+
+00:03:10.580 --> 00:03:12.168
+myself in my opponent&#x27;s shoes.
+
+00:03:12.168 --> 00:03:16.497
+I decide what move I&#x27;m going to make now by considering what move my opponent will
+
+00:03:16.497 --> 00:03:17.658
+make on the next turn.
+
+00:03:17.658 --> 00:03:22.172
+And to do that, I consider what move I would make on the turn after that, so on and
+
+00:03:22.172 --> 00:03:26.414
+so forth, until I get all the way down to the end of the game, to one of these
+
+00:03:26.414 --> 00:03:27.828
+so-called terminal states.
+
+00:03:27.828 --> 00:03:32.298
+In fact, this very decision point, where I am trying to decide as the O player what
+
+00:03:32.298 --> 00:03:36.445
+to make a decision about, might have just been a part of the logic that the X
+
+00:03:36.445 --> 00:03:39.138
+player, my opponent, was using the move before me.
+
+00:03:39.138 --> 00:03:43.397
+This might be part of some larger tree where X is trying to make a move in this
+
+00:03:43.397 --> 00:03:47.601
+situation and needs to pick between three different options in order to make a
+
+00:03:47.601 --> 00:03:49.208
+decision about what to happen.
+
+00:03:49.235 --> 00:03:53.455
+Let&#x27;s imagine that I now am the max player, this green arrow.
+
+00:03:53.455 --> 00:03:56.645
+I am trying to make the score as high as possible.
+
+00:03:56.645 --> 00:03:59.755
+And this is an easy game, where there are just two moves.
+
+00:03:59.755 --> 00:04:04.193
+I make a move, one of these three options, and then my opponent makes a move, one of
+
+00:04:04.193 --> 00:04:06.675
+these three options, based on what move I make.
+
+00:04:06.675 --> 00:04:09.695
+And as a result, we get some value.
+
+00:04:09.695 --> 00:04:14.304
+Let&#x27;s look at the order in which I do these calculations and figure out if there are
+
+00:04:14.304 --> 00:04:18.145
+any optimizations I might be able to make to this calculation process.
+
+00:04:18.145 --> 00:04:20.585
+I&#x27;m going to have to look at these states one at a time.
+
+00:04:20.585 --> 00:04:24.907
+So let&#x27;s say I start here on the left and say, all right, now I&#x27;m going to consider,
+
+00:04:24.907 --> 00:04:27.685
+what will the min player, my opponent, try to do here?
+
+00:04:27.685 --> 00:04:31.223
+Well, the min player is going to look at all three of their possible actions and
+
+00:04:31.223 --> 00:04:33.655
+look at their value, because these are terminal states.
+
+00:04:33.655 --> 00:04:34.815
+They&#x27;re the end of the game.
+
+00:04:34.815 --> 00:04:39.795
+And so they&#x27;ll see, all right, this node is a value of 4, value of 8, value of 5.
+
+00:04:39.795 --> 00:04:42.185
+And the min player is going to say, well, all right.
+
+00:04:42.185 --> 00:04:46.452
+Between these three options, 4, 8, and 5, I&#x27;ll take the smallest one
+
+00:04:46.452 --> 00:04:47.455
+I&#x27;ll take the 4.
+
+00:04:47.455 --> 00:04:49.995
+So this state now has a value of 4.
+
+00:04:49.995 --> 00:04:53.633
+Then I as the max player say, all right, if I take this action, it will
+
+00:04:53.633 --> 00:04:54.555
+have a value of 4.
+
+00:04:54.555 --> 00:04:58.022
+That&#x27;s the best that I can do, because min player is going to try
+
+00:04:58.022 --> 00:04:59.195
+and minimize my score.
+
+00:04:59.195 --> 00:05:00.655
+So now, what if I take this option?
+
+00:05:00.655 --> 00:05:02.005
+We&#x27;ll explore this next.
+
+00:05:02.005 --> 00:05:05.635
+And now I explore what the min player would do if I choose this action.
+
+00:05:05.635 --> 00:05:08.735
+And the min player is going to say, all right, what are the three options?
+
+00:05:08.735 --> 00:05:14.463
+The min player has options between 9, 3, and 7, and so 3 is the smallest
+
+00:05:14.463 --> 00:05:15.895
+among 9, 3, and 7.
+
+00:05:15.895 --> 00:05:19.025
+So we&#x27;ll go ahead and say this state has a value of 3.
+
+00:05:19.025 --> 00:05:22.735
+So now I, as the max player-- I have now explored two of my three options.
+
+00:05:22.735 --> 00:05:27.860
+I know that one of my options will guarantee me a score of 4, at least, and one of
+
+00:05:27.860 --> 00:05:30.485
+my options will guarantee me a score of 3.
+
+00:05:30.485 --> 00:05:33.545
+And now I consider my third option and say, all right, what happens here?
+
+00:05:33.545 --> 00:05:37.972
+Same exact logic-- the min player is going to look at these three states, 2, 4, and
+
+00:05:37.972 --> 00:05:41.865
+6, say the minimum possible option is 2, so the min player wants the two.
+
+00:05:41.865 --> 00:05:46.125
+Now I, as the max player, have calculated all of the information by looking two
+
+00:05:46.125 --> 00:05:48.605
+layers deep, by looking at all of these nodes.
+
+00:05:48.917 --> 00:05:51.031
+So first, I start the exact same way.
+
+00:05:51.031 --> 00:05:55.582
+I don&#x27;t know what to do initially, so I just have to consider one of the options and
+
+00:05:55.582 --> 00:05:57.641
+consider what the min player might do.
+
+00:05:57.641 --> 00:06:00.251
+Min has three options, 4, 8, and 5.
+
+00:06:00.251 --> 00:06:05.093
+And between those three options, min says, 4 is the best they can do, because they
+
+00:06:05.093 --> 00:06:07.101
+want to try to minimize the score.
+
+00:06:07.101 --> 00:06:12.257
+Now, I, the max player, will consider my second option, making this move here and
+
+00:06:12.257 --> 00:06:15.441
+considering what my opponent would do in response.
+
+00:06:15.441 --> 00:06:17.181
+What will the min player do?
+
+00:06:17.181 --> 00:06:20.271
+Well, the min player is going to, from that state, look at their options.
+
+00:06:20.271 --> 00:06:21.421
+And I would say, all right.
+
+00:06:21.421 --> 00:06:24.691
+9 is an option, 3 is an option.
+
+00:06:24.691 --> 00:06:30.051
+And if I am doing the math from this initial state, doing all this calculation, when
+
+00:06:30.051 --> 00:06:35.412
+I see a 3, that should immediately be a red flag for me, because when I see a 3 down
+
+00:06:35.412 --> 00:06:40.581
+here at this state, I know that the value of this state is going to be at most 3.
+
+00:06:40.581 --> 00:06:44.767
+It&#x27;s going to be 3 or something less than 3, even though I haven&#x27;t yet looked at
+
+00:06:44.767 --> 00:06:48.273
+this last action or even further actions if there were more actions
+
+00:06:48.273 --> 00:06:49.581
+that could be taken here.
+
+00:06:49.581 --> 00:06:50.611
+How do I know that?
+
+00:06:50.611 --> 00:06:54.711
+Well, I know that the min player is going to try to minimize my score.
+
+00:06:54.711 --> 00:06:59.879
+And if they see a 3, the only way this could be something other than a 3 is if this
+
+00:06:59.879 --> 00:07:05.110
+remaining thing that I haven&#x27;t yet looked at is less than 3, which means there is no
+
+00:07:05.110 --> 00:07:10.154
+way for this value to be anything more than 3, because the min player can already
+
+00:07:10.154 --> 00:07:13.641
+guarantee a 3, and they are trying to minimize my score.
+
+00:07:13.641 --> 00:07:15.091
+So what does that tell me?
+
+00:07:15.091 --> 00:07:19.999
+Well, it tells me that if I choose this action, my score is going to be 3, or maybe
+
+00:07:19.999 --> 00:07:21.951
+even less than 3, if I&#x27;m unlucky.
+
+00:07:21.951 --> 00:07:26.211
+But I already know that this action will guarantee me a 4.
+
+00:07:26.211 --> 00:07:30.611
+And so given that I know that this action guarantees me a score of 4, and this
+
+00:07:30.611 --> 00:07:35.237
+action means I can&#x27;t do better than 3, if I&#x27;m trying to maximize my options, there
+
+00:07:35.237 --> 00:07:38.001
+is no need for me to consider this triangle here.
+
+00:07:38.001 --> 00:07:42.486
+There is no value, no number that could go here, that would change my mind between
+
+00:07:42.486 --> 00:07:43.471
+these two options.
+
+00:07:43.471 --> 00:07:48.416
+I&#x27;m always going to opt for this path that gets me a 4, as opposed to this path,
+
+00:07:48.416 --> 00:07:51.987
+where the best I can do is a 3, if my opponent plays optimally.

@@ -1,0 +1,292 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.687
+Up until now, we&#x27;ve been writing a lot of code, and you might have been testing your
+
+00:00:03.687 --> 00:00:07.295
+code by running your program, and passing in some sample inputs, and running it
+
+00:00:07.295 --> 00:00:11.040
+again, and passing in some sample inputs, or you might have been waiting for us to
+
+00:00:11.040 --> 00:00:12.090
+test your code instead.
+
+00:00:12.090 --> 00:00:16.664
+But it&#x27;s actually much better practice to get into the habit sooner rather than
+
+00:00:16.664 --> 00:00:19.790
+later of testing your own code using code of your own.
+
+00:00:19.790 --> 00:00:23.807
+In fact, whether you&#x27;re writing a personal project or working in industry, it&#x27;s very
+
+00:00:23.807 --> 00:00:27.823
+common nowadays to not only write code to solve the problems that you want to solve,
+
+00:00:27.823 --> 00:00:31.170
+but also to write a little extra code to test the code that you wrote.
+
+00:00:31.170 --> 00:00:35.144
+And that&#x27;s what we&#x27;re going to focus on today, writing our own test so as to be all
+
+00:00:35.144 --> 00:00:39.069
+the more confident, all the more certain, that the problems we have been trying to
+
+00:00:39.069 --> 00:00:40.840
+solve are, in fact, solved correctly.
+
+00:00:41.208 --> 00:00:42.134
+A really good question.
+
+00:00:42.134 --> 00:00:45.435
+So maybe you&#x27;re in the habit of kind of just testing your code in the console, for
+
+00:00:45.435 --> 00:00:46.924
+instance, kind of like I did earlier.
+
+00:00:46.924 --> 00:00:51.242
+If I come back over here, maybe I wrote the average function and I decided I&#x27;m
+
+00:00:51.242 --> 00:00:53.014
+pretty confident this will work.
+
+00:00:53.014 --> 00:00:55.204
+I&#x27;ll assign it to be the average here.
+
+00:00:55.204 --> 00:00:59.374
+And I&#x27;ll just run a few test cases, like average c, 1, 2, 3 here.
+
+00:00:59.374 --> 00:01:00.484
+OK, that seems to work.
+
+00:01:00.484 --> 00:01:05.944
+Maybe I&#x27;ll do average, and then maybe c negative 1, negative 2, negative 3.
+
+00:01:05.944 --> 00:01:07.724
+That seems to work as well.
+
+00:01:07.724 --> 00:01:12.821
+Now, the reason you might not do this and instead spend more time to write your own
+
+00:01:12.821 --> 00:01:15.584
+test is simply just robustness of your tests.
+
+00:01:15.584 --> 00:01:20.739
+Notice, I can very quickly test for a lot of different scenarios in my tests here
+
+00:01:20.739 --> 00:01:23.984
+and make sure that my function works as it expects.
+
+00:01:23.984 --> 00:01:27.764
+It&#x27;s also very useful if you&#x27;re collaborating with others.
+
+00:01:27.764 --> 00:01:32.444
+Let&#x27;s say you&#x27;re both-- somebody else and you are both writing the average function.
+
+00:01:32.444 --> 00:01:37.281
+Well, you could collectively decide on what tests you will run to make sure that the
+
+00:01:37.281 --> 00:01:38.894
+average function is correct.
+
+00:01:38.894 --> 00:01:43.212
+And if somebody later were to go into the average function and make a change, they
+
+00:01:43.212 --> 00:01:47.214
+could test to make sure that their change did not break the code altogether.
+
+00:01:47.214 --> 00:01:50.673
+So this is a good way to standardize what it means for your code to
+
+00:01:50.673 --> 00:01:51.654
+be correct as well.
+
+00:01:52.632 --> 00:01:55.082
+You know what unit testing is, can you define it?
+
+00:01:55.082 --> 00:02:00.302
+Well, unit testing is when you use other code to test your code.
+
+00:02:00.302 --> 00:02:01.272
+Right.
+
+00:02:01.272 --> 00:02:07.062
+So say you&#x27;ve broken your code up into nice little functions like a good programmer.
+
+00:02:07.062 --> 00:02:10.802
+And you want to make sure that those functions are giving you the right values.
+
+00:02:10.802 --> 00:02:13.692
+What you&#x27;re doing with unit testing is, you&#x27;re writing a bunch of other code.
+
+00:02:13.692 --> 00:02:15.742
+Or a little bit of code.
+
+00:02:15.742 --> 00:02:19.092
+Sometimes a lot, it depends on how thorough you want to be in your testing.
+
+00:02:19.092 --> 00:02:24.442
+And what you have is known input and known output.
+
+00:02:24.442 --> 00:02:27.433
+And you&#x27;re going to feed your input to the functions you&#x27;re testing, and you&#x27;re
+
+00:02:27.433 --> 00:02:30.122
+going to make sure that they give you the output that you&#x27;re expecting.
+
+00:02:30.122 --> 00:02:33.586
+And if they don&#x27;t give you the output that you&#x27;re expecting, that indicates that
+
+00:02:33.586 --> 00:02:34.582
+there&#x27;s probably a bug.
+
+00:02:34.582 --> 00:02:39.722
+Which also kind of supports the idea that unit testing is good for debugging.
+
+00:02:39.722 --> 00:02:44.956
+And if you are very conscientious about your code and doing unit testing, you&#x27;re
+
+00:02:44.956 --> 00:02:50.322
+going to run your unit tests every time you either run your code or make a change.
+
+00:02:50.322 --> 00:02:53.624
+Because you might have inadvertently introduced a bug into the
+
+00:02:53.624 --> 00:02:55.062
+code that you&#x27;re modifying.
+
+00:02:55.062 --> 00:03:00.339
+So it&#x27;s a way of verifying, it&#x27;s a way of detecting bugs, and also verifying that
+
+00:03:00.339 --> 00:03:05.617
+any changes you make in the process of writing more functions for your program or
+
+00:03:05.617 --> 00:03:09.917
+modifying functionality in your program don&#x27;t introduce other bugs.
+
+00:03:09.919 --> 00:03:14.938
+And so the very most basic unit test is just a function that lets you know when any
+
+00:03:14.938 --> 00:03:16.329
+behavior is unexpected.
+
+00:03:16.329 --> 00:03:18.499
+And so let&#x27;s go ahead and write our first unit test.
+
+00:03:21.409 --> 00:03:24.409
+So I&#x27;m going to make a new directory called testing.
+
+00:03:24.409 --> 00:03:28.199
+And inside that, we&#x27;re going to go ahead and write our first test.
+
+00:03:28.199 --> 00:03:33.829
+And so let&#x27;s write a very simple function, maybe something like sum.
+
+00:03:33.829 --> 00:03:38.189
+And what sum does is it&#x27;s just a function that takes a couple of numbers.
+
+00:03:38.189 --> 00:03:39.379
+Let&#x27;s do function sum.
+
+00:03:39.379 --> 00:03:42.439
+That takes an x and a y.
+
+00:03:42.439 --> 00:03:44.569
+And let&#x27;s just return the sum of those two numbers.
+
+00:03:44.569 --> 00:03:47.599
+So return x plus y.
+
+00:03:47.599 --> 00:03:49.589
+So pretty simple.
+
+00:03:49.589 --> 00:03:52.669
+I&#x27;m pretty confident that this code does what I think it does.
+
+00:03:52.669 --> 00:03:54.589
+Let&#x27;s go ahead and write some tests anyway.
+
+00:03:54.589 --> 00:03:57.959
+And so how might we go about doing that?
+
+00:03:57.959 --> 00:04:00.359
+Well, we could write a function that does that.
+
+00:04:00.359 --> 00:04:06.000
+Or we could just do console.assert, which is basically saying, I&#x27;m going to assert
+
+00:04:06.000 --> 00:04:10.609
+that this thing is true, and if it&#x27;s not true, then throw an error.
+
+00:04:10.609 --> 00:04:18.649
+And so let&#x27;s just assert that sum of 1 and 1 gives us 2.
+
+00:04:18.649 --> 00:04:27.379
+And if it doesn&#x27;t, then we can throw an error that says error summing 1 and 1.
+
+00:04:27.379 --> 00:04:30.289
+So we can save this and run it using Node.
+
+00:04:30.289 --> 00:04:34.600
+And we get no output, which is a good thing because if there&#x27;s no error, it means
+
+00:04:34.600 --> 00:04:35.559
+our assert passed.
+
+00:04:35.559 --> 00:04:39.589
+And so let&#x27;s see what this looks like if we had written assert that doesn&#x27;t pass.
+
+00:04:39.589 --> 00:04:44.699
+And so say we asserted that 1 and 1 was actually 3.
+
+00:04:44.699 --> 00:04:47.669
+And let me go ahead and quiet this ESLint.
+
+00:04:57.639 --> 00:05:03.057
+So if my now assert that sum of 1 and 1 is 3, then when we run this,
+
+00:05:03.057 --> 00:05:05.129
+we get an assertion error.
+
+00:05:05.129 --> 00:05:07.179
+It says assertion error.
+
+00:05:07.179 --> 00:05:08.099
+Error summing 1 and 1.
+
+00:05:08.099 --> 00:05:10.917
+And so we just effectively wrote our very first test.
+
+00:05:10.917 --> 00:05:18.068
+Speaking of testing and debugging, once you&#x27;ve written a program that&#x27;s modular, you
+
+00:05:18.068 --> 00:05:20.044
+still have to test it.
+
+00:05:20.044 --> 00:05:25.114
+And the process of testing is really just coming up with inputs.
+
+00:05:25.114 --> 00:05:28.234
+Figuring out what outputs you expect.
+
+00:05:28.234 --> 00:05:29.714
+And then running your program.
+
+00:05:29.714 --> 00:05:33.964
+Does the output that the program give match what you expected?
+
+00:05:33.964 --> 00:05:36.284
+If it does, great, you&#x27;re done.
+
+00:05:36.284 --> 00:05:39.304
+But if it doesn&#x27;t, you have to go to this debugging step.
+
+00:05:39.304 --> 00:05:41.924
+And the debugging step is the hardest part.
+
+00:05:41.924 --> 00:05:47.160
+And it&#x27;s really just figuring out why the program crashed, or why the program didn&#x27;t
+
+00:05:47.160 --> 00:05:48.792
+give you the answer that you expected it to give.

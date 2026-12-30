@@ -1,0 +1,280 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.444
+And one big problem in computing, and artificial intelligence more generally, is the
+
+00:00:04.444 --> 00:00:05.911
+problem of computer vision.
+
+00:00:05.911 --> 00:00:10.014
+Computer vision is all about computational methods for analyzing and understanding
+
+00:00:10.014 --> 00:00:14.217
+images, that you might have pictures that you want the computer to figure out how to
+
+00:00:14.217 --> 00:00:18.320
+deal with, how to process those images, and figure out how to produce some sort of
+
+00:00:18.320 --> 00:00:19.621
+useful result out of this.
+
+00:00:19.621 --> 00:00:23.324
+You&#x27;ve seen this in the context of social media websites that are able to look at a
+
+00:00:23.324 --> 00:00:26.893
+photo that contains a whole bunch of faces, and it&#x27;s able to figure out what&#x27;s a
+
+00:00:26.893 --> 00:00:29.971
+picture of whom and label those and tag them with appropriate people.
+
+00:00:29.971 --> 00:00:34.511
+This is becoming increasingly relevant as we begin to discuss self-driving cars.
+
+00:00:34.511 --> 00:00:38.861
+These cars now have cameras, and we would like for the computer to have some sort of
+
+00:00:38.861 --> 00:00:43.055
+algorithm that looks at the images and figures out, what color is the light, what
+
+00:00:43.055 --> 00:00:45.851
+cars are around us and in what direction, for example.
+
+00:00:45.851 --> 00:00:50.065
+And so computer vision is all about taking an image and figuring out what sort of
+
+00:00:50.065 --> 00:00:53.551
+computation-- what sort of calculation-- we can do with that image.
+
+00:00:53.551 --> 00:00:57.391
+It&#x27;s also relevant in the context of something like handwriting recognition.
+
+00:00:57.391 --> 00:01:01.534
+This, what you&#x27;re looking at, is an example of the MNIST dataset-- it&#x27;s a big
+
+00:01:01.534 --> 00:01:05.945
+dataset just of handwritten digits-- that we could use to, ideally, try and figure
+
+00:01:05.945 --> 00:01:10.410
+out how to predict, given someone&#x27;s handwriting, given a photo of a digit that they
+
+00:01:10.410 --> 00:01:14.123
+have drawn, can you predict whether it&#x27;s a 0, 1, 2, 3, 4, 5, 6, 7, 8,
+
+00:01:14.123 --> 00:01:15.091
+or 9, for example.
+
+00:01:15.091 --> 00:01:19.086
+So this sort of handwriting recognition is yet another task that we might want to
+
+00:01:19.086 --> 00:01:22.391
+use computer vision tasks and tools to be able to apply it towards.
+
+00:01:22.792 --> 00:01:26.438
+And so to give a more concrete example of why it is that this kind of thing could be
+
+00:01:26.438 --> 00:01:30.523
+useful, let&#x27;s take this kernel matrix, for example, which is quite a famous one,
+
+00:01:30.523 --> 00:01:33.894
+that has an 8 in the middle and then all of the neighboring pixels
+
+00:01:33.894 --> 00:01:35.018
+that get a negative 1.
+
+00:01:35.018 --> 00:01:39.837
+And let&#x27;s imagine we wanted to apply that to a three-by-three part of an image that
+
+00:01:39.837 --> 00:01:42.798
+looks like this, where all the values are the same.
+
+00:01:42.798 --> 00:01:44.948
+They&#x27;re all 20, for instance.
+
+00:01:44.948 --> 00:01:49.115
+Well, in this case, if you do 20 times 8, and then subtract 20, subtract 20,
+
+00:01:49.115 --> 00:01:53.610
+subtract 20, for each of the eight neighbors, well, the result of that is you just
+
+00:01:53.610 --> 00:01:56.078
+get that expression, which comes out to be 0.
+
+00:01:56.078 --> 00:02:00.003
+You multiply 20 by 8, but then you subtracted 28 times according
+
+00:02:00.003 --> 00:02:01.598
+to that particular kernel.
+
+00:02:01.598 --> 00:02:03.788
+The result of all of that is just 0.
+
+00:02:03.788 --> 00:02:08.994
+So the takeaway here is that when a lot of the pixels are the same value, we end up
+
+00:02:08.994 --> 00:02:10.688
+getting a value close to 0.
+
+00:02:10.688 --> 00:02:15.182
+If, though, we had something like this, 20s along this first row, then 50s in the
+
+00:02:15.182 --> 00:02:19.510
+second row, and 50s in the third row, well, then when you do this same kind of
+
+00:02:19.510 --> 00:02:24.060
+math-- 20 times negative 1, 20 times negative 1, so on and so forth-- then I get a
+
+00:02:24.060 --> 00:02:27.168
+higher value-- a value like 90, in this particular case.
+
+00:02:27.168 --> 00:02:32.694
+And so the more general idea here is that by applying this kernel, negative 1s, 8 in
+
+00:02:32.694 --> 00:02:37.826
+the middle, and then negative 1s, what I get is when this middle value is very
+
+00:02:37.826 --> 00:02:43.090
+different from the neighboring values-- like 50 is greater than these 20s-- then
+
+00:02:43.090 --> 00:02:45.788
+you&#x27;ll end up with a value higher than 0.
+
+00:02:45.788 --> 00:02:49.746
+Like if this number is higher than its neighbors, you end up getting a bigger
+
+00:02:49.746 --> 00:02:54.013
+output, but if this value is the same as all of its neighbors, then you get a lower
+
+00:02:54.013 --> 00:02:55.208
+output, something like 0.
+
+00:02:55.208 --> 00:02:57.015
+And so I&#x27;ll show you an example of that.
+
+00:02:57.015 --> 00:03:04.853
+I have here, in filter.py, a file that uses Python&#x27;s image library, or PIL, to do
+
+00:03:04.853 --> 00:03:06.885
+some image filtering.
+
+00:03:06.885 --> 00:03:08.565
+I go ahead and open an image.
+
+00:03:08.565 --> 00:03:11.825
+And then all I&#x27;m going to do is apply a kernel to that image.
+
+00:03:11.825 --> 00:03:16.115
+It&#x27;s going to be a three-by-three kernel, the same kind of kernel we saw before.
+
+00:03:16.115 --> 00:03:17.515
+And here is the kernel.
+
+00:03:17.515 --> 00:03:21.275
+This is just a list representation of the same matrix that I showed you a moment
+
+00:03:21.275 --> 00:03:23.625
+ago, with it&#x27;s negative 1, negative 1, negative 1.
+
+00:03:23.625 --> 00:03:26.475
+The second row is negative 1, 8, negative 1.
+
+00:03:26.475 --> 00:03:28.605
+The third row is all negative 1s.
+
+00:03:28.605 --> 00:03:33.395
+And then at the end, I&#x27;m going to go ahead and show the filtered image.
+
+00:03:33.395 --> 00:03:40.024
+So if, for example, I go into convolution directory and I open up an image like
+
+00:03:40.024 --> 00:03:46.905
+bridge.png, this is what an input image might look like, just an image of a bridge
+
+00:03:46.905 --> 00:03:47.995
+over a river.
+
+00:03:47.995 --> 00:03:53.085
+Now I&#x27;m going to go ahead and run this filter program on the bridge.
+
+00:03:53.085 --> 00:03:55.545
+And what I get is this image here.
+
+00:03:55.545 --> 00:03:59.963
+Just by taking the original image and applying that filter to each three-by-three
+
+00:03:59.963 --> 00:04:04.436
+grid, I&#x27;ve extracted all of the boundaries, all of the edges inside the image that
+
+00:04:04.436 --> 00:04:06.835
+separate one part of the image from another.
+
+00:04:06.835 --> 00:04:10.663
+So here I&#x27;ve got a representation of boundaries between particular
+
+00:04:10.663 --> 00:04:11.765
+parts of the image.
+
+00:04:11.765 --> 00:04:15.622
+And you might imagine that if a machine learning algorithm is trying to learn like
+
+00:04:15.622 --> 00:04:18.585
+what an image is of, a filter like this could be pretty useful.
+
+00:04:18.585 --> 00:04:22.636
+Maybe the machine learning algorithm doesn&#x27;t care about all of the
+
+00:04:22.636 --> 00:04:23.925
+details of the image.
+
+00:04:23.925 --> 00:04:25.935
+It just cares about certain useful features.
+
+00:04:25.935 --> 00:04:30.366
+It cares about particular shapes that are able to help it determine that based on
+
+00:04:30.366 --> 00:04:33.265
+the image, this is going to be a bridge, for example.
+
+00:04:33.265 --> 00:04:37.984
+And so this type of idea of image convolution can allow us to apply filters to
+
+00:04:37.984 --> 00:04:43.066
+images that allow us to extract useful results out of those images-- taking an image
+
+00:04:43.066 --> 00:04:45.042
+and extracting its edges, for example.
+
+00:04:45.506 --> 00:04:52.586
+You could take as input this picture of a dog, which is clearly a dog.
+
+00:04:52.586 --> 00:04:55.826
+And you could modify it just a little bit.
+
+00:04:55.826 --> 00:04:59.866
+Just add in a very small amount of noise.
+
+00:04:59.866 --> 00:05:04.755
+What I&#x27;m going to do is now I&#x27;m going to create a new image which
+
+00:05:04.755 --> 00:05:06.486
+is that original image.
+
+00:05:06.486 --> 00:05:11.585
+Now with every single pixel, I&#x27;m going to add a very small epsilon in the direction
+
+00:05:11.585 --> 00:05:12.446
+of that noise.
+
+00:05:12.446 --> 00:05:16.574
+And what you get out is this new image, which you could stare at however long you
+
+00:05:16.574 --> 00:05:19.326
+want, you&#x27;re not going to able to tell the difference.
+
+00:05:19.326 --> 00:05:23.846
+Basically to the human eye, these two look exactly identical.
+
+00:05:23.846 --> 00:05:29.482
+Except when you take your machine learning classifier, which is trained on original
+
+00:05:29.482 --> 00:05:35.186
+unperturbed data, and now apply it to this new image, it&#x27;s classified as an ostrich.

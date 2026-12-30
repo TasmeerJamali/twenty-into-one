@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.088 --> 00:00:05.616
+Once you have your set of primitives for a particular language,
+
+00:00:05.616 --> 00:00:08.688
+you can start creating expressions.
+
+00:00:08.688 --> 00:00:12.648
+And these expressions are going to be combinations of the
+
+00:00:12.648 --> 00:00:15.358
+primitives in the programming language.
+
+00:00:15.358 --> 00:00:17.638
+And the expressions are going to have some value.
+
+00:00:17.638 --> 00:00:23.288
+And they&#x27;re going up some meaning in the programming language.
+
+00:00:23.288 --> 00:00:28.868
+Let&#x27;s do a little bit of a parallel with English just so you see what I mean.
+
+00:00:28.868 --> 00:00:32.078
+In English, the primitive constructs are going to be words.
+
+00:00:32.078 --> 00:00:34.038
+There&#x27;s a lot of words in the English language.
+
+00:00:34.038 --> 00:00:38.893
+Programming languages-- in Python, there are primitives, but there aren&#x27;t
+
+00:00:38.893 --> 00:00:39.958
+as many of them.
+
+00:00:39.958 --> 00:00:47.131
+There are floats, Booleans, these are numbers, strings, and simple operators, like
+
+00:00:47.131 --> 00:00:50.018
+addition, subtraction, and so on.
+
+00:00:50.018 --> 00:00:53.078
+So we have primitive constructs.
+
+00:00:53.078 --> 00:01:00.118
+Using these primitive constructs, we can start creating, in English, phrases,
+
+00:01:00.118 --> 00:01:04.598
+sentences, and the same in programming languages.
+
+00:01:04.598 --> 00:01:09.218
+In English, we can say something like, &quot;cat, dog, boy.
+
+00:01:09.218 --> 00:01:13.208
+That, we say, is not syntactically valid.
+
+00:01:13.208 --> 00:01:15.018
+That&#x27;s bad syntax.
+
+00:01:15.018 --> 00:01:16.768
+That&#x27;s noun, noun, noun.
+
+00:01:16.768 --> 00:01:20.008
+That doesn&#x27;t make sense.
+
+00:01:20.008 --> 00:01:23.788
+What does have good syntax in English is noun, verb, noun.
+
+00:01:23.788 --> 00:01:27.638
+So, &quot;cat, hugs boy&quot; is syntactically valid.
+
+00:01:27.638 --> 00:01:31.745
+Similarly, in a programming language, something like this-- in Python, in this
+
+00:01:31.745 --> 00:01:35.168
+case-- a word and then the number five doesn&#x27;t really make sense.
+
+00:01:35.168 --> 00:01:36.848
+It&#x27;s not syntactically valid.
+
+00:01:37.213 --> 00:01:43.379
+So the syntax tells us which sequences of characters and
+
+00:01:43.379 --> 00:01:47.783
+symbols constitute a well-formed string.
+
+00:01:53.293 --> 00:02:04.953
+So it would tell us, maybe, that we could write something like x equals 3 plus 4.
+
+00:02:07.643 --> 00:02:10.143
+And that&#x27;s syntactically correct.
+
+00:02:10.143 --> 00:02:11.923
+It&#x27;s well-formed.
+
+00:02:11.923 --> 00:02:19.773
+It might also tell us that x equals 3 blank 4 is not syntactically correct.
+
+00:02:19.773 --> 00:02:21.243
+It&#x27;s not a legal string.
+
+00:02:23.823 --> 00:02:29.332
+So by analogy with English, the syntax describes which strings
+
+00:02:29.332 --> 00:02:33.063
+of words constitute well-formed sentences.
+
+00:02:37.303 --> 00:02:39.083
+Well-formed.
+
+00:02:39.083 --> 00:02:42.343
+Not necessarily meaningful.
+
+00:02:42.343 --> 00:02:48.668
+So it would tell you that some sentence like Susan is
+
+00:02:48.668 --> 00:02:53.203
+building is syntactically well-formed.
+
+00:02:53.203 --> 00:02:54.513
+It may not be very sensible.
+
+00:02:54.958 --> 00:02:59.571
+I&#x27;m going to go ahead and type Python again of Hello.py and this time when I hit
+
+00:02:59.571 --> 00:03:04.343
+Enter, I&#x27;m hoping I&#x27;m going to see hello, world, but here we have an error on the
+
+00:03:04.343 --> 00:03:08.232
+screen, a so-called syntax error, which refers to my having made a
+
+00:03:08.232 --> 00:03:09.587
+mistake at my keyboard.
+
+00:03:09.587 --> 00:03:12.477
+And this one, fortunately, is pretty straightforward.
+
+00:03:12.477 --> 00:03:16.857
+It indeed says that this open parenthesis was never closed.
+
+00:03:16.857 --> 00:03:19.397
+And so that&#x27;s probably pretty intuitive.
+
+00:03:19.948 --> 00:03:21.888
+Notice where it says syntax error.
+
+00:03:21.888 --> 00:03:25.998
+A syntax error is a problem with the code that you have typed, your syntax.
+
+00:03:25.998 --> 00:03:29.895
+Just like English and other human languages have syntax associated with them, so
+
+00:03:29.895 --> 00:03:30.528
+does my code.
+
+00:03:30.528 --> 00:03:32.028
+And it&#x27;s not quite correct.
+
+00:03:32.028 --> 00:03:33.228
+Something is awry.
+
+00:03:33.228 --> 00:03:35.238
+I didn&#x27;t follow the instructions properly.
+
+00:03:35.238 --> 00:03:38.988
+And it does elaborate for me, unterminated string literal.
+
+00:03:38.988 --> 00:03:40.218
+Now, that&#x27;s a bit arcane.
+
+00:03:40.218 --> 00:03:42.228
+That is a bit of a confusing error message.
+
+00:03:42.228 --> 00:03:46.818
+But unterminated would generally mean that I started something but didn&#x27;t stop it.
+
+00:03:46.818 --> 00:03:47.928
+I didn&#x27;t terminate it.
+
+00:03:47.928 --> 00:03:51.661
+String, of course, is a sequence of text, like we&#x27;ve discussed before--
+
+00:03:51.661 --> 00:03:52.608
+or stir in Python.
+
+00:03:52.608 --> 00:03:55.878
+And literal generally refers to something that you literally typed.
+
+00:03:55.878 --> 00:03:56.958
+It&#x27;s not a variable.
+
+00:03:56.958 --> 00:04:00.978
+It&#x27;s something like quote unquote-- or just &quot;hello world.
+
+00:04:00.978 --> 00:04:06.018
+So the fix here, of course, is going to be to go ahead and terminate that string and
+
+00:04:06.018 --> 00:04:07.518
+actually close the quote.
+
+00:04:07.518 --> 00:04:12.814
+And if I now go back down into my terminal window and rerun Python of hello.py, now
+
+00:04:12.814 --> 00:04:14.728
+I&#x27;m saying hello to the world.
+
+00:04:14.728 --> 00:04:19.372
+So the catch with syntax errors here is that syntax errors are entirely
+
+00:04:19.372 --> 00:04:20.418
+on you to solve.
+
+00:04:20.418 --> 00:04:23.534
+A syntax error is a problem that you&#x27;ve got to go back into your code
+
+00:04:23.534 --> 00:04:24.618
+and fix from the get-go.
+
+00:04:24.618 --> 00:04:28.978
+You can&#x27;t just kind of hope that it&#x27;s going to resolve itself or expect that other
+
+00:04:28.978 --> 00:04:31.158
+parts of your code will catch it for you.
+
+00:04:31.158 --> 00:04:33.468
+Syntax errors just must be fixed.

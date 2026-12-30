@@ -1,0 +1,304 @@
+WEBVTT
+
+00:00:00.010 --> 00:00:02.867
+Below that on line 89 down through 95,
+
+00:00:02.867 --> 00:00:06.400
+we&#x27;re actually calling love.graphics.rectangle.
+
+00:00:06.400 --> 00:00:09.010
+And these are drawing the two paddles and then the ball.
+
+00:00:09.010 --> 00:00:13.962
+So, note, love.graphics.rectangle fill mode, because we want the paddles to be
+
+00:00:13.962 --> 00:00:16.120
+completely filled, as is the ball.
+
+00:00:16.120 --> 00:00:21.250
+We&#x27;re giving it an xy of 1030 and a width height of 520.
+
+00:00:21.250 --> 00:00:26.379
+And on 992, we&#x27;re-- and that&#x27;ll have the effect of drawing it a little bit shifted
+
+00:00:26.379 --> 00:00:30.070
+from the top left corner, five pixels wide, 20 pixels tall.
+
+00:00:30.070 --> 00:00:35.060
+On line 92, we&#x27;re doing the same thing, except we&#x27;re going virtual width minus 10.
+
+00:00:35.060 --> 00:00:38.840
+So it&#x27;s going to go to the right edge of our screen, virtual width minus 10.
+
+00:00:38.840 --> 00:00:40.460
+So 432 minus 10.
+
+00:00:40.460 --> 00:00:43.060
+So 422.
+
+00:00:43.060 --> 00:00:45.170
+And then virtual height minus 50.
+
+00:00:45.170 --> 00:00:49.349
+So it&#x27;s going to be slightly-- it&#x27;s going to be slightly up from the
+
+00:00:49.349 --> 00:00:50.640
+bottom of the screen.
+
+00:00:50.640 --> 00:00:54.340
+So we have our top left paddle and our bottom right paddle.
+
+00:00:54.340 --> 00:00:55.720
+And then the ball is dead center.
+
+00:00:55.720 --> 00:00:58.870
+So we&#x27;re sitting-- doing another graphics-- rectangle call.
+
+00:00:58.870 --> 00:01:00.880
+Virtual width minus two divided by two.
+
+00:01:00.880 --> 00:01:04.509
+So right in the middle, minus two, because our ball is going to be two pixels wide
+
+00:01:04.509 --> 00:01:05.350
+by two pixels tall.
+
+00:01:05.350 --> 00:01:07.270
+And same thing with virtual height, minus two.
+
+00:01:07.270 --> 00:01:09.880
+Our virtual height divided by two, minus two.
+
+00:01:09.880 --> 00:01:14.840
+So I&#x27;m going to go ahead and CD into the Pong 2 directory and run it.
+
+00:01:14.840 --> 00:01:18.590
+And that has the effect of we have our new font here in the middle.
+
+00:01:18.590 --> 00:01:22.840
+So it looks nice and retro, much more so than the Arial font as before.
+
+00:01:22.840 --> 00:01:25.950
+We have a rectangle here, five pixels wide by 20 pixels tall.
+
+00:01:25.950 --> 00:01:29.905
+A ball in the middle, which is four pixels wide by four pixels tall, and then a
+
+00:01:29.905 --> 00:01:34.060
+paddle on the bottom right, which is the same dimensions as the paddle on the left.
+
+00:01:34.060 --> 00:01:36.210
+So it looks very similar to Pong.
+
+00:01:36.210 --> 00:01:39.540
+It&#x27;s not interactive at all, but we sort of getting the feel of what we want our
+
+00:01:39.540 --> 00:01:40.580
+application to look like.
+
+00:01:40.580 --> 00:01:41.958
+We have it mostly sketched out.
+
+00:01:42.423 --> 00:01:47.231
+And so in love.update, which is our first actual use of the update function on line
+
+00:01:47.231 --> 00:01:49.953
+75 with the (dt) parameter that gets passed in.
+
+00:01:49.953 --> 00:01:53.798
+Note, remember that LOVE 2D will pass that in for us, but we need to give it-- we
+
+00:01:53.798 --> 00:01:55.743
+need to define the behavior inside of it.
+
+00:01:55.743 --> 00:02:00.290
+We&#x27;re using love.keyboard.isDown, and we&#x27;re passing in the string w and
+
+00:02:00.290 --> 00:02:01.763
+s for this first block.
+
+00:02:01.763 --> 00:02:04.173
+This first block here is player one&#x27;s movement.
+
+00:02:04.173 --> 00:02:08.927
+So, traditionally, on computer WASD is to move-- and this example, we&#x27;re going to
+
+00:02:08.927 --> 00:02:13.621
+allow ourselves to move both paddles, so we&#x27;re going to use w and s for the left
+
+00:02:13.621 --> 00:02:16.203
+paddle, and up or down for the right paddle.
+
+00:02:16.203 --> 00:02:22.358
+So if love.keyboard.isDown w, which means-- or we&#x27;ve currently pressing the W key,
+
+00:02:22.358 --> 00:02:28.213
+player 1y is going to get itself, plus negative paddle speed times delta time.
+
+00:02:28.213 --> 00:02:29.623
+So it&#x27;s going to move up.
+
+00:02:29.623 --> 00:02:33.423
+It&#x27;s going to take negative paddle speed, multiply it by delta time, and add that
+
+00:02:33.423 --> 00:02:36.753
+onto our y value, which will have the effect of shifting our paddle up.
+
+00:02:36.753 --> 00:02:41.653
+And it&#x27;s the opposite for-- on line 82 for-- if we&#x27;re pressing the s key.
+
+00:02:41.653 --> 00:02:47.745
+We need to increase the y by positive paddle speed, because recall, y-axis movement
+
+00:02:47.745 --> 00:02:50.533
+is-- up is negative, down is positive.
+
+00:02:50.533 --> 00:02:55.657
+We&#x27;re doing the exact same thing with the paddle on the right except we&#x27;re using up
+
+00:02:55.657 --> 00:02:58.500
+and down as the strings into love.keyboard.isDown.
+
+00:02:58.692 --> 00:03:01.262
+We need some way of detecting collision.
+
+00:03:01.262 --> 00:03:08.972
+So in 2D games, generally, there&#x27;s a concept of aa bb collision detection.
+
+00:03:08.972 --> 00:03:14.238
+And what this is is axis aligned bounding box collision detection, which means that
+
+00:03:14.238 --> 00:03:19.505
+we have bounding boxes, just rectangles, quads, which have an x and a y and a width
+
+00:03:19.505 --> 00:03:21.662
+and a height which are nonrotated.
+
+00:03:21.662 --> 00:03:24.092
+So they&#x27;re completely aligned with our axes.
+
+00:03:24.092 --> 00:03:26.432
+They&#x27;re completely parallel perpendicular.
+
+00:03:26.432 --> 00:03:32.126
+So the only way that we can get this easy math, the aa bb collision detection
+
+00:03:32.126 --> 00:03:35.602
+working is if we have no rotation of our boxes.
+
+00:03:35.602 --> 00:03:37.062
+They have to be completely aligned.
+
+00:03:37.062 --> 00:03:42.708
+But if they are, we have a very simple algorithm, which is we&#x27;re just making sure
+
+00:03:42.708 --> 00:03:47.309
+that no edges of our boxes are outside the opposite edges of our--
+
+00:03:47.309 --> 00:03:48.912
+of the other rectangle.
+
+00:03:48.912 --> 00:03:54.692
+So if we have one rectangle-- and I&#x27;ll illustrate this on the screen here.
+
+00:03:54.692 --> 00:03:56.912
+We have two rectangles.
+
+00:03:56.912 --> 00:04:03.477
+If this top edge is below this edge, we know no matter what, they&#x27;re not going to
+
+00:04:03.477 --> 00:04:06.152
+inter-- they&#x27;re not intersecting.
+
+00:04:06.152 --> 00:04:08.342
+There is no way it can because it&#x27;s below here.
+
+00:04:08.342 --> 00:04:12.408
+So no matter where it is on the x and the y, if it&#x27;s below here,
+
+00:04:12.408 --> 00:04:13.742
+it&#x27;s not a collision.
+
+00:04:13.742 --> 00:04:19.542
+If this edge is on this side of this rectangle, we know, as well, there&#x27;s no way
+
+00:04:19.542 --> 00:04:21.572
+those two boxes can overlap.
+
+00:04:21.572 --> 00:04:24.962
+And it applies to every edge as long as it is the opposite edge.
+
+00:04:24.962 --> 00:04:29.619
+So if this edge is below this one, if this edge is above this one, if this edge is
+
+00:04:29.619 --> 00:04:34.106
+on the right, and this edge is on the left, it means that no matter what, those
+
+00:04:34.106 --> 00:04:35.240
+boxes aren&#x27;t colliding.
+
+00:04:35.886 --> 00:04:40.399
+So if we&#x27;re in our game state, if we&#x27;re in our-- sorry, if we&#x27;re in our play state,
+
+00:04:40.399 --> 00:04:44.913
+if game state is equal to play, if the ball collides with player one, so player one
+
+00:04:44.913 --> 00:04:45.946
+is the left paddle.
+
+00:04:45.946 --> 00:04:52.696
+So if there&#x27;s a collision detected, the ball.dx and dx is our x velocity.
+
+00:04:52.696 --> 00:04:55.796
+So it&#x27;s whatever direction it&#x27;s moving on the x-axis.
+
+00:04:55.796 --> 00:05:02.366
+So it&#x27;s going to be moving to the left if it&#x27;s gone-- if we detected a collision.
+
+00:05:02.366 --> 00:05:06.769
+And it doesn&#x27;t matter whether it&#x27;s moving left or right, but we needed-- what we
+
+00:05:06.769 --> 00:05:09.136
+need to do is set it to its negative value.
+
+00:05:09.136 --> 00:05:13.609
+Because if it&#x27;s moving left and we said-- let&#x27;s say it&#x27;s moving left at its negative
+
+00:05:13.609 --> 00:05:17.071
+20 pixels and we set to 20, the dx is now 20, it&#x27;s going to start
+
+00:05:17.071 --> 00:05:18.136
+moving to the right.
+
+00:05:18.136 --> 00:05:22.443
+It&#x27;s going to have the effect of inverting its x velocity
+
+00:05:22.443 --> 00:05:25.466
+and, therefore, reversing its direction.
+
+00:05:25.466 --> 00:05:29.919
+But what we&#x27;re also doing here with times 1.03 is we&#x27;re multiplying a little bit
+
+00:05:29.919 --> 00:05:31.366
+just to speed up the game.
+
+00:05:31.366 --> 00:05:34.756
+Because we don&#x27;t want the game to into perpetuity just have the same velocity.
+
+00:05:34.756 --> 00:05:36.526
+It&#x27;s not going to ramp up the excitement.
+
+00:05:36.526 --> 00:05:41.100
+We want to keep things going, we want to get some momentum going, so what we&#x27;re
+
+00:05:41.100 --> 00:05:44.632
+going to do is call ball.dx equals its negative value times a
+
+00:05:44.632 --> 00:05:47.006
+scaler that we&#x27;ve determined arbitrarily.
+
+00:05:47.006 --> 00:05:51.945
+In this case, I&#x27;ve decided it should be point-- 1.03 so it&#x27;ll increase
+
+00:05:51.945 --> 00:05:52.620
+it by 3% every time.

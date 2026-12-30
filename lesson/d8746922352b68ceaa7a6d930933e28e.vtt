@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.835
+As you know, the modern machine learning models are justifiably reputed to be very
+
+00:00:07.835 --> 00:00:10.140
+difficult to understand.
+
+00:00:10.140 --> 00:00:18.054
+So if I give you something like the GPT2 model, which we talked about in natural
+
+00:00:18.054 --> 00:00:26.265
+language processing, and I tell you that it has 1.5 billion parameters and then you
+
+00:00:26.265 --> 00:00:28.540
+say, why is it working?
+
+00:00:28.540 --> 00:00:33.481
+Clearly the answer is not because these particular parameters
+
+00:00:33.481 --> 00:00:35.830
+have these particular values.
+
+00:00:35.830 --> 00:00:38.120
+There is no way to understand that.
+
+00:00:38.120 --> 00:00:44.150
+And so the topic today is something that we raised a little bit in the lecture on
+
+00:00:44.150 --> 00:00:50.181
+fairness, where one of the issues there was also that if you can&#x27;t understand the
+
+00:00:50.181 --> 00:00:55.690
+model you can&#x27;t tell if the model has baked-in prejudices by examining it.
+
+00:00:55.690 --> 00:01:01.011
+And so today we&#x27;re going to look at different methods that people have developed to
+
+00:01:01.011 --> 00:01:04.280
+try to overcome this problem of inscrutable models.
+
+00:01:05.683 --> 00:01:11.605
+And the other approach which I&#x27;ll also show you some examples of is that you simply
+
+00:01:11.605 --> 00:01:17.528
+trade off somewhat lower performance for a simple-- a model that&#x27;s simple enough to
+
+00:01:17.528 --> 00:01:18.883
+be able to explain.
+
+00:01:18.883 --> 00:01:25.260
+So things like decision trees and logistic regression and so on typically don&#x27;t
+
+00:01:25.260 --> 00:01:31.880
+perform quite as well as the best, most sophisticated models, although you&#x27;ve seen
+
+00:01:31.880 --> 00:01:38.257
+plenty of examples in this class where, in fact, they do perform quite well and
+
+00:01:38.257 --> 00:01:42.373
+where they&#x27;re not outperformed by the fancy models.
+
+00:01:42.373 --> 00:01:46.853
+But in general, you can do a little better by tweaking a fancy model.
+
+00:01:46.853 --> 00:01:48.823
+But then it becomes incomprehensible.
+
+00:01:48.823 --> 00:01:55.371
+And so people are willing to say, OK, I&#x27;m going to give up 1% or 2% in performance
+
+00:01:55.371 --> 00:01:59.683
+in order to have a model that I can really understand.
+
+00:01:59.683 --> 00:02:04.663
+And the reason it makes sense is because these models are not self-executing.
+
+00:02:04.663 --> 00:02:10.573
+They&#x27;re typically used as advice for some human being who makes ultimate decisions.
+
+00:02:10.573 --> 00:02:17.276
+Your surgeon is not going to look at one of these models that says, take out the
+
+00:02:17.276 --> 00:02:20.543
+guy&#x27;s left kidney and say, OK, I guess.
+
+00:02:20.543 --> 00:02:23.653
+They&#x27;re going to go, well, does that make sense?
+
+00:02:23.653 --> 00:02:26.973
+And in order to answer the question of, does that make sense?
+
+00:02:26.973 --> 00:02:31.532
+It really helps to know what the model is-- what the model&#x27;s
+
+00:02:31.532 --> 00:02:33.583
+recommendation is based on.
+
+00:02:33.583 --> 00:02:35.293
+What is its internal logic?
+
+00:02:35.293 --> 00:02:39.148
+And so even an approximation to that is useful.
+
+00:02:39.279 --> 00:02:46.539
+Well, the granddaddy of the standard just-so story approach to explanation of
+
+00:02:46.539 --> 00:02:53.799
+complex models today comes from this paper and a system called LIME-- Locally
+
+00:02:53.799 --> 00:02:57.759
+Interpretable Model-agnostic Explanations.
+
+00:02:57.759 --> 00:03:03.387
+And just to give you an illustration, you have some complicated model and it&#x27;s
+
+00:03:03.387 --> 00:03:09.376
+trying to explain why the doctor or the human being made a certain decision, or why
+
+00:03:09.376 --> 00:03:11.829
+the model made a certain decision.
+
+00:03:11.829 --> 00:03:15.799
+And so it says, well, here are the data we have about the patient.
+
+00:03:15.799 --> 00:03:18.999
+We know that the patient is sneezing.
+
+00:03:18.999 --> 00:03:23.999
+And we know their weight and their headache and their age and the fact that they
+
+00:03:23.999 --> 00:03:24.999
+have no fatigue.
+
+00:03:24.999 --> 00:03:32.019
+And so the explainer says, well, why did the model decide this patient has the flu?
+
+00:03:32.019 --> 00:03:35.589
+Well, positives are sneeze and headache.
+
+00:03:35.589 --> 00:03:39.359
+And a negative is no fatigue.
+
+00:03:39.359 --> 00:03:45.817
+So it goes into this complicated model and it says, well, I can&#x27;t explain all the
+
+00:03:45.817 --> 00:03:52.035
+numerology that happens in that neural network or Bayesian network or whatever
+
+00:03:52.035 --> 00:03:53.549
+network it&#x27;s using.
+
+00:03:53.549 --> 00:03:58.296
+But I can specify that it looks like these are the most
+
+00:03:58.296 --> 00:04:02.179
+important positive and negative contributors.
+
+00:04:02.250 --> 00:04:10.510
+So then they say, all right, the real model, the hairy, complicated full-bore model
+
+00:04:10.510 --> 00:04:11.622
+is f.
+
+00:04:11.622 --> 00:04:17.185
+And that maps the original data space into some probability.
+
+00:04:17.185 --> 00:04:21.785
+And for example, for classification, f is the probability that x
+
+00:04:21.785 --> 00:04:23.725
+belongs to a certain class.
+
+00:04:23.725 --> 00:04:26.305
+And then they also need a proximity measure.
+
+00:04:26.305 --> 00:04:32.522
+So they need to say, we have to have a way of comparing two cases and saying how
+
+00:04:32.522 --> 00:04:34.775
+close are they to each other?
+
+00:04:34.775 --> 00:04:39.348
+And the reason for that is because, remember, they&#x27;re going to give you an
+
+00:04:39.348 --> 00:04:44.354
+explanation of a particular case and the most relevant things that will help with
+
+00:04:44.354 --> 00:04:49.545
+that explanation are the ones that are near it in this high dimensional input space.
+
+00:04:52.945 --> 00:04:59.409
+So they then define their loss function based on the actual decision algorithm,
+
+00:04:59.409 --> 00:05:04.645
+based on the simplified one, and based on the proximity measure.
+
+00:05:04.645 --> 00:05:12.177
+And they say, well, the best explanation is that g which minimizes this loss
+
+00:05:12.177 --> 00:05:16.488
+function plus the complexity of g.
+
+00:05:16.488 --> 00:05:17.925
+Pretty straightforward.
+
+00:05:17.925 --> 00:05:21.215
+So that&#x27;s our best model.
+
+00:05:26.045 --> 00:05:33.471
+Now, the clever idea here is to say, instead of using all of the data that we
+
+00:05:33.471 --> 00:05:41.089
+started with, what we&#x27;re going to do is to sample the data so that we take more
+
+00:05:41.089 --> 00:05:45.958
+sample points near the point we&#x27;re interested in explaining.

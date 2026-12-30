@@ -1,0 +1,280 @@
+WEBVTT
+
+00:00:00.213 --> 00:00:04.177
+So let&#x27;s consider an alternative to a cue which gives us very different properties,
+
+00:00:04.177 --> 00:00:08.046
+namely a stack, and we saw that in the animation whereby Jack used a stack to put
+
+00:00:08.046 --> 00:00:11.724
+his clothes into a box so that every time he got dressed, he sort of took the
+
+00:00:11.724 --> 00:00:15.498
+sweater from the top, from the top, from the top, and might never wear anything
+
+00:00:15.498 --> 00:00:16.883
+other than black as a result.
+
+00:00:16.923 --> 00:00:20.133
+If he does a wash before he actually reaches the blue in the red sweater there.
+
+00:00:20.423 --> 00:00:26.333
+So a stack, as we&#x27;ve just seen, has a LIFO property to it last in, first out.
+
+00:00:26.503 --> 00:00:29.923
+So if I do a load of law. and I plop some more sweaters on this stack.
+
+00:00:30.093 --> 00:00:33.773
+Well, I&#x27;m presumably going to use the last sweater that went in first as opposed to
+
+00:00:33.773 --> 00:00:37.453
+trying to create a mess and like you know pull the bottommost sweater out, which is
+
+00:00:37.453 --> 00:00:41.177
+just going to be a little more effort than it would be otherwise from just taking it
+
+00:00:41.177 --> 00:00:41.753
+from the top.
+
+00:00:41.963 --> 00:00:46.038
+So sometimes last in first out doesn&#x27;t give you maybe this fairness property you
+
+00:00:46.038 --> 00:00:48.788
+might want for other problems, but it does give you an
+
+00:00:48.788 --> 00:00:50.673
+efficiency, a convenience, certainly.
+
+00:00:50.753 --> 00:00:52.173
+So maybe that might be compelling.
+
+00:00:52.522 --> 00:00:56.716
+And so instead of enqueue and dequeue in the world of stacks, we actually generally
+
+00:00:56.716 --> 00:01:00.960
+say push, which means to push something on top of the stack, and pop, which means to
+
+00:01:00.960 --> 00:01:03.132
+remove something from the top of the stack.
+
+00:01:03.132 --> 00:01:05.652
+But top of the stack is the operative word.
+
+00:01:05.652 --> 00:01:09.462
+You&#x27;re not sliding the blue sweater out from under everything else.
+
+00:01:09.462 --> 00:01:12.167
+You&#x27;re only operating at the top of the data structure.
+
+00:01:12.167 --> 00:01:15.012
+But let&#x27;s focus for the moment on a stack when we do something
+
+00:01:15.012 --> 00:01:16.137
+like this swap function.
+
+00:01:16.137 --> 00:01:21.710
+So for instance, when we had code like this, which was bad, it did not allow us to
+
+00:01:21.710 --> 00:01:24.497
+permanently change the values of x and y.
+
+00:01:24.497 --> 00:01:25.427
+Why?
+
+00:01:25.427 --> 00:01:26.537
+No pun intended.
+
+00:01:26.537 --> 00:01:32.007
+Here on the stack is where the very first function goes in your computer&#x27;s memory.
+
+00:01:32.007 --> 00:01:36.013
+So main, if you have any variables, they go at the bottom of the computer&#x27;s memory
+
+00:01:36.013 --> 00:01:37.577
+once you&#x27;ve loaded that program.
+
+00:01:37.577 --> 00:01:39.027
+So what do I mean by that?
+
+00:01:39.027 --> 00:01:42.965
+Well, if you think back to the code a moment ago, it was things like x and
+
+00:01:42.965 --> 00:01:43.817
+y, and so forth.
+
+00:01:43.817 --> 00:01:49.157
+When main calls swap, swap goes above it on the stack, so to speak.
+
+00:01:49.157 --> 00:01:51.597
+And each of these rectangles, the technical term is frame.
+
+00:01:51.597 --> 00:01:52.817
+So this is a stack frame.
+
+00:01:52.817 --> 00:01:53.987
+This is a stack frame.
+
+00:01:53.987 --> 00:01:57.857
+And if swap called another function, another frame would go on the stack this way.
+
+00:01:57.857 --> 00:02:01.621
+And then as soon as swap returns, though, that memory essentially goes away, or the
+
+00:02:01.621 --> 00:02:04.977
+computer forgets about it, even though the bits are obviously still there.
+
+00:02:04.977 --> 00:02:06.977
+You still have the hardware, but it&#x27;s forgotten.
+
+00:02:06.977 --> 00:02:10.817
+And main remains until main finishes and exits your program.
+
+00:02:10.997 --> 00:02:13.867
+So the simplest form of storage is a stack.
+
+00:02:16.887 --> 00:02:20.877
+And in a stack, you just have an array and a pointer.
+
+00:02:20.877 --> 00:02:26.121
+So here we have an array, which we call A, and then there&#x27;s some portion of this
+
+00:02:26.121 --> 00:02:30.907
+array that&#x27;s used for memory, and the rest of it is free-- it&#x27;s not used.
+
+00:02:30.907 --> 00:02:37.082
+And then there&#x27;s a pointer, sp, that points to the end of the used
+
+00:02:37.082 --> 00:02:39.047
+region in this stack.
+
+00:02:39.047 --> 00:02:46.948
+And if you want to allocate x bytes on the stack, all you do is, you just increment
+
+00:02:46.948 --> 00:02:48.947
+this sp pointer by x.
+
+00:02:48.947 --> 00:02:54.133
+And then, of course, you should also check for overflow to make sure that you don&#x27;t
+
+00:02:54.133 --> 00:02:58.257
+actually go off the end of this array, because if you do that then
+
+00:02:58.257 --> 00:03:00.257
+you&#x27;ll get a segmentation fault.
+
+00:03:00.257 --> 00:03:05.223
+But actually, nowadays, compilers don&#x27;t really check for stack overflow because your
+
+00:03:05.223 --> 00:03:10.011
+stack is usually big enough for most of your program, and when you do get a stack
+
+00:03:10.011 --> 00:03:14.267
+overflow, you&#x27;ll just get a segfault and then you go debug your program.
+
+00:03:14.267 --> 00:03:19.497
+So for efficiency reasons, the stack overflow isn&#x27;t actually checked.
+
+00:03:19.497 --> 00:03:19.997
+OK?
+
+00:03:19.997 --> 00:03:25.742
+And then it returns a pointer to the beginning of the memory that you just
+
+00:03:25.742 --> 00:03:28.847
+allocated, so that&#x27;s just as sp minus x.
+
+00:03:28.847 --> 00:03:31.277
+So that&#x27;s pretty simple.
+
+00:03:31.277 --> 00:03:34.457
+And in fact, this is how the C call stack works.
+
+00:03:34.457 --> 00:03:37.697
+It also uses a stack discipline.
+
+00:03:37.697 --> 00:03:43.676
+So when you call a function, you save local variables and registers on the stack,
+
+00:03:43.676 --> 00:03:47.515
+and you also save the return address of the function
+
+00:03:47.515 --> 00:03:49.877
+that&#x27;s calling another function.
+
+00:03:49.877 --> 00:03:53.387
+And then, when you return, you pop things off the stack.
+
+00:03:53.387 --> 00:03:56.457
+So you can also free things from the stack.
+
+00:03:56.457 --> 00:04:05.177
+So what you do is, you just decrement sp by x if you want to free x bytes.
+
+00:04:05.177 --> 00:04:11.531
+So here we just decremented sp by x, and everything after sp is now
+
+00:04:11.531 --> 00:04:12.582
+considered to be free.
+
+00:04:13.403 --> 00:04:15.693
+There&#x27;s one rule for pointers.
+
+00:04:15.693 --> 00:04:21.332
+With traditional linear stacks is that a parent can pass pointers to its stack
+
+00:04:21.332 --> 00:04:23.573
+variables down to its children.
+
+00:04:23.573 --> 00:04:25.373
+But not the other way around.
+
+00:04:25.373 --> 00:04:29.943
+A child can&#x27;t pass a pointer to some local variable back to its parent.
+
+00:04:29.943 --> 00:04:32.763
+So if you do that, you&#x27;ll get a bug in your program.
+
+00:04:32.763 --> 00:04:35.683
+How many of you have tried doing that before?
+
+00:04:35.683 --> 00:04:39.003
+Yeah, so a lot of you.
+
+00:04:39.003 --> 00:04:43.103
+So let&#x27;s see why that causes a problem.
+
+00:04:43.103 --> 00:04:50.125
+So if I&#x27;m calling-- if I call b, and I pass a pointer to some local variable in b
+
+00:04:50.125 --> 00:04:56.020
+stack to a, and then now when a calls c, It&#x27;s going to overwrite the
+
+00:04:56.020 --> 00:04:58.013
+space that b was using.
+
+00:04:58.013 --> 00:05:02.869
+And if b&#x27;s local variable was stored in the space that c has now overwritten, then
+
+00:05:02.869 --> 00:05:04.823
+you&#x27;re just going to see garbage.
+
+00:05:04.823 --> 00:05:09.683
+And when you try to access that, you&#x27;re not going to get the correct value.
+
+00:05:09.683 --> 00:05:15.096
+So you can pass a pointer to a&#x27;s local variable down to any of these descendant
+
+00:05:15.096 --> 00:05:19.343
+function calls, because they all see the same view of a stack.
+
+00:05:19.343 --> 00:05:23.285
+And that&#x27;s not going to be overwritten while these descendant
+
+00:05:23.285 --> 00:05:25.223
+function calls are proceeding.
+
+00:05:25.223 --> 00:05:31.363
+But if you pass it the other way, then potentially the variable that you had a
+
+00:05:31.363 --> 00:05:31.953
+pointer to is going to be overwritten.

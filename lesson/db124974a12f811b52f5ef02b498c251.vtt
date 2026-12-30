@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.730
+Well, we could just.
+
+00:00:00.840 --> 00:00:05.786
+Declare a variable like n, set it equal to 3, and then use n in both places, and
+
+00:00:05.786 --> 00:00:07.270
+that&#x27;s pretty darn good.
+
+00:00:07.350 --> 00:00:10.995
+That&#x27;s better because now we are reusing the value, but we can do
+
+00:00:10.995 --> 00:00:12.060
+1 better than this.
+
+00:00:12.110 --> 00:00:16.280
+It turns out in C and in many languages too, there&#x27;s the notion of a constant
+
+00:00:16.280 --> 00:00:20.720
+whereby if you want to store something in a variable but you want to signal to the
+
+00:00:20.720 --> 00:00:25.161
+compiler that this value should never change and better still, you want to prevent
+
+00:00:25.161 --> 00:00:29.493
+yourself, a human, or Not to mention a colleague from accidentally changing this
+
+00:00:29.493 --> 00:00:32.850
+value, you can declare it to be constant or constant for sure.
+
+00:00:33.010 --> 00:00:38.620
+So if I go back into VS code on line 5 now and say constant, that means that N is an
+
+00:00:38.620 --> 00:00:40.890
+integer that has a constant value.
+
+00:00:40.930 --> 00:00:44.990
+So if I do something stupid later in my code and I try to set N equal to something
+
+00:00:44.990 --> 00:00:46.970
+else, the compiler won&#x27;t let me do that.
+
+00:00:47.000 --> 00:00:53.050
+It will protect me from myself, so it&#x27;s just a slightly better design as well.
+
+00:00:53.458 --> 00:00:55.027
+So what does that mean?
+
+00:00:55.767 --> 00:01:00.037
+Magic numbers we think of as hard coded numbers.
+
+00:01:00.447 --> 00:01:04.844
+So these numbers that might be might seem a little bit arbitrary and their value
+
+00:01:04.844 --> 00:01:06.987
+will not change throughout the program.
+
+00:01:07.577 --> 00:01:11.294
+And so if that&#x27;s the case we encourage you to use constants to define
+
+00:01:11.294 --> 00:01:12.317
+that as a constant.
+
+00:01:12.697 --> 00:01:19.263
+For example, something you might do in this week&#x27;s problem set is use the fact that
+
+00:01:19.263 --> 00:01:25.828
+the alphabet has 26 letters and so over the course of your program, the alphabet is
+
+00:01:25.828 --> 00:01:32.472
+not suddenly going to add more letters and so that is a number 26 that might be good
+
+00:01:32.472 --> 00:01:37.208
+to define as a constant rather than just simply typing in 26.
+
+00:01:37.288 --> 00:01:45.516
+If I first #define deck size 52, then now my use of 52, or deck size here, is a lot
+
+00:01:45.516 --> 00:01:48.588
+more intuitive and a lot safer.
+
+00:01:48.588 --> 00:01:50.018
+You can&#x27;t manipulate a constant.
+
+00:01:50.018 --> 00:01:51.998
+You can&#x27;t say 52 plus plus.
+
+00:01:51.998 --> 00:01:53.538
+That&#x27;s not going to convert it to 53.
+
+00:01:53.538 --> 00:01:56.128
+You can&#x27;t change 52 to something.
+
+00:01:56.128 --> 00:02:01.608
+You can change a variable whose value is 52, which was the first fix we had before.
+
+00:02:01.608 --> 00:02:03.738
+And you could increase that variable to 53.
+
+00:02:03.738 --> 00:02:07.838
+But you can&#x27;t say 52 plus plus and have that suddenly turn 52 into 53.
+
+00:02:07.838 --> 00:02:10.088
+52 is always 52.

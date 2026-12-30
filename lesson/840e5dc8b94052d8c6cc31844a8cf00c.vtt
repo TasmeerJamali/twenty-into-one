@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.352 --> 00:00:05.632
+To recap, let&#x27;s actually formalize a little more algorithmically what we did.
+
+00:00:05.632 --> 00:00:09.650
+And I deliberately kind of orchestrated things there to show two fundamentally
+
+00:00:09.650 --> 00:00:13.823
+different approaches, one where I kind of selected the element I wanted again and
+
+00:00:13.823 --> 00:00:15.832
+again on the basis of how small it was.
+
+00:00:15.832 --> 00:00:18.272
+I looked for the smallest, then the next smallest, and so forth.
+
+00:00:18.272 --> 00:00:22.072
+The second time around, I took a different approach by just fixing local problems.
+
+00:00:22.072 --> 00:00:26.472
+But I did it again and again and again until I fixed all of the minor problems.
+
+00:00:26.472 --> 00:00:30.327
+And frankly, what they did organically at the beginning was probably closer to the
+
+00:00:30.327 --> 00:00:34.230
+second algorithm than the first, even though I&#x27;m not sure they would write down the
+
+00:00:34.230 --> 00:00:35.312
+same pseudocode for it.
+
+00:00:35.312 --> 00:00:39.572
+The first algorithm we executed is actually called selection sort.
+
+00:00:39.572 --> 00:00:44.273
+And I deliberately used that vernacular of selecting the smallest element again and
+
+00:00:44.273 --> 00:00:46.625
+again to evoke this name of the algorithm.
+
+00:00:46.625 --> 00:00:50.130
+We can then figure out how many steps this whole algorithm takes.
+
+00:00:50.130 --> 00:00:56.070
+In fact, if I write this out as before, n minus 1 steps times n minus 1 times.
+
+00:00:56.070 --> 00:01:02.032
+That gives me, if I do FOIL or whatnot, n squared minus 1n minus 1n plus 1-- combine
+
+00:01:02.032 --> 00:01:04.800
+like terms-- n squared minus 2n plus 1.
+
+00:01:04.800 --> 00:01:08.090
+And here, too, I don&#x27;t really care about this level of precision.
+
+00:01:08.090 --> 00:01:13.650
+If I wave my hand out, the details, ah, this is on the order of n squared also.
+
+00:01:13.650 --> 00:01:17.661
+So to be clear, if we compared selection sort and bubble sort, technically, they&#x27;re
+
+00:01:17.661 --> 00:01:19.980
+going to be slightly different numbers of steps.
+
+00:01:19.980 --> 00:01:24.877
+But the reality is if you run these algorithms long enough with big enough values of
+
+00:01:24.877 --> 00:01:29.133
+n, they&#x27;re both going to be super darn slow because the dominating factor
+
+00:01:29.133 --> 00:01:30.240
+is still n squared.
+
+00:01:30.502 --> 00:01:34.328
+A key difference between bubble sort and selection sort here though
+
+00:01:34.328 --> 00:01:35.412
+is the lower bound.
+
+00:01:35.512 --> 00:01:39.192
+So we saw in selection sort the lower bound was n squared, right?
+
+00:01:39.272 --> 00:01:45.136
+There was no way to like stop it early, but with bubble sort because we have this
+
+00:01:45.136 --> 00:01:51.144
+checking uh if we did the right swaps or if we&#x27;ve made any swaps and stopping if we
+
+00:01:51.144 --> 00:01:55.342
+did, the lower bound in this case is going to be N, right?
+
+00:01:55.352 --> 00:01:59.932
+So in the best case, which is if my list is already sorted.
+
+00:02:00.382 --> 00:02:06.883
+I&#x27;m gonna go through and each pair and see that no swaps have to be made and then I
+
+00:02:06.883 --> 00:02:13.383
+get to the end of that it says if no swaps are made then I just end the program and
+
+00:02:13.383 --> 00:02:17.142
+so the best case here we see a lower bound of n.

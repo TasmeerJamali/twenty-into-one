@@ -1,0 +1,343 @@
+WEBVTT
+
+00:00:00.026 --> 00:00:05.062
+It turns out that, besides having folder names and file names at the end of URLs,
+
+00:00:05.062 --> 00:00:10.161
+you can also have a question mark in URLs, and then key value pairs literally with
+
+00:00:10.161 --> 00:00:12.026
+an equal sign in-between them.
+
+00:00:12.026 --> 00:00:15.864
+We&#x27;ve seen key value pairs all over the place, most recently in things like
+
+00:00:15.864 --> 00:00:17.246
+dictionaries, for instance.
+
+00:00:17.246 --> 00:00:22.936
+But in this case here, we have a canonical format for how you can actually provide
+
+00:00:22.936 --> 00:00:25.226
+input from a browser to a server.
+
+00:00:25.226 --> 00:00:27.506
+Typically, that&#x27;s typed in via form.
+
+00:00:27.506 --> 00:00:30.476
+So for instance, let me actually open up a brand-new tab here.
+
+00:00:30.476 --> 00:00:34.876
+Let me go to google.com, just the main page that doesn&#x27;t come with my browser.
+
+00:00:34.876 --> 00:00:38.656
+And I&#x27;m going to go ahead and type in something like cats-- C-A-T.
+
+00:00:38.656 --> 00:00:42.255
+Now, ignoring the fact that there&#x27;s a whole lot of autocomplete going on here, let
+
+00:00:42.255 --> 00:00:42.826
+me hit Enter.
+
+00:00:42.826 --> 00:00:47.737
+And let me emphasize what my URL-- we can be distracted for a moment by the cute
+
+00:00:47.737 --> 00:00:49.456
+cats on the top of the page.
+
+00:00:49.456 --> 00:00:54.046
+But let&#x27;s then zoom in on the top of the page here, where we&#x27;ll see a very long URL,
+
+00:00:54.046 --> 00:00:56.396
+most of which, frankly, I don&#x27;t understand.
+
+00:00:56.396 --> 00:00:59.526
+And probably only Google employees want to understand what everything
+
+00:00:59.526 --> 00:01:00.206
+is in this URL.
+
+00:01:00.206 --> 00:01:04.646
+But let me delete most everything, except the essence of this URL.
+
+00:01:04.646 --> 00:01:12.852
+And what I&#x27;ve left at the top of my browser is only https://www.google.com/search,
+
+00:01:12.852 --> 00:01:17.656
+which is the path, question mark, q equals cats.
+
+00:01:17.656 --> 00:01:22.242
+It turns out, way back in 1999, when Larry and Sergey founded Google and created
+
+00:01:22.242 --> 00:01:26.771
+their very first search page, they had a text box, just like this one, but more
+
+00:01:26.771 --> 00:01:27.746
+simple in design.
+
+00:01:27.746 --> 00:01:32.397
+And if you filled out that text box with one or more words and hit Enter, you
+
+00:01:32.397 --> 00:01:36.866
+submitted a query to the server for which you want to search, Q for short.
+
+00:01:36.866 --> 00:01:42.604
+And so all that form needs to do, when you hit Enter, is change the URL, it would
+
+00:01:42.604 --> 00:01:46.216
+seem, to take that user input in a standard format.
+
+00:01:46.216 --> 00:01:50.606
+Q equals cats, something equals something, something equals something.
+
+00:01:50.606 --> 00:01:54.328
+In fact, if there&#x27;s multiple such parameters as these are called, just like in
+
+00:01:54.328 --> 00:01:56.666
+functions, you can separate them with ampersands.
+
+00:01:56.958 --> 00:01:59.705
+Well, here is where a framework like Flask and any number of
+
+00:01:59.705 --> 00:02:01.220
+alternatives starts to shine.
+
+00:02:01.520 --> 00:02:05.030
+It gives me that answer for automatically.
+
+00:02:05.120 --> 00:02:09.649
+And so it turns out in Flask, once you&#x27;ve used it, you have access to a special
+
+00:02:09.649 --> 00:02:14.235
+global variable, as we&#x27;ll call it called request.orgs, where args just means the
+
+00:02:14.235 --> 00:02:18.190
+arguments or the parameters that were passed in to this HTTP request.
+
+00:02:18.440 --> 00:02:19.320
+So how do we use this?
+
+00:02:19.360 --> 00:02:21.640
+Well, let me go back to VS code here.
+
+00:02:22.070 --> 00:02:27.788
+And at the very top line, in addition to importing Flask F render template, let&#x27;s
+
+00:02:27.788 --> 00:02:33.718
+also import request, which is a global variable that comes with the flask framework,
+
+00:02:33.718 --> 00:02:36.330
+and then I&#x27;m gonna use it as follows.
+
+00:02:36.370 --> 00:02:39.210
+I&#x27;m gonna go ahead and say um.
+
+00:02:40.170 --> 00:02:45.159
+A second argument to the render template function where I&#x27;m going to say placeholder
+
+00:02:45.159 --> 00:02:47.950
+equals request actually let me not do that yet.
+
+00:02:48.080 --> 00:02:55.045
+Let me first create a variable name equals request.args and then let me go ahead and
+
+00:02:55.045 --> 00:02:58.030
+get the name key from the arguments.
+
+00:02:58.120 --> 00:03:03.880
+And then down here, let&#x27;s go ahead and pass in placeholder equals name.
+
+00:03:04.210 --> 00:03:06.440
+So what am I doing here on line 8?
+
+00:03:06.480 --> 00:03:07.890
+I&#x27;m creating a variable called name.
+
+00:03:08.080 --> 00:03:12.642
+I&#x27;m storing in that the value that&#x27;s in the request global variable in what&#x27;s
+
+00:03:12.642 --> 00:03:16.790
+apparently a dictionary called AGs, specifically the name key therein.
+
+00:03:16.920 --> 00:03:20.099
+So if the thing after the question mark name equals is David, this
+
+00:03:20.099 --> 00:03:21.110
+should give me David.
+
+00:03:21.120 --> 00:03:22.930
+If it&#x27;s Kelly, it should give me Kelly instead.
+
+00:03:23.414 --> 00:03:24.724
+Notice what&#x27;s going to happen here.
+
+00:03:24.734 --> 00:03:27.894
+If I go up to this URL and I get rid of the name altogether.
+
+00:03:27.974 --> 00:03:31.197
+For instance, I just visit the slash route without any key value
+
+00:03:31.197 --> 00:03:32.204
+pairs and hit enter.
+
+00:03:32.534 --> 00:03:34.484
+This is sort of bad, bad request.
+
+00:03:34.574 --> 00:03:35.974
+It&#x27;s an HTTP 400.
+
+00:03:36.054 --> 00:03:39.837
+In fact, if you look at the tab, here&#x27;s another HTTP status code that we probably
+
+00:03:39.837 --> 00:03:43.013
+haven&#x27;t seen before, but 400 just means the user did something wrong
+
+00:03:43.013 --> 00:03:43.854
+by not passing in.
+
+00:03:44.154 --> 00:03:45.614
+The parameter that was expected.
+
+00:03:45.744 --> 00:03:49.084
+Well, that&#x27;s a little bad design if like the user has to manually type
+
+00:03:49.084 --> 00:03:50.134
+in things to the URLs.
+
+00:03:50.144 --> 00:03:51.584
+Like no human actually does that.
+
+00:03:51.664 --> 00:03:54.334
+That&#x27;s not good for business or customers in general.
+
+00:03:54.624 --> 00:03:59.023
+So I can go back into app.ie and just make a little bit of conditional code here,
+
+00:03:59.023 --> 00:04:02.552
+and here&#x27;s to where we see what makes this an application and not
+
+00:04:02.552 --> 00:04:03.584
+just a static page.
+
+00:04:03.934 --> 00:04:07.311
+Instead of just blindly getting the name here, I could instead
+
+00:04:07.311 --> 00:04:08.564
+do something like this.
+
+00:04:08.774 --> 00:04:14.106
+Well, if the name parameter is in request.orgs, and this is just Python syntax for
+
+00:04:14.106 --> 00:04:19.568
+asking if this key is in this dictionary, then I&#x27;m going to go ahead and define name
+
+00:04:19.568 --> 00:04:23.014
+and set it equal to request.org&#x27;s quote unquote name.
+
+00:04:23.594 --> 00:04:28.737
+Else if there is no name in the request, well then I might as well give some default
+
+00:04:28.737 --> 00:04:33.880
+value like name equals quote unquote world, and that alone logically makes sure that
+
+00:04:33.880 --> 00:04:38.104
+I only try to access request.org&#x27;s name if the key is actually there.
+
+00:04:38.274 --> 00:04:40.994
+So if I go back to the browser now, reload without any.
+
+00:04:41.114 --> 00:04:46.526
+Thing else in the URL now we&#x27;re back in business and it&#x27;s saying hello world, but if
+
+00:04:46.526 --> 00:04:51.294
+I go up to the URL bar and add name equals David enter that too now works.
+
+00:04:51.304 --> 00:04:55.591
+So it&#x27;s a web application in the sense that not only does it have function calls as
+
+00:04:55.591 --> 00:04:59.361
+well as a variable, but now we&#x27;ve got some conditional logic with Boolean
+
+00:04:59.361 --> 00:05:00.394
+expressions as well.
+
+00:05:00.914 --> 00:05:04.184
+All right, well, let&#x27;s go ahead and look at this URL again.
+
+00:05:04.354 --> 00:05:08.542
+I&#x27;m not liking the fact that every example we&#x27;ve done thus far involves putting my
+
+00:05:08.542 --> 00:05:10.994
+name or Kelly&#x27;s name right there in the URL bar.
+
+00:05:11.074 --> 00:05:11.834
+Well, why is that?
+
+00:05:11.994 --> 00:05:15.449
+Well, if I have like a nosy sibling and they sit down in my browser, they&#x27;re gonna
+
+00:05:15.449 --> 00:05:18.104
+see like every URL I visited, including whose name was greeted.
+
+00:05:18.234 --> 00:05:21.719
+Now that&#x27;s not all that big a deal, but now imagine it&#x27;s a username and a password
+
+00:05:21.719 --> 00:05:22.314
+that the form.
+
+00:05:22.454 --> 00:05:25.655
+Submitting or a credit card number that the form is submitting or just search terms
+
+00:05:25.655 --> 00:05:28.856
+that you don&#x27;t want the world knowing you&#x27;re searching for, they&#x27;re going to end up
+
+00:05:28.856 --> 00:05:29.434
+in the URL bar.
+
+00:05:29.484 --> 00:05:33.124
+Why if you are using method equals get for the form.
+
+00:05:33.204 --> 00:05:34.104
+That&#x27;s how get works.
+
+00:05:34.164 --> 00:05:40.259
+It literally puts all of the HTTP parameters in the URL, which is wonderfully useful
+
+00:05:40.259 --> 00:05:45.484
+if it&#x27;s sort of low stakes stuff like the Google search box or if it is.
+
+00:05:45.584 --> 00:05:49.784
+Or potentially low stakes stuff like the Google search box or if you just want to be
+
+00:05:49.784 --> 00:05:52.084
+able to hyperlink directly to a URL like this.
+
+00:05:52.134 --> 00:05:56.670
+In other words, if I put this into an anchor tag, open bracket A H ref, and a URL
+
+00:05:56.670 --> 00:05:59.974
+like this, I could deep link a user to a web page that just
+
+00:05:59.974 --> 00:06:01.374
+always says hello, David.
+
+00:06:01.414 --> 00:06:05.971
+So get strings contain all of the requisite information to render a page for the
+
+00:06:05.971 --> 00:06:08.534
+user, but this isn&#x27;t really good for privacy.
+
+00:06:08.844 --> 00:06:13.169
+So recall that there&#x27;s not only gets, but there&#x27;s also something called post, and
+
+00:06:13.169 --> 00:06:17.493
+post is just a different HTTP verb that essentially with respect to those virtual
+
+00:06:17.493 --> 00:06:21.711
+envelopes next last week sort of puts the information more deeply inside of the
+
+00:06:21.711 --> 00:06:25.929
+envelopes such that it&#x27;s not written right there in the URL bar, but it&#x27;s still
+
+00:06:25.929 --> 00:06:27.264
+accessible by the server.

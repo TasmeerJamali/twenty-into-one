@@ -1,0 +1,334 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.292
+And in my terminal window, let&#x27;s go ahead and create via code cat.py, a Python
+
+00:00:06.292 --> 00:00:08.784
+program that meows like a cat.
+
+00:00:08.784 --> 00:00:12.838
+And I&#x27;m going to go ahead here in this Code tab, and very simply, perhaps, I&#x27;m going
+
+00:00:12.838 --> 00:00:15.444
+to start by implementing this cat just by using print.
+
+00:00:15.444 --> 00:00:19.119
+We&#x27;re going to have this cat not make audible sounds, but just print meow, meow,
+
+00:00:19.119 --> 00:00:20.544
+meow on the screen three times.
+
+00:00:20.544 --> 00:00:25.919
+Well, I think the simplest way I can do this is just to print meow once, and to
+
+00:00:25.919 --> 00:00:30.274
+print meow again, and to print meow one last time on the screen.
+
+00:00:30.274 --> 00:00:35.745
+And now let me go down to my terminal window, let me run Python of cat.py, Enter,
+
+00:00:35.745 --> 00:00:37.164
+and meow, meow, meow.
+
+00:00:37.164 --> 00:00:39.354
+All right, so this program works.
+
+00:00:39.354 --> 00:00:42.804
+This program indeed works if my goal is to get the cat to meow three times.
+
+00:00:42.804 --> 00:00:47.236
+And let me propose, just to help us wrap our minds around what&#x27;s going on inside of
+
+00:00:47.236 --> 00:00:50.494
+the computer, let me propose that we consider this flowchart.
+
+00:00:50.494 --> 00:00:54.811
+So as before, we have this flowchart that starts with this oval, which just means
+
+00:00:54.811 --> 00:00:55.824
+start reading here.
+
+00:00:55.824 --> 00:01:01.734
+And then notice, it goes via arrows to a meow, meow, meow, and then it stops.
+
+00:01:01.734 --> 00:01:07.341
+It&#x27;s perfectly correct, and honestly, it&#x27;s wonderfully simple, but I daresay we can
+
+00:01:07.341 --> 00:01:09.774
+find fault with my code nonetheless.
+
+00:01:09.774 --> 00:01:15.234
+Why is my code arguably poorly designed?
+
+00:01:15.234 --> 00:01:20.717
+Now the answer is going to be loops in some way, but let&#x27;s see if we can identify in
+
+00:01:20.717 --> 00:01:24.634
+what way the code is actually poorly designed in some sense.
+
+00:01:24.634 --> 00:01:25.344
+Let&#x27;s see.
+
+00:01:25.344 --> 00:01:25.944
+Any thoughts.
+
+00:01:25.944 --> 00:01:27.294
+Alex?
+
+00:01:27.294 --> 00:01:27.834
+OK.
+
+00:01:27.834 --> 00:01:33.418
+So, I mean, repeating the same action like three times or even more is
+
+00:01:33.418 --> 00:01:34.774
+not a good habit.
+
+00:01:34.774 --> 00:01:36.654
+Yeah, I&#x27;m just repeating myself.
+
+00:01:36.654 --> 00:01:39.024
+And honestly, it&#x27;s not that big a deal.
+
+00:01:39.024 --> 00:01:44.077
+If we go back to my code here, am I really doing such a bad thing by just printing
+
+00:01:44.077 --> 00:01:45.864
+meow, meow, meow three times?
+
+00:01:45.864 --> 00:01:48.934
+Not really, but let&#x27;s consider the logical extension of this.
+
+00:01:48.934 --> 00:01:55.194
+Suppose I wanted to meow four times or five times or 50 times or 500 times.
+
+00:01:55.194 --> 00:01:59.357
+Do you really think, even if you&#x27;ve never programmed before, is the solution to this
+
+00:01:59.357 --> 00:02:02.034
+problem really going to be to hit copy-paste 50 times?
+
+00:02:02.034 --> 00:02:02.994
+Like probably not.
+
+00:02:03.289 --> 00:02:07.609
+But now, even if you&#x27;ve never programmed before, critique this program.
+
+00:02:07.609 --> 00:02:11.539
+It is not well-designed, even though it is correct.
+
+00:02:11.539 --> 00:02:14.839
+In other words, it could be better.
+
+00:02:14.839 --> 00:02:17.869
+How, might you think?
+
+00:02:17.869 --> 00:02:18.439
+Yeah?
+
+00:02:18.439 --> 00:02:19.149
+A loop.
+
+00:02:19.149 --> 00:02:20.329
+So using a loop.
+
+00:02:20.329 --> 00:02:20.829
+And why?
+
+00:02:20.829 --> 00:02:23.759
+Why are you encouraging me to use a loop even though it works as is?
+
+00:02:23.759 --> 00:02:25.119
+It&#x27;s easier to plot.
+
+00:02:25.119 --> 00:02:25.869
+Yeah.
+
+00:02:25.869 --> 00:02:29.873
+So to summarize, it&#x27;s just easier to use a loop because I could specify explicitly
+
+00:02:29.873 --> 00:02:32.119
+in one place how many times I want it to loop.
+
+00:02:32.119 --> 00:02:36.174
+And moreover, frankly, any time you are copying and pasting something in code or
+
+00:02:36.174 --> 00:02:40.279
+dragging the same thing again and again, odds are you&#x27;re doing something foolish.
+
+00:02:40.279 --> 00:02:40.779
+Why?
+
+00:02:40.779 --> 00:02:43.479
+Because you&#x27;re repeating yourself unnecessarily.
+
+00:02:43.479 --> 00:02:47.872
+And this is a bit extreme, but suppose I want to change this program later so that
+
+00:02:47.872 --> 00:02:50.229
+the cat pauses two seconds in between meows.
+
+00:02:50.229 --> 00:02:52.579
+Well, obviously I can just go in here and do two.
+
+00:02:52.579 --> 00:02:53.899
+But what if I forget?
+
+00:02:53.899 --> 00:02:57.109
+And suppose this program isn&#x27;t, like, five or six puzzle pieces.
+
+00:02:57.109 --> 00:02:59.989
+Suppose it&#x27;s 50 or 60 or 500 or 600.
+
+00:02:59.989 --> 00:03:02.809
+Eventually I or a colleague I&#x27;m working with is going to screw up.
+
+00:03:02.809 --> 00:03:06.109
+They&#x27;re going to change a value in one place, forget to change it in another.
+
+00:03:06.109 --> 00:03:09.139
+So why are you inviting the probability of making a mistake?
+
+00:03:09.139 --> 00:03:13.669
+Just simplify things so that you only have to change inputs in one place.
+
+00:03:14.027 --> 00:03:15.147
+So how can we do this better?
+
+00:03:15.267 --> 00:03:16.347
+Well, remember this thing.
+
+00:03:16.987 --> 00:03:17.727
+Loops.
+
+00:03:17.747 --> 00:03:20.057
+Maybe we can just do something a little more cyclically.
+
+00:03:20.147 --> 00:03:23.597
+So I tell the computer to do something once, but I tell it how many times
+
+00:03:23.597 --> 00:03:24.637
+to do that altogether.
+
+00:03:24.907 --> 00:03:29.082
+So notice here by coincidence under control I have a repeat block which doesn&#x27;t say
+
+00:03:29.082 --> 00:03:31.447
+loop, but that&#x27;s certainly the right semantics.
+
+00:03:31.587 --> 00:03:35.065
+Let me go ahead and drag the repeat block in and I&#x27;ll change the 10 to
+
+00:03:35.065 --> 00:03:36.457
+3 just for consistency here.
+
+00:03:36.587 --> 00:03:37.857
+I&#x27;m going to go back to sound.
+
+00:03:37.937 --> 00:03:38.987
+I&#x27;m going to go ahead and play sound.
+
+00:03:39.107 --> 00:03:44.308
+Meow until done just as before and just so it&#x27;s not meowing too fast under control,
+
+00:03:44.308 --> 00:03:49.509
+I&#x27;m going to grab a wait one second and keep it inside the loop and notice that the
+
+00:03:49.509 --> 00:03:54.521
+loop here is sort of hugging these puzzle pieces by growing to fill however many
+
+00:03:54.521 --> 00:03:56.527
+pieces I actually cram in there.
+
+00:03:56.737 --> 00:04:01.117
+So now if I click play, the effect is going to be the same, but it&#x27;s arguably not
+
+00:04:01.117 --> 00:04:02.577
+only correct but also well.
+
+00:04:03.517 --> 00:04:08.155
+Designed, because now if I wanna change the weight, change it in one place, if I
+
+00:04:08.155 --> 00:04:12.388
+want to change the total number of times, change it in one place, so I&#x27;ve
+
+00:04:12.388 --> 00:04:17.258
+modularized the code and made it better designed in this case, but now this is silly
+
+00:04:17.258 --> 00:04:21.954
+because, Even though I want the cat to meow, it feels like any program in which I
+
+00:04:21.954 --> 00:04:25.549
+want this cat to meow, I have to make these same puzzle pieces
+
+00:04:25.549 --> 00:04:27.057
+and connect them together.
+
+00:04:27.554 --> 00:04:29.764
+All right, well, now it&#x27;s an opportunity to critique.
+
+00:04:29.874 --> 00:04:31.594
+I have these two templates open index.
+
+00:04:31.754 --> 00:04:33.074
+HTML and greet.
+
+00:04:33.314 --> 00:04:38.518
+HTML and even if you&#x27;ve never done web programming before and even if you never did
+
+00:04:38.518 --> 00:04:42.594
+HTML before last week, what is bad about this design intuitively?
+
+00:04:43.844 --> 00:04:44.244
+Say again?
+
+00:04:45.414 --> 00:04:46.704
+Abstraction in what sense?
+
+00:04:49.524 --> 00:04:52.404
+Yes, so that&#x27;s exactly the hang up I have here.
+
+00:04:52.484 --> 00:04:57.202
+There&#x27;s a lot of duplication and technically I didn&#x27;t copy paste, so I might as well
+
+00:04:57.202 --> 00:05:01.919
+have because notice as I very hintingly go back and forth, almost every line of code
+
+00:05:01.919 --> 00:05:06.581
+in these files is the same except for the form, which is there or not there, or the
+
+00:05:06.581 --> 00:05:10.176
+hello comma, like all of the boilerplate HTML, namely everything
+
+00:05:10.176 --> 00:05:11.524
+I just highlighted here.
+
+00:05:11.824 --> 00:05:13.024
+1 through 7 in greet.
+
+00:05:13.224 --> 00:05:17.664
+HTML and this and this is what we really start to mean about a template.
+
+00:05:17.674 --> 00:05:22.319
+Like wouldn&#x27;t it be nice if we could factor out all of that HTML that&#x27;s common to
+
+00:05:22.319 --> 00:05:26.964
+both files, put it in literally a template that both routes can use so that I can
+
+00:05:26.964 --> 00:05:31.782
+write that boilerplate code once instead of again and again, because imagine in your
+
+00:05:31.782 --> 00:05:33.904
+mind&#x27;s eye, well, if I have 3 routes.
+
+00:05:34.134 --> 00:05:35.174
+Or 4 routes or 5 routes.
+
+00:05:35.214 --> 00:05:38.404
+I&#x27;m going to be like typing the same darn HTML 345 times.
+
+00:05:38.574 --> 00:05:42.071
+That&#x27;s got to be dumb and that&#x27;s got to be solvable as we&#x27;ve seen
+
+00:05:42.071 --> 00:05:43.524
+in other languages as well.

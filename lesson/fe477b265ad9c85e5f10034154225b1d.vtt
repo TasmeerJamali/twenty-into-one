@@ -1,0 +1,241 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.798
+Now, if you ever used programs like Microsoft Excel or Google Sheets or Numbers,
+
+00:00:05.798 --> 00:00:10.077
+you&#x27;re probably familiar with the basic idea of a database.
+
+00:00:10.077 --> 00:00:12.827
+A database consists of a couple of different levels of hierarchy.
+
+00:00:12.827 --> 00:00:14.247
+Within a database, we have tables.
+
+00:00:14.247 --> 00:00:17.377
+And within each of those tables, we have rows and columns.
+
+00:00:17.377 --> 00:00:21.624
+And if you are familiar with Excel, or perhaps even if you&#x27;re not, let&#x27;s take a
+
+00:00:21.624 --> 00:00:26.033
+quick second and I can draw this analogy for you about what a database, a table, a
+
+00:00:26.033 --> 00:00:26.947
+row, a column is.
+
+00:00:26.947 --> 00:00:31.947
+And then we can translate that in just a moment to the same idea in SQL.
+
+00:00:31.947 --> 00:00:36.017
+So on my screen here, I&#x27;ve opened up an Excel file.
+
+00:00:36.017 --> 00:00:40.895
+And across the top here, you see I have these letters-- A, B, C, D, E.
+
+00:00:40.895 --> 00:00:41.505
+These would
+
+00:00:41.505 --> 00:00:43.647
+be different columns in my file.
+
+00:00:43.647 --> 00:00:47.047
+Down the left side, I have numbered rows, where I might put information.
+
+00:00:47.047 --> 00:00:50.377
+So, for example, I might just put my name here in cell A1.
+
+00:00:50.377 --> 00:00:52.917
+So it&#x27;s in the A column in the first row.
+
+00:00:52.917 --> 00:00:56.654
+Now, down at the bottom left is a feature that you may not have used too much if you
+
+00:00:56.654 --> 00:00:58.077
+don&#x27;t use Excel very frequently.
+
+00:00:58.077 --> 00:00:59.907
+But there&#x27;s these notions of sheets.
+
+00:00:59.907 --> 00:01:02.307
+Sheets are sort of akin to different tables.
+
+00:01:02.307 --> 00:01:05.851
+Notice that when I switch to sheet 2, the data that was in sheet 1, my
+
+00:01:05.851 --> 00:01:07.117
+name, is no longer there.
+
+00:01:07.117 --> 00:01:11.247
+So each sheet has its own unique set of rows and columns.
+
+00:01:11.247 --> 00:01:15.727
+But all of these sheets are still bound up in one single file called Book 1.
+
+00:01:15.727 --> 00:01:20.092
+So the analogy here is that Book 1 is our database, which contains a different
+
+00:01:20.092 --> 00:01:23.337
+number of tables, which in Excel parlance is just a sheet.
+
+00:01:23.337 --> 00:01:27.906
+And each sheet has columns that we can put data in and rows that we can
+
+00:01:27.906 --> 00:01:29.120
+put data in, as well.
+
+00:01:29.125 --> 00:01:34.240
+Well, here is the syntax in this language called SQL via which you
+
+00:01:34.240 --> 00:01:35.736
+can create a table.
+
+00:01:35.736 --> 00:01:39.626
+So the jargon is a little different, but the ideas are exactly the same from the
+
+00:01:39.626 --> 00:01:40.696
+world of spreadsheets.
+
+00:01:40.696 --> 00:01:46.576
+What you call a sheet in a spreadsheet, the database world calls a table.
+
+00:01:46.576 --> 00:01:50.176
+It&#x27;s a table of rows and columns, but it&#x27;s the exact same idea.
+
+00:01:50.176 --> 00:01:53.973
+You&#x27;re going to have discretion over what to call the table, just like you can call
+
+00:01:53.973 --> 00:01:57.678
+a spreadsheet something, or else, and you can also specify the types of data that
+
+00:01:57.678 --> 00:01:59.646
+you want to store in your rows and columns.
+
+00:01:59.646 --> 00:02:03.372
+And it&#x27;s going to go a little more deeply than just formatting it, like in Excel,
+
+00:02:03.372 --> 00:02:07.144
+and Numbers, and Google Spreadsheets, you can actually control, maybe, how big the
+
+00:02:07.144 --> 00:02:09.996
+data could be depending on the database you&#x27;re actually using.
+
+00:02:10.208 --> 00:02:15.005
+And I&#x27;ve just copied over already a file called froshims.db, which is a database
+
+00:02:15.005 --> 00:02:16.993
+just for these intramural sports.
+
+00:02:16.993 --> 00:02:20.503
+Let me run our old friend sqlite3 on froshims.db.
+
+00:02:20.503 --> 00:02:22.873
+That puts me inside of the SQLite program.
+
+00:02:22.873 --> 00:02:26.797
+And recall that if I type dot schema, I can see what table or tables
+
+00:02:26.797 --> 00:02:28.413
+are inside of this database.
+
+00:02:28.413 --> 00:02:33.657
+Sure enough, there&#x27;s just one table here called registrants, and it seems that that
+
+00:02:33.657 --> 00:02:35.173
+table has three columns.
+
+00:02:35.173 --> 00:02:39.855
+An ID column, which is an integer, presumably the primary key, a name column, which
+
+00:02:39.855 --> 00:02:43.465
+is text that cannot be null, and a sport column that&#x27;s also text
+
+00:02:43.465 --> 00:02:44.593
+that cannot be null.
+
+00:02:44.593 --> 00:02:48.633
+And sure enough, the primary key of this table is that first column, ID.
+
+00:02:48.633 --> 00:02:54.131
+So if I now take on faith that this table exists, even though, at the moment, select
+
+00:02:54.131 --> 00:02:59.563
+star from registrants seems to have no rows in it, I think I can write some code to
+
+00:02:59.563 --> 00:03:01.000
+put registrants there.
+
+00:03:01.215 --> 00:03:06.273
+So let me propose that instead of working inside of the SQLite prompt, like typing
+
+00:03:06.273 --> 00:03:11.393
+out again, and again, and again, create table riders, create table stations, create
+
+00:03:11.393 --> 00:03:16.389
+table visits, let me be more efficient about this and create myself a schema file
+
+00:03:16.389 --> 00:03:21.324
+that I could reuse throughout this lesson and also later on while I&#x27;m working on
+
+00:03:21.324 --> 00:03:22.805
+this database on my own.
+
+00:03:22.805 --> 00:03:29.931
+To do that, let me quit my SQLite prompt here, and let me type something like code
+
+00:03:29.931 --> 00:03:31.235
+schema dot sql.
+
+00:03:31.235 --> 00:03:35.555
+I&#x27;m just creating this file called schema.sql.
+
+00:03:35.555 --> 00:03:41.421
+Now a dot SQL file allows me to type in SQL keywords and have them be syntax
+
+00:03:41.421 --> 00:03:45.975
+highlighted, so I know what&#x27;s going on inside of this file.
+
+00:03:45.975 --> 00:03:48.065
+So let&#x27;s just try this once more.
+
+00:03:48.065 --> 00:03:55.462
+I&#x27;ll type Create table riders, and inside I&#x27;ll say it has the ID column
+
+00:03:55.462 --> 00:03:57.755
+of what type affinity?
+
+00:03:57.755 --> 00:04:02.205
+Well, IDs are whole numbers, so perhaps integer in this case.
+
+00:04:02.205 --> 00:04:06.095
+I could say, ID has the integer type affinity.
+
+00:04:06.095 --> 00:04:11.645
+Now let me say the riders also have a name, and how could names be best represented?
+
+00:04:11.645 --> 00:04:13.145
+Maybe text, right?
+
+00:04:13.145 --> 00:04:14.055
+Characters here.
+
+00:04:14.055 --> 00:04:16.685
+So I&#x27;ll say name and text.
+
+00:04:16.685 --> 00:04:21.755
+Now I&#x27;ll include a semicolon to say, this is the end of my create table statement.
+
+00:04:21.755 --> 00:04:27.719
+And before, remember how I had to kind of air out or I had to like, backspace and so
+
+00:04:27.719 --> 00:04:29.495
+on to improve the design?
+
+00:04:29.495 --> 00:04:34.565
+Here I can literally just point and click and edit this file to improve my schema.
+
+00:04:34.565 --> 00:04:40.091
+And I&#x27;ll later on apply this in my database using a command that we&#x27;ll
+
+00:04:40.091 --> 00:04:40.980
+see a bit later.

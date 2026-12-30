@@ -1,0 +1,232 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.978
+But ultimately, our web pages should be web pages that don&#x27;t just display
+
+00:00:03.978 --> 00:00:08.370
+information, but that also let users interact with that information in some way.
+
+00:00:08.370 --> 00:00:11.315
+For example, you might imagine that on Google&#x27;s home page, for
+
+00:00:11.315 --> 00:00:12.930
+example, it&#x27;s not just unchanging.
+
+00:00:12.930 --> 00:00:15.320
+There&#x27;s a field where I can type something in.
+
+00:00:15.320 --> 00:00:20.576
+And anytime users can provide input to a web page, we generally call that a form, or
+
+00:00:20.576 --> 00:00:24.518
+some place where a user can fill out a form in order to provide
+
+00:00:24.518 --> 00:00:26.270
+information to the web page.
+
+00:00:26.422 --> 00:00:31.100
+Well, the first thing, I need is a form element, some way of saying, here is going
+
+00:00:31.100 --> 00:00:31.842
+to be a form.
+
+00:00:31.842 --> 00:00:36.012
+And now, inside of that form, what are the various different parts of the form?
+
+00:00:36.012 --> 00:00:39.192
+Well, there&#x27;s really two parts that you might imagine to this form.
+
+00:00:39.192 --> 00:00:42.372
+One is a place for the user to actually type in their name.
+
+00:00:42.372 --> 00:00:46.491
+And they probably also need some way to submit the form, some button that just says
+
+00:00:46.491 --> 00:00:50.262
+submit, such that they can click on that button in order to submit the form.
+
+00:00:50.262 --> 00:00:51.742
+So how would we do that?
+
+00:00:51.742 --> 00:00:58.275
+Well, in order to create an input field, we&#x27;re going to use an input tag, who&#x27;s type
+
+00:00:58.275 --> 00:01:00.842
+in this case is going to be text.
+
+00:01:00.842 --> 00:01:04.242
+There are a number of different ways that users might provide input to a form.
+
+00:01:04.242 --> 00:01:05.412
+They might type in text.
+
+00:01:05.412 --> 00:01:07.452
+They might choose from a dropdown menu.
+
+00:01:07.452 --> 00:01:10.092
+They might choose from a radio button option.
+
+00:01:10.092 --> 00:01:13.152
+Or they might provide input as by clicking on a button, for example.
+
+00:01:13.152 --> 00:01:17.615
+In this case, we&#x27;re specifically using the type attribute to say that when the user
+
+00:01:17.615 --> 00:01:22.133
+is providing input in this way, the type of input that they&#x27;re providing is going to
+
+00:01:22.133 --> 00:01:23.262
+be some kind of text.
+
+00:01:23.262 --> 00:01:28.167
+Then, we might provide a placeholder, some default text that&#x27;s going to be inside of
+
+00:01:28.167 --> 00:01:31.612
+that input field the first time the user looks at the page.
+
+00:01:31.612 --> 00:01:34.362
+So, for example, the placeholder might be Full Name.
+
+00:01:34.362 --> 00:01:40.296
+That way the user knows that what they should type into this placeholder is their
+
+00:01:40.296 --> 00:01:41.322
+own full name.
+
+00:01:41.322 --> 00:01:45.512
+And then finally, we&#x27;re going to go ahead and give a name to this input field.
+
+00:01:45.512 --> 00:01:48.912
+Now, this isn&#x27;t going to be something that the user sees when they visit the page.
+
+00:01:48.912 --> 00:01:53.754
+But anytime you submit a form, when we receive that forum in our web application--
+
+00:01:53.754 --> 00:01:58.479
+something we&#x27;ll explore later on-- we need some way of knowing which input field
+
+00:01:58.479 --> 00:02:00.132
+corresponded to which value.
+
+00:02:00.132 --> 00:02:04.388
+And so we&#x27;re going to name each of the input fields just so that later on we&#x27;ll be
+
+00:02:04.388 --> 00:02:05.582
+able to reference them.
+
+00:02:05.582 --> 00:02:09.025
+And, for now, since the user is typing their full name here, we could
+
+00:02:09.025 --> 00:02:10.272
+just name this full name.
+
+00:02:10.272 --> 00:02:15.662
+Or we could more succinctly just say name as the Name of this input field.
+
+00:02:15.662 --> 00:02:19.112
+After that, we have an input field where the user can type in their name.
+
+00:02:19.375 --> 00:02:22.813
+So select menus are nice, but you also might see radio buttons on websites which are
+
+00:02:22.813 --> 00:02:25.846
+the mutually exclusive little circles that you can select to choose
+
+00:02:25.846 --> 00:02:26.841
+one or another option.
+
+00:02:27.191 --> 00:02:29.051
+Uh, let me go back to index.
+
+00:02:29.211 --> 00:02:31.641
+HTML and just show you how those can be created as well.
+
+00:02:31.851 --> 00:02:37.603
+Instead of using a select menu, turns out we can create a whole bunch of inputs of
+
+00:02:37.603 --> 00:02:43.355
+radio type type as follows, of radio button type as follows for each sport, so for
+
+00:02:43.355 --> 00:02:46.371
+sport in sports, let&#x27;s go ahead and output.
+
+00:02:47.281 --> 00:02:55.051
+In between this tag and the end for the following input type equals radio.
+
+00:02:55.461 --> 00:02:57.461
+Uh, and let&#x27;s give it a name.
+
+00:02:57.651 --> 00:03:02.992
+The name of this radio box is going radio button is going to be sports, and the
+
+00:03:02.992 --> 00:03:08.467
+value of the current input is going to be quote unquote sports, and the word that
+
+00:03:08.467 --> 00:03:11.441
+the human&#x27;s going to see is as before sport.
+
+00:03:11.691 --> 00:03:14.011
+So notice it&#x27;s just another type of input.
+
+00:03:14.201 --> 00:03:17.361
+Previously we&#x27;ve seen text, for instance, two lines above.
+
+00:03:17.491 --> 00:03:19.121
+We also saw last time search.
+
+00:03:19.211 --> 00:03:20.051
+We saw email.
+
+00:03:20.131 --> 00:03:22.401
+There&#x27;s a bunch of text input types.
+
+00:03:22.651 --> 00:03:24.451
+This one though is going to display as a.
+
+00:03:24.531 --> 00:03:27.671
+Radio button instead and the human is going to see this label here.
+
+00:03:27.881 --> 00:03:32.663
+If I now go back to my other browser tab and click back, click reload on the form, I
+
+00:03:32.663 --> 00:03:36.306
+should see it&#x27;s not pretty, but it&#x27;s a radio button in the sense
+
+00:03:36.306 --> 00:03:38.241
+that these are mutually exclusive.
+
+00:03:38.321 --> 00:03:41.271
+How does the browser know that I should only be allowed to select one of them?
+
+00:03:41.361 --> 00:03:45.551
+Well, because I use the same name for each of those radio buttons.
+
+00:03:45.561 --> 00:03:48.191
+It knows that means mutual exclusivity.
+
+00:03:48.321 --> 00:03:52.352
+In fact, if I view page source in the browser, you&#x27;ll see that all three of the
+
+00:03:52.352 --> 00:03:54.801
+inputs that were dynamically. type equals radio.
+
+00:03:54.861 --> 00:03:58.761
+Type equals radio, type equals radio also have identical names.
+
+00:03:58.861 --> 00:04:01.121
+And so that&#x27;s just how that works.
+
+00:04:01.161 --> 00:04:02.431
+And that&#x27;s the only change necessary.
+
+00:04:02.471 --> 00:04:08.474
+If I now go ahead and type in my name, David basketball, click register, we&#x27;re still
+
+00:04:08.474 --> 00:04:14.119
+up and running because what the server gets is still exactly the same inside of
+
+00:04:14.119 --> 00:04:19.836
+request. form they can access, you can still access name or sport no matter what
+
+00:04:19.836 --> 00:04:22.551
+type it was in the user&#x27;s own browser.

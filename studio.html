@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; form-action 'self'; media-src 'self' blob: https://twenty-into-one-films.pages.dev https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; connect-src 'self' https://twenty-into-one-films.pages.dev">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twenty into One</title>
+<link rel="icon" href="/twenty-into-one/static/home/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/twenty-into-one/static/home/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/twenty-into-one/static/studio/kit.js"><link rel="modulepreload" href="/twenty-into-one/static/studio/roll.js"><link rel="modulepreload" href="/twenty-into-one/static/home/sound.js">
+<link rel="modulepreload" href="/twenty-into-one/static/studio/new.js"><link rel="modulepreload" href="/twenty-into-one/static/studio/lesson.js"><link rel="modulepreload" href="/twenty-into-one/static/studio/shelf.js"><link rel="modulepreload" href="/twenty-into-one/static/studio/account.js">
+<link rel="stylesheet" href="/twenty-into-one/static/studio/studio.css">
+<script type="module" src="/twenty-into-one/static/free/answers.js"></script>
+<script type="module" src="/twenty-into-one/static/studio/main.js"></script>
+</head>
+<body data-page="">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+  <a class="plate brand" id="home" href="/twenty-into-one/" aria-label="Twenty into One, the front page">
+    <svg viewBox="0 0 66 28" width="47" height="20" aria-hidden="true"><path d="M0 28 16.2 0h10L10 28zM14 28 30.2 0h10L24 28zM28 28 44.2 0 66 14z"/></svg><span>Twenty into One</span></a>
+  <div class="tools">
+    <button class="plate quiet" id="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 18" width="21" height="16" aria-hidden="true"><path d="M0 18 4 11h4l-4 7zM6 18l6-11h4l-6 11zM12 18 22 0h4l-10 18z"/></svg><span>Turn sound on</span></button>
+    <nav aria-label="Studio" hidden><button class="plate quiet" id="library" type="button">My lessons</button><button class="plate quiet" id="new" type="button" aria-label="Find a lesson">Find<span class="slim">a lesson</span></button></nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div id="error" role="alert" hidden></div>
+  <p id="tells" class="sr" role="status"></p>
+
+  <!-- ---------- a new lesson: a blank tape with your question on it ---------- -->
+  <section id="compose" hidden>
+    <form id="builder" autocomplete="off">
+      <div class="asking">
+        <h1><label for="topic">What do you want to learn?</label></h1>
+        <div class="blank"><input id="topic" type="text" maxlength="120" required placeholder="Git branches" enterkeyhint="search" spellcheck="false"><button type="button" id="exploreButton" hidden>Browse <b id="catalogCount"></b></button></div>
+      </div>
+      <div id="answer"></div>
+
+      <div class="own" hidden>
+        <div class="doors"><h2 id="ownTitle">Or use your own tutorials</h2>
+          <div role="group" aria-labelledby="ownTitle"><button type="button" class="door" id="yt" aria-pressed="false">YouTube links</button><button type="button" class="door" id="local" aria-pressed="false">Your files</button><button type="button" class="door" id="stored" aria-pressed="false">Your library</button></div></div>
+
+        <div class="tray" id="youtube" hidden>
+          <div class="in">
+            <label class="field">Paste links, one per line<textarea id="links" rows="3" maxlength="150000" placeholder="https://youtu.be/…"></textarea></label>
+            <div class="do"><button type="button" class="cut" id="add">Add links</button><button type="button" class="line" id="search" hidden>Find videos on YouTube</button></div>
+            <p class="small" id="hint"></p>
+            <div id="hits"></div>
+            <details class="help"><summary>How do I say which parts to use?</summary>
+              <p>Every video needs at least one part with its times and a few words on what it teaches. Any of these work:</p>
+              <pre>0:12-0:40 Install Python</pre>
+              <pre>0:12 Set up the project
+1:47 Write the first tool
+4:05 End</pre>
+              <p>The second one is a chapter list: it ends with the exact end time. You can also put a part right behind a link, like <code>https://youtu.be/… 0:12-0:40 Install Python</code>, or give a caption file for each video. Only use text you are allowed to use.</p>
+              <label class="field">Many caption files at once. Name each one after its video's ID, and add the links first.<input type="file" multiple accept=".srt,.vtt" id="bulk"></label>
+            </details>
+          </div>
+        </div>
+
+        <div class="tray" id="upload" hidden>
+          <div class="in">
+            <label id="drop"><strong>Drop your videos here</strong><span>or choose them. MP4, up to 256 MB each and 1 GB together. Caption files with the same name (SRT or VTT) come along.</span><input type="file" id="files" multiple accept=".mp4,.vtt,.srt"></label>
+            <p class="small" id="auto"></p>
+          </div>
+        </div>
+
+        <div class="tray" id="catalog" hidden>
+          <div class="in">
+            <p>Looks through the words in your saved lessons and the installed courses. Nothing leaves this studio.</p>
+            <div class="do"><button type="submit" class="cut" id="findLocal">Find passages</button><span id="ideas" hidden></span></div>
+            <p id="matchStatus" role="status"></p>
+          </div>
+          <div id="matches"></div>
+        </div>
+
+        <div class="laid" id="laid" hidden>
+          <h3 id="laidTitle"></h3>
+          <ol id="sources"></ol>
+          <details class="help"><summary>Want the steps in a certain order?</summary><p>One step per line, in words from the captions. The app looks for a matching part for each, in this order.</p><textarea id="outline" aria-label="The steps, one per line" maxlength="1200" rows="4" placeholder="Install Python&#10;Define tools&#10;Run tests"></textarea></details>
+          <div class="finish"><label class="field short" id="joining">Between two tutorials<select id="join"><option value="splice">Slide from one to the next</option><option value="clean">Cut straight</option></select></label><label class="check"><input id="rights" type="checkbox" required><span>I am allowed to use these files and notes.</span></label><button class="cut" id="submit">Make the lesson</button><p class="small" id="missing" role="status"></p></div>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- ---------- the shelf ---------- -->
+  <section id="shelf" hidden>
+    <div class="head"><h1>My lessons</h1><p id="shelfNotice">The lessons you opened, in this browser only. Each one can be downloaded.</p>
+      <div id="accountBar" hidden><button type="button" class="line" id="manageKeys"><span id="memberName">Passkeys</span></button><button type="button" class="line" id="signout">Sign out</button></div></div>
+    <ul id="list"></ul>
+  </section>
+
+  <!-- ---------- one lesson: being made, then playing ---------- -->
+  <section id="job" hidden><div id="status" aria-live="polite"></div><div id="watch"></div></section>
+</main>
+
+<footer class="foot"><a class="line" id="privacy" href="/twenty-into-one/privacy">Privacy and storage</a></footer>
+
+
+<dialog id="accountPanel" class="label" aria-labelledby="controlTitle">
+  <button type="button" class="line close" id="closeAccount">Close</button>
+  <h2 id="controlTitle">Your passkeys</h2><p id="keySummary"></p><ul id="keyList"></ul>
+  <div class="do"><button type="button" class="cut" id="addKey">Add a passkey</button><button type="button" class="line" id="signoutAll">Sign out everywhere</button></div>
+  <p id="memberStatus" role="status"></p>
+  <details class="help"><summary>Delete this account</summary><p>This deletes every lesson and removes all passkeys from this studio. You can remove the passkey stored on your device in your password manager.</p><button type="button" class="line" id="deleteMember">Delete my account and lessons</button></details>
+</dialog>
+
+<dialog id="explore" aria-labelledby="exploreTitle">
+  <div class="head"><h2 id="exploreTitle">Ready lessons</h2><button type="button" class="line close" id="dismissExplore">Close</button>
+    <div class="blank"><input type="search" id="findChapter" maxlength="120" placeholder="Git, chain rule, recursion" aria-label="Search the ready lessons"></div><div id="chapterSubjects" role="group" aria-label="Subjects" hidden></div><p id="chapterHint" role="status"></p></div>
+  <ul id="chapterChoices"></ul>
+</dialog>
+
+<dialog id="policy" class="label" aria-labelledby="policyTitle">
+  <button type="button" class="line close" id="closePolicy">Close</button><h2 id="policyTitle">Privacy and storage</h2>
+  <p>This site has no accounts, no cookies, no advertising and follows nobody around. What you type is looked up in your own browser and sent to nobody.</p>
+  <p>The list under My lessons is kept in this browser only. Take a lesson off it, or clear this site's data in your browser, and it is gone.</p>
+  <p>The pages and films are delivered by Cloudflare. Like every host it sees your address and which file you ask for. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a>.</p>
+  <p>The lessons are shortened and re-cut from lectures that their teachers at Harvard and MIT share under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, and are free to use under the same licence. Every lesson names its teachers and links to the full lectures. The teachers and their universities have nothing to do with this site and do not endorse it.</p>
+  <p>Questions, or something should be removed: <a href="https://github.com/TasmeerJamali">https://github.com/TasmeerJamali</a>.</p>
+</dialog>
+</body>
+</html>

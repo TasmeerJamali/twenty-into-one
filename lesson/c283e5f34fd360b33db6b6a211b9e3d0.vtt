@@ -1,0 +1,268 @@
+WEBVTT
+
+00:00:00.389 --> 00:00:04.718
+So it turns out that this single asterisks or this double asterisk is not only used
+
+00:00:04.718 --> 00:00:06.179
+in the context of unpacking.
+
+00:00:06.179 --> 00:00:11.994
+That same syntax is actually used as a visual indicator in Python when in a function
+
+00:00:11.994 --> 00:00:16.079
+itself might very well take a variable number of arguments.
+
+00:00:16.079 --> 00:00:18.329
+That is to say, a function can be variadic.
+
+00:00:18.329 --> 00:00:21.198
+Which means that it doesn&#x27;t necessarily have to take,
+
+00:00:21.198 --> 00:00:23.039
+say, three arguments specifically.
+
+00:00:23.039 --> 00:00:28.205
+Even if they do or don&#x27;t have default values, it can take maybe zero, or one, or
+
+00:00:28.205 --> 00:00:29.109
+two, or three.
+
+00:00:29.109 --> 00:00:32.338
+And it turns out the syntax for implementing the same idea is
+
+00:00:32.338 --> 00:00:33.609
+quite similar in spirit.
+
+00:00:33.609 --> 00:00:35.939
+In fact, let me go back to VS Code here.
+
+00:00:35.939 --> 00:00:39.540
+And let me propose that we start over with this code and get rid of our notion of
+
+00:00:39.540 --> 00:00:43.185
+galleons, and sickles, and knuts, and do something just a little more generic just
+
+00:00:43.185 --> 00:00:44.919
+so that we&#x27;ve seen the syntax for this.
+
+00:00:44.919 --> 00:00:48.359
+Suppose that I define a function as follows.
+
+00:00:48.359 --> 00:00:50.289
+Define a function, let&#x27;s call it f.
+
+00:00:50.289 --> 00:00:52.772
+And that function is not going to take a
+
+00:00:52.772 --> 00:00:55.559
+specific number of arguments but a variable one.
+
+00:00:55.559 --> 00:01:00.342
+And so, I&#x27;m going to go ahead and use this syntax here, star args, which indicates
+
+00:01:00.342 --> 00:01:02.559
+that this function is indeed variadic.
+
+00:01:02.559 --> 00:01:05.969
+It takes some variable number of positional arguments.
+
+00:01:05.969 --> 00:01:08.939
+Positional in the sense that they go typically from left to right.
+
+00:01:08.939 --> 00:01:11.669
+But I don&#x27;t know how many just yet I want to support.
+
+00:01:11.669 --> 00:01:16.387
+Suppose that I additionally want to support some number of keyword arguments, that
+
+00:01:16.387 --> 00:01:20.243
+is, named parameters that can be called optionally and individually
+
+00:01:20.243 --> 00:01:21.279
+by their own name.
+
+00:01:21.279 --> 00:01:26.019
+Well, the convention syntactically here would be to use two stars and then kwargs.
+
+00:01:26.019 --> 00:01:29.409
+I could call args, or kwargs, anything else that I want.
+
+00:01:29.409 --> 00:01:34.213
+But a convention you&#x27;ll frequently see in Python&#x27;s own documentation is that when
+
+00:01:34.213 --> 00:01:38.899
+you have placeholders like this for some number of arguments and some number of
+
+00:01:38.899 --> 00:01:42.339
+keyword arguments, the world tends to use args and kwargs.
+
+00:01:42.708 --> 00:01:46.216
+Well, inside of this function, let&#x27;s do something super simple just for now.
+
+00:01:46.216 --> 00:01:50.899
+Let me go ahead and print out literally quote unquote positional, just to indicate
+
+00:01:50.899 --> 00:01:54.325
+to myself while wrapping my mind around what&#x27;s going on here
+
+00:01:54.325 --> 00:01:56.266
+what the positional arguments are.
+
+00:01:56.266 --> 00:01:58.716
+And let me quite simply print out those args.
+
+00:01:58.716 --> 00:02:00.586
+This is not something you would typically do.
+
+00:02:00.586 --> 00:02:03.324
+You don&#x27;t typically just take in these arguments and print them, no
+
+00:02:03.324 --> 00:02:04.386
+matter how many there are.
+
+00:02:04.386 --> 00:02:08.386
+I&#x27;m just doing this diagnostically for now to show you how the syntax works.
+
+00:02:08.386 --> 00:02:12.217
+Now, let me go ahead at the bottom of my file-- and I won&#x27;t bother with a main
+
+00:02:12.217 --> 00:02:14.966
+function this time so we can focus only on this function f.
+
+00:02:14.966 --> 00:02:16.341
+Let me go ahead and just
+
+00:02:16.341 --> 00:02:17.716
+call f with three arguments.
+
+00:02:17.716 --> 00:02:19.306
+I&#x27;ll use the same arguments as before.
+
+00:02:19.306 --> 00:02:23.169
+But I didn&#x27;t bother giving them names just yet, like galleons, and sickles, and
+
+00:02:23.169 --> 00:02:24.146
+knuts, and the like.
+
+00:02:24.146 --> 00:02:25.876
+So what do I have?
+
+00:02:25.876 --> 00:02:30.344
+A program that no matter what calls this function f, but it first defines f at the
+
+00:02:30.344 --> 00:02:31.216
+top of the file.
+
+00:02:31.216 --> 00:02:35.566
+It&#x27;s taking some number of positional arguments, some number of named arguments.
+
+00:02:35.566 --> 00:02:39.046
+And for the moment, I&#x27;m just printing out the positional ones.
+
+00:02:39.046 --> 00:02:43.966
+Let me go ahead and in my terminal window run Python of unpack.py and hit Enter.
+
+00:02:43.966 --> 00:02:50.425
+And you&#x27;ll see that the positional arguments passed in are apparently this-- a
+
+00:02:50.425 --> 00:02:52.246
+sequence, 100, 50, 25.
+
+00:02:52.246 --> 00:02:53.356
+But notice this.
+
+00:02:53.356 --> 00:02:56.793
+If I clear my terminal window there and pass in something else, like
+
+00:02:56.793 --> 00:02:58.006
+five, a fourth argument.
+
+00:02:58.006 --> 00:03:02.899
+Previously, if I tried to change the number of arguments I&#x27;m passing in to my total
+
+00:03:02.899 --> 00:03:07.792
+function, which was only defined as taking three, I would have gotten a type error,
+
+00:03:07.792 --> 00:03:12.626
+some visual indication that, no, you can&#x27;t pass in more or fewer arguments than is
+
+00:03:12.626 --> 00:03:14.866
+actually in the function&#x27;s definition.
+
+00:03:14.866 --> 00:03:15.796
+But now watch.
+
+00:03:15.796 --> 00:03:21.727
+If I run Python of unpack.py, this time passing in 100, 50, 25, and 5, a fourth
+
+00:03:21.727 --> 00:03:25.556
+argument, all four of those went through just fine.
+
+00:03:25.556 --> 00:03:30.248
+I can get rid of all of those but one, for instance now, rerun my program after
+
+00:03:30.248 --> 00:03:31.376
+clearing my screen.
+
+00:03:31.376 --> 00:03:33.706
+And now, I&#x27;ll see just one argument here.
+
+00:03:33.706 --> 00:03:38.128
+And even though there&#x27;s a comma and nothing after it, this is actually the syntax
+
+00:03:38.128 --> 00:03:42.549
+when seeing a tuple, in effect, whereby the comma just indicates this is indeed a
+
+00:03:42.549 --> 00:03:44.896
+list, but there&#x27;s only one element therein.
+
+00:03:45.202 --> 00:03:50.430
+If specifically you scroll down to the print documentation, you&#x27;ll see something
+
+00:03:50.430 --> 00:03:55.723
+that&#x27;s a little arcane that looks like this, but this is represented. of a Python
+
+00:03:55.723 --> 00:04:01.016
+prototype, if you will, also called a signature that just tells you the name of a
+
+00:04:01.016 --> 00:04:05.132
+function and then how many and what type of arguments it takes.
+
+00:04:05.162 --> 00:04:06.222
+So how to read this?
+
+00:04:06.362 --> 00:04:09.442
+Well, the print function takes some number of objects.
+
+00:04:09.542 --> 00:04:13.756
+So in Python specifically, this syntax of star objects just means zero or more
+
+00:04:13.756 --> 00:04:17.592
+objects, whatever that is, like a number or a string or something else.
+
+00:04:17.682 --> 00:04:18.442
+The stuff you want to.
+
+00:04:18.632 --> 00:04:23.767
+Print out after that, if you start using named parameters, you can specify what the
+
+00:04:23.767 --> 00:04:27.602
+default separator is the separator between arguments to print.
+
+00:04:27.682 --> 00:04:33.414
+So recall that when I did quote unquote hello, quote unquote or quote unquote hello,
+
+00:04:33.414 --> 00:04:39.146
+comma answer it was separated automatically for us by a single space even without my
+
+00:04:39.146 --> 00:04:42.012
+hitting the space bar inside of my quotes.
+
+00:04:42.042 --> 00:04:42.442
+That&#x27;s because.
+
+00:04:42.562 --> 00:04:45.462
+As the default value here is in fact a single space.
+
+00:04:45.712 --> 00:04:49.432
+The default value for and as promised is indeed backslashn.

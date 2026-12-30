@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.471 --> 00:00:07.156
+So as I said, the BI started in 1994 with a system that said, if you&#x27;re taking a
+
+00:00:07.156 --> 00:00:14.092
+renally-excreted or a nephrotoxic drug, then we&#x27;re going to warn people if there is
+
+00:00:14.092 --> 00:00:20.359
+a rising creatinine level, which is an indication that your kidneys are not
+
+00:00:20.359 --> 00:00:22.031
+functioning so well.
+
+00:00:22.031 --> 00:00:27.199
+Because, of course, if the drug is renally excreted, that means that if your kidneys
+
+00:00:27.199 --> 00:00:32.182
+are not excreting things at the rate they&#x27;re supposed to, you&#x27;re going to wind up
+
+00:00:32.182 --> 00:00:36.551
+building up the amount of drug in your body, and that can become toxic.
+
+00:00:36.551 --> 00:00:43.512
+So they saw a 21-hour, so almost a full day, reduction in response time from the
+
+00:00:43.512 --> 00:00:48.821
+medical staff given these alerts versus what happened before.
+
+00:00:48.821 --> 00:00:50.181
+That&#x27;s remarkable.
+
+00:00:50.181 --> 00:00:55.024
+I mean, saving a day in responding to a condition like this is
+
+00:00:55.024 --> 00:00:57.681
+really quite an impressive result.
+
+00:00:57.681 --> 00:01:04.229
+And they also saw, in terms of clinical outcome, that the risk of renal impairment
+
+00:01:04.229 --> 00:01:08.621
+was reduced to about half of the preintervention level.
+
+00:01:08.621 --> 00:01:16.399
+So that earlier response actually was saving people&#x27;s kidney function by getting
+
+00:01:16.399 --> 00:01:19.121
+people to intervene earlier.
+
+00:01:19.121 --> 00:01:26.088
+I found it interesting they said 44% of doctors found these alerts helpful, 28%
+
+00:01:26.088 --> 00:01:33.321
+found them annoying, but 65% of them wanted them continued to be used in a survey.
+
+00:01:34.329 --> 00:01:41.054
+You know the Amazon recommendation system that says you just bought this camera
+
+00:01:41.054 --> 00:01:48.204
+lends, and other people who bought this camera lens also bought a cleaning kit and a
+
+00:01:48.204 --> 00:01:52.119
+battery that goes with that camera, and so on?
+
+00:01:52.119 --> 00:01:56.650
+So he said, why don&#x27;t we apply that same idea to medical orders?
+
+00:01:56.650 --> 00:02:02.699
+And so he took the record of all the orders at Regenstrief, and he basically built
+
+00:02:02.699 --> 00:02:08.748
+an approximation to the Amazon recommendation system that said, hey, other doctors
+
+00:02:08.748 --> 00:02:14.797
+who have ordered the following set of tests have also ordered this additional test
+
+00:02:14.797 --> 00:02:16.420
+that you didn&#x27;t order.
+
+00:02:16.420 --> 00:02:19.150
+Maybe you should consider doing it.
+
+00:02:19.150 --> 00:02:26.123
+Or conversely, other doctors who have ordered this set of tests have never ordered
+
+00:02:26.123 --> 00:02:28.420
+this other one in addition.
+
+00:02:28.420 --> 00:02:30.670
+And so are you sure you really need it?
+
+00:02:30.980 --> 00:02:38.502
+He went to demonstrate this great decision support system that they had implemented
+
+00:02:38.502 --> 00:02:46.024
+at the Brigham, and he put in a fake case where an alert should have gone off for a
+
+00:02:46.024 --> 00:02:53.274
+patient who has been on a particular drug for more than a year and needs to have
+
+00:02:53.274 --> 00:03:00.615
+their thyroid stimulating hormone measured in order to check for a potential side
+
+00:03:00.615 --> 00:03:07.865
+effect of long-term use of amiodarone, as well as to have their-- ALT is a liver
+
+00:03:07.865 --> 00:03:10.040
+test, liver enzyme test.
+
+00:03:10.040 --> 00:03:12.350
+So they needed both of those tests.
+
+00:03:12.350 --> 00:03:15.650
+He was demonstrating this wonderful system.
+
+00:03:15.650 --> 00:03:21.920
+He put in a fake patient who had these conditions, and the alert didn&#x27;t go off.
+
+00:03:21.920 --> 00:03:26.810
+So he goes, hmm, what&#x27;s going on?
+
+00:03:26.810 --> 00:03:36.647
+And they went back, and they discovered that in 2009 the system&#x27;s internal code for
+
+00:03:36.647 --> 00:03:41.980
+amiodarone had been changed from 40 to 70-99.
+
+00:03:41.980 --> 00:03:44.100
+Who knows why?
+
+00:03:44.100 --> 00:03:48.750
+But the rule logic in the system was never updated to reflect this change.
+
+00:03:48.750 --> 00:03:56.100
+And so, in fact, if you look at the history of the use of amiodarone-- by the way,
+
+00:03:56.100 --> 00:03:58.430
+it&#x27;s an interesting graph.
+
+00:03:58.430 --> 00:04:02.720
+The blue dots are weekdays, and the black dots are weekends.
+
+00:04:02.720 --> 00:04:06.890
+So not a lot goes on in the hospital during the weekend.
+
+00:04:06.890 --> 00:04:14.000
+But what you see is that-- I don&#x27;t know what happened before about the end of 2009.
+
+00:04:14.000 --> 00:04:17.180
+They probably weren&#x27;t running that rule or something.
+
+00:04:17.180 --> 00:04:24.556
+But what you see is sort of a gradual increase in the use of this rule, and then you
+
+00:04:24.556 --> 00:04:31.150
+see a long decrease from 2010 up through 2013 when they discovered this problem.

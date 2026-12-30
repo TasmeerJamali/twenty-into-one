@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.026
+So when you have a binary search tree like this, if you want to know the sorted
+
+00:00:04.026 --> 00:00:06.778
+order, you do what&#x27;s called an in-order traversal.
+
+00:00:06.778 --> 00:00:07.568
+You look at a node.
+
+00:00:07.568 --> 00:00:10.058
+You recursively visit the left child.
+
+00:00:10.058 --> 00:00:12.048
+Then you print out the root.
+
+00:00:12.048 --> 00:00:14.088
+Then you recursively visit the right child.
+
+00:00:14.088 --> 00:00:17.048
+So in this case, we&#x27;d go left, left, print 11.
+
+00:00:17.048 --> 00:00:18.438
+Print 20.
+
+00:00:18.438 --> 00:00:18.938
+Go right.
+
+00:00:18.938 --> 00:00:19.438
+Go left.
+
+00:00:19.438 --> 00:00:20.308
+Print 26.
+
+00:00:20.308 --> 00:00:21.288
+Print 29.
+
+00:00:21.288 --> 00:00:22.928
+Go up.
+
+00:00:22.928 --> 00:00:24.088
+Print 41.
+
+00:00:24.088 --> 00:00:24.808
+Go right.
+
+00:00:24.808 --> 00:00:25.948
+Print 50.
+
+00:00:25.948 --> 00:00:26.938
+Print 65.
+
+00:00:26.938 --> 00:00:28.758
+Then check that&#x27;s in sorted order.
+
+00:00:29.000 --> 00:00:37.817
+One is you could use this, of course, to sort, which is, if you want to sort n
+
+00:00:37.817 --> 00:00:44.211
+numbers, you insert them and you do in-order traversal.
+
+00:00:48.051 --> 00:00:50.371
+How long does this take?
+
+00:00:50.371 --> 00:00:54.681
+In-order traversal takes linear time.
+
+00:00:54.681 --> 00:00:57.681
+That&#x27;s the sense in which we&#x27;re storing things in sorted order.
+
+00:00:57.681 --> 00:01:03.414
+Inserting n items-- well, each insert takes h time, but now we&#x27;re guaranteed that h
+
+00:01:03.414 --> 00:01:04.451
+is order log n.
+
+00:01:04.451 --> 00:01:09.771
+So all the insertions take log n time each, n log n total.
+
+00:01:09.771 --> 00:01:14.290
+So this is yet another way to sort n items in n log n time, in some
+
+00:01:14.290 --> 00:01:15.455
+ways the most powerful way.

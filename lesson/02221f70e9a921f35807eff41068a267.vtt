@@ -1,0 +1,277 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.960
+This is an example of what you might call a search problem.
+
+00:00:02.960 --> 00:00:07.940
+The 15 puzzle begins in an initially mixed up state and we need some way of finding
+
+00:00:07.940 --> 00:00:11.780
+moves to make in order to return the puzzle to its solved state.
+
+00:00:11.780 --> 00:00:14.450
+But there are similar problems that you can frame in other ways.
+
+00:00:14.450 --> 00:00:17.540
+Trying to find your way through a maze, for example, is another example
+
+00:00:17.540 --> 00:00:18.410
+of a search problem.
+
+00:00:18.410 --> 00:00:22.548
+You begin in one place, you have some goal of where you&#x27;re trying to get to, and you
+
+00:00:22.548 --> 00:00:26.439
+need to figure out the correct sequence of actions that will take you from that
+
+00:00:26.439 --> 00:00:27.720
+initial state to the goal.
+
+00:00:27.720 --> 00:00:31.512
+And while this is a little bit abstract, anytime we talk about maze solving in this
+
+00:00:31.512 --> 00:00:34.207
+class, you can translate it to something a little more real
+
+00:00:34.207 --> 00:00:36.080
+world, something like driving directions.
+
+00:00:36.080 --> 00:00:39.996
+If you ever wonder how Google Maps is able to figure out what is the best way for
+
+00:00:39.996 --> 00:00:43.960
+you to get from point A to point B and what turns to make, at what time, depending
+
+00:00:43.960 --> 00:00:45.120
+on traffic, for example.
+
+00:00:45.120 --> 00:00:47.510
+It&#x27;s often some sort of search algorithm.
+
+00:00:47.510 --> 00:00:52.283
+You have an AI that is trying to get from an initial position to some sort of goal
+
+00:00:52.283 --> 00:00:54.320
+by taking some sequence of actions.
+
+00:00:54.375 --> 00:00:59.072
+The frontier is going to represent all of the things that we could explore next,
+
+00:00:59.072 --> 00:01:01.449
+that we haven&#x27;t yet explored or visited.
+
+00:01:01.449 --> 00:01:05.928
+So in our approach, we&#x27;re going to begin this search algorithm by starting with a
+
+00:01:05.928 --> 00:01:08.029
+frontier that just contains one state.
+
+00:01:08.029 --> 00:01:11.697
+The frontier is going to contain the initial state because at the beginning, that&#x27;s
+
+00:01:11.697 --> 00:01:12.979
+the only state we know about.
+
+00:01:12.979 --> 00:01:15.339
+That is the only state that exists.
+
+00:01:15.339 --> 00:01:18.799
+And then our search algorithm is effectively going to follow a loop.
+
+00:01:18.799 --> 00:01:22.399
+We&#x27;re going to repeat some process again and again and again.
+
+00:01:22.399 --> 00:01:26.119
+The first thing we&#x27;re going to do is if the frontier is empty,
+
+00:01:26.119 --> 00:01:27.619
+then there&#x27;s no solution.
+
+00:01:27.619 --> 00:01:30.319
+And we can report that there is no way to get to the goal.
+
+00:01:30.319 --> 00:01:31.569
+And that&#x27;s certainly possible.
+
+00:01:31.569 --> 00:01:35.962
+There are certain types of problems that an AI might try to explore and realize that
+
+00:01:35.962 --> 00:01:37.949
+there is no way to solve that problem.
+
+00:01:37.949 --> 00:01:40.619
+And that&#x27;s useful information for humans to know, as well.
+
+00:01:40.619 --> 00:01:45.248
+So if ever the frontier is empty, that means there&#x27;s nothing left to explore, and we
+
+00:01:45.248 --> 00:01:48.169
+haven&#x27;t yet found a solution so there is no solution.
+
+00:01:48.169 --> 00:01:50.149
+There&#x27;s nothing left to explore.
+
+00:01:50.149 --> 00:01:54.029
+Otherwise what we&#x27;ll do is we&#x27;ll remove a node from the frontier.
+
+00:01:54.029 --> 00:01:57.079
+So right now at the beginning, the frontier just contains one
+
+00:01:57.079 --> 00:01:58.879
+node representing the initial state.
+
+00:01:58.879 --> 00:02:00.559
+But over time, the frontier might grow.
+
+00:02:00.559 --> 00:02:02.089
+It might contain multiple states.
+
+00:02:02.089 --> 00:02:06.739
+And so here we&#x27;re just going to remove a single node from that frontier.
+
+00:02:06.739 --> 00:02:10.009
+If that node happens to be a goal, then we found a solution.
+
+00:02:10.009 --> 00:02:13.399
+So we remove a node from the frontier and ask ourselves, is this the goal?
+
+00:02:13.399 --> 00:02:17.520
+And we do that by applying the goal test that we talked about earlier, asking if
+
+00:02:17.520 --> 00:02:21.126
+we&#x27;re at the destination or asking if all the numbers of the 15 puzzle
+
+00:02:21.126 --> 00:02:22.259
+happen to be in order.
+
+00:02:22.259 --> 00:02:24.869
+So if the node contains the goal, we found a solution.
+
+00:02:24.869 --> 00:02:25.369
+Great.
+
+00:02:25.369 --> 00:02:26.909
+We&#x27;re done.
+
+00:02:26.909 --> 00:02:31.829
+And otherwise, what we&#x27;ll need to do is we&#x27;ll need to expand the node.
+
+00:02:31.829 --> 00:02:33.949
+And this is a term in artificial intelligence.
+
+00:02:33.949 --> 00:02:37.879
+To expand the node just means to look at all of the neighbors of that node.
+
+00:02:37.879 --> 00:02:42.106
+In other words, consider all of the possible actions that I could take from the
+
+00:02:42.106 --> 00:02:46.279
+state that this node as representing and what nodes could I get to from there.
+
+00:02:46.279 --> 00:02:50.408
+We&#x27;re going to take all of those nodes, the next nodes that I can get to from this
+
+00:02:50.408 --> 00:02:53.329
+current one I&#x27;m looking at, and add those to the frontier.
+
+00:02:53.329 --> 00:02:55.235
+And then we&#x27;ll repeat this process.
+
+00:02:55.386 --> 00:02:58.857
+So here is going to be our revised approach, a better way to approach
+
+00:02:58.857 --> 00:03:00.266
+this sort of search problem.
+
+00:03:00.266 --> 00:03:03.846
+And it&#x27;s going to look very similar just with a couple of modifications.
+
+00:03:03.846 --> 00:03:06.666
+We&#x27;ll start with a frontier that contains the initial state.
+
+00:03:06.666 --> 00:03:07.926
+Same as before.
+
+00:03:07.926 --> 00:03:12.547
+But now we&#x27;ll start with another data structure, which would just be a set of nodes
+
+00:03:12.547 --> 00:03:14.106
+that we&#x27;ve already explored.
+
+00:03:14.106 --> 00:03:15.696
+So what are the states we&#x27;ve explored?
+
+00:03:15.696 --> 00:03:17.146
+Initially, it&#x27;s empty.
+
+00:03:17.146 --> 00:03:19.526
+We have an empty explored set.
+
+00:03:19.526 --> 00:03:20.746
+And now we repeat.
+
+00:03:20.746 --> 00:03:22.956
+If the frontier is empty, no solution.
+
+00:03:22.956 --> 00:03:24.216
+Same as before.
+
+00:03:24.216 --> 00:03:27.133
+We remove a node from the frontier, we check to see if it&#x27;s a goal
+
+00:03:27.133 --> 00:03:28.326
+state, return the solution.
+
+00:03:28.326 --> 00:03:30.486
+None of this is any different so far.
+
+00:03:30.486 --> 00:03:34.272
+But now, what we&#x27;re going to do is we&#x27;re going to add the node
+
+00:03:34.272 --> 00:03:35.616
+to the explored state.
+
+00:03:35.616 --> 00:03:39.801
+So if it happens to be the case that we remove a node from the frontier and it&#x27;s not
+
+00:03:39.801 --> 00:03:42.691
+the goal, we&#x27;ll add it to the explored set so that we know
+
+00:03:42.691 --> 00:03:43.986
+we&#x27;ve already explored it.
+
+00:03:43.986 --> 00:03:47.826
+We don&#x27;t need to go back to it again if it happens to come up later.
+
+00:03:47.826 --> 00:03:51.687
+And then the final step, we expand the node and we add the resulting
+
+00:03:51.687 --> 00:03:52.936
+nodes to the frontier.
+
+00:03:52.936 --> 00:03:56.411
+But before we just always added the resulting nodes to the frontier, we&#x27;re going to
+
+00:03:56.411 --> 00:03:58.086
+be a little cleverer about it this time.
+
+00:03:58.086 --> 00:04:03.072
+We&#x27;re only going to add the nodes to the frontier if they aren&#x27;t already in the
+
+00:04:03.072 --> 00:04:06.606
+frontier and if they aren&#x27;t already in the explored set.
+
+00:04:06.606 --> 00:04:11.165
+So we&#x27;ll check both the frontier and the explored set, make sure that the node isn&#x27;t
+
+00:04:11.165 --> 00:04:15.724
+already in one of those two, and so long as it isn&#x27;t, then we&#x27;ll go ahead and add to
+
+00:04:15.724 --> 00:04:17.406
+the frontier but not otherwise.
+
+00:04:17.406 --> 00:04:21.766
+And so that revised approach is ultimately what&#x27;s going to help make sure that we
+
+00:04:21.766 --> 00:04:23.667
+don&#x27;t go back and forth between two nodes.

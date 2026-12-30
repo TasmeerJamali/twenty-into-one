@@ -1,0 +1,175 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.305
+We use arrays to hold values of the same data type at contiguous memory locations.
+
+00:00:05.305 --> 00:00:09.882
+That is to say, it&#x27;s a way that we can group a bunch of integers together in memory
+
+00:00:09.882 --> 00:00:14.295
+or a bunch of characters or floats in memory really close together and work with
+
+00:00:14.295 --> 00:00:18.817
+them without having to give each one its own unique name, which can get cumbersome
+
+00:00:18.817 --> 00:00:19.410
+after a little while.
+
+00:00:19.417 --> 00:00:26.725
+You also don&#x27;t have to specify the length here, as Python knows that it&#x27;s a certain
+
+00:00:26.725 --> 00:00:32.250
+length, but This length in Python is not fixed as it was in C.
+
+00:00:32.800 --> 00:00:38.733
+And so we actually have these functions that we can use, like do append, where we
+
+00:00:38.733 --> 00:00:41.150
+can append something to the list.
+
+00:00:42.930 --> 00:00:45.720
+You can also remove items from the list.
+
+00:00:46.780 --> 00:00:54.780
+And yeah, so this list is actually more dynamic than a C array.
+
+00:00:56.017 --> 00:00:56.331
+No.
+
+00:00:56.331 --> 00:01:01.679
+It&#x27;s cool because not only can we solve the hashing problem of how do we set m
+
+00:01:01.679 --> 00:01:06.237
+in order to keep alpha a constant, we can also solve Python lists.
+
+00:01:06.237 --> 00:01:10.457
+Python lists are also known as resizable arrays.
+
+00:01:13.517 --> 00:01:15.017
+You may have wondered how they work.
+
+00:01:15.017 --> 00:01:20.587
+Because they offer random access, we can go to the ith item in constant time and
+
+00:01:20.587 --> 00:01:22.467
+modify it or get the value.
+
+00:01:22.467 --> 00:01:25.527
+We can add a new item at the end in constant time.
+
+00:01:25.527 --> 00:01:27.677
+That&#x27;s append. list.append.
+
+00:01:32.527 --> 00:01:36.367
+And we can delete the last item in constant time.
+
+00:01:36.367 --> 00:01:37.917
+One version is list.pop.
+
+00:01:37.917 --> 00:01:42.837
+It&#x27;s also delete list, square bracket minus 1.
+
+00:01:42.837 --> 00:01:45.607
+You should know that deleting the first item is not constant time.
+
+00:01:45.607 --> 00:01:50.397
+That takes linear time because what it does is it copies all the values over.
+
+00:01:50.397 --> 00:01:52.817
+Python lists are implemented by arrays.
+
+00:01:52.817 --> 00:01:56.697
+But how do you support this dynamicness where you can increase the length and
+
+00:01:56.697 --> 00:01:59.167
+decrease the length, and still keep linear space?
+
+00:01:59.167 --> 00:02:01.397
+Well, you do table doubling.
+
+00:02:01.397 --> 00:02:07.142
+And I don&#x27;t know whether Python uses two or some other constant, but any constant
+
+00:02:07.142 --> 00:02:12.887
+will do, as long as the deletion constant is smaller than the insertion constant.
+
+00:02:12.887 --> 00:02:14.227
+And that&#x27;s how they work.
+
+00:02:14.227 --> 00:02:19.777
+So in fact, list.append and list.pop are constant amortized.
+
+00:02:19.777 --> 00:02:24.044
+Before, we just said for simplicity, they&#x27;re constant time and for the most part you
+
+00:02:24.044 --> 00:02:26.077
+can just think of them as constant time.
+
+00:02:26.077 --> 00:02:28.257
+But in reality, they are constant amortized.
+
+00:02:28.789 --> 00:02:35.109
+So what I&#x27;ll do is just separate those constants a little bit.
+
+00:02:35.109 --> 00:02:37.179
+When I&#x27;m 100% full, I will double.
+
+00:02:37.179 --> 00:02:42.999
+That seems pretty clear, but let&#x27;s say when I&#x27;m a quarter full, then I will halve.
+
+00:02:42.999 --> 00:02:53.379
+Any value less than 50 would work here, but-- just halve, like that.
+
+00:02:53.379 --> 00:02:54.379
+This will actually work.
+
+00:02:54.379 --> 00:02:58.726
+This will be constant amortized per operation, but it&#x27;s-- especially the initial
+
+00:02:58.726 --> 00:03:01.605
+analysis we did of table doubling isn&#x27;t going to work
+
+00:03:01.605 --> 00:03:03.289
+here, because it&#x27;s complicated.
+
+00:03:03.289 --> 00:03:07.679
+The thing&#x27;s going to shrink and grow over time.
+
+00:03:07.679 --> 00:03:09.169
+Just summing that is not easy.
+
+00:03:09.169 --> 00:03:14.298
+It depends on the sequence of operations, but with charging and also with coins, we
+
+00:03:14.298 --> 00:03:16.399
+could do it in a pretty clean way.
+
+00:03:16.399 --> 00:03:17.769
+I&#x27;m going to do it with charging.
+
+00:03:21.829 --> 00:03:30.649
+So this particular choice of constants is nice, because when I double a full array,
+
+00:03:30.649 --> 00:03:39.468
+it&#x27;s half full, and also when I have an array that&#x27;s a quarter full, like this, and
+
+00:03:39.468 --> 00:03:46.374
+then I divide it-- and then I shrink it-- I get rid of this part,
+
+00:03:46.374 --> 00:03:48.499
+it&#x27;s also half full.
+
+00:03:48.499 --> 00:03:55.329
+So whenever I do a double or a halve, the new array is half full, 50%.
+
+00:03:55.329 --> 00:03:56.069
+That&#x27;s nice.
+
+00:04:02.239 --> 00:04:06.839
+That&#x27;s nice, because 50% is far away from both 25% and 100%.
+
+00:04:13.599 --> 00:04:19.522
+So our nice state is right after a doubling or a halve, then we know that our
+
+00:04:19.522 --> 00:04:20.829
+structure is 50%.

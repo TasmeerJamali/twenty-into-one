@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.203
+But there&#x27;s these other keywords we should keep in mind, some of which we&#x27;ve already
+
+00:00:04.203 --> 00:00:08.269
+seen, like NULL and NOT NULL, which allows you to specify, when creating a table,
+
+00:00:08.269 --> 00:00:10.477
+what kinds of values can or cannot be there.
+
+00:00:10.477 --> 00:00:14.617
+And this is how a relational database differs from something like a spreadsheet.
+
+00:00:14.617 --> 00:00:19.183
+Generally speaking, in a spreadsheet, there is nothing stopping you from typing or
+
+00:00:19.183 --> 00:00:22.747
+deleting any values whatsoever from any of the rows and columns.
+
+00:00:22.747 --> 00:00:26.787
+In fact, it&#x27;s pretty easy for you or a colleague to break a spreadsheet in that way.
+
+00:00:26.787 --> 00:00:32.649
+But one of the features you get from a real-world database, like SQLite, is that the
+
+00:00:32.649 --> 00:00:38.231
+database software itself can prevent you or other people, colleagues, users from
+
+00:00:38.231 --> 00:00:42.837
+removing or adding data to your database that should not be there.
+
+00:00:42.837 --> 00:00:48.351
+You can specify that this column, this cell in our database table cannot be NULL or
+
+00:00:48.351 --> 00:00:49.347
+it can be NULL.
+
+00:00:49.347 --> 00:00:53.397
+And you can specify that it must be UNIQUE, or it doesn&#x27;t have to be UNIQUE.
+
+00:00:53.708 --> 00:00:58.862
+But the interesting part here, and here is the relation in relational database.
+
+00:00:58.862 --> 00:01:04.098
+Notice that this last line of code here specifies when creating the ratings table
+
+00:01:04.098 --> 00:01:07.912
+that there&#x27;s a relationship between this table and another.
+
+00:01:07.912 --> 00:01:14.509
+Specifically, show ID in this table somehow references the ID column
+
+00:01:14.509 --> 00:01:16.352
+in the shows table.
+
+00:01:16.352 --> 00:01:19.612
+And you&#x27;ll notice some keywords here.
+
+00:01:19.612 --> 00:01:24.642
+Primary key is what I said defines the uniqueness of the column.
+
+00:01:24.642 --> 00:01:29.722
+Foreign key is what imposes the relationship between this table and that.
+
+00:01:29.722 --> 00:01:34.824
+So, henceforth, what we mean by primary key is a unique identifier
+
+00:01:34.824 --> 00:01:36.292
+for a table&#x27;s rows.
+
+00:01:36.292 --> 00:01:39.202
+It is guaranteed to be unique row by row by row.
+
+00:01:39.202 --> 00:01:44.623
+A foreign key, meanwhile, is just the appearance of a primary key in some other
+
+00:01:44.623 --> 00:01:49.632
+table for the purpose of relating that other table to the original table.
+
+00:01:49.632 --> 00:01:53.242
+So it&#x27;s foreign in the sense that it&#x27;s the same number, but it&#x27;s in a foreign land.
+
+00:01:53.242 --> 00:01:56.632
+It&#x27;s in a different table that&#x27;s somehow referring back to the original table.
+
+00:01:56.667 --> 00:02:00.902
+Like here we&#x27;re talking about the primary key constraint, but we also have, as we
+
+00:02:00.902 --> 00:02:04.197
+saw before, the not null constraint and the unique constraint.
+
+00:02:04.247 --> 00:02:07.057
+So let&#x27;s try inserting, given those constraints here.
+
+00:02:07.557 --> 00:02:09.197
+Go back to my computer.
+
+00:02:09.727 --> 00:02:15.559
+And again, notice in my schema, I specified that this title column
+
+00:02:15.559 --> 00:02:17.857
+should always be not null.
+
+00:02:17.937 --> 00:02:22.017
+It should never have a null value inside of it, and similarly, accession number
+
+00:02:22.017 --> 00:02:23.257
+should also be not null.
+
+00:02:23.657 --> 00:02:25.487
+It should also be unique.
+
+00:02:25.737 --> 00:02:29.717
+I should have no two rows that have the same accession number.
+
+00:02:30.057 --> 00:02:30.377
+And.
+
+00:02:30.847 --> 00:02:34.251
+Maybe kind of uh playfully, subversively here, let&#x27;s try to
+
+00:02:34.251 --> 00:02:35.867
+run against this constraint.
+
+00:02:35.907 --> 00:02:38.687
+Let&#x27;s actually try to add the same accession number and see what happens.
+
+00:02:38.817 --> 00:02:41.247
+So, I&#x27;ll come back to my terminal.
+
+00:02:41.797 --> 00:02:44.737
+Let me just reinsert, let&#x27;s say, spring outing.
+
+00:02:44.987 --> 00:02:49.973
+Notice how if I select star from collections, it&#x27;s already in here, but I&#x27;ll try to
+
+00:02:49.973 --> 00:02:52.857
+add it yet again with the same accession number.
+
+00:02:53.147 --> 00:02:56.186
+So I&#x27;ll say insert into collections, and by now this is what we&#x27;ve
+
+00:02:56.186 --> 00:02:57.567
+become a little more familiar.
+
+00:02:57.957 --> 00:03:01.087
+I now want to say the the columns I want to add data to.
+
+00:03:01.437 --> 00:03:06.397
+So I&#x27;ll say the title column, the accession number, accession.
+
+00:03:07.137 --> 00:03:10.837
+Accession number column, and also the acquired date.
+
+00:03:11.057 --> 00:03:13.837
+I&#x27;ll hit enter, and now I&#x27;ll say the values again.
+
+00:03:14.087 --> 00:03:15.697
+Let&#x27;s reinsert spring outing.
+
+00:03:15.817 --> 00:03:17.477
+I&#x27;ll say spring outing as a title.
+
+00:03:17.937 --> 00:03:23.757
+The accession number is 14.76, and the date it was acquired
+
+00:03:23.757 --> 00:03:26.717
+was again 1914-0108 semicolon.
+
+00:03:27.217 --> 00:03:28.677
+Now, if I hit enter.
+
+00:03:29.617 --> 00:03:30.457
+What do we see?
+
+00:03:31.517 --> 00:03:34.757
+Run time error, unique constraint failed.
+
+00:03:34.837 --> 00:03:40.637
+So it seems we ran against this constraint here that we specified on line 4 here.
+
+00:03:40.797 --> 00:03:45.888
+Accession number should always be unique, but by trying to add a new row that had
+
+00:03:45.888 --> 00:03:50.037
+that same accession number, we ran into this runtime error and our
+
+00:03:50.037 --> 00:03:51.797
+operation was not completed.
+
+00:03:52.208 --> 00:03:56.046
+As someone said, does that mean that each column needs to have unique values or only
+
+00:03:56.046 --> 00:03:56.792
+the primary key?
+
+00:03:56.932 --> 00:04:01.901
+So you can specify if you want other columns to be unique as well by using that
+
+00:04:01.901 --> 00:04:05.612
+unique constraint in the same way that we did was not null.
+
+00:04:05.752 --> 00:04:12.832
+But sort of like when you specify primary key, the unique constraint is already like
+
+00:04:12.832 --> 00:04:14.012
+baked into it.
+
+00:04:14.022 --> 00:04:17.907
+So to say, so you don&#x27;t have to say, OK, it has to be the primary key and
+
+00:04:17.907 --> 00:04:18.972
+it has to be unique.
+
+00:04:19.022 --> 00:04:23.402
+Um Like your computer will know that a primary key must be unique by default.

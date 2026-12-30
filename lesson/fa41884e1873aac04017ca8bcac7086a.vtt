@@ -1,0 +1,256 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.930
+And one way to think about this is to think about the difference between how we
+
+00:00:03.930 --> 00:00:08.081
+would normally program and what we would like from a machine learning algorithm.
+
+00:00:08.081 --> 00:00:12.313
+Normal programming, I know you&#x27;re not convinced there&#x27;s such a thing as normal
+
+00:00:12.313 --> 00:00:16.491
+programming, but if you think of traditional programming, what&#x27;s the process?
+
+00:00:16.491 --> 00:00:22.427
+I write a program that I input to the computer so that it can then take data and
+
+00:00:22.427 --> 00:00:24.801
+produce some appropriate output.
+
+00:00:24.801 --> 00:00:27.141
+And the square root finder really sits there, right?
+
+00:00:27.141 --> 00:00:31.525
+I wrote code for using Newton method to find a square root, and then it gave me the
+
+00:00:31.525 --> 00:00:34.641
+process of given any number, I&#x27;ll give you the square root.
+
+00:00:37.191 --> 00:00:40.251
+But if you think about what we did last time, it was a little different.
+
+00:00:40.251 --> 00:00:45.802
+And in fact, in a machine learning approach, the idea is that I&#x27;m going
+
+00:00:45.802 --> 00:00:47.991
+to give the computer output.
+
+00:00:47.991 --> 00:00:53.410
+I&#x27;m going to give it examples of what I want the program to do, labels on data,
+
+00:00:53.410 --> 00:00:56.771
+characterizations of different classes of things.
+
+00:00:56.771 --> 00:01:01.940
+And what I want the computer to do is, given that characterization of output and
+
+00:01:01.940 --> 00:01:07.367
+data, I wanted that machine learning algorithm to actually produce for me a program,
+
+00:01:07.367 --> 00:01:11.761
+a program that I can then use to infer new information about things.
+
+00:01:11.761 --> 00:01:16.939
+And that creates, if you like, a really nice loop where I can have the machine
+
+00:01:16.939 --> 00:01:20.922
+learning algorithm learn the program which I can then use to
+
+00:01:20.922 --> 00:01:22.581
+solve some other problem.
+
+00:01:22.581 --> 00:01:24.651
+That would be really great if we could do it.
+
+00:01:24.651 --> 00:01:28.261
+And as I suggested, that curve-fitting algorithm is a simple version of that.
+
+00:01:28.261 --> 00:01:33.062
+It learned a model for the data, which I could then use to label any other instances
+
+00:01:33.062 --> 00:01:37.119
+of the data or predict what I would see in terms of spring displacement
+
+00:01:37.119 --> 00:01:37.833
+as I changed the masses.
+
+00:01:38.325 --> 00:01:41.671
+And so if we want to actually implement any of these techniques inside of a
+
+00:01:41.671 --> 00:01:44.705
+programming language like Python, a number of ways we could do that.
+
+00:01:44.705 --> 00:01:48.974
+We could write this from scratch on our own, but there are libraries out there that
+
+00:01:48.974 --> 00:01:53.295
+allow us to take advantage of existing implementations of these algorithms-- that we
+
+00:01:53.295 --> 00:01:56.895
+can use the same types of algorithms in a lot of different situations.
+
+00:01:56.895 --> 00:02:00.946
+And so there is a library, very popular one known as scikit-learn, which allows us
+
+00:02:00.946 --> 00:02:04.750
+in Python to be able to very quickly get set up with a lot of these different
+
+00:02:04.750 --> 00:02:05.935
+machine learning models.
+
+00:02:05.935 --> 00:02:09.233
+So this library has already written an algorithm for nearest neighbor
+
+00:02:09.233 --> 00:02:13.153
+classification, for doing perceptron learning, for doing a bunch of other types of
+
+00:02:13.153 --> 00:02:16.355
+inference and supervised learning that we haven&#x27;t yet talked about.
+
+00:02:16.355 --> 00:02:22.465
+But using it, we can begin to try actually testing how these methods work and how
+
+00:02:22.465 --> 00:02:24.275
+accurately they perform.
+
+00:02:24.275 --> 00:02:27.782
+So let&#x27;s go ahead and take a look at one approach to trying to solve
+
+00:02:27.782 --> 00:02:28.865
+this type of problem.
+
+00:02:28.865 --> 00:02:33.401
+All right, so I&#x27;m first going to pull up banknotes.csv, which is a whole bunch of
+
+00:02:33.401 --> 00:02:38.105
+data provided by UC Irvine, which has information about various different banknotes.
+
+00:02:38.105 --> 00:02:41.608
+So people took pictures of various different banknotes and measured various
+
+00:02:41.608 --> 00:02:43.475
+different properties of those banknotes.
+
+00:02:43.475 --> 00:02:48.108
+And in particular, some human categorized each of those banknotes as either a
+
+00:02:48.108 --> 00:02:50.755
+counterfeit bank note or as not counterfeit.
+
+00:02:50.755 --> 00:02:54.485
+And so what you&#x27;re looking at here is each row represents one banknote.
+
+00:02:54.485 --> 00:02:58.731
+This is formatted as a CSV spreadsheet, where just comma-separated value separating
+
+00:02:58.731 --> 00:03:00.725
+each of these various different fields.
+
+00:03:00.725 --> 00:03:05.650
+We have four different input values for each of these data points, just information,
+
+00:03:05.650 --> 00:03:08.405
+some measurement that was made on the banknote.
+
+00:03:08.405 --> 00:03:12.322
+And what those measurements exactly aren&#x27;t as important as the fact that we do have
+
+00:03:12.322 --> 00:03:13.265
+access to this data.
+
+00:03:13.265 --> 00:03:17.847
+But more importantly, we have access for each of these data points to a label, where
+
+00:03:17.847 --> 00:03:21.502
+0 indicates something like this was not a counterfeit bill, meaning
+
+00:03:21.502 --> 00:03:22.865
+it was an authentic bill.
+
+00:03:22.865 --> 00:03:27.774
+And a data point labeled 1 means that it is a counterfeit bill at least, according
+
+00:03:27.774 --> 00:03:31.185
+to the human researcher who labeled this particular data.
+
+00:03:31.185 --> 00:03:34.698
+So we have a whole bunch of data representing a whole bunch of different data
+
+00:03:34.698 --> 00:03:38.347
+points, each of which has these various different measurements that were made on
+
+00:03:38.347 --> 00:03:39.305
+that particular bill.
+
+00:03:39.417 --> 00:03:43.780
+So with all of these approaches to trying to solve machine learning style problems.
+
+00:03:43.780 --> 00:03:46.510
+The question becomes, how do we evaluate these approaches?
+
+00:03:46.510 --> 00:03:50.850
+How do we evaluate the various different hypotheses that we could come up with?
+
+00:03:50.850 --> 00:03:55.134
+Because each of these algorithms will give us some sort of hypothesis-- some
+
+00:03:55.134 --> 00:03:57.220
+function that maps inputs to outputs.
+
+00:03:57.220 --> 00:04:01.230
+And we want to know how well does that function work.
+
+00:04:01.230 --> 00:04:05.265
+And you can think of evaluating these hypotheses and trying to get a better
+
+00:04:05.265 --> 00:04:08.010
+hypothesis as kind of like an optimization problem.
+
+00:04:08.010 --> 00:04:13.201
+In an optimization problem, as you recall from before, you are either trying to
+
+00:04:13.201 --> 00:04:17.670
+maximize some objective function by trying to find a global maximum.
+
+00:04:17.670 --> 00:04:21.252
+Or we were trying to minimize some cost function by trying to
+
+00:04:21.252 --> 00:04:22.720
+find some global minimum.
+
+00:04:22.720 --> 00:04:27.295
+And in the case of evaluating these hypotheses, one thing we might say is that this
+
+00:04:27.295 --> 00:04:31.760
+cost function, the thing we&#x27;re trying to minimize, we might be trying to minimize
+
+00:04:31.760 --> 00:04:33.690
+what we would call a loss function.
+
+00:04:33.690 --> 00:04:38.892
+And what a loss function is-- it is a function that is going to estimate for us how
+
+00:04:38.892 --> 00:04:40.710
+poorly our function performs.
+
+00:04:40.710 --> 00:04:45.405
+More formally, it&#x27;s like a loss of utility, by whenever we predict something that is
+
+00:04:45.405 --> 00:04:47.250
+wrong, that is a loss of utility.
+
+00:04:47.250 --> 00:04:50.960
+That&#x27;s going to add to the output of our loss function.
+
+00:04:50.960 --> 00:04:54.986
+And you can come up with any loss function that you want-- just some mathematical
+
+00:04:54.986 --> 00:04:59.111
+way of estimating given each of these data points, given what the actual output is,
+
+00:04:59.111 --> 00:05:03.237
+and given what our projected output is, our estimate, you could calculate some sort
+
+00:05:03.237 --> 00:05:04.480
+of numerical loss for it.

@@ -1,0 +1,352 @@
+WEBVTT
+
+00:00:00.329 --> 00:00:01.909
+So what is authentication?
+
+00:00:01.909 --> 00:00:06.169
+Well, it&#x27;s a process to determine if a user is who they actually say they are.
+
+00:00:06.169 --> 00:00:10.285
+Because unlike in the real world when I&#x27;m talking to somebody and I can immediately
+
+00:00:10.285 --> 00:00:13.459
+see who they are, the internet doesn&#x27;t really work the same way.
+
+00:00:13.459 --> 00:00:18.977
+If you&#x27;re an API and you&#x27;re just getting your request out of nowhere, how can you
+
+00:00:18.977 --> 00:00:23.269
+really confirm that the request came from who they said it was?
+
+00:00:23.269 --> 00:00:26.749
+The way that we usually do this is by using a name and a password.
+
+00:00:26.749 --> 00:00:30.949
+Presumably, only the person with the name knows the password that they sent.
+
+00:00:31.484 --> 00:00:35.838
+But this turns out to be an incredibly insecure way to store passwords-- to be
+
+00:00:35.838 --> 00:00:40.304
+storing passwords in what might be called plaintext, just to literally store the
+
+00:00:40.304 --> 00:00:42.034
+passwords inside of a database.
+
+00:00:42.034 --> 00:00:46.105
+And we should never do this in practice because of the security vulnerabilities
+
+00:00:46.105 --> 00:00:47.084
+associated with it.
+
+00:00:47.084 --> 00:00:51.314
+If ever someone were to, unauthorized, get access to this database, they would be
+
+00:00:51.314 --> 00:00:54.134
+able to see all of the passwords for all of the users.
+
+00:00:54.134 --> 00:00:58.171
+So if this database ever leaked for whatever reason, suddenly all of these passwords
+
+00:00:58.171 --> 00:00:58.844
+are now known.
+
+00:00:58.844 --> 00:01:00.304
+And this kind of thing does happen.
+
+00:01:00.304 --> 00:01:04.786
+If companies are not careful about how they represent user names and passwords
+
+00:01:04.786 --> 00:01:09.556
+inside of their databases, and if ever there&#x27;s some sort of database leak, suddenly
+
+00:01:09.556 --> 00:01:13.004
+a whole bunch of passwords could potentially be compromised.
+
+00:01:13.004 --> 00:01:18.054
+And it&#x27;s for that reason that the recommended approach, rather than store an actual
+
+00:01:18.054 --> 00:01:22.982
+password, is to store a hashed version of the same password using a hash function
+
+00:01:22.982 --> 00:01:27.910
+where a hash function, in this context, is some function that takes a password of
+
+00:01:27.910 --> 00:01:32.655
+input and outputs some hash-- some sequence of characters and numbers, in this
+
+00:01:32.655 --> 00:01:37.644
+case-- that represents that particular password, a hashed version of the password.
+
+00:01:37.644 --> 00:01:40.852
+But the important thing about this hash function is that it&#x27;s
+
+00:01:40.852 --> 00:01:42.114
+a one-way hash function.
+
+00:01:42.114 --> 00:01:45.744
+From the password, you can get to the sequence of letters and numbers.
+
+00:01:45.744 --> 00:01:51.027
+But it is very, very difficult to go the other way around to use this information to
+
+00:01:51.027 --> 00:01:54.234
+figure out what the original password actually was.
+
+00:01:54.234 --> 00:01:59.563
+And so what this means is that the companies won&#x27;t actually know what any particular
+
+00:01:59.563 --> 00:02:02.544
+user&#x27;s password is when a user tries to log in.
+
+00:02:02.544 --> 00:02:05.754
+What we&#x27;ll do is take their password that they&#x27;re trying to log in with.
+
+00:02:05.754 --> 00:02:10.017
+We&#x27;ll hash it and compare that hash against the hash that we&#x27;ve
+
+00:02:10.017 --> 00:02:11.574
+stored in the database.
+
+00:02:11.574 --> 00:02:14.922
+If the hashes match up, that means the user probably typed in their password
+
+00:02:14.922 --> 00:02:17.124
+correctly and, therefore, we can sign the user in.
+
+00:02:17.124 --> 00:02:21.980
+And otherwise, that&#x27;s a sign that the user did not type their password in correctly.
+
+00:02:22.000 --> 00:02:27.378
+Now in practice, attackers don&#x27;t actually have to launch brute force attacks to
+
+00:02:27.378 --> 00:02:31.290
+figure out what the preimages for these hash values are.
+
+00:02:31.290 --> 00:02:36.734
+So attackers can actually take advantage of the fact that passwords
+
+00:02:36.734 --> 00:02:39.740
+in practice have skewed distribution.
+
+00:02:43.340 --> 00:02:48.746
+And by skewed distributions, I mean that-- let&#x27;s say that we knew that all passwords
+
+00:02:48.746 --> 00:02:50.290
+were 20 characters long.
+
+00:02:50.290 --> 00:02:55.912
+It&#x27;s not like users actually pick passwords that&#x27;s sort of exist in all places in
+
+00:02:55.912 --> 00:02:58.480
+that space of 20 possible characters.
+
+00:02:58.480 --> 00:03:05.140
+In practice, people pick passwords like 1, 2, 3 or todd or things like this.
+
+00:03:05.140 --> 00:03:14.818
+So in fact there&#x27;s been these empirical studies of how passwords work and a lot of
+
+00:03:14.818 --> 00:03:22.608
+times these studies find things like the top 5,000 passwords cover
+
+00:03:22.608 --> 00:03:24.850
+about 20% of users.
+
+00:03:28.170 --> 00:03:31.922
+So what that means, in other words, is that the attacker has a
+
+00:03:31.922 --> 00:03:33.980
+database of those 5,000 passwords.
+
+00:03:33.980 --> 00:03:39.921
+The attacker can just hash those, and then when the attacker looks at this stolen
+
+00:03:39.921 --> 00:03:46.010
+password table, can just see if one of those things that come from this 5,000 large
+
+00:03:46.010 --> 00:03:47.550
+list match over here.
+
+00:03:47.550 --> 00:03:51.460
+And so empirically speaking, the attacker would be able to recover about 20% of
+
+00:03:51.460 --> 00:03:52.400
+passwords that way.
+
+00:03:52.400 --> 00:04:03.250
+And so, folks at Yahoo found that passwords have roughly 10 to 20 bits of intricate,
+
+00:04:03.250 --> 00:04:07.900
+10 to 20 bits of randomness in them.
+
+00:04:07.900 --> 00:04:10.940
+And that&#x27;s actually not that big.
+
+00:04:11.043 --> 00:04:15.363
+Well one reason why it&#x27;s important is as we discussed these passwords
+
+00:04:15.363 --> 00:04:16.803
+have so little entropy.
+
+00:04:16.803 --> 00:04:20.550
+So because passwords typically have so little entropy, it&#x27;s really important to
+
+00:04:20.550 --> 00:04:23.538
+prevent the attacker from just trying to cycle through that low
+
+00:04:23.538 --> 00:04:25.103
+entropy space very, very quickly.
+
+00:04:25.103 --> 00:04:31.561
+So as you may be aware, a lot of websites have these format constraints that push
+
+00:04:31.561 --> 00:04:33.793
+upon you for your passwords.
+
+00:04:33.793 --> 00:04:39.224
+They&#x27;ll say things like your password must have a punctuation, it must have a
+
+00:04:39.224 --> 00:04:44.091
+mixture of numbers and letters, you must have uppercase and lowercase
+
+00:04:44.091 --> 00:04:45.713
+stuff, so and so forth.
+
+00:04:45.713 --> 00:04:49.754
+And so what those constraints are trying to get you to do is they&#x27;re trying to get
+
+00:04:49.754 --> 00:04:51.823
+you to expand the entropy of the password.
+
+00:04:51.823 --> 00:04:55.837
+But what&#x27;s problematic though is that it&#x27;s not really these formatted constraints
+
+00:04:55.837 --> 00:04:57.373
+that we should be caring about.
+
+00:04:57.373 --> 00:05:00.143
+It&#x27;s the actual entropy of the password itself.
+
+00:05:00.143 --> 00:05:03.704
+So it turns out even if people were given these constraints-- like you have to use
+
+00:05:03.704 --> 00:05:07.309
+punctuation, characters, and stuff like that-- the entropy of resulting password is
+
+00:05:07.309 --> 00:05:08.003
+often quite low.
+
+00:05:08.003 --> 00:05:11.043
+So for example, people will often put punctuation at the beginning or end.
+
+00:05:11.043 --> 00:05:14.629
+Because they don&#x27;t want to be troubled to remember like, do I have like a dollar
+
+00:05:14.629 --> 00:05:16.063
+sign in the middle or something?
+
+00:05:16.063 --> 00:05:21.760
+And so as it turns out, these format requirements oftentimes don&#x27;t make dictionary
+
+00:05:21.760 --> 00:05:25.233
+attacks much harder for a sophisticated adversary.
+
+00:05:25.233 --> 00:05:30.346
+And the reason is because, basically, the dictionary attacker can leverage these
+
+00:05:30.346 --> 00:05:35.523
+observations about how people pick passwords even in the presence of constraints.
+
+00:05:35.523 --> 00:05:38.910
+So for example, if the attacker knows that people typically put punctuation at the
+
+00:05:38.910 --> 00:05:41.792
+beginning or the end, just incorporate that into your dictionary attack.
+
+00:05:41.792 --> 00:05:47.680
+Increasingly, best practice is to use a piece of software that manages your
+
+00:05:47.680 --> 00:05:49.101
+passwords for you.
+
+00:05:49.101 --> 00:05:52.841
+Thankfully, there&#x27;s going to be an even better solution than this on the horizon.
+
+00:05:52.841 --> 00:05:56.636
+But for now, minimally, if you&#x27;re not using a password manager,
+
+00:05:56.636 --> 00:05:58.021
+you probably should be.
+
+00:05:58.021 --> 00:06:02.266
+If you&#x27;re using the same password on multiple sites or applications, and thus you&#x27;re
+
+00:06:02.266 --> 00:06:06.409
+vulnerable to credential stuffing, you should probably be using a password manager
+
+00:06:06.409 --> 00:06:10.351
+instead so that you can change all of those accounts to have unique passwords.
+
+00:06:10.351 --> 00:06:13.831
+But this piece of software known as a password manager can
+
+00:06:13.831 --> 00:06:15.811
+remember those passwords for you.
+
+00:06:15.811 --> 00:06:20.194
+If you are in the habit of choosing very easy passwords because it&#x27;s just better for
+
+00:06:20.194 --> 00:06:24.474
+you to remember, you should probably start using a password manager because beyond
+
+00:06:24.474 --> 00:06:27.813
+remembering your passwords, these password managers also make it
+
+00:06:27.813 --> 00:06:29.431
+easy to generate new passwords.
+
+00:06:29.431 --> 00:06:33.884
+You click a button, and essentially it will generate a password that&#x27;s however short
+
+00:06:33.884 --> 00:06:38.285
+or long that you want with some uppercase, lowercase, symbols, numbers, whatever it
+
+00:06:38.285 --> 00:06:39.451
+is a website requires.
+
+00:06:39.451 --> 00:06:41.401
+It will just generate it for you.
+
+00:06:41.401 --> 00:06:45.251
+And better yet, it will then save that generated password for you.
+
+00:06:45.251 --> 00:06:49.326
+So you the human do not need to memorize it, and you the human certainly don&#x27;t need
+
+00:06:49.326 --> 00:06:52.861
+to write it down on a post-it note or any the other file somewhere else.
+
+00:06:52.861 --> 00:06:55.401
+So password managers literally do just that.
+
+00:06:55.401 --> 00:06:57.651
+And they have even more features than that.
+
+00:06:57.651 --> 00:07:02.258
+Generally, if you&#x27;re using a password manager and you go visit a website for the
+
+00:07:02.258 --> 00:07:06.865
+second time or the third time, you can typically hit an automatic keystroke that
+
+00:07:06.865 --> 00:07:08.881
+will just automatically log you in.
+
+00:07:08.881 --> 00:07:10.881
+It will fill in your username and your password.
+
+00:07:10.881 --> 00:07:17.634
+But better yet, it will only do so if you&#x27;re on the real gmail.com or the real
+
+00:07:17.634 --> 00:07:20.751
+facebook.com or the real paypal.com.

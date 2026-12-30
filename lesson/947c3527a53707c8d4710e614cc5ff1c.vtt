@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.133 --> 00:00:05.103
+Now let&#x27;s move to the new topic, to the new concept that we introduce in this
+
+00:00:05.103 --> 00:00:08.073
+chapter, which is the concept of expectations.
+
+00:00:08.073 --> 00:00:09.833
+So what are the things to know here?
+
+00:00:09.833 --> 00:00:11.783
+One is the general idea.
+
+00:00:11.783 --> 00:00:16.668
+The way to think about expectations is that it&#x27;s something like the average value
+
+00:00:16.668 --> 00:00:21.434
+for random variable if you do an experiment over and over, and if you interpret
+
+00:00:21.434 --> 00:00:23.183
+probabilities as frequencies.
+
+00:00:23.183 --> 00:00:30.657
+So you get x&#x27;s over and over with a certain frequency -- P(x) -- a particular value,
+
+00:00:30.657 --> 00:00:32.793
+little x, gets realized.
+
+00:00:32.793 --> 00:00:35.593
+And each time that this happens, you get x dollars.
+
+00:00:35.593 --> 00:00:37.673
+How many dollars do you get on the average?
+
+00:00:37.673 --> 00:00:40.750
+Well, this formula gives you that particular average.
+
+00:00:41.374 --> 00:00:46.462
+Now whenever you have a probabilistic model involving a random variable and you have
+
+00:00:46.462 --> 00:00:50.641
+a PMF for that random variable, you can talk about the expected value
+
+00:00:50.641 --> 00:00:52.094
+of that random variable.
+
+00:00:52.094 --> 00:00:56.444
+We defined expected values just a few minutes ago.
+
+00:00:56.444 --> 00:01:01.784
+Here, we&#x27;re dealing with a conditional model and conditional probabilities.
+
+00:01:01.784 --> 00:01:07.302
+And so we can also talk about the expected value of the random variable X in this
+
+00:01:07.302 --> 00:01:11.934
+new universe, in this new conditional model that we&#x27;re dealing with.
+
+00:01:11.934 --> 00:01:16.884
+And this leads us to the definition of the notion of a conditional expectation.
+
+00:01:16.884 --> 00:01:25.139
+The conditional expectation is nothing but an ordinary expectation, except that you
+
+00:01:25.139 --> 00:01:27.824
+don&#x27;t use the original PMF.
+
+00:01:27.824 --> 00:01:29.704
+You use the conditional PMF.
+
+00:01:29.704 --> 00:01:31.724
+You use the conditional probabilities.
+
+00:01:31.724 --> 00:01:38.369
+It&#x27;s just an ordinary expectation, but applied to the new model that we have to the
+
+00:01:38.369 --> 00:01:44.374
+conditional universe where we are told that the certain event has occurred.
+
+00:01:44.374 --> 00:01:49.508
+So we can now calculate the condition expectation, which, in this particular
+
+00:01:49.508 --> 00:01:50.994
+example, would be 1/3.
+
+00:01:50.994 --> 00:01:58.308
+That&#x27;s the probability of a 2, plus 1/3 which is the probability of a 3 plus 1/3,
+
+00:01:58.308 --> 00:02:00.384
+the probability of a 4.
+
+00:02:00.384 --> 00:02:05.223
+And then you can use your calculator to find the answer, or you can
+
+00:02:05.223 --> 00:02:06.884
+just argue by symmetry.
+
+00:02:06.884 --> 00:02:14.311
+The expected value has to be the center of gravity of the PMF we&#x27;re working with,
+
+00:02:14.311 --> 00:02:16.144
+which is equal to 3.
+
+00:02:16.144 --> 00:02:22.334
+So conditional expectations are no different from ordinary expectations.
+
+00:02:22.334 --> 00:02:27.319
+They&#x27;re just ordinary expectations applied to a new type of situation or
+
+00:02:27.319 --> 00:02:28.704
+a new type of model.
+
+00:02:28.793 --> 00:02:34.827
+All right, I have made the point that the conditional expectation, the random
+
+00:02:34.827 --> 00:02:39.843
+variable that takes these numerical values is a random variable.
+
+00:02:39.843 --> 00:02:45.063
+If it is a random variable this means that it has an expectation of its own.
+
+00:02:45.063 --> 00:02:51.420
+So let&#x27;s start thinking what the expectation of the conditional expectation is going
+
+00:02:51.420 --> 00:02:52.783
+to turn out to be.
+
+00:02:52.783 --> 00:02:59.895
+OK, so the conditional expectation is a random variable, and in general it&#x27;s some
+
+00:02:59.895 --> 00:03:04.813
+function of the random variable y that we are observing.
+
+00:03:07.323 --> 00:03:13.511
+In terms of numerical values if capital Y happens to take a specific numerical value
+
+00:03:13.511 --> 00:03:19.552
+then the conditional expectation also takes a specific numerical value, and we use
+
+00:03:19.552 --> 00:03:21.983
+the same function to evaluate it.
+
+00:03:21.983 --> 00:03:27.156
+The difference here is that this is an equality of random variables, this is an
+
+00:03:27.156 --> 00:03:28.793
+equality between numbers.
+
+00:03:28.793 --> 00:03:36.340
+Now if we want to calculate the expected value of the conditional expectation we&#x27;re
+
+00:03:36.340 --> 00:03:43.433
+basically talking about the expected value of a function of a random variable.
+
+00:03:43.433 --> 00:03:47.973
+And we know how to calculate expected values of a function.
+
+00:03:47.973 --> 00:03:58.229
+If we are in the discrete case, for example, this would be a sum over all y&#x27;s of the
+
+00:03:58.229 --> 00:04:08.240
+function who&#x27;s expected value we&#x27;re taking times the probability that y takes on a
+
+00:04:08.240 --> 00:04:11.293
+specific numerical value.
+
+00:04:11.293 --> 00:04:15.713
+OK, but let&#x27;s remember what g is.
+
+00:04:15.713 --> 00:04:24.653
+So g is the numerical value of the conditional expectation of x with y.
+
+00:04:28.883 --> 00:04:32.690
+And now when you see this expression you recognize it.
+
+00:04:32.708 --> 00:04:36.226
+This is the expression that we get in the total expectation theorem.
+
+00:04:40.336 --> 00:04:41.826
+Did I miss something?
+
+00:04:44.606 --> 00:04:50.715
+Yes, in the total expectation theorem to find the expected value of x, we divide the
+
+00:04:50.715 --> 00:04:55.006
+world into different scenarios depending on what y happens.
+
+00:04:55.006 --> 00:04:59.058
+We calculate the expectation in each one of the possible worlds, and
+
+00:04:59.058 --> 00:05:00.786
+we take the weighted average.
+
+00:05:00.786 --> 00:05:06.301
+So this is a formula that you have seen before, and you recognize that this is the
+
+00:05:06.301 --> 00:05:07.646
+expected value of x.
+
+00:05:07.646 --> 00:05:15.233
+So this is a longer, more detailed derivation of what I had written up here, but the
+
+00:05:15.233 --> 00:05:21.826
+important thing to keep in mind is the moral of the story, the punchline.
+
+00:05:21.826 --> 00:05:26.926
+The expected value of the conditional expectation is the expectation itself.
+
+00:05:29.746 --> 00:05:34.572
+So this is just our total expectation theorem, but written
+
+00:05:34.572 --> 00:05:36.736
+in more abstract notation.

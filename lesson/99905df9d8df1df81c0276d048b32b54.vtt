@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.268
+But what about strings?
+
+00:00:02.268 --> 00:00:07.596
+In fact, we deliberately introduced strcmp, for string comparison, because, when I
+
+00:00:07.596 --> 00:00:11.559
+last tried to compare two strings, it didn&#x27;t actually work as
+
+00:00:11.559 --> 00:00:13.768
+intended when using equals equals.
+
+00:00:13.768 --> 00:00:17.868
+So, in fact, let me go back to my code here and close my terminal window and just
+
+00:00:17.868 --> 00:00:21.208
+make a couple of changes here, same idea but different data types.
+
+00:00:21.208 --> 00:00:27.599
+So let&#x27;s do string s equals get_string, and we&#x27;ll prompt the user for a string s now
+
+00:00:27.599 --> 00:00:28.588
+instead of i.
+
+00:00:28.588 --> 00:00:32.118
+Then maybe a string t just to keep the variable name short for the sake of
+
+00:00:32.118 --> 00:00:34.168
+discussion, and prompt the user for t here.
+
+00:00:34.168 --> 00:00:38.066
+Then let me go ahead and say if s == t.
+
+00:00:38.066 --> 00:00:39.838
+Go ahead as before, and
+
+00:00:39.838 --> 00:00:42.268
+print out Same backslash n.
+
+00:00:42.268 --> 00:00:47.269
+Otherwise, go ahead in my else clause and print out, quote,
+
+00:00:47.269 --> 00:00:50.998
+unquote-- oops, quote, unquote, &quot;Different&quot;.
+
+00:00:50.998 --> 00:00:55.532
+All right, so same logic but different data types using strings for the type and
+
+00:00:55.532 --> 00:00:57.118
+get_string for the function.
+
+00:00:57.118 --> 00:00:59.748
+Let me open my terminal window again, make compare.
+
+00:00:59.748 --> 00:01:05.738
+No syntactic errors, but let me go ahead and do ./compare and type in something
+
+00:01:05.738 --> 00:01:11.728
+like, how about HI! and HI!, both in all caps, but they appear to be different.
+
+00:01:11.728 --> 00:01:13.258
+I can try again.
+
+00:01:13.258 --> 00:01:15.658
+Maybe my name, David and David.
+
+00:01:15.658 --> 00:01:19.078
+Hmm, also different even though it seems to be the same.
+
+00:01:19.125 --> 00:01:19.792
+But I don&#x27;t even need that.
+
+00:01:19.792 --> 00:01:22.312
+I can use the input function, as we saw earlier.
+
+00:01:22.312 --> 00:01:26.621
+So if I want to prompt the user for s equals, the return value of input, and just
+
+00:01:26.621 --> 00:01:30.878
+prompt them for a string like s. t equals the input function-- prompt them for a
+
+00:01:30.878 --> 00:01:31.774
+string called t.
+
+00:01:31.774 --> 00:01:34.762
+In Python, wonderfully, it works the way you would hope.
+
+00:01:34.762 --> 00:01:40.642
+If s equals equals t, then print out, quote unquote, &quot;Same.&quot;
+
+00:01:40.642 --> 00:01:43.982
+Else, print out, quote unquote, &quot;Different.&quot;
+
+00:01:43.982 --> 00:01:46.352
+So here, again, it just works the way you would hope.
+
+00:01:46.352 --> 00:01:50.522
+And you don&#x27;t have to pull out your textbook or your old examples to figure out how
+
+00:01:50.522 --> 00:01:54.410
+to do something relatively straightforward-- conceptually is comparing two strings.
+
+00:01:54.417 --> 00:02:00.459
+But within the same library, as per CS50&#x27;s documentation, there&#x27;s another function
+
+00:02:00.459 --> 00:02:03.459
+called str compare, or strcmp for short.
+
+00:02:03.459 --> 00:02:09.081
+And if you were to pull up the documentation for that particular function, you will
+
+00:02:09.081 --> 00:02:14.229
+see that its prototype actually takes two strings as input called s1 and s2.
+
+00:02:14.229 --> 00:02:15.969
+So we could call those any two things.
+
+00:02:15.969 --> 00:02:19.649
+But what&#x27;s noteworthy about this function is that its return value
+
+00:02:19.649 --> 00:02:20.709
+is sort of ternary.
+
+00:02:20.709 --> 00:02:23.349
+It can return one of three different things to us.
+
+00:02:23.349 --> 00:02:29.238
+The function can return an int less than 0 if s2 comes before-- sorry,
+
+00:02:29.238 --> 00:02:31.089
+if s1 comes before s2.
+
+00:02:31.089 --> 00:02:34.799
+It will return 0 if s1 is the same as s2.
+
+00:02:34.799 --> 00:02:39.249
+And it will return an int greater than 0 if s1 comes after s2.
+
+00:02:39.249 --> 00:02:43.629
+So strcmp is more powerful than just saying yes or no, these strings are equal.
+
+00:02:43.629 --> 00:02:49.500
+It can actually be used to alphabetize strings as well because what it&#x27;s essentially
+
+00:02:49.500 --> 00:02:55.301
+saying is, alphabetically, s1 comes before s2 or s1 and s2 are the same or s1 comes
+
+00:02:55.301 --> 00:02:56.979
+after s2 alphabetically.
+
+00:02:56.979 --> 00:02:58.789
+And alphabetically is a bit of a white lie.
+
+00:02:58.789 --> 00:03:04.609
+It&#x27;s technically ASCII-betically because what&#x27;s being used is the ASCII values.
+
+00:03:04.609 --> 00:03:09.109
+So lowercase characters are going to be treated different from uppercase characters.
+
+00:03:09.109 --> 00:03:12.869
+So we say ASCII-betically because it&#x27;s literally comparing the ASCII codes.
+
+00:03:12.869 --> 00:03:16.489
+But for now, I&#x27;m going to avoid that problem by just using lowercase everywhere.

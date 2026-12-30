@@ -1,0 +1,232 @@
+WEBVTT
+
+00:00:00.057 --> 00:00:03.597
+These are the best of the symmetric matrices.
+
+00:00:03.597 --> 00:00:07.797
+They are symmetric matrices that have positive eigenvalues.
+
+00:00:07.797 --> 00:00:11.727
+That&#x27;s the easy way to remember positive definite matrices.
+
+00:00:11.727 --> 00:00:16.677
+They have positive eigenvalues, but it&#x27;s certainly not the easy way to test.
+
+00:00:16.677 --> 00:00:20.637
+If I give you a matrix like that, that&#x27;s only two by two.
+
+00:00:20.637 --> 00:00:27.921
+We could actually find the eigenvalues, but we would like to have other tests,
+
+00:00:27.921 --> 00:00:32.400
+easier tests, which would be equivalent to positive eigenvalues.
+
+00:00:32.417 --> 00:00:38.253
+So part A is asking why every positive definite matrix is invertible.
+
+00:00:38.253 --> 00:00:47.860
+Well, let&#x27;s just recall that if A is a matrix and if A is invertible, then this
+
+00:00:47.860 --> 00:00:54.913
+necessarily implies that the determinant of A is non-zero.
+
+00:00:58.003 --> 00:01:08.333
+And I&#x27;m going to just write out det A as the product of the eigenvalues of A.
+
+00:01:08.333 --> 00:01:23.293
+So lambda_1 to lambda_n are the eigenvalues of A.
+
+00:01:23.293 --> 00:01:24.183
+OK.
+
+00:01:24.183 --> 00:01:34.671
+In addition, if A is positive definite, what does this say about
+
+00:01:34.671 --> 00:01:38.113
+the eigenvalues of A?
+
+00:01:38.113 --> 00:01:45.753
+Well, it says that each eigenvalue of A, lambda_1, lambda_2, dot, dot, dot, to
+
+00:01:45.753 --> 00:01:50.553
+lambda_n, each one of them must be bigger than 0.
+
+00:01:50.553 --> 00:01:57.697
+So this statement that each eigenvalue of A is bigger than 0 is completely
+
+00:01:57.697 --> 00:02:03.973
+equivalent to A being positive definite for symmetric matrices A.
+
+00:02:03.973 --> 00:02:08.543
+So if I have a whole bunch of eigenvalues and each of them are bigger than 0, what
+
+00:02:08.543 --> 00:02:09.993
+does this say about det A?
+
+00:02:13.643 --> 00:02:15.893
+Well, I can take the product of all these eigenvalues.
+
+00:02:20.573 --> 00:02:23.686
+And of course, the product of a whole bunch of positive numbers
+
+00:02:23.686 --> 00:02:24.773
+must also be positive.
+
+00:02:27.653 --> 00:02:32.707
+So if the quantity is positive, then it certainly cannot equal 0.
+
+00:02:33.261 --> 00:02:40.297
+For example, suppose I have a positive definite matrix, S, and a positive definite
+
+00:02:40.297 --> 00:02:41.269
+matrix, T.
+
+00:02:41.269 --> 00:02:46.131
+If I add those matrices, is the result positive definite?
+
+00:02:46.131 --> 00:02:51.741
+So there is a perfect math question, and we hope to answer it.
+
+00:02:54.491 --> 00:03:01.001
+So S and T-- positive definite.
+
+00:03:01.001 --> 00:03:02.711
+What about S plus T?
+
+00:03:06.251 --> 00:03:09.001
+Is that matrix positive definite?
+
+00:03:09.001 --> 00:03:10.661
+OK.
+
+00:03:10.661 --> 00:03:12.851
+How do I answer such a question?
+
+00:03:12.851 --> 00:03:16.451
+I look at my five tests and I think, can I use it?
+
+00:03:16.451 --> 00:03:18.741
+Which one will be good?
+
+00:03:18.741 --> 00:03:26.898
+And one that won&#x27;t tell me much is the eigenvalues because the eigenvalues of S plus
+
+00:03:26.898 --> 00:03:33.791
+T are not immediately clear from the eigenvalues of S and T separately.
+
+00:03:33.791 --> 00:03:35.651
+I don&#x27;t want to use that test.
+
+00:03:35.651 --> 00:03:39.071
+This is my favorite test, so I&#x27;m going to use that.
+
+00:03:39.071 --> 00:03:42.671
+What about the energy in-- so look at the energy.
+
+00:03:46.121 --> 00:03:52.391
+So I look at x transpose, S plus T x.
+
+00:03:52.391 --> 00:03:55.731
+And what&#x27;s my question in my mind here?
+
+00:03:55.731 --> 00:04:00.831
+Is that a positive number or not, for every x?
+
+00:04:00.831 --> 00:04:02.871
+And how am I going to answer that question?
+
+00:04:05.731 --> 00:04:08.851
+Just separate those into two pieces, right?
+
+00:04:08.851 --> 00:04:10.801
+It&#x27;s there in front of me.
+
+00:04:10.801 --> 00:04:13.411
+It&#x27;s this one plus this one.
+
+00:04:17.161 --> 00:04:22.061
+And both of those are positive, so the answer is yes, it is positive definite.
+
+00:04:22.417 --> 00:04:29.467
+So let me ask S positive definite, and I want to ask about its inverse.
+
+00:04:29.467 --> 00:04:31.327
+So its inverse is a symmetric matrix.
+
+00:04:33.927 --> 00:04:39.147
+And is it positive definite?
+
+00:04:39.147 --> 00:04:42.327
+And the answer-- yes.
+
+00:04:42.327 --> 00:04:43.947
+Yes.
+
+00:04:43.947 --> 00:04:49.787
+I&#x27;ve got five tests, 20% chance at picking the right one.
+
+00:04:49.787 --> 00:04:53.377
+Determinants is not good.
+
+00:04:53.377 --> 00:04:55.677
+The first one is great.
+
+00:04:55.677 --> 00:05:00.807
+The first one is the good one for this question because the eigenvalues.
+
+00:05:00.807 --> 00:05:03.357
+So the answer is yes.
+
+00:05:03.357 --> 00:05:09.047
+Yes, this has-- eigenvalues.
+
+00:05:09.047 --> 00:05:12.677
+So what are the eigenvalues of S inverse?
+
+00:05:12.677 --> 00:05:14.967
+1 over lambda?
+
+00:05:14.967 --> 00:05:20.107
+So-- yes, positive definite, positive definite.
+
+00:05:20.167 --> 00:05:29.259
+So we take our matrix B, 2, minus 1, minus 1; minus 1, 2, minus 1; minus 1, minus 1,
+
+00:05:29.259 --> 00:05:30.278
+2 plus c.
+
+00:05:30.278 --> 00:05:36.308
+And let&#x27;s pretend we&#x27;re solving a system that has this as a matrix.
+
+00:05:36.308 --> 00:05:42.364
+So we multiply the first row by 1/2, and we add it to the second and
+
+00:05:42.364 --> 00:05:43.878
+to the third row.
+
+00:05:43.878 --> 00:06:03.158
+We get 2, minus 1, minus 1; 0, 3/2, minus 3/2; 0, minus 3/2, 3/2 plus c.
+
+00:06:03.158 --> 00:06:05.208
+So the first column is good.
+
+00:06:05.208 --> 00:06:10.980
+And then we just replace the third column with the third column
+
+00:06:10.980 --> 00:06:13.088
+plus the second column.
+
+00:06:13.088 --> 00:06:27.208
+And we get 2, minus 1, minus 1; 0, 3/2, minus 3/2; 0, 0, and c.
+
+00:06:27.208 --> 00:06:35.678
+And so the pivots are 2, 3/2, and c.
+
+00:06:35.678 --> 00:06:38.488
+And again, the answer is as before.
+
+00:06:38.488 --> 00:06:42.338
+It&#x27;s positive definite if c is strictly bigger than 0, and it&#x27;s positive
+
+00:06:42.338 --> 00:06:44.638
+semidefinite if c is greater or equal to 0.

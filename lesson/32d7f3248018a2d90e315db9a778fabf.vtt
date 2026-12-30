@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.820
+And so the most popular technique for trying to approach the problem from that angle
+
+00:00:03.820 --> 00:00:07.938
+is a technique known as &quot;simulated annealing,&quot; simulated because it&#x27;s modeling after
+
+00:00:07.938 --> 00:00:11.810
+a real physical process of annealing where you can think about this in terms of
+
+00:00:11.810 --> 00:00:15.242
+physics, a physical situation where you have some system of particles.
+
+00:00:15.242 --> 00:00:18.796
+And you might imagine that when you heat up a particular physical system, there&#x27;s a
+
+00:00:18.796 --> 00:00:19.652
+lot of energy there.
+
+00:00:19.652 --> 00:00:21.572
+Things are moving around quite randomly.
+
+00:00:21.572 --> 00:00:25.570
+But over time, as the system cools down, it eventually settles
+
+00:00:25.570 --> 00:00:27.182
+into some final position.
+
+00:00:27.182 --> 00:00:30.122
+And that&#x27;s going to be the general idea of simulated annealing.
+
+00:00:30.122 --> 00:00:34.474
+We&#x27;re going to simulate that process of some high-temperature system where things
+
+00:00:34.474 --> 00:00:38.503
+are moving around randomly quite frequently but, over time, decreasing that
+
+00:00:38.503 --> 00:00:41.942
+temperature until we eventually settle at our ultimate solution.
+
+00:00:41.942 --> 00:00:46.291
+And the idea is going to be if we have some state-space landscape that looks like
+
+00:00:46.291 --> 00:00:50.694
+this and we begin at its initial state here, if we&#x27;re looking for a global maximum
+
+00:00:50.694 --> 00:00:55.097
+and we&#x27;re trying to maximize the value of the state, our traditional hill-climbing
+
+00:00:55.097 --> 00:00:59.553
+algorithms would just take the state, and look at the two neighbor ones, and always
+
+00:00:59.553 --> 00:01:02.882
+pick the one that is going to increase the value of the state.
+
+00:01:02.882 --> 00:01:07.544
+But if we want some chance of being able to find the global maximum, we can&#x27;t always
+
+00:01:07.544 --> 00:01:08.432
+make good moves.
+
+00:01:08.432 --> 00:01:12.932
+We have to sometimes make bad moves and allow ourselves to make a move in a
+
+00:01:12.932 --> 00:01:17.912
+direction that actually seems, for now, to make our situation worse such that later
+
+00:01:17.912 --> 00:01:21.752
+we can find our way up to that global maximum in terms of trying
+
+00:01:21.752 --> 00:01:23.072
+to solve that problem.
+
+00:01:23.526 --> 00:01:25.596
+So the basic outline looks something like this.
+
+00:01:25.596 --> 00:01:29.856
+Early on in simulated annealing, we have a higher temperature state.
+
+00:01:29.856 --> 00:01:33.598
+And what we mean by a &quot;higher temperature state&quot; is that we are more likely to
+
+00:01:33.598 --> 00:01:37.484
+accept neighbors that are worse than our current state, that we might look at our
+
+00:01:37.484 --> 00:01:41.417
+neighbors, and if one of our neighbors is worse than the current state, especially
+
+00:01:41.417 --> 00:01:45.399
+if it&#x27;s not all that much worse, if it&#x27;s pretty close but just slightly worse, then
+
+00:01:45.399 --> 00:01:48.277
+we might be more likely to accept that and go ahead and move
+
+00:01:48.277 --> 00:01:49.476
+to that neighbor anyways.
+
+00:01:49.476 --> 00:01:52.305
+But later on as we run simulated annealing, we&#x27;re going
+
+00:01:52.305 --> 00:01:53.796
+to decrease that temperature.
+
+00:01:53.796 --> 00:01:58.196
+And at a lower temperature, we&#x27;re going to be less likely to accept neighbors that
+
+00:01:58.196 --> 00:01:59.966
+are worse than our current state.
+
+00:01:59.966 --> 00:02:03.368
+Now, to formalize this and put a little bit of pseudocode to it, here is what that
+
+00:02:03.368 --> 00:02:04.446
+algorithm might look like.
+
+00:02:04.446 --> 00:02:08.225
+And we have a function called &quot;simulated annealing&quot; that takes as input the problem
+
+00:02:08.225 --> 00:02:11.866
+we&#x27;re trying to solve and also potentially some maximum number of times we might
+
+00:02:11.866 --> 00:02:15.463
+want to run the simulated annealing process, how many different neighbors we&#x27;re
+
+00:02:15.463 --> 00:02:16.646
+going to try and look for.
+
+00:02:16.646 --> 00:02:20.516
+And that value is going to vary based on the problem you&#x27;re trying to solve.
+
+00:02:20.516 --> 00:02:23.413
+We&#x27;ll again start with some current state that will be equal to the
+
+00:02:23.413 --> 00:02:24.666
+initial state of the problem.
+
+00:02:24.666 --> 00:02:29.646
+But now, we need to repeat this process over and over for max number of times,
+
+00:02:29.646 --> 00:02:33.732
+repeat some process some number of times where we&#x27;re first going
+
+00:02:33.732 --> 00:02:35.456
+to calculate a temperature.
+
+00:02:35.456 --> 00:02:39.949
+And this temperature function takes the current time t, starting at 1 going all the
+
+00:02:39.949 --> 00:02:44.495
+way up to max, and then gives us some temperature that we can use in our computation
+
+00:02:44.495 --> 00:02:48.825
+where the idea is that this temperature is going to be higher early on, and it&#x27;s
+
+00:02:48.825 --> 00:02:50.286
+going to be lower later on.
+
+00:02:50.286 --> 00:02:53.326
+So there are a number of ways this temperature function could often work.
+
+00:02:53.326 --> 00:02:57.122
+One of the simplest ways is just to say it is like the proportion of time that we
+
+00:02:57.122 --> 00:02:58.106
+still have remaining.
+
+00:02:58.106 --> 00:03:01.406
+Out of max units of time, how much time do we have remaining?
+
+00:03:01.406 --> 00:03:03.436
+You start off with a lot of that time remaining.
+
+00:03:03.436 --> 00:03:07.382
+And as time goes on, the temperature is going to decrease because you have less and
+
+00:03:07.382 --> 00:03:09.806
+less of that remaining time still available to you.
+
+00:03:09.806 --> 00:03:12.636
+So we calculate a temperature for the current time.
+
+00:03:12.636 --> 00:03:15.586
+And then we pick a random neighbor of the current state.
+
+00:03:15.586 --> 00:03:19.095
+No longer are we going to be picking the best neighbor that we possibly can or just
+
+00:03:19.095 --> 00:03:20.786
+one of the better neighbors that we can.
+
+00:03:20.786 --> 00:03:22.196
+We&#x27;re going to pick a random neighbor.
+
+00:03:22.196 --> 00:03:22.856
+It might be better.
+
+00:03:22.856 --> 00:03:23.636
+It might be worse.
+
+00:03:23.636 --> 00:03:24.792
+But we&#x27;re going to calculate that.

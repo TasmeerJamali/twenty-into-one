@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.067 --> 00:00:03.187
+Well, without CS50&#x27;s training wheels, you can still solve this problem.
+
+00:00:03.187 --> 00:00:05.187
+You can declare an int called n.
+
+00:00:05.187 --> 00:00:08.107
+And don&#x27;t give it a value initially because you want it from the user.
+
+00:00:08.107 --> 00:00:12.418
+I can then prompt the user with a printf n colon space with no newline because I
+
+00:00:12.418 --> 00:00:15.598
+just want a blinking prompt for the user which get_int does
+
+00:00:15.598 --> 00:00:17.377
+for you automatically, otherwise.
+
+00:00:17.377 --> 00:00:23.333
+And I can use a function called scanf to scan the user&#x27;s input for some format
+
+00:00:23.333 --> 00:00:26.617
+string, so for some type of formatted text.
+
+00:00:26.617 --> 00:00:29.437
+Maybe it&#x27;s an int, a float, a string, or something else.
+
+00:00:29.437 --> 00:00:33.795
+So scanf is sort of like the opposite of printf. printf prints something. scanf
+
+00:00:33.795 --> 00:00:35.947
+reads something from the user themself.
+
+00:00:35.947 --> 00:00:37.597
+All right, so how can I use this?
+
+00:00:37.597 --> 00:00:39.247
+I can call scanf.
+
+00:00:39.247 --> 00:00:42.277
+I can say, what do I want to scan from the keyboard, so to speak?
+
+00:00:42.277 --> 00:00:45.487
+And I want to scan in an integer from whatever the human types.
+
+00:00:45.487 --> 00:00:47.467
+Where do I want to put that integer?
+
+00:00:47.467 --> 00:00:52.838
+Well, I can&#x27;t just say put it in n because you can&#x27;t change-- I want n to persist.
+
+00:00:52.838 --> 00:00:57.816
+cs want to tell it to go to the address of n and put it there wherever there
+
+00:00:57.816 --> 00:00:59.257
+actually is in memory.
+
+00:00:59.257 --> 00:01:03.357
+So, again, just like with swap, if I want another function to be able to change my
+
+00:01:03.357 --> 00:01:06.657
+variable, I can&#x27;t just hand it the variable, I have to hand it the
+
+00:01:06.657 --> 00:01:07.807
+address of my variable.
+
+00:01:07.807 --> 00:01:09.787
+And scanf is designed to expect that.
+
+00:01:09.787 --> 00:01:11.347
+Now it&#x27;s my last line.
+
+00:01:11.347 --> 00:01:16.987
+I can print out n colon %i backslash n, and now print the value of n.
+
+00:01:16.987 --> 00:01:19.027
+So it&#x27;s a bit more of a mouthful.
+
+00:01:19.027 --> 00:01:24.607
+I&#x27;ve got like two, three lines instead one with get_int, but I think it&#x27;ll work.
+
+00:01:24.607 --> 00:01:29.677
+Let me do make ./get and type in 50, for instance, Enter.
+
+00:01:29.677 --> 00:01:30.897
+And it does seem to work.
+
+00:01:31.042 --> 00:01:35.146
+And just to be clear, printF uses these format codes of percent I and so forth.
+
+00:01:35.356 --> 00:01:37.556
+ScanF uses essentially the same format code.
+
+00:01:37.676 --> 00:01:41.168
+So that&#x27;s why I&#x27;m using percent I in both places, both functions for their
+
+00:01:41.168 --> 00:01:43.196
+documentation are designed to do just that.
+
+00:01:43.576 --> 00:01:44.386
+So this is great.
+
+00:01:44.526 --> 00:01:45.806
+We&#x27;ve gotten rid of get in.
+
+00:01:46.446 --> 00:01:49.556
+Catch is that getting rid of get string is much, much harder.
+
+00:01:49.726 --> 00:01:50.006
+Why?
+
+00:01:50.086 --> 00:01:51.956
+Well, let&#x27;s try another example.
+
+00:01:52.246 --> 00:01:55.706
+Let&#x27;s go ahead and try to get a string from the user instead of just an inch.
+
+00:01:55.766 --> 00:01:57.756
+So we&#x27;ll call it strings, but wait a minute.
+
+00:01:58.065 --> 00:02:03.046
+Let me go ahead and create our own version of getint and getstring without using the
+
+00:02:03.046 --> 00:02:06.545
+CS50 library, but using a standard C function called scanf.
+
+00:02:06.545 --> 00:02:08.615
+And to do that, let me go over to VS Code.
+
+00:02:08.615 --> 00:02:11.795
+Let me create a new file called, for instance, get.c.
+
+00:02:11.795 --> 00:02:16.455
+And then in get.c, let&#x27;s make a very simple program first that just gets an integer,
+
+00:02:16.455 --> 00:02:18.785
+but again, without using the CS50 library.
+
+00:02:18.785 --> 00:02:21.965
+So let me go ahead and include the standard io library.
+
+00:02:21.965 --> 00:02:25.325
+Let me go ahead and declare main as int main void.
+
+00:02:25.325 --> 00:02:29.459
+And then inside of main, let me go ahead and declare an integer n so that we have
+
+00:02:29.459 --> 00:02:32.675
+some place to put the integer that we&#x27;re getting from the user.
+
+00:02:32.675 --> 00:02:37.224
+Then let me go ahead and just prompt the user for a value for n, so
+
+00:02:37.224 --> 00:02:39.125
+n colon space, for instance.
+
+00:02:39.125 --> 00:02:42.835
+Because again, I&#x27;m not using getint, so I can&#x27;t just call it to present the user
+
+00:02:42.835 --> 00:02:43.485
+with a prompt.
+
+00:02:43.485 --> 00:02:45.735
+So I&#x27;m going to use printf to create my own prompt.
+
+00:02:45.735 --> 00:02:48.555
+And now, let me use this function scanf as follows.
+
+00:02:48.555 --> 00:02:54.284
+I&#x27;m going to call scanf, and then I&#x27;m going to pass to scanf, similar in spirit to
+
+00:02:54.284 --> 00:02:59.874
+printf, a format code, like %i, effectively telling scanf that what I want it to
+
+00:02:59.874 --> 00:03:04.905
+scan, so to speak, from the user&#x27;s keyboard is in fact a single integer.
+
+00:03:04.905 --> 00:03:08.316
+Now, I&#x27;m going to close quotes, and I don&#x27;t need a new line because I&#x27;m not trying
+
+00:03:08.316 --> 00:03:09.065
+to print anything.
+
+00:03:09.065 --> 00:03:11.715
+I&#x27;m trying to get something from the user using scanf.
+
+00:03:11.715 --> 00:03:15.865
+But I do need to tell scanf where to put this integer.
+
+00:03:15.865 --> 00:03:20.177
+Now, if I want to put this integer in the variable n, it&#x27;s not quite as simple as
+
+00:03:20.177 --> 00:03:23.265
+just passing n in because recall how variables are passed.
+
+00:03:23.265 --> 00:03:25.875
+This variable n is going to be passed by value.
+
+00:03:25.875 --> 00:03:30.498
+Effectively, a copy is going to go into scanf, and so scanf is not going to have the
+
+00:03:30.498 --> 00:03:32.095
+ability to change that value.
+
+00:03:32.095 --> 00:03:37.585
+But if you think back to how we swapped two values and passed two values into that
+
+00:03:37.585 --> 00:03:42.875
+swap function in C, well, if we pass those two values in by their addresses, so
+
+00:03:42.875 --> 00:03:48.299
+passing by reference, so to speak, then the function, swap in that case, scanf in
+
+00:03:48.299 --> 00:03:52.585
+this case, can actually go to that address and change the value.
+
+00:03:52.585 --> 00:03:56.713
+So to summarize, I&#x27;m going to pass the scanf one argument, which is a format code,
+
+00:03:56.713 --> 00:04:00.136
+and a second argument, which is the address of an integer into which
+
+00:04:00.136 --> 00:04:01.345
+to put the user&#x27;s value.
+
+00:04:01.667 --> 00:04:05.392
+But of course, to use scanf, you need to know a little something about pointers or
+
+00:04:05.392 --> 00:04:06.598
+addresses, more generally.
+
+00:04:06.598 --> 00:04:08.348
+That was not knowledge we had in week one.
+
+00:04:08.348 --> 00:04:12.471
+And so we do, indeed, use those training wheels of the CS50 library for the past few
+
+00:04:12.471 --> 00:04:14.728
+weeks so that we can get integers more easily.
+
+00:04:14.728 --> 00:04:20.726
+And it turns out, if the user types more than a simple integer, or doesn&#x27;t even type
+
+00:04:20.726 --> 00:04:25.153
+in an integer, scanf isn&#x27;t necessarily going to behave as user
+
+00:04:25.153 --> 00:04:26.938
+friendly as getint might.
+
+00:04:26.938 --> 00:04:31.018
+So in the CS50 library, we do a bit more error handling for you, as well.

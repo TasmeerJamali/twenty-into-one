@@ -1,0 +1,247 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:05.923
+The most important thing is you maintain the invariant of correctness in your code.
+
+00:00:05.923 --> 00:00:10.370
+You do not want to make something that goes faster, but is wrong, and
+
+00:00:10.370 --> 00:00:12.303
+have to debug the correctness.
+
+00:00:12.303 --> 00:00:17.941
+You&#x27;d much rather ensure that things are correct, are moving to the place that you
+
+00:00:17.941 --> 00:00:18.903
+want to do it.
+
+00:00:18.903 --> 00:00:23.283
+And then you can optimize for performance.
+
+00:00:23.283 --> 00:00:26.803
+So the most important thing is keep that invariant of correctness.
+
+00:00:26.977 --> 00:00:30.356
+So one thing that&#x27;s important about performance is knowing that
+
+00:00:30.356 --> 00:00:32.447
+there are actually trade-offs involved.
+
+00:00:32.447 --> 00:00:36.637
+So by optimizing performance, we usually pay some sort of cost.
+
+00:00:36.637 --> 00:00:41.327
+And this cost is usually in your application&#x27;s complexity.
+
+00:00:41.327 --> 00:00:44.377
+So in most cases, it&#x27;s actually not worth optimizing your code.
+
+00:00:44.377 --> 00:00:49.817
+JavaScript now is so fast that by optimizing, you add complexity to your app.
+
+00:00:49.817 --> 00:00:55.694
+And sometimes that complexity and maintainability is really not worth the little to
+
+00:00:55.694 --> 00:00:58.597
+no gains that you&#x27;ll get from optimizing.
+
+00:00:58.597 --> 00:01:01.362
+And so in general, you don&#x27;t want to over optimize anything until
+
+00:01:01.362 --> 00:01:02.467
+you&#x27;ve found a bottleneck.
+
+00:01:02.467 --> 00:01:08.867
+And by bottleneck, I mean something that&#x27;s slow enough that one particular thing
+
+00:01:08.867 --> 00:01:09.858
+slows down your entire app.
+
+00:01:10.013 --> 00:01:15.111
+So Clang, which is the compiler that we&#x27;ll be using, provides a collection of
+
+00:01:15.111 --> 00:01:19.746
+optimization switches, and you can specify a switch to the compiler to
+
+00:01:19.746 --> 00:01:21.003
+ask it to optimize.
+
+00:01:21.003 --> 00:01:24.563
+So you do minus O, and then a number.
+
+00:01:24.563 --> 00:01:29.013
+And 0, if you look at the documentation, it says, &quot;Do not optimize.&quot;
+
+00:01:29.013 --> 00:01:31.013
+1 says, &quot;Optimize.&quot;
+
+00:01:31.013 --> 00:01:33.413
+2 says, &quot;Optimize even more.&quot;
+
+00:01:33.413 --> 00:01:35.443
+3 says, &quot;Optimize yet more.&quot;
+
+00:01:35.443 --> 00:01:36.443
+OK?
+
+00:01:36.443 --> 00:01:42.787
+In this case, it turns out that even though it optimized more in O3, it turns out O2
+
+00:01:42.787 --> 00:01:44.373
+was a better setting.
+
+00:01:44.373 --> 00:01:45.263
+OK?
+
+00:01:45.263 --> 00:01:46.403
+This is one of these cases.
+
+00:01:46.403 --> 00:01:47.723
+It doesn&#x27;t happen all the time.
+
+00:01:47.723 --> 00:01:53.148
+Usually, O3 does better than O2, but in this case O2 actually optimized better than
+
+00:01:53.148 --> 00:01:57.003
+O3, because the optimizations are to some extent heuristic.
+
+00:01:57.003 --> 00:01:58.013
+OK?
+
+00:01:58.013 --> 00:02:00.353
+And there are also other kinds of optimization.
+
+00:02:00.353 --> 00:02:06.100
+You can have it do profile-guided optimization, where you look at what the
+
+00:02:06.100 --> 00:02:12.156
+performance was and feed that back into the code, and then the compiler can be
+
+00:02:12.156 --> 00:02:14.563
+smarter about how it optimizes.
+
+00:02:14.563 --> 00:02:16.200
+And there are a variety of other things.
+
+00:02:16.354 --> 00:02:20.314
+The first loop optimization I want to talk about is hoisting.
+
+00:02:20.314 --> 00:02:25.073
+The goal of hoisting, which is also called loop-invariant code motion, is to avoid
+
+00:02:25.073 --> 00:02:29.194
+recomputing a loop-invariant code each time through the body of a loop.
+
+00:02:29.194 --> 00:02:34.661
+So if you have a for loop where in each iteration are computing the same thing,
+
+00:02:34.661 --> 00:02:38.744
+well, you can actually save work by just computing it once.
+
+00:02:38.744 --> 00:02:44.274
+So in this example here, I&#x27;m looping over an array of length N.
+
+00:02:44.274 --> 00:02:51.546
+And them I&#x27;m setting Y of i equal to X of i times the exponential of the square root
+
+00:02:51.546 --> 00:02:52.844
+of pi over two.
+
+00:02:52.844 --> 00:02:56.935
+But this exponential square root of pi over two is actually the
+
+00:02:56.935 --> 00:02:58.494
+same in every iteration.
+
+00:02:58.494 --> 00:03:03.124
+So I don&#x27;t actually have to compute that every time.
+
+00:03:03.124 --> 00:03:06.074
+So here&#x27;s a version of the code that does hoisting.
+
+00:03:06.074 --> 00:03:10.057
+I just move this expression outside of the for loop and stored it
+
+00:03:10.057 --> 00:03:11.344
+in a variable factor.
+
+00:03:11.344 --> 00:03:14.254
+And then now inside the for loop, I just have to multiply by factor.
+
+00:03:14.254 --> 00:03:18.274
+I already computed what this expression is.
+
+00:03:18.274 --> 00:03:23.025
+And this can save running time, because computing the exponential, the square root
+
+00:03:23.025 --> 00:03:25.864
+of pi over two, is actually relatively expensive.
+
+00:03:29.624 --> 00:03:35.067
+So turns out that for this example, you know, the compiler can probably figure it
+
+00:03:35.067 --> 00:03:37.284
+out and do this hoisting for you.
+
+00:03:37.284 --> 00:03:42.115
+But in some cases, the compiler might not be able to figure it out, especially if
+
+00:03:42.115 --> 00:03:45.514
+these functions here might change throughout the program.
+
+00:03:45.514 --> 00:03:51.202
+So it&#x27;s a good idea to know what this optimization is, so you can apply it in your
+
+00:03:51.202 --> 00:03:54.324
+code when the compiler doesn&#x27;t do it for you.
+
+00:03:54.750 --> 00:03:59.210
+The compiler optimizes code by performing a sequence of transformation passes.
+
+00:03:59.210 --> 00:04:01.790
+All those passes are pretty mechanical.
+
+00:04:01.790 --> 00:04:03.680
+The compiler goes through the code.
+
+00:04:03.680 --> 00:04:07.416
+It tries to find some property, like this address calculation is the
+
+00:04:07.416 --> 00:04:09.230
+same as that address calculation.
+
+00:04:09.230 --> 00:04:13.730
+And so this load will return the same value as that store, and so on, and so forth.
+
+00:04:13.730 --> 00:04:18.807
+And based on that analysis, it tries to get rid of some dead code, and replace
+
+00:04:18.807 --> 00:04:23.950
+certain register values with other register values, replace things that live in
+
+00:04:23.950 --> 00:04:27.010
+memory with things that just live in registers.
+
+00:04:27.010 --> 00:04:31.589
+A lot of the transformations resemble Bentley-rule work optimizations that you&#x27;ve
+
+00:04:31.589 --> 00:04:32.720
+seen in lecture two.
+
+00:04:32.720 --> 00:04:38.397
+So as you&#x27;re studying for your upcoming quiz, you can kind of get two for one by
+
+00:04:38.397 --> 00:04:41.520
+looking at those Bentley-rule optimizations.
+
+00:04:41.520 --> 00:04:44.756
+And one transformation pass, in particular function inlining, was a
+
+00:04:44.756 --> 00:04:45.770
+good example of this.
+
+00:04:45.770 --> 00:04:48.740
+One transformation can enable other transformations.
+
+00:04:48.740 --> 00:04:51.667
+And those together can compound to give you fast code.

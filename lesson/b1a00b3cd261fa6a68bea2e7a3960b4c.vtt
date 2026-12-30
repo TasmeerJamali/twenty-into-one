@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.175 --> 00:00:04.635
+OK, so let&#x27;s first recall what an incidence matrix is.
+
+00:00:04.635 --> 00:00:10.695
+So an incidence matrix is supposed to encode how the nodes connect to the edges.
+
+00:00:10.695 --> 00:00:15.958
+In particular, it has as many rows as there are edges and as many
+
+00:00:15.958 --> 00:00:18.145
+columns as there are nodes.
+
+00:00:18.145 --> 00:00:24.235
+And we&#x27;re going to fill in the rows.
+
+00:00:24.235 --> 00:00:27.385
+And we&#x27;ll fill them out as follows.
+
+00:00:27.385 --> 00:00:32.455
+So we&#x27;re going to use only negative 1, 1, and 0.
+
+00:00:32.455 --> 00:00:42.095
+And we&#x27;re going to put a negative 1 in entry i and 1 in entry j if the corresponding
+
+00:00:42.095 --> 00:00:45.825
+edge connects node i to node j.
+
+00:00:45.825 --> 00:00:49.555
+OK, let me just do it concretely.
+
+00:00:50.249 --> 00:00:53.859
+Now, we&#x27;ll compute its null space.
+
+00:00:53.859 --> 00:00:59.419
+And we&#x27;re going to do it without performing any row operations whatsoever.
+
+00:00:59.419 --> 00:01:08.647
+So in order to do this, it&#x27;s helpful to look at the graph as an electric circuit and
+
+00:01:08.647 --> 00:01:14.469
+to assign to each of the nodes an electric potential.
+
+00:01:14.469 --> 00:01:24.853
+If we collect all the electric potentials in a vector x, then A times x is a vector
+
+00:01:24.853 --> 00:01:33.985
+with as many entries as there are edges and gives precisely the potential
+
+00:01:33.985 --> 00:01:39.239
+differences across the edges of the graph.
+
+00:01:39.239 --> 00:01:48.080
+OK, so then if A*x is to be 0, this means that across the graph, across all the
+
+00:01:48.080 --> 00:01:53.899
+edges of the graph, all potential differences are 0.
+
+00:01:53.899 --> 00:02:02.344
+Therefore, all the potentials at all the nodes need to be equal
+
+00:02:02.344 --> 00:02:05.159
+to a constant number.
+
+00:02:05.159 --> 00:02:23.139
+So therefore, we conclude that the null space of A is spanned by constant 1.
+
+00:02:23.139 --> 00:02:24.419
+OK?
+
+00:02:24.419 --> 00:02:28.783
+There are five 1&#x27;s here, corresponding to the five nodes.
+
+00:02:29.610 --> 00:02:33.190
+Now what about the null space of A transpose?
+
+00:02:35.910 --> 00:02:40.040
+Adopt this analogy with electric circuits.
+
+00:02:40.040 --> 00:02:45.032
+But this time, we&#x27;re going to look at currents flowing across the
+
+00:02:45.032 --> 00:02:46.490
+edges of the graph.
+
+00:02:49.620 --> 00:02:53.060
+Oh, and we are going to adopt the following convention for the currents.
+
+00:02:53.060 --> 00:03:01.085
+So a current is going to be positive if it flows in the direction of the edge and
+
+00:03:01.085 --> 00:03:05.740
+negative if it flows in the opposite direction.
+
+00:03:05.740 --> 00:03:06.410
+Right.
+
+00:03:06.410 --> 00:03:21.628
+So then, what is A transpose y, where y is a vector, each of whose entries is a
+
+00:03:21.628 --> 00:03:25.480
+current on the edge?
+
+00:03:25.480 --> 00:03:34.039
+Well, the entries of A transpose y are precisely equal to the total current flowing
+
+00:03:34.039 --> 00:03:38.060
+through each of the nodes of the graph.
+
+00:03:38.060 --> 00:03:46.377
+So A transpose y being equal to 0 means that there is a balance in the circuit, that
+
+00:03:46.377 --> 00:03:51.942
+the currents that flow into each node equal the currents that flow out of it.
+
+00:03:52.199 --> 00:04:07.139
+Spectral clustering starts with the graph Laplacian matrix.
+
+00:04:10.559 --> 00:04:14.119
+May I remember what that matrix is?
+
+00:04:14.119 --> 00:04:22.071
+Because that&#x27;s the key connection of linear algebra to graph theory, is the
+
+00:04:22.071 --> 00:04:26.629
+properties of this graph, Laplacian matrix.
+
+00:04:26.629 --> 00:04:27.359
+OK.
+
+00:04:27.359 --> 00:04:29.839
+So let me say L, for Laplacian.
+
+00:04:32.689 --> 00:04:44.911
+So that matrix-- one way to describe it is as A transpose A, where A is the
+
+00:04:44.911 --> 00:04:49.799
+incidence matrix of the graph.
+
+00:04:49.799 --> 00:04:56.499
+Or another way we&#x27;ll see is the D-- the degree matrix.
+
+00:05:00.109 --> 00:05:00.809
+That&#x27;s diagonal.
+
+00:05:07.309 --> 00:05:09.649
+And I&#x27;ll do an example just to remind you.
+
+00:05:09.649 --> 00:05:13.919
+Minus the-- well, I don&#x27;t know what I&#x27;d call this one.
+
+00:05:16.809 --> 00:05:19.899
+Shall I call it B for the moment.
+
+00:05:19.899 --> 00:05:22.479
+And what matrix is B?
+
+00:05:22.479 --> 00:05:25.329
+That&#x27;s the adjacency matrix.
+
+00:05:31.449 --> 00:05:38.319
+Really, you should know these four matrices.
+
+00:05:38.319 --> 00:05:42.583
+They&#x27;re the key four matrices associated with any graph.

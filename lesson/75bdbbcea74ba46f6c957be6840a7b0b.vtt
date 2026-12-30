@@ -1,0 +1,256 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.862
+Well, it turns out there&#x27;s another approach altogether that can perhaps make your
+
+00:00:03.862 --> 00:00:05.217
+code a little less verbose.
+
+00:00:05.217 --> 00:00:09.328
+You could imagine how complicated this code might get if we had not just Harry, and
+
+00:00:09.328 --> 00:00:13.291
+Hermione, and Ron, but a whole bunch of other names as well, for Gryffindor, for
+
+00:00:13.291 --> 00:00:15.867
+Slytherin, and for all of the other Hogwarts houses.
+
+00:00:15.867 --> 00:00:18.957
+So you could imagine that code just getting pretty unwieldy pretty fast.
+
+00:00:18.957 --> 00:00:22.411
+Well, it turns out another technique you can use is, indeed, this keyword called
+
+00:00:22.411 --> 00:00:25.347
+match, which is very similar in spirit, but the syntax is different.
+
+00:00:25.347 --> 00:00:28.797
+And it allows you to express the same ideas a little more compactly.
+
+00:00:28.797 --> 00:00:30.837
+So let me go back to house.py.
+
+00:00:30.837 --> 00:00:34.517
+And let me propose that I get rid of my current if, elif, else
+
+00:00:34.517 --> 00:00:36.297
+approach, and instead do this.
+
+00:00:36.297 --> 00:00:41.096
+Literally use the keyword match, and type the name of the variable, or value, that
+
+00:00:41.096 --> 00:00:42.267
+we want to match on.
+
+00:00:42.267 --> 00:00:44.397
+And then I&#x27;m going to go ahead and include a colon.
+
+00:00:44.397 --> 00:00:48.957
+And then underneath that, I&#x27;m going to include, literally, a keyword called case.
+
+00:00:48.957 --> 00:00:51.507
+And the first case I want to consider is going to be Harry.
+
+00:00:51.507 --> 00:00:54.907
+And I&#x27;m going to put Harry in quotes, because it&#x27;s a string or a stir.
+
+00:00:54.907 --> 00:00:57.567
+And I&#x27;m going to have another colon at the end of this line.
+
+00:00:57.567 --> 00:01:01.016
+And indented under that one, I&#x27;m going to go ahead and, for now, print out
+
+00:01:01.016 --> 00:01:03.207
+Gryffindor, which, of course, is Harry&#x27;s house.
+
+00:01:03.207 --> 00:01:06.807
+Otherwise, I&#x27;m going to have another case for quote, unquote Hermione.
+
+00:01:06.807 --> 00:01:11.315
+And similarly, I&#x27;m going to have under that indented, print quote, unquote
+
+00:01:11.315 --> 00:01:12.777
+Gryffindor, close quote.
+
+00:01:12.777 --> 00:01:16.957
+Now I&#x27;m going to have another case for Ron, also in quotes, with a colon.
+
+00:01:16.957 --> 00:01:19.167
+Now print quote, unquote Gryffindor.
+
+00:01:19.167 --> 00:01:22.337
+And now I&#x27;m going to have a other case for, let&#x27;s say, Draco.
+
+00:01:22.337 --> 00:01:25.878
+This one gets a little more interesting because Draco, of course,
+
+00:01:25.878 --> 00:01:26.967
+now is in Slytherin.
+
+00:01:26.967 --> 00:01:30.047
+And then I&#x27;m going to go ahead and leave it as that for now.
+
+00:01:30.047 --> 00:01:34.295
+So let me go ahead and save this file, and go back down to my terminal window,
+
+00:01:34.295 --> 00:01:36.147
+running Python of house.py, Enter.
+
+00:01:36.147 --> 00:01:37.707
+And let&#x27;s go ahead and try Harry.
+
+00:01:37.707 --> 00:01:39.327
+And he seems still to be in Gryffindor.
+
+00:01:39.327 --> 00:01:42.027
+Let&#x27;s run it again for Hermione, Enter.
+
+00:01:42.027 --> 00:01:42.777
+Gryffindor.
+
+00:01:42.777 --> 00:01:45.867
+Let&#x27;s skip ahead to Draco, and type in Draco&#x27;s name.
+
+00:01:45.867 --> 00:01:47.037
+He is, indeed, in Slytherin.
+
+00:01:47.037 --> 00:01:50.995
+Now let&#x27;s try another name that we haven&#x27;t handled a case for,
+
+00:01:50.995 --> 00:01:52.527
+like Padma again, Enter.
+
+00:01:52.527 --> 00:01:53.757
+And we&#x27;re just ignored.
+
+00:01:53.757 --> 00:01:56.877
+There&#x27;s no output whatsoever because there wasn&#x27;t a case for Padma.
+
+00:01:57.208 --> 00:02:01.794
+But what if we, similarly to the else construct, just want a catchall that handles
+
+00:02:01.794 --> 00:02:04.403
+anyone whose name is not explicitly specified?
+
+00:02:04.403 --> 00:02:08.521
+Well, turns out the syntax for that, using this new match statement, is to still
+
+00:02:08.521 --> 00:02:12.742
+have another case, but then to use this single underscore character, which is used
+
+00:02:12.742 --> 00:02:14.183
+in other contexts in Python.
+
+00:02:14.183 --> 00:02:19.101
+But for here, it&#x27;s meant to say whatever case has not yet been handled, go ahead and
+
+00:02:19.101 --> 00:02:23.959
+print out, as we did before, for instance, quote, unquote who, with a question mark
+
+00:02:23.959 --> 00:02:24.603
+at the end.
+
+00:02:24.603 --> 00:02:28.013
+Now let&#x27;s go ahead and rerun this Python of house.py.
+
+00:02:28.013 --> 00:02:29.373
+I&#x27;ll type Padma&#x27;s name again.
+
+00:02:29.373 --> 00:02:33.473
+And this time, I think we&#x27;re at least going to get an explicit response indicating
+
+00:02:33.473 --> 00:02:36.623
+who, whereas previously we did not have the equivalent of that.
+
+00:02:36.708 --> 00:02:39.378
+Well, we can tighten this code up, as well.
+
+00:02:39.378 --> 00:02:41.668
+But the syntax is going to be a little bit different.
+
+00:02:41.668 --> 00:02:45.588
+I&#x27;m going to go ahead and delete these two middle cases for Hermione and Ron.
+
+00:02:45.588 --> 00:02:49.967
+And then up here, next to Harry&#x27;s name, before the colon, I&#x27;m going to go ahead and
+
+00:02:49.967 --> 00:02:53.238
+use a single vertical bar, and then a quote, unquote Hermione.
+
+00:02:53.238 --> 00:02:56.538
+Then another single bar and do quote, unquote Ron.
+
+00:02:56.538 --> 00:03:01.074
+And this is how, using this relatively new match statement, you can say the
+
+00:03:01.074 --> 00:03:06.154
+equivalent of Harry, or Hermione, or Ron, but more concisely than you could using an
+
+00:03:06.154 --> 00:03:09.298
+if statement alone, as we implemented it previously.
+
+00:03:09.298 --> 00:03:13.638
+So now, one final run of the program with Python of house.py.
+
+00:03:13.638 --> 00:03:15.918
+Let&#x27;s make sure that Harry is still in Gryffindor.
+
+00:03:15.918 --> 00:03:18.348
+Let&#x27;s make sure that Hermione is still in Gryffindor.
+
+00:03:18.348 --> 00:03:20.418
+Let&#x27;s make sure that Ron is still in Gryffindor.
+
+00:03:20.418 --> 00:03:22.308
+And indeed, all three of them are.
+
+00:03:22.631 --> 00:03:26.045
+Now, as always with Python and programming more generally, there&#x27;s going to be
+
+00:03:26.045 --> 00:03:27.971
+different ways you can solve these problems.
+
+00:03:27.971 --> 00:03:30.041
+This is just another tool in your toolkit.
+
+00:03:30.041 --> 00:03:31.991
+Arguably, it has tightened things up.
+
+00:03:31.991 --> 00:03:36.160
+Arguably, it&#x27;s perhaps a little more readable because there&#x27;s a little less syntax
+
+00:03:36.160 --> 00:03:40.379
+going on, a little less duplication of equal signs and elif, and elif, and elif all
+
+00:03:40.379 --> 00:03:41.141
+over the place.
+
+00:03:41.141 --> 00:03:45.491
+But ultimately, this would be an equally correct approach to that same problem.
+
+00:03:45.491 --> 00:03:49.245
+But it turns out with a match statement you can do even more powerful forms of
+
+00:03:49.245 --> 00:03:50.111
+matching, as well.
+
+00:03:50.111 --> 00:03:53.729
+Here, we&#x27;ve used it simply to implement the same idea as that
+
+00:03:53.729 --> 00:03:55.211
+if, elif, else construct.
+
+00:03:55.211 --> 00:03:59.031
+And it&#x27;s worth noting, if you&#x27;ve programmed in some other language, the syntax here
+
+00:03:59.031 --> 00:03:59.951
+is, indeed, correct.
+
+00:03:59.951 --> 00:04:03.701
+You do not need, for instance, a break statement, as has been peppered throughout.
+
+00:04:03.701 --> 00:04:06.411
+And you don&#x27;t need something like default, or something explicit.
+
+00:04:06.411 --> 00:04:11.083
+You, indeed, just use this underscore as your catchall at the end of the match.

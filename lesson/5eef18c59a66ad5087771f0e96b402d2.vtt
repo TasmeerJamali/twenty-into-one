@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00:00.216 --> 00:00:02.902
+Once you have objects, you can combine objects and operators
+
+00:00:02.902 --> 00:00:04.066
+to form these expressions.
+
+00:00:04.066 --> 00:00:06.336
+And each expression is going to have a value.
+
+00:00:06.336 --> 00:00:09.846
+So an expression evaluates to a value.
+
+00:00:09.846 --> 00:00:17.346
+The syntax for an expression is going to be object, operator, object, like that.
+
+00:00:17.346 --> 00:00:21.306
+And these are some operators you can do on ints and floats.
+
+00:00:21.306 --> 00:00:25.606
+There&#x27;s the typical ones, addition, subtraction, multiplication, and division.
+
+00:00:25.606 --> 00:00:31.454
+If, for the first three, the answer that you get-- the type of the answer that you
+
+00:00:31.454 --> 00:00:35.376
+get-- is going to depend on the type of your variables.
+
+00:00:35.376 --> 00:00:40.387
+If both of the variables of the operands are integers, then the result you&#x27;re going
+
+00:00:40.387 --> 00:00:41.956
+to get is of type integer.
+
+00:00:41.956 --> 00:00:45.160
+But if at least one of them is a float, then the result you&#x27;re going to
+
+00:00:45.160 --> 00:00:45.836
+get is a float.
+
+00:00:45.836 --> 00:00:50.994
+Division is a little bit special in that no matter what the operands are, the result
+
+00:00:50.994 --> 00:00:52.836
+is always going to be a float.
+
+00:00:56.656 --> 00:01:04.409
+The other operations you can do, and these are also useful, are the remainder, so
+
+00:01:04.409 --> 00:01:06.036
+the percent sign.
+
+00:01:06.036 --> 00:01:11.460
+If you use the percent sign between two operands, that&#x27;s going to give you the
+
+00:01:11.460 --> 00:01:14.089
+remainder when you divide i by j.
+
+00:01:14.089 --> 00:01:17.093
+And raising something to the power of something
+
+00:01:17.093 --> 00:01:19.666
+else is using the star star operator.
+
+00:01:19.666 --> 00:01:22.946
+And i star stars j is going to take i to the power of j.
+
+00:01:28.286 --> 00:01:32.588
+These operations have the typical precedence that you might expect
+
+00:01:32.588 --> 00:01:33.956
+in math, for example.
+
+00:01:33.956 --> 00:01:37.968
+And if you&#x27;d like to put precedence toward some other operations, you can use
+
+00:01:37.968 --> 00:01:39.166
+parentheses to do that.
+
+00:01:39.375 --> 00:01:43.049
+This first symbol, as you might know from math, represents greater than.
+
+00:01:43.049 --> 00:01:47.165
+The second symbol might not look too familiar, because we usually write it all as
+
+00:01:47.165 --> 00:01:48.689
+one thing on a piece of paper.
+
+00:01:48.689 --> 00:01:51.738
+But on a keyboard, if you want to say greater than or equal to,
+
+00:01:51.738 --> 00:01:53.189
+you&#x27;d use this symbol instead.
+
+00:01:53.189 --> 00:01:54.809
+This, of course, means less than.
+
+00:01:54.809 --> 00:01:57.479
+This means less than or equal to.
+
+00:01:57.479 --> 00:01:59.609
+And this one&#x27;s a bit of a curiosity.
+
+00:01:59.609 --> 00:02:04.598
+We&#x27;ve seen, in our look at functions and variables, how we were able to assign
+
+00:02:04.598 --> 00:02:07.539
+values to variables using a single equal sign.
+
+00:02:07.539 --> 00:02:09.899
+But that equal sign didn&#x27;t represent equality.
+
+00:02:09.899 --> 00:02:12.119
+It represented assignment, from right to left.
+
+00:02:12.119 --> 00:02:14.279
+That&#x27;s great, because it solved that problem.
+
+00:02:14.279 --> 00:02:17.655
+But it left us in a bit of a bind, because how do we now compare
+
+00:02:17.655 --> 00:02:19.079
+two things, left and right?
+
+00:02:19.079 --> 00:02:23.279
+Well, in Python, and in many languages, you actually use two equal sides.
+
+00:02:23.279 --> 00:02:27.100
+So two equal signs represents equality, comparing the thing on the
+
+00:02:27.100 --> 00:02:28.199
+left and the right.
+
+00:02:28.199 --> 00:02:32.858
+One equal sign, as always, represents assignment, copying the thing from the right
+
+00:02:32.858 --> 00:02:33.539
+to the left.
+
+00:02:33.539 --> 00:02:36.539
+Lastly, this last symbol represents not equal to.
+
+00:02:36.539 --> 00:02:42.445
+So the exclamation point, or bang, followed by an equal sign, means not equal to
+
+00:02:42.445 --> 00:02:44.069
+some value next to it.
+
+00:02:44.335 --> 00:02:49.155
+So, in Python, let&#x27;s do this instead-- code of agree.py.
+
+00:02:49.155 --> 00:02:52.635
+I&#x27;ll hide my terminal window, but I&#x27;ll drag this here over at left.
+
+00:02:52.635 --> 00:02:58.005
+And in the Python version of this, turns out, I can do something similar as follows.
+
+00:02:58.005 --> 00:03:04.345
+Let&#x27;s do S equals input and prompt the user, do you agree, question mark.
+
+00:03:04.345 --> 00:03:11.802
+Then let&#x27;s say if s equals equals quote unquote y or s equals quote unquote little
+
+00:03:11.802 --> 00:03:17.985
+y, then print out quote unquote &quot;Agree,&quot; just like in the C version.
+
+00:03:17.985 --> 00:03:25.060
+Elif s equals equals capital N or s equals equals lowercase n, then print out &quot;Not
+
+00:03:25.060 --> 00:03:28.165
+agreed,&quot; just like in the C version.
+
+00:03:28.165 --> 00:03:31.765
+And here, again, we&#x27;re sort of seeing just how much this condenses our code.
+
+00:03:31.765 --> 00:03:35.215
+It&#x27;s working logically the same, but what are some of the differences visually?
+
+00:03:35.215 --> 00:03:39.175
+Well, there&#x27;s no curly braces, there&#x27;s no semicolons, there&#x27;s no new lines.
+
+00:03:39.175 --> 00:03:40.875
+But what is there?
+
+00:03:40.875 --> 00:03:43.645
+This is why Python 2 is considered more user-friendly.
+
+00:03:43.645 --> 00:03:47.742
+If you want to express the idea of &quot;or,&quot; literally write &quot;or&quot; instead of vertical
+
+00:03:47.742 --> 00:03:49.765
+bars and double ampersands and the like.
+
+00:03:49.765 --> 00:03:52.645
+So I&#x27;m using or here as well as or here.
+
+00:03:52.645 --> 00:03:55.585
+Notice there&#x27;s no parentheses either around these conditionals.
+
+00:03:55.585 --> 00:03:57.235
+So we didn&#x27;t see those on the slides.
+
+00:03:57.235 --> 00:03:58.225
+We don&#x27;t see them here.
+
+00:03:58.225 --> 00:04:02.880
+What Python does with parentheses is that if you don&#x27;t need them logically to
+
+00:04:02.880 --> 00:04:06.265
+combine Boolean expressions, just don&#x27;t use them at all.

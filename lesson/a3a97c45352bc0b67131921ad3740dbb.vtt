@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.692 --> 00:00:05.026
+Relational databases support these two concepts primary keys and foreign keys, and
+
+00:00:05.026 --> 00:00:07.562
+this is where the magic really starts to happen.
+
+00:00:07.772 --> 00:00:12.722
+A primary key is the unique identifier for a table.
+
+00:00:12.972 --> 00:00:17.977
+It is the column of values that uniquely identify every row, so it&#x27;s probably going
+
+00:00:17.977 --> 00:00:23.041
+to be the show ID, the person ID, the Harvard ID, the employee ID, any time you have
+
+00:00:23.041 --> 00:00:25.392
+a value, often numeric, often integral.
+
+00:00:25.562 --> 00:00:30.102
+All that uniquely identifies rows, you simply call that a primary key.
+
+00:00:30.592 --> 00:00:35.396
+When that same ID appears in another table for cross referencing purposes, you refer
+
+00:00:35.396 --> 00:00:40.201
+to it instead as a foreign key because that same key is over there in another table,
+
+00:00:40.201 --> 00:00:44.890
+thus foreign but they refer to one and the same things in the context of the table
+
+00:00:44.890 --> 00:00:48.894
+in which it&#x27;s defined, it&#x27;s primary if it appears in some other table,
+
+00:00:48.894 --> 00:00:50.552
+it is now considered foreign.
+
+00:00:50.917 --> 00:00:53.303
+Well, what is a foreign key?
+
+00:00:53.303 --> 00:00:59.524
+Well, a foreign key is simply taking a primary key from one table and including it
+
+00:00:59.524 --> 00:01:02.103
+in the column of some other table.
+
+00:01:02.103 --> 00:01:06.893
+So here we have, in the ratings table, the ISBN column still.
+
+00:01:06.893 --> 00:01:10.283
+This is the primary key for the books table.
+
+00:01:10.283 --> 00:01:13.433
+But now notice how it&#x27;s inside the ratings table.
+
+00:01:13.433 --> 00:01:18.019
+This is now a foreign key because it is outside of this books table
+
+00:01:18.019 --> 00:01:20.003
+and inside the ratings table.
+
+00:01:20.003 --> 00:01:21.663
+And what could I do with this?
+
+00:01:21.663 --> 00:01:28.659
+Well, I now see if I want to find all of the individual users ratings for Boulder, I
+
+00:01:28.659 --> 00:01:35.571
+could look-- what is the ISBN of Boulder and, then which ratings correspond to that
+
+00:01:35.571 --> 00:01:37.653
+ISBN in some other table?
+
+00:01:37.653 --> 00:01:42.383
+So this is an example of how we could represent these one-to-many relationships.
+
+00:01:42.383 --> 00:01:49.312
+I have, here, a table that has an ISBN, or a list of ISBNs, and I have another table
+
+00:01:49.312 --> 00:01:55.911
+that can tell me which ratings correspond to this ISBN, this primary key in this
+
+00:01:55.911 --> 00:01:56.250
+other table here.
+
+00:01:56.250 --> 00:01:57.556
+So what does this mean?
+
+00:01:57.556 --> 00:02:01.911
+If we go back to VS Code here, you&#x27;ll see that when we created this table using
+
+00:02:01.911 --> 00:02:06.542
+IMDb&#x27;s real data, we specified that in our shows table, which is bigger than the one
+
+00:02:06.542 --> 00:02:11.173
+I mocked up with Google Sheets there, has not only an ID and a title it, again, also
+
+00:02:11.173 --> 00:02:14.976
+has year in which the show debuted, and the total number of episodes.
+
+00:02:14.976 --> 00:02:18.765
+Because that&#x27;s juicy data that comes from IMDb, beyond what I mocked
+
+00:02:18.765 --> 00:02:19.656
+up a moment ago.
+
+00:02:19.656 --> 00:02:25.582
+In the ratings table, meanwhile, there&#x27;s a show ID, which is also an integer, just
+
+00:02:25.582 --> 00:02:31.652
+like this ID, but as the name implies, this show ID column is actually going to be a
+
+00:02:31.652 --> 00:02:35.626
+foreign key that references the shows tables ID column.
+
+00:02:35.626 --> 00:02:38.406
+So this is the relational in relational databases.
+
+00:02:38.406 --> 00:02:44.776
+These are two tables that have a relationship, and that relationship is that show ID
+
+00:02:44.776 --> 00:02:47.506
+is referring to this actual ID here.
+
+00:02:47.506 --> 00:02:52.208
+And it allows us essentially, conceptually, to link these two tables together.
+
+00:02:52.208 --> 00:02:57.873
+So if I go back and show you the schema of the authored table here, when I define
+
+00:02:57.873 --> 00:03:03.795
+for SQLite that the foreign key, author id, references the authors table and the ID
+
+00:03:03.795 --> 00:03:09.502
+column in it, that then tells SQLite to make sure if I ever insert some piece of
+
+00:03:09.502 --> 00:03:15.495
+data to this authored table that it is able to reference some value of a primary key
+
+00:03:15.495 --> 00:03:16.994
+in the authors table.
+
+00:03:16.994 --> 00:03:22.514
+So this is-- it helps me make sure my data is all organized, et cetera.
+
+00:03:22.514 --> 00:03:27.340
+One thing in particular though, is that you have to make sure that SQLite is doing
+
+00:03:27.340 --> 00:03:29.224
+what we call foreign key checks.
+
+00:03:29.224 --> 00:03:33.064
+So you could disable this check when you insert into the author table.
+
+00:03:33.064 --> 00:03:35.764
+Maybe SQLite just doesn&#x27;t check anything at all.
+
+00:03:35.764 --> 00:03:40.046
+You have to make sure you enable that check to make sure that it does look in the
+
+00:03:40.046 --> 00:03:44.329
+other table to make sure you do have that particular primary key it can associate
+
+00:03:44.329 --> 00:03:45.704
+with the author table row.

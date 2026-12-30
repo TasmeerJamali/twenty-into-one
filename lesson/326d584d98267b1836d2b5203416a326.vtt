@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.349 --> 00:00:07.205
+So we have now these storage classes to store values, and it turns out that columns
+
+00:00:07.205 --> 00:00:13.399
+can be made to store certain storage classes or prioritize certain classes.
+
+00:00:13.399 --> 00:00:18.548
+And the key distinction here is that columns in SQLite don&#x27;t
+
+00:00:18.548 --> 00:00:21.379
+always store one particular type.
+
+00:00:21.379 --> 00:00:28.533
+Instead, they have type affinities, meaning that they&#x27;ll try to convert some value
+
+00:00:28.533 --> 00:00:35.599
+you insert into a given cell or given row to the type they have the affinity for.
+
+00:00:35.599 --> 00:00:41.209
+Now there are, let&#x27;s say five type affinities in SQLite-- text.
+
+00:00:41.209 --> 00:00:45.656
+Columns can be of the type affinity text, meaning they store just characters at the
+
+00:00:45.656 --> 00:00:46.459
+end of the day.
+
+00:00:46.459 --> 00:00:52.261
+There&#x27;s also numeric, which stores either integer values or real values, depending
+
+00:00:52.261 --> 00:00:54.949
+on which one seems best to convert to.
+
+00:00:54.949 --> 00:00:57.919
+You have integer type affinity, which means it can store whole numbers.
+
+00:00:57.919 --> 00:01:00.929
+Real, to store floating points or decimal values.
+
+00:01:00.929 --> 00:01:05.969
+And we have blob here again, our old friend to store binary exactly as we get it.
+
+00:01:05.969 --> 00:01:10.673
+So whereas before we were talking about storage classes-- those are associated with
+
+00:01:10.673 --> 00:01:15.110
+individual values-- type affinities are now associated with individual columns.
+
+00:01:15.125 --> 00:01:19.340
+So let&#x27;s see some example of how this might work in SQLite.
+
+00:01:19.340 --> 00:01:26.600
+Let&#x27;s say I have this table of fares, and we&#x27;ve decided to store fares as integers.
+
+00:01:26.600 --> 00:01:33.026
+Well, if I said that this column called amount has the affinity for the text storage
+
+00:01:33.026 --> 00:01:39.299
+class, what would happen is if I insert this integer, 10, it would look a bit like
+
+00:01:39.299 --> 00:01:40.370
+this later on.
+
+00:01:40.370 --> 00:01:45.352
+It would be converted to text, it would be quoted in a sense, to represent-- it&#x27;s
+
+00:01:45.352 --> 00:01:48.120
+now been converted to some set of characters.
+
+00:01:48.120 --> 00:01:50.930
+Let&#x27;s say I insert this value 25.
+
+00:01:50.930 --> 00:01:55.130
+Well, 25 has a storage class right now of an integer.
+
+00:01:55.130 --> 00:01:57.440
+It is a whole number.
+
+00:01:57.440 --> 00:02:04.265
+But if I insert this into a column that has the text affinity, it will be converted
+
+00:02:04.265 --> 00:02:08.130
+into, in this case, text at the end of the day.
+
+00:02:08.130 --> 00:02:09.800
+Let&#x27;s do the opposite.
+
+00:02:09.800 --> 00:02:15.150
+Let&#x27;s say I have my fare as a string, some text in this case.
+
+00:02:15.150 --> 00:02:20.341
+I want to insert it into this column called amount, but now amount
+
+00:02:20.341 --> 00:02:22.700
+has the integer type affinity.
+
+00:02:22.700 --> 00:02:29.871
+Well, if I insert 10, quote unquote, into the column amount, I&#x27;ll get back not 10,
+
+00:02:29.871 --> 00:02:36.779
+the text, but 10 the integer, because again, amount-- this column here-- has an
+
+00:02:36.779 --> 00:02:40.190
+affinity for the integer storage class.
+
+00:02:40.190 --> 00:02:41.090
+Let&#x27;s try this.
+
+00:02:41.090 --> 00:02:45.530
+25, some text again I&#x27;ll insert it into this table.
+
+00:02:45.530 --> 00:02:50.570
+Now I&#x27;ll have 25 as an integer.
+
+00:02:50.570 --> 00:02:56.319
+So this is how SQLite allows us to give certain columns an affinity for certain
+
+00:02:56.319 --> 00:03:02.432
+types, that they&#x27;ll try to store values of that type, so long as we insert values it
+
+00:03:02.432 --> 00:03:05.450
+could be feasibly converted to that type here.
+
+00:03:05.458 --> 00:03:10.417
+So you&#x27;re asking if I didn&#x27;t tell SQLite what kind of type affinity a column had,
+
+00:03:10.417 --> 00:03:13.178
+what type of affinity would it actually have?
+
+00:03:13.178 --> 00:03:14.318
+A great question.
+
+00:03:14.318 --> 00:03:20.848
+In this case, by default, SQLite gives the numeric type affinity, where numeric can
+
+00:03:20.848 --> 00:03:23.208
+store integers or real values.
+
+00:03:23.208 --> 00:03:28.343
+But if you give it like a string of text, like let&#x27;s say red line, it will store
+
+00:03:28.343 --> 00:03:31.938
+that for you, too, kind of non-intuitively, but it will.
+
+00:03:31.938 --> 00:03:35.532
+But the default type affinity is numeric in this case, if
+
+00:03:35.532 --> 00:03:37.243
+you don&#x27;t otherwise specify.

@@ -1,0 +1,286 @@
+WEBVTT
+
+00:00:00.555 --> 00:00:05.646
+So the key intuition for propensity score method is to think back to what would have
+
+00:00:05.646 --> 00:00:08.495
+happened if you had a randomized control trial.
+
+00:00:08.495 --> 00:00:13.779
+In a randomized control trial, again, you get choice over what treatment to give
+
+00:00:13.779 --> 00:00:17.345
+each individual, so you might imagine flipping a coin.
+
+00:00:17.345 --> 00:00:18.965
+If it&#x27;s heads, giving them treatment 1.
+
+00:00:18.965 --> 00:00:21.445
+If it&#x27;s tails, giving them treatment 0.
+
+00:00:21.445 --> 00:00:25.561
+So given data from a randomized control trial, then there&#x27;s a really simple
+
+00:00:25.561 --> 00:00:28.525
+estimator shown here for the average treatment effect.
+
+00:00:28.525 --> 00:00:33.824
+You just sum up the values of Y for the individuals that receive treatment 1,
+
+00:00:33.824 --> 00:00:39.055
+divided by n1, which is the number of individuals that received treatment 1.
+
+00:00:39.055 --> 00:00:43.635
+So this is the average outcome for all people who got treatment 1, and you just
+
+00:00:43.635 --> 00:00:48.505
+subtract from that the average outcome for all individuals who received treatment 0.
+
+00:00:48.505 --> 00:00:53.565
+And that can be easily shown to be an unbiased estimator of the average treatment
+
+00:00:53.565 --> 00:00:56.540
+effect had your data come from a randomized controlled trial.
+
+00:00:56.542 --> 00:01:01.818
+So the key idea of a propensity score method is to turn an observational study into
+
+00:01:01.818 --> 00:01:06.531
+something that looks like a randomized control trial via re-weighting
+
+00:01:06.531 --> 00:01:07.829
+of the data points.
+
+00:01:07.829 --> 00:01:10.369
+So here&#x27;s the picture I want you to have in mind.
+
+00:01:10.369 --> 00:01:13.939
+Again, here, I am not showing you outcomes.
+
+00:01:13.939 --> 00:01:19.203
+I&#x27;m just showing you the features X-- that&#x27;s what the data points are-- and the
+
+00:01:19.203 --> 00:01:22.069
+treatments that were given to them, the Ts.
+
+00:01:22.069 --> 00:01:26.941
+And the Ts, in this case, are being denoted by the color of the dots, so
+
+00:01:26.941 --> 00:01:28.159
+red is T equals 1.
+
+00:01:28.159 --> 00:01:29.969
+Blue is T equals 0.
+
+00:01:29.969 --> 00:01:32.939
+And my apologies in advance for anyone who&#x27;s color blind.
+
+00:01:32.939 --> 00:01:39.563
+So the key challenge when working with observational study is that there might be a
+
+00:01:39.563 --> 00:01:45.469
+bias in terms of who receives treatment 0 versus who receives treatment 1.
+
+00:01:45.469 --> 00:01:50.147
+If this was a randomized control trial, then you would expect to see the reds and
+
+00:01:50.147 --> 00:01:54.941
+the blues all intermixed equally with one another, but as you can see here, in this
+
+00:01:54.941 --> 00:01:59.734
+data set, there are very many more people who received-- very more young people who
+
+00:01:59.734 --> 00:02:02.449
+received treatment 0 than received treatment 1.
+
+00:02:02.449 --> 00:02:08.367
+Said differently, if you look at the distribution over X conditioned on T equals 0
+
+00:02:08.367 --> 00:02:14.286
+in the data, it&#x27;s different from the distribution over X conditioned on the people
+
+00:02:14.286 --> 00:02:16.019
+who receive treatment 1.
+
+00:02:16.019 --> 00:02:20.650
+So what the propensity score method is going to do is it&#x27;s going to recognize that
+
+00:02:20.650 --> 00:02:25.280
+there is a difference between these two distributions, and it&#x27;s going to re-weight
+
+00:02:25.280 --> 00:02:29.572
+data points so that, in aggregate, it looks like, in any one region-- so for
+
+00:02:29.572 --> 00:02:34.147
+example, imagine looking at this region-- that there&#x27;s roughly the same number of
+
+00:02:34.147 --> 00:02:35.559
+red and blue data points.
+
+00:02:35.559 --> 00:02:39.804
+Where if you think about blowing up this red data point-- here, I&#x27;ve made it very
+
+00:02:39.804 --> 00:02:43.001
+big-- you can think about it being many, many red data points
+
+00:02:43.001 --> 00:02:44.469
+of the corresponding weight.
+
+00:02:44.469 --> 00:02:51.789
+You look over here, see again roughly the same amount of red and blue mass as well.
+
+00:02:52.199 --> 00:02:58.759
+The propensity score is given to you by the probability that T equals 1 given X.
+
+00:02:58.759 --> 00:03:01.769
+Here, again, we&#x27;re going to use machine learning.
+
+00:03:01.769 --> 00:03:07.844
+Whereas in covariate adjustment, we used machine learning to predict Y conditioned
+
+00:03:07.844 --> 00:03:13.549
+on X comma T-- that&#x27;s what covariate adjustment did-- here, we&#x27;re going to be
+
+00:03:13.549 --> 00:03:15.179
+ignoring Y altogether.
+
+00:03:15.179 --> 00:03:18.706
+We&#x27;re just going to take X&#x27;s input, and we&#x27;re going to be predicting T.
+
+00:03:18.706 --> 00:03:19.462
+So you can
+
+00:03:19.462 --> 00:03:23.849
+imagine using logistic regression, given your covariates, to predict which treatment
+
+00:03:23.849 --> 00:03:25.469
+any given data point came from.
+
+00:03:25.469 --> 00:03:30.556
+Here, you&#x27;re using the full data set, of course, to make that prediction, so we&#x27;re
+
+00:03:30.556 --> 00:03:34.279
+looking at both data points where T equals 1 and T equals 0.
+
+00:03:34.279 --> 00:03:36.859
+T is your label for this.
+
+00:03:36.859 --> 00:03:40.952
+Then what we&#x27;re going to do is given, that learned propensity score-- so we take
+
+00:03:40.952 --> 00:03:41.669
+your data set.
+
+00:03:41.669 --> 00:03:43.889
+You, first, learn the propensity score.
+
+00:03:43.889 --> 00:03:47.206
+Then we&#x27;re going to re-weight the data points according to the
+
+00:03:47.206 --> 00:03:48.919
+inverse of the propensity score.
+
+00:03:48.919 --> 00:03:51.849
+And you might ask, this looks familiar.
+
+00:03:51.849 --> 00:03:56.348
+This whole notion of re-weighting data points, this whole notion of trying to figure
+
+00:03:56.348 --> 00:04:00.472
+out which, quote, unquote, &quot;data set&quot; a data point came from, the data set of
+
+00:04:00.472 --> 00:04:04.649
+individuals who receive treatment 1 or the data set of individuals who receive
+
+00:04:04.649 --> 00:04:06.899
+treatment 0-- that sounds really familiar.
+
+00:04:06.899 --> 00:04:10.058
+And it&#x27;s because it&#x27;s exactly what you saw in lecture 10, when we
+
+00:04:10.058 --> 00:04:11.419
+talked about data set shift.
+
+00:04:11.419 --> 00:04:19.108
+In fact, this whole entire method, as you&#x27;ll develop in problem set 4, is a special
+
+00:04:19.108 --> 00:04:22.629
+case of learning under data set shift.
+
+00:04:22.629 --> 00:04:26.129
+So here, now, is the propensity score algorithm.
+
+00:04:26.129 --> 00:04:32.405
+We take our data set, which have samples of X, T, and Y where Y, of course, tells
+
+00:04:32.405 --> 00:04:36.490
+you the potential outcome corresponding to the treatment T.
+
+00:04:36.490 --> 00:04:38.760
+We&#x27;re going to use any
+
+00:04:38.760 --> 00:04:44.571
+machine learning method in order to estimate this model that can give you a
+
+00:04:44.571 --> 00:04:47.129
+probability of treatment given X.
+
+00:04:47.129 --> 00:04:51.009
+Now, critically, we need a probability for this.
+
+00:04:51.612 --> 00:04:54.492
+First, I just wanted to comment on what we just saw.
+
+00:04:54.492 --> 00:05:00.588
+So we saw a different way to estimate the average treatment effect, which only
+
+00:05:00.588 --> 00:05:03.792
+required estimating the propensity score.
+
+00:05:03.792 --> 00:05:09.209
+In particular, we never had to use a model to predict Y in this approach for
+
+00:05:09.209 --> 00:05:14.982
+estimating the average treatment effect, and that&#x27;s a good thing and a bad thing.
+
+00:05:14.982 --> 00:05:20.184
+It&#x27;s a good thing because, if you had errors in estimating your model y, as I showed
+
+00:05:20.184 --> 00:05:25.263
+you in the very beginning of today&#x27;s lecture, that could have a very big impact on
+
+00:05:25.263 --> 00:05:28.112
+your estimate of the average treatment effect.
+
+00:05:28.112 --> 00:05:30.222
+And so that doesn&#x27;t show up here.
+
+00:05:30.222 --> 00:05:33.522
+On the other hand, this has its own disadvantages.
+
+00:05:33.522 --> 00:05:38.452
+So for example, the propensity score is going to be really, really affected by lack
+
+00:05:38.452 --> 00:05:43.441
+of overlap, because when you have lack of overlap, it means there&#x27;s some data points
+
+00:05:43.441 --> 00:05:47.302
+where the propensity score is very close to 0 or very close to 1.
+
+00:05:47.302 --> 00:05:51.552
+And that really leads to very large variance in your estimators.
+
+00:05:51.552 --> 00:05:55.351
+And a very common trick which is used to try to address that concern is known as
+
+00:05:55.351 --> 00:05:58.960
+clipping, where you simply clip the propensity scores so that they&#x27;re always
+
+00:05:58.960 --> 00:06:00.242
+bounding away from 0 and 1.
+
+00:06:00.242 --> 00:06:05.195
+But that&#x27;s really just a heuristic, and it can, of course, then lead to biased
+
+00:06:05.195 --> 00:06:07.042
+estimates of the average treatment effect.

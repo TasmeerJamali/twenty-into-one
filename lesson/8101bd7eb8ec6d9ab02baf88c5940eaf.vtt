@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.235 --> 00:00:05.188
+It turns out that, when you double-click a program on your Mac or PC or tap an icon
+
+00:00:05.188 --> 00:00:09.903
+on your phone or run ./something on your code space, the computer automatically
+
+00:00:09.903 --> 00:00:14.617
+loads the program&#x27;s machine code, the 0&#x27;s and 1&#x27;s that someone else compiled or
+
+00:00:14.617 --> 00:00:18.855
+maybe you compiled into the top of your computer&#x27;s memory, so to speak.
+
+00:00:18.855 --> 00:00:22.577
+It&#x27;s not literally the top because who knows how the thing is oriented but, just for
+
+00:00:22.577 --> 00:00:23.995
+the sake of discussion, up here.
+
+00:00:23.995 --> 00:00:26.605
+What else gets loaded into the computer&#x27;s memory?
+
+00:00:26.605 --> 00:00:31.284
+If your program has any global variables defined outside of main, by convention,
+
+00:00:31.284 --> 00:00:34.735
+they go below the machine code that was loaded into memory.
+
+00:00:34.735 --> 00:00:35.825
+What else?
+
+00:00:35.825 --> 00:00:41.307
+If you end up using malloc in your code, that memory comes from this location here,
+
+00:00:41.307 --> 00:00:43.355
+which we didn&#x27;t do until today.
+
+00:00:43.355 --> 00:00:47.600
+But, actually, it turns out that get_string has been using malloc all this time
+
+00:00:47.600 --> 00:00:51.846
+since week 1 because that&#x27;s how we&#x27;re getting an arbitrary amount of memory for
+
+00:00:51.846 --> 00:00:54.265
+everything you might type in at the keyboard.
+
+00:00:54.265 --> 00:00:56.225
+The heap, though, so to speak, grows downwards.
+
+00:00:56.225 --> 00:00:59.932
+So the more and the more and the more and the more you call malloc, the more stuff
+
+00:00:59.932 --> 00:01:02.465
+that gets filled up top to bottom in the so-called heap.
+
+00:01:02.465 --> 00:01:06.698
+But there&#x27;s one last region of memory, generally, called the stack, much like a
+
+00:01:06.698 --> 00:01:11.200
+stack of trays in the cafeteria or dining hall, that sort of works its way up as you
+
+00:01:11.200 --> 00:01:15.005
+continue putting stacks of tray and tray and tray on top of each other.
+
+00:01:15.005 --> 00:01:17.333
+The stack, so to speak, grows upward.
+
+00:01:17.333 --> 00:01:20.568
+And the way they operate is using something called the call stack.
+
+00:01:20.568 --> 00:01:22.708
+And the way the call stack works is as follows.
+
+00:01:22.708 --> 00:01:27.170
+If you call a function, basically what happens is a big chunk of memory is set aside
+
+00:01:27.170 --> 00:01:30.198
+somewhere in the system for that function to do its work.
+
+00:01:30.198 --> 00:01:34.249
+So for example, if you call a function and the first thing you do is declare a
+
+00:01:34.249 --> 00:01:38.404
+couple of variables, what&#x27;s going to happen is a stack frame or a function frame
+
+00:01:38.404 --> 00:01:42.558
+will be created, a big chunk of memory, and those variables will be given space.
+
+00:01:42.558 --> 00:01:46.914
+So if it&#x27;s three integers, you&#x27;ll get three, four-byte chunks, just like the size of
+
+00:01:46.914 --> 00:01:51.011
+an integer, as well as some space to do some calculations and whatever else the
+
+00:01:51.011 --> 00:01:52.048
+function might need.
+
+00:01:52.048 --> 00:01:54.298
+And that&#x27;s where the function will do all of its work.
+
+00:01:54.417 --> 00:01:58.460
+Now, it&#x27;s possible that more than one function&#x27;s frame might exist in
+
+00:01:58.460 --> 00:02:00.043
+memory at any given time.
+
+00:02:00.043 --> 00:02:04.323
+So for example, let&#x27;s say the function main calls another function called move.
+
+00:02:04.323 --> 00:02:08.343
+And then the function move calls another function called direction.
+
+00:02:08.343 --> 00:02:12.513
+At that point, all three of those functions have open frames.
+
+00:02:12.513 --> 00:02:16.203
+But in general, only one of those frames will ever be active.
+
+00:02:16.203 --> 00:02:20.628
+Only one of those functions is ever running at a given time, even though all three
+
+00:02:20.628 --> 00:02:25.053
+of them have space set aside and are sort of hanging out, waiting to do something.
+
+00:02:25.053 --> 00:02:28.463
+Now, the way these frames are arranged is in what&#x27;s called a stack.
+
+00:02:28.463 --> 00:02:32.555
+And the frame for the most recently called function is always the one at the top of
+
+00:02:32.555 --> 00:02:34.873
+the stack, and that is called the active frame.
+
+00:02:34.873 --> 00:02:39.226
+So again, if main called move and move called direction, you can think about this
+
+00:02:39.226 --> 00:02:43.740
+like a stack as follows, where main is at the bottom, move is above it, direction is
+
+00:02:43.740 --> 00:02:46.213
+on the top, and direction is the active frame.
+
+00:02:46.213 --> 00:02:50.201
+That is the only function that is doing anything at the moment, whereas move and
+
+00:02:50.201 --> 00:02:53.043
+main are just sort of waiting to become the active frame.
+
+00:02:53.043 --> 00:02:56.793
+They&#x27;re waiting to become the frame that is at the top of the stack.
+
+00:02:56.833 --> 00:03:01.168
+So we have the most basic form of storage, which is a stack.
+
+00:03:01.168 --> 00:03:06.268
+The limitation of a stack is that you can only free things at the top of the stack.
+
+00:03:06.268 --> 00:03:11.161
+You can&#x27;t free arbitrary things in the stack, but it&#x27;s very efficient when it works
+
+00:03:11.161 --> 00:03:13.048
+because the code is very simple.
+
+00:03:13.048 --> 00:03:18.838
+And it can be inlined, and in fact this is what the C calling procedure uses.
+
+00:03:18.838 --> 00:03:23.688
+It places local variables in the return address of the function on the stack.
+
+00:03:23.688 --> 00:03:27.557
+The heap is the more general form of storage, but it&#x27;s much
+
+00:03:27.557 --> 00:03:29.328
+more complicated to manage.
+
+00:03:29.328 --> 00:03:33.788
+And we talked about various ways to do allocation and deallocation for the heap.
+
+00:03:33.788 --> 00:03:39.633
+We have fixed-size allocation using free lists, variable-size allocation using
+
+00:03:39.633 --> 00:03:44.542
+binned free lists, and then many variants of these ideas are used in practice.

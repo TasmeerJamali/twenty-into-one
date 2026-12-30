@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.261 --> 00:00:05.857
+So whenever you start talking about parallelism, somebody is almost always going to
+
+00:00:05.857 --> 00:00:07.341
+bring up Amdahl&#x27;s Law.
+
+00:00:07.341 --> 00:00:14.059
+And Amdahl&#x27;s Law says that if 50% of your application is parallel and the other 50%
+
+00:00:14.059 --> 00:00:20.615
+is serial, then you can&#x27;t get more than a factor of 2 speedup, no matter how many
+
+00:00:20.615 --> 00:00:23.691
+processors you run the computation on.
+
+00:00:23.691 --> 00:00:26.441
+Does anyone know why this is the case?
+
+00:00:29.411 --> 00:00:30.011
+Yes?
+
+00:00:30.011 --> 00:00:34.039
+Because you need it to execute for at least 50% of the time in order to get through
+
+00:00:34.039 --> 00:00:34.961
+the serial portion.
+
+00:00:34.961 --> 00:00:35.751
+Right.
+
+00:00:35.751 --> 00:00:40.091
+So you have to spend at least 50% of the time in the serial portion.
+
+00:00:40.091 --> 00:00:44.961
+So in the best case, if I gave you an infinite number of processors, and you can
+
+00:00:44.961 --> 00:00:49.952
+reduce the parallel portion of your code to 0 running time, you still have the 50%
+
+00:00:49.952 --> 00:00:52.631
+of the serial time that you have to execute.
+
+00:00:52.631 --> 00:00:58.481
+And therefore, the best speedup you can get is a factor of 2.
+
+00:00:58.481 --> 00:01:04.473
+And in general, if a fraction alpha of an application must be run serially, then the
+
+00:01:04.473 --> 00:01:07.041
+speedup can be at most 1 over alpha.
+
+00:01:07.041 --> 00:01:12.807
+So if 1/3 of your program has to be executed sequentially, then the speedup can be,
+
+00:01:12.807 --> 00:01:13.571
+at most, 3.
+
+00:01:13.571 --> 00:01:18.551
+Because even if you reduce the parallel portion of your code to tab a running time
+
+00:01:18.551 --> 00:01:23.411
+of 0, you still have the sequential part of your code that you have to wait for.
+
+00:01:24.127 --> 00:01:25.247
+So let&#x27;s start with OpenMP.
+
+00:01:29.067 --> 00:01:34.857
+So OpenMP is a specification by an industry consortium.
+
+00:01:34.857 --> 00:01:39.872
+And there are several compilers available that support OpenMP, both
+
+00:01:39.872 --> 00:01:41.967
+open source and proprietary.
+
+00:01:41.967 --> 00:01:48.897
+So nowadays, GCC, ICC, and Clang all support OpenMP, as well as Visual Studio.
+
+00:01:48.897 --> 00:01:55.696
+And OpenMP is-- it provides linguistic extensions to C and C++, as well as Fortran,
+
+00:01:55.696 --> 00:01:58.317
+in the form of compiler pragmas.
+
+00:01:58.317 --> 00:02:05.639
+So you use these compiler pragmas in your code to specify which pieces of code
+
+00:02:05.639 --> 00:02:07.797
+should run in parallel.
+
+00:02:07.797 --> 00:02:12.957
+And OpenMP also runs on top of native threads, but the programmer
+
+00:02:12.957 --> 00:02:15.417
+isn&#x27;t exposed to these threads.
+
+00:02:15.417 --> 00:02:20.147
+OpenMP supports loop parallelism, so you can do parallel for loops.
+
+00:02:20.147 --> 00:02:24.157
+They have task parallelism as well as pipeline parallelism.
+
+00:02:25.135 --> 00:02:30.807
+So when we say cilk_spawn, it means that the named child function, the function
+
+00:02:30.807 --> 00:02:36.765
+right after the cilk_spawn keyword, can execute in parallel with the parent caller.
+
+00:02:36.765 --> 00:02:41.944
+So it says that fib of n minus 1 can execute in parallel with the
+
+00:02:41.944 --> 00:02:44.175
+fib function that called it.
+
+00:02:44.175 --> 00:02:49.487
+And then cilk_sync says that control cannot pass this point until all of this
+
+00:02:49.487 --> 00:02:51.625
+spawned children have returned.
+
+00:02:51.625 --> 00:02:59.303
+So this is going to wait for fib of n minus 1 to finish before it goes on and
+
+00:02:59.303 --> 00:03:01.995
+returns the sum of x and y.
+
+00:03:01.995 --> 00:03:06.327
+And recall that the Cilk keywords grant permission for parallel execution, but they
+
+00:03:06.327 --> 00:03:08.415
+don&#x27;t actually force parallel execution.
+
+00:03:08.415 --> 00:03:13.581
+So this code here says that we can execute fib of n minus 1 in parallel with this
+
+00:03:13.581 --> 00:03:17.471
+parent caller, but it doesn&#x27;t say that we necessarily have to
+
+00:03:17.471 --> 00:03:19.065
+execute them in parallel.
+
+00:03:19.065 --> 00:03:24.333
+And it&#x27;s up to the runtime system to decide whether these different functions will
+
+00:03:24.333 --> 00:03:25.875
+be executed in parallel.

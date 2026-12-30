@@ -1,0 +1,241 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.887
+Well, let me first ask this question.
+
+00:00:01.887 --> 00:00:13.227
+Can we look at the code and anticipate how many guesses it&#x27;s going to have to take?
+
+00:00:13.227 --> 00:00:18.442
+We&#x27;re going back to this issue of computational complexity, but here, not of the
+
+00:00:18.442 --> 00:00:20.267
+problem but of the solution.
+
+00:00:20.267 --> 00:00:23.037
+So this is algorithmic analysis.
+
+00:00:23.037 --> 00:00:30.226
+We&#x27;re analyzing the algorithm, this exhaustive enumeration algorithm, and trying to
+
+00:00:30.226 --> 00:00:33.542
+figure out how long it&#x27;s likely to take to run.
+
+00:00:33.542 --> 00:00:36.637
+That&#x27;s the great thing about algorithmic analysis.
+
+00:00:36.637 --> 00:00:42.110
+We can actually get accurate guesses as to how long a program is likely
+
+00:00:42.110 --> 00:00:43.267
+to take to run.
+
+00:00:43.267 --> 00:00:47.426
+This is an important thing because sometimes we do that and we say, oh, it&#x27;s going
+
+00:00:47.426 --> 00:00:48.187
+to take a year.
+
+00:00:48.187 --> 00:00:49.697
+I better not even try.
+
+00:00:49.697 --> 00:00:52.267
+I better find a smarter algorithm.
+
+00:00:52.267 --> 00:00:55.927
+Or we do it and say, well, it&#x27;s going to take almost no time at all.
+
+00:00:55.927 --> 00:00:59.177
+I&#x27;m not going to waste my time looking for a smarter algorithm.
+
+00:00:59.177 --> 00:01:02.657
+I&#x27;m going to live with the one I&#x27;ve got.
+
+00:01:02.657 --> 00:01:07.427
+It&#x27;s important, and again, as I said, it&#x27;s a topic we&#x27;re going to get back to.
+
+00:01:07.427 --> 00:01:12.727
+Of course, whether it&#x27;s 26, 27, or even 50 doesn&#x27;t really matter.
+
+00:01:12.727 --> 00:01:15.867
+What matters is it&#x27;s not a billion.
+
+00:01:15.867 --> 00:01:16.417
+Right?
+
+00:01:16.417 --> 00:01:19.347
+Because we don&#x27;t really care small differences.
+
+00:01:19.347 --> 00:01:24.847
+Whether it takes 25 or it takes 50 will be an imperceptible difference.
+
+00:01:24.847 --> 00:01:27.817
+It&#x27;s whether it&#x27;s a huge difference that matters.
+
+00:01:27.817 --> 00:01:34.083
+And that&#x27;s really the kind of things we&#x27;re going after is orders of magnitude.
+
+00:01:34.083 --> 00:01:39.260
+Now the reason this stuff is useful when you&#x27;re doing the analysis of algorithms is
+
+00:01:39.260 --> 00:01:44.410
+because when you&#x27;re talking about things like matrix multiplication algorithms or
+
+00:01:44.410 --> 00:01:49.432
+things like that, the actual running time depends on the machine you&#x27;re dealing
+
+00:01:49.432 --> 00:01:53.311
+with-- the machine characteristics-- details in how you count
+
+00:01:53.311 --> 00:01:54.773
+steps of the algorithm.
+
+00:01:54.773 --> 00:01:59.645
+For example, doing matrix multiplication, do you count multiply different than you
+
+00:01:59.645 --> 00:02:00.833
+count plus addition?
+
+00:02:00.833 --> 00:02:06.411
+And if you start getting caught up in all those details you lose the important fact
+
+00:02:06.411 --> 00:02:07.553
+of the algorithm.
+
+00:02:07.553 --> 00:02:13.456
+For example, matrix multiplication-- the elementary algorithm takes order
+
+00:02:13.456 --> 00:02:14.993
+O of n cubed steps.
+
+00:02:14.993 --> 00:02:16.603
+And that&#x27;s the important fact.
+
+00:02:16.603 --> 00:02:22.023
+And it tells you that if you double the size of the matrix the running time will
+
+00:02:22.023 --> 00:02:26.563
+increase by at most a factor of eight in the limit as n gets large.
+
+00:02:26.563 --> 00:02:36.123
+And so you might write things like the time to multiply n by n matrices.
+
+00:02:40.483 --> 00:02:47.063
+You might call that t of n, and then state that is O of n cubed.
+
+00:02:47.063 --> 00:02:47.563
+All right.
+
+00:02:47.563 --> 00:02:52.188
+And you don&#x27;t have to worry about what computer it&#x27;s running on, exactly how you&#x27;re
+
+00:02:52.188 --> 00:02:55.253
+counting the details of what a step is or what time is.
+
+00:02:55.253 --> 00:03:01.254
+The important thing is that it&#x27;s growing at most as a cubic of the
+
+00:03:01.254 --> 00:03:03.125
+size of the matrices.
+
+00:03:03.125 --> 00:03:06.922
+I said one of the things I&#x27;d like to start to recognize is, what are the
+
+00:03:06.922 --> 00:03:09.934
+characteristics of a choice in algorithm that leads to
+
+00:03:09.934 --> 00:03:11.607
+a particular complexity class.
+
+00:03:11.607 --> 00:03:13.317
+And you now have some of them.
+
+00:03:13.317 --> 00:03:16.857
+If the code doesn&#x27;t depend on the size of the problem, that&#x27;s constant.
+
+00:03:16.857 --> 00:03:20.687
+And in fact, we&#x27;ve been using that as we look at pieces of the code.
+
+00:03:20.687 --> 00:03:25.365
+If we can reduce the problem-- I said, in this case-- by half each time, by some
+
+00:03:25.365 --> 00:03:30.159
+constant factor, from n, to n/2, to n/4, to n/8, that tends to be characteristic--
+
+00:03:30.159 --> 00:03:34.427
+unless there&#x27;s a hidden cost somewhere else-- of a logarithmic algorithm.
+
+00:03:34.427 --> 00:03:36.587
+These are really nice.
+
+00:03:36.587 --> 00:03:41.540
+Simple things that reduce the size of the problem by 1 at each step-- an iterative
+
+00:03:41.540 --> 00:03:46.553
+call that goes from n, to n minus 1, and then to n minus 2, and then to n minus 3--
+
+00:03:46.553 --> 00:03:48.727
+characteristic of linear algorithms.
+
+00:03:48.727 --> 00:03:52.057
+Log-linear we&#x27;re going to see next time.
+
+00:03:52.057 --> 00:03:57.156
+Polynomial-- typically quadratic n squared when we have nested
+
+00:03:57.156 --> 00:03:59.787
+loops or nested recursive calls.
+
+00:03:59.787 --> 00:04:01.087
+I&#x27;m looping over something.
+
+00:04:01.087 --> 00:04:05.711
+Inside of there, I&#x27;m looping over something else on a size that depends on the size
+
+00:04:05.711 --> 00:04:06.547
+of the problem.
+
+00:04:06.547 --> 00:04:08.047
+And then, we just saw this last one.
+
+00:04:08.047 --> 00:04:13.407
+Multiple recursive calls at each level tends to be characteristic of exponential.
+
+00:04:13.407 --> 00:04:19.304
+And as I said, we&#x27;d like to be as high up in this list as we can, because those are
+
+00:04:19.304 --> 00:04:20.000
+really nice algorithms to have.
+
+00:04:20.000 --> 00:04:24.777
+Algorithms is an interesting area, because it&#x27;s very creative to come
+
+00:04:24.777 --> 00:04:26.447
+up with new algorithms.
+
+00:04:26.447 --> 00:04:29.477
+There&#x27;s often many ways to solve the same problem.
+
+00:04:29.477 --> 00:04:34.837
+But unlike art say, in algorithms there&#x27;s a quantifiable measures for
+
+00:04:34.837 --> 00:04:36.157
+how good you did.
+
+00:04:36.157 --> 00:04:38.487
+What is the running time of the thing you ended up with?
+
+00:04:38.487 --> 00:04:40.217
+How much space does it use?
+
+00:04:40.217 --> 00:04:42.127
+It is efficient?
+
+00:04:42.127 --> 00:04:47.017
+So it&#x27;s nice in that it&#x27;s easy to evaluate whether you kind of succeeded.
+
+00:04:47.017 --> 00:04:48.617
+Did you get the n log n algorithm?
+
+00:04:48.617 --> 00:04:50.667
+Did you get the fastest that&#x27;s possible?

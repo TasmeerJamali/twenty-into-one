@@ -1,0 +1,424 @@
+WEBVTT
+
+00:00:00.141 --> 00:00:03.953
+So there are a number of different probabilistic models that we can generate, but
+
+00:00:03.953 --> 00:00:06.870
+the first of the models we&#x27;re going to talk about are what are
+
+00:00:06.870 --> 00:00:08.141
+known as Bayesian networks.
+
+00:00:08.141 --> 00:00:12.289
+And a Bayesian network is just going to be some network of random variables,
+
+00:00:12.289 --> 00:00:15.509
+connected random variables, that are going to represent the
+
+00:00:15.509 --> 00:00:17.801
+dependence between these random variables.
+
+00:00:17.801 --> 00:00:21.785
+And odds are most random variables in this world are not independent from each
+
+00:00:21.785 --> 00:00:25.411
+other, that there&#x27;s some relationship between things that are happening
+
+00:00:25.411 --> 00:00:26.381
+that we care about.
+
+00:00:26.381 --> 00:00:30.587
+If it is raining today, that might increase the likelihood that my flight or my
+
+00:00:30.587 --> 00:00:32.291
+train gets delayed, for example.
+
+00:00:32.291 --> 00:00:37.167
+There is some dependence between these random variables, and a Bayesian network is
+
+00:00:37.167 --> 00:00:39.583
+going to be able to capture those dependencies.
+
+00:00:39.583 --> 00:00:42.005
+Well, a Bayesian network is going to be a directed graph.
+
+00:00:42.005 --> 00:00:43.945
+And again, we&#x27;ve seen directed graphs before.
+
+00:00:43.945 --> 00:00:49.034
+They are individual nodes with arrows or edges that connect one node to another
+
+00:00:49.034 --> 00:00:51.675
+node, pointing in a particular direction.
+
+00:00:51.675 --> 00:00:56.305
+And so this directed graph is going to have nodes, as well, where each node in this
+
+00:00:56.305 --> 00:01:00.880
+directed graph is going to represent a random variable, something like the weather
+
+00:01:00.880 --> 00:01:04.115
+or something like whether my train was on time or delayed.
+
+00:01:04.115 --> 00:01:09.393
+And we&#x27;re going to have an arrow from a node x to a node y to mean that x is a
+
+00:01:09.393 --> 00:01:10.205
+parent of y.
+
+00:01:10.205 --> 00:01:11.335
+So that&#x27;ll be our notation.
+
+00:01:11.335 --> 00:01:15.715
+If there&#x27;s an arrow from x to y, x is going to be considered a parent of y.
+
+00:01:15.715 --> 00:01:20.693
+And the reason that&#x27;s important is because each of these nodes is going to have a
+
+00:01:20.693 --> 00:01:25.486
+probability distribution that we&#x27;re going to store along with it, which is the
+
+00:01:25.486 --> 00:01:29.295
+distribution of x given some evidence, given the parents of x.
+
+00:01:29.295 --> 00:01:33.531
+So the way to more intuitively think about this is the parents are going to be
+
+00:01:33.531 --> 00:01:37.363
+thought of as sort of causes for some effect that we&#x27;re going to observe.
+
+00:01:37.375 --> 00:01:41.251
+Let&#x27;s imagine, for a moment, that I have an appointment out of town and I need to
+
+00:01:41.251 --> 00:01:43.678
+take a train in order to get to that appointment.
+
+00:01:43.678 --> 00:01:45.428
+So what are the things I might care about?
+
+00:01:45.428 --> 00:01:47.788
+Well, I care about getting to my appointment on time.
+
+00:01:47.788 --> 00:01:50.784
+Either I make it to my appointment and I&#x27;m able to attend it or
+
+00:01:50.784 --> 00:01:51.878
+I miss the appointment.
+
+00:01:51.878 --> 00:01:56.920
+And you might imagine that that&#x27;s influenced by the train, that the train is either
+
+00:01:56.920 --> 00:01:59.168
+on time or it&#x27;s delayed, for example.
+
+00:01:59.168 --> 00:02:01.538
+But that train itself is also influenced.
+
+00:02:01.538 --> 00:02:05.198
+Whether the train is on time or not depends maybe on the rain.
+
+00:02:05.198 --> 00:02:05.988
+Is there no rain?
+
+00:02:05.988 --> 00:02:06.698
+Is it light rain?
+
+00:02:06.698 --> 00:02:07.908
+Is there heavy rain?
+
+00:02:07.908 --> 00:02:10.238
+And it might also be influenced by other variables, too.
+
+00:02:10.238 --> 00:02:13.932
+It might be influenced, as well, by whether or not there&#x27;s maintenance on the train
+
+00:02:13.932 --> 00:02:14.778
+track, for example.
+
+00:02:14.778 --> 00:02:19.414
+If there is maintenance on the train track, that probably increases the likelihood
+
+00:02:19.414 --> 00:02:20.828
+that my train is delayed.
+
+00:02:20.828 --> 00:02:25.090
+And so we can represent all of these ideas using a Bayesian network that looks a
+
+00:02:25.090 --> 00:02:26.528
+little something like this.
+
+00:02:26.528 --> 00:02:30.796
+Here I have four nodes representing four random variables that I would
+
+00:02:30.796 --> 00:02:32.138
+like to keep track of.
+
+00:02:32.138 --> 00:02:37.032
+I have one random variable called Rain that can take on three possible values in its
+
+00:02:37.032 --> 00:02:41.518
+domain, either none or light or heavy for no rain, light rain, or heavy rain.
+
+00:02:41.518 --> 00:02:45.130
+I have a variable called Maintenance for whether or not there is maintenance on the
+
+00:02:45.130 --> 00:02:48.223
+train track, which it has two possible values, just either yes or no.
+
+00:02:48.223 --> 00:02:48.699
+Either there
+
+00:02:48.699 --> 00:02:51.528
+is maintenance or there is no maintenance happening on the track.
+
+00:02:51.528 --> 00:02:55.026
+Then I have a random variable for the train indicating whether or not the train was
+
+00:02:55.026 --> 00:02:55.658
+on time or not.
+
+00:02:55.658 --> 00:02:59.018
+That random variable has two possible values in its domain.
+
+00:02:59.018 --> 00:03:02.898
+The train is either on time or the train is delayed.
+
+00:03:02.898 --> 00:03:06.638
+And then, finally, I have a random variable for whether I make it to my appointment.
+
+00:03:06.638 --> 00:03:11.559
+For my appointment down here, I have a random variable called Appointment that
+
+00:03:11.559 --> 00:03:14.588
+itself has two possible values, attend and miss.
+
+00:03:14.588 --> 00:03:16.088
+And so here are the possible values.
+
+00:03:16.088 --> 00:03:20.704
+Here are my four nodes, each of which represents a random variable, each of which
+
+00:03:20.704 --> 00:03:23.542
+has a domain of possible values that it can take on.
+
+00:03:23.895 --> 00:03:25.835
+And now let&#x27;s consider the next variable.
+
+00:03:25.835 --> 00:03:30.220
+Here we have a node inside of our Bayesian network called Train that has two
+
+00:03:30.220 --> 00:03:32.355
+possible values, on time and delayed.
+
+00:03:32.355 --> 00:03:36.888
+And this node is going to be dependent upon the two nodes that are pointing towards
+
+00:03:36.888 --> 00:03:41.475
+it, that whether or not the train is on time or delayed it depends on whether or not
+
+00:03:41.475 --> 00:03:45.845
+there is track maintenance, and it depends on whether or not there is rain, that
+
+00:03:45.845 --> 00:03:49.395
+heavier rain probably means more likely that my train is delayed.
+
+00:03:49.395 --> 00:03:54.597
+And if there is track maintenance, that also probably means it&#x27;s more likely that my
+
+00:03:54.597 --> 00:03:56.145
+train is delayed as well.
+
+00:03:56.145 --> 00:04:00.458
+And so you could construct a larger probability distribution, a conditional
+
+00:04:00.458 --> 00:04:05.232
+probability distribution, that instead of conditioning on just one variable, as was
+
+00:04:05.232 --> 00:04:09.776
+the case here, is now conditioning on two variables, conditioning both on rain,
+
+00:04:09.776 --> 00:04:13.055
+represented by R, and on maintenance, represented by yes.
+
+00:04:13.055 --> 00:04:17.405
+Again, each of these rows has two values that sum up to the number one, one for
+
+00:04:17.405 --> 00:04:21.095
+whether the train is on time, one for whether the train is delayed.
+
+00:04:21.095 --> 00:04:26.089
+And here I can say something like, all right, if I know there was light rain and
+
+00:04:26.089 --> 00:04:31.082
+track maintenance-- well, OK, that would be R is light and M is yes-- well, then
+
+00:04:31.082 --> 00:04:36.263
+there is a probability of 0.6 that my train is on time and a probability of 0.4 the
+
+00:04:36.263 --> 00:04:37.325
+train is delayed.
+
+00:04:37.325 --> 00:04:41.235
+And you can imagine gathering this data just by looking at real-world data, looking
+
+00:04:41.235 --> 00:04:44.909
+at data about, all right, if I knew that it was light rain and there was track
+
+00:04:44.909 --> 00:04:48.725
+maintenance, how often was a train delayed or not delayed, and you could begin to
+
+00:04:48.725 --> 00:04:49.715
+construct this thing.
+
+00:04:50.208 --> 00:04:54.394
+So now that we&#x27;ve been able to describe the structure of this Bayesian network and
+
+00:04:54.394 --> 00:04:58.586
+the relationships between each of these nodes, by associating each of the node in
+
+00:04:58.586 --> 00:05:02.520
+the network with a probability distribution, whether that&#x27;s an unconditional
+
+00:05:02.520 --> 00:05:06.505
+probability distribution in the case of this root node here, like Rain, and a
+
+00:05:06.505 --> 00:05:10.697
+conditional probability distribution, in the case of all of the other nodes whose
+
+00:05:10.697 --> 00:05:14.837
+probabilities are dependent upon the values of their parents, we can begin to do
+
+00:05:14.837 --> 00:05:18.770
+some computation and calculation using the information inside of that table.
+
+00:05:18.770 --> 00:05:22.751
+So let&#x27;s imagine, for example, that I just wanted to compute something simple, like
+
+00:05:22.751 --> 00:05:24.190
+the probability of light rain.
+
+00:05:24.190 --> 00:05:26.410
+How would I get the probability of light rain?
+
+00:05:26.410 --> 00:05:29.650
+Well, light rain-- rain here is a root node.
+
+00:05:29.650 --> 00:05:33.599
+And so if I wanted to calculate that probability, I could just look at the
+
+00:05:33.599 --> 00:05:38.080
+probability distribution for rain and extract from it the probability of light rain.
+
+00:05:38.080 --> 00:05:41.500
+It&#x27;s just a single value that I already have access to.
+
+00:05:41.500 --> 00:05:46.615
+But we could also imagine wanting to compute more complex joint probabilities, like
+
+00:05:46.615 --> 00:05:50.990
+the probability that there is light rain and also no track maintenance.
+
+00:05:50.990 --> 00:05:56.570
+This is a joint probability of two values, light rain and no track maintenance.
+
+00:05:56.570 --> 00:06:00.730
+And the way I might do that is first by starting by saying, all right, well, let me
+
+00:06:00.730 --> 00:06:04.238
+get the probability of light rain, but now I also want the probability
+
+00:06:04.238 --> 00:06:05.440
+of no track maintenance.
+
+00:06:05.440 --> 00:06:09.910
+But, of course, this node is dependent upon the value of rain.
+
+00:06:09.910 --> 00:06:14.398
+So what I really want is the probability of no track maintenance given that I know
+
+00:06:14.398 --> 00:06:15.820
+that there was light rain.
+
+00:06:15.820 --> 00:06:20.519
+And so the expression for calculating this idea that the probability of light rain
+
+00:06:20.519 --> 00:06:24.932
+and no track maintenance is really just the probability of light rain and the
+
+00:06:24.932 --> 00:06:29.688
+probability that there is no track maintenance given that I know that there already
+
+00:06:29.688 --> 00:06:30.490
+is light rain.
+
+00:06:30.490 --> 00:06:35.268
+So I take the unconditional probability of light rain, multiply it by the
+
+00:06:35.268 --> 00:06:39.521
+conditional probability of no track maintenance given that I know
+
+00:06:39.521 --> 00:06:40.830
+there is light rain.
+
+00:06:40.830 --> 00:06:44.878
+And you can continue to do this again and again for every variable that you want to
+
+00:06:44.878 --> 00:06:47.950
+add into this joint probability that I might want to calculate.
+
+00:06:48.292 --> 00:06:51.965
+So the formula for how you do this and a process known as inference by enumeration
+
+00:06:51.965 --> 00:06:54.962
+looks a little bit complicated, but ultimately it looks like this.
+
+00:06:54.962 --> 00:06:58.742
+And let&#x27;s now try to distill what it is that all of these symbols actually mean.
+
+00:06:58.742 --> 00:06:59.732
+Let&#x27;s start here.
+
+00:06:59.732 --> 00:07:05.472
+What I care about knowing is the probability of x, my query variable, given some
+
+00:07:05.472 --> 00:07:06.692
+sort of evidence.
+
+00:07:06.692 --> 00:07:08.732
+What do I know about conditional probabilities?
+
+00:07:08.732 --> 00:07:13.352
+Well, a conditional probability is proportional to the joint probability.
+
+00:07:13.352 --> 00:07:18.178
+So we had some alpha, some normalizing constant, multiplied by this joint
+
+00:07:18.178 --> 00:07:20.162
+probability of x and evidence.
+
+00:07:20.162 --> 00:07:21.732
+And how do I calculate that?
+
+00:07:21.732 --> 00:07:25.742
+Well, to do that, I&#x27;m going to marginalize over all of the hidden variables.
+
+00:07:25.742 --> 00:07:29.975
+All the variables that I don&#x27;t directly observe the values for, I&#x27;m basically going
+
+00:07:29.975 --> 00:07:33.546
+to iterate over all of the possibilities that it could happen and just
+
+00:07:33.546 --> 00:07:34.362
+sum them all up.
+
+00:07:34.362 --> 00:07:39.020
+And so I can translate this into a sum over all y, which ranges over all the
+
+00:07:39.020 --> 00:07:44.170
+possible hidden variables and the values that they could take on, and adds up all of
+
+00:07:44.170 --> 00:07:46.622
+those possible individual probabilities.
+
+00:07:46.622 --> 00:07:50.512
+And that is going to allow me to do this process of inference by enumeration.

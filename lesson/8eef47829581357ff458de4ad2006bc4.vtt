@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.050 --> 00:00:05.046
+So it&#x27;s possible that sometimes you write code where you might want to exit out of
+
+00:00:05.046 --> 00:00:05.960
+the loop early.
+
+00:00:05.960 --> 00:00:09.560
+You don&#x27;t want to go through all of the sequences of your numbers.
+
+00:00:09.560 --> 00:00:13.930
+Maybe there&#x27;s a condition inside there where you just want to exit the loop early.
+
+00:00:13.930 --> 00:00:17.432
+Inside the while loop, maybe you want to exit the loop before
+
+00:00:17.432 --> 00:00:19.040
+the condition becomes false.
+
+00:00:19.040 --> 00:00:21.500
+So that&#x27;s where the break statement comes in.
+
+00:00:21.500 --> 00:00:24.540
+So the break works like this.
+
+00:00:24.540 --> 00:00:32.004
+It&#x27;s going to-- as soon as Python sees this break statement, it&#x27;s going to say, OK,
+
+00:00:32.004 --> 00:00:36.680
+I&#x27;m going to look at whatever loop I&#x27;m currently in.
+
+00:00:36.680 --> 00:00:42.290
+I&#x27;m not evaluating any expression after it that comes within my loop.
+
+00:00:42.290 --> 00:00:44.700
+And I&#x27;m going to immediately exit the loop.
+
+00:00:44.700 --> 00:00:50.377
+So I&#x27;m going inside this while, this while, I&#x27;m evaluating this one expression, and
+
+00:00:50.377 --> 00:00:51.950
+I suddenly see a break.
+
+00:00:51.950 --> 00:00:56.480
+Expression b does not get evaluated.
+
+00:00:56.480 --> 00:01:01.670
+And break is going to immediately exit out of the innermost loop that it&#x27;s in.
+
+00:01:01.670 --> 00:01:07.625
+So this while loop that has condition 2, that&#x27;s the innermost loop that
+
+00:01:07.625 --> 00:01:09.470
+the break is found in.
+
+00:01:09.470 --> 00:01:13.190
+So we&#x27;re going to exit out of this inner most loop here.
+
+00:01:13.190 --> 00:01:15.590
+And we&#x27;re evaluating expression c.
+
+00:01:15.590 --> 00:01:21.999
+And notice, we&#x27;re evaluating expression c, because it&#x27;s-- expression c is part of
+
+00:01:21.999 --> 00:01:23.660
+the outer while loop.
+
+00:01:23.660 --> 00:01:26.990
+It&#x27;s at the same level as this one.
+
+00:01:26.990 --> 00:01:30.750
+And these ones are part of the inner while loop.
+
+00:01:30.750 --> 00:01:36.264
+It turns out, in Python especially, it&#x27;s actually pretty common to deliberately
+
+00:01:36.264 --> 00:01:41.555
+induce infinite loops if only because Python does not have do-while loops.
+
+00:01:41.555 --> 00:01:45.552
+Recall that do-while loops and C were super useful because they guarantee that you
+
+00:01:45.552 --> 00:01:47.745
+do something while a condition is still true.
+
+00:01:47.745 --> 00:01:52.405
+And that allowed us to get user input at least once and maybe again and again and
+
+00:01:52.405 --> 00:01:53.325
+again and again.
+
+00:01:53.325 --> 00:01:55.085
+Python does not have a do-while.
+
+00:01:55.085 --> 00:01:59.377
+But you can implement the idea of it by just saying start an infinite loop that I&#x27;m
+
+00:01:59.377 --> 00:02:01.755
+going to plan to break out of when I am ready.
+
+00:02:01.755 --> 00:02:07.147
+And I can do something like this-- n equals get_int, prompting the user for height
+
+00:02:07.147 --> 00:02:08.265
+here as a prompt.
+
+00:02:08.265 --> 00:02:14.269
+Then, if n is what I want it to be, a value greater than 0 as in problem set 1, go
+
+00:02:14.269 --> 00:02:16.685
+ahead and break out of this loop.
+
+00:02:16.685 --> 00:02:20.674
+So even though I don&#x27;t have a do-while, I can certainly deliberately get myself into
+
+00:02:20.674 --> 00:02:24.045
+an infinite loop and break out of it when I&#x27;m logically ready to do so.
+
+00:02:24.543 --> 00:02:27.783
+So what happens is, that else is in line with a for.
+
+00:02:27.783 --> 00:02:34.763
+And if the for loop runs to completion, then it does get executed.
+
+00:02:34.763 --> 00:02:39.213
+If there&#x27;s a break somewhere inside the for, then it doesn&#x27;t get executed.
+
+00:02:42.043 --> 00:02:46.413
+So the idea behind that is, usually use this for finding stuff.
+
+00:02:46.413 --> 00:02:51.423
+So you iterate over a list, and when you find something, break out of the loop.
+
+00:02:51.423 --> 00:02:53.293
+You did something, you break out of the loop.
+
+00:02:53.293 --> 00:02:57.073
+If you didn&#x27;t find it, you can put an else and then say what code happens.
+
+00:02:57.073 --> 00:03:03.323
+And you don&#x27;t have to write code on your own to check if you broke out of the loop.
+
+00:03:03.323 --> 00:03:08.473
+So if break executes, then it&#x27;s going to take us out of the loop.
+
+00:03:08.473 --> 00:03:09.833
+It&#x27;s going to ignore the else.

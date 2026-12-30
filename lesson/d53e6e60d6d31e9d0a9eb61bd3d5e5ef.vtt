@@ -1,0 +1,175 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.428
+Today, we&#x27;re going to turn to the world of learning in particular the idea of
+
+00:00:03.428 --> 00:00:07.333
+machine learning which generally refers to the idea where we are not going to give
+
+00:00:07.333 --> 00:00:11.144
+the computer explicit instructions for how to perform a task, but rather, we are
+
+00:00:11.144 --> 00:00:14.954
+going to give the computer access to information in the form of data or patterns
+
+00:00:14.954 --> 00:00:18.908
+that it can learn from, and let the computer try and figure out what those patterns
+
+00:00:18.908 --> 00:00:22.480
+are-- try and understand that data to be able to perform a task on its own.
+
+00:00:22.480 --> 00:00:25.411
+Now machine learning comes in a number of different forms and it&#x27;s
+
+00:00:25.411 --> 00:00:26.210
+a very wide field.
+
+00:00:26.210 --> 00:00:30.336
+So today, we&#x27;ll explore some of the foundational algorithms and ideas that are
+
+00:00:30.336 --> 00:00:33.510
+behind a lot of the different areas within machine learning.
+
+00:00:33.510 --> 00:00:36.846
+And one of the most popular is the idea of supervised machine
+
+00:00:36.846 --> 00:00:38.870
+learning or just supervised learning.
+
+00:00:38.870 --> 00:00:41.570
+And supervised learning is a particular type of task.
+
+00:00:41.570 --> 00:00:46.778
+It refers to the task where we give the computer access to a data set, where that
+
+00:00:46.778 --> 00:00:49.350
+data set consists of input-output pairs.
+
+00:00:49.350 --> 00:00:54.144
+And what we would like the computer to do is we would like our AI to be able to
+
+00:00:54.144 --> 00:00:57.360
+figure out some function that maps inputs to outputs.
+
+00:00:57.360 --> 00:01:00.859
+So we have a whole bunch of data that generally consists of some kind of input--
+
+00:01:00.859 --> 00:01:03.920
+some evidence, some information that the computer will have access to.
+
+00:01:03.920 --> 00:01:08.563
+And we would like the computer, based on that input information, to predict what
+
+00:01:08.563 --> 00:01:10.130
+some output is going to be.
+
+00:01:10.130 --> 00:01:14.191
+And we&#x27;ll give it some data so that the computer can train its model on to begin to
+
+00:01:14.191 --> 00:01:18.251
+understand how it is that this information works, and how it is that the inputs and
+
+00:01:18.251 --> 00:01:19.670
+outputs relate to each other.
+
+00:01:19.670 --> 00:01:23.939
+But ultimately, we hope that our computer will be able to figure out some function
+
+00:01:23.939 --> 00:01:26.750
+that given those inputs, is able to get those outputs.
+
+00:01:27.000 --> 00:01:28.656
+So what might that data look like?
+
+00:01:28.656 --> 00:01:31.076
+Well, we could structure that data in a table like this.
+
+00:01:31.076 --> 00:01:34.903
+This might be what our table looks like, where are for any particular day going
+
+00:01:34.903 --> 00:01:38.876
+back, we have information about like that day&#x27;s humidity, that day&#x27;s air pressure.
+
+00:01:38.876 --> 00:01:42.912
+And then importantly, we have a label-- something where the human has said that on
+
+00:01:42.912 --> 00:01:45.766
+this particular day, it was raining or it was not raining.
+
+00:01:45.766 --> 00:01:48.416
+So you could fill in this table with a whole bunch of data.
+
+00:01:48.416 --> 00:01:52.348
+And what makes this what we would call a supervised learning exercise is that a
+
+00:01:52.348 --> 00:01:55.136
+human has gone in and labeled each of these data points.
+
+00:01:55.136 --> 00:01:59.130
+Said that on this day, when these were the values for the humidity and pressure,
+
+00:01:59.130 --> 00:02:02.026
+that day was a rainy day and this day was a not rainy day.
+
+00:02:02.026 --> 00:02:06.061
+And what we would like the computer to be able to do then is to be able to figure
+
+00:02:06.061 --> 00:02:09.946
+out, given these inputs, given the humidity and the pressure, can the computer
+
+00:02:09.946 --> 00:02:12.636
+predict what label should be associated with that day.
+
+00:02:12.636 --> 00:02:17.201
+Does that day look more like it&#x27;s going to be a day that rains or does it look more
+
+00:02:17.201 --> 00:02:19.250
+like a day when it&#x27;s not going to rain.
+
+00:02:19.250 --> 00:02:23.456
+The third major category of machine learning that we&#x27;ll just touch on briefly is
+
+00:02:23.456 --> 00:02:25.107
+known as unsupervised learning.
+
+00:02:25.107 --> 00:02:28.611
+And unsupervised learning happens when we have data without
+
+00:02:28.611 --> 00:02:30.987
+any additional feedback, without labels.
+
+00:02:30.987 --> 00:02:34.467
+That in the supervised learning case, all of our data had labels.
+
+00:02:34.467 --> 00:02:38.217
+We labeled a data point with whether that was a rainy day or not rainy day.
+
+00:02:38.217 --> 00:02:41.247
+And using those labels, we were able to infer what the pattern was.
+
+00:02:41.247 --> 00:02:45.864
+Where we labeled data as a counterfeit banknote or not a counterfeit, and using
+
+00:02:45.864 --> 00:02:50.774
+those labels, we were able to draw inferences and patterns to figure out what does a
+
+00:02:50.774 --> 00:02:52.527
+banknote look like versus not.
+
+00:02:52.527 --> 00:02:57.281
+In unsupervised learning, we don&#x27;t have any access to any of those labels, but we
+
+00:02:57.281 --> 00:03:00.157
+still would like to learn some of those patterns.
+
+00:03:00.157 --> 00:03:04.510
+And one of the tasks that you might want to perform in unsupervised learning is
+
+00:03:04.510 --> 00:03:08.973
+something like clustering, where clustering is just the task of given some set of
+
+00:03:08.973 --> 00:03:12.720
+objects organized into distinct clusters, groups of objects that are
+
+00:03:12.720 --> 00:03:13.987
+similar to one another.

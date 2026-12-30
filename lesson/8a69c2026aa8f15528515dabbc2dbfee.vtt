@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.996
+We&#x27;ve seen that + is used a little differently in the context of strings because it
+
+00:00:03.996 --> 00:00:08.165
+concatenates, that is, it joins the two strings, and that seems to Indeed be what&#x27;s
+
+00:00:08.165 --> 00:00:10.777
+happening here, even though the user typed a number.
+
+00:00:10.777 --> 00:00:15.177
+But the interesting thing here is that, when you get user input, because they&#x27;re
+
+00:00:15.177 --> 00:00:19.687
+using a keyboard on their Mac or PC or their phone, it is always going to be text.
+
+00:00:19.687 --> 00:00:24.698
+It might look like a number, but by default, it&#x27;s coming from the keyboard as a
+
+00:00:24.698 --> 00:00:26.347
+string-- that is, as text.
+
+00:00:26.347 --> 00:00:31.370
+And so, how do we go about resolving this if ultimately we don&#x27;t want to treat those
+
+00:00:31.370 --> 00:00:34.897
+inputs as strings, we want to treat them as actual numbers?
+
+00:00:34.897 --> 00:00:39.545
+Well we need another function and it turns out in Python that you can convert
+
+00:00:39.545 --> 00:00:44.494
+sometimes from one type of data to another type of data, for instance, from string
+
+00:00:44.494 --> 00:00:46.667
+to INT by doing something like this.
+
+00:00:46.667 --> 00:00:53.382
+Let me go back into my code and let me change x before adding it to y to be whatever
+
+00:00:53.382 --> 00:00:58.817
+the integer version of x is, + whatever the integer version of y is.
+
+00:00:58.817 --> 00:01:04.152
+So it turns out that INT is not only a type of data in Python, it&#x27;s also a function,
+
+00:01:04.152 --> 00:01:09.232
+and it&#x27;s a function that if you pass in an input, like a string, so long as that
+
+00:01:09.232 --> 00:01:14.503
+string looks like a number like 1 or like 2, it will convert it to an actual number
+
+00:01:14.503 --> 00:01:17.297
+that you can perform mathematics on instead.
+
+00:01:17.504 --> 00:01:20.820
+If you want to find the type of an object, you can use this
+
+00:01:20.820 --> 00:01:22.394
+special command called type.
+
+00:01:22.394 --> 00:01:27.704
+And then in the parentheses, you put down what you want to find the type of.
+
+00:01:27.704 --> 00:01:31.197
+You can write into the shell &quot;type of 5,&quot; and the shell will tell
+
+00:01:31.197 --> 00:01:32.434
+you, that&#x27;s an integer.
+
+00:01:35.854 --> 00:01:39.775
+If you happen to want to convert between two different types, Python
+
+00:01:39.775 --> 00:01:41.044
+allows you to do that.
+
+00:01:41.044 --> 00:01:46.361
+And to do that, you put the type that you want to convert to right before the object
+
+00:01:46.361 --> 00:01:48.134
+that you want to convert to.
+
+00:01:48.134 --> 00:01:55.564
+So float(3) will convert the integer 3 to the float 3.0.
+
+00:01:55.564 --> 00:01:59.734
+And similarly, you can convert any float into an integer.
+
+00:01:59.734 --> 00:02:03.034
+And converting to an integer just truncates.
+
+00:02:03.034 --> 00:02:07.834
+It just takes away the decimal and whatever&#x27;s after it-- it does not round-- and
+
+00:02:07.834 --> 00:02:09.514
+keeps just the integer part.
+
+00:02:09.981 --> 00:02:14.971
+I&#x27;ll type python of distances.py, and I&#x27;ll type in Pioneer 10.
+
+00:02:14.971 --> 00:02:18.901
+And so here is our value error.
+
+00:02:18.901 --> 00:02:23.391
+We could not convert this string, 80 au, to a float.
+
+00:02:23.391 --> 00:02:26.251
+Python says, how can a and u be a number?
+
+00:02:26.251 --> 00:02:28.201
+I don&#x27;t quite know how to convert those.
+
+00:02:28.201 --> 00:02:31.911
+So it raises, in this case, a value error.

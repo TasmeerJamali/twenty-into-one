@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00:00.004 --> 00:00:03.324
+So suppose these are classes.
+
+00:00:03.324 --> 00:00:07.064
+So let&#x27;s get back to this oriented thing and suppose these are classes.
+
+00:00:07.064 --> 00:00:10.344
+And the edges show prerequisites.
+
+00:00:10.344 --> 00:00:13.061
+So A is a prerequisite of B.
+
+00:00:13.061 --> 00:00:16.554
+Like say A is 601 and B is 6006.
+
+00:00:16.554 --> 00:00:19.284
+And you have to take 601 before you take 6006.
+
+00:00:19.284 --> 00:00:23.364
+Otherwise you will cry during programming assignments.
+
+00:00:23.364 --> 00:00:28.704
+So what we want to do is these are all the classes you need to graduate.
+
+00:00:28.704 --> 00:00:32.532
+We need to come up with an order in which you can take them so that when you take a
+
+00:00:32.532 --> 00:00:34.284
+class, you took all the prerequisites.
+
+00:00:34.284 --> 00:00:36.625
+So you don&#x27;t cry while you&#x27;re taking that class.
+
+00:00:37.451 --> 00:00:53.161
+Say this is an acyclic graph. but It does not have at all a tree structure.
+
+00:00:53.161 --> 00:01:00.631
+So actually, the type of graph the we have here is called a directed acyclic graph.
+
+00:01:00.631 --> 00:01:04.731
+As you can see, there are no cycles because I only go forward, essentially.
+
+00:01:04.731 --> 00:01:10.131
+I can never go backward in this particular way that I depicted the graph.
+
+00:01:10.131 --> 00:01:15.691
+So this is an example for directed acyclic graph.
+
+00:01:15.691 --> 00:01:19.301
+But it doesn&#x27;t look like a tree at all.
+
+00:01:19.301 --> 00:01:26.067
+So it&#x27;s worth to define it separately, and we will use this on Thursday when we&#x27;ll
+
+00:01:26.067 --> 00:01:28.461
+talk about partial orderings.
+
+00:01:28.461 --> 00:01:34.411
+And it turns out that, as you can see here-- well, at that case, a directed acyclic
+
+00:01:34.411 --> 00:01:39.932
+graph has really nice properties, and one of them is that you can order these
+
+00:01:39.932 --> 00:01:45.811
+vertices in such a way that you go from, say, left to right in a directed fashion.
+
+00:01:45.811 --> 00:01:47.691
+And that will lead to partial ordering.
+
+00:01:47.691 --> 00:01:52.641
+So that&#x27;s something that we will talk about as well.
+
+00:01:52.641 --> 00:01:54.961
+So what&#x27;s the definition?
+
+00:01:54.961 --> 00:02:17.011
+A directed graph is called a directed acyclic graph, and we appreciate this by DAG.
+
+00:02:17.011 --> 00:02:18.451
+We call them DAGs.
+
+00:02:18.451 --> 00:02:21.011
+They&#x27;re used everywhere, actually.
+
+00:02:29.421 --> 00:02:36.151
+If it does not contain any directed cycles.
+
+00:02:36.998 --> 00:02:39.488
+How do we do this?
+
+00:02:39.488 --> 00:02:43.168
+Well, at this point we have two algorithms, and I pretty much revealed it is DFS.
+
+00:02:43.168 --> 00:02:45.388
+DFS will do this.
+
+00:02:45.388 --> 00:02:49.438
+It&#x27;s a topological sort, is what this algorithm is usually called.
+
+00:02:52.298 --> 00:02:56.346
+Topological sort because you&#x27;re given a graph, which you could think
+
+00:02:56.346 --> 00:02:57.358
+of as a topology.
+
+00:02:57.358 --> 00:02:59.198
+You want to sort it, in a certain sense.
+
+00:02:59.198 --> 00:03:02.581
+It&#x27;s not like sorting numbers, it&#x27;s sorting vertices in a
+
+00:03:02.581 --> 00:03:04.658
+graph, so, hence, topological sort.
+
+00:03:04.658 --> 00:03:06.438
+That&#x27;s the name of the algorithm.
+
+00:03:06.438 --> 00:03:18.045
+And it&#x27;s run DFS, and output the reverse of the finishing times of vertices. so this
+
+00:03:18.045 --> 00:03:29.651
+is another application where you really want to visit all the vertices in the graph,
+
+00:03:29.651 --> 00:03:37.388
+so we use this top level DFS, so everybody gets visited.
+
+00:03:37.388 --> 00:03:43.081
+And there are these finishing times, so every time I finish a vertex, I could add it
+
+00:03:43.081 --> 00:03:43.758
+to a list.
+
+00:03:43.758 --> 00:03:46.602
+Say OK, that one was finished next, than this one is finished,
+
+00:03:46.602 --> 00:03:47.748
+than this one&#x27;s finished.
+
+00:03:47.748 --> 00:03:50.608
+I take that order and I reverse it.
+
+00:03:50.608 --> 00:03:53.023
+That will be a topological order.
+
+00:03:53.042 --> 00:03:55.853
+And let&#x27;s go back to D.
+
+00:03:55.853 --> 00:04:00.265
+When DFS comes back, it&#x27;s going to print D.
+
+00:04:00.265 --> 00:04:02.226
+So I know that
+
+00:04:02.226 --> 00:04:10.106
+by the time DFS is out, I printed all the classes that depend on D.
+
+00:04:10.106 --> 00:04:10.632
+Right?
+
+00:04:10.632 --> 00:04:16.083
+So when I&#x27;m at D, whenever I have forward edges that I haven&#x27;t visited yet, I will
+
+00:04:16.083 --> 00:04:17.612
+call DFS visit on them.
+
+00:04:17.612 --> 00:04:21.789
+DFS visit returns before I can get out of D.
+
+00:04:21.789 --> 00:04:24.296
+So all the edges that depend
+
+00:04:24.296 --> 00:04:26.402
+on D have been printed.
+
+00:04:26.402 --> 00:04:26.902
+Sorry.
+
+00:04:26.902 --> 00:04:30.312
+All the nodes that depend on D have been printed.
+
+00:04:30.312 --> 00:04:36.402
+So when I get out of D, I know that all the nodes that depend on D have been
+
+00:04:36.402 --> 00:04:39.607
+printed, so it&#x27;s safe to print D.
+
+00:04:39.607 --> 00:04:42.812
+This is the intuition behind topological sort.
+
+00:04:42.812 --> 00:04:47.942
+So you can build sort of an induction proof based on this.
+
+00:04:47.942 --> 00:04:54.200
+So whenever I&#x27;m here, I assume that all the nodes that I have forward edges to are
+
+00:04:54.200 --> 00:04:56.032
+somewhere in my results.
+
+00:04:56.032 --> 00:04:58.132
+So I can include my nodes.
+
+00:04:58.132 --> 00:05:05.758
+So this means that whenever you put a node here, all the nodes that have forward
+
+00:05:05.758 --> 00:05:09.952
+edges to this node have already been output.
+
+00:05:09.952 --> 00:05:13.992
+So this means that no dependency relationships are going to be violated.

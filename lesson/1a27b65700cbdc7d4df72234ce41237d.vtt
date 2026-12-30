@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.112
+Well, what we really have is, in this HTML code, a textual representation of a tree,
+
+00:00:05.112 --> 00:00:10.057
+one of our now-familiar data structures, whereby there&#x27;s a root of this tree that
+
+00:00:10.057 --> 00:00:13.597
+has some number of children that might have some number of
+
+00:00:13.597 --> 00:00:15.245
+grandchildren and so forth.
+
+00:00:15.245 --> 00:00:21.420
+And so depicted here at right is what you might call a document object model, or DOM
+
+00:00:21.420 --> 00:00:27.448
+for short, which is actually what the browser is probably doing in its own memory,
+
+00:00:27.448 --> 00:00:30.095
+or RAM, when it accesses a web page.
+
+00:00:30.178 --> 00:00:33.938
+But ultimately when users are interacting with the page, it&#x27;s going to be fairly
+
+00:00:33.938 --> 00:00:37.744
+annoying if the only way that we have to interact with the user is via displaying
+
+00:00:37.744 --> 00:00:41.551
+these alerts-- the equivalent of, like, printing something out, except instead of
+
+00:00:41.551 --> 00:00:44.464
+printing it to a terminal, we&#x27;re printing it via an alert that
+
+00:00:44.464 --> 00:00:45.498
+appears on the screen.
+
+00:00:45.498 --> 00:00:49.455
+What would be more interesting, and more powerful, and much more useful in the
+
+00:00:49.455 --> 00:00:53.564
+context of a web page is if we could programmatically update the website-- change
+
+00:00:53.564 --> 00:00:57.775
+something about the web page that the user is actually seeing, changing the content
+
+00:00:57.775 --> 00:00:59.348
+that happens to be on the page.
+
+00:00:59.348 --> 00:01:03.755
+And it turns out JavaScript is going to enable us to do that as well because
+
+00:01:03.755 --> 00:01:08.103
+JavaScript allows us to manipulate the DOM-- the Document Object Model that
+
+00:01:08.103 --> 00:01:11.285
+represents all of the elements that happen to be on that page.
+
+00:01:11.292 --> 00:01:15.242
+Well, it turns out that in JavaScript, we have access to
+
+00:01:15.242 --> 00:01:18.256
+a function called document.querySelector.
+
+00:01:18.256 --> 00:01:23.797
+And what document.querySelector is going to do is it is going to give us the ability
+
+00:01:23.797 --> 00:01:29.272
+to look through an HTML page and extract an element out of that page so that we can
+
+00:01:29.272 --> 00:01:32.636
+manipulate that HTML element using JavaScript code.
+
+00:01:32.636 --> 00:01:37.726
+And so if I want to select like an h1 element, I can say document.querySelector.
+
+00:01:37.726 --> 00:01:43.078
+And then as the argument, the input to document.querySelector, I&#x27;ll go ahead and say
+
+00:01:43.078 --> 00:01:46.966
+each one, meaning go through the page, find me an h1 element.
+
+00:01:46.966 --> 00:01:50.128
+And querySelector is only going to return one element, so if there are multiple,
+
+00:01:50.128 --> 00:01:51.946
+it&#x27;s going to return the first thing it finds.
+
+00:01:51.946 --> 00:01:54.226
+But here, we only have one h1 element, so it&#x27;s OK.
+
+00:01:54.226 --> 00:01:58.917
+I&#x27;m going to say look through this document, try and find an h1 element, and when
+
+00:01:58.917 --> 00:02:00.886
+you do, I&#x27;d like to manipulate it.
+
+00:02:00.886 --> 00:02:07.599
+And the way I&#x27;d like to manipulate it is by saying .innerHTML =,
+
+00:02:07.599 --> 00:02:10.956
+let&#x27;s say, goodbye, for example.
+
+00:02:10.956 --> 00:02:15.324
+So all right, what&#x27;s going on 6 Well, right now initially when we first load the
+
+00:02:15.324 --> 00:02:19.146
+page, we have an h1-- a big heading at the top-- that just says hello.
+
+00:02:19.146 --> 00:02:23.298
+And now when this hello function is called, which is called when this button is
+
+00:02:23.298 --> 00:02:27.607
+clicked on because it has an onclick attribute that is equal to hello, calling the
+
+00:02:27.607 --> 00:02:30.866
+hello function, what the hello function is going to do is it&#x27;s
+
+00:02:30.866 --> 00:02:32.916
+going to say document.querySelector h1.
+
+00:02:32.916 --> 00:02:38.949
+Find me the h1 element that will return this element right here-- the JavaScript
+
+00:02:38.949 --> 00:02:44.454
+representation of this HTML element that is just an h1, whose HTML inside
+
+00:02:44.454 --> 00:02:45.736
+of it says hello.
+
+00:02:45.736 --> 00:02:51.868
+And if I want to change that HTML, I can do that by modifying the innerHTML property
+
+00:02:51.868 --> 00:02:53.766
+of the JavaScript element.
+
+00:02:53.766 --> 00:02:58.677
+In order to update a property of anything in JavaScript, well generally use this dot
+
+00:02:58.677 --> 00:03:02.536
+notation, where dot accesses a property of some particular object.
+
+00:03:02.536 --> 00:03:04.596
+And so I have this element, this h1.
+
+00:03:04.596 --> 00:03:10.078
+And saying .innerHTML means take that element and access its innerHTML property,
+
+00:03:10.078 --> 00:03:12.066
+some property of that object.
+
+00:03:12.292 --> 00:03:15.885
+But with the event I&#x27;m going to listen for is a particularly
+
+00:03:15.885 --> 00:03:18.507
+special event called DOMContentLoaded.
+
+00:03:18.507 --> 00:03:22.986
+And the DOMContentLoaded event is an event that is going to be fired or triggered
+
+00:03:22.986 --> 00:03:26.415
+when the DOM-- the Document Object Model, the structure of the
+
+00:03:26.415 --> 00:03:27.687
+page-- is done loading.
+
+00:03:27.687 --> 00:03:32.197
+When all of the elements on the page are done loading, the DOM content has been
+
+00:03:32.197 --> 00:03:36.993
+loaded, and then if I attach an event listener to it, it&#x27;ll run whatever code I want
+
+00:03:36.993 --> 00:03:41.732
+to run that should only run after the DOM is fully loaded, after all of the content
+
+00:03:41.732 --> 00:03:43.617
+on the page has then been loaded.
+
+00:03:43.617 --> 00:03:48.636
+And the second argument to addEventListener is what function should run once the
+
+00:03:48.636 --> 00:03:52.527
+event actually happens, when the DOMContentLoaded does happen.
+
+00:03:52.527 --> 00:03:57.169
+So I could pass in the name of a function if I had the name of a function that I
+
+00:03:57.169 --> 00:04:01.985
+wanted to pass in, but alternatively, JavaScript allows me to just directly write a
+
+00:04:01.985 --> 00:04:04.887
+function here in the argument to addEventListener.
+
+00:04:04.887 --> 00:04:09.981
+I can just say function, and then a set of parentheses to mean the function doesn&#x27;t
+
+00:04:09.981 --> 00:04:14.892
+take any input, and then in curly braces, I can include the body of the function
+
+00:04:14.892 --> 00:04:18.207
+right here as the second argument to addEventListener.
+
+00:04:18.207 --> 00:04:22.104
+And this is a little bit of tricky syntax to wrap your mind around if you&#x27;ve never
+
+00:04:22.104 --> 00:04:26.097
+seen it before, but the big picture way to think of it is addEventListener takes two
+
+00:04:26.097 --> 00:04:28.807
+arguments-- one is the event, the second is the function.
+
+00:04:28.807 --> 00:04:31.347
+So here first is the event DOMContentLoaded.
+
+00:04:31.347 --> 00:04:33.897
+And the second argument is a function.
+
+00:04:33.897 --> 00:04:36.837
+And I would declare the function same as before, just using function.
+
+00:04:36.837 --> 00:04:40.186
+I haven&#x27;t given the function a name because strictly speaking, it
+
+00:04:40.186 --> 00:04:41.217
+doesn&#x27;t need a name.
+
+00:04:41.217 --> 00:04:43.437
+I&#x27;m never going to refer to this function by name.
+
+00:04:43.437 --> 00:04:48.247
+So it is what we might call an anonymous function-- a function that has no name, but
+
+00:04:48.247 --> 00:04:52.829
+I&#x27;m still passing it into the addEventListener function as an argument because I
+
+00:04:52.829 --> 00:04:57.067
+want to run the code inside of the function once the DOM has done loading.
+
+00:04:57.067 --> 00:05:01.385
+And so inside of curly braces then is the content of that function-- the content of
+
+00:05:01.385 --> 00:05:03.987
+what code should run when the DOM is done loading.
+
+00:05:03.987 --> 00:05:07.753
+And then at the end, I again use just this end parenthesis, where that end
+
+00:05:07.753 --> 00:05:10.197
+parenthesis lines up with this parenthesis here.

@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.229
+Now, this is a common problem in programming, trying to combine pieces of text, so
+
+00:00:04.229 --> 00:00:06.976
+common that it actually has its own particular name.
+
+00:00:06.976 --> 00:00:13.019
+This is called string concatenation, where concatenation means combining together
+
+00:00:13.019 --> 00:00:16.526
+these various pieces of text, or these strings.
+
+00:00:16.526 --> 00:00:17.926
+So let&#x27;s break it down.
+
+00:00:17.926 --> 00:00:21.466
+And here, of course, we have the very first part of our greeting.
+
+00:00:21.466 --> 00:00:26.380
+This is some piece of text, or from here on out called a string, a string because
+
+00:00:26.380 --> 00:00:29.716
+it&#x27;s characters strung together into one piece of text.
+
+00:00:29.716 --> 00:00:32.816
+Strings begin and end with these double quotes here.
+
+00:00:32.816 --> 00:00:36.856
+So I have Hello comma space, and that is one particular string.
+
+00:00:36.856 --> 00:00:40.900
+But then the user comes in, and they type in their own string,
+
+00:00:40.900 --> 00:00:42.466
+let&#x27;s say, like, Carter.
+
+00:00:42.466 --> 00:00:47.393
+And now my task is to combine these together into a single string and print that
+
+00:00:47.393 --> 00:00:48.667
+back out to the user.
+
+00:00:48.729 --> 00:00:52.065
+And in fact, R does have a special character that can we actually use
+
+00:00:52.065 --> 00:00:53.129
+to solve this problem.
+
+00:00:53.129 --> 00:00:57.309
+In general, these kinds of characters are called escape characters.
+
+00:00:57.309 --> 00:01:02.763
+And one escape character is this one here, backslash n, which if I were to use it,
+
+00:01:02.763 --> 00:01:05.889
+it won&#x27;t print out a backslash n to my console.
+
+00:01:05.889 --> 00:01:08.559
+It will instead print out a new line.
+
+00:01:08.559 --> 00:01:10.059
+And this backslash t?
+
+00:01:10.059 --> 00:01:11.829
+Well, this is actually a special one too.
+
+00:01:11.829 --> 00:01:15.469
+If I type backslash t, I won&#x27;t see backslash t.
+
+00:01:15.469 --> 00:01:17.289
+I&#x27;ll instead see a tab.
+
+00:01:17.289 --> 00:01:18.849
+So these are helpful for us.
+
+00:01:18.849 --> 00:01:21.909
+And in general, these escape characters don&#x27;t actually print out the
+
+00:01:21.909 --> 00:01:22.719
+way you type them.
+
+00:01:22.719 --> 00:01:26.233
+They print out something special, like a new line or a tab or something else
+
+00:01:26.233 --> 00:01:27.997
+entirely for other escape characters too.

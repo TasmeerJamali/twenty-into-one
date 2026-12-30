@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.305
+We use arrays to hold values of the same data type at contiguous memory locations.
+
+00:00:05.305 --> 00:00:09.882
+That is to say, it&#x27;s a way that we can group a bunch of integers together in memory
+
+00:00:09.882 --> 00:00:14.295
+or a bunch of characters or floats in memory really close together and work with
+
+00:00:14.295 --> 00:00:18.817
+them without having to give each one its own unique name, which can get cumbersome
+
+00:00:18.817 --> 00:00:19.410
+after a little while.
+
+00:00:19.417 --> 00:00:21.163
+What does an array declaration look like?
+
+00:00:21.163 --> 00:00:24.983
+How do we code an array into existence like we code any other variable?
+
+00:00:24.983 --> 00:00:29.923
+There are three parts to an array declaration-- a type, a name, and a size.
+
+00:00:29.923 --> 00:00:34.345
+This is very similar to a variable declaration, which is just a type and a name, the
+
+00:00:34.345 --> 00:00:38.714
+size element being the special case for an array, because we are getting a bunch of
+
+00:00:38.714 --> 00:00:39.873
+them at the same time.
+
+00:00:39.873 --> 00:00:43.603
+So the type is what kind of variable you want each element of the array to be.
+
+00:00:43.603 --> 00:00:45.193
+Do want it to an array of integers?
+
+00:00:45.193 --> 00:00:47.053
+Then, your data type should be int.
+
+00:00:47.053 --> 00:00:49.803
+Do you want it to be an array of doubles or floats?
+
+00:00:49.803 --> 00:00:52.583
+Data type should be double or float.
+
+00:00:52.583 --> 00:00:54.463
+The name is what you want to call your array.
+
+00:00:54.463 --> 00:00:59.914
+What do you want to name this giant bank of integers or floats or chars or doubles,
+
+00:00:59.914 --> 00:01:01.293
+or whatever have you?
+
+00:01:01.293 --> 00:01:02.743
+What do you want to call it?
+
+00:01:02.743 --> 00:01:04.153
+Pretty self explanatory.
+
+00:01:04.153 --> 00:01:08.719
+Lastly, size, which goes inside of square brackets, is how many elements you would
+
+00:01:08.719 --> 00:01:10.223
+like your array to contain.
+
+00:01:10.223 --> 00:01:11.573
+How many integers do you want?
+
+00:01:11.573 --> 00:01:13.613
+How many floats do you want?
+
+00:01:13.613 --> 00:01:17.113
+So for example, int student grades 40.
+
+00:01:17.113 --> 00:01:24.063
+This declares an array called Student grades, which consists of 40 integers.
+
+00:01:24.063 --> 00:01:25.817
+Pretty self explanatory, I hope.
+
+00:01:25.833 --> 00:01:30.140
+In C, the elements of an array are indexed starting from 0, not from 1.
+
+00:01:30.140 --> 00:01:31.350
+And this is really important.
+
+00:01:31.350 --> 00:01:36.783
+And in fact, this is why we, in CS 50, and why computer scientists frequently will
+
+00:01:36.783 --> 00:01:41.620
+count from 0, is because of C&#x27;s array indexing, which always starts at 0.
+
+00:01:41.620 --> 00:01:48.014
+So if an array consists of n elements, the first element of that array is located at
+
+00:01:48.014 --> 00:01:53.570
+index 0, and the last element of the array is located at index n minus 1.
+
+00:01:53.570 --> 00:02:00.120
+Again, if there&#x27;s n elements in our array, the last index is n minus 1.
+
+00:02:00.120 --> 00:02:05.590
+So if our array has 50 elements, the first element is located at index 0, and the
+
+00:02:05.590 --> 00:02:07.743
+last element is located at index 49.
+
+00:02:07.750 --> 00:02:10.176
+Now, something really important about arrays.
+
+00:02:10.176 --> 00:02:13.846
+We can treat each individual element of the array as a variable.
+
+00:02:13.846 --> 00:02:18.463
+We saw that earlier when we were assigning the value True to certain Booleans or
+
+00:02:18.463 --> 00:02:20.136
+testing them in conditionals.
+
+00:02:20.136 --> 00:02:23.856
+But we can&#x27;t treat entire arrays themselves as variables.
+
+00:02:23.856 --> 00:02:28.423
+We cannot, for example, assign one array to another array
+
+00:02:28.423 --> 00:02:30.826
+using the assignment operator.
+
+00:02:30.826 --> 00:02:32.536
+It&#x27;s not legal C.
+
+00:02:32.536 --> 00:02:36.901
+If we want to, for example-- what we would be doing in that example would be to copy
+
+00:02:36.901 --> 00:02:38.096
+one array into another.
+
+00:02:38.096 --> 00:02:43.103
+If we want to do that, we actually need to use a loop to copy over each individual
+
+00:02:43.103 --> 00:02:44.446
+element one at a time.
+
+00:02:44.446 --> 00:02:46.596
+I know it&#x27;s a little time consuming.
+
+00:02:46.596 --> 00:02:51.916
+So for example, if we had these couple of lines of code, would this work?
+
+00:02:51.916 --> 00:02:53.126
+Well, no, it wouldn&#x27;t, right?
+
+00:02:53.126 --> 00:02:55.756
+Because we&#x27;re trying to assign food to bar.
+
+00:02:55.756 --> 00:03:00.353
+That&#x27;s not going to work, because it&#x27;s an array, and we just described that that&#x27;s
+
+00:03:00.353 --> 00:03:01.026
+not legal C.
+
+00:03:01.026 --> 00:03:05.130
+Instead, if we want to copy the contents of food into bar, which is what we&#x27;re
+
+00:03:05.130 --> 00:03:07.866
+trying to do here, we would need a syntax like this.
+
+00:03:07.866 --> 00:03:12.747
+We have a for loop that goes from J is equal to 0 up to 5, and we increment J on
+
+00:03:12.747 --> 00:03:16.286
+every iteration of the loop and assign elements like that.
+
+00:03:16.286 --> 00:03:21.992
+This would result in bar also being one, two, three, four, five, but we have to do
+
+00:03:21.992 --> 00:03:26.166
+it this very slow element-by-element way, instead of by just
+
+00:03:26.166 --> 00:03:27.906
+copying the entire array.
+
+00:03:27.906 --> 00:03:32.342
+In other programming languages, more modern ones, you can, in fact, do just that
+
+00:03:32.342 --> 00:03:33.506
+simple equals syntax.
+
+00:03:33.506 --> 00:03:36.250
+But C, unfortunately, we&#x27;re not allowed to do that.

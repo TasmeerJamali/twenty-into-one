@@ -1,0 +1,208 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.187
+It turns out that we can select one or more columns from a database table using
+
+00:00:06.187 --> 00:00:07.547
+syntax like this.
+
+00:00:07.547 --> 00:00:12.330
+Literally, the keyword select, then the name of one or more columns that are in that
+
+00:00:12.330 --> 00:00:15.917
+database, and then from the specific table that you care about.
+
+00:00:15.917 --> 00:00:20.304
+And notice that in capital letters here are all of the SQL specific keywords,
+
+00:00:20.304 --> 00:00:22.127
+select, and from, in particular.
+
+00:00:22.127 --> 00:00:26.356
+And in lowercase, by convention, here are the placeholders for the columns that you,
+
+00:00:26.356 --> 00:00:29.577
+or I, have created, and the tables that you, or I, have created.
+
+00:00:30.074 --> 00:00:34.364
+And I can use this star operator here to say select everything.
+
+00:00:34.364 --> 00:00:39.434
+I want every row and every column from this table.
+
+00:00:39.434 --> 00:00:44.324
+Now, it&#x27;s not enough for me to simply say select star and end my query.
+
+00:00:44.324 --> 00:00:48.524
+I had to tell SQL which table do I want to select rows from.
+
+00:00:48.524 --> 00:00:51.644
+In this case, I know I table was called longlist.
+
+00:00:51.644 --> 00:00:56.894
+So I&#x27;ll say SELECT star from &quot;longlist,&quot; quote, unquote.
+
+00:00:56.894 --> 00:01:00.824
+And to end my query, I&#x27;ll say Semicolon.
+
+00:01:00.824 --> 00:01:03.614
+And then finally, I can hit Enter.
+
+00:01:03.614 --> 00:01:06.074
+And notice how I get a lot of data back.
+
+00:01:06.167 --> 00:01:09.755
+But now I could say something like INSERT into Flights.
+
+00:01:09.755 --> 00:01:12.175
+Then I&#x27;ll provide in parentheses the names of the columns.
+
+00:01:12.175 --> 00:01:14.795
+And on the slide a moment ago I showed this on multiple lines.
+
+00:01:14.795 --> 00:01:16.085
+That was just for visuals sake.
+
+00:01:16.085 --> 00:01:19.065
+These commands can be entirely on one line if we would like it to.
+
+00:01:19.065 --> 00:01:23.935
+So I can say origin, destination, and duration and then provide values.
+
+00:01:23.935 --> 00:01:30.744
+I can say let&#x27;s add New York to London, and I&#x27;d like for this flight to be duration
+
+00:01:30.744 --> 00:01:31.975
+of 415 minutes.
+
+00:01:31.975 --> 00:01:34.005
+So I type in the command, press Return.
+
+00:01:34.005 --> 00:01:37.035
+That adds a new row to my flights table.
+
+00:01:37.035 --> 00:01:41.655
+I can verify this by running SELECT * from flights.
+
+00:01:41.655 --> 00:01:47.420
+And I see that now I have this table whose id is one-- that&#x27;s the id column from New
+
+00:01:47.420 --> 00:01:50.715
+York to London-- with a duration of 415 minutes.
+
+00:01:50.917 --> 00:01:52.405
+The data changes in some way.
+
+00:01:52.405 --> 00:01:56.224
+So we also need some way of being able to update data after it&#x27;s
+
+00:01:56.224 --> 00:01:58.075
+already inside of our database.
+
+00:01:58.075 --> 00:02:01.459
+There&#x27;s another query for that, which is an Update command that we
+
+00:02:01.459 --> 00:02:02.895
+can execute on our database.
+
+00:02:02.895 --> 00:02:04.755
+And that command looks something like this.
+
+00:02:04.755 --> 00:02:08.785
+Again displayed on multiple lines, but you could put this entirely just on one line.
+
+00:02:08.785 --> 00:02:11.285
+SQL doesn&#x27;t really care if you add line breaks.
+
+00:02:11.285 --> 00:02:15.646
+It just knows that when it sees a semicolon at the end of the command, that is the
+
+00:02:15.646 --> 00:02:17.295
+end of this particular command.
+
+00:02:17.295 --> 00:02:21.344
+But here what I&#x27;ve said is used the Update keyword to say I would like
+
+00:02:21.344 --> 00:02:22.385
+to update a table.
+
+00:02:22.385 --> 00:02:23.805
+What table would I like to update?
+
+00:02:23.805 --> 00:02:26.145
+I&#x27;d like to update the flights table.
+
+00:02:26.145 --> 00:02:27.615
+What would I like to do?
+
+00:02:27.615 --> 00:02:31.905
+Well I&#x27;d like to set the duration equal to 430.
+
+00:02:31.905 --> 00:02:36.645
+So whatever the value of duration happens to be right now, change it to 430.
+
+00:02:36.645 --> 00:02:40.395
+But of course I don&#x27;t want to change it to 430 for every single flight.
+
+00:02:40.395 --> 00:02:44.723
+Just as in a SELECT clause, I could say WHERE something = something or WHERE and
+
+00:02:44.723 --> 00:02:48.835
+then some other clause to specify where I want the rows to be selected from.
+
+00:02:48.835 --> 00:02:54.111
+Likewise, to an Update I can say set duration equal to 430 WHERE a particular
+
+00:02:54.111 --> 00:02:55.345
+condition is true.
+
+00:02:55.345 --> 00:03:00.249
+So here I&#x27;m going to look through the flights table, find myself all of the flights
+
+00:03:00.249 --> 00:03:03.735
+where the origin is New York and the destination is London.
+
+00:03:03.735 --> 00:03:08.431
+For those rows I&#x27;m going to update the value of the duration column setting the
+
+00:03:08.431 --> 00:03:10.155
+duration column equal to 430.
+
+00:03:10.155 --> 00:03:14.641
+So using that syntax I can take data and update it, changing one value to another
+
+00:03:14.641 --> 00:03:18.075
+value by pinpointing which row or rows I would like to change.
+
+00:03:18.075 --> 00:03:24.243
+If I only want to change one row, I might do Update flights SET duration= something
+
+00:03:24.243 --> 00:03:26.175
+WHERE id= a particular id.
+
+00:03:26.175 --> 00:03:30.351
+To be able to pinpoint one id and then take that row and make
+
+00:03:30.351 --> 00:03:31.452
+some modification to it.
+
+00:03:31.458 --> 00:03:35.238
+In addition to inserting data, selecting data, and updating data, the last main
+
+00:03:35.238 --> 00:03:38.491
+command we&#x27;ll concern ourselves with is the ability to delete data.
+
+00:03:38.491 --> 00:03:41.031
+The ability to take a row and say, I&#x27;d like to get rid of it.
+
+00:03:41.031 --> 00:03:43.341
+Or take multiple rows and get rid of them.
+
+00:03:43.341 --> 00:03:48.338
+And so a command like delete from flights, where destination= &quot;Tokyo&quot; as you might
+
+00:03:48.338 --> 00:03:53.334
+imagine deletes from the flights table all of the rows that satisfy this condition
+
+00:03:53.334 --> 00:03:55.771
+where the destination is equal to Tokyo.

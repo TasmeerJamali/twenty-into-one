@@ -1,0 +1,262 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.802
+So the first thing to always understand whenever you&#x27;re doing something is a
+
+00:00:03.802 --> 00:00:07.240
+perspective on what matters in what you&#x27;re doing.
+
+00:00:07.240 --> 00:00:11.290
+So the whole term, we&#x27;re going to do software performance engineering.
+
+00:00:11.290 --> 00:00:17.180
+And so this is kind of interesting, because it turns out that performance is usually
+
+00:00:17.180 --> 00:00:22.720
+not at the top of what people are interested in when they&#x27;re building software.
+
+00:00:22.720 --> 00:00:23.230
+OK?
+
+00:00:23.230 --> 00:00:29.070
+What are some of the things that are more important than performance?
+
+00:00:29.070 --> 00:00:29.810
+Yeah?
+
+00:00:29.810 --> 00:00:30.640
+Deadlines.
+
+00:00:30.640 --> 00:00:31.850
+Deadlines.
+
+00:00:31.850 --> 00:00:32.360
+Good.
+
+00:00:32.360 --> 00:00:33.340
+Cost.
+
+00:00:33.340 --> 00:00:34.790
+Cost.
+
+00:00:34.790 --> 00:00:35.710
+Correctness.
+
+00:00:35.710 --> 00:00:37.040
+Correctness.
+
+00:00:37.040 --> 00:00:38.420
+Extensibility.
+
+00:00:38.420 --> 00:00:39.880
+Extensibility.
+
+00:00:39.880 --> 00:00:41.330
+Yeah, maybe we could go on and on.
+
+00:00:41.330 --> 00:00:46.420
+And I think that you folks could probably make a pretty long list.
+
+00:00:46.420 --> 00:00:50.175
+I made a short list of all the kinds of things that are
+
+00:00:50.175 --> 00:00:52.360
+more important than performance.
+
+00:00:52.360 --> 00:00:58.645
+So then, if programmers are so willing to sacrifice performance for these
+
+00:00:58.645 --> 00:01:02.090
+properties, why do we study performance?
+
+00:01:02.090 --> 00:01:02.590
+OK?
+
+00:01:02.590 --> 00:01:07.600
+So this is kind of a bit of a paradox and a bit of a puzzle.
+
+00:01:07.600 --> 00:01:14.080
+Why do you study something that clearly isn&#x27;t at the top of the list of what most
+
+00:01:14.080 --> 00:01:18.160
+people care about when they&#x27;re developing software?
+
+00:01:18.160 --> 00:01:25.280
+I think the answer to that is that performance is the currency of computing.
+
+00:01:25.280 --> 00:01:25.780
+OK?
+
+00:01:25.780 --> 00:01:30.050
+You use performance to buy these other properties.
+
+00:01:30.050 --> 00:01:35.001
+So you&#x27;ll say something like, gee, I want to make it easy to program, and so
+
+00:01:35.001 --> 00:01:38.845
+therefore I&#x27;m willing to sacrifice some performance to make
+
+00:01:38.845 --> 00:01:40.540
+something easy to program.
+
+00:01:40.540 --> 00:01:46.730
+I&#x27;m willing to sacrifice some performance to make sure that my system is secure.
+
+00:01:46.730 --> 00:01:47.230
+OK?
+
+00:01:47.230 --> 00:01:50.470
+And all those things come out of your performance budget.
+
+00:01:50.470 --> 00:01:56.083
+And clearly if performance degrades too far, your stuff becomes unusable.
+
+00:01:56.225 --> 00:02:04.010
+So what did the vendors do in 2004 and 2005 and since is, they said, oh, gosh, we&#x27;ve
+
+00:02:04.010 --> 00:02:10.406
+got all these transistors to use, but we can&#x27;t use the transistors to
+
+00:02:10.406 --> 00:02:12.445
+make stuff run faster.
+
+00:02:12.445 --> 00:02:15.764
+So what they did is, they introduced parallelism in the
+
+00:02:15.764 --> 00:02:17.515
+form of multicore processors.
+
+00:02:17.515 --> 00:02:20.845
+They put more than one processing core in a chip.
+
+00:02:20.845 --> 00:02:27.683
+And to scale performance, they would, you know, have multiple cores, and each
+
+00:02:27.683 --> 00:02:34.345
+generation of Moore&#x27;s law now was potentially doubling the number of cores.
+
+00:02:34.345 --> 00:02:40.914
+And so if you look at what happened for processor cores, you see that around 2004,
+
+00:02:40.914 --> 00:02:47.163
+2005, we started to get multiple processing cores per chip, to the extent that
+
+00:02:47.163 --> 00:02:53.332
+today, it&#x27;s basically impossible to find a single-core chip for a laptop or a
+
+00:02:53.332 --> 00:02:55.255
+workstation or whatever.
+
+00:02:55.255 --> 00:02:57.145
+Everything is multicore.
+
+00:02:57.145 --> 00:02:58.915
+You can&#x27;t buy just one.
+
+00:02:58.915 --> 00:03:00.595
+You have to buy a parallel processor.
+
+00:03:05.995 --> 00:03:09.985
+And so the impact of that was that performance was no longer free.
+
+00:03:09.985 --> 00:03:12.205
+You couldn&#x27;t just speed up the hardware.
+
+00:03:12.205 --> 00:03:17.975
+Now if you wanted to use that potential, you had to do parallel programming, and
+
+00:03:17.975 --> 00:03:22.735
+that&#x27;s not something that anybody in the industry really had done.
+
+00:03:22.735 --> 00:03:26.545
+So today, there are a lot of other things that happened in that intervening time.
+
+00:03:26.545 --> 00:03:33.306
+We got vector units as common parts of our machines; we got GPUs; we got steeper
+
+00:03:33.306 --> 00:03:39.815
+cache hierarchies; we have configurable logic on some machines; and so forth.
+
+00:03:39.815 --> 00:03:42.625
+And now it&#x27;s up to the software to adapt to it.
+
+00:03:42.625 --> 00:03:48.065
+And so, although we don&#x27;t want to have to deal with performance, today you have to
+
+00:03:48.065 --> 00:03:49.525
+deal with performance.
+
+00:03:49.525 --> 00:03:54.426
+And in your lifetimes, you will have to deal with performance in software if you&#x27;re
+
+00:03:54.426 --> 00:03:56.375
+going to have effective software.
+
+00:03:56.578 --> 00:04:04.468
+But really, performance-- software performance engineering is pretty simple process.
+
+00:04:04.468 --> 00:04:09.538
+You take a program that you want to make go fast, program A.
+
+00:04:09.538 --> 00:04:15.868
+You make a change to program A to produce a hopefully faster program A prime.
+
+00:04:15.868 --> 00:04:19.048
+You measure the performance of program A prime.
+
+00:04:19.048 --> 00:04:24.208
+If A prime beats A, then you said A equals A prime.
+
+00:04:24.208 --> 00:04:27.648
+And if A is still not fast enough, you repeat the process.
+
+00:04:30.778 --> 00:04:32.848
+That&#x27;s basically what you&#x27;re doing.
+
+00:04:32.848 --> 00:04:34.228
+It&#x27;s pretty simple.
+
+00:04:36.868 --> 00:04:43.832
+And as should be apparent, if you can&#x27;t measure performance reliably, it&#x27;s hard to
+
+00:04:43.832 --> 00:04:50.626
+make many small changes that add up, because it&#x27;s hard to tell whether A beats A
+
+00:04:50.626 --> 00:04:53.938
+prime-- sorry, whether A prime beats A.
+
+00:04:53.938 --> 00:04:56.638
+It&#x27;s hard to tell.
+
+00:04:56.638 --> 00:05:01.959
+And so as a consequence, what we want to do is we want a model of performance that
+
+00:05:01.959 --> 00:05:05.138
+we&#x27;re in a position to draw accurate conclusions.
+
+00:05:05.138 --> 00:05:11.008
+So we want to do things like drive the variability of measurement down to 0.
+
+00:05:11.008 --> 00:05:16.231
+And we want to do things like figure out ways of using statistics to give us more
+
+00:05:16.231 --> 00:05:20.358
+accurate picture of what&#x27;s going on then maybe what is apparent.
+
+00:05:21.042 --> 00:05:26.269
+The work of a program on a particular input is defined to be the sum total of all
+
+00:05:26.269 --> 00:05:28.915
+the operations executed by the program.
+
+00:05:28.915 --> 00:05:32.985
+So it&#x27;s basically a gross measure of how much stuff the program needs to do.
+
+00:05:36.025 --> 00:05:41.223
+And the idea of optimizing work is to reduce the amount of stuff that the program
+
+00:05:41.223 --> 00:05:44.817
+needs to do in order to improve the running time of your
+
+00:05:44.817 --> 00:05:46.332
+program, improve its performance.

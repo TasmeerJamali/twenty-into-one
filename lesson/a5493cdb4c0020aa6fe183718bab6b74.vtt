@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.119 --> 00:00:05.454
+I&#x27;m trying to predict the dependent value, which is the y value, given an
+
+00:00:05.454 --> 00:00:07.209
+independent new x value.
+
+00:00:07.209 --> 00:00:13.079
+And so the displacement, the uncertainty is, in fact, the vertical displacement.
+
+00:00:13.079 --> 00:00:14.409
+And so I&#x27;m going to use y.
+
+00:00:14.409 --> 00:00:17.769
+That displacement is the thing I&#x27;m going to measure as the distance.
+
+00:00:21.939 --> 00:00:22.909
+How do I find this?
+
+00:00:22.909 --> 00:00:26.877
+I need an objective function that&#x27;s going to tell me what is the
+
+00:00:26.877 --> 00:00:28.179
+closeness of the fit.
+
+00:00:28.179 --> 00:00:29.549
+So here&#x27;s how I&#x27;m going to do it.
+
+00:00:29.549 --> 00:00:32.949
+I&#x27;m going to have some set of observed values.
+
+00:00:32.949 --> 00:00:35.049
+Think of it as an array.
+
+00:00:35.049 --> 00:00:38.589
+I&#x27;ve got some index into them, so the indices are giving me the x values.
+
+00:00:38.589 --> 00:00:41.419
+And the observed values are the things I&#x27;ve actually measured.
+
+00:00:41.419 --> 00:00:44.049
+If you want to think of it this way, I&#x27;m going to go back to
+
+00:00:44.049 --> 00:00:45.189
+this slide really quickly.
+
+00:00:45.189 --> 00:00:48.679
+The observed values are the displacements or the values along the y-axis.
+
+00:00:49.775 --> 00:00:54.234
+And there is a standard measure that&#x27;s typically used and that&#x27;s
+
+00:00:54.234 --> 00:00:56.255
+called the least squares fit.
+
+00:01:04.425 --> 00:01:10.213
+That&#x27;s the objective function that&#x27;s almost always used in measuring how good any
+
+00:01:10.213 --> 00:01:14.715
+curve-- or how well, excuse me, any curve fits a set of points.
+
+00:01:17.725 --> 00:01:29.180
+What it looks like is the sum from L equals 0 to L equals the len of the observed
+
+00:01:29.180 --> 00:01:38.655
+points minus 1, just because of the way things will work in Python.
+
+00:01:38.655 --> 00:01:54.217
+But the key thing is what we&#x27;re summing is the observed at point L minus the
+
+00:01:54.217 --> 00:02:00.155
+predicted at point L-squared.
+
+00:02:04.015 --> 00:02:11.125
+And since we&#x27;re looking for the least squares fit, we want to minimize that.
+
+00:02:11.125 --> 00:02:14.775
+The smallest difference we can get.
+
+00:02:14.938 --> 00:02:28.696
+But Gauss&#x27;s advice was, minimize-- I&#x27;ll blame it on Gauss-- the distance between Ax
+
+00:02:28.696 --> 00:02:42.290
+and b squared, the L2 norm squared, which is just Ax minus b transpose Ax minus b.
+
+00:02:42.290 --> 00:02:45.108
+It&#x27;s a quadratic.
+
+00:02:45.108 --> 00:02:50.968
+And minimizing it gives me a system of linear equations.
+
+00:02:50.968 --> 00:02:53.248
+So in the end, they will have a solution.
+
+00:02:53.248 --> 00:02:55.578
+So that&#x27;s the whole point of least squares.
+
+00:02:55.578 --> 00:03:00.998
+We have an unsolvable problem, not no solution.
+
+00:03:00.998 --> 00:03:06.248
+We follow Gauss&#x27;s advice to get the best we can.
+
+00:03:06.248 --> 00:03:09.758
+And that does produce an answer.
+
+00:03:09.758 --> 00:03:17.528
+So this is-- if I multiply this out, it&#x27;s x transpose, A transpose, Ax.
+
+00:03:17.528 --> 00:03:20.748
+That comes from the squared term.
+
+00:03:20.748 --> 00:03:29.148
+And then I have probably these-- actually, probably I&#x27;ll get two of those, and then
+
+00:03:29.148 --> 00:03:35.018
+a constant term that has derivative 0 so it doesn&#x27;t enter.
+
+00:03:35.018 --> 00:03:37.508
+So this is what I&#x27;m minimizing.
+
+00:03:37.508 --> 00:03:40.718
+This is the loss function.
+
+00:03:40.833 --> 00:03:49.097
+So if we have a unit vector x, we can find the projection of a vector y onto that
+
+00:03:49.097 --> 00:03:50.532
+unit vector x.
+
+00:03:50.532 --> 00:03:51.412
+How do we do that?
+
+00:03:51.412 --> 00:03:56.952
+We just find the normal projection of that vector.
+
+00:03:56.952 --> 00:04:03.412
+That distance right there is called the scalar projection of y onto x.
+
+00:04:07.872 --> 00:04:14.155
+If you write down the length of the vector y, the norm of the vector y in the angle
+
+00:04:14.155 --> 00:04:20.438
+between y and x, then the dot product y.x is just equal to the magnitude of y times
+
+00:04:20.438 --> 00:04:24.072
+the cosine of the angle between the two vectors.
+
+00:04:24.072 --> 00:04:28.892
+Just simple trigonometry.
+
+00:04:28.892 --> 00:04:35.102
+We can also define what&#x27;s called the vector projection of y onto x as follows.
+
+00:04:35.102 --> 00:04:37.772
+So we just draw that same picture.
+
+00:04:37.772 --> 00:04:44.242
+So we can find the projection of y onto x and add that as a vector.
+
+00:04:44.242 --> 00:04:51.415
+And that&#x27;s just this scalar projection of y onto x times a unit vector
+
+00:04:51.415 --> 00:04:53.362
+in the x direction.
+
+00:04:53.362 --> 00:04:56.582
+So x actually is a unit vector in this example.
+
+00:04:56.582 --> 00:05:04.432
+So this vector projection of y to x is just defined as y dot x times x.

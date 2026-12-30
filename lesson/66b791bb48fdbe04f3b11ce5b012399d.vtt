@@ -1,0 +1,208 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.013
+OK, so one final idea here that we&#x27;re getting at, we&#x27;re kind of touching at with
+
+00:00:05.013 --> 00:00:09.040
+this transactions table, is this idea of having a soft deletion.
+
+00:00:09.700 --> 00:00:15.452
+So when I dropped something from my collections table, it actually ended
+
+00:00:15.452 --> 00:00:17.690
+up in my transactions table.
+
+00:00:17.780 --> 00:00:20.999
+So it wasn&#x27;t fully deleted in the sense that I&#x27;m keeping a record
+
+00:00:20.999 --> 00:00:22.040
+of it somewhere else.
+
+00:00:23.260 --> 00:00:26.666
+There&#x27;s also one more way, among many others, to implement this
+
+00:00:26.666 --> 00:00:27.910
+idea of soft deletions.
+
+00:00:27.980 --> 00:00:31.865
+It is not quite fully deleting something from my database, but instead keeping it
+
+00:00:31.865 --> 00:00:34.360
+around with a log that we&#x27;ve removed it in some way.
+
+00:00:34.860 --> 00:00:36.560
+Let&#x27;s look at this table here.
+
+00:00:36.900 --> 00:00:43.939
+I have collections, but I also have this column called deleted, and by default, the
+
+00:00:43.939 --> 00:00:45.720
+value here will be 0.
+
+00:00:45.940 --> 00:00:51.526
+That is, by default, I&#x27;ll add some artwork to my collections table,
+
+00:00:51.526 --> 00:00:53.360
+and deleted will be 0.
+
+00:00:53.900 --> 00:00:56.760
+If I want to delete a piece of artwork though.
+
+00:00:57.120 --> 00:00:57.990
+What could I do?
+
+00:00:58.280 --> 00:01:02.721
+Instead of deleting it fully from my table or removing the row, I could
+
+00:01:02.721 --> 00:01:03.910
+mark it as deleted.
+
+00:01:04.000 --> 00:01:07.200
+I could change the deleted column from a 0 to a 1.
+
+00:01:07.640 --> 00:01:10.040
+Let&#x27;s say I want to delete farmers working at dawn.
+
+00:01:10.420 --> 00:01:15.362
+Instead of writing literally delete from collections where a title equals farmers
+
+00:01:15.362 --> 00:01:20.182
+working at dawn, I could say update the deleted column of collections where the
+
+00:01:20.182 --> 00:01:23.660
+title is Farmers Working at dawn and make it not 0 but 1.
+
+00:01:24.550 --> 00:01:27.170
+Now, I&#x27;ve marked this item as deleted.
+
+00:01:27.470 --> 00:01:32.771
+I could run a query that excludes deleted items, but this row is still
+
+00:01:32.771 --> 00:01:34.210
+around in my table.
+
+00:01:34.750 --> 00:01:39.957
+So let&#x27;s try implanting this idea of a soft deletion inside of our collections table
+
+00:01:39.957 --> 00:01:44.730
+so that we don&#x27;t lose records of things we&#x27;ve actually had in our collection.
+
+00:01:45.115 --> 00:01:50.695
+So as you learned last week, we can use alter table to add a column to our
+
+00:01:50.695 --> 00:01:54.465
+collections table and by default make the value 0.
+
+00:01:54.845 --> 00:01:55.785
+So let&#x27;s try that.
+
+00:01:56.115 --> 00:02:00.705
+I&#x27;ll go back to my environment and now I&#x27;ll run alter table.
+
+00:02:00.925 --> 00:02:07.385
+I might say alter, alter table, and the table I want to alter, which is collections.
+
+00:02:08.045 --> 00:02:10.485
+Now I want to add the column deleted.
+
+00:02:11.195 --> 00:02:16.888
+Deleted to collections and I want to make this type integer to store whole numbers
+
+00:02:16.888 --> 00:02:22.095
+whether positive or negative, and the default value will be 0 in this case.
+
+00:02:22.555 --> 00:02:30.011
+Now I&#x27;ll hit enter and if I type schema collections, I should see I have my very own
+
+00:02:30.011 --> 00:02:33.295
+deleted column inside of collections.
+
+00:02:34.015 --> 00:02:37.405
+If I type, for instance, select star from collections.
+
+00:02:38.825 --> 00:02:44.586
+From collection semicolon, I&#x27;ll see that by default all of these values are 0 in my
+
+00:02:44.586 --> 00:02:45.905
+new deleted column.
+
+00:02:46.885 --> 00:02:52.464
+So instead of trying to delete, literally delete from collections, I could instead
+
+00:02:52.464 --> 00:02:53.485
+just update it.
+
+00:02:53.525 --> 00:02:57.825
+I could say take the updated column and flip it from a 0 to a 1.
+
+00:02:58.285 --> 00:03:04.895
+Let me try update collections and set the deleted, the deleted column equal to 1,
+
+00:03:04.895 --> 00:03:11.669
+where, let&#x27;s say the title equals farmers working at dawn, and my query wraps here,
+
+00:03:11.669 --> 00:03:14.525
+but it should still work just fine.
+
+00:03:15.185 --> 00:03:17.125
+I&#x27;ll hit semicolon, enter.
+
+00:03:17.675 --> 00:03:20.995
+Now, I didn&#x27;t use delete from, I used update.
+
+00:03:21.167 --> 00:03:25.959
+I want to apply a filter to remove those that have a deleted value
+
+00:03:25.959 --> 00:03:27.778
+that&#x27;s not equal to zero.
+
+00:03:28.278 --> 00:03:28.748
+Let&#x27;s try this.
+
+00:03:28.798 --> 00:03:36.648
+I&#x27;ll say select star from collections, where deleted does not equal 1.
+
+00:03:37.118 --> 00:03:39.978
+If I hit semicolon here, what do I see?
+
+00:03:40.358 --> 00:03:43.478
+Only those values that are not deleted.
+
+00:03:44.218 --> 00:03:50.260
+I could go ahead and find them, I could say maybe select star from collections,
+
+00:03:50.260 --> 00:03:56.684
+where deleted actually is one, really equals one, like this, and now I see all those
+
+00:03:56.684 --> 00:03:58.978
+rows that I marked as deleted.
+
+00:03:59.439 --> 00:04:03.681
+One of them is we keep data around, we don&#x27;t actually formally delete it, we can
+
+00:04:03.681 --> 00:04:05.059
+still recover it later on.
+
+00:04:05.559 --> 00:04:08.289
+But it also has some tricky ethical questions too.
+
+00:04:08.449 --> 00:04:13.175
+Like it&#x27;s OK if we&#x27;re talking about artwork here, but if you&#x27;re talking about user
+
+00:04:13.175 --> 00:04:17.209
+data, is it right to only soft delete it if they ask you to delete it?
+
+00:04:17.409 --> 00:04:21.582
+And particularly in conversation with um new frameworks like GDPR and the right to
+
+00:04:21.582 --> 00:04:24.738
+be forgotten and so on, it&#x27;s up to you as a programmer to make
+
+00:04:24.738 --> 00:04:25.959
+the right decision here.
+
+00:04:26.129 --> 00:04:29.975
+When should you find data that&#x27;s sensitive enough and actually delete it, or when is
+
+00:04:29.975 --> 00:04:33.729
+it better to just soft delete it and keep it around in case you need it for later.

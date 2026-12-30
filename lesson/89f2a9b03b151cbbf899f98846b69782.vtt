@@ -1,0 +1,349 @@
+WEBVTT
+
+00:00:00.061 --> 00:00:04.679
+But a singly linked list is comprised of nodes, nodes just being an abstract term--
+
+00:00:04.679 --> 00:00:08.851
+it&#x27;s just something I&#x27;m calling that&#x27;s a kind of structure, basically, I&#x27;m?
+
+00:00:08.851 --> 00:00:14.691
+Just going to call it a node-- and this node has two members, or two fields.
+
+00:00:14.691 --> 00:00:20.011
+It has data, usually an integer, a character float, or could be some other data type
+
+00:00:20.011 --> 00:00:22.291
+that you&#x27;ve defined with a type def.
+
+00:00:22.291 --> 00:00:27.791
+And it contains a pointer to another node of the same type.
+
+00:00:27.791 --> 00:00:34.881
+So we have two things inside of this node, data and a pointer to another node.
+
+00:00:34.881 --> 00:00:39.251
+And if you start to visualize this, you can think about it like a chain of nodes
+
+00:00:39.251 --> 00:00:40.781
+that are connected together.
+
+00:00:40.781 --> 00:00:45.103
+We have the first node, it contains data, and a pointer to the second node, which
+
+00:00:45.103 --> 00:00:47.611
+contains data, and a pointer to the third node.
+
+00:00:47.611 --> 00:00:51.375
+And so that&#x27;s why we call it a linked list, they&#x27;re linked together.
+
+00:00:51.471 --> 00:00:53.421
+So what then is a linked list?
+
+00:00:53.421 --> 00:00:58.366
+Well, let me propose that a linked list is a list whereby you&#x27;re just using pointers
+
+00:00:58.366 --> 00:01:01.251
+to link things together in the computer&#x27;s memory.
+
+00:01:01.251 --> 00:01:05.436
+So, for instance, if here is our Canvas of memory, and there&#x27;s a lot of places that
+
+00:01:05.436 --> 00:01:09.621
+things could end up in this story, suppose that I want to store the number 1 first.
+
+00:01:09.621 --> 00:01:11.691
+Well, that location happens to be available.
+
+00:01:11.691 --> 00:01:13.241
+And so I plop the number 1 there.
+
+00:01:13.241 --> 00:01:17.571
+We know from last week that every byte in a computer can be uniquely addressed.
+
+00:01:17.571 --> 00:01:22.067
+Just like this building is 45 Quincy Street, this is maybe byte number OX 1, 2, 3
+
+00:01:22.067 --> 00:01:24.231
+Using last week&#x27;s hexadecimal notation.
+
+00:01:24.231 --> 00:01:28.461
+Now, suppose for the sake of discussion, that maybe this space is being used.
+
+00:01:28.461 --> 00:01:29.671
+This space is being used.
+
+00:01:29.671 --> 00:01:30.711
+This space is being used.
+
+00:01:30.711 --> 00:01:32.781
+So there&#x27;s no room at the moment.
+
+00:01:32.781 --> 00:01:34.821
+Immediately next to this number 1.
+
+00:01:34.821 --> 00:01:35.801
+That&#x27;s OK.
+
+00:01:35.801 --> 00:01:38.914
+Why don&#x27;t I go ahead and plop the number 2 where there is room, which
+
+00:01:38.914 --> 00:01:39.771
+is maybe over here?
+
+00:01:39.771 --> 00:01:42.741
+Maybe that location for the sake of discussion is OX 4, 5, 6.
+
+00:01:42.741 --> 00:01:43.871
+Where do I put the 3?
+
+00:01:43.871 --> 00:01:48.051
+Well, maybe it ends up over here, and that happens to be location OX 7, 8, 9.
+
+00:01:48.051 --> 00:01:51.131
+So no longer are these three integers contiguous.
+
+00:01:51.131 --> 00:01:55.897
+Back to back to back, they&#x27;re sort of all over the place in memory, but that&#x27;s OK
+
+00:01:55.897 --> 00:02:00.839
+because if I can somehow connect these dots by pointing one to the other, one to the
+
+00:02:00.839 --> 00:02:04.310
+other, maybe I can kind of stitch together a data structure
+
+00:02:04.310 --> 00:02:05.781
+in the computer&#x27;s memory.
+
+00:02:05.781 --> 00:02:10.551
+And I can if we used last week&#x27;s building block of pointers.
+
+00:02:10.551 --> 00:02:14.751
+Let me waste a little bit of space by using another byte.
+
+00:02:14.751 --> 00:02:17.121
+Or technically, it might be as many as eight more bytes.
+
+00:02:17.121 --> 00:02:18.371
+So this is not drawn to scale.
+
+00:02:18.371 --> 00:02:21.771
+But pointers, recall, typically take up eight bytes or 64 bits nowadays.
+
+00:02:21.771 --> 00:02:25.101
+But I want to draw these things more cleanly as simple rectangles here.
+
+00:02:25.101 --> 00:02:26.481
+So here&#x27;s still an int.
+
+00:02:26.481 --> 00:02:27.621
+Here&#x27;s still an int.
+
+00:02:27.621 --> 00:02:28.731
+Here&#x27;s still an int.
+
+00:02:28.731 --> 00:02:33.352
+But let me propose that if for every integer in this list, let me also allocate a
+
+00:02:33.352 --> 00:02:35.291
+pointer, a pointer, and a pointer.
+
+00:02:35.291 --> 00:02:38.931
+So each one can point to another location.
+
+00:02:39.042 --> 00:02:44.636
+So with this struct node in place, we can now start building our linked list.
+
+00:02:44.636 --> 00:02:49.704
+And the very first thing that we&#x27;re going to want to do, is we want to define our
+
+00:02:49.704 --> 00:02:51.456
+list as a pointer to a node.
+
+00:02:51.456 --> 00:02:55.395
+And the reason for this is because our linked list is a chain of nodes that are all
+
+00:02:55.395 --> 00:02:56.486
+linked with each other.
+
+00:02:56.486 --> 00:03:03.036
+So we want to define this node * list, so this is a list variable that represents a
+
+00:03:03.036 --> 00:03:04.456
+pointer to a node.
+
+00:03:04.456 --> 00:03:06.586
+And we&#x27;re going to start off with null.
+
+00:03:06.586 --> 00:03:09.676
+Or in other words, right now, we don&#x27;t really have a linked list.
+
+00:03:09.676 --> 00:03:11.996
+It&#x27;s just empty at the moment.
+
+00:03:11.996 --> 00:03:16.733
+And if you look below, at the bottom half of this slide, you&#x27;ll see that we have
+
+00:03:16.733 --> 00:03:20.936
+this arrow called list representing a pointer to nothing at the moment.
+
+00:03:20.936 --> 00:03:25.736
+But now let&#x27;s go ahead and create our very first node for this linked list.
+
+00:03:25.736 --> 00:03:31.086
+So notice how we&#x27;ve went ahead and changed our variable name to &quot;n&quot; now to represent
+
+00:03:31.086 --> 00:03:31.786
+a new node.
+
+00:03:31.786 --> 00:03:36.736
+And we&#x27;re going to now allocate memory within our computer to create this node.
+
+00:03:36.736 --> 00:03:40.759
+We&#x27;re going to use the malloc function, and with the malloc function, you have to
+
+00:03:40.759 --> 00:03:44.186
+tell it exactly how much space you want it to allocate within memory.
+
+00:03:44.186 --> 00:03:47.936
+So what we&#x27;re going to do is called sizeof(node).
+
+00:03:47.936 --> 00:03:53.297
+So that allows us to tell the computer we want exactly just enough space to allocate
+
+00:03:53.297 --> 00:03:56.296
+one node struct and from there, we&#x27;re all good.
+
+00:03:56.296 --> 00:04:01.796
+So if we go to the next slide here, you&#x27;ll see now that we have this familiar
+
+00:04:01.796 --> 00:04:06.296
+two-box structure that we defined earlier in this presentation.
+
+00:04:06.296 --> 00:04:11.244
+And then if you take a look on this slide here, we&#x27;re now going to define what
+
+00:04:11.244 --> 00:04:12.956
+phrase is within this node.
+
+00:04:12.956 --> 00:04:19.082
+So we&#x27;re going to call the phrase attribute of n, which is our node, and we&#x27;re going
+
+00:04:19.082 --> 00:04:20.686
+to set it equal to Hi!
+
+00:04:20.686 --> 00:04:24.286
+So now if you take a look at that first box at the bottom, you see that Hi!
+
+00:04:24.286 --> 00:04:29.326
+Is now populated within the phrase box of our node n.
+
+00:04:29.326 --> 00:04:32.589
+We then want to make sure we have something set for next since this
+
+00:04:32.589 --> 00:04:33.416
+is a linked list.
+
+00:04:33.416 --> 00:04:35.336
+So we want to make sure we have a chain going.
+
+00:04:35.336 --> 00:04:38.756
+And so far, we only have one node within our linked list.
+
+00:04:38.756 --> 00:04:42.946
+So I&#x27;m going to go ahead and set next to null for the time being.
+
+00:04:43.298 --> 00:04:47.761
+Instead of updating that address to be that of this node, let&#x27;s rewind to where we
+
+00:04:47.761 --> 00:04:52.278
+were a moment ago where list is still pointing at the original, n is still pointing
+
+00:04:52.278 --> 00:04:53.748
+at the new chunk of memory.
+
+00:04:53.748 --> 00:04:54.958
+And what should I do instead?
+
+00:04:54.958 --> 00:04:57.728
+Well, what should I do is maybe this.
+
+00:04:57.728 --> 00:05:01.578
+Let&#x27;s go to the next field of the new node.
+
+00:05:01.578 --> 00:05:03.008
+So follow the arrow.
+
+00:05:03.008 --> 00:05:04.238
+Go to the next field.
+
+00:05:04.238 --> 00:05:06.398
+And what should I put here instead?
+
+00:05:06.398 --> 00:05:10.958
+Why don&#x27;t I put the memory address of the original node?
+
+00:05:10.958 --> 00:05:11.988
+How can I get that?
+
+00:05:11.988 --> 00:05:13.488
+Well, that&#x27;s actually this.
+
+00:05:13.488 --> 00:05:18.858
+So if list is pointing at the original node, I can just copy that address into this
+
+00:05:18.858 --> 00:05:23.258
+next field, which has the effect of doing that, albeit in duplicate.
+
+00:05:23.258 --> 00:05:27.818
+I&#x27;ve updated the next field to point at the very thing that the original list is
+
+00:05:27.818 --> 00:05:28.958
+already pointing at.
+
+00:05:28.958 --> 00:05:33.368
+And now for the sake of discussion, let me get rid of my temporary node called n.
+
+00:05:33.368 --> 00:05:40.676
+And what you&#x27;ll see, ultimately, is that once we set list equal to n and get rid of
+
+00:05:40.676 --> 00:05:46.487
+it, now we can just treat the whole linked list as being connected
+
+00:05:46.487 --> 00:05:48.208
+and linked this way.
+
+00:05:48.208 --> 00:05:50.456
+So linked lists are advantageous because you can insert.
+
+00:05:50.456 --> 00:05:51.086
+You can remove.
+
+00:05:51.086 --> 00:05:54.611
+And you don&#x27;t have to worry about moving everything around in memory, like you would
+
+00:05:54.611 --> 00:05:55.156
+for an array.
+
+00:05:55.156 --> 00:05:58.869
+They don&#x27;t really give faster access to elements, though, because you lose binary
+
+00:05:58.869 --> 00:06:02.215
+search, at least as we discussed, because you don&#x27;t have random access to
+
+00:06:02.215 --> 00:06:03.406
+any of the nodes directly.
+
+00:06:03.406 --> 00:06:08.005
+Easier to sort, not really because there&#x27;s so much more work to do back and forth,
+
+00:06:08.005 --> 00:06:08.846
+back and forth.
+
+00:06:08.846 --> 00:06:12.226
+Whereas, with arrays, you can just swap things using their indices.
+
+00:06:12.226 --> 00:06:14.366
+Less memory is used, your opposite is true.
+
+00:06:14.366 --> 00:06:18.296
+You&#x27;re using more memory, like an extra space for all of those pointers as well.

@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.769
+And the solution to this comes in a number of possible options.
+
+00:00:02.769 --> 00:00:06.384
+But one option is to take advantage of a tool like Docker, which is
+
+00:00:06.384 --> 00:00:08.489
+some sort of containerization software.
+
+00:00:08.489 --> 00:00:12.418
+And by containerization software, what we&#x27;re talking about is the idea that when
+
+00:00:12.418 --> 00:00:16.348
+we&#x27;re running an application, instead of just running it on your computer, we&#x27;re
+
+00:00:16.348 --> 00:00:19.049
+going to run it inside of a container on your computer.
+
+00:00:19.049 --> 00:00:22.479
+And each container is going to contain its own configuration.
+
+00:00:22.479 --> 00:00:25.379
+It&#x27;s going to have certain packages installed.
+
+00:00:25.379 --> 00:00:28.149
+It&#x27;s going to have certain versions of certain pieces of software.
+
+00:00:28.149 --> 00:00:30.939
+It&#x27;s going to be configured in exactly the same way.
+
+00:00:30.939 --> 00:00:35.149
+And by leveraging a tool like Docker, you can make sure that so long as you provide
+
+00:00:35.149 --> 00:00:39.358
+the right instructions for how to start up and set up these containers, then if you
+
+00:00:39.358 --> 00:00:43.314
+are working on the application and someone you&#x27;re working with, some colleague
+
+00:00:43.314 --> 00:00:47.017
+that&#x27;s also working on the same project, so long as you&#x27;re using the same
+
+00:00:47.017 --> 00:00:51.277
+instructions for how to set up a Docker container, you&#x27;re going to be working in the
+
+00:00:51.277 --> 00:00:55.334
+identical environments, that if a package is installed on your computer, in your
+
+00:00:55.334 --> 00:00:59.189
+container, it&#x27;s going to be installed in your colleague&#x27;s container as well.
+
+00:00:59.189 --> 00:01:02.639
+And the advantage of this too works with this idea of continuous delivery.
+
+00:01:02.639 --> 00:01:06.624
+When you want to deliver and deploy your application to the internet, you can run
+
+00:01:06.624 --> 00:01:10.608
+your application inside of that exact same container, set up using the exact same
+
+00:01:10.608 --> 00:01:14.642
+set of instructions, so that you don&#x27;t have to worry about the nightmare headaches
+
+00:01:14.642 --> 00:01:18.676
+of trying to make sure that all the right packages and all the right versions are,
+
+00:01:18.676 --> 00:01:20.030
+in fact, installed on the server.
+
+00:01:20.358 --> 00:01:24.754
+Docker might remind you of the idea of a virtual machine or a VM if you&#x27;re familiar
+
+00:01:24.754 --> 00:01:25.708
+with that concept.
+
+00:01:25.708 --> 00:01:28.828
+GitHub uses VMs, for instance, when running its GitHub Actions.
+
+00:01:28.828 --> 00:01:30.338
+They are, in fact, different.
+
+00:01:30.338 --> 00:01:34.723
+A VM is effectively running an entire virtual computer with its own virtual
+
+00:01:34.723 --> 00:01:39.575
+operating system and libraries and application running on top of that all inside of
+
+00:01:39.575 --> 00:01:40.628
+your own computer.
+
+00:01:40.628 --> 00:01:44.668
+So a virtual machine ends up taking up a lot of memory, taking up a lot of space.
+
+00:01:44.668 --> 00:01:47.628
+Docker containers, meanwhile, are a bit lighter-weight.
+
+00:01:47.628 --> 00:01:49.418
+They don&#x27;t have their own operating system.
+
+00:01:49.418 --> 00:01:52.978
+They&#x27;re all running still on top of the host operating system.
+
+00:01:52.978 --> 00:01:57.240
+But there is this Docker layer in-between that keeps track of all of these various
+
+00:01:57.240 --> 00:02:01.607
+different containers and keeps track of for each container such that every container
+
+00:02:01.607 --> 00:02:05.558
+can have its own separate set of libraries, separate set of binaries, and an
+
+00:02:05.558 --> 00:02:07.378
+application running on top of that.
+
+00:02:07.378 --> 00:02:10.895
+So the advantage then of containerization is that these containers are
+
+00:02:10.895 --> 00:02:13.558
+lighter-weight than having an entire virtual machine.
+
+00:02:13.558 --> 00:02:17.538
+But they can still keep their own environment consistent such that you can feel
+
+00:02:17.538 --> 00:02:21.568
+confident that if the application is working in a Docker container, you can have
+
+00:02:21.568 --> 00:02:25.699
+that Docker container running on your computer, on someone else&#x27;s computer, on the
+
+00:02:25.699 --> 00:02:29.729
+server to guarantee that the application is going to work the way that you would
+
+00:02:29.729 --> 00:02:30.583
+actually expect it to.
+
+00:02:30.658 --> 00:02:33.568
+So imagine now I want to deploy my application.
+
+00:02:33.568 --> 00:02:38.012
+But instead of using SQLite, I would like to use Postgres, for example, as the
+
+00:02:38.012 --> 00:02:40.348
+database server that I would like to run.
+
+00:02:40.348 --> 00:02:44.901
+Well, that would seem to be pretty complicated for me to test on my own because now
+
+00:02:44.901 --> 00:02:49.345
+in addition to running my web application in one server, effectively, I also need
+
+00:02:49.345 --> 00:02:53.733
+another server that&#x27;s running Postgres, for example, such that I can communicate
+
+00:02:53.733 --> 00:02:55.708
+with that Postgres database instead.
+
+00:02:55.708 --> 00:02:59.088
+And that&#x27;s going to be even harder for other people to be able to work on as well.
+
+00:02:59.088 --> 00:03:02.458
+Potentially, it might be difficult to get the server to work in that way too.
+
+00:03:02.458 --> 00:03:06.755
+But the nice thing about Docker is that I can run each of these processes in a
+
+00:03:06.755 --> 00:03:08.518
+different container effectively.
+
+00:03:08.518 --> 00:03:12.024
+I can have one container that&#x27;s running my web application using
+
+00:03:12.024 --> 00:03:13.558
+this Docker file right here.
+
+00:03:13.558 --> 00:03:17.008
+And I can have another container that&#x27;s just going to run Postgres.
+
+00:03:17.008 --> 00:03:21.600
+And as long as other people also have access to that same container for running
+
+00:03:21.600 --> 00:03:26.134
+Postgres, they can be working in an identical environment to the one that I am
+
+00:03:26.134 --> 00:03:26.983
+working in as well.

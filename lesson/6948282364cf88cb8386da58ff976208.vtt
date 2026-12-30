@@ -1,0 +1,223 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.172
+And so there are three big pillars of Redux.
+
+00:00:03.172 --> 00:00:06.242
+One is that there is a single source of truth for all of the data.
+
+00:00:06.242 --> 00:00:09.072
+So in the Flux architecture, there might be multiple stores.
+
+00:00:09.072 --> 00:00:13.804
+But in Redux, there&#x27;s just one, one big object that keeps track
+
+00:00:13.804 --> 00:00:15.982
+of all the application state.
+
+00:00:15.982 --> 00:00:19.871
+The only way that you can update the state is by an action that triggers a
+
+00:00:19.871 --> 00:00:21.342
+re-computation of the state.
+
+00:00:21.342 --> 00:00:26.362
+And so it&#x27;s very similar to the Flux in that the only way that you can update a
+
+00:00:26.362 --> 00:00:28.522
+store is by dispatching an action.
+
+00:00:28.522 --> 00:00:37.779
+And Redux is very similar in that the only way to update the centralized data-- so
+
+00:00:37.779 --> 00:00:43.762
+you can think of the store as one big thing in Redux.
+
+00:00:43.762 --> 00:00:46.932
+And the only way to update that is by dispatching an action.
+
+00:00:52.582 --> 00:00:56.302
+And lastly, updates are made using a pure function.
+
+00:00:56.302 --> 00:01:00.752
+And so by pure function, I mean a function that takes in arguments and will always
+
+00:01:00.752 --> 00:01:03.032
+return the same thing for those arguments.
+
+00:01:03.032 --> 00:01:07.803
+So it&#x27;s fully deterministic, meaning given the same arguments, it will always return
+
+00:01:07.803 --> 00:01:08.712
+the same answer.
+
+00:01:08.712 --> 00:01:12.493
+And also, it doesn&#x27;t look anywhere else other than those arguments for the
+
+00:01:12.493 --> 00:01:13.822
+computation that it gives.
+
+00:01:13.822 --> 00:01:19.594
+So you&#x27;re not using things like the current time or anything in the environment to
+
+00:01:19.594 --> 00:01:22.902
+calculate things, only a function of the input.
+
+00:01:22.902 --> 00:01:24.482
+And lastly, there are no side effects.
+
+00:01:24.482 --> 00:01:28.302
+So I take input, and I give output.
+
+00:01:28.302 --> 00:01:29.512
+And I don&#x27;t do anything else.
+
+00:01:29.512 --> 00:01:30.452
+I don&#x27;t print.
+
+00:01:30.452 --> 00:01:32.992
+I don&#x27;t change variables outside my scope, nothing like that.
+
+00:01:33.167 --> 00:01:39.022
+So there&#x27;s this thing called a reducer, which is what calculates the next state.
+
+00:01:39.022 --> 00:01:42.739
+And so it takes a previous state, and it takes some information on
+
+00:01:42.739 --> 00:01:43.922
+how it should update.
+
+00:01:43.922 --> 00:01:47.272
+And it goes ahead and applies the update and returns some new state.
+
+00:01:47.272 --> 00:01:51.232
+So some constraints, it should be a pure function.
+
+00:01:51.232 --> 00:01:53.222
+So in other words, the result is deterministic.
+
+00:01:53.222 --> 00:01:56.102
+So given the same input, it&#x27;ll always give the same output.
+
+00:01:56.102 --> 00:01:59.712
+And it&#x27;s determined exclusively by those arguments.
+
+00:01:59.712 --> 00:02:03.449
+And there are no side effects, so no logging, no changing variables, no doing
+
+00:02:03.449 --> 00:02:07.332
+anything like that-- no changing variables outside of its own scope that should.
+
+00:02:07.332 --> 00:02:08.602
+Should be immutable.
+
+00:02:08.602 --> 00:02:11.752
+And so we&#x27;ve talked about immutability in previous lectures.
+
+00:02:11.752 --> 00:02:15.382
+So it should always return a new object.
+
+00:02:15.382 --> 00:02:18.080
+So the keys in the object might not change, but the object
+
+00:02:18.080 --> 00:02:19.522
+reference itself should change.
+
+00:02:20.065 --> 00:02:24.745
+But it does definitely add to our scalability.
+
+00:02:24.745 --> 00:02:27.755
+But sometimes the complexity isn&#x27;t necessarily worth it.
+
+00:02:27.755 --> 00:02:31.855
+And so you have to ask yourself some questions, like is
+
+00:02:31.855 --> 00:02:34.315
+the complexity actually worth it?
+
+00:02:34.315 --> 00:02:36.355
+Have I run into some pain points yet?
+
+00:02:36.355 --> 00:02:40.795
+And so, generally, what I do is I do as much as I can with local component state.
+
+00:02:40.795 --> 00:02:46.635
+And then if I end up running into scalability issues, I then move to Redux.
+
+00:02:46.635 --> 00:02:50.359
+And it doesn&#x27;t necessarily mean that I implement my entire app then run into the
+
+00:02:50.359 --> 00:02:52.035
+paint points and start adding Redux.
+
+00:02:52.035 --> 00:02:53.455
+It might be just some forethought.
+
+00:02:53.455 --> 00:02:58.001
+Maybe I&#x27;m going to start planning as if I&#x27;m using only component state, and then I
+
+00:02:58.001 --> 00:03:01.493
+see that I&#x27;m going to run into pain points and then know that I
+
+00:03:01.493 --> 00:03:03.545
+should use Redux before implementing.
+
+00:03:03.545 --> 00:03:05.815
+And, again, what are these pain points?
+
+00:03:05.815 --> 00:03:08.845
+Well, maybe you&#x27;re forgetting to pass a prop.
+
+00:03:08.845 --> 00:03:13.074
+Maybe you&#x27;re directly managing a deeply nested state when you
+
+00:03:13.074 --> 00:03:15.085
+don&#x27;t necessarily need to be.
+
+00:03:15.085 --> 00:03:19.150
+Maybe you have a lot of duplicate information in your state, where you can just
+
+00:03:19.150 --> 00:03:23.215
+instead put it in your Redux store and listen to those values when you need to.
+
+00:03:23.215 --> 00:03:25.645
+Maybe you&#x27;re not updating all the dependent props.
+
+00:03:25.645 --> 00:03:31.555
+A way you can fix that in Redux is just by having all of those props listened to in
+
+00:03:31.555 --> 00:03:35.115
+the reducer when you&#x27;re going to update the state.
+
+00:03:35.115 --> 00:03:39.439
+Maybe you have a component with a large number of props because it needs to pass as
+
+00:03:39.439 --> 00:03:43.658
+props to the children, and we can just bypass that by using that connect function
+
+00:03:43.658 --> 00:03:47.305
+and hopping down to the children very low in the tree and listening in
+
+00:03:47.305 --> 00:03:48.295
+to the Redux store.
+
+00:03:48.295 --> 00:03:51.165
+And maybe you have some uncertainty where a piece of data is managed.
+
+00:03:51.165 --> 00:03:55.090
+And the nice thing about Redux here is if I want to change some logic in how the
+
+00:03:55.090 --> 00:03:57.985
+store is updated, I know I should be looking at my reducer.
+
+00:03:57.985 --> 00:04:02.327
+If I want to add a new or change the way that an asynchronous action is fired, I
+
+00:04:02.327 --> 00:04:04.715
+know I should be looking at my actions file.
+
+00:04:04.715 --> 00:04:09.409
+So it&#x27;s very easy for us to know exactly where the logic for
+
+00:04:09.409 --> 00:04:10.032
+a particular thing lives.

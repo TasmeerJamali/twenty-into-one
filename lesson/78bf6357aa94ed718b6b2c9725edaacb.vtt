@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.703
+So our goal then is to re-implement something like this, but now not using a view.
+
+00:00:06.703 --> 00:00:13.904
+In this case, using a stored procedure, we could simply call to find all the items
+
+00:00:13.904 --> 00:00:17.153
+that have not been marked as deleted.
+
+00:00:17.153 --> 00:00:21.983
+So to create a stored procedure, we have some syntax we can use.
+
+00:00:21.983 --> 00:00:24.923
+And that syntax looks a bit like this.
+
+00:00:24.923 --> 00:00:29.803
+We could say create procedure and give it some name.
+
+00:00:29.803 --> 00:00:35.220
+Well, this procedure we could call maybe current collections, being able to view
+
+00:00:35.220 --> 00:00:39.013
+what is inside our collection and not marked as deleted.
+
+00:00:39.013 --> 00:00:46.398
+We could then, similar to a trigger, say begin after which we say the SQL statements
+
+00:00:46.398 --> 00:00:50.003
+we want to run as part of this procedure.
+
+00:00:50.003 --> 00:00:56.927
+So begin, we then type the SQL statements we want to run, and finally say end, this
+
+00:00:56.927 --> 00:00:59.263
+is the end of our procedure.
+
+00:00:59.583 --> 00:01:03.430
+I could say call current collection.
+
+00:01:03.430 --> 00:01:05.800
+I think we called it collection, singular.
+
+00:01:05.800 --> 00:01:09.310
+And I&#x27;ll say this, semicolon there.
+
+00:01:09.310 --> 00:01:15.680
+Now, I should see all of the items that are marked as not deleted.
+
+00:01:15.680 --> 00:01:20.930
+So using call, can I then call this procedure I&#x27;ve made and stored?
+
+00:01:20.930 --> 00:01:22.540
+Let&#x27;s try deleting something.
+
+00:01:22.540 --> 00:01:25.480
+I&#x27;ll try maybe deleting Farmers Working at Dawn.
+
+00:01:25.480 --> 00:01:35.661
+I could say update, in this case, collections and set deleted equal to 1 where the
+
+00:01:35.661 --> 00:01:41.620
+title equals Farmers Working at Dawn, semicolon.
+
+00:01:41.620 --> 00:01:42.790
+I&#x27;ll Enter again.
+
+00:01:42.790 --> 00:01:44.950
+I&#x27;ll see one row has changed.
+
+00:01:44.950 --> 00:01:52.201
+If I call current collection again, like this, semicolon Enter, I&#x27;ll see that
+
+00:01:52.201 --> 00:01:55.120
+particular artwork is now gone.
+
+00:01:55.120 --> 00:02:01.060
+It&#x27;s not returned to me by the query that was part of my procedure.
+
+00:02:01.060 --> 00:02:06.654
+So this then is one example of a stored procedure, one way of saving a query and
+
+00:02:06.654 --> 00:02:10.570
+calling it again and again if I might use it very often.

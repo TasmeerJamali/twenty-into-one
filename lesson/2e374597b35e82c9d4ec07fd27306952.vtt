@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.357 --> 00:00:10.488
+So now what happens when you have multiple parallel instructions that are accessing
+
+00:00:10.488 --> 00:00:12.807
+the same locations?
+
+00:00:18.487 --> 00:00:24.007
+So here we have two threads, one inserting x and one inserting y.
+
+00:00:24.007 --> 00:00:27.337
+And x goes, it does its thing.
+
+00:00:27.337 --> 00:00:35.841
+It hashes to there, and it then sets the next pointer to be the-- to
+
+00:00:35.841 --> 00:00:38.967
+add itself into the list.
+
+00:00:38.967 --> 00:00:43.272
+And then there&#x27;s this other thing going on in parallel which effectively says, oh,
+
+00:00:43.272 --> 00:00:44.217
+I&#x27;m going to hash.
+
+00:00:44.217 --> 00:00:45.837
+Oh, we&#x27;re going to the same slot.
+
+00:00:45.837 --> 00:00:48.867
+It doesn&#x27;t know that somebody is already there.
+
+00:00:48.867 --> 00:00:57.327
+And so then it decides it&#x27;s going to put itself in as the first element of the list.
+
+00:00:57.327 --> 00:01:03.807
+And then it sets the value of y-- it sets the value of the slot to point to y.
+
+00:01:03.807 --> 00:01:09.207
+And then along comes x, finishing off what it&#x27;s doing, and it points the value to x.
+
+00:01:09.207 --> 00:01:16.739
+And you can see that we have a race bug here, a really nasty one because we&#x27;ve just
+
+00:01:16.739 --> 00:01:20.187
+destroyed the integrity of our system.
+
+00:01:20.187 --> 00:01:25.296
+We now have-- in particular, y is sort of floating, not in the list when it&#x27;s
+
+00:01:25.296 --> 00:01:27.087
+supposed to be in the list.
+
+00:01:27.792 --> 00:01:32.516
+So the standard solution to this is to make some of these instructions be atomic.
+
+00:01:35.026 --> 00:01:40.317
+And what that means is the rest of the system can never view them
+
+00:01:40.317 --> 00:01:42.596
+as being partially executed.
+
+00:01:42.596 --> 00:01:48.871
+So they either all have been executed or none of them have been executed at any
+
+00:01:48.871 --> 00:01:53.636
+point in time as far as the rest of the system is concerned.
+
+00:01:53.636 --> 00:01:58.563
+And the part of code that is within the atomic region is
+
+00:01:58.563 --> 00:02:01.026
+called the critical section.
+
+00:02:01.026 --> 00:02:06.750
+And, typically, a critical section of code is some place that should not be being
+
+00:02:06.750 --> 00:02:08.572
+executed by two things at the same time.
+
+00:02:08.753 --> 00:02:14.486
+So the standard solution to atomicity is to use what&#x27;s called a mutex lock, or a
+
+00:02:14.486 --> 00:02:16.063
+mutual exclusion lock.
+
+00:02:16.063 --> 00:02:19.453
+And it&#x27;s basically an object with a lock and unlock member functions.
+
+00:02:19.453 --> 00:02:26.672
+And an attempt by a thread to lock an already locked mutex causes the thread to
+
+00:02:26.672 --> 00:02:31.423
+block-- that is, wait-- until the mutex is unlocked.
+
+00:02:31.423 --> 00:02:36.497
+So if somebody grabs the lock, somebody else grabs the lock and it&#x27;s already taken,
+
+00:02:36.497 --> 00:02:37.903
+then they have to wait.
+
+00:02:37.903 --> 00:02:42.573
+And they sit there waiting until this guy says, yes, I&#x27;m going to release it.
+
+00:02:44.329 --> 00:02:51.059
+So what we&#x27;ll do now is we&#x27;ll make each slot be a struct with a mutex L, and a
+
+00:02:51.059 --> 00:02:54.079
+pointer, head, to the slot context.
+
+00:02:54.079 --> 00:03:01.492
+So it&#x27;s going to be the same data structure we had before but now I&#x27;m going to have
+
+00:03:01.492 --> 00:03:07.654
+not just the pointer from the slot but I&#x27;ll also have a-- also have a
+
+00:03:07.654 --> 00:03:09.619
+lock in that position.
+
+00:03:09.619 --> 00:03:18.128
+And so the idea of-- in the code now is that before I access the lock-- before I
+
+00:03:18.128 --> 00:03:25.999
+access the list, I&#x27;m going to lock that list in the table by locking slot.
+
+00:03:25.999 --> 00:03:30.301
+Then I&#x27;ll do the things that I need to do, and then I&#x27;ll unlock it, and now anything
+
+00:03:30.301 --> 00:03:31.069
+else can go on.
+
+00:03:31.069 --> 00:03:36.976
+Because what&#x27;s happening is-- the reason we&#x27;re getting into trouble is because we&#x27;ve
+
+00:03:36.976 --> 00:03:40.069
+got some sort of interleaving of operations.
+
+00:03:40.069 --> 00:03:46.072
+And our goal is to make sure that it&#x27;s either doing this or doing this, and never
+
+00:03:46.072 --> 00:03:52.149
+this, to make sure that-- so that each thing, each piece of code, is restoring the
+
+00:03:52.149 --> 00:03:56.669
+invariant of correctness after it executes the pointer swaps.
+
+00:03:56.669 --> 00:04:01.519
+The invariance in this case is that the elements are in a list.
+
+00:04:01.519 --> 00:04:04.489
+And so you want to restore that with each one.
+
+00:04:07.089 --> 00:04:12.750
+So mutexes-- this is one way you can use mutexes to implement atomicity.

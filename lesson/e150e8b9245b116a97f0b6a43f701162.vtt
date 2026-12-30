@@ -1,0 +1,256 @@
+WEBVTT
+
+00:00:00.147 --> 00:00:04.987
+Let me first tell you some motivations for computing document distance.
+
+00:00:04.987 --> 00:00:10.107
+Let&#x27;s say you&#x27;re Google and you&#x27;re cataloging the entire web.
+
+00:00:10.107 --> 00:00:14.037
+You&#x27;d like to know when two web pages are basically identical.
+
+00:00:14.037 --> 00:00:17.967
+Because then you store less and because you present it differently to the user.
+
+00:00:17.967 --> 00:00:19.747
+You say, well, there&#x27;s this page.
+
+00:00:19.747 --> 00:00:21.297
+And there&#x27;s lots of extra copies.
+
+00:00:21.297 --> 00:00:24.447
+But you just need-- here&#x27;s the canonical one.
+
+00:00:24.447 --> 00:00:25.787
+Or you&#x27;re Wikipedia.
+
+00:00:25.787 --> 00:00:27.957
+And I don&#x27;t know if you&#x27;ve ever looked at Wikipedia.
+
+00:00:27.957 --> 00:00:29.747
+There&#x27;s a list of all mirrors of Wikipedia.
+
+00:00:29.747 --> 00:00:31.577
+There&#x27;s like millions of them.
+
+00:00:31.577 --> 00:00:34.597
+And they find them by hand.
+
+00:00:34.597 --> 00:00:37.137
+But you could do that using document distance.
+
+00:00:37.137 --> 00:00:41.882
+Say, are these basically identical other than like some stuff at the-- junk at the
+
+00:00:41.882 --> 00:00:43.097
+beginning or the end?
+
+00:00:43.097 --> 00:00:46.153
+Or if you&#x27;re teaching this class and you want to detect, are
+
+00:00:46.153 --> 00:00:47.477
+two problem sets cheating?
+
+00:00:47.477 --> 00:00:48.267
+Are they identical?
+
+00:00:48.267 --> 00:00:49.207
+We do this a lot.
+
+00:00:49.207 --> 00:00:51.607
+I&#x27;m not going to tell you what distance function we use.
+
+00:00:51.607 --> 00:00:53.107
+Because that would defeat the point.
+
+00:00:53.107 --> 00:00:54.897
+It&#x27;s not the one we cover in class.
+
+00:00:54.897 --> 00:00:58.747
+But we use automated tests for whether you&#x27;re cheating.
+
+00:00:58.747 --> 00:01:02.227
+I&#x27;ve got some more.
+
+00:01:02.227 --> 00:01:03.547
+Web search.
+
+00:01:03.547 --> 00:01:04.857
+Let&#x27;s say you&#x27;re Google again.
+
+00:01:04.857 --> 00:01:08.117
+And you want to implement searching.
+
+00:01:08.117 --> 00:01:10.367
+Like, I give you three words.
+
+00:01:10.367 --> 00:01:13.467
+I&#x27;m searching for introduction to algorithms.
+
+00:01:13.467 --> 00:01:16.957
+You can think of introduction to algorithms as a very short document.
+
+00:01:16.957 --> 00:01:20.080
+And you want to test whether that document is similar to all the
+
+00:01:20.080 --> 00:01:21.397
+other documents on the web.
+
+00:01:21.397 --> 00:01:24.670
+And the one that&#x27;s most similar, the one that has the small distance, that&#x27;s maybe
+
+00:01:24.670 --> 00:01:25.947
+what you want to put at the top.
+
+00:01:25.947 --> 00:01:27.527
+That&#x27;s obviously not what Google does.
+
+00:01:27.527 --> 00:01:29.947
+But it&#x27;s part of what it does.
+
+00:01:29.947 --> 00:01:31.727
+So that&#x27;s why you might care.
+
+00:01:31.727 --> 00:01:33.257
+It&#x27;s partly also just a toy problem.
+
+00:01:33.257 --> 00:01:38.950
+It lets us illustrate a lot of the techniques that we develop in this class.
+
+00:01:39.953 --> 00:01:40.913
+So a sort of algorithm.
+
+00:01:46.113 --> 00:01:52.273
+There&#x27;s one, split a document into words.
+
+00:01:55.663 --> 00:02:03.613
+Second is compute word frequencies, how many times each word appears.
+
+00:02:03.613 --> 00:02:05.393
+This is the document vectors .
+
+00:02:07.913 --> 00:02:11.553
+And then the third step is to compute the dot product.
+
+00:02:12.016 --> 00:02:15.866
+And now we can think of about what-- I want to know whether D1 and D2 are similar.
+
+00:02:15.866 --> 00:02:18.826
+And I&#x27;ve thought about my document as a collection of words.
+
+00:02:18.826 --> 00:02:23.066
+Maybe they&#x27;re similar if they share a lot of words in common.
+
+00:02:23.066 --> 00:02:26.186
+So that&#x27;s the idea.
+
+00:02:26.186 --> 00:02:32.826
+Look at shared words and use that to define document distance.
+
+00:02:32.826 --> 00:02:35.136
+This is obviously only one way to define distance.
+
+00:02:35.136 --> 00:02:36.806
+It&#x27;ll be the way we do it in this class.
+
+00:02:36.806 --> 00:02:41.256
+But there are lots of other possibilities.
+
+00:02:41.256 --> 00:02:48.336
+So I&#x27;m going to think of a document.
+
+00:02:48.336 --> 00:02:49.386
+It&#x27;s a sequence of words.
+
+00:02:49.386 --> 00:02:52.686
+But I could also think of it as a vector.
+
+00:02:55.616 --> 00:03:03.663
+So if I have a document D and I have a word W, this D of W is going to be the number
+
+00:03:03.663 --> 00:03:07.686
+of times that word occurs in the document.
+
+00:03:07.686 --> 00:03:11.826
+So, number of recurrences W in the document D.
+
+00:03:11.826 --> 00:03:13.666
+So it&#x27;s a number.
+
+00:03:13.666 --> 00:03:15.006
+It&#x27;s an integer.
+
+00:03:15.006 --> 00:03:17.036
+Non-negative integer.
+
+00:03:17.036 --> 00:03:18.126
+Could be 0.
+
+00:03:18.126 --> 00:03:18.666
+Could be one.
+
+00:03:18.666 --> 00:03:20.966
+Could be a million.
+
+00:03:20.966 --> 00:03:23.736
+I think of this as a giant vector.
+
+00:03:23.736 --> 00:03:28.326
+A vector is indexed by all words.
+
+00:03:28.326 --> 00:03:30.636
+And for each of them, there&#x27;s some frequency.
+
+00:03:30.636 --> 00:03:32.056
+Of lot of them are zero.
+
+00:03:32.056 --> 00:03:35.872
+And then some of them have some positive number occurrences.
+
+00:03:36.013 --> 00:03:40.873
+So we could-- I&#x27;m going to call this D prime because it&#x27;s not what we&#x27;re going to
+
+00:03:40.873 --> 00:03:41.593
+end up with.
+
+00:03:41.593 --> 00:03:49.816
+We could think of this as the dot product of D1 and D2, also known as the sum over
+
+00:03:49.816 --> 00:03:53.986
+all words of D1 of W times D2 of W.
+
+00:03:53.986 --> 00:03:57.738
+So for example, you take the dot product of
+
+00:03:57.738 --> 00:03:59.243
+these two guys.
+
+00:03:59.243 --> 00:04:00.773
+Those match.
+
+00:04:00.773 --> 00:04:07.173
+So you get one point there, cat and dog multiplied by zero.
+
+00:04:07.173 --> 00:04:09.833
+So you don&#x27;t get much there.
+
+00:04:09.833 --> 00:04:12.643
+So this is some measure of distance.
+
+00:04:12.643 --> 00:04:17.453
+But it&#x27;s a measure of, actually, of commonality.
+
+00:04:17.453 --> 00:04:20.393
+So it would be sort of inverse distance, sorry.
+
+00:04:20.393 --> 00:04:23.733
+If you have a high dot product, you have a lot of things in common.
+
+00:04:23.733 --> 00:04:27.073
+Because a lot of these things didn&#x27;t be-- wasn&#x27;t zero times something.
+
+00:04:27.073 --> 00:04:29.693
+It&#x27;s actually a positive number times some positive number.
+
+00:04:29.693 --> 00:04:32.433
+If you have a lot of shared words, than that looks good.

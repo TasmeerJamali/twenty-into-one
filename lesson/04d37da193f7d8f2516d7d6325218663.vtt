@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.825
+Using the love.filesystem abstraction lets us read and write files.
+
+00:00:02.825 --> 00:00:07.166
+We can then just paste or we can just save whatever data we
+
+00:00:07.166 --> 00:00:09.815
+want anywhere within that directory.
+
+00:00:09.815 --> 00:00:14.893
+We can just create files in there and then use those to store our, you know, sort of
+
+00:00:14.893 --> 00:00:17.333
+game worlds, or character profiles, or whatnot.
+
+00:00:17.333 --> 00:00:18.566
+So we&#x27;ll use an array.
+
+00:00:18.566 --> 00:00:22.756
+Their response was we&#x27;ll use an array as sorted by that score.
+
+00:00:22.756 --> 00:00:23.256
+Yeah.
+
+00:00:23.256 --> 00:00:24.506
+Essentially that&#x27;s exactly it.
+
+00:00:24.506 --> 00:00:28.456
+We&#x27;re just going to keep a score table and each table is going to have a sub table.
+
+00:00:28.456 --> 00:00:32.256
+And each of those entries, one through ten, is going to have a name and a score.
+
+00:00:32.256 --> 00:00:37.176
+And then once we&#x27;re done with our application, we&#x27;ll just use love.filesystem.write.
+
+00:00:37.176 --> 00:00:42.388
+We&#x27;ll have to convert all of those into a string because we can&#x27;t just take a table
+
+00:00:42.388 --> 00:00:44.586
+and then spit that out into a file.
+
+00:00:44.586 --> 00:00:48.831
+We have to actually make it into some form that we can save and then
+
+00:00:48.831 --> 00:00:50.266
+reload back in somehow.
+
+00:00:50.266 --> 00:00:53.686
+What would be the most efficient way, do you think, or a way we can do this?
+
+00:00:58.336 --> 00:01:01.376
+Probably just a new line separated list.
+
+00:01:01.376 --> 00:01:06.451
+The way that I&#x27;ve done it in this application is just names, and then new line,
+
+00:01:06.451 --> 00:01:08.956
+score, new line, name, new line, score.
+
+00:01:08.956 --> 00:01:10.666
+10, so 20 rows.
+
+00:01:10.666 --> 00:01:12.516
+And that gets the job done.
+
+00:01:12.516 --> 00:01:16.156
+Assuming that you don&#x27;t tamper with the file, then everything should work.
+
+00:01:16.156 --> 00:01:20.601
+And you can write additional code as well to say, oh, if there is a score that&#x27;s all
+
+00:01:20.601 --> 00:01:24.886
+garbled, we don&#x27;t have enough scores, then probably should render it accordingly.
+
+00:01:25.892 --> 00:01:31.152
+So in Breakout10, we have to load all the high scores in main.lua, which is here.
+
+00:01:31.152 --> 00:01:35.349
+So set identity to Breakout or create a folder called Breakout that we can save and
+
+00:01:35.349 --> 00:01:36.512
+read files to and from.
+
+00:01:36.512 --> 00:01:38.792
+If it doesn&#x27;t exist, then just create them.
+
+00:01:38.792 --> 00:01:41.252
+In this case, I&#x27;m just seeding CTO my initials.
+
+00:01:41.252 --> 00:01:43.212
+And then I times 1,000.
+
+00:01:43.212 --> 00:01:45.332
+So 10,000 down to 1,000.
+
+00:01:45.332 --> 00:01:47.652
+Just very simple data.
+
+00:01:47.652 --> 00:01:49.322
+Writing into a file called breakout.lst.
+
+00:01:49.322 --> 00:01:50.642
+It can be whatever you want.
+
+00:01:50.642 --> 00:01:54.962
+All we&#x27;re doing is reading lines from the data, or from the file.
+
+00:01:54.962 --> 00:01:56.882
+And then this is if it doesn&#x27;t exist.
+
+00:01:56.882 --> 00:02:02.050
+And then if it does exist, then we&#x27;re going to iterate over it with
+
+00:02:02.050 --> 00:02:08.222
+love.filesystem.line, which will take a file and then just split it on new lines
+
+00:02:08.222 --> 00:02:12.542
+basically and give you an iterator over all those lines.
+
+00:02:12.542 --> 00:02:17.549
+So it can just say, OK, if it&#x27;s a name, which means that if it&#x27;s one or three or
+
+00:02:17.549 --> 00:02:22.807
+five or seven in the list, then set the name to-- and we&#x27;re using string.sub just in
+
+00:02:22.807 --> 00:02:28.064
+case they write some long name or some long name gets-- they can&#x27;t do it through our
+
+00:02:28.064 --> 00:02:33.259
+game, but if it gets written to the file as some long name, it should get truncated
+
+00:02:33.259 --> 00:02:36.702
+to three characters so we can display it appropriately.
+
+00:02:36.702 --> 00:02:42.091
+And then otherwise if we&#x27;re not on a name line, if we&#x27;re on, like, an odd line or
+
+00:02:42.091 --> 00:02:46.482
+even line, we should consider that a score and just use to number.
+
+00:02:46.482 --> 00:02:50.763
+Because we&#x27;re using string data and if we try to assign, do any sort of comparisons
+
+00:02:50.763 --> 00:02:54.891
+numerically on the string data, which we will have to do to compare high scores,
+
+00:02:54.891 --> 00:02:58.502
+it&#x27;s not going to work because it&#x27;s going to see that there&#x27;s strings.
+
+00:02:58.502 --> 00:02:59.672
+So we use to number here.
+
+00:02:59.672 --> 00:03:01.162
+Just a simple Lua function.
+
+00:03:01.162 --> 00:03:01.952
+And then that&#x27;s it.
+
+00:03:01.952 --> 00:03:03.247
+And then we just return scores.
+
+00:03:03.396 --> 00:03:07.456
+So all we need to do is keep track of-- load our high scores at the beginning of the
+
+00:03:07.456 --> 00:03:09.486
+game, pass them all the way down the line.
+
+00:03:09.486 --> 00:03:14.019
+And then finally-- and we can also load them in our EnterHighScoreState, but we need
+
+00:03:14.019 --> 00:03:18.499
+to keep track of what our high scores are in the GameOverState so that we know, oh,
+
+00:03:18.499 --> 00:03:19.686
+I&#x27;ve got a high score.
+
+00:03:19.686 --> 00:03:24.233
+Let&#x27;s instead of transitioning back to the StartState, let&#x27;s transition to the
+
+00:03:24.233 --> 00:03:28.256
+EnterHighScoreState so the user can add their high score to the list.
+
+00:03:28.256 --> 00:03:39.468
+And then once they&#x27;ve entered their high score, which is here, we&#x27;ll just write it
+
+00:03:39.468 --> 00:03:42.066
+to this file again.
+
+00:03:42.066 --> 00:03:45.886
+Compile a score string, which takes name and score of our scores.
+
+00:03:45.886 --> 00:03:50.139
+We take whatever score that we were at that&#x27;s-- we look through our scores table
+
+00:03:50.139 --> 00:03:54.392
+backwards and when we find a score that&#x27;s lower than ours, we just keep track of
+
+00:03:54.392 --> 00:03:57.316
+that index until we get to one that&#x27;s higher than ours.
+
+00:03:57.316 --> 00:04:00.414
+In which case the one plus one, that index plus one is what
+
+00:04:00.414 --> 00:04:01.726
+we should then overwrite.
+
+00:04:01.726 --> 00:04:05.125
+And so we shift all the other ones below accordingly.

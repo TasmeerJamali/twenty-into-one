@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.544
+OK, so how would you characterize the performance of the particular way
+
+00:00:04.544 --> 00:00:05.895
+of making a decision?
+
+00:00:05.895 --> 00:00:09.205
+Suppose I chose my threshold.
+
+00:00:09.205 --> 00:00:14.165
+I may make mistakes of two possible types.
+
+00:00:14.165 --> 00:00:19.565
+Perhaps H0 is true, but my data happens to fall here.
+
+00:00:19.565 --> 00:00:26.935
+In which case I make a mistake, and this would be a false rejection of H0.
+
+00:00:26.935 --> 00:00:31.275
+If my data falls here I reject H0.
+
+00:00:31.275 --> 00:00:33.095
+I decide H1.
+
+00:00:33.095 --> 00:00:35.715
+Whereas H0 was true.
+
+00:00:35.715 --> 00:00:37.895
+The probability of this happening?
+
+00:00:37.895 --> 00:00:41.095
+Let&#x27;s call it alpha.
+
+00:00:41.095 --> 00:00:44.245
+But there&#x27;s another kind of error that can be made.
+
+00:00:44.245 --> 00:00:50.455
+Suppose that H1 was true, but by accident my data happens to falls on that side.
+
+00:00:50.455 --> 00:00:52.815
+Then I&#x27;m going to make an error again.
+
+00:00:52.815 --> 00:00:56.745
+I&#x27;m going to decide H0 even though H1 was true.
+
+00:00:56.745 --> 00:00:58.775
+How likely is this to occur?
+
+00:00:58.775 --> 00:01:02.625
+This would be the area under this curve here.
+
+00:01:02.625 --> 00:01:09.221
+And that&#x27;s the other type of error than can be made, and beta is the probability of
+
+00:01:09.221 --> 00:01:11.605
+this particular type of error.
+
+00:01:11.605 --> 00:01:13.755
+Both of these are errors.
+
+00:01:13.755 --> 00:01:15.845
+Alpha is the probability of error of one kind.
+
+00:01:15.845 --> 00:01:18.315
+Beta is the probability of an error of the other kind.
+
+00:01:18.315 --> 00:01:21.255
+You would like the probabilities of error to be small.
+
+00:01:21.255 --> 00:01:25.985
+So you would like to make both alpha and beta as small as possible.
+
+00:01:25.985 --> 00:01:29.505
+Unfortunately that&#x27;s not possible, there&#x27;s a trade-off.
+
+00:01:29.505 --> 00:01:34.907
+If I go to my threshold it this way, then alpha become smaller,
+
+00:01:34.907 --> 00:01:36.965
+but beta becomes bigger.
+
+00:01:36.965 --> 00:01:38.975
+So there&#x27;s a trade-off.
+
+00:01:38.975 --> 00:01:46.875
+If I make my rejection region smaller one kind of error is less likely, but the
+
+00:01:46.875 --> 00:01:50.875
+other kind of error becomes more likely.
+
+00:01:50.875 --> 00:01:53.250
+So we got this trade-off.
+
+00:01:53.270 --> 00:01:59.925
+And I&#x27;m asking you, when do you decide that a number is too large to be reasonably
+
+00:01:59.925 --> 00:02:01.710
+drawn from a Gaussian?
+
+00:02:01.710 --> 00:02:07.110
+And this number is 2 or 1.96.
+
+00:02:07.110 --> 00:02:09.930
+And that&#x27;s basically the number that you get from this quintel.
+
+00:02:09.930 --> 00:02:12.480
+We&#x27;ve seen the 1.96 before, right?
+
+00:02:12.480 --> 00:02:16.840
+It&#x27;s actually q alpha over 2, where alpha is equal to 5%.
+
+00:02:16.840 --> 00:02:18.540
+That&#x27;s a quintel of a Gaussian.
+
+00:02:18.540 --> 00:02:22.050
+So actually, what we do is we map it again.
+
+00:02:22.050 --> 00:02:23.220
+So are now at the Gaussians.
+
+00:02:23.220 --> 00:02:26.711
+And then we map it again into some probabilities, which is the probability of being
+
+00:02:26.711 --> 00:02:27.720
+farther than this thing.
+
+00:02:27.720 --> 00:02:29.380
+And now probabilities, we can think.
+
+00:02:29.380 --> 00:02:31.980
+Probability is something that quantifies my error.
+
+00:02:31.980 --> 00:02:35.220
+And the question is what percentage of error am I willing to tolerate.
+
+00:02:35.220 --> 00:02:38.490
+And if I tell you 5%, that&#x27;s something you can really envision.
+
+00:02:38.490 --> 00:02:44.401
+What it means is that if I were to do this test a million times, 5% of the time I
+
+00:02:44.401 --> 00:02:47.320
+would expose myself to making a mistake.
+
+00:02:47.320 --> 00:02:47.820
+All right.
+
+00:02:47.820 --> 00:02:48.870
+That&#x27;s all it would say.
+
+00:02:48.870 --> 00:02:57.056
+If you said, well, I don&#x27;t want to account for 5%, maybe I want 1%, then you have to
+
+00:02:57.056 --> 00:02:59.200
+move from 1.94 to 2.5.
+
+00:02:59.200 --> 00:03:04.100
+And then if you say at I want 0.01%, then you have to move to an even larger number.
+
+00:03:04.100 --> 00:03:05.020
+So it depends.
+
+00:03:05.020 --> 00:03:12.865
+But stating this number 1%, 5%, 10% is much easier than seeing those numbers 1.96,
+
+00:03:12.865 --> 00:03:14.300
+2.5, et cetera.

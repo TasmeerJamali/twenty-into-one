@@ -1,0 +1,298 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.195
+What we often do when confronted with a new problem, and it&#x27;s something you&#x27;ll get
+
+00:00:06.195 --> 00:00:12.728
+some experience on in problem sets, is take a seemingly new problem and map it onto
+
+00:00:12.728 --> 00:00:17.530
+a classic problem, and then use one of the classic solutions.
+
+00:00:17.530 --> 00:00:21.140
+So we&#x27;ll go through this section of the course.
+
+00:00:21.140 --> 00:00:26.030
+And we&#x27;ll look at a number of classic optimization problems.
+
+00:00:26.030 --> 00:00:30.880
+And then, you can think about how you would map other problems onto those.
+
+00:00:35.270 --> 00:00:46.529
+This is the process known as problem reduction, where we take a problem and map it
+
+00:00:46.529 --> 00:00:54.250
+onto an existing problem that we already know how to solve.
+
+00:00:54.277 --> 00:00:56.267
+So how do you solve unweighted shortest paths?
+
+00:01:00.107 --> 00:01:01.617
+In general?
+
+00:01:01.617 --> 00:01:02.477
+Easy one.
+
+00:01:02.477 --> 00:01:05.551
+Give you a graph with no weights on the edges and I want to the shortest
+
+00:01:05.551 --> 00:01:06.277
+path from s to t.
+
+00:01:06.277 --> 00:01:07.197
+BFS
+
+00:01:07.197 --> 00:01:07.987
+BFS.
+
+00:01:07.987 --> 00:01:09.407
+Linear time, right?
+
+00:01:09.407 --> 00:01:13.057
+Well, that&#x27;s if you&#x27;re smart or if you feel like implementing BFS.
+
+00:01:13.057 --> 00:01:16.187
+Suppose someone gave you Djikstra.
+
+00:01:16.187 --> 00:01:17.927
+Said, here, look, I&#x27;ve got Djikstra code.
+
+00:01:17.927 --> 00:01:19.187
+You don&#x27;t have to do anything.
+
+00:01:19.187 --> 00:01:20.747
+There&#x27;s Djisktra code right there.
+
+00:01:20.747 --> 00:01:22.907
+But Djikstra solves weighted shortest path.
+
+00:01:22.907 --> 00:01:23.967
+I don&#x27;t have any weights.
+
+00:01:23.967 --> 00:01:26.767
+What do I do?
+
+00:01:26.767 --> 00:01:29.947
+Set the weights to 1.
+
+00:01:29.947 --> 00:01:34.267
+It&#x27;s very easy, but this is a reduction-- a simple example of reduction.
+
+00:01:34.267 --> 00:01:37.137
+Not the smartest of reductions, but it&#x27;s a reduction.
+
+00:01:40.647 --> 00:01:44.878
+So I can convert unweighted shortest paths into weighted shortest paths by adding
+
+00:01:44.878 --> 00:01:45.557
+weights of 1.
+
+00:01:45.557 --> 00:01:46.127
+Done.
+
+00:01:46.127 --> 00:01:47.877
+Adding weights of 0 would not work.
+
+00:01:47.877 --> 00:01:48.977
+But weights of 1.
+
+00:01:48.977 --> 00:01:49.707
+OK.
+
+00:01:49.707 --> 00:01:51.297
+Weights of 2 also works.
+
+00:01:51.297 --> 00:01:54.587
+Pick your favorite number, but as long as you&#x27;re consistent about it.
+
+00:01:54.587 --> 00:01:56.080
+That&#x27;s a reduction.
+
+00:01:56.556 --> 00:02:05.248
+On the problems set-- problem set six-- there was this RenBook problem,
+
+00:02:05.248 --> 00:02:08.186
+&quot;I Can Haz Moar Frendz?&quot;
+
+00:02:08.186 --> 00:02:09.566
+That was the name of the problem.
+
+00:02:09.566 --> 00:02:17.866
+And the goal was to solve-- to find paths that minimize the product of weights.
+
+00:02:17.866 --> 00:02:21.006
+But what we&#x27;ve covered in class is how to solve a problem when it&#x27;s
+
+00:02:21.006 --> 00:02:21.896
+the sum of weights.
+
+00:02:21.896 --> 00:02:23.876
+How do you do it?
+
+00:02:23.876 --> 00:02:26.056
+In one word, or less?
+
+00:02:26.056 --> 00:02:26.976
+Logs.
+
+00:02:26.976 --> 00:02:28.906
+Just take logs.
+
+00:02:28.906 --> 00:02:31.586
+That converts products into sums.
+
+00:02:31.586 --> 00:02:32.916
+Now you start to get the flavor.
+
+00:02:32.916 --> 00:02:38.349
+This is a problem that you could take Djikstra or Bellman-Ford, and change all the
+
+00:02:38.349 --> 00:02:42.456
+relaxation steps and change it to work directly with products.
+
+00:02:42.456 --> 00:02:46.556
+That would work, but it&#x27;s more work.
+
+00:02:46.556 --> 00:02:49.186
+You have to prove that that&#x27;s still correct.
+
+00:02:49.186 --> 00:02:50.486
+It&#x27;s annoying to think about.
+
+00:02:50.486 --> 00:02:52.646
+And it&#x27;s annoying to program.
+
+00:02:52.646 --> 00:02:54.576
+It&#x27;s not modular, blah, blah, blah.
+
+00:02:54.576 --> 00:03:00.532
+Whereas if you just do this reduction, you can use exactly the code that you had
+
+00:03:00.532 --> 00:03:01.946
+before, at the end.
+
+00:03:01.946 --> 00:03:03.206
+So that&#x27;s nice.
+
+00:03:03.206 --> 00:03:07.158
+This is why reductions are really the most common algorithm design technique because
+
+00:03:07.158 --> 00:03:10.686
+you don&#x27;t want to implement an algorithm for every single problem you have.
+
+00:03:10.686 --> 00:03:14.616
+It would be nice if you could reuse some of those algorithms that you had before.
+
+00:03:14.616 --> 00:03:16.448
+Reductions let you do that.
+
+00:03:16.783 --> 00:03:18.813
+What does at least as hard mean though?
+
+00:03:18.813 --> 00:03:21.413
+We&#x27;re going to define it in terms of reductions.
+
+00:03:21.413 --> 00:03:26.722
+Reduction from one problem to another is just a polynomial time algorithm, regular
+
+00:03:26.722 --> 00:03:31.771
+deterministic polynomial time, that converts an input to the problem A into an
+
+00:03:31.771 --> 00:03:33.605
+equivalent input to problem B.
+
+00:03:33.605 --> 00:03:36.173
+Equivalent means that it has the same
+
+00:03:36.173 --> 00:03:37.273
+yes or no answer.
+
+00:03:39.833 --> 00:03:42.203
+And we&#x27;ll just be thinking about decision problems today.
+
+00:03:47.133 --> 00:03:51.333
+So why would I care about a reduction?
+
+00:03:51.333 --> 00:03:57.480
+Because what it tells me is that if I know how to solve problem B, then I also know
+
+00:03:57.480 --> 00:03:59.183
+how to solve problem A.
+
+00:03:59.183 --> 00:04:04.371
+If I have a, say, a polynomial time algorithm for solving B and I want one for A, I
+
+00:04:04.371 --> 00:04:05.683
+just take my A input.
+
+00:04:05.683 --> 00:04:08.163
+I convert it into the equivalent B input.
+
+00:04:08.163 --> 00:04:12.734
+Then I run my algorithm for B, and then it gives me the answer to the A problem
+
+00:04:12.734 --> 00:04:14.643
+because the answers are the same.
+
+00:04:14.643 --> 00:04:22.908
+So if you have a reduction like this and if say, B, has a polynomial time algorithm,
+
+00:04:22.908 --> 00:04:30.079
+then so does A, because you can just convert A into B, and then solve B.
+
+00:04:30.079 --> 00:04:30.975
+Also this
+
+00:04:30.975 --> 00:04:34.713
+works for nondeterministic algorithms.
+
+00:04:35.775 --> 00:04:37.605
+The second part is all about reductions.
+
+00:04:37.605 --> 00:04:42.895
+Now the definition says that I should reduce every problem in NP to my problem X.
+
+00:04:42.895 --> 00:04:45.725
+That&#x27;s tedious, because there are a lot of problems in the world.
+
+00:04:45.725 --> 00:04:48.645
+So I don&#x27;t want to do it for every problem in NP.
+
+00:04:48.645 --> 00:04:50.145
+I&#x27;d like to just do it for one.
+
+00:04:50.145 --> 00:04:53.275
+Now if I reduce sorting to my problem, that&#x27;s not very interesting.
+
+00:04:53.275 --> 00:04:57.095
+It says my problem is at least as hard as sorting.
+
+00:04:57.095 --> 00:04:59.055
+But I already know how to solve sorting.
+
+00:04:59.055 --> 00:05:04.924
+But if I start from an NP-complete problem, then I know, by the definition, that
+
+00:05:04.924 --> 00:05:08.665
+every problem in NP can be reduced to that problem.
+
+00:05:08.665 --> 00:05:12.278
+And if I show how to reduce the NP-complete problem to me, then I
+
+00:05:12.278 --> 00:05:13.945
+know that I&#x27;m NP-complete too.
+
+00:05:13.945 --> 00:05:21.963
+Because if I have any problem Z in NP, by the definition of NP-complete of Y I can
+
+00:05:21.963 --> 00:05:23.625
+reduce that to Y.
+
+00:05:23.625 --> 00:05:29.635
+And then if I can build a reduction from Y to X, then I get this reduction.
+
+00:05:29.635 --> 00:05:34.216
+And so that means I can convert any problem in NP to my problem X, which
+
+00:05:34.216 --> 00:05:35.425
+means X is NP-hard.

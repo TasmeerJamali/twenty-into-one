@@ -1,0 +1,238 @@
+WEBVTT
+
+00:00:00.090 --> 00:00:04.840
+Conditionals, or conditional statements, in Python and in other languages, are this
+
+00:00:04.840 --> 00:00:09.591
+ability to ask questions and answer those questions, in order to decide do you want
+
+00:00:09.591 --> 00:00:11.250
+to execute this line of code?
+
+00:00:11.250 --> 00:00:12.210
+Or this line of code?
+
+00:00:12.210 --> 00:00:14.010
+Or this other line of code instead?
+
+00:00:14.010 --> 00:00:17.382
+They allow you to take the proverbial forks in the road, within
+
+00:00:17.382 --> 00:00:18.720
+your own code, logically.
+
+00:00:18.792 --> 00:00:23.374
+So in programming, there&#x27;s three sort of simple ways that you can add control flow
+
+00:00:23.374 --> 00:00:24.378
+to your programs.
+
+00:00:24.378 --> 00:00:28.845
+And that&#x27;s making one decision and choosing whether to execute
+
+00:00:28.845 --> 00:00:31.438
+something or execute something else.
+
+00:00:31.438 --> 00:00:35.268
+The first is a simple if.
+
+00:00:35.268 --> 00:00:42.359
+And given a program that just linearly has statements that get executed, whenever I
+
+00:00:42.359 --> 00:00:47.398
+reach an if statement, you&#x27;re going to check the condition.
+
+00:00:47.398 --> 00:00:50.909
+The condition is going to be something that&#x27;s going to get evaluated
+
+00:00:50.909 --> 00:00:52.148
+to either true or false.
+
+00:00:55.148 --> 00:00:58.588
+So I&#x27;ve reached the condition here.
+
+00:00:58.588 --> 00:01:03.008
+And if the condition is true, then I&#x27;m going to additionally execute
+
+00:01:03.008 --> 00:01:04.958
+this extra set of expressions.
+
+00:01:04.958 --> 00:01:09.069
+But if the condition is false, then I&#x27;m just going to keep going through the program
+
+00:01:09.069 --> 00:01:11.368
+and not execute that extra set of instructions.
+
+00:01:15.038 --> 00:01:17.928
+How does Python know which instructions to execute?
+
+00:01:17.928 --> 00:01:21.998
+They&#x27;re going to be inside this what we call code block.
+
+00:01:21.998 --> 00:01:25.138
+And the code block is denoted by indentation.
+
+00:01:25.138 --> 00:01:31.498
+So it&#x27;s going to be everything that&#x27;s indented is part of that if code block.
+
+00:01:31.498 --> 00:01:34.125
+Typically, four spaces is indentation.
+
+00:01:34.705 --> 00:01:36.095
+So conditionals.
+
+00:01:36.345 --> 00:01:41.985
+This is, we want some code to run, but only under a certain condition.
+
+00:01:42.845 --> 00:01:47.952
+In this case, going back to our like wallet or personal finance app example, let&#x27;s
+
+00:01:47.952 --> 00:01:52.748
+say I want to print out the balance, but I only want to do so if the person&#x27;s
+
+00:01:52.748 --> 00:01:55.115
+balance is actually a positive number.
+
+00:01:56.225 --> 00:01:58.145
+So I have this statement here.
+
+00:01:58.435 --> 00:02:03.035
+If balance is less than 0, print insufficient funds.
+
+00:02:03.235 --> 00:02:06.705
+Let&#x27;s break down what each piece of this does.
+
+00:02:07.855 --> 00:02:12.285
+So this section here is what we call buoyan expression.
+
+00:02:12.575 --> 00:02:18.647
+That means that whatever goes inside of those parentheses, it&#x27;s gonna evaluate to be
+
+00:02:18.647 --> 00:02:20.165
+either true or false.
+
+00:02:20.495 --> 00:02:26.316
+In this case, um, whether balance is less than zero, we&#x27;ll evaluate to be either
+
+00:02:26.316 --> 00:02:27.335
+true or false.
+
+00:02:29.675 --> 00:02:33.515
+This is what the portion of it we call the conditional, the if.
+
+00:02:34.425 --> 00:02:38.325
+And then this statement is going to run if this bullying
+
+00:02:38.325 --> 00:02:40.345
+expression evaluates to true.
+
+00:02:42.925 --> 00:02:46.555
+We can extend this a bit further and then provide another case.
+
+00:02:47.085 --> 00:02:51.268
+So we have this first case if balance is less than 0,
+
+00:02:51.268 --> 00:02:53.715
+we&#x27;ll print insufficient funds.
+
+00:02:54.125 --> 00:02:59.738
+If the balance is not less than 0, which is our E case, then we can print like
+
+00:02:59.738 --> 00:03:04.775
+available balance and then later maybe we&#x27;ll print out um the balance.
+
+00:03:05.625 --> 00:03:11.495
+So something to note here is that these two cases are mutually exclusive, right?
+
+00:03:11.585 --> 00:03:16.935
+Like you&#x27;re not gonna have a balance that&#x27;s both negative and not negative.
+
+00:03:17.085 --> 00:03:22.365
+And so, these two cases are never going to be happening at the same time.
+
+00:03:23.069 --> 00:03:27.934
+So we&#x27;re able to either choose one thing, choose one thing or another, but what if
+
+00:03:27.934 --> 00:03:30.129
+we want to have more than one choice?
+
+00:03:30.129 --> 00:03:34.229
+So if some number is equal to zero, I want to do this.
+
+00:03:34.229 --> 00:03:36.089
+If it&#x27;s equal to 1, I want to do this.
+
+00:03:36.089 --> 00:03:38.819
+If it&#x27;s equal to 2, I want to do this, and so on.
+
+00:03:38.819 --> 00:03:41.579
+That&#x27;s where this last one comes in.
+
+00:03:41.579 --> 00:03:48.299
+And we introduced this other key word here called elif.
+
+00:03:48.299 --> 00:03:51.869
+So that stands for short form for else if.
+
+00:03:51.869 --> 00:03:55.809
+So first we check if this condition is true.
+
+00:03:55.809 --> 00:03:59.905
+So we&#x27;re going through our program, we&#x27;ve reached our decision point, if the
+
+00:03:59.905 --> 00:04:03.839
+condition is true, we&#x27;re going to execute maybe this set of instructions.
+
+00:04:06.879 --> 00:04:12.408
+If the condition is not true, maybe we&#x27;ll check-- if the condition is not true, we
+
+00:04:12.408 --> 00:04:14.499
+will check this next condition.
+
+00:04:14.499 --> 00:04:17.359
+That&#x27;s part of the elif right here.
+
+00:04:17.359 --> 00:04:21.279
+And if that one&#x27;s true, we&#x27;re going to execute a different set of instructions.
+
+00:04:21.279 --> 00:04:23.819
+You can have more than one elif.
+
+00:04:23.819 --> 00:04:26.945
+And depending on which one&#x27;s true, you&#x27;re going to execute a
+
+00:04:26.945 --> 00:04:28.509
+different set of instructions.
+
+00:04:28.509 --> 00:04:33.476
+And then this last else is sort of a catch all where if none of the previous
+
+00:04:33.476 --> 00:04:37.659
+conditions were true, then just do this last set of expressions.
+
+00:04:37.659 --> 00:04:43.191
+So in this case, you&#x27;re going to choose between one of these three-- one of these
+
+00:04:43.191 --> 00:04:45.719
+four roots, or however many you have.
+
+00:04:45.719 --> 00:04:49.482
+And then when you&#x27;re done making your choice, you&#x27;re going to execute the remaining
+
+00:04:49.482 --> 00:04:50.389
+set of instructions.
+
+00:04:53.829 --> 00:04:58.846
+So the way this works is if more than one condition is true, you&#x27;re actually just
+
+00:04:58.846 --> 00:05:00.519
+going to enter one of them.
+
+00:05:00.519 --> 00:05:03.579
+And you&#x27;re going to enter the very first one that&#x27;s true.
+
+00:05:03.579 --> 00:05:08.199
+So you&#x27;re never going to enter more than one of these code blocks.
+
+00:05:08.199 --> 00:05:12.449
+You always enter one, and you enter the first one that evaluates to true.

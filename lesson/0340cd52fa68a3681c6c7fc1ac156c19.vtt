@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.861
+Linear search is an algorithm we can use to find an element in an array.
+
+00:00:03.861 --> 00:00:09.051
+An algorithm recall is a step-by-step set of instructions for completing a task.
+
+00:00:09.051 --> 00:00:11.501
+The linear search algorithm works as follows.
+
+00:00:11.501 --> 00:00:16.221
+Iterate across the array from left to right, looking for a specified element.
+
+00:00:16.221 --> 00:00:20.936
+In pseudocode, which is a more distilled version of this sentence, if the first
+
+00:00:20.936 --> 00:00:23.861
+element is what you&#x27;re looking for, you can stop.
+
+00:00:23.861 --> 00:00:29.039
+Otherwise, move to the next element and keep going over and over until you find the
+
+00:00:29.039 --> 00:00:30.030
+element, or you don&#x27;t.
+
+00:00:30.042 --> 00:00:34.939
+So with that said, we can actually start to solve problems with that mindset.
+
+00:00:34.939 --> 00:00:40.389
+And for instance, if I kind of pare this down to just an abstract array of size 1,
+
+00:00:40.389 --> 00:00:45.906
+2, 3, 4, 5, 6, 7, for instance, suppose that there are these numbers inside of this
+
+00:00:45.906 --> 00:00:46.969
+array of memory.
+
+00:00:46.969 --> 00:00:49.559
+So here are seven integers or ints in C.
+
+00:00:49.559 --> 00:00:53.758
+I have in this case sorted them just to make the numbers pop out as obviously
+
+00:00:53.758 --> 00:00:54.849
+smallest to largest.
+
+00:00:54.849 --> 00:00:59.587
+But the catch with C is that if I were to ask you or if you were to ask the computer
+
+00:00:59.587 --> 00:01:04.157
+through code to find you the number 50, well, obviously, every human in this room
+
+00:01:04.157 --> 00:01:08.839
+just found it obviously right there because we kind of have this bird&#x27;s eye view of
+
+00:01:08.839 --> 00:01:10.249
+the whole memory at once.
+
+00:01:10.249 --> 00:01:14.989
+But the computer ironically does not have that bird&#x27;s eye view of its own memory.
+
+00:01:14.989 --> 00:01:18.569
+It can only look at each location one at a time.
+
+00:01:18.569 --> 00:01:23.028
+So if you really were to do this like a computer, you would kind of have to, like,
+
+00:01:23.028 --> 00:01:27.596
+shield your eye and only look at one number at a time from left to right, from right
+
+00:01:27.596 --> 00:01:31.239
+to left, or in any order in order to find is the 50 actually there.
+
+00:01:31.239 --> 00:01:32.569
+You can&#x27;t just take a step back.
+
+00:01:32.569 --> 00:01:34.289
+And boom, it pops out at you.
+
+00:01:34.289 --> 00:01:38.626
+So this is kind of analogous, this array, to being like a set of gym lockers or
+
+00:01:38.626 --> 00:01:42.579
+school lockers like this where the doors are actually closed by default.
+
+00:01:42.579 --> 00:01:43.619
+The numbers are in there.
+
+00:01:43.619 --> 00:01:47.309
+But the doors are closed, which is to say the computer and we can&#x27;t actually look.
+
+00:01:47.309 --> 00:01:48.769
+So we couldn&#x27;t find yellow lockers.
+
+00:01:48.769 --> 00:01:50.759
+But we did find red lockers here.
+
+00:01:50.759 --> 00:01:54.848
+And so I propose that you think of these lockers on the stage here of which there
+
+00:01:54.848 --> 00:01:57.019
+are seven as well as representing an array.
+
+00:01:57.019 --> 00:02:02.480
+And just so we have some terminology, notice that I&#x27;ve labeled these bracket 0,
+
+00:02:02.480 --> 00:02:04.969
+bracket 1, bracket 2, 3, 4, 5 and 6.
+
+00:02:04.969 --> 00:02:10.160
+And the bracket notation recalls the new syntax from last week that lets you index
+
+00:02:10.160 --> 00:02:13.199
+into-- go to a specific spot inside of an array.
+
+00:02:13.199 --> 00:02:17.269
+And notice that even though there are seven lockers, I only counted as high as six.
+
+00:02:17.269 --> 00:02:20.599
+But again, that&#x27;s just a side effect of our generally counting from 0.
+
+00:02:20.599 --> 00:02:27.245
+So 0 through 6 or 0 through n minus 1 because if there are n equal 7 lockers, n
+
+00:02:27.245 --> 00:02:28.339
+minus 1 is 6.
+
+00:02:28.339 --> 00:02:31.649
+So that&#x27;s the left bound and the right bound respectively.
+
+00:02:31.977 --> 00:02:33.817
+What is the running time of linear search?
+
+00:02:34.027 --> 00:02:39.297
+Bigo of 1, big go of N, big go of N squared, or big O of N log N?
+
+00:02:40.157 --> 00:02:42.207
+Linear search running time.
+
+00:02:45.447 --> 00:02:51.001
+I recall that with something like search you could get lucky, but if big O is the
+
+00:02:51.001 --> 00:02:56.761
+upper bound on our running time you might not you might hit the end of the list that
+
+00:02:56.761 --> 00:03:02.247
+you&#x27;re searching and so the running time of linear search is of course big O of.
+
+00:03:02.747 --> 00:03:07.111
+And it might be omega of 1, but not big O of one, at least if we&#x27;re considering what
+
+00:03:07.111 --> 00:03:08.877
+the worst case scenarios might be.
+
+00:03:09.272 --> 00:03:11.652
+Now, suppose I tell you that the list is sorted.
+
+00:03:11.652 --> 00:03:13.672
+It&#x27;s in increasing order.
+
+00:03:13.672 --> 00:03:16.112
+I can be more clever about my algorithm.
+
+00:03:16.112 --> 00:03:19.886
+Because now, as I loop through it, I can say if it&#x27;s the thing I&#x27;m
+
+00:03:19.886 --> 00:03:21.602
+looking for, just return true.
+
+00:03:21.602 --> 00:03:26.722
+If the element of the list is bigger than the thing I&#x27;m looking for, I&#x27;m done.
+
+00:03:26.722 --> 00:03:29.971
+I don&#x27;t need to look at the rest of the list, because I know it can&#x27;t be there
+
+00:03:29.971 --> 00:03:31.262
+because it&#x27;s ordered or sorted.
+
+00:03:31.262 --> 00:03:32.692
+I can just return false.
+
+00:03:32.692 --> 00:03:35.662
+If I get all the way through the loop, I can return false.
+
+00:03:35.662 --> 00:03:39.340
+So I only have to look until I get to a point where the thing in the list is bigger
+
+00:03:39.340 --> 00:03:40.492
+than what I&#x27;m looking for.
+
+00:03:40.492 --> 00:03:43.102
+It&#x27;s the order of growth here.
+
+00:03:43.102 --> 00:03:47.592
+Again, the average time behavior will be faster.
+
+00:03:47.592 --> 00:03:52.332
+But the order of growth is I&#x27;ve got to do order of length of the list to go through
+
+00:03:52.332 --> 00:03:57.130
+the loop, order of one to do the test, and in the worst case, again, I still have to
+
+00:03:57.130 --> 00:03:58.672
+go through the entire list.
+
+00:03:58.672 --> 00:04:00.342
+So the order of growth here is the same.
+
+00:04:00.342 --> 00:04:05.558
+It is, again, linear in the length of the list, even though the runtime will be
+
+00:04:05.558 --> 00:04:07.620
+different depending whether it&#x27;s sorted or not.

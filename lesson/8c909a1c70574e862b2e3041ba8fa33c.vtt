@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.853
+So what happens if we want something, say we have some asynchronous call, and we
+
+00:00:04.853 --> 00:00:08.435
+want to do something with the return value of that call.
+
+00:00:08.435 --> 00:00:11.235
+How might we do that?
+
+00:00:11.235 --> 00:00:14.063
+Well, we could just wait for it to come back, but that wouldn&#x27;t
+
+00:00:14.063 --> 00:00:15.185
+be really great would it?
+
+00:00:15.185 --> 00:00:20.655
+If say we have some web site which is what&#x27;s shown is relying on some database call,
+
+00:00:20.655 --> 00:00:24.561
+we don&#x27;t want to like lock up the entire web site until that
+
+00:00:24.561 --> 00:00:26.645
+database call comes back, right?
+
+00:00:26.645 --> 00:00:28.655
+That wouldn&#x27;t be very good for the user.
+
+00:00:28.655 --> 00:00:32.048
+The analogy there would be say you wanted to hang out with your friend, and you call
+
+00:00:32.048 --> 00:00:34.996
+him, and you say, hey, let&#x27;s hang out, and he says, oh, I&#x27;m at work, I&#x27;ll
+
+00:00:34.996 --> 00:00:35.885
+be done in five hours.
+
+00:00:35.885 --> 00:00:38.805
+You don&#x27;t say, OK, and then just sit there for five hours, right?
+
+00:00:38.805 --> 00:00:40.545
+You go ahead and do other stuff.
+
+00:00:40.545 --> 00:00:44.589
+And then five hours later, you say, oh, my friend is done with work, now
+
+00:00:44.589 --> 00:00:45.825
+let&#x27;s go do something.
+
+00:00:45.825 --> 00:00:50.512
+And so that&#x27;s exactly how JavaScript&#x27;s concurrency model or asynchronous model
+
+00:00:50.512 --> 00:00:52.795
+works, is this thing called callbacks.
+
+00:00:52.795 --> 00:00:56.525
+Callbacks are the way that you control flow with asynchronous calls.
+
+00:00:56.525 --> 00:01:01.112
+Or in other word, you execute some function as soon as some asynchronous call
+
+00:01:01.112 --> 00:01:02.065
+returns a value.
+
+00:01:02.065 --> 00:01:05.565
+And what that means is the program doesn&#x27;t have to halt and wait for that values.
+
+00:01:05.565 --> 00:01:08.105
+You don&#x27;t just sit there until your friend is done with work.
+
+00:01:08.105 --> 00:01:13.367
+You go do other stuff, and when he&#x27;s done then you say, OK, now let&#x27;s go
+
+00:01:13.367 --> 00:01:14.042
+hang out or something.
+
+00:01:14.042 --> 00:01:19.115
+And so with do something async, what we&#x27;re doing is we&#x27;re passing in a function
+
+00:01:19.115 --> 00:01:24.510
+called console dot log, and what we do is we console dot log the return value of the
+
+00:01:24.510 --> 00:01:27.401
+async function whenever it decides to return.
+
+00:01:27.401 --> 00:01:31.870
+And so for things like network requests where we don&#x27;t know exactly how long it&#x27;s
+
+00:01:31.870 --> 00:01:35.015
+going to return, what we do is we pass in a function that
+
+00:01:35.015 --> 00:01:36.891
+handles the eventual return value.
+
+00:01:36.891 --> 00:01:41.265
+And so as soon as that network request comes back, then we have the function that
+
+00:01:41.265 --> 00:01:45.542
+will say, oh, I know what I&#x27;m supposed to do with that network request let me do it.

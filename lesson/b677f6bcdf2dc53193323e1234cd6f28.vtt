@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.429
+Branches are Git&#x27;s way of working on different parts of the repository
+
+00:00:04.429 --> 00:00:05.555
+at the same time.
+
+00:00:05.555 --> 00:00:08.975
+And so you might imagine a situation unfolding more along these lines.
+
+00:00:08.975 --> 00:00:13.524
+You make your first commit, you start to make changes, you make more changes, and
+
+00:00:13.524 --> 00:00:17.960
+when you decide that you&#x27;d like to start working on a new feature, for example,
+
+00:00:17.960 --> 00:00:22.565
+rather than making changes in one after another after another on this same branch,
+
+00:00:22.565 --> 00:00:24.755
+so to speak, I can create a new branch.
+
+00:00:24.755 --> 00:00:26.765
+I can branch off and say, you know what?
+
+00:00:26.765 --> 00:00:30.880
+Let&#x27;s create a new branch and start working on our new feature there, and then keep
+
+00:00:30.880 --> 00:00:32.565
+working on that new feature there.
+
+00:00:32.565 --> 00:00:36.590
+And if I realize later on down the road that, you know what, there was a bug way
+
+00:00:36.590 --> 00:00:40.564
+back at this commit, then I can go back to this commit and create a new branch,
+
+00:00:40.564 --> 00:00:42.275
+where I go ahead and fix that bug.
+
+00:00:42.275 --> 00:00:46.785
+And now I have two different branches, each of which might have different code on
+
+00:00:46.785 --> 00:00:51.239
+it, one of which I&#x27;ve been fixing a bug, one of which I&#x27;ve been working on a new
+
+00:00:51.239 --> 00:00:52.575
+feature on, for example.
+
+00:00:52.575 --> 00:00:55.685
+Generally, each of those branches is going to have a name.
+
+00:00:55.685 --> 00:01:00.129
+So the master branch is your default branch, which is generally going to contain the
+
+00:01:00.129 --> 00:01:02.245
+up-to-date, stable version of your code.
+
+00:01:02.245 --> 00:01:06.056
+And as you&#x27;re working on newer things, newer additional features, you might have
+
+00:01:06.056 --> 00:01:09.725
+some feature branch, where you&#x27;re working on some other feature, for example.
+
+00:01:09.725 --> 00:01:14.850
+And at any given time though, your focus is only on one of these two branches, and
+
+00:01:14.850 --> 00:01:20.037
+where your focus is, what the current state of your repository is, is designated by
+
+00:01:20.037 --> 00:01:21.725
+something we call the head.
+
+00:01:21.725 --> 00:01:26.307
+So if HEAD is pointing to master, that means your repository right now is working on
+
+00:01:26.307 --> 00:01:28.325
+this branch, where you fixed the bug.
+
+00:01:28.325 --> 00:01:29.495
+But you can change the head.
+
+00:01:29.495 --> 00:01:33.244
+You can switch what branch you want to look at, and you can check out the feature
+
+00:01:33.244 --> 00:01:36.855
+branch, and say, let&#x27;s look at that branch, and begin working on that as well.
+
+00:01:36.855 --> 00:01:41.223
+And you can begin working on these different branches by switching where your head
+
+00:01:41.223 --> 00:01:44.525
+is, switching from one branch to another, and then back again.
+
+00:01:44.525 --> 00:01:48.938
+And only when you&#x27;re satisfied, that you know what, this bug is fixed, and this
+
+00:01:48.938 --> 00:01:53.351
+feature is in a satisfactory place, then, after all of that, we can merge those
+
+00:01:53.351 --> 00:01:58.044
+changes back together, so that everything comes back onto this unified master branch
+
+00:01:58.044 --> 00:01:59.833
+that now has all of the latest code.
+
+00:01:59.833 --> 00:02:05.208
+If I type git branch, that will tell me what branch I&#x27;m currently on and what
+
+00:02:05.208 --> 00:02:07.536
+branches exist in my repository.
+
+00:02:07.536 --> 00:02:11.971
+So here, for example, I type git branch, and I see that I just have a single branch
+
+00:02:11.971 --> 00:02:16.351
+called master, and the star on the left-hand side tells me that this is the branch
+
+00:02:16.351 --> 00:02:19.236
+that I am currently on, the only branch that there is.
+
+00:02:19.236 --> 00:02:24.862
+If I want to check out a new branch, I can type git checkout, and if it&#x27;s a new
+
+00:02:24.862 --> 00:02:29.846
+branch, I&#x27;ll type git checkout -b and then the name of the new branch.
+
+00:02:29.846 --> 00:02:33.791
+And I&#x27;ll call the new branch style, because I&#x27;m going to be making some style
+
+00:02:33.791 --> 00:02:35.686
+changes to the web page, for example.
+
+00:02:35.686 --> 00:02:39.126
+So I typed git checkout -b style, and Git gives me a message.
+
+00:02:39.126 --> 00:02:42.696
+I have switched to a new branch called style.
+
+00:02:42.696 --> 00:02:47.536
+And now, if I type git branch again, you&#x27;ll see that now I have two branches.
+
+00:02:47.536 --> 00:02:52.064
+I have the master branch, which is the branch, I was originally on, and now I have
+
+00:02:52.064 --> 00:02:56.536
+the style branch, which is this new branch which I am on now, as indicated by the
+
+00:02:56.536 --> 00:02:57.873
+star on the left-hand side.
+
+00:02:58.258 --> 00:03:02.009
+So now what I&#x27;d like to do is merge in those changes that I made
+
+00:03:02.009 --> 00:03:03.298
+from the other branch.
+
+00:03:03.298 --> 00:03:07.792
+I&#x27;d like to take what I was working on in the style branch and merge it into this
+
+00:03:07.792 --> 00:03:10.788
+current version of the repository on my master branch.
+
+00:03:10.788 --> 00:03:14.668
+And in order to do that, the command we&#x27;ll use is called git merge.
+
+00:03:14.668 --> 00:03:16.198
+So git merge.
+
+00:03:16.198 --> 00:03:21.627
+Notice that I am currently on the master branch, but if I run git merge and then
+
+00:03:21.627 --> 00:03:27.327
+style, that is going to take whatever is on the style branch and attempt to merge it
+
+00:03:27.327 --> 00:03:28.888
+into my current branch.
+
+00:03:28.888 --> 00:03:32.690
+And what we&#x27;ll find is we&#x27;re able to get most of the way there, but
+
+00:03:32.690 --> 00:03:34.108
+there&#x27;s a merge conflict.
+
+00:03:34.108 --> 00:03:36.188
+Now this won&#x27;t happen all the time when you merge.
+
+00:03:36.188 --> 00:03:39.883
+Sometimes, Git will be smart enough to know that if one change has been made to one
+
+00:03:39.883 --> 00:03:43.445
+part of a file, and one change has been made to another part of a file, when you
+
+00:03:43.445 --> 00:03:45.715
+merge those changes back together, Git will resolve
+
+00:03:45.715 --> 00:03:47.318
+those merge conflicts automatically.
+
+00:03:47.318 --> 00:03:52.578
+But in this case, that wasn&#x27;t the case, because both my style branch and my master
+
+00:03:52.578 --> 00:03:57.838
+branch made changes to the same line of code, and we&#x27;ll see why if I go back here.
+
+00:03:57.838 --> 00:04:02.093
+You&#x27;ll notice that in the merged version, we do see this style tag at
+
+00:04:02.093 --> 00:04:03.388
+the head of the page.
+
+00:04:03.388 --> 00:04:07.719
+No problems, no conflict there, because that was just lines that have been added to
+
+00:04:07.719 --> 00:04:09.598
+this page, so there was no conflict.
+
+00:04:09.598 --> 00:04:14.970
+The conflict comes up here, which is where, in my version on the master branch, I
+
+00:04:14.970 --> 00:04:20.474
+removed this punctuation mark, whereas in the version on the style branch, which we
+
+00:04:20.474 --> 00:04:24.718
+can see here by the word &quot;style,&quot; we removed the inline styling.
+
+00:04:24.718 --> 00:04:26.618
+So we need to resolve these somehow.
+
+00:04:26.618 --> 00:04:31.596
+And what I&#x27;ll ultimately do is just get rid of these style markers or the conflict
+
+00:04:31.596 --> 00:04:33.538
+markers, and say, you know what?
+
+00:04:33.538 --> 00:04:37.796
+I would like for the updated version not to have either, not to have the inline
+
+00:04:37.796 --> 00:04:40.598
+styling, and not to have the additional punctuation.
+
+00:04:40.598 --> 00:04:45.067
+So I have now made those changes, I have resolved the merge conflict, and
+
+00:04:45.067 --> 00:04:46.108
+now I can commit.
+
+00:04:46.108 --> 00:04:48.042
+I fixed the merge conflicts.

@@ -1,0 +1,280 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.924
+But cookies need to exist if you want web pages to be or websites to be stateful,
+
+00:00:04.924 --> 00:00:07.920
+that is, remember a little something about you.
+
+00:00:07.920 --> 00:00:14.087
+And so session is the name of the-- session is a word that describes the maintenance
+
+00:00:14.087 --> 00:00:16.950
+of state between a client and a server.
+
+00:00:16.950 --> 00:00:21.348
+That is to say, if the server&#x27;s remembering something about you, you have a session
+
+00:00:21.348 --> 00:00:24.580
+with that server, the equivalent, really, of a shopping cart.
+
+00:00:24.580 --> 00:00:29.359
+So, in fact, if you go to amazon.com or any website via which you can not only log
+
+00:00:29.359 --> 00:00:33.380
+in but add items to a shopping cart or equivalent, that is a session.
+
+00:00:33.380 --> 00:00:37.200
+Shopping cart is the real-world equivalent thereof.
+
+00:00:37.375 --> 00:00:41.402
+Well, it turns out that most any time you visit a website nowadays, one or more
+
+00:00:41.402 --> 00:00:43.448
+cookies are installed in your computer.
+
+00:00:43.448 --> 00:00:44.588
+Now what do I mean by that?
+
+00:00:44.588 --> 00:00:48.561
+When you actually visit a website for the first time, particularly one that you need
+
+00:00:48.561 --> 00:00:52.487
+to log into, and therefore, that needs to remember you when you click, click, click
+
+00:00:52.487 --> 00:00:56.365
+on different pages, for instance, to access different emails, add different things
+
+00:00:56.365 --> 00:00:59.061
+to your shopping cart, what the server actually does is a
+
+00:00:59.061 --> 00:01:00.338
+little something like this.
+
+00:01:00.338 --> 00:01:06.005
+The server responds to your request, for instance after logging in, with an HTTP
+
+00:01:06.005 --> 00:01:09.688
+response that first says, 200, which is code for OK.
+
+00:01:09.688 --> 00:01:13.924
+It&#x27;s a so-called status code, similar in spirit to the 404 you might have seen in
+
+00:01:13.924 --> 00:01:14.708
+the real world.
+
+00:01:14.708 --> 00:01:15.868
+But 200 means OK.
+
+00:01:15.868 --> 00:01:20.428
+And then it additionally sends this line of text inside of a virtual envelope that
+
+00:01:20.428 --> 00:01:24.377
+gets sent back to you-- set dash cookie, colon, and then this key value
+
+00:01:24.377 --> 00:01:25.378
+pair, so to speak.
+
+00:01:25.378 --> 00:01:28.738
+A word like session, then an equal sign, then a value.
+
+00:01:28.738 --> 00:01:32.806
+Now in practice, the value is actually pretty big and random with numbers and
+
+00:01:32.806 --> 00:01:37.138
+letters, but I pick something easier to pronounce for today&#x27;s purposes-- 1234abcd.
+
+00:01:37.138 --> 00:01:42.162
+And what this is similar to, actually, is as though when you visit this website,
+
+00:01:42.162 --> 00:01:43.858
+your hand is being stamped.
+
+00:01:43.858 --> 00:01:49.041
+Right after you&#x27;ve logged in, the server is now sending you, browser, this piece of
+
+00:01:49.041 --> 00:01:53.038
+message to say the equivalent of your hand has now been stamped.
+
+00:01:53.038 --> 00:01:57.857
+And so the next time you click on a link on that same website, it&#x27;s as though you
+
+00:01:57.857 --> 00:02:02.854
+present this hand stamp again, and again, and again, instead of having to input your
+
+00:02:02.854 --> 00:02:05.828
+username and password again, and again, and again.
+
+00:02:05.828 --> 00:02:10.550
+This is a more seamless way, supported by HTTP, to just remind the server, I&#x27;m still
+
+00:02:10.550 --> 00:02:14.878
+David, I&#x27;m still David, I&#x27;m still David, by having virtually stamped my hand.
+
+00:02:14.878 --> 00:02:18.488
+And that&#x27;s implemented by way of this cookie, so to speak.
+
+00:02:18.488 --> 00:02:20.668
+So the cookie is exactly what&#x27;s in yellow here.
+
+00:02:20.668 --> 00:02:26.138
+And a session is just a concept that refers to the ability of a server to remember
+
+00:02:26.138 --> 00:02:26.938
+who you are.
+
+00:02:26.938 --> 00:02:30.608
+It&#x27;s like your shopping session, in this context, of a website like amazon.com,
+
+00:02:30.608 --> 00:02:34.138
+where you might have a shopping cart that you want to keep adding things to.
+
+00:02:34.138 --> 00:02:36.488
+The website wants to remember what&#x27;s in your cart.
+
+00:02:36.488 --> 00:02:38.698
+Therefore, the website needs to remember who you are.
+
+00:02:39.292 --> 00:02:44.655
+Sessions are this feature whereby browsers and servers have a persistent connection
+
+00:02:44.655 --> 00:02:48.532
+to each other even though HTTP is what we&#x27;ll call stateless.
+
+00:02:48.692 --> 00:02:50.812
+So stateless just means that you don&#x27;t have a constant.
+
+00:02:50.972 --> 00:02:54.993
+Connection to the server when you are using a website and that&#x27;s not always true and
+
+00:02:54.993 --> 00:02:58.871
+nowadays you sometimes do have a consistent, a persistent connection, but cookies
+
+00:02:58.871 --> 00:03:02.892
+allow you to close your laptop, even shut down your computer, come back the next day
+
+00:03:02.892 --> 00:03:06.722
+and still have the illusion of being connected just as you were the previous day
+
+00:03:06.722 --> 00:03:09.212
+because of this virtual presentation of hand stamps.
+
+00:03:09.372 --> 00:03:13.362
+So a session more concretely, you can think of in Python as a
+
+00:03:13.362 --> 00:03:14.932
+dictionary of key value.
+
+00:03:15.092 --> 00:03:18.482
+Pairs that you can associate with each and every user.
+
+00:03:18.692 --> 00:03:23.415
+That is to say, when I log into a website that is using sessions implemented with
+
+00:03:23.415 --> 00:03:27.964
+cookies, they can store any number of key value pairs about me in the server&#x27;s
+
+00:03:27.964 --> 00:03:32.746
+memory and my presentation of the hand stamp will ensure that they keep, they know
+
+00:03:32.746 --> 00:03:34.962
+which key value pairs to assign to me.
+
+00:03:35.522 --> 00:03:40.960
+I&#x27;ve got from Flask import flask redirect, render template, request, and a new one
+
+00:03:40.960 --> 00:03:46.464
+session, which you can essentially think of as a dictionary where you can store key
+
+00:03:46.464 --> 00:03:51.968
+value pairs for each and every user, and Flask will make sure that your code. has a
+
+00:03:51.968 --> 00:03:55.482
+different copy of session for every user that visits.
+
+00:03:55.562 --> 00:03:59.473
+You can just treat it as though you only have one user, but Flask will ensure that
+
+00:03:59.473 --> 00:04:03.384
+when a user visits, they get their own copy of session, their own copy of session,
+
+00:04:03.384 --> 00:04:06.532
+their own copy of session, essentially to store whatever you want.
+
+00:04:06.625 --> 00:04:10.701
+Now this cookie might be generally stored in memory temporarily or it might actually
+
+00:04:10.701 --> 00:04:15.035
+be installed longer term on your computer, for a day, for a week, a year, depending
+
+00:04:15.035 --> 00:04:16.915
+on how the server&#x27;s been configured.
+
+00:04:16.915 --> 00:04:22.596
+But the catch with these cookies, even though they do solve a very useful problem of
+
+00:04:22.596 --> 00:04:27.669
+retaining state, that is remembering who you are, they make you vulnerable,
+
+00:04:27.669 --> 00:04:32.877
+potentially, to what&#x27;s called session hijacking, at least if you&#x27;re not using
+
+00:04:32.877 --> 00:04:34.635
+encryption, that is HTTPS.
+
+00:04:34.635 --> 00:04:39.476
+Because if you&#x27;re using HTTP, all of the contents of those envelopes, including the
+
+00:04:39.476 --> 00:04:44.375
+set cookie line and the cookie line are just being sent back and forth in the clear,
+
+00:04:44.375 --> 00:04:46.125
+without any encryption at all.
+
+00:04:46.125 --> 00:04:47.785
+Now what&#x27;s the implication of that?
+
+00:04:47.785 --> 00:04:53.392
+Well, if an adversary is somehow listening in on your internet traffic, wirelessly
+
+00:04:53.392 --> 00:04:58.998
+or via wires, and they see your unencrypted HTTP traffic going back and forth, and
+
+00:04:58.998 --> 00:05:04.673
+they see in this traffic, inside this virtual envelope-- oh, David&#x27;s session cookie
+
+00:05:04.673 --> 00:05:10.280
+happens to be 1234abcd, there&#x27;s nothing technically stopping an adversary now from
+
+00:05:10.280 --> 00:05:15.819
+sending its own request, like this, to that same server, but copying your cookie,
+
+00:05:15.819 --> 00:05:21.015
+and essentially pretending that cookie is the adversary&#x27;s and not just mine.
+
+00:05:21.015 --> 00:05:25.778
+The implication, therefore, logically, is that when I visit that website, I might
+
+00:05:25.778 --> 00:05:26.895
+still be logged in.
+
+00:05:26.895 --> 00:05:32.236
+But when the adversary visits that website by using this technique, they might be
+
+00:05:32.236 --> 00:05:33.885
+logged in too, but as me.
+
+00:05:33.885 --> 00:05:38.231
+So here too, the solution really is just to ensure you&#x27;re using an encryption,
+
+00:05:38.231 --> 00:05:42.689
+namely HTTPS in this context, to ensure that not only are all of the contents of
+
+00:05:42.689 --> 00:05:47.035
+these message encrypted that you care about going back and forth, so are these
+
+00:05:47.035 --> 00:05:51.603
+lower-level details that you might not have even known about, namely these cookies
+
+00:05:51.603 --> 00:05:53.275
+that are going back and forth.

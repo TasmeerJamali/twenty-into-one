@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Set up the markup. Nest a dot inside a rotating ring.
+
+00:00:08.000 --> 00:00:16.000
+Size the ring. Give the ring equal sides and round its corners.
+
+00:00:16.000 --> 00:00:24.000
+Position the dot. Center the dot on the top edge.
+
+00:00:24.000 --> 00:00:32.000
+Write the keyframes. One turn brings the dot back to the top.
+
+00:00:32.000 --> 00:00:40.000
+Loop the animation. A linear loop keeps the speed constant.

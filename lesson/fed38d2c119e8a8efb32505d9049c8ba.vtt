@@ -1,0 +1,223 @@
+WEBVTT
+
+00:00:00.016 --> 00:00:04.660
+Python also has lists, which is another type of data, but wonderfully, this one is
+
+00:00:04.660 --> 00:00:06.076
+probably pretty familiar.
+
+00:00:06.076 --> 00:00:09.586
+A list of things in the real world is a list of things in Python.
+
+00:00:09.586 --> 00:00:14.687
+It&#x27;s a way of containing multiple values all in the same place, all
+
+00:00:14.687 --> 00:00:16.286
+in the same variable.
+
+00:00:16.286 --> 00:00:17.666
+So what do I mean by this?
+
+00:00:17.666 --> 00:00:22.914
+Well let me propose that we go back to our VS Code here, and let me start fresh with
+
+00:00:22.914 --> 00:00:28.036
+my code here and not use a while loop at all, but let me use this new keyword for.
+
+00:00:28.036 --> 00:00:33.706
+The way for loop works is that it allows you to iterate over a list of items.
+
+00:00:33.750 --> 00:00:40.772
+For i in one, two, three, four, five-- or maybe I want to count zero, one, two,
+
+00:00:40.772 --> 00:00:46.207
+three, four, five, just to start counting at zero-- print i.
+
+00:00:46.207 --> 00:00:49.837
+And so here&#x27;s the basic syntax for a Python loop.
+
+00:00:49.837 --> 00:00:51.607
+And here&#x27;s what seems to be going on.
+
+00:00:51.607 --> 00:00:56.531
+Over here on the very first line, I have a Python list as denoted by those square
+
+00:00:56.531 --> 00:01:00.847
+brackets that contains six numbers-- zero, one, two, three, four, five.
+
+00:01:00.847 --> 00:01:05.027
+And now I have a for loop-- for i in this list.
+
+00:01:05.027 --> 00:01:08.642
+And the way Python interprets this is to say, go through this list
+
+00:01:08.642 --> 00:01:09.957
+one element to the time.
+
+00:01:09.957 --> 00:01:12.657
+And for each element, call that element i.
+
+00:01:12.657 --> 00:01:13.987
+You could&#x27;ve called it anything.
+
+00:01:13.987 --> 00:01:16.615
+But in this case, i is just a conventional choice for a
+
+00:01:16.615 --> 00:01:18.097
+number that keeps incrementing.
+
+00:01:18.097 --> 00:01:24.767
+And we&#x27;re going to print out now the value of i for each iteration of this loop.
+
+00:01:24.767 --> 00:01:29.497
+So we try this out now and run Python loops.py.
+
+00:01:29.497 --> 00:01:32.017
+We see zero, one, two, three, four, five.
+
+00:01:32.017 --> 00:01:35.977
+Great, it printed out all of the numbers from zero to five one at a time.
+
+00:01:36.000 --> 00:01:40.849
+And we could do that using a feature of Python, which is we can actually iterate
+
+00:01:40.849 --> 00:01:42.779
+over any kind of list directly.
+
+00:01:42.779 --> 00:01:44.999
+This is a list here.
+
+00:01:44.999 --> 00:01:47.449
+Names is a list of, in this case, names.
+
+00:01:47.449 --> 00:01:51.859
+So we can actually use it as the second part of our for loop.
+
+00:01:51.859 --> 00:01:54.769
+We could say, for i in names.
+
+00:01:54.769 --> 00:02:00.788
+And in this case, i will actually temporarily refer to each of the items in our
+
+00:02:00.788 --> 00:02:07.188
+list, or the names in our names list. i will first be Mario, then Luigi, then Daisy,
+
+00:02:07.188 --> 00:02:10.159
+then Yoshi, updating on each iteration.
+
+00:02:10.159 --> 00:02:11.839
+But I don&#x27;t need to use i.
+
+00:02:11.839 --> 00:02:16.259
+In fact, I can give it any name I like as long as I am consistent with that name.
+
+00:02:16.259 --> 00:02:21.144
+I could say something more English-like, like, for name in names, because we have a
+
+00:02:21.144 --> 00:02:22.439
+list of names, plural.
+
+00:02:22.439 --> 00:02:26.039
+But each item is a single name, singular.
+
+00:02:26.039 --> 00:02:32.293
+So now on the inside of my for loop, well, there&#x27;s no longer an i variable to use to
+
+00:02:32.293 --> 00:02:33.559
+index into names.
+
+00:02:33.559 --> 00:02:38.266
+But I&#x27;ve conveniently given myself now this variable called name that
+
+00:02:38.266 --> 00:02:39.289
+I can just use.
+
+00:02:39.289 --> 00:02:44.832
+Again, first name will be Mario, then Luigi, then Daisy, then Yoshi, updating on
+
+00:02:44.832 --> 00:02:48.089
+each iteration as we loop through our for loop.
+
+00:02:48.089 --> 00:02:53.684
+And once we get to the end, once there are no more names, we&#x27;ll simply stop looping
+
+00:02:53.684 --> 00:02:54.917
+and exit our program.
+
+00:02:55.087 --> 00:03:00.141
+You can use a for loop not just to count from 0 to 1 to 2, you can use Python to
+
+00:03:00.141 --> 00:03:01.847
+just iterate over anything.
+
+00:03:01.847 --> 00:03:03.397
+Not just numbers, but strings.
+
+00:03:03.397 --> 00:03:05.077
+So I could actually do this.
+
+00:03:05.077 --> 00:03:11.083
+For student in students, colon, and then indented underneath that, I
+
+00:03:11.083 --> 00:03:13.027
+can say print student.
+
+00:03:13.027 --> 00:03:18.449
+Now it doesn&#x27;t matter if I have 3 students or 4 or 400, these two lines of code,
+
+00:03:18.449 --> 00:03:22.787
+this loop will print all of those students for me one at a time.
+
+00:03:22.787 --> 00:03:27.679
+So if I now run Python of hogwarts.py, there&#x27;s the same list, but I don&#x27;t need to
+
+00:03:27.679 --> 00:03:30.397
+know in advance how long that actual list is.
+
+00:03:30.397 --> 00:03:33.107
+Now notice, I made a conscious decision here.
+
+00:03:33.107 --> 00:03:38.947
+I didn&#x27;t call this variable underscore, because this time I&#x27;m using the variable.
+
+00:03:38.947 --> 00:03:42.632
+And while I could do this, now, no, no, no, no, your code is
+
+00:03:42.632 --> 00:03:44.107
+getting way too cryptic.
+
+00:03:44.107 --> 00:03:48.207
+If you&#x27;re naming the variable underscore and you&#x27;re using the variable underscore,
+
+00:03:48.207 --> 00:03:49.507
+now you&#x27;re helping no one.
+
+00:03:49.507 --> 00:03:53.959
+Now you&#x27;re confusing the reader, yourself down the line, you should call your
+
+00:03:53.959 --> 00:03:55.347
+variables what they are.
+
+00:03:55.347 --> 00:03:59.333
+So a very appropriate name, though I&#x27;m sure you could come up with others, would be
+
+00:03:59.333 --> 00:04:02.407
+student, and here, you could say you would stay student as well.
+
+00:04:02.407 --> 00:04:06.396
+If you&#x27;d prefer to be more succinct, it&#x27;s not unreasonable to do something succinct
+
+00:04:06.396 --> 00:04:07.357
+in a loop like this.
+
+00:04:07.357 --> 00:04:12.594
+For s in students, using maybe the same letter that the list itself begins with, but
+
+00:04:12.594 --> 00:04:13.717
+again, why bother?
+
+00:04:13.717 --> 00:04:15.487
+Python is meant to be more readable.
+
+00:04:15.487 --> 00:04:20.250
+If you have a list of students, iterate over them one student at a time.

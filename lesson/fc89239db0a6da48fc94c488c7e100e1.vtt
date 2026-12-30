@@ -1,0 +1,175 @@
+WEBVTT
+
+00:00:00.222 --> 00:00:05.832
+So I think the first question we need to answer here is, what is navigation exactly?
+
+00:00:05.832 --> 00:00:08.212
+So navigation is a pretty broad term.
+
+00:00:08.212 --> 00:00:14.173
+It covers pretty much any topic related to moving between screens in your app, or
+
+00:00:14.173 --> 00:00:17.632
+moving between different locations in your app.
+
+00:00:17.632 --> 00:00:21.498
+Web navigation you might be familiar with already, which is
+
+00:00:21.498 --> 00:00:23.202
+very oriented around URLs.
+
+00:00:23.202 --> 00:00:28.293
+You enter something into the URL bar, and as a result of that changing you change
+
+00:00:28.293 --> 00:00:33.132
+the screen that you&#x27;re on, or potentially just an entirely different website.
+
+00:00:33.132 --> 00:00:37.547
+Mobile apps don&#x27;t really use URLs so much, at least not for
+
+00:00:37.547 --> 00:00:39.230
+navigating within the app.
+
+00:00:39.282 --> 00:00:42.962
+So the navigation APIs are very different between iOS and Android.
+
+00:00:42.962 --> 00:00:46.932
+They could not be really more different at all.
+
+00:00:46.932 --> 00:00:50.322
+There&#x27;s almost no similarities, honestly.
+
+00:00:50.322 --> 00:00:55.932
+And so it&#x27;s quite a challenge to do what React Native is trying to do in many
+
+00:00:55.932 --> 00:00:58.482
+regards in the realm of navigation.
+
+00:00:58.482 --> 00:01:04.476
+And try and bring these together and make a kind of platform-agnostic API for how to
+
+00:01:04.476 --> 00:01:10.470
+use these different platform-specific patterns for navigation, while also making the
+
+00:01:10.470 --> 00:01:14.752
+API for interfacing with that very similar across platforms.
+
+00:01:14.752 --> 00:01:18.642
+And so there are several libraries that attempt to solve this problem.
+
+00:01:18.642 --> 00:01:20.682
+We&#x27;re going to talk about React Navigation today.
+
+00:01:21.598 --> 00:01:29.444
+So React Navigation is distinguished from some other libraries in the React Native
+
+00:01:29.444 --> 00:01:35.568
+ecosystem in terms of how it approaches implementing navigation.
+
+00:01:35.568 --> 00:01:40.228
+So there&#x27;s two distinct approaches.
+
+00:01:40.228 --> 00:01:46.818
+The first one is to mainly implement the logic and the views in JavaScript.
+
+00:01:46.818 --> 00:01:52.046
+And so the majority of your implementation is just plain React all the
+
+00:01:52.046 --> 00:01:53.688
+way down in the stack.
+
+00:01:53.688 --> 00:02:00.760
+A second alternative approach is to write a wrapper for the existing native APIs
+
+00:02:00.760 --> 00:02:07.920
+that exist on iOS and Android, and try to smooth those differences out using just
+
+00:02:07.920 --> 00:02:14.638
+basically an alternative front-end API for how you interact with these APIs.
+
+00:02:14.638 --> 00:02:18.438
+React Navigation takes the first approach.
+
+00:02:18.438 --> 00:02:20.598
+I won&#x27;t go into too many details here.
+
+00:02:20.598 --> 00:02:25.965
+There are some things that are self-evident from just looking at the characterizing
+
+00:02:25.965 --> 00:02:30.814
+feature of the approach in that, if it&#x27;s mainly in JavaScript and you are a
+
+00:02:30.814 --> 00:02:35.598
+JavaScript developer, you will know how to work with any part of the tool.
+
+00:02:35.598 --> 00:02:41.056
+Whereas if you wrap a native API, you suddenly, when you want to extend it or change
+
+00:02:41.056 --> 00:02:46.449
+something or debug a problem, you have to become familiar with Swift or Objective-C
+
+00:02:46.449 --> 00:02:48.918
+or Java Kotlin or something like that.
+
+00:02:49.235 --> 00:02:55.194
+But typically potentially the most common navigation in mobile apps, depending on
+
+00:02:55.194 --> 00:03:00.785
+the app, is to tap on some button, and then have it push some screen on top.
+
+00:03:00.785 --> 00:03:03.635
+Or, on Android, it kind of fades in from the bottom.
+
+00:03:03.635 --> 00:03:07.572
+And then there&#x27;s some Back button available to you, where you press it in the header
+
+00:03:07.572 --> 00:03:09.305
+and it goes back to the other screen.
+
+00:03:09.305 --> 00:03:12.585
+And that kind of flow is extremely common.
+
+00:03:12.585 --> 00:03:16.805
+And of course, we have to provide a solution for that with React Navigation.
+
+00:03:16.805 --> 00:03:19.775
+And the way that that works is with something called Stack Navigator.
+
+00:03:19.775 --> 00:03:25.817
+So it provides the platform-specific layout animations and gestures that you&#x27;d
+
+00:03:25.817 --> 00:03:29.225
+expect from this kind of navigation pattern.
+
+00:03:29.225 --> 00:03:33.605
+So we get the screen sliding in from right to left.
+
+00:03:33.605 --> 00:03:35.285
+You can dismiss by swiping.
+
+00:03:35.285 --> 00:03:39.051
+There are modals that go from bottom to top, and you can swipe down,
+
+00:03:39.051 --> 00:03:40.325
+and that sort of thing.
+
+00:03:40.325 --> 00:03:45.019
+You can push items from the stack, you can pop from the stack, replace the current
+
+00:03:45.019 --> 00:03:45.935
+item, et cetera.
+
+00:03:45.935 --> 00:03:50.050
+And so it&#x27;s called Stack, of course, because of its relationship to
+
+00:03:50.050 --> 00:03:51.585
+the stack data structure.
+
+00:03:51.585 --> 00:03:56.812
+So if you are curious about conceptually how this data manipulation works, and
+
+00:03:56.812 --> 00:04:02.240
+you&#x27;re not familiar with the stack data structure yet, that&#x27;s just worth checking
+
+00:04:02.240 --> 00:04:04.108
+out so you get some good mental model for it.

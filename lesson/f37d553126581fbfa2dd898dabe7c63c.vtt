@@ -1,0 +1,274 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.589
+So let&#x27;s now consider a fairly mundane operation, but one that has implications for
+
+00:00:04.589 --> 00:00:06.699
+these same technologies and solutions.
+
+00:00:06.699 --> 00:00:11.016
+That is, deleting a file, be it on your Mac or your PC or your phone
+
+00:00:11.016 --> 00:00:12.349
+or some other device.
+
+00:00:12.349 --> 00:00:14.649
+Now where is data stored in your devices?
+
+00:00:14.649 --> 00:00:19.262
+Well generally, it might be in a device like this, a large, somewhat older but large
+
+00:00:19.262 --> 00:00:23.764
+hard drive that can store lots and lots of files and folders, or perhaps something
+
+00:00:23.764 --> 00:00:28.377
+smaller known as a solid state drive that might store information entirely digitally
+
+00:00:28.377 --> 00:00:29.749
+without any moving parts.
+
+00:00:29.749 --> 00:00:33.724
+And even smaller might be something like this that you carry around like a USB
+
+00:00:33.724 --> 00:00:36.883
+stick, and they are even smaller nowadays, too, that similarly
+
+00:00:36.883 --> 00:00:38.259
+stores some data digitally.
+
+00:00:38.259 --> 00:00:42.759
+Now how do we go about deleting files from a computer or any of these devices?
+
+00:00:42.759 --> 00:00:46.963
+Well, you typically click it and drag it somewhere, or maybe you right-click it or
+
+00:00:46.963 --> 00:00:49.629
+maybe you tap and drag it to some trash or the like.
+
+00:00:49.629 --> 00:00:53.519
+There&#x27;s any number of user interface mechanisms for deleting files, but let&#x27;s
+
+00:00:53.519 --> 00:00:56.499
+consider for our purposes what happens underneath the hood.
+
+00:00:56.499 --> 00:01:01.862
+So let me stipulate that your hard drive, your solid state drive, your USB stick
+
+00:01:01.862 --> 00:01:06.957
+just contains ultimately a whole bunch of 0&#x27;s and 1&#x27;s, and those 0&#x27;s and 1&#x27;s
+
+00:01:06.957 --> 00:01:09.169
+represent your files and folders.
+
+00:01:09.169 --> 00:01:15.160
+So when you go about deleting a file, by dragging it to the recycle bin on Windows,
+
+00:01:15.160 --> 00:01:19.779
+or dragging it to the Trash Can on macOS, what actually happens?
+
+00:01:19.779 --> 00:01:23.499
+Well, it turns out, not anything at all, really.
+
+00:01:23.499 --> 00:01:28.435
+When you recycle a file on Windows or when you trash a file on macOS, it doesn&#x27;t
+
+00:01:28.435 --> 00:01:32.259
+actually get deleted in the sense that you and I might expect.
+
+00:01:32.259 --> 00:01:34.179
+By delete it, I mean it&#x27;s gone.
+
+00:01:34.179 --> 00:01:36.039
+I don&#x27;t want to be able to find it anywhere.
+
+00:01:36.039 --> 00:01:37.449
+OK, wait a minute, though.
+
+00:01:37.449 --> 00:01:41.819
+Of course, we all know by now, at least on computers, you at least have to empty the
+
+00:01:41.819 --> 00:01:43.639
+Recycle Bin or empty the Trash Can.
+
+00:01:43.639 --> 00:01:45.619
+So OK, maybe I missed that step.
+
+00:01:45.619 --> 00:01:50.514
+But even then, contrary to what you might expect, emptying the Recycle + Bin,
+
+00:01:50.514 --> 00:01:54.519
+emptying the Trash Can also does not generally delete the data.
+
+00:01:54.519 --> 00:01:58.818
+And here&#x27;s where I&#x27;d, again, emphasize, wait a minute, when I delete a file, I want
+
+00:01:58.818 --> 00:02:01.149
+it gone, removed from my computer altogether.
+
+00:02:01.417 --> 00:02:04.804
+Secure deletion is another beast altogether.
+
+00:02:04.804 --> 00:02:08.554
+And typically when we delete files, they&#x27;re not deleted securely.
+
+00:02:08.554 --> 00:02:11.794
+They&#x27;re not deleted typically in a way that you would hope.
+
+00:02:11.794 --> 00:02:15.168
+So secure deletion does what you might really hope for, get rid
+
+00:02:15.168 --> 00:02:16.454
+of this file altogether.
+
+00:02:16.454 --> 00:02:21.430
+So if we go back to the original contents of my computer with all of these here 0&#x27;s
+
+00:02:21.430 --> 00:02:26.406
+and 1&#x27;s, and suppose that I want to delete this file here at the top of the screen,
+
+00:02:26.406 --> 00:02:30.244
+in an extreme ideal world, those 0&#x27;s and 1&#x27;s would just be gone.
+
+00:02:30.244 --> 00:02:31.534
+Like that&#x27;s pretty darn secure.
+
+00:02:31.534 --> 00:02:35.134
+Those bits, those 0&#x27;s and 1&#x27;s, they don&#x27;t even exist anymore.
+
+00:02:35.134 --> 00:02:39.634
+Now this is probably not the best way to securely delete information because if I
+
+00:02:39.634 --> 00:02:43.913
+just got rid of those 0&#x27;s and 1&#x27;s somehow, like my hard drive is getting like
+
+00:02:43.913 --> 00:02:48.524
+literally smaller and smaller in terms of how much stuff I can put on it if I don&#x27;t
+
+00:02:48.524 --> 00:02:50.914
+have as many bits or 0&#x27;s and 1&#x27;s available.
+
+00:02:50.914 --> 00:02:54.094
+So that&#x27;s probably not the best long-term solution because it&#x27;s expensive.
+
+00:02:54.094 --> 00:02:56.804
+It&#x27;s like getting rid of some of my capacity.
+
+00:02:56.804 --> 00:03:01.684
+So we don&#x27;t actually do that, but how might we securely delete a file?
+
+00:03:01.684 --> 00:03:06.686
+I don&#x27;t think we want to just wait and hope that those 0&#x27;s and 1&#x27;s eventually get
+
+00:03:06.686 --> 00:03:11.751
+reused by the system because we might still be left with some remnants which might
+
+00:03:11.751 --> 00:03:12.554
+not be ideal.
+
+00:03:12.554 --> 00:03:17.171
+So what we can do when securely deleting a file is something like this-- change all
+
+00:03:17.171 --> 00:03:21.844
+of the 0&#x27;s and 1&#x27;s that we don&#x27;t care about anymore or want, change them all to 0&#x27;s.
+
+00:03:21.844 --> 00:03:27.127
+And this will effectively securely delete the file because now the 1&#x27;s that were
+
+00:03:27.127 --> 00:03:31.023
+previously there that represented some piece of information
+
+00:03:31.023 --> 00:03:32.674
+are just completely gone.
+
+00:03:32.674 --> 00:03:35.284
+Or equivalently, I could change them all to 1&#x27;s.
+
+00:03:35.284 --> 00:03:38.134
+Or I could even change it to random 0&#x27;s and 1&#x27;s.
+
+00:03:38.134 --> 00:03:44.087
+The point is, to securely delete a file, you should change all of the 0&#x27;s and 1&#x27;s to
+
+00:03:44.087 --> 00:03:48.694
+at least some other pattern so that the file is effectively gone.
+
+00:03:48.792 --> 00:03:53.281
+Well, some operating systems nowadays support what&#x27;s called full-disk encryption,
+
+00:03:53.281 --> 00:03:55.573
+and this is good for a number of reasons.
+
+00:03:55.573 --> 00:03:59.951
+One, if you enable a feature called full-disk encryption, which is actually a
+
+00:03:59.951 --> 00:04:03.363
+specific incarnation of an idea known as encryption at rest.
+
+00:04:03.363 --> 00:04:08.010
+Encryption in transit refers, of course, to your data going back and forth from
+
+00:04:08.010 --> 00:04:09.554
+point A to point B.
+
+00:04:09.554 --> 00:04:12.951
+Encryption at rest means it&#x27;s just sitting there on your device,
+
+00:04:12.951 --> 00:04:17.833
+in your pocket, or on your lap or on your desktop, sitting unused, maybe on or off.
+
+00:04:17.833 --> 00:04:23.571
+So when it comes to full-disk encryption or encryption at rest, you ideally want all
+
+00:04:23.571 --> 00:04:28.353
+of your data somehow encrypted on your Mac, on your PC, on your phone.
+
+00:04:28.353 --> 00:04:33.372
+And only when you log in with your password or maybe your fingerprint or your face
+
+00:04:33.372 --> 00:04:38.330
+should that data be decrypted automatically, and this can happen pretty darn fast
+
+00:04:38.330 --> 00:04:43.288
+nowadays with modern hardware, should the data be unencrypted so you can actually
+
+00:04:43.288 --> 00:04:45.553
+use it and interact with that device.
+
+00:04:45.553 --> 00:04:48.153
+So why is this advantageous?
+
+00:04:48.153 --> 00:04:53.029
+Well, one, if your device gets stolen, so long as you&#x27;re not logged into it, so long
+
+00:04:53.029 --> 00:04:57.905
+as it&#x27;s locked, so long as the lid is closed, so long as it&#x27;s unplugged or any other
+
+00:04:57.905 --> 00:05:02.316
+number of scenarios, at least if someone takes your laptop from the table in
+
+00:05:02.316 --> 00:05:06.670
+Starbucks or the cafe, well, hopefully, if you have a good password or good
+
+00:05:06.670 --> 00:05:10.443
+biometrics, they&#x27;re not going to be able to get any of your data.
+
+00:05:10.443 --> 00:05:14.924
+They can maybe delete all of your data and they can and sell your computer, they can
+
+00:05:14.924 --> 00:05:19.192
+use your computer, but they probably, if you&#x27;re practicing best practices, don&#x27;t
+
+00:05:19.192 --> 00:05:21.593
+have access to the data that&#x27;s on the system.
+
+00:05:21.593 --> 00:05:22.093
+Why?
+
+00:05:22.093 --> 00:05:26.259
+Because it&#x27;s completely encrypted at rest and they don&#x27;t know your password, they
+
+00:05:26.259 --> 00:05:30.477
+don&#x27;t have your fingerprint, they don&#x27;t have your face, they should not be able to
+
+00:05:30.477 --> 00:05:31.403
+decrypt that data.

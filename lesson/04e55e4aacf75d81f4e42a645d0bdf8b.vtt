@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.491
+Concurrency is when I get multiple queries, multiple interactions, all at roughly
+
+00:00:05.491 --> 00:00:11.471
+the same time and my computer system, my database, needs to figure out how to handle
+
+00:00:11.471 --> 00:00:12.966
+all of those at once.
+
+00:00:12.966 --> 00:00:17.018
+This is particularly important for websites that get a lot of traffic, or even for
+
+00:00:17.018 --> 00:00:18.056
+the financial sector.
+
+00:00:18.056 --> 00:00:23.708
+People are constantly making trades, placing orders, exchanging money, and so on.
+
+00:00:23.776 --> 00:00:27.918
+So it turns out that, in the world of SQL and, really, programming in general, you
+
+00:00:27.918 --> 00:00:30.646
+can be vulnerable to something called race conditions.
+
+00:00:30.646 --> 00:00:32.666
+And the story that was once told to me was this.
+
+00:00:32.666 --> 00:00:35.913
+If you&#x27;re in college, for instance, and have one roommate, and, between the two of
+
+00:00:35.913 --> 00:00:38.606
+you, you&#x27;ve got one of those little refrigerators in your dormitory.
+
+00:00:38.606 --> 00:00:42.381
+And both of you really like something like milk, and so you&#x27;re determined to make
+
+00:00:42.381 --> 00:00:44.246
+sure you always have milk in the fridge.
+
+00:00:44.246 --> 00:00:47.360
+Well, how might you go about solving this problem if one day you come home and you
+
+00:00:47.360 --> 00:00:48.386
+realize you&#x27;re out of milk?
+
+00:00:48.386 --> 00:00:52.236
+You open the refrigerator, you see nothing in there, you close the refrigerator, and
+
+00:00:52.236 --> 00:00:55.766
+then you go off to the store, ideally, picking up a gallon of this here milk.
+
+00:00:55.766 --> 00:00:59.916
+All right, well, meanwhile, suppose in the story that your roommate comes home,
+
+00:00:59.916 --> 00:01:04.223
+opens the fridge, similarly loves milk, and realizes, oh, we&#x27;re out of milk and so
+
+00:01:04.223 --> 00:01:08.006
+closes the fridge, goes out, and tries shopping for another jug of milk.
+
+00:01:08.006 --> 00:01:12.521
+Well, what happens, unfortunately, if both of you have inspected the state of your
+
+00:01:12.521 --> 00:01:15.826
+refrigerator and made a decision based on the value therein?
+
+00:01:15.826 --> 00:01:18.116
+Well, at some point, both of you are going to get home.
+
+00:01:18.116 --> 00:01:21.730
+You&#x27;re going to end up with two jugs of milk, which is way too much milk because you
+
+00:01:21.730 --> 00:01:24.656
+don&#x27;t really like milk that much, but that, therefore, is a problem.
+
+00:01:24.656 --> 00:01:28.630
+So how could we have solved this here problem, questionable whether these props were
+
+00:01:28.630 --> 00:01:31.706
+compelling for this example in retrospect, but more for us later.
+
+00:01:31.706 --> 00:01:36.903
+The problem at hand was that both of you in the story made a decision based on the
+
+00:01:36.903 --> 00:01:42.227
+value of some variable, but you didn&#x27;t signal to the other person that you&#x27;re in the
+
+00:01:42.227 --> 00:01:45.206
+process of updating the value of that variable.
+
+00:01:45.206 --> 00:01:49.673
+Better would have been in this story for the first of you to lock the refrigerator
+
+00:01:49.673 --> 00:01:54.086
+physically, or at least put a note on the refrigerator saying something like gone
+
+00:01:54.086 --> 00:01:58.498
+for milk to prevent the variable from being updated in duplicate, if you will, at
+
+00:01:58.498 --> 00:01:59.806
+the same moment of time.
+
+00:01:59.806 --> 00:02:03.057
+Now, as silly and as contrived as that story is, it turns out, it&#x27;s representative
+
+00:02:03.057 --> 00:02:05.396
+of something that can happen quite a bit in the real world.
+
+00:02:05.542 --> 00:02:09.320
+The first person in the story was on their way to the store so the variable was
+
+00:02:09.320 --> 00:02:13.214
+about to be incremented in terms of quantity of milk, but the other person didn&#x27;t
+
+00:02:13.214 --> 00:02:15.522
+know that yet so they too tried to increment it.
+
+00:02:15.522 --> 00:02:17.852
+And, in that case, we ended up with too much milk.
+
+00:02:17.852 --> 00:02:21.542
+But suppose what might happen here is similar in spirit.
+
+00:02:21.542 --> 00:02:25.652
+Suppose that post, at some point in time, had just 1,000,000 likes.
+
+00:02:25.652 --> 00:02:29.808
+And suppose this line of code got executed for me, for you, and for you after all
+
+00:02:29.808 --> 00:02:31.142
+three of us clicked on it.
+
+00:02:31.142 --> 00:02:34.736
+Well, the value of our likes variable in Meta servers might
+
+00:02:34.736 --> 00:02:37.112
+be 1,000,000, 1,000,000, and 1,000,000.
+
+00:02:37.112 --> 00:02:40.562
+They therefore update 1,000,000 to be 1,000,000 plus one.
+
+00:02:40.562 --> 00:02:45.172
+And so what they update the database to be is 1,000,001, but they do it three times.
+
+00:02:45.172 --> 00:02:47.782
+1,000,001, 1,000,001, 1,000,001.
+
+00:02:47.782 --> 00:02:53.115
+But they&#x27;ve lost two of those likes because they might have inspected the variable
+
+00:02:53.115 --> 00:02:57.602
+while some other server, some other user&#x27;s like, was being processed.
+
+00:02:57.602 --> 00:03:01.823
+So long story short, when you have lots of data on lots of servers, all of which is
+
+00:03:01.823 --> 00:03:05.332
+happening very quickly, you run into these so called race conditions.
+
+00:03:05.332 --> 00:03:09.247
+And code like this can be dangerous, even though it might not look
+
+00:03:09.247 --> 00:03:10.552
+incorrect at a glance.
+
+00:03:11.245 --> 00:03:16.948
+So when you run this code, x plus plus is actually going to be
+
+00:03:16.948 --> 00:03:19.524
+translated into three steps.
+
+00:03:19.524 --> 00:03:25.904
+So first, we&#x27;re going to load the value of x into some processor&#x27;s register, r1.
+
+00:03:25.904 --> 00:03:30.894
+And then we&#x27;re going to increment r1, and then we&#x27;re going to set x equal to the
+
+00:03:30.894 --> 00:03:31.704
+result of r1.
+
+00:03:31.704 --> 00:03:32.845
+And the same thing for r2.
+
+00:03:32.845 --> 00:03:38.944
+We&#x27;re going to load x into register r2, increment r2, and then set x equal to r2.
+
+00:03:42.495 --> 00:03:50.944
+So here, we have a race, because both of these stores, x1 equal to r1 and x2 equal
+
+00:03:50.944 --> 00:03:56.708
+to r2, are actually writing to the same memory location.
+
+00:03:56.708 --> 00:04:01.513
+So the answer is because if one of these two branches executes all three of its
+
+00:04:01.513 --> 00:04:06.629
+instructions before we start the other one, then the final result in x is going to
+
+00:04:06.629 --> 00:04:08.064
+be 2, which is correct.
+
+00:04:08.064 --> 00:04:15.059
+So if I executed these instructions in order of 1, 2, 3, 7, 4, 5, 6, and then,
+
+00:04:15.059 --> 00:04:19.004
+finally, 8, the value is going to be 2 in x.
+
+00:04:19.004 --> 00:04:23.004
+So the race bug here doesn&#x27;t necessarily always occur.
+
+00:04:23.004 --> 00:04:26.993
+And this is one thing that makes these bugs hard to find.

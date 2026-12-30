@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:00.111 --> 00:00:07.259
+Again, a norm is a way to measure the size of a vector or the size of a matrix or
+
+00:00:07.259 --> 00:00:10.701
+the size of a tensor, whatever we have.
+
+00:00:10.701 --> 00:00:11.601
+Or a function.
+
+00:00:11.601 --> 00:00:12.991
+Very important.
+
+00:00:12.991 --> 00:00:17.301
+A norm would be a function like sine x.
+
+00:00:17.301 --> 00:00:21.261
+From 0 to pi, what would be the size of that function?
+
+00:00:21.261 --> 00:00:26.050
+Well if it was 2 sine x, the size would be twice as much, so the
+
+00:00:26.050 --> 00:00:27.921
+norm should reflect that.
+
+00:00:28.511 --> 00:00:35.781
+The L2 norm of a vector-- do we know what that is?
+
+00:00:35.781 --> 00:00:46.901
+That&#x27;s the regular length of the vector that we all expect-- the square root of v1
+
+00:00:46.901 --> 00:00:50.291
+squared up to vn squared.
+
+00:00:50.291 --> 00:00:57.231
+The hypotenuse-- the length of the hypotenuse in n dimensional space.
+
+00:00:57.231 --> 00:01:00.711
+That&#x27;s the L2 norm, because of that 2.
+
+00:01:00.711 --> 00:01:07.849
+The L1 norm of a vector is just add up those pieces without
+
+00:01:07.849 --> 00:01:11.841
+squaring and square rooting them.
+
+00:01:11.841 --> 00:01:14.341
+Just add them.
+
+00:01:14.341 --> 00:01:16.207
+That&#x27;s the L1 norm.
+
+00:01:16.208 --> 00:01:27.225
+So it&#x27;s the 2 norm of a matrix, and one way to see the 2 norm of a matrix is to
+
+00:01:27.225 --> 00:01:32.384
+connect it to the 2 norm of vectors.
+
+00:01:35.024 --> 00:01:40.634
+I&#x27;d like to connect the 2 norm of matrices to the 2 norm of vectors.
+
+00:01:40.634 --> 00:01:43.634
+And how shall I do that?
+
+00:01:43.634 --> 00:01:54.654
+I think I&#x27;m going to look at the 2 norm of Ax over the 2 norm of x.
+
+00:01:54.654 --> 00:02:00.604
+So in a way, to me, that ratio is like the blow-up factor.
+
+00:02:00.604 --> 00:02:06.077
+If A was seven times the identity, to take an easy case-- if A is seven times the
+
+00:02:06.077 --> 00:02:08.374
+identity, what will that ratio be?
+
+00:02:11.614 --> 00:02:12.994
+Say it, yeah.
+
+00:02:12.994 --> 00:02:14.574
+Seven.
+
+00:02:14.574 --> 00:02:22.617
+If A is 7i, this will be 7x and this will be x, and norms, the factor seven comes
+
+00:02:22.617 --> 00:02:25.894
+out, so that ratio will be seven.
+
+00:02:25.894 --> 00:02:27.834
+OK.
+
+00:02:27.834 --> 00:02:32.404
+For me, the norm is-- that&#x27;s the blow-up factor.
+
+00:02:35.224 --> 00:02:40.364
+So here&#x27;s the idea of a matrix norm.
+
+00:02:40.364 --> 00:02:42.394
+Now I&#x27;m doing matrix.
+
+00:02:42.394 --> 00:02:46.234
+Matrix norm from vector norm.
+
+00:02:50.064 --> 00:02:54.004
+And the answer will be the maximum blow-up.
+
+00:02:57.444 --> 00:03:00.004
+The maximum of this ratio.
+
+00:03:00.004 --> 00:03:02.144
+I call that ratio the blow-up factor.
+
+00:03:02.144 --> 00:03:04.444
+That&#x27;s just a made-up name.
+
+00:03:04.444 --> 00:03:08.964
+The maximum over all x.
+
+00:03:08.964 --> 00:03:09.994
+All of x.
+
+00:03:09.994 --> 00:03:18.436
+I look to see which vector gets blown up the most and that is the
+
+00:03:18.436 --> 00:03:19.623
+norm of the matrix.
+
+00:03:19.726 --> 00:03:24.766
+So let me mention the L2 norm.
+
+00:03:24.766 --> 00:03:28.286
+That is the largest singular value.
+
+00:03:28.286 --> 00:03:32.486
+So that&#x27;s an important measure of the-- sort of the size of a matrix.
+
+00:03:32.486 --> 00:03:38.416
+I&#x27;m talking here about a general m by n matrix A.
+
+00:03:38.416 --> 00:03:45.176
+Sigma 1 is an important norm-- often called the L2 norm.
+
+00:03:45.176 --> 00:03:47.406
+And that&#x27;s where that index 2 goes.
+
+00:03:47.683 --> 00:03:53.849
+Then there is another norm that&#x27;s named-- has an F.
+
+00:03:53.849 --> 00:03:56.933
+And it&#x27;s named after Frobenius.
+
+00:03:56.933 --> 00:03:57.793
+Sorry about that.
+
+00:04:01.273 --> 00:04:04.283
+And what is that norm?
+
+00:04:04.283 --> 00:04:10.385
+That norm looks at all the entries in the matrix-- just like it was a long vector--
+
+00:04:10.385 --> 00:04:13.253
+and squares them all, and adds them up.
+
+00:04:13.253 --> 00:04:16.583
+So in a way, it&#x27;s like the 2 norm for a vector.
+
+00:04:16.583 --> 00:04:20.603
+It&#x27;s-- so the squared-- or shall I put square root?
+
+00:04:20.603 --> 00:04:21.713
+Maybe I should.
+
+00:04:21.713 --> 00:04:28.413
+It&#x27;s the square root of all the little people in the matrix.
+
+00:04:28.413 --> 00:04:36.353
+So a1, n squared, plus the next a2, 1 squared, and so on.
+
+00:04:36.353 --> 00:04:39.783
+You finally get to a-m-n squared.
+
+00:04:39.783 --> 00:04:44.903
+You just treat the matrix like a long vector.
+
+00:04:44.903 --> 00:04:50.263
+And take this square root just like so.
+
+00:04:50.263 --> 00:04:52.433
+That&#x27;s the Frobenius norm.

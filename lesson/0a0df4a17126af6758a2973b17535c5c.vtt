@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.478
+And all of us have probably heard about cookies in the context of the internet for
+
+00:00:05.478 --> 00:00:09.716
+some time, whereby cookies get saved on your computer from the
+
+00:00:09.716 --> 00:00:11.903
+servers that you actually visit.
+
+00:00:11.903 --> 00:00:13.153
+Well, what is a cookie?
+
+00:00:13.153 --> 00:00:15.483
+There&#x27;s really no academic value to what I&#x27;m doing here.
+
+00:00:15.483 --> 00:00:17.803
+But what is a cookie in the context of the web?
+
+00:00:17.803 --> 00:00:22.833
+Well, it is just typically a big random value that&#x27;s stored on your computer.
+
+00:00:22.833 --> 00:00:24.203
+And it doesn&#x27;t have to be random.
+
+00:00:24.203 --> 00:00:26.453
+It can be, for instance, your username.
+
+00:00:26.453 --> 00:00:27.923
+It can be your email address.
+
+00:00:27.923 --> 00:00:29.423
+Hopefully it&#x27;s not your password.
+
+00:00:29.423 --> 00:00:33.111
+But if you&#x27;ve ever checked that box that might remember your email address and
+
+00:00:33.111 --> 00:00:36.325
+autopopulate it, it may very well be the server that&#x27;s reminding you
+
+00:00:36.325 --> 00:00:37.223
+of that same value.
+
+00:00:37.223 --> 00:00:41.315
+The reason that cookies get kind of a bad rap, though, is that there&#x27;s a lot of
+
+00:00:41.315 --> 00:00:45.614
+cookies typically being stored on your browser from servers around the world, and a
+
+00:00:45.614 --> 00:00:48.203
+lot of those cookies are used to track you and me.
+
+00:00:48.203 --> 00:00:51.589
+Now it stands to reason that if I&#x27;ve logged in to a website, well, of course, the
+
+00:00:51.589 --> 00:00:55.059
+website&#x27;s going to be able to track my behavior on that website because I literally
+
+00:00:55.059 --> 00:00:55.853
+told them who I am.
+
+00:00:55.853 --> 00:01:00.365
+But in the world of advertising, for instance, it turns out that even if you&#x27;re not
+
+00:01:00.365 --> 00:01:04.768
+logged into a website, there are enough unique features to your computer and your
+
+00:01:04.768 --> 00:01:09.333
+browser and the way that you use it that servers can typically plant cookies on your
+
+00:01:09.333 --> 00:01:11.453
+computer, even without your logging in.
+
+00:01:11.453 --> 00:01:16.430
+And even though they don&#x27;t know that I am David and that is Yulia, they do know that
+
+00:01:16.430 --> 00:01:21.289
+I&#x27;m the same user again and again, and they can effectively build a profile of who
+
+00:01:21.289 --> 00:01:24.073
+you are based on all of your clicking behavior.
+
+00:01:24.073 --> 00:01:28.046
+So if you recall last week when I first was demonstrating various features of HTML
+
+00:01:28.046 --> 00:01:32.018
+and the like, I was actually deliberately using incognito mode sometimes because I
+
+00:01:32.018 --> 00:01:33.713
+wanted to start with a fresh slate.
+
+00:01:33.713 --> 00:01:38.920
+And so among the things that incognito or private browsing mode typically does is it
+
+00:01:38.920 --> 00:01:42.143
+gives you a brand new empty cookie jar, so to speak.
+
+00:01:42.375 --> 00:01:47.723
+If a website like example.com is embedding Google Analytics, and therefore, some
+
+00:01:47.723 --> 00:01:53.449
+kind of HTML tag that mentions google.com, well then, example.com is the first-party
+
+00:01:53.449 --> 00:01:55.289
+in that story, so to speak.
+
+00:01:55.289 --> 00:01:58.619
+And google.com is the third party in that story.
+
+00:01:58.619 --> 00:02:01.945
+What that means is that your browser might get cookies from
+
+00:02:01.945 --> 00:02:03.749
+both example.com and google.com.
+
+00:02:03.749 --> 00:02:08.264
+But the most important ones, presumably, are the first-party ones from example.com
+
+00:02:08.264 --> 00:02:12.118
+because that is the website you chose to go to and whose functionality
+
+00:02:12.118 --> 00:02:12.999
+you want to use.
+
+00:02:12.999 --> 00:02:17.764
+The third-party functionality, like tracking your clicks and your internet behavior
+
+00:02:17.764 --> 00:02:20.289
+on that site via Google, that&#x27;s third party.
+
+00:02:20.289 --> 00:02:25.740
+And so very commonly do browsers nowadays certainly offer options via which you can
+
+00:02:25.740 --> 00:02:27.579
+disable third-party cookies.
+
+00:02:27.579 --> 00:02:31.932
+And that tends to be good for privacy sake because it means you&#x27;re blocking third
+
+00:02:31.932 --> 00:02:35.049
+parties like Google from keeping track of you via cookies.
+
+00:02:35.250 --> 00:02:37.347
+Now they&#x27;ll always know who you are.
+
+00:02:37.347 --> 00:02:41.829
+Even if you&#x27;re in incognito mode, for instance, private mode browsing, your hand is
+
+00:02:41.829 --> 00:02:43.017
+still getting stamped.
+
+00:02:43.017 --> 00:02:47.077
+Your incognito window is still sending that same unique identifier again and again.
+
+00:02:47.077 --> 00:02:51.773
+And, so long as you don&#x27;t log in, they might not know that your Carter or David, but
+
+00:02:51.773 --> 00:02:56.413
+they do know you&#x27;re the same user or the same person using that browser or, rather,
+
+00:02:56.413 --> 00:03:00.942
+the same browser visiting the website because that hand stamp is going to be sent
+
+00:03:00.942 --> 00:03:01.837
+again and again.
+
+00:03:01.837 --> 00:03:06.172
+But, when you clear your cookies or when you close your incognito window, that&#x27;s
+
+00:03:06.172 --> 00:03:10.237
+like washing your hand and starting fresh, getting a new unique identifier.
+
+00:03:10.237 --> 00:03:14.326
+So you appear to be someone different even though, as an aside, even if you&#x27;re in
+
+00:03:14.326 --> 00:03:18.416
+the habit of using incognito mode and clearing your browser tabs and all of that,
+
+00:03:18.416 --> 00:03:22.657
+with very, very high probability, servers can still track you nowadays based on your
+
+00:03:22.657 --> 00:03:26.645
+IP address, of course, which is on the outside of those envelopes, based on the
+
+00:03:26.645 --> 00:03:30.735
+particular browser extensions that you have installed, based on the various fonts
+
+00:03:30.735 --> 00:03:31.947
+that you have installed.
+
+00:03:31.947 --> 00:03:36.401
+There&#x27;s some crazy-high-percentage likelihood that a browser can uniquely identify
+
+00:03:36.401 --> 00:03:39.987
+you even if you&#x27;re scrubbing your tracks in this way, so just FYI.

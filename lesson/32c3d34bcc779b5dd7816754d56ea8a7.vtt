@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.066 --> 00:00:05.932
+So in doing this kind of JOIN, just a regular old JOIN, what we&#x27;re really doing is
+
+00:00:05.932 --> 00:00:08.006
+part of this family of JOINs.
+
+00:00:08.006 --> 00:00:10.316
+They&#x27;re called an INNER JOIN.
+
+00:00:10.316 --> 00:00:14.396
+You may have seen this idea of an INNER JOIN or an OUTER JOIN.
+
+00:00:14.396 --> 00:00:19.616
+The usual JOIN, at least in SQLite, is going to be an INNER JOIN.
+
+00:00:19.616 --> 00:00:22.466
+And what do we mean by INNER JOIN?
+
+00:00:22.466 --> 00:00:27.369
+Well let&#x27;s visualize it a little more slowly here and see the process of which we
+
+00:00:27.369 --> 00:00:29.426
+might use to understand this JOIN.
+
+00:00:29.426 --> 00:00:33.356
+I&#x27;ll have, again, my two tables but now simplified.
+
+00:00:33.356 --> 00:00:37.676
+I have name and id, and just distance and id.
+
+00:00:37.676 --> 00:00:42.965
+And to JOIN these, I could literally kind of nudge them together and draw a line
+
+00:00:42.965 --> 00:00:45.146
+down the middle, a bit like this.
+
+00:00:45.146 --> 00:00:47.336
+But what do you notice?
+
+00:00:47.336 --> 00:00:49.886
+This one seems to match this id.
+
+00:00:49.886 --> 00:00:52.526
+And this id seems to match this id.
+
+00:00:52.526 --> 00:00:55.016
+But these two-- well, they don&#x27;t match.
+
+00:00:55.016 --> 00:00:59.036
+I mean poor Jolee down here-- we don&#x27;t know how far Jolee went.
+
+00:00:59.036 --> 00:01:04.893
+And if we don&#x27;t know this data-- if these ids don&#x27;t match-- is if we can not find a
+
+00:01:04.893 --> 00:01:10.256
+match for this id or for this id, well, let&#x27;s sadly just get rid of the row.
+
+00:01:10.256 --> 00:01:12.606
+It&#x27;s not part of our joined table anymore.
+
+00:01:12.606 --> 00:01:14.276
+It&#x27;s gone from our memory.
+
+00:01:14.276 --> 00:01:20.809
+We now have only these tables-- or these rows that we could actually JOIN together
+
+00:01:20.809 --> 00:01:23.836
+with the row and the other table here.
+
+00:01:23.836 --> 00:01:28.086
+So, this is our example, then, of an INNER JOIN.
+
+00:01:28.333 --> 00:01:33.359
+Now a LEFT JOIN will prioritize, so to speak, the data on my &quot;left table&quot;-- &quot;left&quot;
+
+00:01:33.359 --> 00:01:37.711
+being quote, unquote, because there is no left or right in a database.
+
+00:01:37.711 --> 00:01:42.161
+But left here means the first table that I start with.
+
+00:01:42.161 --> 00:01:43.141
+So let&#x27;s try this.
+
+00:01:43.141 --> 00:01:50.671
+I&#x27;ll say SELECT *-- and let me just make sure I&#x27;m typing the right things here.
+
+00:01:50.671 --> 00:01:56.641
+Let me try SELECT * FROM the &quot;sea_lions&quot; table.
+
+00:01:56.641 --> 00:01:59.611
+And now, I don&#x27;t want to just do a regular old JOIN.
+
+00:01:59.611 --> 00:02:02.251
+I want to do a LEFT JOIN.
+
+00:02:02.251 --> 00:02:08.752
+I want to, no matter what, always have the data on my left table, this sea lions
+
+00:02:08.752 --> 00:02:10.621
+table here-- LEFT JOIN.
+
+00:02:10.621 --> 00:02:12.901
+And I&#x27;ll JOIN &quot;migrations&quot;.
+
+00:02:12.901 --> 00:02:14.771
+I have to say the same thing.
+
+00:02:14.771 --> 00:02:19.561
+Which column in &quot;migrations&quot; corresponds to which column in &quot;sea_lions&quot;?
+
+00:02:19.561 --> 00:02:27.366
+I&#x27;ll say LEFT JOIN &quot;migrations&quot; ON &quot;migrations&quot; dot &quot;id&quot; = &quot;sea_lions&quot;
+
+00:02:27.366 --> 00:02:29.261
+dot &quot;id&quot; as well.
+
+00:02:29.261 --> 00:02:31.421
+Now, I think that&#x27;s just about it for my JOIN.
+
+00:02:31.421 --> 00:02:33.661
+So I&#x27;ll say semicolon, Enter.
+
+00:02:33.661 --> 00:02:35.701
+And notice the difference here.
+
+00:02:35.701 --> 00:02:38.741
+Let me walk to this board so we can see it in it&#x27;s entirety.
+
+00:02:38.741 --> 00:02:43.711
+I have all of my sea lions now in this table.
+
+00:02:43.711 --> 00:02:49.758
+Where we left off Jolee earlier, we&#x27;ve now kept Jolee in, even though Jolee doesn&#x27;t
+
+00:02:49.758 --> 00:02:52.381
+have a distance or a number of days.
+
+00:02:52.381 --> 00:02:57.305
+We actually haven&#x27;t tracked that data yet for Jolee, but we still see
+
+00:02:57.305 --> 00:02:57.708
+them in this table.
+
+00:02:57.865 --> 00:03:03.297
+So, really, all of these-- LEFT JOIN, RIGHT JOIN, and FULL JOIN-- these are all part
+
+00:03:03.297 --> 00:03:05.625
+of this family called an OUTER JOIN.
+
+00:03:05.625 --> 00:03:10.907
+An OUTER JOIN lets you keep some data even if the JOIN is not going to quite work
+
+00:03:10.907 --> 00:03:14.885
+out for you as much as you would want it to in an INNER JOIN.
+
+00:03:14.885 --> 00:03:19.475
+By that, I mean you might have some null or empty values in this JOIN
+
+00:03:19.475 --> 00:03:20.605
+after you run it.
+
+00:03:20.605 --> 00:03:22.065
+So let&#x27;s visualize it.
+
+00:03:22.065 --> 00:03:24.315
+Here I have a LEFT OUTER JOIN.
+
+00:03:24.315 --> 00:03:29.385
+And I want to combine this left table with this right table.
+
+00:03:29.385 --> 00:03:30.915
+I&#x27;ll do a LEFT OUTER JOIN.
+
+00:03:30.915 --> 00:03:32.055
+I&#x27;ll put them together.
+
+00:03:32.055 --> 00:03:35.805
+And notice how these two don&#x27;t match.
+
+00:03:35.805 --> 00:03:41.111
+Well, because they don&#x27;t match, I&#x27;ll fill in these values with the value that
+
+00:03:41.111 --> 00:03:42.765
+signifies empty or null.
+
+00:03:42.765 --> 00:03:44.415
+In this case, it is, literally, null.
+
+00:03:44.415 --> 00:03:46.345
+There&#x27;s nothing here.
+
+00:03:46.345 --> 00:03:51.004
+So because I did a LEFT JOIN, what I should do is prioritize this
+
+00:03:51.004 --> 00:03:52.365
+left table as data.
+
+00:03:52.365 --> 00:03:57.345
+Even if this doesn&#x27;t have any match here, I&#x27;ll still keep this row.
+
+00:03:57.345 --> 00:04:02.475
+But notice down below that this id has no match in the left table.
+
+00:04:02.475 --> 00:04:03.655
+I&#x27;ll omit that.
+
+00:04:03.655 --> 00:04:06.175
+And in the end, I&#x27;ll delete this bottom row.
+
+00:04:06.175 --> 00:04:11.448
+I&#x27;ll be left with Jolee, who might or may not have data in the right table.
+
+00:04:11.724 --> 00:04:14.454
+Let&#x27;s try the RIGHT JOIN-- RIGHT OUTER JOIN.
+
+00:04:14.454 --> 00:04:16.764
+I&#x27;ll do the same thing-- combine them.
+
+00:04:16.764 --> 00:04:19.644
+And they&#x27;ll do the same exact kind of orientation.
+
+00:04:19.644 --> 00:04:24.384
+I have some null values here that I don&#x27;t quite know how to match up.
+
+00:04:24.384 --> 00:04:27.916
+What I can do instead is say, well, I want to prioritize the data
+
+00:04:27.916 --> 00:04:29.274
+on this right-most table.
+
+00:04:29.274 --> 00:04:33.500
+Even though this id has no match, I want to keep it because it&#x27;s
+
+00:04:33.500 --> 00:04:35.084
+inside this right table.
+
+00:04:35.084 --> 00:04:38.564
+OK, let me delete this row because it has no match in my right table.
+
+00:04:38.564 --> 00:04:44.908
+And I&#x27;ll be back to this type of JOIN, keeping every id in the right table.

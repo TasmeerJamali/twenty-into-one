@@ -1,0 +1,199 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.128
+The whole name behind side scrolling game is that the tiles scroll based on what
+
+00:00:05.128 --> 00:00:07.043
+we&#x27;re doing in the game.
+
+00:00:07.043 --> 00:00:10.713
+It can be an auto scroller, in which case maybe you&#x27;re an airplane that&#x27;s sort of
+
+00:00:10.713 --> 00:00:14.383
+going through a level that&#x27;s scrolling automatically, and you&#x27;re shooting things.
+
+00:00:14.383 --> 00:00:16.423
+And you&#x27;re not really in control of where you go.
+
+00:00:16.423 --> 00:00:18.853
+Or it can be like Mario, where you control an avatar.
+
+00:00:18.853 --> 00:00:22.117
+And you can walk around and jump and stuff, and the camera will always
+
+00:00:22.117 --> 00:00:22.863
+be fixed on you.
+
+00:00:22.863 --> 00:00:27.160
+And so the scrolling is just relative to where your character&#x27;s x and y are.
+
+00:00:27.273 --> 00:00:32.458
+While we talk about Super Mario Bros. today, some of the topics we&#x27;ll actually be
+
+00:00:32.458 --> 00:00:37.580
+talking about are tile maps-- so how we can take basically a series of numbers--
+
+00:00:37.580 --> 00:00:40.333
+tile IDs-- and turn that into a game world.
+
+00:00:40.333 --> 00:00:46.953
+As you can see here, the game is broken up into blocks of 16 by 16 tiles.
+
+00:00:46.953 --> 00:00:51.791
+You can see the bricks and the question mark blocks, and the pipes are even all
+
+00:00:51.791 --> 00:00:53.323
+composed of simple tiles.
+
+00:00:53.323 --> 00:00:55.303
+And they map to IDs.
+
+00:00:55.303 --> 00:01:00.438
+And when you take a 2D table or array and you just iterate over all of it and render
+
+00:01:00.438 --> 00:01:05.511
+the appropriate tile at the appropriate x, y, you get the appearance of existing in
+
+00:01:05.511 --> 00:01:10.167
+some game world, even though it&#x27;s just composed of a bunch of tiny little blocks.
+
+00:01:10.167 --> 00:01:15.974
+We&#x27;ll talk about the basics of platformer physics and how we can apply that to our
+
+00:01:15.974 --> 00:01:21.592
+game world here, because we are just using a table of tiles, each with an x, y
+
+00:01:21.592 --> 00:01:24.618
+that&#x27;s hard coded in the game world space.
+
+00:01:24.618 --> 00:01:29.705
+All we have to really do is take an x, y of Mario, for example, and then just divide
+
+00:01:29.705 --> 00:01:31.038
+that by the tile size.
+
+00:01:31.038 --> 00:01:35.848
+And then we get basically what tile that is in our array at that point in the world.
+
+00:01:35.848 --> 00:01:40.553
+And so it&#x27;s really easy to do arbitrary collision detection based on what direction
+
+00:01:40.553 --> 00:01:44.748
+you&#x27;re going and not have to iterate over every single tile in your world.
+
+00:01:44.748 --> 00:01:49.196
+Because it&#x27;s just a simple mathematical operation to get the exact tile given two
+
+00:01:49.196 --> 00:01:51.708
+coordinates, since the world is in a fixed space.
+
+00:01:51.708 --> 00:01:55.504
+And do we know why the two being different is an important thing?
+
+00:01:59.744 --> 00:02:05.565
+So if we think about Super Mario Bros. and we think about the differences between
+
+00:02:05.565 --> 00:02:11.529
+jumping and falling, what are some of the things that change based on whether Mario
+
+00:02:11.529 --> 00:02:14.044
+is jumping or whether he&#x27;s falling?
+
+00:02:14.044 --> 00:02:17.484
+How does he interact differently with the environment, I should say?
+
+00:02:22.014 --> 00:02:28.444
+So if unfamiliar, Mario-- when he jumps, he can actually hit blocks.
+
+00:02:28.444 --> 00:02:32.286
+So if he&#x27;s below a block and he hits a block that has some sort of behavior in it,
+
+00:02:32.286 --> 00:02:36.081
+it will trigger whatever is in that block, whether it&#x27;s a coin or whether it&#x27;s to
+
+00:02:36.081 --> 00:02:36.924
+destroy the block.
+
+00:02:36.924 --> 00:02:42.210
+And if he&#x27;s falling, recall if he lands on top of an enemy like a goomba, he&#x27;ll
+
+00:02:42.210 --> 00:02:43.414
+destroy the enemy.
+
+00:02:43.414 --> 00:02:46.254
+And so we need to distinguish between these two states.
+
+00:02:46.254 --> 00:02:52.430
+Because when he&#x27;s jumping, he&#x27;s not able to-- when he&#x27;s actually going up, he can&#x27;t
+
+00:02:52.430 --> 00:02:53.694
+attack the enemy.
+
+00:02:53.694 --> 00:02:56.544
+And likewise, when he&#x27;s falling down, he can&#x27;t destroy the block.
+
+00:02:56.544 --> 00:03:01.329
+So even though he&#x27;s jumping up in the air and the gravity is applying a
+
+00:03:01.329 --> 00:03:06.586
+transformation and it all looks like one state, there&#x27;s actually two important
+
+00:03:06.586 --> 00:03:09.214
+changes in his state that are relevant.
+
+00:03:09.214 --> 00:03:12.664
+And that&#x27;s something that we&#x27;ll need to pay attention to, and it&#x27;s in the distro.
+
+00:03:12.664 --> 00:03:15.833
+He has a falling state and a jumping state.
+
+00:03:15.833 --> 00:03:20.550
+Things get a little more complicated when we introduce game objects, which have
+
+00:03:20.550 --> 00:03:22.246
+their own independent x, y.
+
+00:03:22.246 --> 00:03:24.146
+And for those, you do have to iterate over.
+
+00:03:24.146 --> 00:03:27.316
+You have basically a collection of game objects or a collection of entities.
+
+00:03:27.316 --> 00:03:29.596
+Let&#x27;s say we have snails in the game world.
+
+00:03:29.596 --> 00:03:34.096
+The snails aren&#x27;t going to be at some fixed location every time.
+
+00:03:34.096 --> 00:03:36.496
+They can move continuously.
+
+00:03:36.496 --> 00:03:41.192
+So for those, we have to actually keep them all in a container and then loop through
+
+00:03:41.192 --> 00:03:44.266
+them and say, has my player collided with any of these?
+
+00:03:44.266 --> 00:03:49.388
+If he has, then trigger a collision with that snail-- kill it or kill the player if
+
+00:03:49.388 --> 00:03:51.856
+he&#x27;s in a walking state or a jump state.
+
+00:03:51.856 --> 00:03:55.906
+And if he&#x27;s in a falling state, then they should die, because he&#x27;s colliding with
+
+00:03:55.906 --> 00:03:56.806
+them from the top.
+
+00:03:56.806 --> 00:04:02.176
+And you narrow down what collision you check for, as you can see at the bottom here.
+
+00:04:02.176 --> 00:04:05.656
+Tile collision-- when you&#x27;re looking above your character, you&#x27;re only testing that
+
+00:04:05.656 --> 00:04:08.716
+when you&#x27;re in the jumping state, because it&#x27;s the only time you need to.
+
+00:04:08.716 --> 00:04:12.706
+So that&#x27;s the only point at which you&#x27;ll collide with tiles that are above you.

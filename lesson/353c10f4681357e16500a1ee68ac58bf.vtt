@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.244
+So what&#x27;s a better way to debug rather than leaving console dot logs or leaving
+
+00:00:04.244 --> 00:00:06.405
+console dot errors or console dot warns.
+
+00:00:06.405 --> 00:00:08.275
+Well maybe we should use the Chrome Devtools.
+
+00:00:08.275 --> 00:00:13.293
+And so for those of you who have ever written web applications before, you might be
+
+00:00:13.293 --> 00:00:14.865
+familiar with these tools.
+
+00:00:14.865 --> 00:00:21.055
+So Google Chrome has amazing developer tools.
+
+00:00:21.055 --> 00:00:22.375
+Namely the debugger.
+
+00:00:22.375 --> 00:00:25.765
+And we&#x27;ll take a look at that in a second.
+
+00:00:25.765 --> 00:00:30.002
+But if we&#x27;re running a React native application, how the heck do we get Chrome
+
+00:00:30.002 --> 00:00:30.925
+Devtools to work?
+
+00:00:30.925 --> 00:00:35.475
+Isn&#x27;t Chrome a web browser and aren&#x27;t we trying to write mobile apps?
+
+00:00:35.475 --> 00:00:41.324
+Well if you remember back to early earlier on, we know that we can just run
+
+00:00:41.324 --> 00:00:43.585
+JavaScript in any Chrome tab.
+
+00:00:43.585 --> 00:00:49.045
+We know that we can also run JavaScript maybe in our terminal using Node.js.
+
+00:00:49.045 --> 00:00:54.315
+But how do we run React native JavaScript in Chrome?
+
+00:00:54.315 --> 00:00:58.864
+Well, if you remember back, there are actually two separate threads, one for native
+
+00:00:58.864 --> 00:01:00.125
+and one for JavaScript.
+
+00:01:00.125 --> 00:01:01.585
+And how do they talk to each other?
+
+00:01:01.585 --> 00:01:04.555
+Well they just communicate asynchronously through a bridge.
+
+00:01:04.555 --> 00:01:08.065
+Just sending messages back and forth like, hey, I need a button.
+
+00:01:08.065 --> 00:01:10.165
+And then the native will give you that button.
+
+00:01:10.165 --> 00:01:15.255
+And when it&#x27;s clicked, it&#x27;ll say, hey, JavaScript, my button was clicked.
+
+00:01:15.255 --> 00:01:18.865
+But does that mean they need to be running on the same device?
+
+00:01:18.865 --> 00:01:20.525
+Not necessarily.
+
+00:01:20.525 --> 00:01:24.957
+Since the way that they&#x27;re communicating is just through this asynchronous message
+
+00:01:24.957 --> 00:01:28.795
+sending, that means we can run the native thread on that native device.
+
+00:01:28.795 --> 00:01:30.685
+And you can run the JavaScript anywhere.
+
+00:01:30.685 --> 00:01:33.215
+We can run it on the device.
+
+00:01:33.215 --> 00:01:35.275
+We can run it in a Chrome tab.
+
+00:01:35.275 --> 00:01:37.910
+We can even run it on somebody else&#x27;s computer.
+
+00:01:37.917 --> 00:01:41.399
+Fortunately, we have something called the React native inspector.
+
+00:01:41.399 --> 00:01:44.079
+And this is analogous to that Chrome element inspector.
+
+00:01:44.079 --> 00:01:50.625
+So those of you with a web background, probably use that element inspector where you
+
+00:01:50.625 --> 00:01:56.549
+can see all of the Dom elements, and see exactly where they are on the page.
+
+00:01:56.549 --> 00:02:02.193
+It also allows you to see data associated with those elements, like margin, padding,
+
+00:02:02.193 --> 00:02:03.269
+size, et cetera.
+
+00:02:03.269 --> 00:02:05.982
+And so we can actually go ahead-- we can use that tool to figure
+
+00:02:05.982 --> 00:02:07.169
+out what&#x27;s going wrong here.
+
+00:02:07.169 --> 00:02:10.817
+And so, again, if we shake our device, we can see this
+
+00:02:10.817 --> 00:02:12.979
+toggle element inspector button.
+
+00:02:12.979 --> 00:02:16.569
+And if you click on it, we see this UI pop up.
+
+00:02:16.569 --> 00:02:20.509
+It says tap something to inspect it.
+
+00:02:20.509 --> 00:02:25.889
+And so if we go and click this inspect button down here, that will toggle on.
+
+00:02:25.889 --> 00:02:29.854
+And so now we can click anywhere, and we can start to see all of the styles
+
+00:02:29.854 --> 00:02:31.229
+associated with something.
+
+00:02:31.229 --> 00:02:40.502
+So say we click on this input, we see down here this text input is in add contact
+
+00:02:40.502 --> 00:02:45.769
+form.js, which is exactly where we defined it.
+
+00:02:45.769 --> 00:02:47.209
+We see all of it style attributes.
+
+00:02:47.209 --> 00:02:48.419
+It has a border width of one.
+
+00:02:48.419 --> 00:02:53.789
+It has a border color black, mid width 100, margin top 20, et cetera.
+
+00:02:53.789 --> 00:02:56.339
+And we see exactly how it&#x27;s laid out.
+
+00:02:56.339 --> 00:02:58.259
+And so imagine that this was a box.
+
+00:02:58.259 --> 00:02:59.719
+We see its margins.
+
+00:02:59.719 --> 00:03:02.389
+So it has a margin top of 20.
+
+00:03:02.389 --> 00:03:03.649
+Bottom, there&#x27;s no margin.
+
+00:03:03.649 --> 00:03:05.769
+And on either side it&#x27;s 20.
+
+00:03:05.769 --> 00:03:07.069
+We see some padding.
+
+00:03:07.069 --> 00:03:11.319
+And we see the dimensions of the element itself.
+
+00:03:11.319 --> 00:03:17.183
+And so that&#x27;s helpful information as we&#x27;re trying to determine how are we trying to
+
+00:03:17.183 --> 00:03:17.777
+lay out our UI elements.
+
+00:03:17.792 --> 00:03:22.270
+And so one is called the React Native Perf Monitor-- Performance Monitor.
+
+00:03:22.270 --> 00:03:25.247
+What this does is it shows you the refresh rate of both your UI
+
+00:03:25.247 --> 00:03:26.570
+and your JavaScript threads.
+
+00:03:26.570 --> 00:03:31.375
+So if you remember back to our lecture on React Native, we talked about how there
+
+00:03:31.375 --> 00:03:35.943
+was one thread for rendering the UI on the native side, and one thread that&#x27;s
+
+00:03:35.943 --> 00:03:38.020
+actually executing your JavaScript.
+
+00:03:38.020 --> 00:03:42.271
+And so this React Native Perf Monitor allows us to see the refresh
+
+00:03:42.271 --> 00:03:44.010
+rate on both these threads.
+
+00:03:44.010 --> 00:03:46.292
+And so anything below 60 frames per second means we&#x27;re
+
+00:03:46.292 --> 00:03:47.560
+actually dropping some frames.
+
+00:03:47.560 --> 00:03:50.875
+And so there is potentially a bottleneck in whatever we&#x27;re dealing with.

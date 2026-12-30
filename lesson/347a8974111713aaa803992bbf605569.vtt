@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:00.338 --> 00:00:04.195
+So maybe what I&#x27;d really like then is the ability to toggle back and forth-- to
+
+00:00:04.195 --> 00:00:08.296
+toggle back and forth between hello and goodbye, rather than just change it from one
+
+00:00:08.296 --> 00:00:09.468
+thing to something else.
+
+00:00:09.468 --> 00:00:12.478
+Every time I click the button, I&#x27;d like it to alternate back and forth.
+
+00:00:12.478 --> 00:00:16.206
+And there are a number of ways you could imagine doing this, but one way is by
+
+00:00:16.206 --> 00:00:17.688
+taking advantage of conditions.
+
+00:00:17.688 --> 00:00:22.613
+So much in the same way that a language like Python has conditions-- if&#x27;s, and
+
+00:00:22.613 --> 00:00:27.790
+elif&#x27;s, and else&#x27;s-- JavaScript too has if, and else if, and else that allow us to
+
+00:00:27.790 --> 00:00:32.588
+describe conditions, such that we can only run certain blocks of code when a
+
+00:00:32.588 --> 00:00:35.808
+particular Boolean expression is true, for example.
+
+00:00:35.808 --> 00:00:37.218
+So what would that look like?
+
+00:00:37.218 --> 00:00:42.278
+Well, let&#x27;s go ahead and say inside of this hello function, I can ask a question.
+
+00:00:42.278 --> 00:00:52.449
+If document.querySelector h1 innerHTML is equal to hello, we&#x27;ll then go ahead and
+
+00:00:52.449 --> 00:01:01.992
+set it to goodbye and else then go ahead and update the innerHTML of this h1
+
+00:01:01.992 --> 00:01:07.768
+element, go ahead and set it to hello instead.
+
+00:01:07.768 --> 00:01:09.308
+So what is this hello function doing?
+
+00:01:09.308 --> 00:01:11.018
+It&#x27;s now a little bit more sophisticated.
+
+00:01:11.018 --> 00:01:15.608
+It now has a condition where I say if-- the keyword if-- followed by in parentheses,
+
+00:01:15.608 --> 00:01:20.198
+the condition that I want to check for, the thing I want to see is this true or not.
+
+00:01:20.198 --> 00:01:25.477
+And what I&#x27;m checking for is let me run document.querySelector h1-- which again,
+
+00:01:25.477 --> 00:01:30.757
+looks through the page, finds me the h1 tag, and gets that element for me-- if I
+
+00:01:30.757 --> 00:01:35.838
+look at that innerHTML, if it is equal to hello, then I want to do something.
+
+00:01:35.838 --> 00:01:40.133
+And this triple equal sign here is JavaScript&#x27;s way of checking for strict equality,
+
+00:01:40.133 --> 00:01:44.223
+checking to make sure the two values are equal and also that their types are the
+
+00:01:44.223 --> 00:01:47.598
+same thing-- that if this is a string, this must also be a string.
+
+00:01:47.598 --> 00:01:51.772
+It turns out in JavaScript, there&#x27;s also a weaker way to check for equality that
+
+00:01:51.772 --> 00:01:53.128
+just uses two equal signs.
+
+00:01:53.128 --> 00:01:57.980
+And that is going to check that values are the same, but it&#x27;s going to allow for a
+
+00:01:57.980 --> 00:01:59.578
+bit of differences in type.
+
+00:02:00.109 --> 00:02:04.268
+So coercion is the act of changing one type to a different type, and there&#x27;s two
+
+00:02:04.268 --> 00:02:06.659
+different ways you can coerce these variables.
+
+00:02:06.659 --> 00:02:11.879
+So say, as an example, we have this const called x and we give it a value 42.
+
+00:02:11.879 --> 00:02:14.099
+Say I wanted to change that value to a string.
+
+00:02:14.099 --> 00:02:15.339
+There are a couple different ways I can do it.
+
+00:02:15.339 --> 00:02:17.099
+There&#x27;s explicit coercion.
+
+00:02:17.099 --> 00:02:18.399
+There&#x27;s implicit coercion.
+
+00:02:18.399 --> 00:02:23.584
+So explicit is, hey, I&#x27;m just going to tell you exactly what I want by wrapping it
+
+00:02:23.584 --> 00:02:26.429
+with the type that I want, and give it to me.
+
+00:02:26.429 --> 00:02:28.619
+And so that&#x27;s being very explicit with what I want.
+
+00:02:28.619 --> 00:02:32.669
+And so the example of that would be say I want to get a string from that value x.
+
+00:02:32.669 --> 00:02:38.059
+I just wrap it with capital string, and it pops out 42 with a string.
+
+00:02:38.059 --> 00:02:41.905
+There&#x27;s also a way of doing it implicitly, which is I&#x27;m going to rely on the
+
+00:02:41.905 --> 00:02:44.739
+behavior of JavaScript in order to get this to a string.
+
+00:02:44.739 --> 00:02:49.599
+And so say I want to add 42 to empty string.
+
+00:02:49.599 --> 00:02:54.240
+That wouldn&#x27;t really make sense if I wanted to have a number, but since 42 is easily
+
+00:02:54.240 --> 00:02:58.825
+castable to a string, I can say, hey, give me 42, add an empty string, and I expect
+
+00:02:58.825 --> 00:03:00.869
+to get back something of type string.
+
+00:03:00.869 --> 00:03:03.063
+That is called implicit coercion.
+
+00:03:03.090 --> 00:03:07.587
+Cool, so another good question would be so when should I use
+
+00:03:07.587 --> 00:03:10.210
+double equals versus triple equals?
+
+00:03:10.210 --> 00:03:15.836
+And people generally say you should never use double equals, because that means you
+
+00:03:15.836 --> 00:03:19.360
+have to know exactly how every single thing coerces.
+
+00:03:19.360 --> 00:03:23.663
+And not only you, but every single person who reads your code should know what all
+
+00:03:23.663 --> 00:03:24.870
+these values coerce do.
+
+00:03:24.870 --> 00:03:27.070
+And some of them might be somewhat surprising.
+
+00:03:27.070 --> 00:03:31.500
+So we have a chart here that talks about the JavaScript equality table.
+
+00:03:31.500 --> 00:03:35.175
+For those of you who have the slides opened, you can click on that link, and it will
+
+00:03:35.175 --> 00:03:36.750
+bring you to the repo that has this.
+
+00:03:36.750 --> 00:03:39.930
+Basically, some of these strings are somewhat strange.
+
+00:03:39.930 --> 00:03:47.537
+Like how empty array is double equals to false, which doesn&#x27;t really make
+
+00:03:47.537 --> 00:03:49.100
+a ton of sense.
+
+00:03:49.100 --> 00:03:53.604
+A lot of these don&#x27;t really make a ton of sense and, basically, never use that
+
+00:03:53.604 --> 00:03:57.010
+double equals because it might have some strange behaviors.

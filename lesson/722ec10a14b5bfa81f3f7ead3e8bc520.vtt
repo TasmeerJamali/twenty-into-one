@@ -1,0 +1,130 @@
+WEBVTT
+
+00:00:00.485 --> 00:00:05.333
+We&#x27;ll be doing things a lot differently in this lecture example relative to other
+
+00:00:05.333 --> 00:00:10.300
+examples, because we&#x27;re transitioning away from the state machine and talking about
+
+00:00:10.300 --> 00:00:15.268
+a construct called the state stack, which is effectively a more advanced version of
+
+00:00:15.268 --> 00:00:16.345
+the state machine.
+
+00:00:16.345 --> 00:00:21.205
+Whereas before, we had a state machine that was in one state at a time, whereby we
+
+00:00:21.205 --> 00:00:26.125
+could be in the play state or the start state or what not, we can now actually have
+
+00:00:26.125 --> 00:00:31.045
+multiple states that exist in parallel that are on a stack of data structure, which
+
+00:00:31.045 --> 00:00:35.728
+you&#x27;ve seen in CS 50 if you&#x27;ve taken, where we can have, for example, the field
+
+00:00:35.728 --> 00:00:40.469
+state, the play state at the very bottom, which is always there, and then we can
+
+00:00:40.469 --> 00:00:45.389
+push states onto the stack as we need to for example, a dialog state so that we can
+
+00:00:45.389 --> 00:00:50.131
+actually display some dialog, some text to the screen without getting rid of the
+
+00:00:50.131 --> 00:00:52.265
+play state that we had there before.
+
+00:00:52.265 --> 00:00:56.993
+It allows us to render multiple things at the same time, and then also return back
+
+00:00:56.993 --> 00:01:01.086
+to prior states, rather than completely create new states every time we
+
+00:01:01.086 --> 00:01:01.985
+want to make a transition.
+
+00:01:02.066 --> 00:01:08.050
+So this is a-- so here we have a-- we can see right off the bat, we have a text box
+
+00:01:08.050 --> 00:01:10.646
+and a play state like we did before.
+
+00:01:10.646 --> 00:01:15.336
+So this text box is actually a state that&#x27;s layered above the place.
+
+00:01:15.336 --> 00:01:18.318
+So you can see it has some instructions about, if you want to press P,
+
+00:01:18.318 --> 00:01:19.426
+you can heal your Pokemon.
+
+00:01:19.426 --> 00:01:21.036
+You can press Enter to dismiss.
+
+00:01:21.036 --> 00:01:23.926
+So if you go ahead and press Enter, you&#x27;ll be able to actually move around now.
+
+00:01:23.926 --> 00:01:28.809
+And so something to note is before, input was actually halted while the dialogue was
+
+00:01:28.809 --> 00:01:31.366
+on the top of the screen for the play state.
+
+00:01:31.366 --> 00:01:36.639
+You&#x27;re actually not allowed to access or update this bottom state, because the state
+
+00:01:36.639 --> 00:01:39.000
+stack is only allowing input to the top state.
+
+00:01:39.042 --> 00:01:43.722
+But using a state stack, we can actually decouple this idea.
+
+00:01:43.722 --> 00:01:47.937
+We can take the concept of a transition, and because imagine if we wanted to make a
+
+00:01:47.937 --> 00:01:51.492
+transition between every single state that existed in our game, right?
+
+00:01:51.492 --> 00:01:56.163
+If we wanted to transition from the battle to the field, or the field to the battle,
+
+00:01:56.163 --> 00:02:00.390
+or whatever else we might want, like the start to the field, we would need a
+
+00:02:00.390 --> 00:02:03.893
+rectangle in every single one of those that has an opacity that
+
+00:02:03.893 --> 00:02:05.172
+we&#x27;re keeping track of.
+
+00:02:05.172 --> 00:02:10.092
+And that&#x27;s not necessarily germane to the purpose of that state, right?
+
+00:02:10.092 --> 00:02:15.559
+So because we now have a state stack, we can actually abstract out this idea of a
+
+00:02:15.559 --> 00:02:18.462
+transition, and turn it into its own state.
+
+00:02:18.462 --> 00:02:21.822
+We can have a transition state.
+
+00:02:21.822 --> 00:02:27.101
+And recall that since we&#x27;re just layering everything all these states, and we&#x27;re
+
+00:02:27.101 --> 00:02:32.381
+rendering them sequentially, having a state that possesses it&#x27;s own for example,
+
+00:02:32.381 --> 00:02:37.594
+opacity rectangle, we can just layer that, push that onto the stack, and render
+
+00:02:37.594 --> 00:02:41.752
+that, and it&#x27;ll give us the illusion of having this transition.
+
+00:02:41.752 --> 00:02:45.642
+But we don&#x27;t need to actually have it be part of the state that we&#x27;re trying to
+
+00:02:45.642 --> 00:02:46.833
+transition out of and into.

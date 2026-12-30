@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:06.205
+The premise is you have a grid of different colored or shaped items, usually pretty
+
+00:00:06.205 --> 00:00:08.730
+small, like eight by eight, or so.
+
+00:00:08.730 --> 00:00:12.492
+And your goal is just to simply, like the name says, match three or more
+
+00:00:12.492 --> 00:00:13.380
+of them in a row.
+
+00:00:13.380 --> 00:00:16.050
+If you do, you get a certain number of points.
+
+00:00:16.050 --> 00:00:18.990
+Matching usually more than three gives you more points, or a bonus.
+
+00:00:18.990 --> 00:00:24.407
+And whenever you match three, the blocks will disappear from the grid, and they&#x27;ll
+
+00:00:24.407 --> 00:00:26.190
+be replaced by more blocks.
+
+00:00:26.190 --> 00:00:29.903
+And the ones that you made holes for, the blocks above them will
+
+00:00:29.903 --> 00:00:31.180
+come down via gravity.
+
+00:00:31.706 --> 00:00:34.706
+The question was if you complete two matches at once, would it see both?
+
+00:00:34.706 --> 00:00:35.306
+Yes.
+
+00:00:35.306 --> 00:00:41.343
+If you complete-- and it wouldn&#x27;t if you deleted them as you went because let&#x27;s say
+
+00:00:41.343 --> 00:00:43.816
+you had like one, two, three here.
+
+00:00:43.816 --> 00:00:46.916
+I&#x27;m assuming that&#x27;s what you mean, one, two, three, one, two, three.
+
+00:00:46.916 --> 00:00:52.106
+If you just deleted them as you went, then no, it wouldn&#x27;t see them.
+
+00:00:52.106 --> 00:00:55.835
+It would go here, it would get these three, delete them, and then it
+
+00:00:55.835 --> 00:00:57.206
+would just see these two.
+
+00:00:57.206 --> 00:01:01.150
+But because we walk over the entire thing, and then we only delete matches after all
+
+00:01:01.150 --> 00:01:04.999
+of the matches have processed, we&#x27;re going to add this one first, and then when we
+
+00:01:04.999 --> 00:01:08.380
+do our vertical one, we&#x27;re also going to see this one, and so it&#x27;s going
+
+00:01:08.380 --> 00:01:09.208
+to count as two matches.
+
+00:01:09.781 --> 00:01:15.315
+But that has the result of calling itself again because when we get new tiles coming
+
+00:01:15.315 --> 00:01:20.849
+from the top of the screen, we could potentially have a case where we&#x27;ve gotten some
+
+00:01:20.849 --> 00:01:26.251
+matches, and it&#x27;s not shown here, but new falling tiles could give us new matches.
+
+00:01:26.251 --> 00:01:30.301
+So after we calculate matches, let&#x27;s say maybe this tile dropped here, but it was a
+
+00:01:30.301 --> 00:01:32.301
+purple, and these two were already there.
+
+00:01:32.301 --> 00:01:36.426
+We&#x27;ve already calculated matches, but then we need to do it again, and then do it
+
+00:01:36.426 --> 00:01:37.851
+again if it keeps happening.
+
+00:01:37.851 --> 00:01:43.634
+And so you should be recursively call self calculateMatches in that case, which will
+
+00:01:43.634 --> 00:01:49.141
+have the effect of accomplishing that because this will always look for matches.
+
+00:01:49.141 --> 00:01:53.578
+And so when we call self calculateMatches here, over, and over again, until there
+
+00:01:53.578 --> 00:01:57.631
+are no matches-- as long as there are matches, this should keep happening.
+
+00:01:57.631 --> 00:02:01.141
+You should keep getting scores, and tiles should keep getting cleared.
+
+00:02:01.141 --> 00:02:05.888
+But as soon as that&#x27;s not the case anymore, then self.canInput equals true, and
+
+00:02:05.888 --> 00:02:08.171
+we&#x27;re not calculating matches anymore.
+
+00:02:08.171 --> 00:02:10.568
+We don&#x27;t recursively call the function anymore, and we&#x27;re done.

@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.984
+So what the heck is scope?
+
+00:00:00.984 --> 00:00:04.985
+So Scope is a term that&#x27;s talking about variable lifetime, and how long these
+
+00:00:04.985 --> 00:00:06.284
+variables actually exist.
+
+00:00:08.764 --> 00:00:10.974
+And so there are a couple different types of scoping.
+
+00:00:10.974 --> 00:00:15.381
+There&#x27;s lexical scoping, which is that keyword var that you might see if you&#x27;re
+
+00:00:15.381 --> 00:00:16.664
+reading old JavaScript.
+
+00:00:16.664 --> 00:00:22.944
+And there&#x27;s block scoping, which refers to how things like const or let are scoped.
+
+00:00:22.944 --> 00:00:28.361
+So lexical scoping is basically saying, hey, give me a variable and it will exist
+
+00:00:28.361 --> 00:00:33.978
+for as long as since it was declared all the way until the end of a function ends or
+
+00:00:33.978 --> 00:00:35.784
+the file if it&#x27;s in a file.
+
+00:00:35.784 --> 00:00:40.541
+Whereas the analog would be block scoping where it behaves a lot like something
+
+00:00:40.541 --> 00:00:41.324
+behaves in C.
+
+00:00:41.324 --> 00:00:47.440
+Where basically a variable will be around from when it&#x27;s declared until the next end
+
+00:00:47.440 --> 00:00:49.114
+curly brace is reached.
+
+00:00:49.114 --> 00:00:52.764
+And so that there is the big difference between var and const and let.
+
+00:00:52.764 --> 00:00:57.635
+And the difference between const and let is that const is something that can&#x27;t be
+
+00:00:57.635 --> 00:01:02.446
+updated, meaning if I set a variable to be a constant, it means I&#x27;m not going to
+
+00:01:02.446 --> 00:01:05.814
+update that reference later, whereas let can be updated.
+
+00:01:06.114 --> 00:01:10.544
+Note that I said the reference can&#x27;t be updated.
+
+00:01:10.544 --> 00:01:12.714
+I did not say anything about things being immutable.
+
+00:01:12.714 --> 00:01:22.010
+So if I get const obj equals this empty object, if I then-- I can&#x27;t update it to
+
+00:01:22.010 --> 00:01:25.844
+be-- point to a different object.
+
+00:01:25.844 --> 00:01:31.722
+If I try to do obj is something else, I&#x27;m going to say, hey, you call this a const
+
+00:01:31.722 --> 00:01:33.944
+and you&#x27;re trying to change it.
+
+00:01:33.944 --> 00:01:40.208
+But I can still do obj.a and set that equal to a, because why?
+
+00:01:40.432 --> 00:01:42.562
+This is called hoisting.
+
+00:01:42.562 --> 00:01:47.017
+And so certain things are hoisted, which it means basically it takes the definition
+
+00:01:47.017 --> 00:01:51.042
+of something and hoists it to the very top of the file and does that first.
+
+00:01:54.212 --> 00:01:56.602
+Get And a few things are hoisted.
+
+00:01:56.602 --> 00:02:00.959
+Var the-- actually, the declaration of the creation of an
+
+00:02:00.959 --> 00:02:03.022
+empty variable are hoisted.
+
+00:02:03.022 --> 00:02:07.468
+Function definitions are hoisted as well, but const and let are not, as we saw if we
+
+00:02:07.468 --> 00:02:11.172
+tried to access the variable name of the const or let, then it errors.
+
+00:02:11.864 --> 00:02:16.854
+Yeah, you should-- so there&#x27;s not really a good reason to use var anymore.
+
+00:02:16.854 --> 00:02:20.824
+With ES6, everything supports const and let.
+
+00:02:20.824 --> 00:02:25.884
+And so I&#x27;ve been using them in all of the examples except for these.
+
+00:02:25.884 --> 00:02:28.014
+And I think you should definitely use them as well.
+
+00:02:28.014 --> 00:02:32.655
+The reason I&#x27;m getting var is one, so if you see this, you know what&#x27;s kind of going
+
+00:02:32.655 --> 00:02:37.295
+on, and because a lot of legacy code-- a lot of code written two, five years ago, 10
+
+00:02:37.295 --> 00:02:40.334
+years ago uses var just because it was the only option.

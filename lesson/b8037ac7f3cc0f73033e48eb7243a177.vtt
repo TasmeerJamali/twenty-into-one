@@ -1,0 +1,298 @@
+WEBVTT
+
+00:00:00.206 --> 00:00:03.946
+And HTTP is an example of just such a protocol.
+
+00:00:03.946 --> 00:00:08.206
+HTTP is the only application layer protocol that we&#x27;re going to talk about.
+
+00:00:08.206 --> 00:00:13.134
+But it is another set of rules dictating how information is to be transmitted and
+
+00:00:13.134 --> 00:00:14.776
+processed via the internet.
+
+00:00:14.776 --> 00:00:21.839
+In particular, HTTP specifies exactly how one must make a request for a web page and
+
+00:00:21.839 --> 00:00:27.051
+exactly how a server, a machine that hosts web pages, delivers
+
+00:00:27.051 --> 00:00:29.826
+that information back to clients.
+
+00:00:29.826 --> 00:00:34.151
+So this protocol doesn&#x27;t actually have anything to do with how information moves
+
+00:00:34.151 --> 00:00:35.793
+from point A to point B.
+
+00:00:35.793 --> 00:00:38.530
+It&#x27;s really the system of rules for-- it&#x27;s basically the
+
+00:00:38.530 --> 00:00:42.801
+rules of engagement for working with a web page, similar to when somebody waves
+
+00:00:42.801 --> 00:00:45.000
+their hand at you, you&#x27;re supposed to wave back.
+
+00:00:45.147 --> 00:00:52.987
+So lastly, within these here URLs, we of course, have the actual http or https.
+
+00:00:52.987 --> 00:00:58.275
+And that dictates the protocol that is going to be used when a web browser requests
+
+00:00:58.275 --> 00:01:00.377
+a web page at that there address.
+
+00:01:00.377 --> 00:01:02.507
+Now, what does this protocol do.
+
+00:01:02.507 --> 00:01:06.552
+It&#x27;s similar in spirit, again, to a handshake, whereby a web browser, when it wants
+
+00:01:06.552 --> 00:01:10.597
+a web page, it&#x27;s like extending a hand, hoping that the web server will respond and
+
+00:01:10.597 --> 00:01:11.377
+know what to do.
+
+00:01:11.377 --> 00:01:14.017
+Of course, there&#x27;s no such handshake physically here.
+
+00:01:14.017 --> 00:01:18.827
+But rather metaphorically, the web server should know how to respond, so long as the
+
+00:01:18.827 --> 00:01:21.747
+web browser standardizes the message that it sends.
+
+00:01:21.747 --> 00:01:23.537
+So what do I mean by that?
+
+00:01:23.537 --> 00:01:28.200
+Well, let me propose that inside of this envelope can be one of two messages, and
+
+00:01:28.200 --> 00:01:30.157
+this is a bit of a simplification.
+
+00:01:30.157 --> 00:01:31.957
+But the first of those messages is GET.
+
+00:01:31.957 --> 00:01:36.557
+And what GET means is literally, get me a specific web page.
+
+00:01:36.557 --> 00:01:40.167
+By contrast, you can use POST inside of these envelopes.
+
+00:01:40.167 --> 00:01:43.837
+And POST generally means to send information somewhere else.
+
+00:01:43.837 --> 00:01:45.517
+And this too is an oversimplification.
+
+00:01:45.517 --> 00:01:49.188
+But generally the word GET is used by a browser when it just
+
+00:01:49.188 --> 00:01:50.717
+wants to get information.
+
+00:01:50.717 --> 00:01:55.038
+The word POST is used when it wants to send information-- often sensitive
+
+00:01:55.038 --> 00:01:59.773
+information like a credit card, an email address, a password, or any time you&#x27;re
+
+00:01:59.773 --> 00:02:03.857
+filling out a form, it&#x27;s generally sent via the POST keyword instead.
+
+00:02:03.857 --> 00:02:04.987
+And these are indeed verbs.
+
+00:02:04.987 --> 00:02:08.621
+Like, GET and POST are both verbs in English, implying that this
+
+00:02:08.621 --> 00:02:09.757
+is some here action.
+
+00:02:09.863 --> 00:02:12.713
+Well, it turns out there are these things HTTP methods.
+
+00:02:12.713 --> 00:02:15.803
+And one that we commonly use is GET.
+
+00:02:15.803 --> 00:02:17.663
+This is the default for browsers.
+
+00:02:17.663 --> 00:02:19.623
+This is the default for fetch as well.
+
+00:02:19.623 --> 00:02:27.857
+So if I just go to randomuser.me/documentation and load the page, that sends a GET
+
+00:02:27.857 --> 00:02:29.463
+request to this.
+
+00:02:29.463 --> 00:02:31.793
+And I can confirm that by looking at my network traffic.
+
+00:02:36.053 --> 00:02:39.263
+If I refresh the page, I see a bunch of things happen.
+
+00:02:39.263 --> 00:02:45.593
+And if I inspect this request, I can see that the request method is GET.
+
+00:02:45.593 --> 00:02:47.873
+And what is the URL that I&#x27;m sending it to?
+
+00:02:47.873 --> 00:02:52.923
+Well, it&#x27;s this request URL that I have typed in my address bar.
+
+00:02:52.923 --> 00:02:57.281
+So if I just go to this URL and hit Enter, browsers will use a default request
+
+00:02:57.281 --> 00:02:58.063
+method of GET.
+
+00:02:58.063 --> 00:02:59.643
+And the Same thing is true with fetch.
+
+00:02:59.643 --> 00:03:05.443
+If I just go ahead and type fetch this URL, it goes ahead and sends a GET request.
+
+00:03:05.459 --> 00:03:10.832
+So GET is more about trying to get some file from the particular server, whereas
+
+00:03:10.832 --> 00:03:16.205
+POST involves posting some information to that server, in the hopes that it will
+
+00:03:16.205 --> 00:03:19.899
+store it or do something with it at the end of the day.
+
+00:03:19.899 --> 00:03:22.209
+And I asked you a few questions here.
+
+00:03:22.209 --> 00:03:26.659
+One is that, is POST encrypted by default?
+
+00:03:26.659 --> 00:03:31.059
+And is it better to POST sensitive data versus using GET?
+
+00:03:31.059 --> 00:03:34.975
+So whether or not POST and GET are encrypted depends on
+
+00:03:34.975 --> 00:03:37.609
+the underlying protocol you&#x27;re using.
+
+00:03:37.609 --> 00:03:41.229
+So we saw before, HTTP versus HTTPS.
+
+00:03:41.229 --> 00:03:47.959
+You could have both of these methods under HTTP or HTTPS, in either case.
+
+00:03:47.959 --> 00:03:49.809
+So that has nothing to do with encryption.
+
+00:03:49.809 --> 00:03:55.905
+What is different though, is that POST-- when you use POST, it doesn&#x27;t put your data
+
+00:03:55.905 --> 00:03:57.429
+in the URL parameter.
+
+00:03:57.429 --> 00:04:04.392
+So recall in lecture, when we use GET and we had the greet application, when we used
+
+00:04:04.392 --> 00:04:09.199
+GET, we saw that the name ended up in the URL address bar.
+
+00:04:09.199 --> 00:04:11.379
+But when we used POST, it did not.
+
+00:04:11.379 --> 00:04:17.055
+So POST is better for keeping information secret because it doesn&#x27;t end up in your
+
+00:04:17.055 --> 00:04:21.209
+URL itself, and thus, in your browser history, for instance.
+
+00:04:21.209 --> 00:04:25.068
+So POST is better for things like credit cards, et cetera.
+
+00:04:25.083 --> 00:04:29.560
+But the way images work on web pages, recall, is that, typically, when you visit a
+
+00:04:29.560 --> 00:04:31.773
+web page, the images automatically load.
+
+00:04:31.773 --> 00:04:35.818
+You don&#x27;t have to click or do anything, typically, for the images to appear on a web
+
+00:04:35.818 --> 00:04:38.803
+page-- maybe in emails, and that&#x27;s an anti-phishing mechanism.
+
+00:04:38.803 --> 00:04:42.993
+But in web pages, you typically don&#x27;t have to click on anything to see the images.
+
+00:04:42.993 --> 00:04:47.949
+That is to say, the value of the source attributes are just automatically downloaded
+
+00:04:47.949 --> 00:04:49.483
+and displayed to the user.
+
+00:04:49.483 --> 00:04:52.683
+Now, this, in fairness, is not an image.
+
+00:04:52.683 --> 00:04:56.623
+But the browser doesn&#x27;t necessarily know that from the get-go.
+
+00:04:56.623 --> 00:05:01.268
+And so if this HTML is in some adversary&#x27;s website that you&#x27;ve somehow been tricked
+
+00:05:01.268 --> 00:05:05.969
+into visiting, and you don&#x27;t even click a link-- you just visit that web page-- that
+
+00:05:05.969 --> 00:05:09.383
+means this image tag is going to try to download this source.
+
+00:05:09.383 --> 00:05:13.426
+And even though it&#x27;s not going to get an image, it is going to buy
+
+00:05:13.426 --> 00:05:14.713
+that product for you.
+
+00:05:14.713 --> 00:05:15.423
+Why?
+
+00:05:15.423 --> 00:05:21.079
+Because if you&#x27;re logged into your Amazon account, even though this is in another
+
+00:05:21.079 --> 00:05:26.736
+tab, it&#x27;s as though your browser requested that URL via that &quot;GET&quot; method because
+
+00:05:26.736 --> 00:05:32.043
+all of the relevant information for buying that product is in the URL alone.
+
+00:05:32.043 --> 00:05:37.949
+So it turns out that using GET is actually not a good thing when it comes to
+
+00:05:37.949 --> 00:05:40.203
+changing state on the server.
+
+00:05:40.203 --> 00:05:46.418
+To get technical, the GET method is meant to be &quot;safe,&quot; safe whereby it does not
+
+00:05:46.418 --> 00:05:49.603
+change any state or values on the server.
+
+00:05:49.603 --> 00:05:55.327
+So it would actually be incorrect, or definitely bad practice by Amazon, if they
+
+00:05:55.327 --> 00:06:00.121
+were implementing their Buy Now button simply with a simple URL and
+
+00:06:00.121 --> 00:06:01.623
+a simple GET request.
+
+00:06:01.623 --> 00:06:06.486
+It should not be that easy to buy things on the internet, let alone change state on
+
+00:06:06.486 --> 00:06:07.833
+a server in other ways.

@@ -1,0 +1,388 @@
+WEBVTT
+
+00:00:00.075 --> 00:00:04.949
+So nowadays, you can record from hundreds or even thousands or tens
+
+00:00:04.949 --> 00:00:07.785
+of thousands of neurons simultaneously.
+
+00:00:07.785 --> 00:00:12.365
+And if you just look at all that data, it just looks like a complete mess.
+
+00:00:12.365 --> 00:00:20.576
+But somehow, underneath of all of that, the circuitry in the brain is going through
+
+00:00:20.576 --> 00:00:28.489
+discrete trajectories in some low-dimensional space within that high-dimensional
+
+00:00:28.489 --> 00:00:29.775
+mess of data.
+
+00:00:29.775 --> 00:00:36.566
+So our brains have something like 100 billion neurons in them-- about the same as
+
+00:00:36.566 --> 00:00:43.524
+the number of stars in our galaxy-- and yet, somehow all of those different neurons
+
+00:00:43.524 --> 00:00:50.063
+communicate with each other in a way that constrains the state of the brain to
+
+00:00:50.063 --> 00:00:57.105
+evolve along the low-dimensional trajectories that are our thoughts and perceptions.
+
+00:00:57.105 --> 00:01:01.460
+And so it&#x27;s important to be able to visualize those trajectories in order to
+
+00:01:01.460 --> 00:01:03.695
+understand how that machine is working.
+
+00:01:04.250 --> 00:01:10.121
+And machine learning could be just described also as you&#x27;re given a whole lot of
+
+00:01:10.121 --> 00:01:14.625
+points in space, feature vectors in a high-dimensional space.
+
+00:01:14.625 --> 00:01:16.605
+Actually, this is a big deal.
+
+00:01:16.605 --> 00:01:24.457
+You&#x27;re given a whole lot of points with in high-dimensional space,
+
+00:01:24.457 --> 00:01:27.075
+and those are related.
+
+00:01:27.075 --> 00:01:32.812
+They sort of come together naturally, so they tend to fit on a surface in
+
+00:01:32.812 --> 00:01:38.785
+high-dimensional space, a low-dimensional surface in high-dimensional space.
+
+00:01:38.785 --> 00:01:45.542
+And really, a lot of mathematics is devoted to finding that low-dimensional, that
+
+00:01:45.542 --> 00:01:48.295
+subspace, but it could be curved.
+
+00:01:48.295 --> 00:01:52.495
+So subspace is not the correct word.
+
+00:01:52.495 --> 00:01:59.095
+Really, manifold, curved manifold is what a geometer would say.
+
+00:01:59.095 --> 00:02:05.552
+That is close to all the-- it&#x27;s smooth and close to all the points,
+
+00:02:05.552 --> 00:02:08.155
+and you could linearize it.
+
+00:02:08.155 --> 00:02:13.915
+You could flatten it out, and then you have a much reduced problem.
+
+00:02:13.915 --> 00:02:20.503
+The dimension is reduced from the original dimension of where the points lie with a
+
+00:02:20.503 --> 00:02:26.932
+lot of data to the true dimension of the problem which, of course, sets of points
+
+00:02:26.932 --> 00:02:29.155
+were all on a straight line.
+
+00:02:29.155 --> 00:02:32.495
+The true dimension of the problem would be 1.
+
+00:02:32.495 --> 00:02:34.935
+So we have to discover this.
+
+00:02:39.095 --> 00:02:41.985
+We also have to find that dimension d.
+
+00:02:41.985 --> 00:02:44.515
+OK, so how do we do it?
+
+00:02:45.025 --> 00:02:46.485
+So, why variance?
+
+00:02:46.485 --> 00:02:48.295
+Why is variance interesting for us, right?
+
+00:02:48.295 --> 00:02:48.795
+Why?
+
+00:02:48.795 --> 00:02:51.227
+I started by saying, here, we&#x27;re going to be interested in having
+
+00:02:51.227 --> 00:02:52.575
+something to do dimension reduction.
+
+00:02:52.575 --> 00:02:57.247
+We have-- think of your points as dimension larger than 4, and we&#x27;re going to try to
+
+00:02:57.247 --> 00:02:58.415
+reduce the dimension.
+
+00:02:58.415 --> 00:03:01.828
+So let&#x27;s just think for one second, what do we want about
+
+00:03:01.828 --> 00:03:03.745
+a dimension reduction procedure?
+
+00:03:03.745 --> 00:03:07.679
+If I have all my points that live in, say, three dimensions, and I have one point
+
+00:03:07.679 --> 00:03:11.614
+here and one point here and one point here and one point here and one point here,
+
+00:03:11.614 --> 00:03:15.646
+and I decide to project them onto some plane-- that I take a plane that&#x27;s just like
+
+00:03:15.646 --> 00:03:19.580
+this, what&#x27;s going to happen is that those points are all going to project to the
+
+00:03:19.580 --> 00:03:20.455
+same point, right?
+
+00:03:20.455 --> 00:03:22.495
+I&#x27;m just going to not see anything.
+
+00:03:22.495 --> 00:03:26.587
+However, if I take a plane which is like this, they&#x27;re all going to project into
+
+00:03:26.587 --> 00:03:27.355
+some nice line.
+
+00:03:27.355 --> 00:03:30.551
+Maybe I can even project them onto a line and they will still be far
+
+00:03:30.551 --> 00:03:31.585
+apart from each other.
+
+00:03:31.585 --> 00:03:32.585
+So that&#x27;s what you want.
+
+00:03:32.585 --> 00:03:37.383
+You want to be able to say, when I take my points and I say I project them onto
+
+00:03:37.383 --> 00:03:41.695
+lower dimensions, I do not want them to collapse into one single point.
+
+00:03:41.695 --> 00:03:46.675
+I want them to be spread as possible in the direction on which I project.
+
+00:03:46.675 --> 00:03:48.425
+And this is what we&#x27;re going to try to do.
+
+00:03:48.425 --> 00:03:52.585
+And of course, measuring spread between points can be done in many ways, right?
+
+00:03:52.585 --> 00:03:55.707
+I mean, you could look at, I don&#x27;t know, sum of pairwise
+
+00:03:55.707 --> 00:03:57.325
+distances between those guys.
+
+00:03:57.325 --> 00:03:59.215
+You could look at some sort of energy.
+
+00:03:59.215 --> 00:04:02.625
+You can look at many ways to measure of spread in a direction.
+
+00:04:02.625 --> 00:04:05.575
+But variance is a good way to measure of spread between points.
+
+00:04:05.575 --> 00:04:08.718
+If you have a lot of variance between your points, then chances are
+
+00:04:08.718 --> 00:04:09.985
+they&#x27;re going to be spread.
+
+00:04:09.985 --> 00:04:12.145
+Now, this is not always the case, right?
+
+00:04:12.145 --> 00:04:16.483
+If I have a direction in which all my points are clumped onto one big point and one
+
+00:04:16.483 --> 00:04:20.768
+other big point, it&#x27;s going to choose this because that&#x27;s the direction that has a
+
+00:04:20.768 --> 00:04:21.605
+lot of variance.
+
+00:04:21.605 --> 00:04:25.985
+But hopefully, the variance is going to spread things out nicely.
+
+00:04:25.985 --> 00:04:33.567
+So the idea of principal component analysis is going to try to identify those
+
+00:04:33.567 --> 00:04:40.165
+variances-- those directions along which we have a lot of variance.
+
+00:04:40.165 --> 00:04:44.791
+Reciprocally, we&#x27;re going to try to eliminate the directions along which we do not
+
+00:04:44.791 --> 00:04:45.565
+have a lot of variance, OK?
+
+00:04:45.583 --> 00:04:50.382
+We&#x27;re trying to project the point cloud onto a low-dimensional space, D prime, by
+
+00:04:50.382 --> 00:04:52.822
+keeping as much information as possible.
+
+00:04:52.822 --> 00:04:57.562
+And by &quot;as much information,&quot; I mean we do not want points to collide.
+
+00:04:57.562 --> 00:05:04.252
+And so what PCA is going to do is just going to try to project directions.
+
+00:05:04.252 --> 00:05:08.811
+So there&#x27;s going to be a u, and then there&#x27;s going to be something orthogonal to u,
+
+00:05:08.811 --> 00:05:13.315
+and then the third one, et cetera, so that once we project on those, we&#x27;re keeping
+
+00:05:13.315 --> 00:05:15.622
+as much of the covariance as possible, OK?
+
+00:05:15.622 --> 00:05:20.844
+And in particular, those directions that we&#x27;re going to pick are actually a subset
+
+00:05:20.844 --> 00:05:24.602
+of the vj&#x27;s that are associated to the largest eigenvalues.
+
+00:05:24.602 --> 00:05:27.322
+So I&#x27;m going to stop here for today.
+
+00:05:27.322 --> 00:05:31.042
+We&#x27;ll finish this on Tuesday.
+
+00:05:31.042 --> 00:05:34.282
+But basically, the idea is it&#x27;s just the following.
+
+00:05:34.282 --> 00:05:38.612
+You&#x27;re just going to-- well, let me skip one more.
+
+00:05:38.612 --> 00:05:40.832
+Yeah, this is the idea.
+
+00:05:40.832 --> 00:05:46.312
+You&#x27;re first going to pick the eigenvector associated to the largest eigenvalue.
+
+00:05:46.312 --> 00:05:51.854
+Then you&#x27;re going to pick the direction that orthogonal to the vector that you&#x27;ve
+
+00:05:51.854 --> 00:05:55.002
+picked, and that&#x27;s carrying the most variance.
+
+00:05:55.002 --> 00:05:58.386
+And that&#x27;s actually the second largest-- the eigenvector associated
+
+00:05:58.386 --> 00:06:00.052
+to the second largest eigenvalue.
+
+00:06:00.052 --> 00:06:04.320
+And you&#x27;re going to go all the way to the number of them that you actually want to
+
+00:06:04.320 --> 00:06:05.708
+pick, which is in this case, d, OK?
+
+00:06:06.366 --> 00:06:08.669
+So Pk transpose is k by d.
+
+00:06:08.669 --> 00:06:12.946
+So now, when I take Yi, which is Pk transpose Xi, I end
+
+00:06:12.946 --> 00:06:16.236
+up with a point which is in k dimensions.
+
+00:06:16.236 --> 00:06:17.806
+I have only k coordinates.
+
+00:06:17.806 --> 00:06:21.696
+So I took every single one of my original points Xi, which had d coordinates, and I
+
+00:06:21.696 --> 00:06:24.086
+turned it into a point that has only k coordinates.
+
+00:06:24.086 --> 00:06:27.166
+Particularly, I could have k is equal to 2.
+
+00:06:27.166 --> 00:06:29.726
+This matrix is exactly the one that projects.
+
+00:06:29.726 --> 00:06:33.890
+If you think about it for one second, this is just the matrix that says-- well, we
+
+00:06:33.890 --> 00:06:35.516
+actually did that several times.
+
+00:06:35.516 --> 00:06:40.376
+The matrix, so that was this P transpose u that showed up somewhere.
+
+00:06:40.376 --> 00:06:47.748
+And so that&#x27;s just the matrix that take your point X in, say, three dimensions, and
+
+00:06:47.748 --> 00:06:51.656
+then just project it down to two dimensions.
+
+00:06:51.656 --> 00:06:56.126
+And that&#x27;s just-- it goes to the closest point in the subspace.
+
+00:06:56.126 --> 00:06:59.556
+Now, here, the floor is flat.
+
+00:06:59.556 --> 00:07:05.216
+But we can pick any subspace we want, depending on what the lambdas are.
+
+00:07:05.216 --> 00:07:10.516
+So the lambdas were important for us to be able to identify which columns to pick.
+
+00:07:10.516 --> 00:07:13.444
+The fact that we assumed that they were ordered tells us that we can
+
+00:07:13.444 --> 00:07:14.306
+pick the first ones.
+
+00:07:14.306 --> 00:07:17.888
+If they were not ordered, it would be just a subset of the columns, depending on
+
+00:07:17.888 --> 00:07:19.125
+what the size of the eigenvalue is.
+
+00:07:19.125 --> 00:07:22.484
+So explained variance is the numerator of this ratio.
+
+00:07:22.484 --> 00:07:24.284
+And the total variance is the denominator.
+
+00:07:24.284 --> 00:07:29.174
+Those are pretty straightforward terms that you would want to use for this.
+
+00:07:29.174 --> 00:07:35.954
+So if your goal is to do data visualization-- so why would you take k larger than 2?
+
+00:07:35.954 --> 00:07:39.149
+Let&#x27;s say, if you take k larger than 6, you can start to imagine that you&#x27;re going
+
+00:07:39.149 --> 00:07:41.214
+to have six, choose two, which starts to be annoying.
+
+00:07:41.214 --> 00:07:44.881
+And if you have k is equal to 10-- because you could start in dimension 50,000-- and
+
+00:07:44.881 --> 00:07:48.329
+then k equal to 10 would be the place where you have this thing that&#x27;s a lot of
+
+00:07:48.329 --> 00:07:49.814
+plots that you would have to show.
+
+00:07:49.814 --> 00:07:52.754
+So it&#x27;s not always for data visualization.
+
+00:07:52.754 --> 00:07:56.847
+Once I&#x27;ve actually done this, I&#x27;ve actually effectively reduced the
+
+00:07:56.847 --> 00:07:58.314
+dimension of my problem.
+
+00:07:58.314 --> 00:08:01.708
+And what I could do with what I have is do a regression on those guys.

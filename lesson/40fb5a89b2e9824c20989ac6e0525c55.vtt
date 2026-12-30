@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.274 --> 00:00:05.143
+Um So the internet protocol again, a quick summary, that&#x27;s the protocol that moves
+
+00:00:05.143 --> 00:00:09.774
+information from a sending machine to a receiving machine through the network.
+
+00:00:10.264 --> 00:00:16.032
+So what&#x27;s TCP while just moving from a sending machine to a receiving machine isn&#x27;t
+
+00:00:16.032 --> 00:00:17.074
+the full story.
+
+00:00:17.294 --> 00:00:22.556
+We also know that our program, our computers, for example, are running multiple
+
+00:00:22.556 --> 00:00:27.484
+programs and have multiple services running on those on those um machines.
+
+00:00:27.484 --> 00:00:32.554
+And so if we wanna get a, a packet or information to a specific program on a
+
+00:00:32.554 --> 00:00:38.091
+specific machine, we need more information than just trans than just what IP allows
+
+00:00:38.091 --> 00:00:41.204
+us to get information from point A to point B.
+
+00:00:41.204 --> 00:00:43.694
+So TCP can be thought of as directing
+
+00:00:43.694 --> 00:00:49.164
+the packet to the correct program or the correct service on the receiving machine.
+
+00:00:49.453 --> 00:00:53.903
+So it turns out that on the outside of these envelopes, minimally is what we&#x27;ll call
+
+00:00:53.903 --> 00:00:58.354
+a port number, which is literally just a unique number that the world has decided on
+
+00:00:58.354 --> 00:01:02.593
+that uniquely represents the type of service that that envelope is destined for.
+
+00:01:02.593 --> 00:01:07.999
+So, for instance, if you at your browser were going to pull up a website like
+
+00:01:07.999 --> 00:01:13.475
+http://www/example.com, on the outside of that envelope would not only be some
+
+00:01:13.475 --> 00:01:18.671
+mention of www.example.com, but also a so-called port number, namely 80 by
+
+00:01:18.671 --> 00:01:24.007
+convention, which means that this envelope should be opened not by the other
+
+00:01:24.007 --> 00:01:29.133
+servers&#x27; email server or chat server, but by its web server specifically.
+
+00:01:29.133 --> 00:01:34.542
+Now, if the web server were to respond to us by saying, uh-uh, we want you to use
+
+00:01:34.542 --> 00:01:39.684
+HTTPS instead, essentially redirecting the browser to a secure version of the
+
+00:01:39.684 --> 00:01:45.027
+website, my browser would then have to send a second request to the server, this
+
+00:01:45.027 --> 00:01:50.436
+time still mentioning www.example.com, but on the outside of that envelope, among
+
+00:01:50.436 --> 00:01:54.443
+other details, would be a different port number, namely 443.
+
+00:01:54.443 --> 00:01:57.613
+Now these aren&#x27;t the kinds of things you have to memorize, but the computers
+
+00:01:57.613 --> 00:01:59.073
+certainly know what they represent.
+
+00:01:59.073 --> 00:02:04.712
+And, in fact, common numbers include 80 for HTTP, 443 for HTTPS, 22 for SSH, and
+
+00:02:04.712 --> 00:02:10.421
+hundreds, if not thousands, of other numbers as well, that humans decided on, but
+
+00:02:10.421 --> 00:02:16.201
+the computers actually rely on to know what piece of software on a computer should
+
+00:02:16.201 --> 00:02:20.289
+actually expect and open up these virtual envelopes, these
+
+00:02:20.289 --> 00:02:22.120
+things we&#x27;ve called packets.
+
+00:02:22.125 --> 00:02:25.563
+You&#x27;ll see that baked into this URL is actually a port number.
+
+00:02:25.563 --> 00:02:27.093
+And they&#x27;re doing some trickery.
+
+00:02:27.093 --> 00:02:33.573
+Normally, I would have to access this web server at Port 80, or 443, or even 8080.
+
+00:02:33.573 --> 00:02:38.358
+And the reason for this is because cs50.dev, that is to say Codespaces, the tool
+
+00:02:38.358 --> 00:02:42.663
+that we&#x27;re using in the cloud, is obviously itself already a web server.
+
+00:02:42.663 --> 00:02:47.043
+And it&#x27;s GitHub&#x27;s web server that&#x27;s listening already on Port 80 and 443.
+
+00:02:47.043 --> 00:02:51.445
+So if I want to run my own web server on their web server, I just have to pick
+
+00:02:51.445 --> 00:02:52.573
+another port number.
+
+00:02:52.573 --> 00:02:55.353
+And so what you&#x27;re seeing in the URL here is a hint of that.
+
+00:02:55.353 --> 00:03:00.513
+By convention, the program I just ran, http-server, does not try to use 80.
+
+00:03:00.513 --> 00:03:02.253
+It does not try to use 443.
+
+00:03:02.253 --> 00:03:03.733
+It uses 8080 by default.
+
+00:03:03.733 --> 00:03:06.273
+And that&#x27;s why you see it in the URL here.
+
+00:03:06.273 --> 00:03:10.923
+And underneath the hood, that virtual envelope actually contains Port 8080.
+
+00:03:10.923 --> 00:03:12.853
+Because this is not an official web server.
+
+00:03:12.853 --> 00:03:16.293
+This is not CS50.dev or GitHub.dev.
+
+00:03:16.293 --> 00:03:21.333
+This is little old me trying to serve up my brand new hello.html file.
+
+00:03:21.542 --> 00:03:25.113
+Now you might not want to block access to sites based solely on their IP address,
+
+00:03:25.113 --> 00:03:26.911
+but perhaps based on those port numbers.
+
+00:03:26.911 --> 00:03:31.004
+So, for instance, if you wanted to block all internet traffic in or out of a
+
+00:03:31.004 --> 00:03:35.151
+network, you could just use your firewall to block all of those port numbers.
+
+00:03:35.151 --> 00:03:39.482
+But if, wait a minute, you realize that you still want to be able to remotely
+
+00:03:39.482 --> 00:03:43.813
+control a computer or server in that network, you could open up just one port
+
+00:03:43.813 --> 00:03:48.482
+number, for instance, 22, if you want to allow SSH back and forth, or whatever port
+
+00:03:48.482 --> 00:03:51.181
+number your preferred VPN software uses instead.

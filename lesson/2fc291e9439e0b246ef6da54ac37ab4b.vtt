@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00:00.152 --> 00:00:03.375
+Like, the whole story here today started with you and I are not
+
+00:00:03.375 --> 00:00:05.012
+very good at choosing passwords.
+
+00:00:05.012 --> 00:00:10.152
+And we generally meet the minimal requirements, not necessarily the best practices.
+
+00:00:10.152 --> 00:00:15.173
+But again, there&#x27;s these sociological side effects of certain corporate policies or
+
+00:00:15.173 --> 00:00:20.012
+technical policies that do induce this trade off between security and usability.
+
+00:00:20.012 --> 00:00:25.275
+And it&#x27;s one thing for me to preach here, so to speak, and say, yes, you should use
+
+00:00:25.275 --> 00:00:30.411
+long, complicated passwords that are really hard to guess with letters and digits
+
+00:00:30.411 --> 00:00:35.483
+and punctuation still, maybe even 64 characters if you want to be really secure,
+
+00:00:35.483 --> 00:00:37.322
+even if it&#x27;s a longer phrase.
+
+00:00:37.322 --> 00:00:41.252
+But honestly, there are also these pressures on me not doing that.
+
+00:00:41.252 --> 00:00:44.072
+It&#x27;s annoying to type in 64 characters.
+
+00:00:44.072 --> 00:00:47.800
+It&#x27;s annoying to type in eight characters if a lot of them require uppercase,
+
+00:00:47.800 --> 00:00:49.592
+lowercase, punctuation, and the like.
+
+00:00:49.592 --> 00:00:54.531
+And honestly, I have dozens, I have hundreds, maybe thousands of accounts nowadays
+
+00:00:54.531 --> 00:00:57.422
+on the internet that have accumulated over time.
+
+00:00:57.422 --> 00:01:00.752
+What am I going to do if it just gets difficult to remember these things?
+
+00:01:00.752 --> 00:01:05.443
+Well, like you yourself might in your company, you might walk by their desk and see
+
+00:01:05.443 --> 00:01:09.739
+on their monitor, the familiar yellow post-it note with one or more of their
+
+00:01:09.739 --> 00:01:11.152
+passwords actually on it.
+
+00:01:11.152 --> 00:01:15.036
+Maybe worse, you open their desk drawer, and there&#x27;s a whole printout of all of
+
+00:01:15.036 --> 00:01:16.462
+their username and passwords.
+
+00:01:16.462 --> 00:01:20.856
+Or even beyond that, maybe they actually have a text file or an Excel file, a CSV
+
+00:01:20.856 --> 00:01:24.382
+file on their computer thinking, well, at least it&#x27;s all digital.
+
+00:01:24.382 --> 00:01:26.812
+But it&#x27;s just sitting there on their desktop.
+
+00:01:26.812 --> 00:01:30.802
+And worse maybe it&#x27;s called passwords.txt or the like.
+
+00:01:30.802 --> 00:01:35.474
+But that&#x27;s a very real side effect of having policies and technical constraints that
+
+00:01:35.474 --> 00:01:37.142
+make it harder to use systems.
+
+00:01:37.142 --> 00:01:41.779
+So what are some other defenses that either you can use or maybe companies can use
+
+00:01:41.779 --> 00:01:43.532
+or offer to make things better?
+
+00:01:43.532 --> 00:01:48.862
+Well, a solution to some of these problems might be this, Single Sign On, or SSO.
+
+00:01:48.862 --> 00:01:54.631
+So single sign on refers to an ability to sign up for, to log in to one&#x27;s website
+
+00:01:54.631 --> 00:01:58.762
+using an account that you already have on another website.
+
+00:01:58.934 --> 00:02:04.264
+Well, a solution to some of these problems might be this, Single Sign On, or SSO.
+
+00:02:04.264 --> 00:02:10.033
+So single sign on refers to an ability to sign up for, to log in to one&#x27;s website
+
+00:02:10.033 --> 00:02:14.164
+using an account that you already have on another website.
+
+00:02:14.164 --> 00:02:18.187
+And very often the account that you use is one of the big ones, one of the popular
+
+00:02:18.187 --> 00:02:19.904
+websites or applications out there.
+
+00:02:19.904 --> 00:02:24.463
+So for instance, if you log in to this representative website here, what you might
+
+00:02:24.463 --> 00:02:29.078
+see is, yes, a form field via which you can type in your own email address and your
+
+00:02:29.078 --> 00:02:30.134
+password to log in.
+
+00:02:30.134 --> 00:02:34.439
+Or if you prefer, you can just log in with Google, or you can just log in with
+
+00:02:34.439 --> 00:02:38.964
+Facebook, or you can just log in with any number of other services if this website
+
+00:02:38.964 --> 00:02:40.454
+or application supports it.
+
+00:02:40.454 --> 00:02:41.994
+Now, what&#x27;s the motivation here?
+
+00:02:41.994 --> 00:02:46.299
+Well, one, it&#x27;s still backwards compatible, so to speak, with the very familiar
+
+00:02:46.299 --> 00:02:49.514
+approach of just let me register with my own email address.
+
+00:02:49.514 --> 00:02:53.964
+Let me come up with my own password and be done with it, especially if I don&#x27;t use
+
+00:02:53.964 --> 00:02:55.754
+Google or Facebook as a customer.
+
+00:02:55.754 --> 00:03:00.305
+But the upside of offering these solutions, especially for popular websites like
+
+00:03:00.305 --> 00:03:05.026
+Google and Facebook and others, is that if I already have an account with Google or
+
+00:03:05.026 --> 00:03:09.576
+Facebook, and hopefully I already have a good password for both of those because
+
+00:03:09.576 --> 00:03:14.297
+those are important to me, and better yet, I ideally have two-factor authentication
+
+00:03:14.297 --> 00:03:18.848
+enabled on one or both of those, because again they&#x27;re important accounts to me,
+
+00:03:18.848 --> 00:03:23.171
+wouldn&#x27;t it be nice for this new website to let me, one, just log in with my
+
+00:03:23.171 --> 00:03:26.697
+existing account so that I don&#x27;t have to waste time signing up
+
+00:03:26.697 --> 00:03:28.574
+for yet another internet account?
+
+00:03:28.574 --> 00:03:32.793
+Two, I don&#x27;t have to remember a new password that&#x27;s going to be difficult to
+
+00:03:32.793 --> 00:03:34.014
+remember and so forth.
+
+00:03:34.014 --> 00:03:36.104
+And so it decreases friction.
+
+00:03:36.104 --> 00:03:38.624
+It increases usability of the system.
+
+00:03:38.624 --> 00:03:42.954
+And ideally, it increases the security of the system in this case as well.
+
+00:03:42.954 --> 00:03:43.454
+Why?
+
+00:03:43.454 --> 00:03:48.174
+Because if you&#x27;re doing a good job protecting at least these most important personal
+
+00:03:48.174 --> 00:03:51.882
+accounts, then this website stands to benefit from those same best
+
+00:03:51.882 --> 00:03:53.163
+practices on your part.

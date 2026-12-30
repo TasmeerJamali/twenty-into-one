@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.899
+Well, it turns out there&#x27;s a solution to this problem, and namely in the form of
+
+00:00:04.899 --> 00:00:06.580
+these generators in Python.
+
+00:00:06.580 --> 00:00:12.366
+You can define a function as a generator, whereby it can still generate a massive
+
+00:00:12.366 --> 00:00:14.510
+amount of data for your users.
+
+00:00:14.510 --> 00:00:18.850
+But you can have it return just a little bit of that data at a time.
+
+00:00:18.850 --> 00:00:22.390
+And you yourself can implement the code in almost the same way.
+
+00:00:22.390 --> 00:00:26.450
+But you don&#x27;t have to worry about too much getting returned all at once.
+
+00:00:26.450 --> 00:00:29.343
+These two, like all features of Python, are documented in
+
+00:00:29.343 --> 00:00:31.120
+the official documentation therein.
+
+00:00:31.120 --> 00:00:35.524
+But what you&#x27;ll find, ultimately, that it all boils down to
+
+00:00:35.524 --> 00:00:37.390
+this keyword here, yield.
+
+00:00:37.390 --> 00:00:43.064
+Up until now, when we&#x27;ve been making functions, we have been defining functions that
+
+00:00:43.064 --> 00:00:46.510
+return values, if at all, using the keyword return.
+
+00:00:46.510 --> 00:00:49.408
+And indeed, if we go back to our code here, that&#x27;s exactly what
+
+00:00:49.408 --> 00:00:50.420
+I&#x27;ve been waiting for.
+
+00:00:50.420 --> 00:00:53.260
+I&#x27;ve been waiting to return the whole flock at once.
+
+00:00:53.260 --> 00:00:56.821
+Unfortunately, if you wait too long, and here we have it, my
+
+00:00:56.821 --> 00:00:58.780
+program was quote unquote killed.
+
+00:00:58.780 --> 00:01:03.642
+That is to say, my computer got so fed up with how much memory and CPU it was trying
+
+00:01:03.642 --> 00:01:07.000
+to use it just said, nope, you&#x27;re not going to run at all.
+
+00:01:07.000 --> 00:01:08.110
+And that&#x27;s unfortunate.
+
+00:01:08.110 --> 00:01:12.901
+Now my program no longer works for large numbers of sleeps-- sheeps, which is not
+
+00:01:12.901 --> 00:01:16.375
+good if I&#x27;m really having trouble falling asleep some night.
+
+00:01:16.624 --> 00:01:20.404
+So how can I use yield to solve this problem instead?
+
+00:01:20.404 --> 00:01:21.694
+Well, let me do this.
+
+00:01:21.694 --> 00:01:27.369
+Instead of building up this massive list of sheep in this big list called flock,
+
+00:01:27.369 --> 00:01:29.284
+let&#x27;s just do this instead.
+
+00:01:29.284 --> 00:01:35.881
+Let me go ahead and simplify this whole function as follows, whereby I iterate for i
+
+00:01:35.881 --> 00:01:37.294
+in the range of n.
+
+00:01:37.294 --> 00:01:42.985
+And then on each iteration, in the past I might have been inclined to use return and
+
+00:01:42.985 --> 00:01:45.694
+return something like one sheep times i.
+
+00:01:45.694 --> 00:01:47.344
+But this won&#x27;t work here.
+
+00:01:47.344 --> 00:01:52.281
+Because if you want a million sheep and you start a for loop saying for i in the
+
+00:01:52.281 --> 00:01:57.094
+range of a million, you&#x27;re going to return accidentally zero sheep right away.
+
+00:01:57.094 --> 00:01:59.104
+And then this function is essentially useless.
+
+00:01:59.104 --> 00:02:02.862
+You shouldn&#x27;t return a value in the middle of a loop like this because you&#x27;re not
+
+00:02:02.862 --> 00:02:05.784
+going to get to any of these subsequent iterations of the loop.
+
+00:02:05.784 --> 00:02:08.434
+It&#x27;s going to iterate once, and boom, you return.
+
+00:02:08.434 --> 00:02:14.691
+But thanks to this other keyword in Python called yield, you can tell Python to
+
+00:02:14.691 --> 00:02:19.364
+effectively return just one value at a time from this loop.
+
+00:02:19.364 --> 00:02:21.934
+So if I go back to this version of my code here.
+
+00:02:21.934 --> 00:02:28.691
+And I say not return but yield, this is like saying return one value at a time,
+
+00:02:28.691 --> 00:02:33.394
+return one value at a time, return one value at a time.
+
+00:02:33.394 --> 00:02:38.420
+The for loop will keep working and I will keep counting from zero, to one, to two,
+
+00:02:38.420 --> 00:02:40.504
+all the way up toward one million.
+
+00:02:40.504 --> 00:02:44.884
+But each time, the function is just going to hand you back a little piece of data.
+
+00:02:44.884 --> 00:02:49.475
+It&#x27;s going to generate, so to speak, just a little bit of that data, not all of the
+
+00:02:49.475 --> 00:02:50.194
+data at once.
+
+00:02:50.194 --> 00:02:51.064
+And that&#x27;s good.
+
+00:02:51.064 --> 00:02:54.840
+Because my computer has a decent amount of RAM, certainly enough to fit
+
+00:02:54.840 --> 00:02:55.744
+one row of sheep.
+
+00:02:55.744 --> 00:03:00.029
+It just doesn&#x27;t have enough memory to fit, apparently, one million rows
+
+00:03:00.029 --> 00:03:00.917
+of so many sheep.
+
+00:03:01.012 --> 00:03:09.058
+So yield is an example of a form that you&#x27;re going to want to
+
+00:03:09.058 --> 00:03:12.092
+use called a generator.
+
+00:03:17.242 --> 00:03:23.872
+Now a generator is a little bit like a return, but with one big exception.
+
+00:03:23.872 --> 00:03:27.853
+If I had a return in that method somewhere, when it found the first thing, it&#x27;s
+
+00:03:27.853 --> 00:03:30.172
+going to give me back the value and it&#x27;s done.
+
+00:03:30.172 --> 00:03:34.710
+And so any information it stored about where it was in that computation-- the phrase
+
+00:03:34.710 --> 00:03:37.142
+we use is it gets popped off the stack frame.
+
+00:03:37.142 --> 00:03:38.502
+Yield is a little different.
+
+00:03:38.502 --> 00:03:43.082
+And it&#x27;s different because a generator-- I&#x27;m going to write this down carefully.
+
+00:03:43.082 --> 00:03:57.742
+A generator is a function that remembers the point in the body where it was.
+
+00:04:02.882 --> 00:04:14.041
+It remembers the point in the function body where it last returned,
+
+00:04:14.041 --> 00:04:18.872
+plus all the local variables.
+
+00:04:23.912 --> 00:04:25.682
+So what does this mean?
+
+00:04:25.682 --> 00:04:30.964
+It says, it&#x27;s going to keep track of what was the state when I did the computation,
+
+00:04:30.964 --> 00:04:34.910
+so that if I call it a second time, it goes right back to that
+
+00:04:34.910 --> 00:04:37.202
+state and continues the computation.
+
+00:04:37.202 --> 00:04:41.511
+If I called it a third time, it goes right back to that state and gives you a
+
+00:04:41.511 --> 00:04:42.917
+continuation on the computation.

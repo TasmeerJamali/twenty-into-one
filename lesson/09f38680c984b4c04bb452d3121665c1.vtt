@@ -1,0 +1,292 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.214
+So why do we care about this?
+
+00:00:02.214 --> 00:00:06.194
+Why do you want even your Wi-Fi connection, for instance, to be encrypted?
+
+00:00:06.194 --> 00:00:10.798
+Well, it turns out a lot of what you and I do on the internet isn&#x27;t necessarily
+
+00:00:10.798 --> 00:00:12.254
+encrypted already for us.
+
+00:00:12.254 --> 00:00:15.074
+Now fortunately, this is decreasingly the case.
+
+00:00:15.074 --> 00:00:19.271
+The world has gotten better about using more and more encryption in various
+
+00:00:19.271 --> 00:00:23.804
+products, and software, and applications that you and I use, but not necessarily.
+
+00:00:23.804 --> 00:00:29.740
+Because odds are, even some of you are probably in the habit of typing
+
+00:00:29.740 --> 00:00:36.014
+http://www.example.com or whatever domain you&#x27;re actually trying to visit.
+
+00:00:36.014 --> 00:00:41.189
+Now maybe you don&#x27;t type even that, but you&#x27;re certainly familiar with this prefix,
+
+00:00:41.189 --> 00:00:46.302
+this acronym, HTTP, which stands for Hypertext Transfer Protocol, which is a fancy
+
+00:00:46.302 --> 00:00:51.540
+way of saying that this is a protocol, a language that computers use when talking on
+
+00:00:51.540 --> 00:00:53.784
+the worldwide web, or web for short.
+
+00:00:53.784 --> 00:00:55.464
+So what do we mean by that?
+
+00:00:55.464 --> 00:01:00.362
+Well, if you&#x27;re sitting down at a browser on your phone, or laptop, or desktop, and
+
+00:01:00.362 --> 00:01:05.082
+you&#x27;re visiting a URL that starts with HTTP, your device is about to communicate
+
+00:01:05.082 --> 00:01:09.507
+with some remote server using this protocol, this language, really a set of
+
+00:01:09.507 --> 00:01:12.044
+conventions for talking between each other.
+
+00:01:12.044 --> 00:01:16.904
+But the catch is, per last week, when we focused on the security of our data, the
+
+00:01:16.904 --> 00:01:21.944
+information, or the packets of information that we&#x27;re sending from browser to server
+
+00:01:21.944 --> 00:01:26.804
+and back are vulnerable to eavesdropping, potentially, if you&#x27;re only using HTTP.
+
+00:01:26.804 --> 00:01:27.804
+Well, why is that?
+
+00:01:27.804 --> 00:01:31.074
+Well HTTP by definition is not encrypted.
+
+00:01:31.074 --> 00:01:35.232
+It&#x27;s just text messages, often English like in nature, but they&#x27;re
+
+00:01:35.232 --> 00:01:36.554
+not at all scrambled.
+
+00:01:36.554 --> 00:01:41.299
+Which means if Alice is sitting at her desktop, or laptop, or phone, and trying to
+
+00:01:41.299 --> 00:01:46.043
+visit some website, here represented as our friend, Bob, there could be some third
+
+00:01:46.043 --> 00:01:50.787
+party, Eve, who&#x27;s eavesdropping in between-- a machine in the middle, so to speak,
+
+00:01:50.787 --> 00:01:55.531
+that could be looking at every request Alice is making and every response that Bob
+
+00:01:55.531 --> 00:01:59.408
+is sending, if again, Alice is the user in the story and Bob is the
+
+00:01:59.408 --> 00:02:00.854
+web server in this story.
+
+00:02:01.244 --> 00:02:03.664
+Now what is HTTPS doing for us?
+
+00:02:03.664 --> 00:02:07.515
+Well, it&#x27;s ensuring that the connection between Alice and Bob is completely
+
+00:02:07.515 --> 00:02:09.004
+encrypted, that is scrambled.
+
+00:02:09.004 --> 00:02:13.323
+So that even if there are other machines in between Alice and Bob, as there would be
+
+00:02:13.323 --> 00:02:17.590
+on the internet, none of them should be able to see what is inside of those virtual
+
+00:02:17.590 --> 00:02:19.184
+envelopes going back and forth.
+
+00:02:19.184 --> 00:02:21.064
+In fact, that&#x27;s a good way to think about it.
+
+00:02:21.064 --> 00:02:25.579
+Recall that as Alice sends one of these virtual envelopes to Bob, and Bob might send
+
+00:02:25.579 --> 00:02:30.093
+a virtual envelope back to Alice, there may very well be identifiable information on
+
+00:02:30.093 --> 00:02:33.694
+the outside, like the IP address of Bob or the IP address of Alice.
+
+00:02:33.694 --> 00:02:38.584
+But HTTPS ensures that what&#x27;s inside of the envelope is, indeed, encrypted.
+
+00:02:38.584 --> 00:02:43.126
+So that even if some other machine in the middle intercepts one of these virtual
+
+00:02:43.126 --> 00:02:45.577
+envelopes, they can&#x27;t understand what&#x27;s inside of it.
+
+00:02:45.583 --> 00:02:52.142
+So what does it mean for a browser to be using TLS, and thus, HTTPS to communicate
+
+00:02:52.142 --> 00:02:54.334
+securely with a web server?
+
+00:02:54.334 --> 00:02:57.379
+Well, the web server in this story now has what we&#x27;ll call a
+
+00:02:57.379 --> 00:02:59.154
+certificate, a digital certificate.
+
+00:02:59.154 --> 00:03:03.943
+And you can think of this, for now, as really a public key that has
+
+00:03:03.943 --> 00:03:05.944
+been signed by someone else.
+
+00:03:05.944 --> 00:03:08.244
+So the website has a public key and a private key.
+
+00:03:08.244 --> 00:03:10.674
+And the private key, as always, stays private.
+
+00:03:10.674 --> 00:03:15.654
+But in this case, the web server has a public key that&#x27;s also been digitally signed
+
+00:03:15.654 --> 00:03:16.854
+by some third party.
+
+00:03:16.854 --> 00:03:21.236
+And for now, let&#x27;s assume that there are some big third parties out there, companies
+
+00:03:21.236 --> 00:03:25.252
+really, that we all or, at least the browser manufacturers, the Google&#x27;s, the
+
+00:03:25.252 --> 00:03:28.434
+Microsofts, the Apples of the world, all trust on our behalf.
+
+00:03:28.434 --> 00:03:32.704
+And they are the ones signing off on the legitimacy of these so-called certificates.
+
+00:03:32.704 --> 00:03:36.978
+Well, these certificates technically, are of a type called X.509, if you&#x27;re curious
+
+00:03:36.978 --> 00:03:38.934
+about the type of protocol being used.
+
+00:03:38.934 --> 00:03:42.474
+But this is just the standard format in which these certificates live.
+
+00:03:42.474 --> 00:03:46.948
+But you can think of a certificate really as almost a printed piece of paper with
+
+00:03:46.948 --> 00:03:51.476
+some interesting information on it, like the name of the website, and how long the
+
+00:03:51.476 --> 00:03:56.115
+certificate is valid for, and also the public key, which we said last time is really
+
+00:03:56.115 --> 00:03:59.650
+just a big number that has a mathematical relationship with that
+
+00:03:59.650 --> 00:04:00.754
+private key as well.
+
+00:04:00.754 --> 00:04:05.760
+Now who are these big players, these big companies that are doing the signing of
+
+00:04:05.760 --> 00:04:07.574
+these website&#x27;s certificates?
+
+00:04:07.574 --> 00:04:10.552
+Well, you might have heard this phrase at some point if you set up
+
+00:04:10.552 --> 00:04:11.724
+your own website, perhaps.
+
+00:04:11.724 --> 00:04:15.414
+These are called Certificate Authorities, or CAs.
+
+00:04:15.414 --> 00:04:21.292
+And these are a-- these are a collection of companies and entities whose purpose in
+
+00:04:21.292 --> 00:04:24.054
+life is to digitally sign certificates.
+
+00:04:24.054 --> 00:04:30.127
+And the various browser manufacturers of the world-- Apple, Microsoft, Google,
+
+00:04:30.127 --> 00:04:36.589
+Mozilla, and others have gotten together and included in their browsers, like Edge,
+
+00:04:36.589 --> 00:04:41.104
+and Firefox, and Safari, and Chrome, a list of certificate
+
+00:04:41.104 --> 00:04:43.284
+authorities that they trust.
+
+00:04:43.625 --> 00:04:46.284
+So what actually happens when your browser visits a website?
+
+00:04:46.284 --> 00:04:49.804
+Well, it first downloads the certificate from that website,
+
+00:04:49.804 --> 00:04:51.474
+assuming you&#x27;re using HTTPS.
+
+00:04:51.474 --> 00:04:56.572
+Your browser then calculates a hash value for that certificate by looking at certain
+
+00:04:56.572 --> 00:05:01.671
+fields within it, using a special hash function that produces a fixed representation
+
+00:05:01.671 --> 00:05:02.824
+of the certificate.
+
+00:05:02.824 --> 00:05:04.624
+Now why does it bother doing that?
+
+00:05:04.624 --> 00:05:07.794
+Well, the next step that your browser does is it does this.
+
+00:05:07.794 --> 00:05:11.334
+It takes a look at the signature on that certificate.
+
+00:05:11.334 --> 00:05:17.124
+It uses the certificate authority who signed that certificate&#x27;s public key.
+
+00:05:17.124 --> 00:05:22.344
+And then it uses that CA&#x27;s public key, the signature from that server certificate.
+
+00:05:22.344 --> 00:05:27.212
+It runs it through this algorithm here, effectively decrypting the signature with
+
+00:05:27.212 --> 00:05:28.114
+the public key.
+
+00:05:28.114 --> 00:05:32.724
+And that should produce the exact same hash value.
+
+00:05:32.724 --> 00:05:37.395
+That is to say, if you visit a server, and it&#x27;s presenting you with a certificate,
+
+00:05:37.395 --> 00:05:41.725
+and it says that that certificate has been digitally signed by a certificate
+
+00:05:41.725 --> 00:05:45.485
+authority, your browser can use the certificate authority&#x27;s public
+
+00:05:45.485 --> 00:05:47.194
+key to decrypt that signature.
+
+00:05:47.194 --> 00:05:53.286
+And by way of these hashes, confirm or deny that, yes, that server&#x27;s certificate was
+
+00:05:53.286 --> 00:05:56.404
+indeed signed by the certificate authority.

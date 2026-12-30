@@ -1,0 +1,220 @@
+WEBVTT
+
+00:00:00.090 --> 00:00:04.840
+Conditionals, or conditional statements, in Python and in other languages, are this
+
+00:00:04.840 --> 00:00:09.591
+ability to ask questions and answer those questions, in order to decide do you want
+
+00:00:09.591 --> 00:00:11.250
+to execute this line of code?
+
+00:00:11.250 --> 00:00:12.210
+Or this line of code?
+
+00:00:12.210 --> 00:00:14.010
+Or this other line of code instead?
+
+00:00:14.010 --> 00:00:17.382
+They allow you to take the proverbial forks in the road, within
+
+00:00:17.382 --> 00:00:18.720
+your own code, logically.
+
+00:00:18.792 --> 00:00:20.692
+Well, for that, we can use a conditional.
+
+00:00:20.692 --> 00:00:26.182
+And in Python, to make a conditional, we have this keyword called if.
+
+00:00:26.182 --> 00:00:31.216
+And if is followed by something called a Boolean expression-- more on those later--
+
+00:00:31.216 --> 00:00:35.402
+but essentially, a question we can ask that has a yes or no response.
+
+00:00:35.402 --> 00:00:43.073
+Now, maybe the first question I could ask is, is the difficulty here equal to, in
+
+00:00:43.073 --> 00:00:45.062
+this case, difficult?
+
+00:00:45.062 --> 00:00:49.282
+That is, did the user type in &quot;Difficult,&quot; capital D?
+
+00:00:49.282 --> 00:00:53.196
+I&#x27;ll go ahead and make sure this goes on a new block in my code,
+
+00:00:53.196 --> 00:00:54.542
+just for style&#x27;s sake.
+
+00:00:54.542 --> 00:00:59.435
+And for now, why don&#x27;t I leave this branch of code as just dot, dot, dot, meaning
+
+00:00:59.435 --> 00:01:01.792
+I&#x27;ll get back to it a little bit later.
+
+00:01:01.792 --> 00:01:04.142
+So this is our first conditional.
+
+00:01:04.142 --> 00:01:07.556
+We&#x27;re asking the question, did the player type in, capital
+
+00:01:07.556 --> 00:01:09.322
+D, &quot;Difficult&quot; for difficulty?
+
+00:01:09.322 --> 00:01:16.214
+And then whatever code is indented will run if this condition, this Boolean
+
+00:01:16.214 --> 00:01:17.082
+expression, is true.
+
+00:01:17.668 --> 00:01:21.664
+So in addition to variables, Python also supports all of the same other features
+
+00:01:21.664 --> 00:01:24.660
+that are core to many procedural programming languages, such
+
+00:01:24.660 --> 00:01:26.008
+as conditions, for example.
+
+00:01:26.008 --> 00:01:31.686
+So let&#x27;s take a look at an example now of seeing whether a number is positive, or
+
+00:01:31.686 --> 00:01:33.858
+negative, or zero, for example.
+
+00:01:33.858 --> 00:01:37.938
+So I&#x27;ll create a new file that I&#x27;ll call conditions.py.
+
+00:01:37.938 --> 00:01:42.628
+And inside of conditions.py, I&#x27;ll first prompt the user to type in some input.
+
+00:01:42.628 --> 00:01:47.668
+I&#x27;ll say input number to mean type in a number.
+
+00:01:47.668 --> 00:01:53.058
+And we&#x27;ll save that input inside of a variable that I&#x27;m just going to call n.
+
+00:01:53.058 --> 00:01:54.978
+And now I can ask questions.
+
+00:01:54.978 --> 00:01:59.358
+I can say something like if n is greater than zero.
+
+00:01:59.358 --> 00:02:03.938
+Then print n is positive.
+
+00:02:03.938 --> 00:02:06.838
+And so what&#x27;s going on here is I have a Python condition.
+
+00:02:06.838 --> 00:02:11.286
+And the way a Python condition works is it begins with this keyword, a keyword like
+
+00:02:11.286 --> 00:02:15.627
+if, followed by a Boolean expression, some expression that&#x27;s going to evaluate to
+
+00:02:15.627 --> 00:02:18.628
+true, or false, or something kind of like true or false.
+
+00:02:18.628 --> 00:02:21.418
+We can be a little bit loose about that, as we may see later.
+
+00:02:21.418 --> 00:02:25.452
+And then a colon means, all right, here is the beginning of the body
+
+00:02:25.452 --> 00:02:26.638
+of the if statement.
+
+00:02:26.638 --> 00:02:30.829
+And in Python, the way we know that we&#x27;re inside the body of an if statement or
+
+00:02:30.829 --> 00:02:34.118
+inside the body of any other block of code is via indentation.
+
+00:02:34.118 --> 00:02:38.641
+So in some languages, like C, or in languages like HTML, which we saw a couple of
+
+00:02:38.641 --> 00:02:43.274
+lectures ago, the indentation isn&#x27;t strictly required by the computer to be able to
+
+00:02:43.274 --> 00:02:45.898
+parse and understand what&#x27;s inside the program.
+
+00:02:45.898 --> 00:02:47.488
+In Python, it&#x27;s different.
+
+00:02:47.488 --> 00:02:52.761
+The indentation is required because the indentation is how the program knows what
+
+00:02:52.761 --> 00:02:57.968
+code is inside of the if statement and what code is outside of the if statement.
+
+00:02:57.968 --> 00:02:59.938
+So we have if n is greater than zero colon.
+
+00:02:59.938 --> 00:03:03.630
+And then everything indented underneath the if, is all of the body
+
+00:03:03.630 --> 00:03:04.748
+of the if statement.
+
+00:03:04.748 --> 00:03:09.588
+It is the lines of code that will execute if this condition, this Boolean expression
+
+00:03:09.588 --> 00:03:11.958
+and greater than zero, happens to be true.
+
+00:03:12.094 --> 00:03:17.623
+I can say something like-- well, I could say something like else print
+
+00:03:17.623 --> 00:03:19.044
+n is not positive.
+
+00:03:19.044 --> 00:03:21.124
+But I can be a little bit more specific than that.
+
+00:03:21.124 --> 00:03:22.684
+Here is a sort of two branches.
+
+00:03:22.684 --> 00:03:26.547
+One if n is greater than 0, and one else case to handle all of
+
+00:03:26.547 --> 00:03:28.354
+the other possible scenarios.
+
+00:03:28.354 --> 00:03:31.504
+But really, what I&#x27;d like to do is perform a second check.
+
+00:03:31.504 --> 00:03:33.874
+In other languages, this might be called an else-if.
+
+00:03:33.874 --> 00:03:38.104
+Like, if this condition is not true but this other condition is true.
+
+00:03:38.104 --> 00:03:43.964
+Python abbreviated this to just elif-- E-L-I-F, just short for else-if.
+
+00:03:43.964 --> 00:03:50.063
+So I can say elif n is less than zero, then let&#x27;s go ahead and print out n is
+
+00:03:50.063 --> 00:03:56.399
+negative, and else print n is zero, So the idea here now is that if n is greater
+
+00:03:56.399 --> 00:04:02.656
+than zero, we perform some task elif-- in other words, if it&#x27;s not greater than
+
+00:04:02.656 --> 00:04:06.774
+zero-- then we check to see if it is less than zero.
+
+00:04:06.774 --> 00:04:09.234
+In which case, we print out that n as negative.
+
+00:04:09.234 --> 00:04:13.140
+Else, if neither of those two conditions are true, it&#x27;s not positive and it&#x27;s not
+
+00:04:13.140 --> 00:04:15.984
+negative, the only remaining possibility is that n is zero.
+
+00:04:15.984 --> 00:04:18.318
+So we can print out that n zero.

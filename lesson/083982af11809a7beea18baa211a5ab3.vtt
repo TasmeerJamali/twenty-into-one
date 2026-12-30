@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.371 --> 00:00:04.301
+JavaScript, like C, and like Python, are analogous to Python&#x27;s lists.
+
+00:00:04.301 --> 00:00:06.011
+Has arrays, and you can declare an array.
+
+00:00:06.011 --> 00:00:07.221
+It&#x27;s pretty straightforward.
+
+00:00:07.221 --> 00:00:10.211
+For example, var nums creates a local array.
+
+00:00:10.211 --> 00:00:14.236
+And then I have square brackets, and I just have a comma-separated list of all the
+
+00:00:14.236 --> 00:00:16.151
+values that I want to put in the array.
+
+00:00:16.151 --> 00:00:17.971
+I can also mix types.
+
+00:00:17.971 --> 00:00:22.821
+I don&#x27;t have to have all integers, or all floats, or all strings, like I do in C.
+
+00:00:22.821 --> 00:00:26.070
+I can have different types mixed together there.
+
+00:00:27.143 --> 00:00:30.363
+What map does is it&#x27;s an operation that can be done to an array.
+
+00:00:30.363 --> 00:00:35.669
+And what it does is it maps a particular function, any function to every single
+
+00:00:35.669 --> 00:00:41.244
+value in the array and then you get back an array where the values in the array are
+
+00:00:41.244 --> 00:00:45.743
+the result of passing the original values into some given function.
+
+00:00:45.743 --> 00:00:47.043
+What the heck does that mean?
+
+00:00:47.043 --> 00:00:52.153
+Well, it just happens to be that map is already built into the array class.
+
+00:00:52.153 --> 00:00:58.403
+So if we create an array like const x equals an array with 0, 1, 2, 3.
+
+00:01:02.033 --> 00:01:08.943
+And say we create some function called add 1.
+
+00:01:08.943 --> 00:01:12.703
+And takes in a number, let&#x27;s actually do this in node.
+
+00:01:17.273 --> 00:01:24.293
+So say we had an array with 0, 1, 2, 3.
+
+00:01:24.293 --> 00:01:34.120
+And we had a function called add 1 which takes some number, and it returns the
+
+00:01:34.120 --> 00:01:35.883
+number plus 1.
+
+00:01:35.883 --> 00:01:41.573
+And so if we do add 1 to 1, what do we expect to be returned?
+
+00:01:44.313 --> 00:01:45.573
+Two.
+
+00:01:45.573 --> 00:01:47.283
+And how about if we did zero?
+
+00:01:50.253 --> 00:01:51.573
+We expect 1.
+
+00:01:51.573 --> 00:01:52.363
+1 returns 2.
+
+00:01:52.363 --> 00:01:53.293
+2 returns 3.
+
+00:01:53.293 --> 00:01:54.403
+3 returns 4.
+
+00:01:54.403 --> 00:01:58.972
+And so if we were to map that function to each of the values in that array, we
+
+00:01:58.972 --> 00:02:02.193
+should expect to have an array that has 1, 2, 3, and 4.
+
+00:02:02.193 --> 00:02:08.806
+And so if we do x dot map, which is built into the array, if we passed in that
+
+00:02:08.806 --> 00:02:15.757
+function called add 1, it basically maps that function to each value in that array
+
+00:02:15.757 --> 00:02:19.063
+and returns the new one, the new value.
+
+00:02:19.063 --> 00:02:23.125
+And so as we expected 0, 1, 2, 3 returns 1, 2, 3, 4.
+
+00:02:23.125 --> 00:02:27.840
+So filter is basically another high order function where it expects a function and
+
+00:02:27.840 --> 00:02:31.520
+this function that you pass in can either return true or false.
+
+00:02:31.520 --> 00:02:36.574
+And basically what filter does is it retains the values that return true and gets
+
+00:02:36.574 --> 00:02:38.820
+rid of the values that return false.
+
+00:02:38.820 --> 00:02:46.010
+And say we have a function called is greater than 1.
+
+00:02:46.010 --> 00:02:51.530
+It takes a number, and it returns whether that number is greater than 1.
+
+00:02:57.220 --> 00:02:59.540
+It returns whether that number is greater than 1.
+
+00:02:59.540 --> 00:03:06.250
+So say we pass in is greater than 1, a number like 100, we expect it to be true.
+
+00:03:06.250 --> 00:03:09.200
+If we pass in a number like 1, we expect it to be false.
+
+00:03:09.200 --> 00:03:19.503
+And say we were to filter that original array 0, 1, 2, 3 by the function is greater
+
+00:03:19.503 --> 00:03:24.220
+than 1, what do we expect to get back?
+
+00:03:24.220 --> 00:03:26.930
+Is 0 greater than 1?
+
+00:03:26.930 --> 00:03:28.280
+No, so it shouldn&#x27;t be included.
+
+00:03:28.280 --> 00:03:29.320
+Nor is 1.
+
+00:03:29.320 --> 00:03:31.000
+But 2, and 3 are.
+
+00:03:31.000 --> 00:03:34.500
+And so if we filter is by is greater than 1, we get 2 and 3 back.

@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.357
+So do you see the function?
+
+00:00:02.357 --> 00:00:05.527
+How do I describe now the function F of x?
+
+00:00:08.847 --> 00:00:23.347
+So the learning function which depends on the weights, on the A&#x27;s and b&#x27;s.
+
+00:00:26.847 --> 00:00:33.967
+So I start with an x, I apply A1 to it.
+
+00:00:33.967 --> 00:00:36.307
+Yeah, let me do this.
+
+00:00:36.307 --> 00:00:39.297
+This is the function F of x.
+
+00:00:39.297 --> 00:00:48.422
+F of x is going to be F3, let&#x27;s say, of F2 of F1 of x, one,
+
+00:00:48.422 --> 00:00:53.217
+two, three, parentheses, right?
+
+00:00:53.217 --> 00:00:56.217
+OK, so it&#x27;s a chain, you could say.
+
+00:00:56.217 --> 00:01:02.471
+F is a-- what&#x27;s the right word for a chain of functions, if I take a
+
+00:01:02.471 --> 00:01:04.587
+function of a function?
+
+00:01:04.587 --> 00:01:09.057
+The reason I use the word chain is that the chain rule gives the derivative.
+
+00:01:09.057 --> 00:01:14.185
+So a function of a function of a function, that&#x27;s
+
+00:01:14.185 --> 00:01:18.267
+called composition, composing function.
+
+00:01:18.267 --> 00:01:22.417
+So this is a composition.
+
+00:01:22.417 --> 00:01:28.539
+I don&#x27;t know if there&#x27;s a standard symbol for starting with F1 and do some
+
+00:01:28.539 --> 00:01:31.517
+composition and do some composition.
+
+00:01:31.517 --> 00:01:33.667
+And now what are those separate F&#x27;s?
+
+00:01:37.877 --> 00:01:50.669
+So the separate F&#x27;s are the-- F1 of a vector would be-- it includes the ReLU part,
+
+00:01:50.669 --> 00:01:55.583
+the nonlinear part, of A1, x0 plus b1.
+
+00:01:55.673 --> 00:01:59.943
+And let&#x27;s just do calculus, first of all.
+
+00:01:59.943 --> 00:02:04.253
+If I just have a function of maybe even one variable, what&#x27;s the derivative?
+
+00:02:04.253 --> 00:02:11.753
+What is dF dx here, just to remember what calculation we have to do?
+
+00:02:11.753 --> 00:02:18.893
+So dF dx, this is with n equal one-- one variable.
+
+00:02:18.893 --> 00:02:26.123
+So I use ordinary derivative and not partial derivative.
+
+00:02:26.123 --> 00:02:31.943
+But that&#x27;s what really has to be done.
+
+00:02:31.943 --> 00:02:37.343
+But just, what&#x27;s the derivative of that-- of a chain of functions?
+
+00:02:37.343 --> 00:02:40.083
+Well, of course, the chain rule.
+
+00:02:40.083 --> 00:02:42.893
+So what does the chain rule say?
+
+00:02:42.893 --> 00:02:44.473
+I differentiate dF.
+
+00:02:49.333 --> 00:02:51.453
+I don&#x27;t know.
+
+00:02:51.453 --> 00:02:58.173
+What do I put that it&#x27;s differentiated with respect to? dF3, dF2-- is
+
+00:02:58.173 --> 00:03:00.413
+that what I should put?
+
+00:03:00.413 --> 00:03:00.913
+OK.
+
+00:03:04.993 --> 00:03:07.573
+And where do I evaluate that derivative?
+
+00:03:10.483 --> 00:03:16.663
+So yeah, I don&#x27;t evaluate it at x.
+
+00:03:16.663 --> 00:03:18.643
+I&#x27;m differentiated to F2.
+
+00:03:18.643 --> 00:03:24.283
+So do I evaluate it at F2 of F1 of x?
+
+00:03:24.283 --> 00:03:33.173
+This is where the chain rule gets sort of a little chain-ey.
+
+00:03:33.173 --> 00:03:33.673
+OK.
+
+00:03:33.673 --> 00:03:36.043
+Then we know that dF2 dF1.
+
+00:03:40.173 --> 00:03:44.743
+And again, that&#x27;s now evaluated at F1 of x.
+
+00:03:44.743 --> 00:03:53.253
+And then the final factor is dF1 dx evaluated at x.
+
+00:03:53.253 --> 00:03:55.708
+That&#x27;s somehow what we have to do.

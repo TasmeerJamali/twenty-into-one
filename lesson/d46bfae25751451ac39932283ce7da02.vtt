@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.097
+And the only one here that might look a little strange to people or unfamiliar is
+
+00:00:04.097 --> 00:00:07.479
+this percent sign, but it doesn&#x27;t mean percent in this context.
+
+00:00:07.479 --> 00:00:12.317
+If you use a single percent sign in a Python program, that&#x27;s actually the so-called
+
+00:00:12.317 --> 00:00:17.097
+modulo operator, the operator that allows you to take the remainder after dividing
+
+00:00:17.097 --> 00:00:18.379
+one number by another.
+
+00:00:18.750 --> 00:00:23.134
+Rather, it represents the so-called modulo operator, for modular arithmetic.
+
+00:00:23.134 --> 00:00:27.206
+Or, at least in our case, we&#x27;re going to use it to calculate the remainder when
+
+00:00:27.206 --> 00:00:28.804
+dividing one number by another.
+
+00:00:28.804 --> 00:00:30.014
+Well, what do I mean by that?
+
+00:00:30.014 --> 00:00:34.419
+Well, if you take a number like one divided by three, three does not
+
+00:00:34.419 --> 00:00:35.714
+go into one cleanly.
+
+00:00:35.714 --> 00:00:37.564
+So you have a remainder of one.
+
+00:00:37.564 --> 00:00:41.014
+Two divided by three has a remainder of two.
+
+00:00:41.014 --> 00:00:45.424
+Three divided by three has a remainder of zero, because it divides cleanly.
+
+00:00:45.424 --> 00:00:50.296
+Four divided by three has a remainder of one, because you can divide it in once, but
+
+00:00:50.296 --> 00:00:53.254
+then that leaves one, so it has a remainder of one.
+
+00:00:53.254 --> 00:00:57.049
+And then lastly, something like five divided by three has a remainder,
+
+00:00:57.049 --> 00:00:58.024
+of course, of two.
+
+00:00:58.024 --> 00:01:01.161
+So that&#x27;s all we mean by remainder, how much is left over after
+
+00:01:01.161 --> 00:01:02.704
+dividing one number by another.
+
+00:01:02.917 --> 00:01:06.707
+How do I now determine if x is even or odd?
+
+00:01:06.707 --> 00:01:11.674
+Well, it turns out, if I have access to a programmatic operator that tells me the
+
+00:01:11.674 --> 00:01:13.697
+remainder, I think I can do this.
+
+00:01:13.697 --> 00:01:15.157
+In fact, let me just ask the group.
+
+00:01:15.157 --> 00:01:20.110
+And this is just from grade school math, perhaps, what does it mean for a number to
+
+00:01:20.110 --> 00:01:20.707
+be even, ?
+
+00:01:20.707 --> 00:01:27.165
+To be clear, a number like 0, 2, 4, 6, 8, 10, 12, 14, 16, those
+
+00:01:27.165 --> 00:01:29.317
+are all even numbers.
+
+00:01:29.317 --> 00:01:30.607
+But what does that really mean?
+
+00:01:30.607 --> 00:01:32.917
+Elena, if I&#x27;m saying that right?
+
+00:01:32.917 --> 00:01:35.947
+Even numbers that can divide it exactly by two.
+
+00:01:35.947 --> 00:01:40.237
+For example, 2, 4, 6, 8, and 10, and--
+
+00:01:40.237 --> 00:01:41.107
+Perfect.
+
+00:01:41.107 --> 00:01:44.477
+And we could go on all day long, literally, since there&#x27;s an infinite number of
+
+00:01:44.477 --> 00:01:45.287
+those even numbers.
+
+00:01:45.287 --> 00:01:49.025
+But it&#x27;s nice that you formulated it in terms of a question that we
+
+00:01:49.025 --> 00:01:50.197
+can ask very clearly.
+
+00:01:50.197 --> 00:01:53.317
+Is this number cleanly divided by two?
+
+00:01:53.317 --> 00:01:57.417
+That is, can we divide it by two with no remainder, a remainder of zero?
+
+00:01:57.417 --> 00:02:01.667
+Well, that&#x27;s perfect, because if we have this operator, this percent sign, that
+
+00:02:01.667 --> 00:02:06.187
+allows us to answer just that, what is the remainder, we can presumably check is the
+
+00:02:06.187 --> 00:02:07.747
+remainder zero, or is it one?
+
+00:02:07.747 --> 00:02:11.077
+Do we have nothing left over, or do we have one left over?
+
+00:02:11.077 --> 00:02:12.037
+Well, let&#x27;s ask that.
+
+00:02:12.037 --> 00:02:18.836
+If x divided by two has a remainder of zero, as Elena proposes, let&#x27;s go ahead and
+
+00:02:18.836 --> 00:02:22.567
+print out something like quote, unquote even.
+
+00:02:22.567 --> 00:02:27.397
+And just say as much to the user. else, I think we can assume that if a number&#x27;s not
+
+00:02:27.397 --> 00:02:30.617
+even, it&#x27;s going to be odd, if it&#x27;s, indeed, an integer.
+
+00:02:30.617 --> 00:02:33.547
+So I&#x27;m going to go ahead and print out quote, unquote odd instead.

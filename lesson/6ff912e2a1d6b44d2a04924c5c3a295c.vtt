@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.609
+The first is int.
+
+00:00:01.609 --> 00:00:04.589
+The int data type is used for variables that will store integer values.
+
+00:00:04.589 --> 00:00:08.689
+So 1, 2, 3, negative 1, 2, 3, and so on.
+
+00:00:08.689 --> 00:00:12.996
+Integers, which is something you should keep in mind for the quiz, always take up
+
+00:00:12.996 --> 00:00:15.069
+four bytes of memory, which is 32 bits.
+
+00:00:15.069 --> 00:00:17.099
+There are eight bits in a byte.
+
+00:00:17.099 --> 00:00:22.007
+So this means that the range of values that an integer can store is limited by what
+
+00:00:22.007 --> 00:00:24.609
+can fit within 32 bits worth of information.
+
+00:00:24.609 --> 00:00:29.295
+Now as it turns out, it was long ago decided that we would split up that range of 32
+
+00:00:29.295 --> 00:00:33.869
+bits into negative integers and positive integers, each getting half of the range.
+
+00:00:33.869 --> 00:00:38.799
+So the range of values that we represent with an integer range from negative 2 to
+
+00:00:38.799 --> 00:00:43.669
+the 31st power to 2 to the 31st power minus 1, cause you also need a spot for 0.
+
+00:00:43.669 --> 00:00:47.277
+So basically half of the possible values you can fit in an int are negative, and
+
+00:00:47.277 --> 00:00:48.089
+half are positive.
+
+00:00:48.089 --> 00:00:52.749
+And roughly here, this is about negative 2 billion to about positive 2 billion.
+
+00:00:52.749 --> 00:00:55.689
+Give or take a couple hundred million.
+
+00:00:55.689 --> 00:00:57.769
+So that&#x27;s what you can fit in an integer variable.
+
+00:00:58.083 --> 00:01:01.229
+Now we also have something called an unsigned integer.
+
+00:01:01.229 --> 00:01:04.959
+Now unsigned ints are not a separate type of variable.
+
+00:01:04.959 --> 00:01:07.329
+Rather, unsigned is what&#x27;s called a qualifier.
+
+00:01:07.329 --> 00:01:10.729
+It modifies the data type of integer slightly.
+
+00:01:10.729 --> 00:01:15.319
+And in this case, what unsigned means-- and you can also use unsigned other data
+
+00:01:15.319 --> 00:01:17.269
+types, integer&#x27;s not the only one.
+
+00:01:17.269 --> 00:01:22.315
+What it effectively does is doubles the positive range of values that an integer can
+
+00:01:22.315 --> 00:01:26.879
+take on at the expense of no longer allowing you to take on negative values.
+
+00:01:26.879 --> 00:01:32.127
+So if you have numbers that you know will get higher than 2 billion but less than 4
+
+00:01:32.127 --> 00:01:37.059
+billion, for example-- which is 2 to the 32nd power-- you might want to use an
+
+00:01:37.059 --> 00:01:40.789
+unsigned int if you know your value will never be negative.
+
+00:01:40.789 --> 00:01:44.145
+You&#x27;ll occasionally have used for unsigned variables in CS50, which is
+
+00:01:44.145 --> 00:01:45.199
+why I mention it here.
+
+00:01:45.199 --> 00:01:50.757
+But again, the range of values that you can represent with an unsigned integer as to
+
+00:01:50.757 --> 00:01:55.587
+t regular integer, are 0 to 2 to the 32nd power minus 1, or approximately
+
+00:01:55.587 --> 00:01:56.579
+0 to 4 billion.
+
+00:01:56.579 --> 00:02:00.677
+So you&#x27;ve effectively doubled the positive range that you can fit, but you&#x27;ve given
+
+00:02:00.677 --> 00:02:01.813
+up all the negative values.
+
+00:02:01.833 --> 00:02:06.546
+But for now, we&#x27;ll just keep doubling it because this is just getting bigger and
+
+00:02:06.546 --> 00:02:11.559
+bigger, seemingly infinitely large And the C program-- but, oh, my god, apparently
+
+00:02:11.559 --> 00:02:16.572
+the Instagram Reels cut off the meme too short because eventually it goes negative
+
+00:02:16.572 --> 00:02:17.245
+and then 0.
+
+00:02:17.245 --> 00:02:20.275
+What&#x27;s actually going on here?
+
+00:02:20.275 --> 00:02:22.295
+The code is actually correct.
+
+00:02:22.295 --> 00:02:26.105
+But we&#x27;re bumping up against a different kind of problem.
+
+00:02:26.105 --> 00:02:29.165
+Any instinct for what is actually going wrong here?
+
+00:02:29.165 --> 00:02:30.795
+It&#x27;s not doubling forever.
+
+00:02:30.795 --> 00:02:31.405
+Yeah.
+
+00:02:31.405 --> 00:02:33.235
+There&#x27;s not enough bits to store.
+
+00:02:33.235 --> 00:02:36.605
+Yeah, there&#x27;s not enough bits to store bigger and bigger numbers.
+
+00:02:36.605 --> 00:02:40.665
+Recall, with 32 bits, which happens to be how big most ints are, you can count as
+
+00:02:40.665 --> 00:02:44.775
+high as 4 billion if you start at 0 or roughly as high as 2 billion if you want to
+
+00:02:44.775 --> 00:02:48.485
+handle negative numbers as well, negative 2 billion to positive 2 billion.
+
+00:02:48.485 --> 00:02:52.855
+So eventually, once I get to $2 billion, or $1 billion, it goes negative.
+
+00:02:52.855 --> 00:02:54.925
+And then it just goes to 0 altogether.
+
+00:02:54.925 --> 00:02:59.230
+This is because of something called integer overflow, whereby if you only have a
+
+00:02:59.230 --> 00:03:03.104
+finite number of bits and you keep incrementing them, incrementing them,
+
+00:03:03.104 --> 00:03:06.548
+incrementing them, eventually you can&#x27;t just carry the 1 because
+
+00:03:06.548 --> 00:03:07.625
+there&#x27;s no 33rd bit.
+
+00:03:07.625 --> 00:03:11.335
+So all of the other bits wrap around from ones to zeros.
+
+00:03:11.335 --> 00:03:17.061
+And it looks like all 32 of your bits are 0 because the 33rd bit was supposed to be
+
+00:03:17.061 --> 00:03:18.855
+the 1, but it&#x27;s not there.
+
+00:03:18.855 --> 00:03:20.345
+They don&#x27;t have enough memory.
+
+00:03:20.345 --> 00:03:25.322
+So this is a fundamental problem with computers whereby if you count high enough,
+
+00:03:25.322 --> 00:03:30.421
+things will just start to break, at least if you&#x27;re using C or C++ or certain other
+
+00:03:30.421 --> 00:03:32.695
+languages that don&#x27;t anticipate this.

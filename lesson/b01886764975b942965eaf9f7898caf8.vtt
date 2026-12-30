@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.019 --> 00:00:04.099
+Problem solving programming is really about input becoming output.
+
+00:00:04.099 --> 00:00:07.369
+And we&#x27;ll focus today then on a certain type of input becoming output.
+
+00:00:07.369 --> 00:00:11.451
+Someone has to get the source code, that&#x27;s written in a language like C, into the
+
+00:00:11.451 --> 00:00:15.079
+machine code, the zeros and ones that the computer actually understands.
+
+00:00:15.079 --> 00:00:17.349
+So source code today is going to be our input.
+
+00:00:17.349 --> 00:00:19.129
+Machine code is going to be our output.
+
+00:00:19.129 --> 00:00:24.048
+And we&#x27;re going to give you today a special program called a compiler, whose purpose
+
+00:00:24.048 --> 00:00:26.449
+in life is to translate one to the other.
+
+00:00:26.449 --> 00:00:28.909
+And there&#x27;s compilers for different languages in the world.
+
+00:00:28.909 --> 00:00:32.479
+We&#x27;re going to focus on one that supports today&#x27;s language, known as C.
+
+00:00:32.701 --> 00:00:36.541
+C is one of the languages that is incredibly high performing.
+
+00:00:36.621 --> 00:00:40.055
+It&#x27;s so close to the hardware that you have so much control over the memory and
+
+00:00:40.055 --> 00:00:42.621
+operation that you can write really good, really fast code.
+
+00:00:42.661 --> 00:00:45.995
+And that&#x27;s why even all these decades later, it&#x27;s among the most omnipresent
+
+00:00:45.995 --> 00:00:47.531
+programming languages in the world.
+
+00:00:47.741 --> 00:00:52.096
+At the same time, you can really screw things up and so many of today&#x27;s software
+
+00:00:52.096 --> 00:00:55.581
+that are hacked in some way or crashed for some reason is often.
+
+00:00:55.741 --> 00:01:00.104
+Humans have just missed some simple mistake like this that happens to relate to
+
+00:01:00.104 --> 00:01:04.467
+memory, so more modern languages that we&#x27;ll soon see like Python and if in high
+
+00:01:04.467 --> 00:01:09.051
+school you study Java, you don&#x27;t have this much control over the computer&#x27;s memory.
+
+00:01:09.091 --> 00:01:14.036
+There&#x27;s many more defenses put in place to protect you and me from ourselves, so to
+
+00:01:14.036 --> 00:01:19.042
+speak, but you pay the price by some of those languages tend to be uh less uh slower
+
+00:01:19.042 --> 00:01:20.651
+and less performance, yeah.
+
+00:01:21.042 --> 00:01:26.527
+So in CS50, and actually in C in general, we have this idea of a library or some
+
+00:01:26.527 --> 00:01:32.242
+code somebody else has written for us that we could then use in our own program.
+
+00:01:32.242 --> 00:01:36.262
+And it turns out that somebody else wrote this function called printf.
+
+00:01:36.262 --> 00:01:41.344
+And because they wrote it and included it in this library, we can then actually use
+
+00:01:41.344 --> 00:01:45.262
+that function in our own code without worrying how they made it.
+
+00:01:45.262 --> 00:01:47.612
+We just kind of know that it just works.
+
+00:01:47.612 --> 00:01:52.232
+So to get access to functions like printf, I can type this special
+
+00:01:52.232 --> 00:01:53.842
+piece of syntax up top.
+
+00:01:53.842 --> 00:02:00.482
+I can say, #include stdio.h and hit Enter here.
+
+00:02:00.482 --> 00:02:07.840
+So this is allowing me to include this file called stdio.h, a header file that has
+
+00:02:07.840 --> 00:02:10.352
+printf defined inside of it.
+
+00:02:10.352 --> 00:02:14.752
+And now, what&#x27;s the next step I might need to do here?
+
+00:02:14.752 --> 00:02:18.342
+I have Standard I/O included.
+
+00:02:18.342 --> 00:02:23.792
+But how I might start off my program as we usually do in C?
+
+00:02:23.792 --> 00:02:26.172
+So I&#x27;m seeing we need to make a main function.
+
+00:02:26.172 --> 00:02:32.492
+So by convention, in C, when we want to make a new program, we always include that
+
+00:02:32.492 --> 00:02:37.502
+entire program inside this function we call main, int main(void).
+
+00:02:37.750 --> 00:02:41.844
+If you want to create a variable, all you need to do is two things.
+
+00:02:41.844 --> 00:02:43.324
+First, you need to give it a type.
+
+00:02:43.324 --> 00:02:45.404
+The second thing you need to do is give it a name.
+
+00:02:45.404 --> 00:02:48.292
+Once you&#x27;ve done that and slapped a semicolon at the end of that line, you&#x27;ve
+
+00:02:48.292 --> 00:02:49.004
+created a variable.
+
+00:02:49.004 --> 00:02:51.544
+So here&#x27;s two examples.
+
+00:02:51.544 --> 00:02:54.914
+Int number; char letter;.
+
+00:02:54.914 --> 00:02:55.834
+What have I done here?
+
+00:02:55.834 --> 00:02:57.284
+I&#x27;ve created two variables.
+
+00:02:57.284 --> 00:02:59.364
+The first, the variable&#x27;s name is number.
+
+00:02:59.364 --> 00:03:04.004
+And number is capable of holding integer type values, because its type is int.
+
+00:03:04.004 --> 00:03:09.414
+Letter is another variable that can hold characters because its data type is char.
+
+00:03:09.414 --> 00:03:10.944
+Pretty straightforward, right?
+
+00:03:10.944 --> 00:03:14.997
+If you find yourself in a situation where you need to create multiple variables of
+
+00:03:14.997 --> 00:03:17.914
+the same type, you only need to specify the type name once.
+
+00:03:17.914 --> 00:03:20.774
+Then just list as many variables of that type as you need.
+
+00:03:20.774 --> 00:03:26.594
+So I could for example, here in this third line of code, say int height;, new line.
+
+00:03:26.594 --> 00:03:27.464
+Int width;.
+
+00:03:27.464 --> 00:03:28.464
+And that would work too.
+
+00:03:28.464 --> 00:03:31.904
+I&#x27;d still get two variables called height and width, each of which is an integer.
+
+00:03:31.904 --> 00:03:36.144
+But I&#x27;m allowed to, things to C syntax, consolidate it into a single line.
+
+00:03:36.144 --> 00:03:39.404
+Int height, width; It&#x27;s the same thing.
+
+00:03:39.404 --> 00:03:43.792
+I&#x27;ve created two variables, one called height one called width, both of which are
+
+00:03:43.792 --> 00:03:45.650
+capable of holding integer type values.
+
+00:03:45.667 --> 00:03:49.952
+So one of the headaches of C and a lot of languages is you actually have to finish
+
+00:03:49.952 --> 00:03:54.224
+your thought explicitly so the computer knows that that line of code is done.
+
+00:03:54.224 --> 00:03:55.904
+And it&#x27;s not a period, like in English.
+
+00:03:55.904 --> 00:03:57.104
+It&#x27;s, in fact, a semicolon.
+
+00:03:57.104 --> 00:03:58.604
+Now, you don&#x27;t use these everywhere.
+
+00:03:58.604 --> 00:03:59.814
+We&#x27;ll see where you use them.
+
+00:03:59.814 --> 00:04:03.194
+But that, too, is a very common mistake, to overlook something simple.
+
+00:04:03.194 --> 00:04:07.496
+But again, in the coming weeks, even though this might look very cryptic, with
+
+00:04:07.496 --> 00:04:12.129
+muscle memory and practice, you&#x27;ll start to see these things instantly, even if, for
+
+00:04:12.129 --> 00:04:16.652
+a few days, you sort of bang your head against the screen, so to speak, not seeing
+
+00:04:16.652 --> 00:04:18.914
+what the TFs and I much more readily see.

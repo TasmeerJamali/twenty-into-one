@@ -1,0 +1,289 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.226
+Arrays are the simplest of data structures.
+
+00:00:02.266 --> 00:00:06.384
+They just store data back to back to back from left to right contiguously in memory,
+
+00:00:06.384 --> 00:00:10.257
+but they all have to be, as we&#x27;ve seen, the same kinds of values in, in, in, or
+
+00:00:10.257 --> 00:00:11.336
+string, string string.
+
+00:00:11.546 --> 00:00:15.695
+There&#x27;s no mechanism yet for storing an in and a string together, and then another
+
+00:00:15.695 --> 00:00:19.895
+in and another string together, or let alone two strings, 2 strings, 2 strings that
+
+00:00:19.895 --> 00:00:21.666
+are somehow a little bit different.
+
+00:00:21.926 --> 00:00:26.348
+But it would be nice if C gave us an actual data type to store people in a phone
+
+00:00:26.348 --> 00:00:30.992
+book such that we could create an array called people inside of which is going to be
+
+00:00:30.992 --> 00:00:35.636
+a whole bunch of persons, if you will, back to back to back, and I want two of them.
+
+00:00:35.746 --> 00:00:38.526
+So wouldn&#x27;t it be nice if I could literally use this code and see?
+
+00:00:38.676 --> 00:00:41.886
+Well, decades ago when Sem was invented, they didn&#x27;t give us a person data type.
+
+00:00:41.976 --> 00:00:47.096
+All we have is in and float and char and bull and string and so forth.
+
+00:00:48.086 --> 00:00:52.504
+Person was not among the available data types, but we can invent our own data types
+
+00:00:52.504 --> 00:00:53.196
+it turns out.
+
+00:00:53.366 --> 00:00:58.773
+So in see what we can do if we want persons to exist and every person in the world
+
+00:00:58.773 --> 00:01:02.796
+shall have a name and a phone number for now, we can do this.
+
+00:01:03.426 --> 00:01:04.606
+Name string number.
+
+00:01:04.916 --> 00:01:09.465
+Now that&#x27;s a decent start, but it&#x27;s going to be kind of a stupid implementation if I
+
+00:01:09.465 --> 00:01:13.636
+then just do name string name 1, string name 2, string name 3, string name 4.
+
+00:01:13.676 --> 00:01:17.280
+We&#x27;ve already started down that road last week and decided arrays
+
+00:01:17.280 --> 00:01:18.556
+were a better solution.
+
+00:01:18.916 --> 00:01:22.546
+But here&#x27;s an alternative when you want to just store related data together.
+
+00:01:22.796 --> 00:01:28.098
+I can use these two keywords and see type death struct, which albeit terse, just
+
+00:01:28.098 --> 00:01:31.346
+means define a new type that is a data structure.
+
+00:01:31.636 --> 00:01:35.746
+So multiple things together inside the curly braces you literally put the two things
+
+00:01:35.746 --> 00:01:37.116
+you want to relate together.
+
+00:01:37.536 --> 00:01:41.991
+Name string number and then outside the curly braces you specify the name you want
+
+00:01:41.991 --> 00:01:45.306
+to give to this brand new custom type that you have invented.
+
+00:01:45.458 --> 00:01:52.431
+So let&#x27;s consider this new syntax where on this slide, we&#x27;re defining a new data
+
+00:01:52.431 --> 00:01:56.746
+structure, a new data structure called candidate.
+
+00:01:56.746 --> 00:01:59.966
+And the way that we do that is the following.
+
+00:01:59.966 --> 00:02:03.676
+So at first we&#x27;re going to define a type.
+
+00:02:03.676 --> 00:02:08.469
+So the structs or the custom data structures that you&#x27;re creating
+
+00:02:08.469 --> 00:02:10.166
+are certain types in C.
+
+00:02:10.166 --> 00:02:15.206
+And because no one before created this type candidate, it is on us
+
+00:02:15.206 --> 00:02:16.886
+to define it properly.
+
+00:02:16.886 --> 00:02:22.289
+So the first step in our syntax is typedef, then followed by specifying that it&#x27;s
+
+00:02:22.289 --> 00:02:27.226
+going to be a struct, which combines a few pieces of information together.
+
+00:02:27.226 --> 00:02:31.756
+And we&#x27;re going to call this name, we&#x27;re going to call this struct candidate.
+
+00:02:31.756 --> 00:02:38.426
+So again, the first line typedef struct is something that pertains to C syntax.
+
+00:02:38.426 --> 00:02:44.866
+And the last line candidate is just how I&#x27;m choosing to name my new data structure.
+
+00:02:44.866 --> 00:02:47.546
+What is going on inside the curly braces?
+
+00:02:47.546 --> 00:02:54.159
+Those are called attributes or members, and these are your specifications, like the
+
+00:02:54.159 --> 00:02:57.506
+customized element to your data structure.
+
+00:02:57.506 --> 00:03:02.824
+In this case, I chose to use attributes, name, and votes because I wanted to record
+
+00:03:02.824 --> 00:03:07.886
+the name of my candidate and the number of votes they received in the election.
+
+00:03:07.886 --> 00:03:13.436
+Again, as before, it&#x27;s very important to specify the type of that element.
+
+00:03:13.436 --> 00:03:18.046
+So in this case, I&#x27;m choosing string name and int votes.
+
+00:03:18.046 --> 00:03:21.016
+Because votes are numbers, I&#x27;m going to record them as integers.
+
+00:03:21.016 --> 00:03:24.806
+And the name is text or string.
+
+00:03:26.244 --> 00:03:31.786
+So if we want to create an instance of this type, so we&#x27;ve created the type, say
+
+00:03:31.786 --> 00:03:34.904
+like an integer, now it&#x27;s called a candidate.
+
+00:03:35.774 --> 00:03:41.654
+And then we wanna create um one candidate and we&#x27;re gonna call it safe president.
+
+00:03:42.564 --> 00:03:46.944
+If I want to give the president the attributes that I showed here.
+
+00:03:48.264 --> 00:03:52.614
+Notation looks a little bit like this.
+
+00:03:55.064 --> 00:04:01.649
+So just like before we have president, which is the name of the variable, and then
+
+00:04:01.649 --> 00:04:08.314
+we&#x27;re getting the name, so dot name and setting that to Alice in this case and then
+
+00:04:08.314 --> 00:04:13.454
+the same way we&#x27;re doing dot votes and setting that equal to 10.
+
+00:04:13.583 --> 00:04:17.444
+We have our struct candidate, this new data type that we created.
+
+00:04:17.444 --> 00:04:18.824
+Can I put it in the array?
+
+00:04:18.824 --> 00:04:20.104
+And in fact, I can.
+
+00:04:20.104 --> 00:04:24.230
+Recall from last week, I can create arrays of any kind of type
+
+00:04:24.230 --> 00:04:26.294
+that I want, including structs.
+
+00:04:26.294 --> 00:04:31.874
+Candidate is a perfectly legitimate data type that I now created in my code.
+
+00:04:31.874 --> 00:04:39.811
+So I can do something like this where I have an array of three candidates and I sort
+
+00:04:39.811 --> 00:04:47.654
+of have this 2D system going on where I have the name and the vote cell for each of
+
+00:04:47.654 --> 00:04:49.544
+my three candidates.
+
+00:04:49.544 --> 00:04:51.464
+Well, again, how do I access it?
+
+00:04:51.464 --> 00:04:59.344
+I know that I can access each of the attributes in my struct using a dot notation.
+
+00:04:59.344 --> 00:05:02.084
+But what happens when I have an array?
+
+00:05:02.084 --> 00:05:06.644
+Well, recall from last week that we just use the square brackets notation.
+
+00:05:06.644 --> 00:05:13.355
+So in the same way as before, if my array is called candidates, I can use the square
+
+00:05:13.355 --> 00:05:19.746
+bracket notation specifying 0, and in that way get the first element of my list,
+
+00:05:19.746 --> 00:05:21.424
+which is Alice and 2.
+
+00:05:21.424 --> 00:05:26.594
+Again, this will give you the entire struct that you&#x27;re looking for.
+
+00:05:26.594 --> 00:05:32.324
+If I in turn want to get just the name, I use the dot notation.
+
+00:05:32.324 --> 00:05:39.074
+So again, going step by step from the bigger scale to the smaller one.
+
+00:05:39.074 --> 00:05:41.184
+My array is candidates.
+
+00:05:41.184 --> 00:05:43.604
+That is my bigger data structure that I&#x27;m looking at.
+
+00:05:43.604 --> 00:05:49.902
+If I want to grab the first element in my array, I use square bracket 0, which is
+
+00:05:49.902 --> 00:05:53.324
+giving me this specific struct in the array.
+
+00:05:53.324 --> 00:06:02.090
+And then if I want to grab the specific value, I&#x27;m sort of taking another step into
+
+00:06:02.090 --> 00:06:08.167
+it using the dot name syntax to grab Alice&#x27;s name in the array.
+
+00:06:08.167 --> 00:06:09.410
+Yes, what is a struct really is?
+
+00:06:09.410 --> 00:06:12.460
+An array of variables or an array of arrays?
+
+00:06:12.460 --> 00:06:15.580
+It is sort of like a custom data structure that you are creating.
+
+00:06:15.580 --> 00:06:24.702
+So it is not an array, per se, but you can imagine it as these stacked cells that I
+
+00:06:24.702 --> 00:06:27.010
+was showing just now.
+
+00:06:27.010 --> 00:06:32.050
+It is different attributes combined together.
+
+00:06:32.050 --> 00:06:36.067
+And as David mentioned in the lecture, structs are really helpful if you want to tie
+
+00:06:36.067 --> 00:06:37.310
+some information together.
+
+00:06:37.310 --> 00:06:41.927
+If I had a different array names or different array votes and I was trying to piece
+
+00:06:41.927 --> 00:06:45.320
+those two together, I might mismatch some of the information.
+
+00:06:45.320 --> 00:06:50.173
+But by using these structs, we keep different pieces together so that
+
+00:06:50.173 --> 00:06:51.720
+we can use them later.

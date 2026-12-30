@@ -1,0 +1,334 @@
+WEBVTT
+
+00:00:00.520 --> 00:00:05.161
+OK, so as a reminder, in the BFS algorithm, we&#x27;re given a source vertex s, and we
+
+00:00:05.161 --> 00:00:09.271
+want to visit the vertices in order of their distance from the source s.
+
+00:00:09.271 --> 00:00:09.859
+And there
+
+00:00:09.859 --> 00:00:12.780
+are many possible outputs that we might care about.
+
+00:00:12.780 --> 00:00:17.053
+One possible output is, we just want to report the vertices in the order that they
+
+00:00:17.053 --> 00:00:19.710
+were visited by the breadth-first search traversal.
+
+00:00:19.710 --> 00:00:21.960
+So let&#x27;s say we have this graph here.
+
+00:00:21.960 --> 00:00:23.898
+And our source vertex is D.
+
+00:00:23.898 --> 00:00:26.158
+So what&#x27;s one possible order in which
+
+00:00:26.158 --> 00:00:28.160
+we can traverse these vertices?
+
+00:00:37.430 --> 00:00:41.249
+Now, I should specify that we should traverse this graph in
+
+00:00:41.249 --> 00:00:43.190
+a breadth-first search manner.
+
+00:00:43.190 --> 00:00:45.290
+So what&#x27;s the first vertex we&#x27;re going to explore?
+
+00:00:48.190 --> 00:00:49.890
+D.
+
+00:00:49.890 --> 00:00:50.295
+D.
+
+00:00:50.295 --> 00:00:55.560
+So we&#x27;re first going to look at D because that&#x27;s our source vertex.
+
+00:00:55.560 --> 00:01:00.392
+The second vertex, we can actually choose between B, C, and E because all we care
+
+00:01:00.392 --> 00:01:04.269
+about is that we&#x27;re visiting these vertices in the order of their
+
+00:01:04.269 --> 00:01:05.760
+distance from the source.
+
+00:01:05.760 --> 00:01:08.010
+But these three vertices are all of the same distance.
+
+00:01:08.010 --> 00:01:10.882
+So let&#x27;s just pick B, C, and then E.
+
+00:01:10.882 --> 00:01:13.754
+And then finally, I&#x27;m going to visit vertex A,
+
+00:01:13.754 --> 00:01:16.660
+which has a distance of 2 from the source.
+
+00:01:16.660 --> 00:01:18.980
+So this is one possible solution.
+
+00:01:18.980 --> 00:01:25.587
+There are other possible solutions because we could have visited E before we visited
+
+00:01:25.587 --> 00:01:26.530
+B and so on.
+
+00:01:26.530 --> 00:01:31.758
+Another possible output that we might care about is we might want to report the
+
+00:01:31.758 --> 00:01:34.874
+distance from each vertex to the source vertex s.
+
+00:01:34.874 --> 00:01:36.258
+So in this example
+
+00:01:36.258 --> 00:01:37.780
+here are the distances.
+
+00:01:37.780 --> 00:01:42.950
+So D has a distance of 0; B,C, and E all have a distance of 1; and A
+
+00:01:42.958 --> 00:01:47.694
+Breadth first says, I&#x27;ll look at each path of length one.
+
+00:01:47.694 --> 00:01:50.604
+And then, oh yes, I avoid the loop.
+
+00:01:50.604 --> 00:01:57.082
+I look at each path of length two, then paths of length three, until
+
+00:01:57.082 --> 00:01:59.844
+I actually find the solution.
+
+00:01:59.844 --> 00:02:02.874
+Subtle difference, different performance.
+
+00:02:02.874 --> 00:02:07.560
+Depth first, I&#x27;m always following the next available edge until I get
+
+00:02:07.560 --> 00:02:09.054
+stuck and I backtrack.
+
+00:02:09.054 --> 00:02:14.034
+Breadth first, I&#x27;m always exploring the next equal length option.
+
+00:02:14.034 --> 00:02:18.162
+And I just have to keep track in that queue of the things I have left to do as I
+
+00:02:18.162 --> 00:02:19.194
+walk my way through.
+
+00:02:19.917 --> 00:02:22.632
+So let&#x27;s now look at a serial BFS algorithm.
+
+00:02:22.632 --> 00:02:25.672
+And here, I&#x27;m just going to show the pseudocode.
+
+00:02:25.672 --> 00:02:30.382
+So first, we&#x27;re going to initialize the distances to all INFINITY.
+
+00:02:30.382 --> 00:02:33.102
+And we&#x27;re going to initialize the parents to be NIL.
+
+00:02:35.742 --> 00:02:39.862
+And then we&#x27;re going to create queue data structure.
+
+00:02:39.862 --> 00:02:45.164
+We&#x27;re going to set the distance of the root to be 0 because the root has a distance
+
+00:02:45.164 --> 00:02:46.122
+of 0 to itself.
+
+00:02:46.122 --> 00:02:49.022
+And then we&#x27;re going to place the root onto this queue.
+
+00:02:51.762 --> 00:02:54.960
+And then, while the queue is not empty, we&#x27;re going to dequeue the
+
+00:02:54.960 --> 00:02:56.172
+first thing in the queue.
+
+00:02:56.172 --> 00:02:59.912
+We&#x27;re going to look at all the neighbors of the current vertex that we dequeued.
+
+00:02:59.912 --> 00:03:04.452
+And for each neighbor, we&#x27;re going to check if its distance is INFINITY.
+
+00:03:04.452 --> 00:03:07.662
+If the distance is INFINITY, that means we haven&#x27;t explored that neighbor yet.
+
+00:03:07.662 --> 00:03:09.552
+So we&#x27;re going to go ahead and explore it.
+
+00:03:09.552 --> 00:03:13.597
+And we do so by setting its distance value to be the current
+
+00:03:13.597 --> 00:03:15.282
+vertex&#x27;s distance plus 1.
+
+00:03:15.282 --> 00:03:18.462
+We&#x27;re going to set the parent of that neighbor to be the current vertex.
+
+00:03:18.462 --> 00:03:22.872
+And then we&#x27;ll place the neighbor onto the queue.
+
+00:03:22.872 --> 00:03:24.912
+So it&#x27;s some pretty simple algorithm.
+
+00:03:24.912 --> 00:03:30.267
+And we&#x27;re just going to keep iterating in this while loop until there are no more
+
+00:03:30.267 --> 00:03:31.167
+vertices left in the queue.
+
+00:03:31.499 --> 00:03:36.629
+Now suppose you want to get to someone in Facebook and you don&#x27;t know them directly.
+
+00:03:36.629 --> 00:03:38.959
+They&#x27;re not your friends.
+
+00:03:38.959 --> 00:03:43.009
+Presumably, you want to get to them through the minimum amount of effort.
+
+00:03:43.009 --> 00:03:46.379
+So you want to see do you have a friend that knows them?
+
+00:03:46.379 --> 00:03:48.899
+If not, do you have a friend that knows a friend that knows them?
+
+00:03:48.899 --> 00:03:51.649
+Do you have a friend that knows a friend that knows a friend that knows them?
+
+00:03:51.649 --> 00:03:52.549
+So and so forth.
+
+00:03:52.549 --> 00:03:54.729
+So BFS will give you that minimum path.
+
+00:03:57.479 --> 00:03:59.909
+OK. do the graphs make sense?
+
+00:03:59.909 --> 00:04:04.255
+So by the way, the BFS on Facebook is just the beginning of a ton of cool things you
+
+00:04:04.255 --> 00:04:05.599
+can with graph algorithms.
+
+00:04:05.625 --> 00:04:07.106
+What is the running time of this algorithm?
+
+00:04:07.106 --> 00:04:09.285
+I claim it&#x27;s order V plus E.
+
+00:04:09.285 --> 00:04:12.399
+But it looked a little wasteful because it was checking
+
+00:04:12.399 --> 00:04:14.416
+vertices over and over and over.
+
+00:04:14.416 --> 00:04:21.214
+But if you think about it carefully, you&#x27;re only looking-- what&#x27;s the right way to
+
+00:04:21.214 --> 00:04:24.696
+say this-- you only check every edge once.
+
+00:04:24.696 --> 00:04:29.936
+Or in undirected graphs, you check them twice, once from each side.
+
+00:04:29.936 --> 00:04:33.406
+A vertex enters the frontier only once.
+
+00:04:33.406 --> 00:04:36.726
+Because once it&#x27;s in the frontier, it gets a level set.
+
+00:04:36.726 --> 00:04:40.566
+And once it has a level set, it&#x27;ll never go in again.
+
+00:04:40.566 --> 00:04:43.566
+It&#x27;ll never get added to next.
+
+00:04:43.566 --> 00:04:47.493
+So s gets added once then we check all the neighbors of s. a gets added once, then
+
+00:04:47.493 --> 00:04:49.026
+we check all the neighbors of a.
+
+00:04:49.026 --> 00:04:50.636
+Each of these guys gets added once.
+
+00:04:50.636 --> 00:04:52.066
+We check all the neighbors.
+
+00:04:52.066 --> 00:04:58.604
+So the total running time is going to be the sum over all vertices of the size of
+
+00:04:58.604 --> 00:05:00.515
+the adjacency list of v.
+
+00:05:00.515 --> 00:05:04.336
+So this is the number of neighbors that v has.
+
+00:05:04.336 --> 00:05:06.696
+And this is going to be?
+
+00:05:06.696 --> 00:05:07.196
+Answer?
+
+00:05:11.456 --> 00:05:13.116
+Two times the number of edges.
+
+00:05:13.116 --> 00:05:13.786
+Sorry
+
+00:05:13.786 --> 00:05:15.326
+Double the number of edges.
+
+00:05:15.326 --> 00:05:18.046
+Twice the number of edges for undirected graphs.
+
+00:05:18.046 --> 00:05:20.446
+It&#x27;s going to be the number of edges for directed graphs.
+
+00:05:20.446 --> 00:05:21.886
+This is the Handshaking Lemma.
+
+00:05:21.886 --> 00:05:26.446
+If you don&#x27;t remember the Handshaking Lemma, you should read the textbook.
+
+00:05:26.446 --> 00:05:28.236
+Six o four two stuff.
+
+00:05:32.416 --> 00:05:35.896
+Basically you visit every edge twice.
+
+00:05:35.896 --> 00:05:39.986
+For directed graphs, you visit every edge once.
+
+00:05:39.986 --> 00:05:41.392
+But it&#x27;s order E.
+
+00:05:41.392 --> 00:05:44.906
+We also spend order V because we touch every vertex.
+
+00:05:44.906 --> 00:05:47.552
+So the total running time is order V plus E.
+
+00:05:47.552 --> 00:05:49.933
+In fact, the way this is going, you can
+
+00:05:49.933 --> 00:05:52.525
+be a little tighter and say it&#x27;s order E.
+
+00:05:52.525 --> 00:05:54.541
+I just want to mention in reality--
+
+00:05:54.541 --> 00:05:59.389
+Sometimes you don&#x27;t care about just what you can reach from s, you really want to
+
+00:05:59.389 --> 00:06:00.526
+visit every vertex.

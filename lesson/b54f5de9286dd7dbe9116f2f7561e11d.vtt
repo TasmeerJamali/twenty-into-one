@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.021
+But there are some times where we would like to really simulate like a user clicking
+
+00:00:04.021 --> 00:00:08.266
+on buttons and trying things on a page and making sure that page behaves we would
+
+00:00:08.266 --> 00:00:12.668
+like it-- how we would like it to as well even if we&#x27;re not using Django, or even if
+
+00:00:12.668 --> 00:00:14.659
+we&#x27;re just dealing with the front end.
+
+00:00:14.659 --> 00:00:19.486
+So let&#x27;s create a sample JavaScript web page that we might like to test now by using
+
+00:00:19.486 --> 00:00:23.969
+these sorts of ideas-- the ability to automate the process of testing various,
+
+00:00:23.969 --> 00:00:28.739
+different parts of our application to verify that they do, in fact, work correctly.
+
+00:00:29.000 --> 00:00:31.158
+One of the most popular is Selenium.
+
+00:00:31.158 --> 00:00:36.054
+And what this is going to allow me to do is I can define a test file that using
+
+00:00:36.054 --> 00:00:41.198
+unittest or a similar library can effectively simulate a web browser-- can simulate
+
+00:00:41.198 --> 00:00:46.342
+a web browser and simulate a user interacting with that web browser using something
+
+00:00:46.342 --> 00:00:51.548
+that we call a WebDriver that&#x27;s going to allow me to, using code, control what it is
+
+00:00:51.548 --> 00:00:55.019
+that the browser is doing and how it is that the user is
+
+00:00:55.019 --> 00:00:56.878
+interacting with this program.
+
+00:00:56.917 --> 00:01:00.965
+So in order to do that, first thing I need to do is actually get the Plus button.
+
+00:01:00.965 --> 00:01:05.915
+And to do that, I could say something like driver.find_element_by_id.
+
+00:01:09.035 --> 00:01:12.125
+There are a number of ways that I could try and find an HTML element.
+
+00:01:12.125 --> 00:01:15.215
+But I would like to find an HTML element by its ID.
+
+00:01:15.215 --> 00:01:19.801
+And I know that the Plus button-- the Increase button-- has an ID
+
+00:01:19.801 --> 00:01:21.565
+of increase, for example.
+
+00:01:21.565 --> 00:01:28.965
+And so if I find element by ID, let me find the element whose ID is increase.
+
+00:01:28.965 --> 00:01:29.585
+And, all right.
+
+00:01:29.585 --> 00:01:37.025
+It seems here, that I&#x27;ve gotten some web element object back from my web driver.
+
+00:01:37.025 --> 00:01:41.595
+And I&#x27;ll go ahead and save that inside of a variable called increase.
+
+00:01:41.595 --> 00:01:45.965
+So what I now have is a variable called increase that represents the Increase button
+
+00:01:45.965 --> 00:01:48.255
+that my WebDriver has found on the web page.
+
+00:01:48.255 --> 00:01:52.652
+It&#x27;s effectively the same thing as you, the human, going through the page looking
+
+00:01:52.652 --> 00:01:53.955
+for the Increase button.
+
+00:01:53.955 --> 00:01:57.301
+The WebDriver is doing the same thing, except instead of looking for the button
+
+00:01:57.301 --> 00:02:00.225
+based on what it looks like, it looks for the button based on its ID.
+
+00:02:00.225 --> 00:02:04.895
+And so this, again, another reason why it&#x27;s helpful to give your HTML elements IDs.
+
+00:02:05.250 --> 00:02:07.736
+So increase.click, I press Return.
+
+00:02:07.736 --> 00:02:11.976
+And what you&#x27;ll notice happens is that the number increases-- increases from 0 to 1.
+
+00:02:11.976 --> 00:02:16.544
+It&#x27;s as if I, the user, had actually clicked on the Plus button, except all I did
+
+00:02:16.544 --> 00:02:21.112
+was say increase.click to say, go ahead and press the Increase button and let the
+
+00:02:21.112 --> 00:02:23.876
+browser do what it would normally do in response.
+
+00:02:23.876 --> 00:02:28.528
+And what it would do in response is get that JavaScript event handler, that onclick
+
+00:02:28.528 --> 00:02:32.955
+handler, and run that callback function that increases the value of counter and
+
+00:02:32.955 --> 00:02:33.796
+updates the h1.
+
+00:02:33.796 --> 00:02:40.056
+So I can say increase.click to simulate increasing the value of that variable.
+
+00:02:40.056 --> 00:02:45.186
+But this is just a function call, which means I can include it in any other Python
+
+00:02:45.186 --> 00:02:50.002
+constructs that I want, that if I want to repeat something like 25 times, for
+
+00:02:50.002 --> 00:02:55.070
+example, and press the button 25 times, I can say for i in range 25, go ahead and
+
+00:02:55.070 --> 00:02:56.696
+click the Increase button.
+
+00:02:56.696 --> 00:03:00.476
+And now, very quickly, 25 times, it&#x27;s going to click the Increase button.
+
+00:03:00.476 --> 00:03:03.306
+And I&#x27;m going to see the result of all of that interaction.
+
+00:03:03.306 --> 00:03:08.346
+So I can simulate user interaction just by using the Python interpreter.
+
+00:03:08.346 --> 00:03:11.757
+Likewise, if instead of increasing, I wanted to decrease, well, then, I&#x27;m going to
+
+00:03:11.757 --> 00:03:12.506
+do the same thing.
+
+00:03:12.506 --> 00:03:17.436
+I&#x27;m going to say decrease equals driver.find_element_by_id.
+
+00:03:17.436 --> 00:03:21.356
+Let me get the decrease element, the element whose ID is decrease.
+
+00:03:21.356 --> 00:03:24.666
+And now say, decrease.click.
+
+00:03:24.666 --> 00:03:27.426
+And that will simulate me pressing the Decrease button.
+
+00:03:27.426 --> 00:03:28.476
+Press it again.
+
+00:03:28.476 --> 00:03:32.296
+And the more I press it, every time, it&#x27;s just going to decrease by 1.
+
+00:03:32.296 --> 00:03:35.465
+And if I want to decrease it all the way back to 0, well, then, I&#x27;ll just
+
+00:03:35.465 --> 00:03:36.116
+do it 20 times.
+
+00:03:36.116 --> 00:03:39.986
+For i in range 20, go ahead and decrease.click.
+
+00:03:39.986 --> 00:03:43.503
+And that&#x27;s going to go ahead and reduce the count all the way back to 0 by
+
+00:03:43.503 --> 00:03:45.736
+simulating the user pressing a button 20 times.
+
+00:03:45.736 --> 00:03:48.196
+And what you&#x27;ll notice is that it happened remarkably fast.
+
+00:03:48.196 --> 00:03:53.669
+Like I can simulate 100 presses of the Increase button by saying for i
+
+00:03:53.669 --> 00:03:55.936
+in range 100, increase.click.
+
+00:03:55.936 --> 00:04:00.905
+And very quickly, you&#x27;ll see that number 100 times go ahead and go up to 100 faster
+
+00:04:00.905 --> 00:04:05.336
+than a human could ever have clicked that Plus button over and over again.

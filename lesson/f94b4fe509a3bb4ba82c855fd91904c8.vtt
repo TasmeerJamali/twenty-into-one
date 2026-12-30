@@ -1,0 +1,277 @@
+WEBVTT
+
+00:00:00.624 --> 00:00:05.712
+Now whenever you have a probabilistic model involving a random variable and you have
+
+00:00:05.712 --> 00:00:09.891
+a PMF for that random variable, you can talk about the expected value
+
+00:00:09.891 --> 00:00:11.344
+of that random variable.
+
+00:00:11.344 --> 00:00:15.694
+We defined expected values just a few minutes ago.
+
+00:00:15.694 --> 00:00:21.034
+Here, we&#x27;re dealing with a conditional model and conditional probabilities.
+
+00:00:21.034 --> 00:00:26.552
+And so we can also talk about the expected value of the random variable X in this
+
+00:00:26.552 --> 00:00:31.184
+new universe, in this new conditional model that we&#x27;re dealing with.
+
+00:00:31.184 --> 00:00:36.134
+And this leads us to the definition of the notion of a conditional expectation.
+
+00:00:36.134 --> 00:00:44.389
+The conditional expectation is nothing but an ordinary expectation, except that you
+
+00:00:44.389 --> 00:00:47.074
+don&#x27;t use the original PMF.
+
+00:00:47.074 --> 00:00:48.954
+You use the conditional PMF.
+
+00:00:48.954 --> 00:00:50.974
+You use the conditional probabilities.
+
+00:00:50.974 --> 00:00:57.619
+It&#x27;s just an ordinary expectation, but applied to the new model that we have to the
+
+00:00:57.619 --> 00:01:03.624
+conditional universe where we are told that the certain event has occurred.
+
+00:01:03.624 --> 00:01:08.758
+So we can now calculate the condition expectation, which, in this particular
+
+00:01:08.758 --> 00:01:10.244
+example, would be 1/3.
+
+00:01:10.244 --> 00:01:17.558
+That&#x27;s the probability of a 2, plus 1/3 which is the probability of a 3 plus 1/3,
+
+00:01:17.558 --> 00:01:19.634
+the probability of a 4.
+
+00:01:19.634 --> 00:01:24.473
+And then you can use your calculator to find the answer, or you can
+
+00:01:24.473 --> 00:01:26.134
+just argue by symmetry.
+
+00:01:26.134 --> 00:01:33.561
+The expected value has to be the center of gravity of the PMF we&#x27;re working with,
+
+00:01:33.561 --> 00:01:35.394
+which is equal to 3.
+
+00:01:35.394 --> 00:01:41.584
+So conditional expectations are no different from ordinary expectations.
+
+00:01:41.584 --> 00:01:46.569
+They&#x27;re just ordinary expectations applied to a new type of situation or
+
+00:01:46.569 --> 00:01:47.954
+a new type of model.
+
+00:01:48.000 --> 00:01:53.398
+Suppose we are in the discrete the world. xy, or discrete random variables.
+
+00:01:53.398 --> 00:01:59.048
+We defined the conditional expectation of x given that I told you the value of the
+
+00:01:59.048 --> 00:02:00.288
+random variable y.
+
+00:02:00.288 --> 00:02:06.388
+And the way we define it is the same way as an ordinary expectation, except that
+
+00:02:06.388 --> 00:02:08.828
+we&#x27;re using the conditional PMF.
+
+00:02:08.828 --> 00:02:13.905
+So we&#x27;re using the probabilities that apply to the new universe where we are told
+
+00:02:13.905 --> 00:02:16.098
+the value of the random variable y.
+
+00:02:16.098 --> 00:02:19.858
+So this is still a familiar concept so far.
+
+00:02:19.858 --> 00:02:25.781
+If we&#x27;re dealing with the continuous random variable x the formula is the same,
+
+00:02:25.781 --> 00:02:31.000
+except that here we have an integral, and we have to use the conditional density
+
+00:02:31.002 --> 00:02:38.209
+How about calculating something like a conditional expectation of Y given
+
+00:02:38.209 --> 00:02:39.492
+a value of x?
+
+00:02:39.492 --> 00:02:39.882
+OK.
+
+00:02:39.882 --> 00:02:42.982
+That&#x27;s a concept we have not defined so far.
+
+00:02:42.982 --> 00:02:45.312
+But how should we define it?
+
+00:02:45.312 --> 00:02:46.532
+Means the reasonable thing.
+
+00:02:46.532 --> 00:02:51.881
+We&#x27;ll define it the same way as ordinary expectations except that since we&#x27;re given
+
+00:02:51.881 --> 00:02:56.908
+some conditioning information, we should use the probability distribution that
+
+00:02:56.908 --> 00:02:59.292
+applies to that particular situation.
+
+00:02:59.292 --> 00:03:04.510
+So in a situation where we are told the value of x, the distribution that applies is
+
+00:03:04.510 --> 00:03:06.622
+the conditional distribution of Y.
+
+00:03:06.622 --> 00:03:11.922
+So it&#x27;s going to be the conditional density of Y given the value of x.
+
+00:03:11.922 --> 00:03:14.572
+Now, we know what this is.
+
+00:03:14.572 --> 00:03:18.312
+It&#x27;s given by 1/x.
+
+00:03:18.312 --> 00:03:26.612
+So we need to integrate y times 1/x dy.
+
+00:03:26.612 --> 00:03:29.372
+And what should we integrate over?
+
+00:03:29.372 --> 00:03:34.382
+Well, given the value of x, y can only range from 0 to x.
+
+00:03:34.382 --> 00:03:36.602
+So this is what we get.
+
+00:03:36.602 --> 00:03:42.142
+And you do your integral, and you get that this is x/2.
+
+00:03:42.142 --> 00:03:43.512
+Is it a surprise?
+
+00:03:43.512 --> 00:03:44.902
+It shouldn&#x27;t be.
+
+00:03:44.902 --> 00:03:52.304
+This is just the expected value of Y in a universe where X has been realized and Y
+
+00:03:52.304 --> 00:03:55.012
+is given by this distribution.
+
+00:03:55.012 --> 00:03:57.842
+Y is uniform between 0 and x.
+
+00:03:57.842 --> 00:04:02.552
+The expected value of Y should be the midpoint of this interval, which is x/2.
+
+00:04:03.818 --> 00:04:09.548
+OK, so what&#x27;s the conditional expectation of x if I tell you the value of y?
+
+00:04:09.548 --> 00:04:14.718
+I tell you that capital Y happens to take a specific numerical value.
+
+00:04:14.718 --> 00:04:19.326
+So this capital Y is now a specific numerical value, x is chosen
+
+00:04:19.326 --> 00:04:21.198
+uniformly over this range.
+
+00:04:21.198 --> 00:04:26.728
+So the expected value of x is going to be half of this range between 0 and y.
+
+00:04:26.728 --> 00:04:32.768
+So the conditional expectation is little y over 2.
+
+00:04:32.768 --> 00:04:38.088
+The important thing to realize here is that this quantity is a number.
+
+00:04:38.088 --> 00:04:45.088
+I told you that the random variable took a certain numerical value, let&#x27;s say 3.5.
+
+00:04:45.088 --> 00:04:53.166
+And then you tell me given that the random variable took the numerical value 3.5 the
+
+00:04:53.166 --> 00:04:55.858
+expected value of x is 1.75.
+
+00:04:55.858 --> 00:04:59.125
+So this is an equality between numbers.
+
+00:04:59.605 --> 00:05:06.423
+On the other hand, before you do the experiment you don&#x27;t know what y is going to
+
+00:05:06.423 --> 00:05:07.685
+turn out to be.
+
+00:05:07.685 --> 00:05:13.116
+So this little y is the numerical value that has been observed when you start doing
+
+00:05:13.116 --> 00:05:16.715
+the experiments and you observe the value of capital Y.
+
+00:05:16.715 --> 00:05:23.295
+So in some sense this quantity is not known ahead of time, it is random itself.
+
+00:05:23.295 --> 00:05:29.195
+So maybe we can start thinking of it as a random variable.
+
+00:05:29.195 --> 00:05:35.184
+So to put it differently, before we do the experiment I ask you what&#x27;s the expected
+
+00:05:35.184 --> 00:05:36.555
+value of x given y?
+
+00:05:36.555 --> 00:05:42.393
+You&#x27;re going to answer me well I don&#x27;t know, it depends on what y is going to turn
+
+00:05:42.393 --> 00:05:43.105
+out to be.
+
+00:05:43.105 --> 00:05:49.522
+So the expected value of x given y itself can be viewed as a random variable,
+
+00:05:49.522 --> 00:05:53.855
+because it depends on the random variable capital Y.
+
+00:05:53.855 --> 00:05:58.175
+So hidden here there&#x27;s some kind of statement about random
+
+00:05:58.175 --> 00:06:00.335
+variables instead of numbers.
+
+00:06:00.335 --> 00:06:05.185
+And that statement about random variables, we write it this way.
+
+00:06:05.185 --> 00:06:11.380
+By thinking of the expected value, the conditional expectation, as a random variable
+
+00:06:11.380 --> 00:06:12.855
+instead of a number.
+
+00:06:12.855 --> 00:06:17.661
+It&#x27;s a random variable when we do not specify a specific number, but we think of it
+
+00:06:17.661 --> 00:06:18.935
+as an abstract object.
+
+00:06:18.935 --> 00:06:28.092
+The expected value of x given the random variable y is the random variable y over 2
+
+00:06:28.092 --> 00:06:31.665
+no matter what capital Y turns out to be.

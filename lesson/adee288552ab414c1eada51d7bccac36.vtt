@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.997
+oh, first thing, I should say, and this is a good illustration of a table.
+
+00:00:04.997 --> 00:00:07.207
+And we&#x27;ll start to see this a lot more in the future.
+
+00:00:07.207 --> 00:00:12.239
+We didn&#x27;t really use tables much in this lecture, but the table is Lua&#x27;s like sort
+
+00:00:12.239 --> 00:00:14.387
+of be all, end all, data structure.
+
+00:00:14.387 --> 00:00:17.807
+It&#x27;s the dictionary-- Python dictionary, JavaScript object.
+
+00:00:17.807 --> 00:00:21.458
+It&#x27;s an array, it&#x27;s everything that you need for anything beyond
+
+00:00:21.458 --> 00:00:22.827
+simple variables in Lua.
+
+00:00:22.827 --> 00:00:26.357
+It&#x27;s what everything, even like classes in other libraries are made out of.
+
+00:00:26.357 --> 00:00:31.380
+In this case, we&#x27;re just initializing a table here called sounds, and we&#x27;re passing
+
+00:00:31.380 --> 00:00:36.404
+in three keys so it takes-- it can take in key value pairs, or you can just give it
+
+00:00:36.404 --> 00:00:39.490
+a list of values and it will create indices for them implicitly.
+
+00:00:39.727 --> 00:00:45.520
+And if we want to refer to these later on, all we need to do is sounds-- we can
+
+00:00:45.520 --> 00:00:50.067
+either reference sounds.paddlehit, like that, if we wanted to.
+
+00:00:50.067 --> 00:00:55.662
+Because by default, Lua just gives you a dot keyword, sort of the way JavaScript
+
+00:00:55.662 --> 00:01:01.536
+does its objects, with the same name as the key that you passed in, or you can do it
+
+00:01:01.536 --> 00:01:07.270
+the Pythonic way, which is, without the dot, sorry-- with just square brackets and
+
+00:01:07.270 --> 00:01:10.627
+now have the same of-- those two are equivalent.
+
+00:01:10.627 --> 00:01:15.932
+It won&#x27;t work, though, if you decided to put a space in your key, it will, I
+
+00:01:15.932 --> 00:01:21.167
+believe, it will-- just won&#x27;t work at all, but it may inject an underscore.
+
+00:01:21.167 --> 00:01:23.437
+I&#x27;ll have to test it out and find out.
+
+00:01:23.437 --> 00:01:29.104
+But, generally, it&#x27;s not best practice to use dot when you already have the keys
+
+00:01:29.104 --> 00:01:31.017
+lined up like this, anyway.
+
+00:01:31.017 --> 00:01:36.321
+And what you can do with strings that you can&#x27;t do with dot using the dot notation,
+
+00:01:36.321 --> 00:01:41.369
+is dynamically generate a lookup of your table with you-- which you can do with
+
+00:01:41.369 --> 00:01:46.481
+strings, which you-- yeah, because you can&#x27;t in a four loop do four something in
+
+00:01:46.481 --> 00:01:50.187
+table, and then table dot something, that just won&#x27;t work.
+
+00:01:50.187 --> 00:01:57.288
+But you can do for everything in your table and then look up the key as that value,
+
+00:01:57.288 --> 00:01:59.708
+that iterated value in your table.
+
+00:02:01.508 --> 00:02:07.023
+This is an interesting illustration of what happens when you edit a table while
+
+00:02:07.023 --> 00:02:12.048
+you&#x27;re iterating over a table, and I&#x27;ll show you this in detail shortly.
+
+00:02:12.048 --> 00:02:15.888
+But basically, on line 30, we&#x27;re setting a flag called remove to false.
+
+00:02:15.888 --> 00:02:19.438
+And what this is going to do is before we were just destroying the objects.
+
+00:02:19.438 --> 00:02:22.188
+Whenever it got past the edge of the screen, we just destroyed it.
+
+00:02:22.188 --> 00:02:28.841
+But if we&#x27;re iterating over a table of values, let&#x27;s say a table of pipe pairs, when
+
+00:02:28.841 --> 00:02:35.334
+you do a removal in most programming language-- in Lua, when you do a removal of a
+
+00:02:35.334 --> 00:02:41.908
+table value, and it&#x27;s not indexed, or it&#x27;s non-keyed, which means that it&#x27;s indexed
+
+00:02:41.908 --> 00:02:46.738
+by numerical indices, this will shift every other value down.
+
+00:02:46.738 --> 00:02:51.766
+And so when you&#x27;re iterating it, and you shift everything down, the value you are
+
+00:02:51.766 --> 00:02:56.732
+currently manipulating, let&#x27;s say it&#x27;s equal to 1, if you remove that value, you
+
+00:02:56.732 --> 00:02:59.028
+shift everything beyond it down by 1.
+
+00:02:59.028 --> 00:03:03.797
+But then you&#x27;re going to increment up to 2, and you&#x27;re skipping over what was
+
+00:03:03.797 --> 00:03:05.778
+previously just 2, and is now 1.
+
+00:03:05.778 --> 00:03:11.337
+So you&#x27;re effectively skipping over one of your entries, and it has buggy behavior
+
+00:03:11.337 --> 00:03:12.828
+in a lot of scenarios.
+
+00:03:12.828 --> 00:03:18.467
+In this case, it causes the graphics to glitch a little bit because it doesn&#x27;t apply
+
+00:03:18.467 --> 00:03:24.105
+a pixel shift on one frame, and so whenever a pipe gets removed-- and I can actually
+
+00:03:24.105 --> 00:03:29.676
+show this visually, the first pipe left after that pipe gets removed ends up moving
+
+00:03:29.676 --> 00:03:35.113
+a little bit to the right, and so you get weird pipes shifting to the left of the
+
+00:03:35.113 --> 00:03:36.388
+bird on each frame.
+
+00:03:36.388 --> 00:03:41.211
+So whenever you edit a table in place, make sure not to delete while you&#x27;re
+
+00:03:41.211 --> 00:03:42.368
+iterating over it.
+
+00:03:42.368 --> 00:03:44.250
+It&#x27;s going to cause buggy behavior.

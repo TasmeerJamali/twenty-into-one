@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.861
+Linear search is an algorithm we can use to find an element in an array.
+
+00:00:03.861 --> 00:00:09.051
+An algorithm recall is a step-by-step set of instructions for completing a task.
+
+00:00:09.051 --> 00:00:11.501
+The linear search algorithm works as follows.
+
+00:00:11.501 --> 00:00:16.221
+Iterate across the array from left to right, looking for a specified element.
+
+00:00:16.221 --> 00:00:20.936
+In pseudocode, which is a more distilled version of this sentence, if the first
+
+00:00:20.936 --> 00:00:23.861
+element is what you&#x27;re looking for, you can stop.
+
+00:00:23.861 --> 00:00:29.039
+Otherwise, move to the next element and keep going over and over until you find the
+
+00:00:29.039 --> 00:00:30.030
+element, or you don&#x27;t.
+
+00:00:30.131 --> 00:00:34.931
+So we can use the linear search algorithm, for example, to find the target value
+
+00:00:34.931 --> 00:00:36.071
+nine in this array.
+
+00:00:36.071 --> 00:00:37.611
+Well we start at the beginning.
+
+00:00:37.611 --> 00:00:39.711
+If it&#x27;s what we&#x27;re looking for, we can stop.
+
+00:00:39.711 --> 00:00:41.631
+It&#x27;s not, we&#x27;re not looking for 11.
+
+00:00:41.631 --> 00:00:43.961
+So otherwise, move to the next element.
+
+00:00:43.961 --> 00:00:45.251
+So we look at 23.
+
+00:00:45.251 --> 00:00:46.471
+Is 23 what we&#x27;re looking for?
+
+00:00:46.471 --> 00:00:50.596
+Well no, so we move on to the next element, and the next element, and we keep going
+
+00:00:50.596 --> 00:00:54.771
+through this process over and over and over, until we land on a situation like this.
+
+00:00:54.771 --> 00:00:58.454
+Nine is what we&#x27;re looking for, and this element of the array is,
+
+00:00:58.454 --> 00:00:59.531
+it&#x27;s value is nine.
+
+00:00:59.531 --> 00:01:01.861
+And so we found what we&#x27;re looking for, and we can stop.
+
+00:01:01.861 --> 00:01:05.083
+The linear search has completed, successfully.
+
+00:01:05.083 --> 00:01:08.437
+But what about if we&#x27;re looking for an element that&#x27;s not in our array.
+
+00:01:08.437 --> 00:01:10.107
+Does linear search still work?
+
+00:01:10.107 --> 00:01:10.607
+Well sure.
+
+00:01:10.607 --> 00:01:13.017
+So we repeat this process starting at the first element.
+
+00:01:13.017 --> 00:01:14.847
+If it&#x27;s what we&#x27;re looking for, we can stop.
+
+00:01:14.847 --> 00:01:15.867
+It&#x27;s not.
+
+00:01:15.867 --> 00:01:18.087
+Otherwise, we move to the next element.
+
+00:01:18.087 --> 00:01:23.384
+But we can keep repeating this process, examining each element in turn, hoping that
+
+00:01:23.384 --> 00:01:24.787
+we find the number 50.
+
+00:01:24.787 --> 00:01:29.257
+But we won&#x27;t know if we&#x27;ve found the number 50 or if we didn&#x27;t, until we&#x27;ve stepped
+
+00:01:29.257 --> 00:01:31.357
+over every single element of the array.
+
+00:01:31.357 --> 00:01:35.190
+Only once we&#x27;ve done that and come up short, can we conclude that 50 is
+
+00:01:35.190 --> 00:01:36.107
+not in the array.
+
+00:01:36.107 --> 00:01:39.477
+And so the linear search algorithm, well it failed, per se.
+
+00:01:39.477 --> 00:01:42.997
+But not in the sense that it was unsuccessful in doing what we asked it to do.
+
+00:01:42.997 --> 00:01:47.137
+It was unsuccessful in as much as it didn&#x27;t find 50, but 50 wasn&#x27;t in the array.
+
+00:01:47.137 --> 00:01:52.354
+But we have exhaustively searched through every single element and so, while we
+
+00:01:52.354 --> 00:01:57.175
+didn&#x27;t find anything, linear search still succeeds even if the element is
+
+00:01:57.175 --> 00:01:58.297
+not in the array.
+
+00:01:58.333 --> 00:02:00.610
+So what&#x27;s the worst case scenario with linear search?
+
+00:02:00.610 --> 00:02:05.398
+Well we have to look through every single element, either because the target element
+
+00:02:05.398 --> 00:02:10.128
+is the last element of the array, or the element we&#x27;re looking for doesn&#x27;t actually
+
+00:02:10.128 --> 00:02:11.610
+exist in the array at all.
+
+00:02:11.610 --> 00:02:12.860
+What&#x27;s the best case scenario?
+
+00:02:12.860 --> 00:02:15.530
+Well we might find the element immediately.
+
+00:02:15.530 --> 00:02:19.432
+And how many elements do we then have to look at in the best case, if we&#x27;re looking
+
+00:02:19.432 --> 00:02:21.500
+for it and we find it at the very beginning?
+
+00:02:21.500 --> 00:02:22.950
+We can stop immediately.
+
+00:02:22.950 --> 00:02:26.080
+What does this say about the complexity of linear search?
+
+00:02:26.080 --> 00:02:28.750
+Well in the worst case, we have to look at every single element.
+
+00:02:28.750 --> 00:02:32.030
+And so it runs in O of n, in the worst case.
+
+00:02:32.030 --> 00:02:34.640
+In the best case, we&#x27;re gonna find the element immediately.
+
+00:02:34.640 --> 00:02:37.233
+And so runs in omega of 1.

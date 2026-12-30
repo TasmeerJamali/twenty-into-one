@@ -1,0 +1,223 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.271
+So Django is a web framework.
+
+00:00:01.271 --> 00:00:05.568
+It&#x27;s a set of tools that is already built for us that&#x27;s just going to make it easy
+
+00:00:05.568 --> 00:00:09.551
+to get started by writing Python code in order to design a fully fledged web
+
+00:00:09.551 --> 00:00:13.849
+application by taking care of some of the stuff that most web pages all have to do
+
+00:00:13.849 --> 00:00:16.941
+such that we can focus on the interesting logic of building
+
+00:00:16.941 --> 00:00:18.251
+our own web applications.
+
+00:00:18.583 --> 00:00:22.249
+So the first step you&#x27;ll need to do in order to use Django is to install it.
+
+00:00:22.249 --> 00:00:26.252
+If you&#x27;re using Python, you may be familiar with pip, the Python package manager,
+
+00:00:26.252 --> 00:00:28.969
+which makes it easy to be able to install new packages.
+
+00:00:28.969 --> 00:00:31.769
+And the first thing we&#x27;ll probably want to do is install Django.
+
+00:00:31.769 --> 00:00:36.911
+And here we&#x27;re going to be using Python 3, so you might need to specify pip3 install
+
+00:00:36.911 --> 00:00:39.359
+Django to install Django on your system.
+
+00:00:39.359 --> 00:00:43.639
+And after you do, we can run a command to be able to create a Django project.
+
+00:00:43.639 --> 00:00:48.499
+And that command looks something like this, django-admin startproject followed by
+
+00:00:48.499 --> 00:00:51.679
+the name of the project that we would like to create.
+
+00:00:51.679 --> 00:00:56.352
+When we run this command, Django is automatically going to create some starter files
+
+00:00:56.352 --> 00:01:00.417
+for us just to get started with the process of building a web application.
+
+00:01:00.573 --> 00:01:04.863
+But first and foremost, manage.py is a file that Django is going to create for us.
+
+00:01:04.863 --> 00:01:09.306
+We&#x27;ll generally not need to touch that file, but we&#x27;re going to use the manage.py
+
+00:01:09.306 --> 00:01:12.543
+file to be able to execute commands on this Django project.
+
+00:01:12.543 --> 00:01:15.985
+And we&#x27;ll see a couple of examples of that now and a couple of examples of that in
+
+00:01:15.985 --> 00:01:16.993
+future lectures as well.
+
+00:01:16.993 --> 00:01:21.187
+And then the other important one that we&#x27;ll be looking at is settings.py, which just
+
+00:01:21.187 --> 00:01:24.633
+contains important configuration settings for our Django application.
+
+00:01:24.633 --> 00:01:28.667
+Settings.py comes preloaded with a couple of default settings, but we might want to
+
+00:01:28.667 --> 00:01:32.702
+change those settings to be able to add features to our application as well or make
+
+00:01:32.702 --> 00:01:35.133
+some modifications to how the application behaves.
+
+00:01:35.133 --> 00:01:39.933
+And then the other important file that&#x27;s pre-created for us now here is urls.py.
+
+00:01:39.933 --> 00:01:44.196
+And you can think of urls.py as a sort of table of contents for our web application,
+
+00:01:44.196 --> 00:01:48.257
+that on any given web application, on a website, there are a number of different
+
+00:01:48.257 --> 00:01:49.983
+URLs or routes that you can visit.
+
+00:01:49.983 --> 00:01:53.433
+On Google, for example, you can visit /search or /images.
+
+00:01:53.433 --> 00:01:58.733
+And urls.py is just going to be a table of contents of all of URLs on my web
+
+00:01:58.733 --> 00:02:01.208
+application that I can ultimately visit.
+
+00:02:01.322 --> 00:02:06.100
+And so if I&#x27;d like to try running this web application just to see what it looks
+
+00:02:06.100 --> 00:02:10.818
+like, the way to do it in Django is, in the terminal, I&#x27;ll run python manage.py
+
+00:02:10.818 --> 00:02:12.132
+followed by a command.
+
+00:02:12.132 --> 00:02:14.032
+And the command is called runserver.
+
+00:02:14.032 --> 00:02:16.212
+And so this is generally how we&#x27;ll use manage.py.
+
+00:02:16.212 --> 00:02:20.125
+We&#x27;ll manage.py followed by an argument specifying what command we
+
+00:02:20.125 --> 00:02:21.192
+would like to run.
+
+00:02:21.192 --> 00:02:26.592
+And python manage.py runserver means go ahead and actually run this web server.
+
+00:02:26.592 --> 00:02:29.512
+And if I do this, I&#x27;m now running this web server locally.
+
+00:02:29.512 --> 00:02:31.092
+And I see a bunch of debugging output.
+
+00:02:31.092 --> 00:02:36.158
+But the interesting point to me is that it says down here, starting development
+
+00:02:36.158 --> 00:02:41.545
+server at http://127.0.0.1:8000 And so this is where my web application is currently
+
+00:02:41.545 --> 00:02:46.867
+running, 127.0.0.1 is an IP address, an address on the internet that just refers to
+
+00:02:46.867 --> 00:02:50.522
+my local computer, the computer I&#x27;m looking at right now.
+
+00:02:50.522 --> 00:02:53.322
+So only I can access this, not anyone else on the internet.
+
+00:02:53.322 --> 00:02:56.232
+And 8000 is what we would call a port number.
+
+00:02:56.232 --> 00:02:59.142
+It just refers to what type of service is being run.
+
+00:02:59.142 --> 00:03:02.832
+And you might have multiple different internet services running on different ports.
+
+00:03:02.832 --> 00:03:06.583
+In this case, our Django application is running on port 8000.
+
+00:03:06.641 --> 00:03:10.512
+So if we want to get started with Django, the first thing we&#x27;ll need to do after we
+
+00:03:10.512 --> 00:03:12.191
+create a project is create a Django.
+
+00:03:12.191 --> 00:03:15.731
+App and so the way to do that, so go back to the terminal.
+
+00:03:15.731 --> 00:03:19.931
+I&#x27;ll go ahead and exit out of this server by pressing Control C to say I would like
+
+00:03:19.931 --> 00:03:21.601
+to exit, stop running the server.
+
+00:03:21.601 --> 00:03:25.666
+So now if I go back to that URL and refresh it, it won&#x27;t work, because the Django
+
+00:03:25.666 --> 00:03:27.071
+server is no longer running.
+
+00:03:27.071 --> 00:03:32.692
+But I&#x27;ll run the command python manage.py startapp and then the name of the app that
+
+00:03:32.692 --> 00:03:34.231
+I would like to create.
+
+00:03:34.231 --> 00:03:38.661
+And for our very first app, I&#x27;ll just call this app hello, for example.
+
+00:03:38.661 --> 00:03:43.294
+So I&#x27;ve now created one Django project called lecture3, and inside of which I&#x27;ve
+
+00:03:43.294 --> 00:03:46.421
+created the very first app that I&#x27;ve now called hello.
+
+00:03:46.421 --> 00:03:50.486
+And so if we take a look at our files now, you&#x27;ll see that, in addition to a
+
+00:03:50.486 --> 00:03:54.711
+lecture3 directory which existed before, we also now have a hello directory the
+
+00:03:54.711 --> 00:03:59.150
+Django created for us that is going to contain the information needed for the hello
+
+00:03:59.150 --> 00:03:59.791
+app to work.
+
+00:03:59.791 --> 00:04:02.711
+And there are a number of files, again, that are generated by default.
+
+00:04:02.711 --> 00:04:04.581
+We&#x27;re not going to look at all of them today.
+
+00:04:04.581 --> 00:04:08.413
+We&#x27;re going to focus primarily on views.py-- we&#x27;ll see why in a moment-- which is
+
+00:04:08.413 --> 00:04:12.338
+going to be the file that lets us describe what it is the user sees when they visit
+
+00:04:12.338 --> 00:04:16.311
+a particular route, for example, where we can decide what gets rendered to the user.

@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.701 --> 00:00:03.531
+So everything other than those primitive types are actually objects.
+
+00:00:03.531 --> 00:00:07.803
+So primitives are immutable, which means if you want to change them, you&#x27;re actually
+
+00:00:07.803 --> 00:00:11.770
+replacing them with a new value rather than actually changing them themselves,
+
+00:00:11.770 --> 00:00:12.991
+whereas objects are not.
+
+00:00:12.991 --> 00:00:14.911
+They&#x27;re actually mutable.
+
+00:00:14.911 --> 00:00:19.681
+So who knows what storing by reference means?
+
+00:00:19.681 --> 00:00:24.362
+So storing by reference means we actually store a reference to this object thing,
+
+00:00:24.362 --> 00:00:29.101
+and we can actually change what is held there without actually changing where that
+
+00:00:29.101 --> 00:00:30.661
+thing is located in memory.
+
+00:00:30.661 --> 00:00:34.721
+We&#x27;ll talk a little bit more about that in a second.
+
+00:00:34.721 --> 00:00:38.914
+But the opposite of that would be storing something by a value, which is what
+
+00:00:38.914 --> 00:00:40.711
+happens when you have primitives.
+
+00:00:40.711 --> 00:00:44.351
+So, like I said earlier, primitives are immutable, which means once you create a
+
+00:00:44.351 --> 00:00:46.171
+primitive, it can&#x27;t actually be changed.
+
+00:00:46.171 --> 00:00:50.575
+And when you want to change something, you actually create a new primitive and
+
+00:00:50.575 --> 00:00:55.148
+replace the old one, whereas mutable things are actually stored by reference, and
+
+00:00:55.148 --> 00:00:57.181
+you can actually change that object.
+
+00:00:57.458 --> 00:00:58.698
+So lists are mutable.
+
+00:01:01.988 --> 00:01:09.598
+As you have variable names-- so for example, L is equal to some list-- that L is
+
+00:01:09.598 --> 00:01:13.688
+going to be pointing to the list in memory.
+
+00:01:13.688 --> 00:01:19.748
+And since it&#x27;s a mutable object, this list, you can have more than one variable that
+
+00:01:19.748 --> 00:01:22.778
+points to the exact same object in memory.
+
+00:01:22.778 --> 00:01:29.105
+And if you have more than one variable that points to the same object in memory, if
+
+00:01:29.105 --> 00:01:35.357
+that object in memory is changed, then when you access it through any one of these
+
+00:01:35.357 --> 00:01:40.388
+variables, they&#x27;re all going to give you the changed object value.
+
+00:01:40.388 --> 00:01:44.466
+So the key phrase to keep in mind when you&#x27;re dealing with lists is what side
+
+00:01:44.466 --> 00:01:45.578
+effects could happen?
+
+00:01:45.578 --> 00:01:52.060
+If you&#x27;re mutating a list, if you&#x27;re doing operations on lists, what side effects--
+
+00:01:52.060 --> 00:01:55.808
+what variables might be affected by this change?
+
+00:01:56.456 --> 00:02:03.536
+Now, you may have wondered why the keys in dicts have to be immutable.
+
+00:02:03.536 --> 00:02:07.616
+And that&#x27;s so that they can be hashed.
+
+00:02:07.616 --> 00:02:09.666
+Why does it have to be immutable?
+
+00:02:09.666 --> 00:02:13.516
+Well, imagine that you used a list as a key.
+
+00:02:13.516 --> 00:02:16.586
+You&#x27;d hash it when you put the list in the hash table.
+
+00:02:16.586 --> 00:02:21.571
+But then you might mutate it, and the next time you hashed it, you&#x27;d get a different
+
+00:02:21.571 --> 00:02:24.656
+value, and so you wouldn&#x27;t be able to find it again.
+
+00:02:24.656 --> 00:02:29.578
+So you need it to be a kind of object, where every time you apply the hash function,
+
+00:02:29.578 --> 00:02:30.926
+you get the same value.

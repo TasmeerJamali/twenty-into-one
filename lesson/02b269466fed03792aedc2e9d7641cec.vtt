@@ -1,0 +1,328 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.995
+So it turns out that what web servers and browsers have done over the years, thanks
+
+00:00:04.995 --> 00:00:08.800
+to HTTP, is they have standardized what these numeric codes are
+
+00:00:08.800 --> 00:00:10.672
+to indicate success or failure.
+
+00:00:10.672 --> 00:00:15.003
+In the world of programs that you and I have been writing, we typically use 0 to
+
+00:00:15.003 --> 00:00:19.172
+indicate success, and maybe 1 or 2 or some other integer to indicate failure.
+
+00:00:19.172 --> 00:00:21.552
+In the context of the web, it&#x27;s the same idea.
+
+00:00:21.552 --> 00:00:28.568
+But the web uses 200 to indicate success and other numbers to indicate failure, or
+
+00:00:28.568 --> 00:00:31.392
+something else happening as well.
+
+00:00:31.690 --> 00:00:34.000
+That request might look a little something like this.
+
+00:00:34.000 --> 00:00:36.330
+Underneath the hood, it might start with the word &quot;get.&quot;
+
+00:00:36.330 --> 00:00:40.420
+Get is just an example of a request method, a way that you might try to get a page.
+
+00:00:40.420 --> 00:00:44.170
+So get just means, I would like to get a particular page.
+
+00:00:44.170 --> 00:00:48.010
+In this case, the page I&#x27;m trying to get is the slash page, just denoting the root
+
+00:00:48.010 --> 00:00:50.680
+of the website, usually the default page for the website.
+
+00:00:50.680 --> 00:00:54.520
+HTTP 1-1 is just the version of HTTP that we&#x27;re using.
+
+00:00:54.520 --> 00:00:59.142
+And the host is what URL we&#x27;re trying to access the web page for, so example.com or
+
+00:00:59.142 --> 00:01:03.430
+some other website, for example, that I might be trying to make a request to.
+
+00:01:03.430 --> 00:01:07.664
+So this request ultimately gets sent by my web browser, when I type in a URL and
+
+00:01:07.664 --> 00:01:09.040
+press Return, for example.
+
+00:01:09.040 --> 00:01:13.550
+The server processes that request and then gives back some sort of response.
+
+00:01:13.550 --> 00:01:18.302
+And the response will generally look a little something like this, beginning with
+
+00:01:18.302 --> 00:01:22.116
+the HTTP version 1.1, or in some cases 2, version 2 now, and then
+
+00:01:22.116 --> 00:01:23.700
+some sort of response code.
+
+00:01:23.700 --> 00:01:26.530
+200 is a response code the just means OK.
+
+00:01:26.530 --> 00:01:27.670
+Everything was OK.
+
+00:01:27.670 --> 00:01:30.470
+The page was returned successfully, for example.
+
+00:01:30.470 --> 00:01:34.827
+And here on the second line, we see Content-Type text/html, which just means the
+
+00:01:34.827 --> 00:01:38.530
+format of the data that&#x27;s coming back in this response is HTML data.
+
+00:01:39.000 --> 00:01:44.194
+And then based on whether the resource exists and whether the server can deliver the
+
+00:01:44.194 --> 00:01:49.338
+resource pursuant to the client&#x27;s request, you might get various status codes back.
+
+00:01:49.338 --> 00:01:52.858
+Some of these status codes you&#x27;ve seen because they&#x27;re part of the response.
+
+00:01:52.858 --> 00:01:56.158
+Some of them, 200 OK, are probably pretty silent.
+
+00:01:56.158 --> 00:01:58.228
+You&#x27;ve probably never seen a page respond 200 OK.
+
+00:01:58.228 --> 00:01:59.468
+You just get the page.
+
+00:01:59.468 --> 00:02:03.838
+It&#x27;s not like a 404 error, which is usually pretty clear.
+
+00:02:03.838 --> 00:02:06.428
+You usually see that it says 404.
+
+00:02:06.428 --> 00:02:09.458
+So let&#x27;s talk about what some of those status codes might be.
+
+00:02:09.458 --> 00:02:14.698
+Again, when the server responds to us, they&#x27;re going to respond HTTP version status.
+
+00:02:14.698 --> 00:02:16.598
+Usually HTTP/1.1.
+
+00:02:16.598 --> 00:02:19.988
+What are these status codes going to be?
+
+00:02:19.988 --> 00:02:21.468
+Well, we might get a success.
+
+00:02:21.468 --> 00:02:26.198
+So in the success category, we might get code 200 with the text OK.
+
+00:02:26.198 --> 00:02:27.028
+What does this mean?
+
+00:02:27.028 --> 00:02:28.068
+Well, everything is good.
+
+00:02:28.068 --> 00:02:29.298
+You made a valid request.
+
+00:02:29.298 --> 00:02:30.298
+Here&#x27;s a valid response.
+
+00:02:30.298 --> 00:02:32.638
+I was able to deliver exactly what you wanted.
+
+00:02:32.638 --> 00:02:36.060
+Sometimes you might get other things that you won&#x27;t notice right
+
+00:02:36.060 --> 00:02:37.718
+away but are somewhat failures.
+
+00:02:37.718 --> 00:02:38.998
+They&#x27;re called redirections.
+
+00:02:38.998 --> 00:02:40.208
+There&#x27;s two common ones here.
+
+00:02:40.208 --> 00:02:44.897
+301 Moved Permanently-- what this basically means is the page is now
+
+00:02:44.897 --> 00:02:46.138
+at a new location.
+
+00:02:46.138 --> 00:02:47.498
+It will live there forever.
+
+00:02:47.498 --> 00:02:49.728
+And most browsers will automatically redirect you.
+
+00:02:49.728 --> 00:02:54.681
+So you&#x27;ll never really see a 301, either, unless you&#x27;re using a really out-of-date
+
+00:02:54.681 --> 00:02:59.030
+browser, possibly, because the 301 response is part of the dot, dot, dot
+
+00:02:59.030 --> 00:03:00.238
+of the 301 response.
+
+00:03:00.238 --> 00:03:02.158
+It also tells you where the new page is.
+
+00:03:02.158 --> 00:03:05.350
+And so most browsers will just redirect you there, assuming that you
+
+00:03:05.350 --> 00:03:06.148
+want to go there.
+
+00:03:06.148 --> 00:03:08.018
+Sometimes you&#x27;ll also get 302 Found.
+
+00:03:08.018 --> 00:03:10.428
+And this one you actually might still see occasionally.
+
+00:03:10.428 --> 00:03:12.298
+Sometimes pages move temporarily.
+
+00:03:12.298 --> 00:03:16.563
+So it&#x27;s not going to be built into the request telling the browser to permanently
+
+00:03:16.563 --> 00:03:20.828
+change any time it sees the request that you make to change it to something else.
+
+00:03:20.828 --> 00:03:25.288
+So you might see 302 Found, which basically says this page lives somewhere else.
+
+00:03:25.288 --> 00:03:26.998
+But it&#x27;s not going to live there forever.
+
+00:03:26.998 --> 00:03:31.458
+It will eventually probably go back to where you think it is.
+
+00:03:31.487 --> 00:03:34.217
+Then you&#x27;ll get things like client errors.
+
+00:03:34.217 --> 00:03:36.447
+So these are ones you&#x27;ve probably seen, now.
+
+00:03:36.447 --> 00:03:38.613
+You probably haven&#x27;t seen the 200s or the 300s, but you&#x27;re
+
+00:03:38.613 --> 00:03:39.807
+probably familiar with the 400s.
+
+00:03:39.807 --> 00:03:42.567
+And that&#x27;s what we&#x27;ll talk about in a second, 500s as well.
+
+00:03:42.567 --> 00:03:45.017
+You might see 401 Unauthorized.
+
+00:03:45.017 --> 00:03:48.667
+Usually this means you&#x27;re trying to access a page, but you haven&#x27;t logged in.
+
+00:03:48.667 --> 00:03:54.063
+So you try and go to some profile or something on Facebook or you try and access
+
+00:03:54.063 --> 00:03:55.547
+some-- you&#x27;re at work.
+
+00:03:55.547 --> 00:04:00.097
+You&#x27;re trying to access something on your work&#x27;s internet, but you&#x27;re not logged in.
+
+00:04:00.097 --> 00:04:01.177
+You can&#x27;t see the page.
+
+00:04:01.177 --> 00:04:05.958
+You might get a 401 unauthorized, which means we probably will be able to satisfy
+
+00:04:05.958 --> 00:04:09.027
+this request, but first you need to log in to do so.
+
+00:04:09.027 --> 00:04:13.103
+Conversely, you might get 403 Forbidden, which is it doesn&#x27;t really matter if you&#x27;re
+
+00:04:13.103 --> 00:04:13.927
+logged in or not.
+
+00:04:13.927 --> 00:04:15.457
+This request isn&#x27;t allowed.
+
+00:04:15.457 --> 00:04:17.757
+The resource exists on the server.
+
+00:04:17.757 --> 00:04:20.257
+But you are not allowed to access it.
+
+00:04:20.257 --> 00:04:23.952
+This is usually internal files that live on the server for various reasons but are
+
+00:04:23.952 --> 00:04:27.467
+not intended to be accessed from the outside world, and so they are forbidden.
+
+00:04:27.467 --> 00:04:29.557
+They live there.
+
+00:04:29.557 --> 00:04:30.877
+I&#x27;m not saying I can&#x27;t find it.
+
+00:04:30.877 --> 00:04:32.467
+But I&#x27;m saying I cannot give it to you.
+
+00:04:32.467 --> 00:04:34.507
+And it doesn&#x27;t matter if you&#x27;re logged in or not.
+
+00:04:34.507 --> 00:04:37.917
+And then of course, the very common 404 Not Found.
+
+00:04:37.917 --> 00:04:39.457
+The file doesn&#x27;t exist on the server.
+
+00:04:39.457 --> 00:04:42.637
+I would like to satisfy your request, but I can&#x27;t.
+
+00:04:42.637 --> 00:04:47.489
+You also sometimes see server errors, the most common generally being 500 Internal
+
+00:04:47.489 --> 00:04:51.454
+Server Error, which doesn&#x27;t actually tell you anything at all about
+
+00:04:51.454 --> 00:04:52.637
+what has gone wrong.
+
+00:04:52.637 --> 00:04:55.727
+But it&#x27;s not actually you making a mistake in your request.
+
+00:04:55.727 --> 00:05:00.637
+It&#x27;s actually the server failing to deliver on the request somehow.
+
+00:05:00.637 --> 00:05:02.477
+So 500 is the general response.
+
+00:05:02.477 --> 00:05:08.157
+You&#x27;ll also see something like Service Unavailable, which I believe is code 503.
+
+00:05:08.157 --> 00:05:11.814
+And Gateway Timeout-- if you ever had a page just sit there loading and loading and
+
+00:05:11.814 --> 00:05:15.471
+loading and you never know if it&#x27;s going to load and then eventually it just says--
+
+00:05:15.471 --> 00:05:16.087
+just gives up.
+
+00:05:16.087 --> 00:05:17.897
+That&#x27;s a 504 Gateway Timeout.
+
+00:05:17.897 --> 00:05:23.213
+The server wanted to execute your request, but something went wrong on the server
+
+00:05:23.213 --> 00:05:26.750
+side-- not on your side-- to cause that to be a problem.

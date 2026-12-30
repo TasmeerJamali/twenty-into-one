@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.724
+React lets us divide our application into a whole bunch of different components,
+
+00:00:03.724 --> 00:00:07.686
+where a component is something like this thing here that is keeping track of some
+
+00:00:07.686 --> 00:00:11.551
+sort of count, along with a button that might manipulate it, and then make that
+
+00:00:11.551 --> 00:00:15.562
+component based on some underlying state, some underlying variables that represent
+
+00:00:15.562 --> 00:00:18.741
+the state of the application-- something like the current number.
+
+00:00:18.741 --> 00:00:22.906
+And then we can manipulate that state, and when we manipulate the state, that will
+
+00:00:22.906 --> 00:00:27.122
+have an impact on what the user actually sees, and React will handle the process of
+
+00:00:27.122 --> 00:00:28.951
+updating that user interface for us.
+
+00:00:29.167 --> 00:00:34.447
+So what I&#x27;m going to do now is factor this 0 out into what&#x27;s known as state inside
+
+00:00:34.447 --> 00:00:35.894
+of my React component.
+
+00:00:35.894 --> 00:00:42.121
+And here, one way to create state in my React component is to use a special function
+
+00:00:42.121 --> 00:00:44.494
+inside of React called useState.
+
+00:00:44.494 --> 00:00:48.874
+This is one example of a React hook that allows me to add some additional
+
+00:00:48.874 --> 00:00:51.154
+functionality into my React component.
+
+00:00:51.154 --> 00:00:56.254
+And the argument to React.useState is going to be the initial value of that state.
+
+00:00:56.254 --> 00:01:00.971
+I&#x27;m going to start counting and I want to start counting from the number 0, so I&#x27;m
+
+00:01:00.971 --> 00:01:05.114
+going to include the number 0 as the argument to this useState function.
+
+00:01:05.114 --> 00:01:06.904
+So we&#x27;re going to start counting at 0.
+
+00:01:06.904 --> 00:01:12.224
+And what this useState function returns is really an array of two things.
+
+00:01:12.224 --> 00:01:17.261
+It&#x27;s going to be a variable that I can give a name to-- I&#x27;ll call it count-- and
+
+00:01:17.261 --> 00:01:20.284
+also a function that I&#x27;m going to call setCount.
+
+00:01:20.284 --> 00:01:25.102
+And that function is going to allow me to set the value for the state, if ever I
+
+00:01:25.102 --> 00:01:27.917
+need to change the state at some point in the future.
+
+00:01:27.917 --> 00:01:31.967
+So now let&#x27;s make this button actually do something, because right now, the number
+
+00:01:31.967 --> 00:01:32.867
+is never changing.
+
+00:01:32.867 --> 00:01:35.747
+To do that, I can add an onClick handler.
+
+00:01:35.747 --> 00:01:40.418
+And notice one difference between onClick in React and onclick as we traditionally
+
+00:01:40.418 --> 00:01:44.976
+used it in JavaScript-- I&#x27;m using this capital C, and that&#x27;s just a common React
+
+00:01:44.976 --> 00:01:47.597
+convention when we&#x27;re defining event handlers.
+
+00:01:47.597 --> 00:01:52.007
+And here, I&#x27;m going to say onClick, and then in curly braces the name of a
+
+00:01:52.007 --> 00:01:56.477
+function-- a function that I would like to run when this button is clicked.
+
+00:01:56.477 --> 00:01:58.727
+And I can call that function whatever I&#x27;d like.
+
+00:01:58.727 --> 00:02:02.697
+I&#x27;ll call it updateCount, for example.
+
+00:02:02.697 --> 00:02:07.517
+And now what I need to do is define a function called updateCount.
+
+00:02:07.517 --> 00:02:11.461
+And I&#x27;m going to define that function inside of this React component,
+
+00:02:11.461 --> 00:02:12.947
+inside of my app function.
+
+00:02:12.947 --> 00:02:16.650
+It turns out in JavaScript, you can have functions that are defined
+
+00:02:16.650 --> 00:02:18.087
+inside of other functions.
+
+00:02:18.087 --> 00:02:23.559
+So I&#x27;ll define this function, called updateCount, and what do I want the updateCount
+
+00:02:23.559 --> 00:02:24.537
+function to do?
+
+00:02:24.537 --> 00:02:26.857
+Well, what I&#x27;d like to do is just increase count by 1.
+
+00:02:26.857 --> 00:02:31.447
+And you might think that I could do that just by saying count equals count plus 1,
+
+00:02:31.447 --> 00:02:34.247
+but it turns out you can&#x27;t quite do that in React.
+
+00:02:34.247 --> 00:02:39.880
+In React, whenever I&#x27;m using this useState, if I want to change the state, I have to
+
+00:02:39.880 --> 00:02:45.312
+use this function that useState provides to me for whenever I want to set the new
+
+00:02:45.312 --> 00:02:46.587
+value of the state.
+
+00:02:46.587 --> 00:02:52.102
+So rather than count equals count plus 1, I have to use the setCount function, and
+
+00:02:52.102 --> 00:02:55.667
+the argument to setCount is going to be count plus 1.
+
+00:02:55.667 --> 00:03:00.459
+So setCount is this function that is going to change the underlying state inside of
+
+00:03:00.459 --> 00:03:04.097
+my component, and the argument is what should the new state be.
+
+00:03:04.097 --> 00:03:09.622
+And in this case, it&#x27;s just going to be count plus 1, one more than whatever the
+
+00:03:09.622 --> 00:03:10.797
+count was before.
+
+00:03:10.797 --> 00:03:12.507
+So I can save that.
+
+00:03:12.507 --> 00:03:14.207
+And I&#x27;ll go ahead and refresh the page.
+
+00:03:14.207 --> 00:03:20.218
+It starts at a 0, but every time I click on this Count button, you&#x27;ll notice the
+
+00:03:20.218 --> 00:03:21.577
+count increases by one.

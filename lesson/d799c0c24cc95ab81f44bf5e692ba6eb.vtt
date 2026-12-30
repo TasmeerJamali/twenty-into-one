@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.791
+Well, there&#x27;s this technology with which you might be generally familiar by name,
+
+00:00:03.791 --> 00:00:06.766
+namely a firewall, which actually comes from the real world.
+
+00:00:06.766 --> 00:00:11.286
+Typically, in buildings that have multiple stores, there might literally be a
+
+00:00:11.286 --> 00:00:15.807
+firewall between two of the stores so that if there&#x27;s a fire in one store, it
+
+00:00:15.807 --> 00:00:19.036
+doesn&#x27;t somehow propagate next door to the other store.
+
+00:00:19.036 --> 00:00:24.201
+Now in the virtual world, a firewall is essentially a piece of software between you
+
+00:00:24.201 --> 00:00:29.304
+and the outside world or between you and some other network that keeps data in the
+
+00:00:29.304 --> 00:00:34.470
+network that you don&#x27;t want to leave it and it keeps out from the network data that
+
+00:00:34.470 --> 00:00:36.026
+you don&#x27;t want coming in.
+
+00:00:36.026 --> 00:00:40.598
+So, for instance, if you might within your company, or university, or home have some
+
+00:00:40.598 --> 00:00:45.006
+sort of local chat service, or intercom system, or the like, none of that traffic
+
+00:00:45.006 --> 00:00:47.456
+ideally should end up on the public internet.
+
+00:00:47.456 --> 00:00:52.715
+So you might want your firewall to block any intentional or accidental attempts to
+
+00:00:52.715 --> 00:00:55.216
+transmit that data outside the network.
+
+00:00:55.216 --> 00:00:59.711
+Conversely, if you have a private network that you only use for home computing, and
+
+00:00:59.711 --> 00:01:03.936
+watching streaming media, and the like, you are not yourself a server, and you
+
+00:01:03.936 --> 00:01:08.378
+certainly don&#x27;t want random people trying to connect to your laptops, or desktops,
+
+00:01:08.378 --> 00:01:11.682
+or servers in your home, you might want your firewall to keep
+
+00:01:11.682 --> 00:01:13.036
+all internet traffic out.
+
+00:01:13.036 --> 00:01:17.643
+Now with that said, there are some problems when you want to use services where you
+
+00:01:17.643 --> 00:01:22.306
+do need to talk to someone on the outside world, maybe like a Zoom call or the like.
+
+00:01:22.306 --> 00:01:25.324
+But there are technologies that help mitigate this. so these
+
+00:01:25.324 --> 00:01:27.286
+firewalls are not necessarily absolute.
+
+00:01:27.286 --> 00:01:31.101
+You can open them up or poke holes in them, so to speak, to
+
+00:01:31.101 --> 00:01:33.106
+allow certain services through.
+
+00:01:33.167 --> 00:01:37.493
+Well, they might simply block traffic, that is internet packets,
+
+00:01:37.493 --> 00:01:38.900
+based on IP address.
+
+00:01:38.900 --> 00:01:43.939
+Because recall on the outside of those virtual envelopes is not just port numbers,
+
+00:01:43.939 --> 00:01:48.917
+but also-- and not quite the domain name, like www.example.com, on the outside of
+
+00:01:48.917 --> 00:01:54.080
+those envelopes is actually the unique address of a server to which you&#x27;re sending a
+
+00:01:54.080 --> 00:01:59.120
+packet and the unique address of a client that is expecting some response thereto.
+
+00:01:59.120 --> 00:02:03.060
+So an IP address is just a numeric unique address for, let&#x27;s say,
+
+00:02:03.060 --> 00:02:04.940
+every computer on the internet.
+
+00:02:04.940 --> 00:02:09.372
+It&#x27;s a bit of a simplification, but it&#x27;s very similar to the postal addresses that
+
+00:02:09.372 --> 00:02:13.589
+you and I use to send mail old-school style or postcards throughout the Postal
+
+00:02:13.589 --> 00:02:14.400
+system as well.
+
+00:02:14.400 --> 00:02:19.297
+So you could, quite simply-- if you, as a parent, for instance, don&#x27;t want your kids
+
+00:02:19.297 --> 00:02:23.727
+accessing social media within the home, you could just configure your home&#x27;s
+
+00:02:23.727 --> 00:02:28.100
+firewall to prevent access to the IP addresses of known social media sites.
+
+00:02:28.100 --> 00:02:32.721
+And so if the kids are trying to use the laptops or desktops in the home to connect
+
+00:02:32.721 --> 00:02:37.287
+to those IP addresses, it would effectively be blocked and not allowed through, so
+
+00:02:37.287 --> 00:02:41.853
+long as the software in question, the firewall, knows or can figure out what those
+
+00:02:41.853 --> 00:02:42.800
+IP addresses are.
+
+00:02:42.800 --> 00:02:44.570
+Now that said, it&#x27;s not fail-proof.
+
+00:02:44.570 --> 00:02:48.077
+All it takes is for someone in the home to have some out-of-band device, like a
+
+00:02:48.077 --> 00:02:50.120
+cellphone, that uses the mobile phone network.
+
+00:02:50.120 --> 00:02:53.701
+And then, of course, you circumvent the firewall that might be based
+
+00:02:53.701 --> 00:02:55.070
+only on your home network.
+
+00:02:55.070 --> 00:02:58.687
+So you have to keep in mind exactly what it is your firewalling
+
+00:02:58.687 --> 00:03:00.410
+and which networks they&#x27;re in.
+
+00:03:00.750 --> 00:03:04.321
+Now you might not want to block access to sites based solely on their IP address,
+
+00:03:04.321 --> 00:03:06.120
+but perhaps based on those port numbers.
+
+00:03:06.120 --> 00:03:10.213
+So, for instance, if you wanted to block all internet traffic in or out of a
+
+00:03:10.213 --> 00:03:14.360
+network, you could just use your firewall to block all of those port numbers.
+
+00:03:14.360 --> 00:03:18.691
+But if, wait a minute, you realize that you still want to be able to remotely
+
+00:03:18.691 --> 00:03:23.021
+control a computer or server in that network, you could open up just one port
+
+00:03:23.021 --> 00:03:27.690
+number, for instance, 22, if you want to allow SSH back and forth, or whatever port
+
+00:03:27.690 --> 00:03:30.390
+number your preferred VPN software uses instead.
+
+00:03:30.725 --> 00:03:35.296
+Now how might a company, a university, or even a home implement this kind of
+
+00:03:35.296 --> 00:03:38.725
+firewalling, or more deeply, this deep packet inspection?
+
+00:03:38.725 --> 00:03:42.745
+Well we&#x27;re essentially describing a technology that you would call a proxy.
+
+00:03:42.745 --> 00:03:45.405
+And a proxy is very often a server.
+
+00:03:45.405 --> 00:03:47.695
+Though it doesn&#x27;t have to be an actual physical server.
+
+00:03:47.695 --> 00:03:50.215
+It can be a piece of software running in your network.
+
+00:03:50.215 --> 00:03:55.080
+A proxy is a device that essentially implements a potential machine
+
+00:03:55.080 --> 00:03:56.605
+in the middle attack.
+
+00:03:56.605 --> 00:03:59.425
+But it&#x27;s not quite an attack in this way, it&#x27;s by design.
+
+00:03:59.425 --> 00:04:03.942
+A proxy is a device, a server, or a piece of software that sits
+
+00:04:03.942 --> 00:04:05.735
+between two other points.
+
+00:04:05.735 --> 00:04:08.905
+So in this case, Alice might be someone on the inside of a network.
+
+00:04:08.905 --> 00:04:11.215
+Bob might be someone on the outside of a network.
+
+00:04:11.215 --> 00:04:16.112
+And Eve, in this case, is eavesdropping, literally, because her role in this story
+
+00:04:16.112 --> 00:04:17.605
+is to be that of a proxy.
+
+00:04:17.605 --> 00:04:20.811
+And the proxy takes data from one side, and ideally, maybe hands it
+
+00:04:20.811 --> 00:04:21.625
+out to the other.
+
+00:04:21.625 --> 00:04:25.225
+But this proxy might, indeed, be eavesdropping, might be a little nosey.
+
+00:04:25.225 --> 00:04:29.105
+And so as a packet comes in this way from Alice, might look in the packet and
+
+00:04:29.105 --> 00:04:31.675
+decide, uh-uh, we&#x27;re not going to send this to Bob.
+
+00:04:31.675 --> 00:04:35.015
+And then it might just be dropped or effectively deleted.
+
+00:04:35.015 --> 00:04:40.862
+So companies, universities, even home networks can use proxies to decide yes or no
+
+00:04:40.862 --> 00:04:44.285
+whether or not to allow certain traffic through.

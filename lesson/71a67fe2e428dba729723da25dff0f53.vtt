@@ -1,0 +1,316 @@
+WEBVTT
+
+00:00:00.334 --> 00:00:06.463
+So as I mentioned before, TaintDroid is going to track all of your sensitive
+
+00:00:06.463 --> 00:00:10.334
+information as it propagates through the system.
+
+00:00:10.334 --> 00:00:13.388
+So TaintDroid distinguishes between what they call
+
+00:00:13.388 --> 00:00:15.954
+information sources and information sinks.
+
+00:00:15.954 --> 00:00:23.054
+So these sources are things that generate sensitive data.
+
+00:00:23.054 --> 00:00:27.334
+So you might think of this as things like sensors.
+
+00:00:27.334 --> 00:00:31.594
+So for example, GPS, accelerometer, things like that.
+
+00:00:31.594 --> 00:00:40.319
+This could be your contact list database, this could be things like the IMEI,
+
+00:00:40.319 --> 00:00:47.684
+basically anything that might help to tie you, a particular user,
+
+00:00:47.684 --> 00:00:50.064
+to your actual phone.
+
+00:00:50.064 --> 00:00:53.034
+So these are the things that generate the taint.
+
+00:00:53.034 --> 00:00:59.410
+And then you can think of these sinks as being the places where we don&#x27;t want
+
+00:00:59.410 --> 00:01:00.984
+tainted data to go.
+
+00:01:00.984 --> 00:01:04.595
+And so in the case of TaintDroid, the particular sink that we&#x27;re
+
+00:01:04.595 --> 00:01:06.344
+concerned about is the network.
+
+00:01:08.904 --> 00:01:12.973
+As we&#x27;ll talk about later, you can generalize information flow to more scenarios
+
+00:01:12.973 --> 00:01:14.804
+than TaintDroid specifically covers.
+
+00:01:14.804 --> 00:01:18.244
+So you can imagine there might be other sinks in a more general purpose system.
+
+00:01:18.244 --> 00:01:22.396
+But for TaintDroid, they&#x27;re literally caring about the network as
+
+00:01:22.396 --> 00:01:22.990
+the sink for information.
+
+00:01:23.300 --> 00:01:36.420
+So in TaintDroid, they&#x27;re going to use a 32-bit bitvector to represent taint.
+
+00:01:36.420 --> 00:01:41.969
+And so what this basically means is that you can have, at most,
+
+00:01:41.969 --> 00:01:44.260
+32 distinct taint sources.
+
+00:01:44.260 --> 00:01:48.546
+So each sensitive data value will have a one in a particular position if it has been
+
+00:01:48.546 --> 00:01:50.740
+tainted by some particular source of taint.
+
+00:01:50.740 --> 00:01:56.260
+That&#x27;s like, has it been derived from your GPS data, for example.
+
+00:01:56.260 --> 00:02:01.660
+Has it been derived from something from your contacts list, and so on and so forth.
+
+00:02:01.660 --> 00:02:08.240
+One interesting thing is that 32 sources of taint is actually not that big, right.
+
+00:02:08.240 --> 00:02:13.560
+And so an interesting question is, is that big enough for this particular system and
+
+00:02:13.560 --> 00:02:17.550
+is it big enough in general for these information flow systems.
+
+00:02:17.550 --> 00:02:22.401
+So in a particular case of TaintDroid, 32 possible sources of taint seems to be
+
+00:02:22.401 --> 00:02:26.945
+somewhat reasonable, because it&#x27;s actually looking at a fairly constrained
+
+00:02:26.945 --> 00:02:28.480
+information flow problem.
+
+00:02:28.480 --> 00:02:33.802
+So it&#x27;s saying given all the sensors you have on your phone, given all of these
+
+00:02:33.802 --> 00:02:39.056
+sensitive databases, and things like that, 32 seems roughly the right order of
+
+00:02:39.056 --> 00:02:42.290
+magnitude in terms of storing these taint flags.
+
+00:02:42.290 --> 00:02:46.125
+And as we&#x27;ll see in the implementation of this system, 32 is actually very
+
+00:02:46.125 --> 00:02:48.510
+convenient, too, because what else is 32 bits?
+
+00:02:48.510 --> 00:02:49.710
+Well, an integer.
+
+00:02:49.710 --> 00:02:53.167
+So you can actually do some very efficient representations of these taint flags in
+
+00:02:53.167 --> 00:02:54.740
+the way that they actually build this.
+
+00:02:55.430 --> 00:03:01.232
+OK so roughly speaking, when you look at the way that a taint flows through the
+
+00:03:01.232 --> 00:03:07.254
+system, at a high level, it basically goes from the right hand side of a statement
+
+00:03:07.254 --> 00:03:08.870
+to the left hand side.
+
+00:03:08.870 --> 00:03:15.680
+So as a very simple example, if you had some statement, like you declare an integer
+
+00:03:15.680 --> 00:03:21.752
+variable that&#x27;s going to get your latitude, and then a high level you call
+
+00:03:21.752 --> 00:03:28.644
+gps.getLat(), then essentially this thing here is going to generate a value that has
+
+00:03:28.644 --> 00:03:31.680
+some taint that&#x27;s associated with it.
+
+00:03:31.680 --> 00:03:35.838
+Some particular flag will be set that indicates that hey, this value I&#x27;m returning
+
+00:03:35.838 --> 00:03:37.360
+comes from a sensitive source.
+
+00:03:37.360 --> 00:03:41.422
+So the taint will come from here on the right hand side and go over here to the left
+
+00:03:41.422 --> 00:03:43.550
+hand side, and now that is actually tainted.
+
+00:03:43.550 --> 00:03:48.639
+So that&#x27;s sort of what it looks like from the perspective of the human developer who
+
+00:03:48.639 --> 00:03:49.790
+writes source code.
+
+00:03:49.790 --> 00:03:54.847
+However, the Dalvik VM actually uses this register-based format at the lower level
+
+00:03:54.847 --> 00:03:59.904
+to actually build programs, and that&#x27;s actually the way that these taint semantics
+
+00:03:59.904 --> 00:04:01.570
+are implemented in reality.
+
+00:04:01.570 --> 00:04:05.921
+This is what&#x27;s explained in table one of the papers, so they have this big list of
+
+00:04:05.921 --> 00:04:09.369
+classes of opcodes, and they describe how taint sort of flows for
+
+00:04:09.369 --> 00:04:10.590
+those types of opcodes.
+
+00:04:10.590 --> 00:04:17.961
+So for example, you might imagine that you have an operation that looks kind of like
+
+00:04:17.961 --> 00:04:22.700
+a move, and so it mentions a destination and a source.
+
+00:04:22.700 --> 00:04:27.508
+So in Dalvik, to register a base virtual machines, so you can think of these as
+
+00:04:27.508 --> 00:04:31.160
+being registers on this sort of abstract computation engine.
+
+00:04:31.160 --> 00:04:35.584
+And so essentially what happens here is that, like I said, taint goes from the right
+
+00:04:35.584 --> 00:04:37.270
+hand side to the left hand side.
+
+00:04:37.270 --> 00:04:41.595
+So in this case, when the Dalvik interpreter executes this instruction here, it&#x27;s
+
+00:04:41.595 --> 00:04:45.760
+going to look at the taint label, this, and it&#x27;s going to assign it over here.
+
+00:04:46.409 --> 00:04:50.059
+So the way that arrays work is a little bit like that binary op like I mentioned.
+
+00:04:50.059 --> 00:04:55.429
+So this is going to get the union of the taint of this and that.
+
+00:04:55.429 --> 00:05:03.535
+And so one design decision that they made in TaintDroid is that they associate a
+
+00:05:03.535 --> 00:05:06.879
+single taint tab with each array.
+
+00:05:06.879 --> 00:05:10.755
+So in other words, they&#x27;re not going to try to taint all the
+
+00:05:10.755 --> 00:05:12.629
+individual elements in there.
+
+00:05:12.629 --> 00:05:16.841
+So basically what&#x27;s going to end up happening is that this is going to save them
+
+00:05:16.841 --> 00:05:20.949
+storage space, right, because for each array they declare, they&#x27;ll just have a
+
+00:05:20.949 --> 00:05:24.951
+single through route to the entity that sort of floats around that array and
+
+00:05:24.951 --> 00:05:27.689
+represents all the taint that belongs to that array.
+
+00:05:31.409 --> 00:05:37.054
+There is one question about why is it safe to not have a finer
+
+00:05:37.054 --> 00:05:39.149
+grain system for taint.
+
+00:05:39.149 --> 00:05:43.581
+Because it seems like an array is a collection of data, so why shouldn&#x27;t we have a
+
+00:05:43.581 --> 00:05:47.149
+bunch of labels flying around for each thing that&#x27;s in that array?
+
+00:05:47.149 --> 00:05:52.745
+And so the answer to that is that by only associating one taint tag with the array
+
+00:05:52.745 --> 00:05:57.523
+and making it the union of all the things that&#x27;s inside, that actually
+
+00:05:57.523 --> 00:05:59.639
+is going to overestimate taint.
+
+00:05:59.639 --> 00:06:03.892
+So in other words, if you have an array that has two items in it, and that array is
+
+00:06:03.892 --> 00:06:07.377
+tainted with the union of all of those things, well, that&#x27;s probably
+
+00:06:07.377 --> 00:06:09.069
+a little bit-- it&#x27;s conservative.
+
+00:06:09.069 --> 00:06:12.340
+Because it may be that if something only accesses this, maybe it didn&#x27;t learn
+
+00:06:12.340 --> 00:06:14.209
+anything about the taint that was over here.
+
+00:06:14.209 --> 00:06:18.749
+But by being conservative, hopefully we will always be correct.
+
+00:06:18.749 --> 00:06:22.151
+In other words, if we underestimate the amount of taint that something had, then we
+
+00:06:22.151 --> 00:06:25.389
+might accidentally disclose something that we didn&#x27;t want to actually disclose.
+
+00:06:25.389 --> 00:06:29.285
+But if we overestimate, then in the worst case, maybe we prevent something from
+
+00:06:29.285 --> 00:06:33.429
+going outside of the phone that should actually OK, but we&#x27;re going to be err on the
+
+00:06:33.429 --> 00:06:34.167
+side of safety.
+
+00:06:35.402 --> 00:06:38.857
+One thing to note, and this kind of getting back to the discussion we just had, so
+
+00:06:38.857 --> 00:06:41.132
+preventing this data exfiltration is very nice, right.
+
+00:06:41.132 --> 00:06:44.276
+But in and of itself, preventing that exfiltration doesn&#x27;t stop the
+
+00:06:44.276 --> 00:06:45.402
+hack in the first place.
+
+00:06:45.402 --> 00:06:48.699
+So there&#x27;s actually mechanisms that we actually should look at to prevent your
+
+00:06:48.699 --> 00:06:52.122
+machine from getting owned in the first place or to educate users about what they
+
+00:06:52.122 --> 00:06:53.432
+should and should not click on.
+
+00:06:53.432 --> 00:06:56.983
+So just doing this taint tracking isn&#x27;t a full solution for preventing your machine
+
+00:06:56.983 --> 00:06:58.052
+from getting compromised.

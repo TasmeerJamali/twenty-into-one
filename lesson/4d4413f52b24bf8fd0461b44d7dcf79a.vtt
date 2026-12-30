@@ -1,0 +1,241 @@
+WEBVTT
+
+00:00:00.772 --> 00:00:05.798
+Divide and conquer is basically the idea of taking a hard problem, and breaking it
+
+00:00:05.798 --> 00:00:10.886
+up into some simpler pieces, or into smaller problems, where those smaller problems
+
+00:00:10.886 --> 00:00:12.112
+have two properties.
+
+00:00:17.642 --> 00:00:27.802
+Small problems are easier to solve than the original one.
+
+00:00:27.802 --> 00:00:38.698
+More importantly, the solutions to the small problems can easily be combined-- I
+
+00:00:38.698 --> 00:00:45.372
+want to stress easily-- to solve the big problem.
+
+00:00:45.672 --> 00:00:52.462
+So let&#x27;s get started with the paradigm associated with divide and conquer.
+
+00:00:52.462 --> 00:01:00.044
+It&#x27;s just a beautiful notion that you can break up the problem into smaller parts
+
+00:01:00.044 --> 00:01:05.192
+and somehow compose the solutions to the smaller parts.
+
+00:01:05.192 --> 00:01:10.982
+And of course, the details are going to be what&#x27;s important when we take a
+
+00:01:10.982 --> 00:01:13.172
+particular problem instance.
+
+00:01:13.172 --> 00:01:17.802
+But let&#x27;s say we&#x27;re given a problem of size n.
+
+00:01:17.802 --> 00:01:29.314
+We&#x27;re going to divide it into a sub problems-- I&#x27;ll put that in quotes so you know
+
+00:01:29.314 --> 00:01:36.126
+it&#x27;s a symbol-- a sub problems of size n over b.
+
+00:01:36.126 --> 00:01:39.842
+And here, a is an integer.
+
+00:01:39.842 --> 00:01:42.892
+And a is going to be greater than or equal to 1.
+
+00:01:42.892 --> 00:01:43.952
+It could be two.
+
+00:01:43.952 --> 00:01:45.132
+It could be three.
+
+00:01:45.132 --> 00:01:46.092
+It could be four.
+
+00:01:46.092 --> 00:01:50.132
+This is the generalization I alluded to.
+
+00:01:50.132 --> 00:01:55.072
+And b does not have to be two or even an integer.
+
+00:01:55.072 --> 00:01:57.922
+But it has to be strictly greater than one.
+
+00:01:57.922 --> 00:02:00.982
+Otherwise, there&#x27;s no notion of divide and conquer.
+
+00:02:00.982 --> 00:02:04.632
+You&#x27;re not breaking things up into smaller problems.
+
+00:02:04.632 --> 00:02:08.332
+So b should be strictly greater than one.
+
+00:02:08.332 --> 00:02:11.072
+So that&#x27;s the general setting.
+
+00:02:11.072 --> 00:02:16.182
+And then you&#x27;ll solve each sub problem recursively.
+
+00:02:16.182 --> 00:02:23.930
+And the idea here is that once the sub problems become really small, they become
+
+00:02:23.930 --> 00:02:28.772
+constant size, it&#x27;s relatively easy to solve them.
+
+00:02:28.772 --> 00:02:31.352
+You can just do exhaustive search.
+
+00:02:31.352 --> 00:02:36.792
+If you have 10 elements and you&#x27;re doing effectively a cubic search,
+
+00:02:36.792 --> 00:02:38.712
+well, 10 cubed is 1,000.
+
+00:02:38.712 --> 00:02:40.152
+That&#x27;s a constant.
+
+00:02:40.152 --> 00:02:44.972
+You&#x27;re in great shape as long as the constants are small enough.
+
+00:02:44.972 --> 00:02:49.125
+And so you&#x27;re going to recurse until these problems get small.
+
+00:02:49.125 --> 00:02:51.288
+I&#x27;m going to assume it&#x27;s sorted.
+
+00:02:51.288 --> 00:02:56.179
+And I&#x27;m going to pick an index that divides the list in half, just pick the midpoint
+
+00:02:56.179 --> 00:02:56.878
+in the list.
+
+00:02:56.878 --> 00:02:58.498
+And I&#x27;m going to check that value.
+
+00:02:58.498 --> 00:03:01.288
+I&#x27;m going to ask, is the element in the list at that point the
+
+00:03:01.288 --> 00:03:02.278
+thing I&#x27;m looking for?
+
+00:03:02.278 --> 00:03:04.908
+If it is, great, I&#x27;m done.
+
+00:03:04.908 --> 00:03:10.670
+If I&#x27;m not that lucky, I&#x27;m then going to ask, is it larger or smaller than the thing
+
+00:03:10.670 --> 00:03:11.768
+I&#x27;m looking for?
+
+00:03:11.768 --> 00:03:17.965
+And based on that, I&#x27;m either going to search the front half or the back
+
+00:03:17.965 --> 00:03:19.428
+half of the list.
+
+00:03:19.428 --> 00:03:21.448
+Ooh, that&#x27;s nice, OK?
+
+00:03:21.448 --> 00:03:25.908
+Because if you think about it, in something that was just a linear algorithm, at
+
+00:03:25.908 --> 00:03:28.528
+each step, I reduced the size the problem by 1.
+
+00:03:28.528 --> 00:03:34.445
+I went from a problem of size n to a problem of size n minus 1 to a problem of size
+
+00:03:34.445 --> 00:03:35.158
+n minus 2.
+
+00:03:35.158 --> 00:03:37.828
+Here, I&#x27;m taking a problem of size n.
+
+00:03:37.828 --> 00:03:43.988
+I&#x27;m reducing it to n/2 in one step, because I can throw half the list away.
+
+00:03:43.988 --> 00:03:46.848
+So this is a version of divide and conquer, things we&#x27;ve seen before.
+
+00:03:46.848 --> 00:03:49.917
+I&#x27;m breaking it down into smaller versions of the problem.
+
+00:03:49.917 --> 00:03:50.323
+Why?
+
+00:03:50.323 --> 00:03:54.526
+Because no matter how many people in the room-- maybe, like, if there were 1,000
+
+00:03:54.526 --> 00:03:58.940
+people in the room, there would then have been 500, just as there would be 500 pages
+
+00:03:58.940 --> 00:03:59.623
+in week zero.
+
+00:03:59.623 --> 00:04:02.543
+Then from 500, there&#x27;d be 250-- 125.
+
+00:04:02.543 --> 00:04:03.043
+Why?
+
+00:04:03.043 --> 00:04:07.069
+Because on each step of the algorithm, half of you theoretically were sitting down,
+
+00:04:07.069 --> 00:04:10.223
+sitting down, sitting down, dividing and conquering that problem.
+
+00:04:10.223 --> 00:04:17.803
+So the total number of people in the room as of now according to your count is 231.
+
+00:04:17.803 --> 00:04:21.243
+As a backup, though, Carter kindly did it the old-fashioned way, one
+
+00:04:21.243 --> 00:04:22.103
+person at a time.
+
+00:04:22.103 --> 00:04:25.653
+And Carter, the actual number of people in the room is?
+
+00:04:27.413 --> 00:04:30.563
+OK, so our first real world bug to be fair.
+
+00:04:30.563 --> 00:04:32.853
+So theoretically, that should have worked.
+
+00:04:32.853 --> 00:04:36.963
+But clearly, we lost some numbers along the way, so a bug that we can fix today.
+
+00:04:36.963 --> 00:04:42.893
+But remember that really, this is just similar in spirit to that algorithm we indeed
+
+00:04:42.893 --> 00:04:44.093
+did in week zero.
+
+00:04:44.093 --> 00:04:45.873
+It&#x27;s the same as the phone book example.
+
+00:04:45.873 --> 00:04:47.333
+It went off the rails in this case.
+
+00:04:47.333 --> 00:04:50.663
+But it&#x27;s the same idea, ultimately dividing and conquering.
+
+00:04:50.663 --> 00:04:54.220
+And any time you have this halving, halving, halving, there&#x27;s going to be a
+
+00:04:54.220 --> 00:04:57.493
+logarithm involved there, even if you&#x27;re a little rusty on your math.
+
+00:04:57.493 --> 00:05:01.742
+And that&#x27;s fundamentally faster than just doing something n times or even n divided
+
+00:05:01.742 --> 00:05:05.940
+by 2 times where n is the number of people in the room or in week zero, the number
+
+00:05:05.940 --> 00:05:07.323
+of pages in the phone book.

@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:03.610
+So this one&#x27;s interesting because we&#x27;ve never done something in two dimensions.
+
+00:00:03.670 --> 00:00:07.631
+I did horizontal, I did vertical, but we haven&#x27;t really composed
+
+00:00:07.631 --> 00:00:09.240
+those ideas into the same.
+
+00:00:09.490 --> 00:00:14.495
+So let me now think a little harder this time about how I can print out row, row,
+
+00:00:14.495 --> 00:00:19.130
+row, and this is where if you have in your mind&#x27;s eye any familiarity with.
+
+00:00:19.240 --> 00:00:22.604
+Old school typewriters, it&#x27;s kind of the same idea where you want to print a row of
+
+00:00:22.604 --> 00:00:25.643
+bricks, then go back to the beginning, a row of bricks, then go back to the
+
+00:00:25.643 --> 00:00:28.277
+beginning and a row of bricks, and that&#x27;s kind of what printF has
+
+00:00:28.277 --> 00:00:29.290
+always been doing for us.
+
+00:00:29.310 --> 00:00:31.790
+It&#x27;s printing line by line by line of text.
+
+00:00:31.870 --> 00:00:36.100
+It&#x27;s not jumping around, so we can leverage that perhaps as follows.
+
+00:00:36.110 --> 00:00:38.230
+Let me go into my main function here.
+
+00:00:38.670 --> 00:00:42.720
+And if I want to print out something 2 dimensional, let me kind of think about it as
+
+00:00:42.720 --> 00:00:43.540
+rows and columns.
+
+00:00:43.620 --> 00:00:48.760
+So maybe I could do this for in I equals 01 less than 3, I + plus.
+
+00:00:48.860 --> 00:00:49.290
+Why?
+
+00:00:49.500 --> 00:00:52.411
+Well, I want to do something 3 times, even if I have no idea where
+
+00:00:52.411 --> 00:00:53.690
+I&#x27;m going with this solution.
+
+00:00:53.810 --> 00:00:57.200
+I at least want to do something 3 times like 3 rows of text.
+
+00:00:57.460 --> 00:01:00.260
+But how about this on each row, what do I want to do?
+
+00:01:00.300 --> 00:01:02.230
+I want to print out 3 things.
+
+00:01:02.860 --> 00:01:08.608
+So I could steal this idea like I equals 01 less than 3, I plus plus, and then
+
+00:01:08.608 --> 00:01:14.576
+inside of this loop, let me just print out one brick at a time, no new lines yet,
+
+00:01:14.576 --> 00:01:18.850
+one brick at a time, but there is a bit of a problem here.
+
+00:01:19.220 --> 00:01:22.490
+This is correct to nest loops in this way.
+
+00:01:22.700 --> 00:01:26.672
+Totally fine to have an outer loop, totally fine to have an inner loop, but I
+
+00:01:26.672 --> 00:01:31.004
+probably don&#x27;t want the inner loops variable competing with the outer loops variable
+
+00:01:31.004 --> 00:01:32.500
+by giving them the same name.
+
+00:01:32.790 --> 00:01:33.550
+And that&#x27;s fine.
+
+00:01:33.620 --> 00:01:37.509
+It is pretty conventional in code when you want another integer, and it&#x27;s not I
+
+00:01:37.509 --> 00:01:39.330
+because you&#x27;ve used it already, fine.
+
+00:01:39.420 --> 00:01:40.674
+You can use J.
+
+00:01:40.674 --> 00:01:43.810
+So using I and J and K is generally fine.
+
+00:01:43.820 --> 00:01:46.177
+If you&#x27;re using L, M, and O, like at that point you&#x27;re
+
+00:01:46.177 --> 00:01:47.530
+probably doing something wrong.
+
+00:01:47.580 --> 00:01:50.812
+There&#x27;s no hard line, but at some point it gets ridiculous and you should be coming
+
+00:01:50.812 --> 00:01:51.980
+up with better variable names.
+
+00:01:52.060 --> 00:01:54.570
+But I and J, maybe K is fine.
+
+00:01:54.957 --> 00:01:58.387
+So how can I print out a pyramid that again looks like this?
+
+00:01:58.587 --> 00:02:02.019
+Well, I&#x27;ll do this quicker than you might have in problem set 1, but it seems
+
+00:02:02.019 --> 00:02:04.247
+obvious that like on the first row I want 1 brick.
+
+00:02:04.427 --> 00:02:05.627
+On the second row I want 2.
+
+00:02:05.707 --> 00:02:06.547
+On the 3rd I want 3.
+
+00:02:06.587 --> 00:02:07.617
+On the 4th, I want 4.
+
+00:02:07.747 --> 00:02:10.700
+So it&#x27;s actually a little easier than problem set 1 in that it&#x27;s
+
+00:02:10.700 --> 00:02:12.177
+sloped in a different direction.
+
+00:02:12.387 --> 00:02:14.427
+So let me go ahead and do exactly this in code.
+
+00:02:14.537 --> 00:02:20.877
+Let me say 4 NI equals 01 less than n, the height, I plus plus.
+
+00:02:21.047 --> 00:02:26.277
+So this is going to be really for each row of the pyramid pyramid.
+
+00:02:26.487 --> 00:02:34.007
+Let me go ahead now and in an inner loop for in J equals 0, let&#x27;s do J less than.
+
+00:02:34.737 --> 00:02:39.206
+I plus 1 for reasons we&#x27;ll see in a moment and then J++ and then inside of this
+
+00:02:39.206 --> 00:02:43.787
+loop, let&#x27;s just print out a single hash, no new line, but at the end of the row,
+
+00:02:43.787 --> 00:02:47.747
+let&#x27;s print out a single new line to move the cursor to the next line.
+
+00:02:47.937 --> 00:02:49.047
+Now why am I doing this?
+
+00:02:49.097 --> 00:02:54.952
+Well, this represents for each column of pyramid, and if you think about it on the
+
+00:02:54.952 --> 00:03:00.807
+first row, which is row 0, I actually want to print not zero bricks but one brick.
+
+00:03:01.147 --> 00:03:06.761
+That&#x27;s why I want to go ahead here and go from 0 to I plus 1, because if I is +01 +
+
+00:03:06.761 --> 00:03:11.495
+1 is 1, so my inner loop is going to go from 0 to 1, which is going to
+
+00:03:11.495 --> 00:03:12.577
+give me 1 brick.
+
+00:03:12.617 --> 00:03:15.602
+It&#x27;s a little annoying to think about the math, but this just makes sure that I&#x27;m
+
+00:03:15.602 --> 00:03:17.407
+actually getting bricks in the order I want them.
+
+00:03:17.577 --> 00:03:21.353
+And then it&#x27;s going to give me 2 bricks and then 3 and then 4, and between each of
+
+00:03:21.353 --> 00:03:23.287
+those rows it&#x27;s going to print a new line.

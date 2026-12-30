@@ -1,0 +1,175 @@
+WEBVTT
+
+00:00:00.068 --> 00:00:03.935
+If I go ahead and open that text file that my browser just downloaded, we&#x27;ll see all
+
+00:00:03.935 --> 00:00:07.710
+of this text here, which at first glance might look a bit cryptic, but it actually
+
+00:00:07.710 --> 00:00:08.538
+follows a pattern.
+
+00:00:08.538 --> 00:00:13.098
+Notice this curly brace at the start and notice this closed curly brace at the end.
+
+00:00:13.098 --> 00:00:17.498
+Notice this open square bracket here and notice this closed square bracket here.
+
+00:00:17.498 --> 00:00:22.548
+And in between those pieces of syntax are a whole bunch of strings and values.
+
+00:00:22.548 --> 00:00:24.818
+In fact, a whole bunch of key value pairs.
+
+00:00:24.818 --> 00:00:28.914
+What we&#x27;re looking at here is a standard text format known as JSON-- JavaScript
+
+00:00:28.914 --> 00:00:32.958
+Object Notation, which yes, is technically related to yet, another programming
+
+00:00:32.958 --> 00:00:34.358
+language called JavaScript.
+
+00:00:34.358 --> 00:00:40.100
+But JSON itself is typically used nowadays as a language agnostic format for
+
+00:00:40.100 --> 00:00:42.668
+exchanging data between computers.
+
+00:00:42.668 --> 00:00:45.638
+By language agnostic, I mean you don&#x27;t have to use JavaScript.
+
+00:00:45.638 --> 00:00:49.838
+You can use Python or any other language to read JSON or write it as well.
+
+00:00:49.838 --> 00:00:54.263
+And it&#x27;s a completely text-based format, which means that if I visit that URL with
+
+00:00:54.263 --> 00:00:57.338
+my browser, what gets downloaded is just a bunch of text.
+
+00:00:57.338 --> 00:01:02.472
+But that text is formatted in a standard way using curly braces and square bracket
+
+00:01:02.472 --> 00:01:07.418
+using quotes and some colons that ultimately contains all of the information in
+
+00:01:07.418 --> 00:01:12.551
+Apple&#x27;s database on Weezer&#x27;s song, at least, the first one because I limited it to
+
+00:01:12.551 --> 00:01:13.928
+one in their database.
+
+00:01:13.928 --> 00:01:16.583
+And that&#x27;s an API, an application programming interface.
+
+00:01:16.583 --> 00:01:20.901
+Really, when it comes to APIs, you should be not sending back snippets of HTML, but
+
+00:01:20.901 --> 00:01:21.985
+really the raw data.
+
+00:01:21.985 --> 00:01:27.257
+And so in fact, very common in the world of APIs is to use something called JSON,
+
+00:01:27.257 --> 00:01:29.015
+JavaScript Object Notation.
+
+00:01:29.015 --> 00:01:33.091
+A bit of a mouthful, but what it means is that instead of sending back all of that
+
+00:01:33.091 --> 00:01:36.321
+HTML, what you should probably send back is really the equivalent
+
+00:01:36.321 --> 00:01:37.465
+of a Python dictionary.
+
+00:01:37.465 --> 00:01:39.655
+JavaScript doesn&#x27;t have dictionaries, per se.
+
+00:01:39.655 --> 00:01:42.115
+JavaScript has what the world calls objects.
+
+00:01:42.115 --> 00:01:44.515
+But for our purposes here, they are the same.
+
+00:01:44.515 --> 00:01:49.657
+And in fact, what you see on the slide here is a snippet of JavaScript Object
+
+00:01:49.657 --> 00:01:54.132
+Notation that wonderfully happens to be the same format that we use
+
+00:01:54.132 --> 00:01:55.935
+in Python for dictionaries.
+
+00:01:56.798 --> 00:02:02.618
+And so say we wanted to go use this thing, this API called randomuser.me.
+
+00:02:02.618 --> 00:02:03.998
+How do I know how to do it?
+
+00:02:03.998 --> 00:02:07.778
+Well, it turns out they have a pretty decent documentation page.
+
+00:02:07.778 --> 00:02:10.088
+And if you scroll down, you can see how to use.
+
+00:02:13.528 --> 00:02:17.926
+The way to use this random generator API is to use Ajax, which we
+
+00:02:17.926 --> 00:02:19.618
+talked about in the CS50.
+
+00:02:19.618 --> 00:02:21.598
+Asynchronous JavaScript and XML.
+
+00:02:21.598 --> 00:02:26.278
+So in other words, we can send fetches without refreshing the whole page.
+
+00:02:26.278 --> 00:02:28.688
+And so ignore this usage of that Ajax.
+
+00:02:28.688 --> 00:02:31.148
+We&#x27;re going to use this thing called fetch in a little bit.
+
+00:02:31.148 --> 00:02:32.958
+But this will show you how to use this API.
+
+00:02:36.168 --> 00:02:38.458
+So say we want to get a bunch of random users.
+
+00:02:38.458 --> 00:02:41.448
+The way we do that is we visit this URL.
+
+00:02:41.448 --> 00:02:47.456
+So if we visit https://randomuser.me/api/?results=5000, we will
+
+00:02:47.456 --> 00:02:50.508
+actually get 5,000 results back.
+
+00:02:50.508 --> 00:02:54.238
+And so let&#x27;s just visit that URL.
+
+00:02:54.238 --> 00:03:01.596
+So if I just copy that, open a new tab, and paste that, I get a bunch
+
+00:03:01.596 --> 00:03:04.368
+of this stuff called JSON.
+
+00:03:04.368 --> 00:03:08.178
+Or in other words, JavaScript Object Notation.
+
+00:03:08.178 --> 00:03:11.468
+And if you look closely, you see results.
+
+00:03:11.468 --> 00:03:17.073
+This first person&#x27;s, their gender is female, their name is Miss Nicole Ramos, their
+
+00:03:17.073 --> 00:03:22.745
+location is at this address, they live in the city, and a bunch of other information
+
+00:03:22.745 --> 00:03:24.568
+about this particular user.
+
+00:03:24.568 --> 00:03:28.792
+And if we scroll down, we&#x27;ll see 5,000 other randomly-generated users.

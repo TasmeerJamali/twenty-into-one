@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.531
+And so for this, what we&#x27;re going to do is introduce another language called CSS, or
+
+00:00:04.531 --> 00:00:09.198
+Cascading Style Sheets, which is another language, but not a programming language,
+
+00:00:09.198 --> 00:00:13.580
+via which you can specify how certain tags should be appearing on the screen.
+
+00:00:13.580 --> 00:00:16.670
+For instance, we&#x27;ve already seen tags like H1, H2, H3.
+
+00:00:16.670 --> 00:00:20.694
+And I described those as big and bold, and not quite as big and bold, and not quite
+
+00:00:20.694 --> 00:00:21.470
+as big and bold.
+
+00:00:21.470 --> 00:00:23.830
+But what do we mean by bold and big?
+
+00:00:23.830 --> 00:00:27.860
+It would be nice if we could actually use font sizes or pixel sizes.
+
+00:00:27.860 --> 00:00:30.650
+It would be nice if we could introduce colors and other aesthetics.
+
+00:00:30.650 --> 00:00:35.647
+And indeed, CSS allows you to adorn the structure of your page with the last mile of
+
+00:00:35.647 --> 00:00:39.335
+detail, so to speak-- the colors, the sizing, the spacing, the
+
+00:00:39.335 --> 00:00:41.120
+positioning, and so much more.
+
+00:00:41.120 --> 00:00:44.190
+Now, in order to do this, we&#x27;re going to need to introduce one other
+
+00:00:44.190 --> 00:00:45.680
+term of art, namely &quot;properties.&quot;
+
+00:00:45.680 --> 00:00:49.370
+And frankly, at this point, we&#x27;re just coming up with different words for the same
+
+00:00:49.370 --> 00:00:51.170
+ideas in all of these various languages.
+
+00:00:51.170 --> 00:00:56.090
+But properties are sets of, not surprisingly, key value pairs.
+
+00:00:56.090 --> 00:01:00.639
+A property allows you to specify the color of something is this value, or the margin
+
+00:01:00.639 --> 00:01:04.700
+for this something is this value, or the height of something is this value.
+
+00:01:04.700 --> 00:01:10.046
+So &quot;properties&quot; is just the term of art used in the CSS world to describe key value
+
+00:01:10.046 --> 00:01:15.135
+pairs, just like &quot;attributes&quot; is the word used in the world of HTML to describe
+
+00:01:15.135 --> 00:01:20.481
+their key value pairs-- same idea for as far back as the dictionaries with which we
+
+00:01:20.481 --> 00:01:22.220
+introduced this here topic.
+
+00:01:22.375 --> 00:01:26.325
+So next thing we can talk about then is CSS.
+
+00:01:26.325 --> 00:01:33.642
+So this is the part that gives us that style, those colors, interesting design
+
+00:01:33.642 --> 00:01:38.145
+components that we can implement on the website.
+
+00:01:38.145 --> 00:01:41.035
+And how exactly does CSS work?
+
+00:01:41.035 --> 00:01:43.945
+Well, the syntax for it is relatively simple.
+
+00:01:43.945 --> 00:01:49.450
+We just need to have a selector, so something that CSS can identify what element
+
+00:01:49.450 --> 00:01:50.895
+you&#x27;re talking about.
+
+00:01:50.895 --> 00:01:56.413
+If I&#x27;m just going to say, OK, make this bold or make this red, CSS is going to be
+
+00:01:56.413 --> 00:01:57.775
+like, make what red.
+
+00:01:57.775 --> 00:02:01.225
+It needs to know exactly what elements you want to change.
+
+00:02:01.225 --> 00:02:02.865
+And this is where selectors come in.
+
+00:02:02.933 --> 00:02:08.325
+In order to do that, just as we&#x27;ve used attributes in the past to add additional
+
+00:02:08.325 --> 00:02:13.853
+information to this particular HTML page, we can do a very similar thing with CSS.
+
+00:02:13.853 --> 00:02:19.093
+We can specify that we&#x27;re going to give this h1 element a style attribute.
+
+00:02:19.093 --> 00:02:20.633
+And that is going to be equal to.
+
+00:02:20.633 --> 00:02:25.401
+And then in quotation marks, we&#x27;re going to provide all of the CSS properties that
+
+00:02:25.401 --> 00:02:28.193
+we would like to add to this particular element.
+
+00:02:28.193 --> 00:02:32.706
+So the way that CSS styling works is that we can give elements individual CSS
+
+00:02:32.706 --> 00:02:37.277
+properties, where a property is something like the color of the element or the
+
+00:02:37.277 --> 00:02:38.743
+alignment of the element.
+
+00:02:38.743 --> 00:02:41.273
+And each of those properties has a default value.
+
+00:02:41.273 --> 00:02:44.003
+But we can change its value to something else.
+
+00:02:44.003 --> 00:02:48.954
+So if, for example, I wanted to change the color of this heading, so that instead of
+
+00:02:48.954 --> 00:02:53.847
+a black heading, it displayed as the blue heading, I could say for this h1, I would
+
+00:02:53.847 --> 00:02:55.793
+like to give it a color property.
+
+00:02:55.793 --> 00:03:00.130
+And then to give the color property of value, I say color colon and then the value
+
+00:03:00.130 --> 00:03:01.823
+that I would like to give to it.
+
+00:03:01.823 --> 00:03:07.648
+So color colon blue, for example, followed by a semicolon will change the color of
+
+00:03:07.648 --> 00:03:09.353
+this h1 element to blue.
+
+00:03:09.458 --> 00:03:12.058
+Here&#x27;s the C in CSS cascading.
+
+00:03:12.058 --> 00:03:13.988
+It&#x27;s more like a waterfall effect.
+
+00:03:13.988 --> 00:03:19.857
+And if I go up to a parent tag here, like, the body is the parent of all three divs,
+
+00:03:19.857 --> 00:03:24.748
+I could put the style attribute here and say text-align: center there.
+
+00:03:24.748 --> 00:03:28.774
+And that has the effect of cascading down onto all three of the children that are
+
+00:03:28.774 --> 00:03:29.768
+nested inside of it.
+
+00:03:29.768 --> 00:03:34.258
+So now it&#x27;s sort of better designed because I&#x27;ve only said text-align: center once.
+
+00:03:34.258 --> 00:03:38.458
+If I go back to the web page and reload, it has no functional impact visually.
+
+00:03:38.458 --> 00:03:39.508
+But it&#x27;s better design.
+
+00:03:39.508 --> 00:03:43.780
+Because if I want to align it left, or right, or center, I can change it in one
+
+00:03:43.780 --> 00:03:45.888
+place and not three independent places.

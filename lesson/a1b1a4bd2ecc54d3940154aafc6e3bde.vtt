@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.497
+But now what I&#x27;d like to do is add the ability to keep track of what the user typed
+
+00:00:04.497 --> 00:00:07.747
+in so we can tell if the user correctly typed in the answer
+
+00:00:07.747 --> 00:00:09.345
+to this mathematical problem.
+
+00:00:09.345 --> 00:00:10.815
+And how would I do that?
+
+00:00:10.815 --> 00:00:14.891
+Well, the state represents any information that we need to keep track
+
+00:00:14.891 --> 00:00:16.545
+of inside of this component.
+
+00:00:16.545 --> 00:00:21.393
+And so in addition to storing the two numbers inside of the state, I likely also
+
+00:00:21.393 --> 00:00:26.482
+need to keep track of a third piece of information, which is the response-- what did
+
+00:00:26.482 --> 00:00:28.785
+the user type in into this text field?
+
+00:00:28.785 --> 00:00:33.136
+And so we&#x27;ll add a third part of the state called response that initially will just
+
+00:00:33.136 --> 00:00:34.185
+be the empty string.
+
+00:00:34.185 --> 00:00:35.895
+It will just be nothing.
+
+00:00:35.895 --> 00:00:40.977
+And then this input field, I&#x27;m going to give it a value, and the value
+
+00:00:40.977 --> 00:00:43.155
+is going to be state.response.
+
+00:00:43.155 --> 00:00:47.754
+Whatever the user typed in as the response, that&#x27;s stored inside of the state, and
+
+00:00:47.754 --> 00:00:51.455
+that is going to be the value of what shows up in the input field.
+
+00:00:51.455 --> 00:00:55.558
+And so that way, whatever is in the input field will have access to it inside of
+
+00:00:55.558 --> 00:00:57.045
+this state.response variable.
+
+00:00:57.045 --> 00:00:59.655
+But there is a problem, and here&#x27;s the problem.
+
+00:00:59.655 --> 00:01:02.225
+I&#x27;ll try refreshing the page, I&#x27;ll go into this text field.
+
+00:01:02.225 --> 00:01:03.555
+And let&#x27;s say I know the answer.
+
+00:01:03.555 --> 00:01:05.325
+I know 2 plus 4 is equal to 6.
+
+00:01:05.325 --> 00:01:08.685
+I&#x27;m now going to press 6 on my keyboard.
+
+00:01:08.685 --> 00:01:11.445
+But as I press 6 on the keyboard, nothing&#x27;s happening.
+
+00:01:11.445 --> 00:01:16.186
+No 6 is appearing inside of the text field, even though I am pressing the
+
+00:01:16.186 --> 00:01:17.485
+key on the keyboard.
+
+00:01:17.485 --> 00:01:18.195
+So why is that?
+
+00:01:18.195 --> 00:01:20.475
+Why is the text field not updating?
+
+00:01:20.475 --> 00:01:25.891
+Well, the reason is the value of the input field, whatever appears in the input
+
+00:01:25.891 --> 00:01:31.649
+field, is this value, state.response, and state.response is always this empty string
+
+00:01:31.649 --> 00:01:35.145
+and never changing what state.response is equal to.
+
+00:01:35.145 --> 00:01:37.605
+And so I need to change this a little bit.
+
+00:01:37.605 --> 00:01:42.750
+I need to add as an attribute to this input field onChange, meaning when the input
+
+00:01:42.750 --> 00:01:45.042
+field changes, I need to do something.
+
+00:01:45.042 --> 00:01:48.982
+Well, maybe this game is going to keep score by maintaining a number for how many
+
+00:01:48.982 --> 00:01:50.792
+questions the user has gotten right.
+
+00:01:50.792 --> 00:01:55.209
+And every time the user gets a question right, we could increase that score by 1,
+
+00:01:55.209 --> 00:01:59.190
+and any time the user gets a question wrong, we could decrease that score
+
+00:01:59.190 --> 00:02:00.172
+by 1, for example.
+
+00:02:00.172 --> 00:02:01.722
+So how would we do that?
+
+00:02:01.722 --> 00:02:06.934
+Well, the score is some piece of state inside of the application, and so we&#x27;re going
+
+00:02:06.934 --> 00:02:08.672
+to need to add to the state.
+
+00:02:08.672 --> 00:02:13.832
+Right now in the state, we&#x27;re storing the number 1, a number 2, and a response.
+
+00:02:13.832 --> 00:02:19.472
+I&#x27;ll add to that a score where the score is going to start out as just 0.
+
+00:02:19.472 --> 00:02:22.092
+And we can render that score on the page.
+
+00:02:22.092 --> 00:02:28.807
+If I scroll down to where we&#x27;re returning the div to render, let&#x27;s add another div
+
+00:02:28.807 --> 00:02:34.458
+that says the score is, and then using curly braces, plug in whatever
+
+00:02:34.458 --> 00:02:36.752
+the value of state.score is.
+
+00:02:36.752 --> 00:02:41.751
+Whatever the score is, let&#x27;s figure that out from the state and let&#x27;s display that
+
+00:02:41.751 --> 00:02:43.092
+in the user interface.
+
+00:02:43.092 --> 00:02:47.501
+So now this user interface shows not only a question and an input field,
+
+00:02:47.501 --> 00:02:48.542
+but also a score.
+
+00:02:48.542 --> 00:02:53.352
+And the score starts out as just the number 0.
+
+00:02:53.352 --> 00:02:56.652
+So let&#x27;s now go back to this function.
+
+00:02:56.652 --> 00:03:00.816
+When a key is pressed, if it&#x27;s the Enter key, let&#x27;s check to see if they got the
+
+00:03:00.816 --> 00:03:01.962
+answer right or wrong.
+
+00:03:01.962 --> 00:03:05.142
+We check-- did the user actually get the question right?
+
+00:03:05.142 --> 00:03:07.372
+If so, what should we do?
+
+00:03:07.372 --> 00:03:09.312
+Well, we should increase the score.
+
+00:03:09.312 --> 00:03:10.622
+And how do we do that?
+
+00:03:10.622 --> 00:03:13.362
+We do that by calling the setState function.
+
+00:03:13.362 --> 00:03:16.929
+All of the state is going to be the same, so using that dot dot
+
+00:03:16.929 --> 00:03:18.402
+dot state spread operator.
+
+00:03:18.402 --> 00:03:25.172
+The only thing that&#x27;s different is the score is going to be state.score plus 1.
+
+00:03:25.172 --> 00:03:29.452
+So we&#x27;re updating the state to increase the score by 1.
+
+00:03:29.458 --> 00:03:32.957
+Now, this game is pretty easy to get a high score on right now, because I can just
+
+00:03:32.957 --> 00:03:36.715
+keep pressing return over and over and over, and the question&#x27;s never changing.
+
+00:03:36.715 --> 00:03:38.285
+My response is already there.
+
+00:03:38.285 --> 00:03:41.165
+And so the score keeps going up and up and up.
+
+00:03:41.165 --> 00:03:43.505
+So let&#x27;s make the game a little bit more interesting.
+
+00:03:43.505 --> 00:03:48.112
+Every time the user gets a question right, let&#x27;s display a new question
+
+00:03:48.112 --> 00:03:49.345
+for them to answer.
+
+00:03:49.345 --> 00:03:50.765
+And how would we do that?
+
+00:03:50.765 --> 00:03:55.752
+Well, the question that&#x27;s displayed to the user is based on two underlying pieces of
+
+00:03:55.752 --> 00:03:57.355
+the state of the component.
+
+00:03:57.355 --> 00:04:02.485
+It&#x27;s based on state.num1 and it&#x27;s based on state.num2.
+
+00:04:02.485 --> 00:04:08.316
+So if I want to change the question, all I have to do is when the user gets the
+
+00:04:08.316 --> 00:04:14.516
+question right and I&#x27;m updating the state, instead of only updating the score, let&#x27;s
+
+00:04:14.516 --> 00:04:16.435
+also update num1 and num2.
+
+00:04:16.435 --> 00:04:20.957
+And I could set these to be specific values, maybe like 5 and 10 for example, but
+
+00:04:20.957 --> 00:04:24.865
+let&#x27;s make it more interesting and display a random number every time.
+
+00:04:24.865 --> 00:04:29.107
+We&#x27;ll generate a random number, and so the user will be adding two random numbers
+
+00:04:29.107 --> 00:04:31.667
+together every time they get a new question right.

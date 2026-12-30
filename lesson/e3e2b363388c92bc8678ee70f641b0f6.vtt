@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.446
+We&#x27;re going to use a model known as the bag-of-words model, which is a model that
+
+00:00:04.446 --> 00:00:07.680
+represents text as just an unordered collection of words.
+
+00:00:07.680 --> 00:00:11.360
+For the purpose of this model, we&#x27;re not going to worry about the sequence and the
+
+00:00:11.360 --> 00:00:15.084
+ordering of the words, which word came first, second, or third, we&#x27;re just going to
+
+00:00:15.084 --> 00:00:17.910
+treat the text as a collection of words in no particular order.
+
+00:00:17.910 --> 00:00:19.660
+And we&#x27;re losing information there, right?
+
+00:00:19.660 --> 00:00:22.900
+The order of words is important, and we&#x27;ll come back to that a little bit later.
+
+00:00:22.900 --> 00:00:27.820
+But for now, to simplify our model, it&#x27;ll help us tremendously just to think about
+
+00:00:27.820 --> 00:00:30.400
+text as some unordered collection of words.
+
+00:00:30.844 --> 00:00:32.634
+So how might we approach this problem?
+
+00:00:32.634 --> 00:00:35.014
+Well, let&#x27;s take a look at some sample product reviews.
+
+00:00:35.014 --> 00:00:38.004
+Here are some sample prep reviews that we might come up with.
+
+00:00:38.004 --> 00:00:38.934
+My grandson loved it.
+
+00:00:38.934 --> 00:00:39.894
+So much fun.
+
+00:00:39.894 --> 00:00:42.294
+Product broke after a few days.
+
+00:00:42.294 --> 00:00:44.374
+One of the best games I&#x27;ve played in a long time.
+
+00:00:44.374 --> 00:00:45.414
+Kind of cheap and flimsy.
+
+00:00:45.414 --> 00:00:46.404
+Not worth it.
+
+00:00:46.404 --> 00:00:50.577
+Different product reviews that you might imagine seeing on Amazon, or eBay, or some
+
+00:00:50.577 --> 00:00:53.694
+other website where people are selling products, for instance.
+
+00:00:53.694 --> 00:00:57.236
+And we humans can pretty easily categorize these into positive
+
+00:00:57.236 --> 00:00:59.064
+sentiment or negative sentiment.
+
+00:00:59.064 --> 00:01:01.985
+We&#x27;d probably say that the first and the third one, those
+
+00:01:01.985 --> 00:01:03.624
+are positive sentiment messages.
+
+00:01:03.624 --> 00:01:08.064
+The second one and the fourth one, those are probably negative sentiment messages.
+
+00:01:08.064 --> 00:01:10.684
+But how could a computer do the same thing?
+
+00:01:10.684 --> 00:01:15.852
+How could it try and take these reviews and assess, are they positive
+
+00:01:15.852 --> 00:01:17.424
+or are they negative?
+
+00:01:17.424 --> 00:01:22.159
+Well, ultimately, it depends upon the words that happen to be in this particular--
+
+00:01:22.159 --> 00:01:25.854
+these particular reviews-- inside of these particular sentences.
+
+00:01:25.854 --> 00:01:29.866
+For now we&#x27;re going to ignore the structure and how the words are related to each
+
+00:01:29.866 --> 00:01:33.234
+other, and we&#x27;re just going to focus on what the words actually are.
+
+00:01:33.234 --> 00:01:38.334
+So there are probably some key words here, words like loved, and fun, and best.
+
+00:01:38.334 --> 00:01:43.245
+Those probably show up in more positive reviews, whereas words like broke, and
+
+00:01:43.245 --> 00:01:48.408
+cheap, and flimsy-- well, those are words that probably are more likely to come up
+
+00:01:48.408 --> 00:01:51.934
+inside of negative reviews, instead of positive reviews.
+
+00:01:51.934 --> 00:01:56.321
+So one way to approach this sort of text analysis idea is to say, let&#x27;s, for now,
+
+00:01:56.321 --> 00:02:00.870
+ignore the structures of these sentences-- to say, we&#x27;re not going to care about how
+
+00:02:00.870 --> 00:02:02.874
+it is the words relate to each other.
+
+00:02:02.874 --> 00:02:06.298
+We&#x27;re not going to try and parse these sentences to construct the grammatical
+
+00:02:06.298 --> 00:02:07.854
+structure like we saw a moment ago.
+
+00:02:07.854 --> 00:02:11.903
+But we can probably just rely on the words that were actually used-- rely on the
+
+00:02:11.903 --> 00:02:16.053
+fact that the positive reviews are more likely to have words like best, and loved,
+
+00:02:16.053 --> 00:02:20.152
+and fun, and that the negative reviews are more likely to have the negative words
+
+00:02:20.152 --> 00:02:21.958
+that we&#x27;ve highlighted there as well.
+
+00:02:22.183 --> 00:02:26.033
+And now we can think of about what-- I want to know whether D1 and D2 are similar.
+
+00:02:26.033 --> 00:02:28.993
+And I&#x27;ve thought about my document as a collection of words.
+
+00:02:28.993 --> 00:02:33.233
+Maybe they&#x27;re similar if they share a lot of words in common.
+
+00:02:33.233 --> 00:02:36.353
+So that&#x27;s the idea.
+
+00:02:36.353 --> 00:02:42.993
+Look at shared words and use that to define document distance.
+
+00:02:42.993 --> 00:02:45.303
+This is obviously only one way to define distance.
+
+00:02:45.303 --> 00:02:46.973
+It&#x27;ll be the way we do it in this class.
+
+00:02:46.973 --> 00:02:51.423
+But there are lots of other possibilities.
+
+00:02:51.423 --> 00:02:58.503
+So I&#x27;m going to think of a document.
+
+00:02:58.503 --> 00:02:59.553
+It&#x27;s a sequence of words.
+
+00:02:59.553 --> 00:03:02.853
+But I could also think of it as a vector.
+
+00:03:05.783 --> 00:03:13.829
+So if I have a document D and I have a word W, this D of W is going to be the number
+
+00:03:13.829 --> 00:03:17.853
+of times that word occurs in the document.
+
+00:03:17.853 --> 00:03:21.993
+So, number of recurrences W in the document D.
+
+00:03:21.993 --> 00:03:23.833
+So it&#x27;s a number.
+
+00:03:23.833 --> 00:03:25.173
+It&#x27;s an integer.
+
+00:03:25.173 --> 00:03:27.203
+Non-negative integer.
+
+00:03:27.203 --> 00:03:28.293
+Could be 0.
+
+00:03:28.293 --> 00:03:28.833
+Could be one.
+
+00:03:28.833 --> 00:03:31.133
+Could be a million.
+
+00:03:31.133 --> 00:03:33.903
+I think of this as a giant vector.
+
+00:03:33.903 --> 00:03:38.493
+A vector is indexed by all words.
+
+00:03:38.493 --> 00:03:40.803
+And for each of them, there&#x27;s some frequency.
+
+00:03:40.803 --> 00:03:42.223
+Of lot of them are zero.
+
+00:03:42.223 --> 00:03:46.038
+And then some of them have some positive number occurrences.

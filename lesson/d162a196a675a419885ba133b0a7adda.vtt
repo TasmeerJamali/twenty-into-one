@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.024 --> 00:00:02.274
+Well, let&#x27;s consider what the problem really is.
+
+00:00:02.274 --> 00:00:06.681
+If this is how we represent any problem, the unsorted data that we might consume by
+
+00:00:06.681 --> 00:00:11.142
+typing things in randomly to a search engine or crawling the internet or just adding
+
+00:00:11.142 --> 00:00:14.274
+context in any old order to our phone is arguably unsorted.
+
+00:00:14.274 --> 00:00:16.494
+It&#x27;s certainly not alphabetically sorted by default.
+
+00:00:16.494 --> 00:00:18.084
+But we want to get it sorted.
+
+00:00:18.084 --> 00:00:22.194
+And so somewhere in here in this black box, we need a set of algorithms for actually
+
+00:00:22.194 --> 00:00:23.564
+sorting information as well.
+
+00:00:23.564 --> 00:00:29.983
+For instance, if we have these integers here unsorted-- 72541603-- effectively
+
+00:00:29.983 --> 00:00:36.484
+random, the problem of sorting, of course, is to turn it into 01234567 instead.
+
+00:00:36.484 --> 00:00:38.534
+And there&#x27;s a bunch of different ways to do this.
+
+00:00:38.583 --> 00:00:40.865
+So what is insertion sort?
+
+00:00:40.865 --> 00:00:50.746
+For i equals 1, 2, through n, given an input to be sorted, what we&#x27;re going to do is
+
+00:00:50.746 --> 00:00:56.745
+we&#x27;re going to insert A of i in the right position.
+
+00:00:56.745 --> 00:01:04.878
+And we&#x27;re going to assume that we are sort of midway through the sorting process,
+
+00:01:04.878 --> 00:01:09.195
+where we have sorted A 0 through i minus 1.
+
+00:01:09.195 --> 00:01:15.865
+And we&#x27;re going to expand this to this array to have i plus 1 elements.
+
+00:01:15.865 --> 00:01:21.105
+And A of i is going to get inserted into the correct position.
+
+00:01:21.105 --> 00:01:35.532
+And we&#x27;re going to do this by pairwise swaps down to the correct position for the
+
+00:01:35.532 --> 00:01:41.765
+number that is initially in A of i.
+
+00:01:42.557 --> 00:01:50.087
+Does this help the swaps for an array data structure?
+
+00:01:50.087 --> 00:01:56.817
+No, because binary search will require insertion into A of 0 though i minus 1.
+
+00:01:56.817 --> 00:01:58.027
+So here&#x27;s the problem.
+
+00:01:58.027 --> 00:02:04.650
+Why don&#x27;t we have a full-fledged theta n log n algorithm, regardless of the cost of
+
+00:02:04.650 --> 00:02:06.087
+compares or swaps?
+
+00:02:06.087 --> 00:02:07.617
+We don&#x27;t quite have that.
+
+00:02:07.617 --> 00:02:15.798
+We don&#x27;t quite have that because we need to insert our A of i into the right
+
+00:02:15.798 --> 00:02:19.997
+position into A of 0 through i minus 1.
+
+00:02:19.997 --> 00:02:23.147
+You do that if you have an array structure, it might get into the middle.
+
+00:02:23.147 --> 00:02:25.487
+And you have to shift things over to the right.
+
+00:02:25.487 --> 00:02:28.779
+And when you shift things over to the right, in the worst case, you may be shifting
+
+00:02:28.779 --> 00:02:30.127
+a lot of things over to the right.
+
+00:02:30.127 --> 00:02:32.777
+And that gets back to worst case complexity of theta n.
+
+00:02:35.347 --> 00:02:41.347
+So a binary search in insertion sort gives you theta n log n for compares.
+
+00:02:41.347 --> 00:02:43.047
+But it&#x27;s still theta n squared for swaps.

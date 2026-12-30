@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.059
+If we&#x27;re only using a relatively small key of 1 or 13 or 14 or 15, they could, if
+
+00:00:05.059 --> 00:00:08.739
+they really cared, just brute force their way through it.
+
+00:00:08.739 --> 00:00:12.647
+And this is actually a technical term, much like in yesteryear, using a battering
+
+00:00:12.647 --> 00:00:15.589
+ram to brute force your way into a castle door, for instance.
+
+00:00:15.589 --> 00:00:21.459
+Brute force digitally means try 1, try 2, try 3, try 4-- try all possible keys.
+
+00:00:21.459 --> 00:00:25.909
+And eventually, the plaintext is going to pop back out if you have enough time.
+
+00:00:25.969 --> 00:00:28.009
+Now, the math here is pretty straightforward too.
+
+00:00:28.009 --> 00:00:34.439
+If you have 94 possibilities, but you have eight characters in total now, now that&#x27;s
+
+00:00:34.439 --> 00:00:36.199
+94 to the eighth power.
+
+00:00:36.199 --> 00:00:42.175
+And does anyone want a ballpark just how many passwords are possible if it&#x27;s only
+
+00:00:42.175 --> 00:00:47.929
+eight characters, which isn&#x27;t even that long but you have eight of them total?
+
+00:00:47.929 --> 00:00:50.509
+Too many, comes back one answer.
+
+00:00:50.509 --> 00:00:51.909
+Too much to count.
+
+00:00:51.909 --> 00:00:53.199
+I see that we&#x27;ve given up here.
+
+00:00:53.199 --> 00:00:54.719
+But, oh, I did see one in the chat.
+
+00:00:54.719 --> 00:00:58.977
+It&#x27;s roughly this many possible passwords, which is actually a little
+
+00:00:58.977 --> 00:01:00.149
+hard to figure out.
+
+00:01:00.149 --> 00:01:05.369
+So this is, let&#x27;s see, millions, billions, trillions quadrillions.
+
+00:01:05.369 --> 00:01:08.259
+So this is 6 quadrillion possibilities.
+
+00:01:08.259 --> 00:01:09.509
+So now we&#x27;re talking.
+
+00:01:09.509 --> 00:01:15.120
+Now the adversary is probably going to run out of time, run out of energy, run out
+
+00:01:15.120 --> 00:01:20.799
+of money, run out of lifetime if it&#x27;s going to take this much time to try to crack,
+
+00:01:20.799 --> 00:01:23.399
+so to speak, your particular password.
+
+00:01:23.399 --> 00:01:26.202
+And so here&#x27;s one of our first takeaways when it comes to
+
+00:01:26.202 --> 00:01:28.169
+cybersecurity and securing our accounts.
+
+00:01:28.169 --> 00:01:31.799
+It really is this game of relativity and resources.
+
+00:01:31.799 --> 00:01:37.350
+What we&#x27;re really doing here is not something fundamentally different by adding in
+
+00:01:37.350 --> 00:01:39.719
+digits and letters and punctuation.
+
+00:01:39.719 --> 00:01:42.809
+It sort of still the same formula, the same approach to our passwords.
+
+00:01:42.809 --> 00:01:48.273
+But as we add complexity, and as we make it longer and longer, we&#x27;re raising the bar
+
+00:01:48.273 --> 00:01:49.379
+to the adversary.
+
+00:01:49.379 --> 00:01:50.129
+Why?
+
+00:01:50.129 --> 00:01:55.477
+Well, so long as you and I don&#x27;t do something dumb like still choose 0000 0000 so
+
+00:01:55.477 --> 00:02:01.022
+long as we&#x27;re choosing something that&#x27;s pretty random in that range of 6 quadrillion
+
+00:02:01.022 --> 00:02:05.974
+possibilities, it&#x27;s going to take the adversary way more time than it would
+
+00:02:05.974 --> 00:02:09.539
+otherwise to brute force their way into that password.
+
+00:02:09.539 --> 00:02:13.768
+And so by the time they finally get into the account, you might have changed the
+
+00:02:13.768 --> 00:02:17.733
+password already, you might not be using the account anymore, or you or the
+
+00:02:17.733 --> 00:02:20.429
+adversary might not even be on this planet anymore.
+
+00:02:21.088 --> 00:02:33.855
+And so anti-hammering defenses are basically designed to rate limit the number of
+
+00:02:33.855 --> 00:02:40.948
+password guesses that a bad client can issue.
+
+00:02:47.218 --> 00:02:51.103
+Because the idea here is that if you&#x27;ve got some clients who&#x27;s trying to launch one
+
+00:02:51.103 --> 00:02:54.987
+of these brute force guesses against the password, you don&#x27;t want that client to be
+
+00:02:54.987 --> 00:02:58.778
+able to sit there in a tight loop and just say, is this the password, is this the
+
+00:02:58.778 --> 00:03:00.228
+password, is this the password?
+
+00:03:00.228 --> 00:03:03.878
+So one way we can do anti-hamming it just do that rate limiting.
+
+00:03:03.878 --> 00:03:08.136
+So the server will say, I will only accept let&#x27;s say three password guesses per
+
+00:03:08.136 --> 00:03:09.968
+second from any particular client.
+
+00:03:09.968 --> 00:03:16.028
+You could also mention imagine implementing timeouts here.
+
+00:03:16.028 --> 00:03:20.771
+So maybe the client can issue a bunch of password requests in a row, but then after,
+
+00:03:20.771 --> 00:03:25.458
+let&#x27;s say, 10 of them are wrong, the server says, OK you got to hold on, I will not
+
+00:03:25.458 --> 00:03:30.088
+accept any more requests from you for, let&#x27;s say, 10 seconds, something like that.
+
+00:03:30.088 --> 00:03:33.538
+And so both of these things are designed for preventing brute force attacks.
+
+00:03:33.538 --> 00:03:38.489
+And so, for example, like some smart cars have these types of defenses, some TPNs
+
+00:03:38.489 --> 00:03:42.898
+have these kinds of defenses to basically stop against this brute force attack.

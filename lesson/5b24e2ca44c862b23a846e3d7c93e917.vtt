@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.371
+We&#x27;re going to start today a new unit. so we will be talking about limit theorems.
+
+00:00:07.371 --> 00:00:13.611
+So just to introduce the topic, let&#x27;s think of the following situation.
+
+00:00:13.611 --> 00:00:17.021
+There&#x27;s a population of penguins down at the South Pole.
+
+00:00:17.021 --> 00:00:22.398
+And if you were to pick a penguin at random and measure their height, the expected
+
+00:00:22.398 --> 00:00:27.841
+value of their height would be the average of the heights of the different penguins
+
+00:00:27.841 --> 00:00:29.021
+in the population.
+
+00:00:29.021 --> 00:00:33.261
+So suppose when you pick one, every penguin is equally likely.
+
+00:00:33.261 --> 00:00:37.391
+Then the expected value is just the average of all the penguins out there.
+
+00:00:37.391 --> 00:00:41.071
+So your boss asks you to find out what that the expected value is.
+
+00:00:41.071 --> 00:00:44.591
+One way would be to go and measure each and every penguin.
+
+00:00:44.591 --> 00:00:46.651
+That might be a little time consuming.
+
+00:00:46.651 --> 00:00:52.698
+So alternatively, what you can do is to go and pick penguins at random, pick a few
+
+00:00:52.698 --> 00:00:55.501
+of them, let&#x27;s say a number n of them.
+
+00:00:55.501 --> 00:00:58.471
+So you measure the height of each one.
+
+00:00:58.471 --> 00:01:04.825
+And then you calculate the average of the heights of those penguins
+
+00:01:04.825 --> 00:01:07.101
+that you have collected.
+
+00:01:07.101 --> 00:01:11.151
+So this is your estimate of the expected value.
+
+00:01:11.151 --> 00:01:19.940
+Now, we called this the sample mean, which is the mean value, but within the sample
+
+00:01:19.940 --> 00:01:22.481
+that you have collected.
+
+00:01:22.481 --> 00:01:28.892
+This is something that&#x27;s sort of feels the same as the expected value, which is
+
+00:01:28.892 --> 00:01:30.191
+again, the mean.
+
+00:01:30.191 --> 00:01:32.451
+But the expected value&#x27;s a different kind of mean.
+
+00:01:32.451 --> 00:01:37.883
+The expected value is the mean over the entire population, whereas the sample mean
+
+00:01:37.883 --> 00:01:41.991
+is the average over the smaller sample that you have measured.
+
+00:01:41.991 --> 00:01:44.381
+The expected value is a number.
+
+00:01:44.381 --> 00:01:47.271
+The sample mean is a random variable.
+
+00:01:47.271 --> 00:01:53.061
+It&#x27;s a random variable because the sample you have collected is random.
+
+00:01:53.061 --> 00:01:57.951
+Now, we think that this is a reasonable way of estimating the expectation.
+
+00:01:58.000 --> 00:02:00.681
+So let&#x27;s go look at some coin flips.
+
+00:02:00.681 --> 00:02:04.671
+So I wrote a simple program, flip.
+
+00:02:04.671 --> 00:02:12.461
+Just flip the coin some number of times and tells me what fraction came up heads.
+
+00:02:17.341 --> 00:02:28.481
+So we can run it, and let&#x27;s look at a-- suppose I flip a 100, I get 0.55.
+
+00:02:28.481 --> 00:02:32.521
+If I flip 10, I get 0.4.
+
+00:02:32.521 --> 00:02:40.571
+If I flip 10 again, I get 0.5.
+
+00:02:40.571 --> 00:02:48.411
+Now look at that, the same thing twice in a row but now I get 0.2.
+
+00:02:48.411 --> 00:02:54.640
+So obviously, I shouldn&#x27;t infer too much from 10 flips and even from 100
+
+00:02:54.640 --> 00:02:56.111
+where I got 0.55.
+
+00:02:56.111 --> 00:03:04.951
+Let&#x27;s see what happens if I flip 100 again, 0.41, big difference.
+
+00:03:04.951 --> 00:03:10.691
+So this is suggesting that we can&#x27;t feel very good about what happens here.
+
+00:03:10.691 --> 00:03:25.161
+Now if I do the following, well I&#x27;m feeling a little bit better about this, well for
+
+00:03:25.161 --> 00:03:31.191
+one bad reason and one good reason.
+
+00:03:31.191 --> 00:03:36.551
+The bad reason is, I know the answers 0.5, and these are both close to 0.5, so I
+
+00:03:36.551 --> 00:03:37.891
+feel warm and fuzzy.
+
+00:03:37.891 --> 00:03:38.981
+But that&#x27;s cheating.
+
+00:03:38.981 --> 00:03:42.901
+I wouldn&#x27;t need to write the simulation If I knew the answer.
+
+00:03:42.901 --> 00:03:46.805
+But mostly I feel good about it because I&#x27;m getting kind of the
+
+00:03:46.805 --> 00:03:48.231
+same answer every time.
+
+00:03:51.141 --> 00:03:54.131
+OK, and that&#x27;s important.
+
+00:03:54.131 --> 00:04:01.333
+The more I do, the more stable it gets with the larger the number of trials.
+
+00:04:01.734 --> 00:04:09.374
+Now notice that the law of large numbers here is about the fraction of
+
+00:04:09.374 --> 00:04:11.884
+times I get an outcome.
+
+00:04:11.884 --> 00:04:17.592
+It does not imply for example, that the absolute difference between the number of
+
+00:04:17.592 --> 00:04:22.384
+heads and the number of tails will get smaller as I run more trials.
+
+00:04:25.364 --> 00:04:26.124
+Right?
+
+00:04:26.124 --> 00:04:29.104
+It doesn&#x27;t say anything at all about that.
+
+00:04:29.104 --> 00:04:33.799
+It says the ratio of head to tails will approach 1, but not
+
+00:04:33.799 --> 00:04:36.000
+that the difference between them.

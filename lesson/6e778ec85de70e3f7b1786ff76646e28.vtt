@@ -1,0 +1,286 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.215
+Can anyone tell me what a tree is?
+
+00:00:02.215 --> 00:00:06.105
+Formally, not the outside thing.
+
+00:00:06.105 --> 00:00:08.455
+In graph land.
+
+00:00:08.455 --> 00:00:09.595
+Acyclic graph, close.
+
+00:00:12.315 --> 00:00:14.775
+Connected acyclic graph, good.
+
+00:00:14.775 --> 00:00:15.485
+That&#x27;s important.
+
+00:00:20.715 --> 00:00:29.765
+This is 604.2 stuff.
+
+00:00:29.765 --> 00:00:33.265
+OK, so how about a spanning tree?
+
+00:00:37.195 --> 00:00:37.695
+Sorry?
+
+00:00:37.695 --> 00:00:38.975
+It contains all the vertices.
+
+00:00:38.975 --> 00:00:40.765
+It contains all the vertices.
+
+00:00:40.765 --> 00:00:41.455
+Yeah.
+
+00:00:41.455 --> 00:00:43.575
+So let me go over here.
+
+00:00:49.215 --> 00:00:53.886
+Spanning means it contains all the vertices, so implicit here, I
+
+00:00:53.886 --> 00:00:56.075
+guess, is subtree or subgraph.
+
+00:00:56.075 --> 00:00:57.675
+You&#x27;re given a graph.
+
+00:00:57.675 --> 00:01:00.105
+You want a spanning tree of that graph.
+
+00:01:06.075 --> 00:01:08.865
+It&#x27;s going to be a tree that lives inside the graph.
+
+00:01:08.865 --> 00:01:12.987
+So we&#x27;re going to take some of the edges of G, make a tree out of them, make a
+
+00:01:12.987 --> 00:01:14.255
+connected acyclic graph.
+
+00:01:14.255 --> 00:01:17.671
+And that tree should hit all the vertices in G.
+
+00:01:17.671 --> 00:01:20.745
+So this is going to be a subset of
+
+00:01:20.745 --> 00:01:22.565
+the edges, or subgraph.
+
+00:01:27.925 --> 00:01:30.025
+Those edges should form a tree.
+
+00:01:35.385 --> 00:01:39.832
+And, I&#x27;ll say, hit all vertices of G.
+
+00:01:39.832 --> 00:01:45.390
+OK, if I just said they should form a tree,
+
+00:01:45.390 --> 00:01:55.025
+then I could say, well, I&#x27;ll take no edges, and here&#x27;s a tree with one vertex.
+
+00:01:55.025 --> 00:01:56.455
+That&#x27;s not very interesting.
+
+00:01:56.455 --> 00:02:00.381
+You want a vertex-- you want, basically, the vertex set of the tree to be the same
+
+00:02:00.381 --> 00:02:01.865
+as the vertex set of the graph.
+
+00:02:01.865 --> 00:02:03.415
+That&#x27;s the spanning property.
+
+00:02:03.958 --> 00:02:08.139
+So let&#x27;s first define what a minimum weight spanning tree is, just
+
+00:02:08.139 --> 00:02:09.576
+to be very precise.
+
+00:02:09.576 --> 00:02:12.006
+And then let&#x27;s have an algorithm.
+
+00:02:12.006 --> 00:02:17.186
+Maybe you have already ideas of how this could be done.
+
+00:02:17.186 --> 00:02:23.395
+It turns out actually that if you just start with a greedy approach, you just start
+
+00:02:23.395 --> 00:02:29.530
+to add sort of through the edges of minimum weight, that you can still add without
+
+00:02:29.530 --> 00:02:31.026
+creating any cycles.
+
+00:02:31.026 --> 00:02:35.426
+You will get an algorithm that is going to do the trick for you.
+
+00:02:35.426 --> 00:02:38.226
+So that&#x27;s kind of surprising.
+
+00:02:38.226 --> 00:02:40.946
+So let&#x27;s talk about the definition.
+
+00:02:44.956 --> 00:03:00.426
+So the minimum spanning tree of an edge weighted graph is defined as--
+
+00:03:06.806 --> 00:03:20.434
+It&#x27;s defined as the spanning tree of G such that it has the smallest
+
+00:03:20.434 --> 00:03:26.246
+possible sum of edge weights.
+
+00:03:27.834 --> 00:03:32.894
+It&#x27;s a relatively simple problem, but it&#x27;s not so easy to find an algorithm.
+
+00:03:32.894 --> 00:03:38.334
+You need to prove a lot to make sure that you really find the right tree.
+
+00:03:38.334 --> 00:03:45.625
+I guess the really naive algorithm here would be to try all spanning trees, compute
+
+00:03:45.625 --> 00:03:50.544
+the weight of each spanning tree and return the minimum.
+
+00:03:50.544 --> 00:03:51.614
+That sounds reasonable.
+
+00:03:51.614 --> 00:03:53.674
+That&#x27;s correct.
+
+00:03:53.674 --> 00:04:05.404
+But it&#x27;s bad, because-- n to the fourth, that would be nice.
+
+00:04:05.404 --> 00:04:06.354
+It&#x27;s larger than that.
+
+00:04:12.074 --> 00:04:16.634
+Maybe not so obvious, but it can be exponential.
+
+00:04:16.634 --> 00:04:19.504
+Here&#x27;s a graph where the number of spanning trees is exponential.
+
+00:04:23.764 --> 00:04:30.646
+This is a complete bipartite graph with two vertices on one side and n vertices on
+
+00:04:30.646 --> 00:04:37.694
+the other, and so you can-- let&#x27;s say we put these two edges into the spanning tree.
+
+00:04:37.694 --> 00:04:42.517
+And now, for each of these vertices, we can choose whether it connects to the left
+
+00:04:42.517 --> 00:04:44.104
+vertex or the right vertix.
+
+00:04:44.104 --> 00:04:46.644
+It can only do one, but it could do either one independently.
+
+00:04:46.644 --> 00:04:49.954
+So maybe this guy chooses the left one, this one chooses the right one.
+
+00:04:49.954 --> 00:04:51.664
+This one chooses the left one, and so on.
+
+00:04:51.664 --> 00:04:57.564
+If I have n vertices down here, I have 2 to the n different spanning trees.
+
+00:04:57.564 --> 00:05:01.414
+So there can be an exponential number.
+
+00:05:01.414 --> 00:05:03.264
+So that algorithm is not so good.
+
+00:05:03.679 --> 00:05:08.339
+This says that eating the largest cookie is actually a good thing to do.
+
+00:05:15.239 --> 00:05:19.003
+If we keep making locally optimal choices, will end up with
+
+00:05:19.003 --> 00:05:20.789
+a globally optimal solution.
+
+00:05:30.339 --> 00:05:31.699
+No tummy ache.
+
+00:05:37.399 --> 00:05:41.499
+This is something you wouldn&#x27;t expect to be true in general, but it&#x27;s going to be
+
+00:05:41.499 --> 00:05:43.069
+true for minimum spanning tree.
+
+00:05:43.069 --> 00:05:44.989
+And it&#x27;s true for a handful of other problems.
+
+00:05:45.121 --> 00:05:49.011
+Applications, well suppose you construct a tree like this.
+
+00:05:49.011 --> 00:05:52.321
+And process i0 now wants to use it to communicate.
+
+00:05:52.321 --> 00:05:55.681
+It wants to send a whole batch of messages to all the other nodes.
+
+00:05:55.681 --> 00:05:57.851
+It can just send them now on the tree.
+
+00:05:57.851 --> 00:06:02.101
+It&#x27;s an easy way to make sure messages reach everybody else in the network.
+
+00:06:02.101 --> 00:06:07.441
+Just send them on the edges of the breadth-first spanning tree.
+
+00:06:07.441 --> 00:06:13.897
+So now the messages, each individual message takes at most n message instances along
+
+00:06:13.897 --> 00:06:19.431
+the edges of the tree, because you only have to traverse the tree edges.
+
+00:06:19.431 --> 00:06:23.781
+No more dependence on the total number of edges in the network.
+
+00:06:23.781 --> 00:06:28.141
+And in fact, you can save time by pipelining a series of messages.
+
+00:06:28.141 --> 00:06:31.271
+So you can send them one round after the other.
+
+00:06:36.041 --> 00:06:39.601
+The other way, suppose you want to compute something globally.
+
+00:06:39.601 --> 00:06:42.731
+Suppose everybody starts with some initial value.
+
+00:06:42.731 --> 00:06:48.368
+And process i0 is going to try to determine the value of some function of
+
+00:06:48.368 --> 00:06:54.391
+everybody&#x27;s initial value, like the minimum or maximum or the sum or anything.
+
+00:06:54.391 --> 00:07:00.771
+Well you can do this while convergecasting on an already built BFS tree.
+
+00:07:00.771 --> 00:07:06.151
+So everybody can just send their information up the tree, and i0 can collect it all.
+
+00:07:06.151 --> 00:07:11.665
+In general, you can accumulate, you can do data aggregation as you go up the paths
+
+00:07:11.665 --> 00:07:12.471
+of the tree.
+
+00:07:12.471 --> 00:07:17.771
+So the message size doesn&#x27;t blow up.
+
+00:07:17.771 --> 00:07:22.227
+So if you want, for example, the sum of everybody&#x27;s values, everybody just sends
+
+00:07:22.227 --> 00:07:24.121
+their values up in a convergecast.
+
+00:07:24.121 --> 00:07:29.411
+And each node computes the sum of all the values in its sub-tree.
+
+00:07:29.411 --> 00:07:31.032
+So this is pretty efficient.

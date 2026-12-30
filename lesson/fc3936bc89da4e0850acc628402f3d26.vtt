@@ -1,0 +1,295 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.643
+So that then deals with issues about how we might go about scaling up these servers.
+
+00:00:04.643 --> 00:00:07.913
+But ultimately, the servers are not the entirety of the story.
+
+00:00:07.913 --> 00:00:11.949
+Inside of our applications, we mostly have writing web applications that interact
+
+00:00:11.949 --> 00:00:13.493
+and deal with data in some way.
+
+00:00:13.493 --> 00:00:16.283
+And there are multiple different databases that we&#x27;ve talked about.
+
+00:00:16.283 --> 00:00:20.623
+SQLite Light has been the default one that Django provides to us, which just stores
+
+00:00:20.623 --> 00:00:21.773
+data inside of a file.
+
+00:00:21.773 --> 00:00:25.733
+But as we begin to grow our applications, if we want to begin to scale them, it&#x27;s
+
+00:00:25.733 --> 00:00:29.644
+quite popular and quite common to put databases entirely somewhere separate-- to
+
+00:00:29.644 --> 00:00:33.554
+have a separate database server running somewhere else where the servers are all
+
+00:00:33.554 --> 00:00:37.612
+communicating with that database, whether it&#x27;s we&#x27;re running MySQL, or Postgres, or
+
+00:00:37.612 --> 00:00:39.323
+some other database system instead.
+
+00:00:39.323 --> 00:00:42.983
+And all of the servers then have access to that database.
+
+00:00:42.983 --> 00:00:48.090
+And so there, too, are considerations that we need to take into account-- issues of
+
+00:00:48.090 --> 00:00:51.413
+how it is that we go about scaling up these databases.
+
+00:00:51.413 --> 00:00:54.817
+In this picture, for example, you might imagine a load balancer that is
+
+00:00:54.817 --> 00:00:56.303
+communicating with two servers.
+
+00:00:56.303 --> 00:01:00.773
+But both of those servers, for example, need to be communicating with this database.
+
+00:01:00.773 --> 00:01:04.847
+And much like any server can only handle some number of requests, some number of
+
+00:01:04.847 --> 00:01:08.971
+users at any given time, databases, too, can only handle some number of requests,
+
+00:01:08.971 --> 00:01:11.823
+some concurrent number of connections at any given time.
+
+00:01:11.823 --> 00:01:16.674
+And so we need to begin to think about issues of how it is that we scale these
+
+00:01:16.674 --> 00:01:20.542
+databases as well in order to be able to handle more and more users.
+
+00:01:20.542 --> 00:01:26.377
+Well, one approach might be what&#x27;s called vertical scaling, trying to make this
+
+00:01:26.377 --> 00:01:31.253
+single server all the more quicker at replying to your queries.
+
+00:01:31.253 --> 00:01:37.108
+So vertical scaling is about increasing your application&#x27;s capacity by increasing
+
+00:01:37.108 --> 00:01:42.023
+the capacity of a single server, the computing power of that server.
+
+00:01:42.023 --> 00:01:47.619
+So whereas this was our regular, old server, you could imagine trying to vertically
+
+00:01:47.619 --> 00:01:53.214
+scale this server just making it more powerful, optimize your queries and have them
+
+00:01:53.214 --> 00:01:56.192
+run on this server faster than they did before.
+
+00:01:56.208 --> 00:02:01.399
+Now, sharding is great for really large data sets on the order of many, many, many
+
+00:02:01.399 --> 00:02:05.742
+gigabytes or terabytes of data that you just can&#x27;t fit on a single
+
+00:02:05.742 --> 00:02:07.584
+server or a single computer.
+
+00:02:07.584 --> 00:02:13.044
+Sharding involves taking some data set like that and essentially splitting it up in
+
+00:02:13.044 --> 00:02:16.464
+some logical way across multiple servers, like this.
+
+00:02:16.464 --> 00:02:20.004
+And maybe for simplicity you have some database of names.
+
+00:02:20.004 --> 00:02:25.628
+And you decide that all of those names that begin with, let&#x27;s say, A to I end up on
+
+00:02:25.628 --> 00:02:27.864
+this server here, this first one.
+
+00:02:27.864 --> 00:02:33.264
+But then all those names J through R, well, they get stored on this server here.
+
+00:02:33.264 --> 00:02:37.324
+And S through Z, they get stored on this third server here.
+
+00:02:37.324 --> 00:02:42.049
+So our data has been split, or sharded, across multiple instances
+
+00:02:42.049 --> 00:02:43.794
+of some database server.
+
+00:02:43.794 --> 00:02:49.612
+And this is helpful because if I had a really large data set, it now is smaller on
+
+00:02:49.612 --> 00:02:51.954
+every individual database server.
+
+00:02:51.954 --> 00:02:55.284
+You could also organize your data by, let&#x27;s say, primary key.
+
+00:02:55.284 --> 00:02:58.764
+Maybe you have 3,000 rows, or 3,000 records.
+
+00:02:58.764 --> 00:03:03.084
+And the first 1 through 1,000, those go on this first server.
+
+00:03:03.084 --> 00:03:07.764
+The second, 1,001 to 2,000 inclusive, those go on the second server.
+
+00:03:07.764 --> 00:03:13.614
+And 2,001 to 3,000 also inclusive, those go on that third server.
+
+00:03:13.614 --> 00:03:18.844
+Now, there&#x27;s a lot of thought that goes behind the best way to shard your data.
+
+00:03:18.844 --> 00:03:25.152
+The goal is to really to avoid what we call a hotspot, wherein one database server
+
+00:03:25.152 --> 00:03:29.614
+becomes more frequently accessed or requested than others.
+
+00:03:29.614 --> 00:03:36.384
+Let&#x27;s say for some reason the data in 1,001 to 2,000 gets accessed quite a lot.
+
+00:03:36.384 --> 00:03:41.854
+Well, now we&#x27;re actually trying to run into a problem here where one server gets
+
+00:03:41.854 --> 00:03:46.914
+overloaded, the same problem we&#x27;re trying to guard against using sharding.
+
+00:03:46.914 --> 00:03:52.209
+So it&#x27;s important then to think about what&#x27;s the best, most logical way to
+
+00:03:52.209 --> 00:03:56.788
+distribute your data so you don&#x27;t have one server being accessed
+
+00:03:56.788 --> 00:03:57.818
+much more than another.
+
+00:03:57.834 --> 00:04:02.353
+Rather than just have a single database in our web application, in order to guard
+
+00:04:02.353 --> 00:04:07.039
+against potential failure, we might replicate our database-- have multiple different
+
+00:04:07.039 --> 00:04:11.724
+databases and, therefore, reduce the likelihood that our application entirely fails.
+
+00:04:11.724 --> 00:04:15.444
+And there are a couple of approaches that we can use for database replication.
+
+00:04:15.444 --> 00:04:18.132
+Two of the most common are what are known as
+
+00:04:18.132 --> 00:04:21.614
+single-primary replication and multi-primary replication.
+
+00:04:21.614 --> 00:04:26.464
+And in single-primary database replication, we have multiple different databases.
+
+00:04:26.464 --> 00:04:30.354
+But one of those databases is considered to be the primary database.
+
+00:04:30.354 --> 00:04:35.124
+And what we mean by a primary database is a database to which we can both read
+
+00:04:35.124 --> 00:04:39.955
+data-- meaning select rows from the table-- but also write data, meaning insert
+
+00:04:39.955 --> 00:04:43.624
+rows, or update rows, or delete rows to any of those tables.
+
+00:04:43.624 --> 00:04:47.364
+So in single-primary replication, we have a single database where we
+
+00:04:47.364 --> 00:04:48.684
+can both read and write.
+
+00:04:48.684 --> 00:04:52.677
+And we have some number of other databases-- in this case, two other databases--
+
+00:04:52.677 --> 00:04:54.324
+from which we can only read data.
+
+00:04:54.324 --> 00:04:56.644
+So we can get data from those databases.
+
+00:04:56.644 --> 00:05:00.984
+But we can&#x27;t update, or insert, or delete from those databases.
+
+00:05:00.984 --> 00:05:05.172
+And now we need some mechanism to make sure that all of these databases
+
+00:05:05.172 --> 00:05:06.174
+are kept in sync.
+
+00:05:06.174 --> 00:05:10.790
+And ultimately, what that means is that, any time the database changes, all of the
+
+00:05:10.790 --> 00:05:12.084
+databases are informed.
+
+00:05:12.084 --> 00:05:14.814
+Now, the only database that can change is our primary one.
+
+00:05:14.814 --> 00:05:18.077
+This is the only one that can be written to, the only one that allows
+
+00:05:18.077 --> 00:05:19.164
+for the data to change.
+
+00:05:19.164 --> 00:05:20.604
+The others are read only.
+
+00:05:20.604 --> 00:05:26.485
+So anytime this primary database updates or changes in some way, it needs to inform
+
+00:05:26.485 --> 00:05:28.964
+the other databases of that update.
+
+00:05:28.964 --> 00:05:31.344
+And so it informs the other databases of that update.
+
+00:05:31.344 --> 00:05:35.759
+And now all of the databases are kept in sync where, if you try and run a query on
+
+00:05:35.759 --> 00:05:39.957
+any of these databases to select and get some information, you&#x27;ll get the same
+
+00:05:39.957 --> 00:05:42.864
+results from all of these various different databases.
+
+00:05:42.875 --> 00:05:48.309
+And there&#x27;s another problem here too, which is if I&#x27;m not using replication, I&#x27;m
+
+00:05:48.309 --> 00:05:52.891
+only using sharding, well, let&#x27;s say that one server goes down.
+
+00:05:52.891 --> 00:05:55.151
+What do we have now?
+
+00:05:55.151 --> 00:05:59.491
+Maybe we&#x27;re missing all the names that went to the middle of our partition.
+
+00:05:59.491 --> 00:06:05.161
+Or maybe we&#x27;re missing all of those rows, let&#x27;s see, 1,001 to 2,000 for instance.
+
+00:06:05.161 --> 00:06:09.341
+And that would be what we call a single point of failure.
+
+00:06:09.341 --> 00:06:13.991
+If one system goes down, our entire system is now not usable.
+
+00:06:13.991 --> 00:06:19.786
+So something to keep in mind as you work on sharding is also could combine it with
+
+00:06:19.786 --> 00:06:24.917
+some strategies from replication to keep copies of your data across servers too.

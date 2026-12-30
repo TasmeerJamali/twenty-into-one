@@ -1,0 +1,181 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.909
+Well, within the world of cryptography, there are different types of encryption.
+
+00:00:04.909 --> 00:00:08.959
+And the first we&#x27;ll look at is known as secret key cryptography.
+
+00:00:08.959 --> 00:00:15.979
+The presumption is that the security of your data relies on the secrecy of some key.
+
+00:00:15.979 --> 00:00:21.976
+So if A wants to send a message to B, then A and B must keep secret whatever key
+
+00:00:21.976 --> 00:00:26.099
+they are using to configure their choice of algorithms.
+
+00:00:26.099 --> 00:00:27.749
+So what do we mean by that?
+
+00:00:27.749 --> 00:00:32.369
+Well, secret key cryptography, specifically in the context of encryption and
+
+00:00:32.369 --> 00:00:37.414
+scrambling data, is also known as symmetric key encryption for the reason that both
+
+00:00:37.414 --> 00:00:40.939
+A and B in this story are going to use the exact same key.
+
+00:00:41.286 --> 00:00:45.960
+The big question that you would ask and you should ask yourself when you see this,
+
+00:00:45.960 --> 00:00:46.986
+you say, OK great.
+
+00:00:46.986 --> 00:00:50.326
+I can build symmetric key encryption algorithms.
+
+00:00:50.326 --> 00:00:55.671
+They&#x27;re actually, I would say, somewhat easier to do than to build hash functions,
+
+00:00:55.671 --> 00:01:01.081
+which have a whole lot of more interesting properties and hard to obtain properties
+
+00:01:01.081 --> 00:01:02.776
+like collusion resistance.
+
+00:01:02.776 --> 00:01:10.466
+But the question really is how do Alice and Bob share the secret key, k?
+
+00:01:10.466 --> 00:01:11.556
+So you need that.
+
+00:01:11.556 --> 00:01:17.905
+You need this 128-bit number in order for there to be a channel, a secure channel,
+
+00:01:17.905 --> 00:01:22.086
+that Alice can communicate to Bob with and vice verse.
+
+00:01:22.086 --> 00:01:24.836
+And so now you could say Alice sends Bob a letter.
+
+00:01:24.836 --> 00:01:28.516
+But you know, mal could intercept that letter.
+
+00:01:28.516 --> 00:01:35.231
+And even worse, what wants to do is look at the letter, actually deliver the letter,
+
+00:01:35.231 --> 00:01:40.507
+which is the best thing for him, and Alice and Bob think that they
+
+00:01:40.507 --> 00:01:42.266
+have a secure channel.
+
+00:01:42.266 --> 00:01:44.876
+That&#x27;s sort of best case scenario for mal, right?
+
+00:01:44.876 --> 00:01:48.836
+So you could have mal in the middle here.
+
+00:01:48.836 --> 00:01:52.161
+And you&#x27;ve got to worry about stuff like that.
+
+00:01:52.167 --> 00:01:55.512
+Now what do we mean by public key cryptography, or more
+
+00:01:55.512 --> 00:01:57.732
+specifically, public key encryption?
+
+00:01:57.732 --> 00:02:03.491
+Well, in the world of public key encryption, or asymmetric key encryption, the
+
+00:02:03.491 --> 00:02:09.545
+asymmetry is implying that you actually don&#x27;t use one key between the two people A
+
+00:02:09.545 --> 00:02:10.241
+and B.
+
+00:02:10.241 --> 00:02:11.982
+You actually use two keys.
+
+00:02:11.982 --> 00:02:17.369
+In the world of public key encryption, everyone in the world has both a public key
+
+00:02:17.369 --> 00:02:18.552
+and a private key.
+
+00:02:18.552 --> 00:02:20.882
+And these two are just really big numbers.
+
+00:02:20.882 --> 00:02:25.190
+There is a mathematical relationship between these numbers, the public key and the
+
+00:02:25.190 --> 00:02:29.237
+private key, but that&#x27;s a relationship that your phone or your laptop or your
+
+00:02:29.237 --> 00:02:32.232
+desktop figures out when generating these values for you.
+
+00:02:32.232 --> 00:02:37.425
+So unlike our previous discussion of passwords, which you and I as humans do choose
+
+00:02:37.425 --> 00:02:42.431
+and memorize or store in our password managers, when it comes to keys, these are
+
+00:02:42.431 --> 00:02:46.812
+generally, in the world of public key cryptography, generated for you.
+
+00:02:46.812 --> 00:02:51.873
+And as the name suggests, the whole purpose of these keys is to tell the whole world
+
+00:02:51.873 --> 00:02:54.042
+if you want what your public key is.
+
+00:02:54.042 --> 00:02:55.782
+It is not in any way secret.
+
+00:02:55.782 --> 00:03:00.314
+You can literally email it out, you can put it in the signature of every email, you
+
+00:03:00.314 --> 00:03:02.772
+can post it on your website, on social media.
+
+00:03:02.772 --> 00:03:06.822
+The whole point of the public key is to make it, indeed, public.
+
+00:03:06.822 --> 00:03:13.061
+But, suffice it to say, the private key should be kept secret by you, private by you
+
+00:03:13.061 --> 00:03:14.472
+on your own device.
+
+00:03:14.472 --> 00:03:16.752
+That should never be shared with anyone else.
+
+00:03:16.752 --> 00:03:22.138
+But the cool thing about public key cryptography and the mathematics underlying it
+
+00:03:22.138 --> 00:03:27.656
+is that if you share your public key with someone else on the internet, they can use
+
+00:03:27.656 --> 00:03:33.042
+that public key to encrypt a message and then send it to you over email or chat or
+
+00:03:33.042 --> 00:03:34.422
+any other technology.
+
+00:03:34.422 --> 00:03:40.214
+And if you had to guess, what is the only key in the world that can decrypt a
+
+00:03:40.214 --> 00:03:44.202
+message that has been encrypted with your public key?
+
+00:03:44.202 --> 00:03:50.114
+The only key in the world that can decrypt a message that has been encrypted with
+
+00:03:50.114 --> 00:03:52.742
+your public key is your private key.
+
+00:03:52.742 --> 00:03:56.132
+That&#x27;s what the mathematical relationship ultimately does for you.

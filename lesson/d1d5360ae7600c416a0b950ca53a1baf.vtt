@@ -1,0 +1,289 @@
+WEBVTT
+
+00:00:00.048 --> 00:00:05.768
+Broadcasting is the ability for one object in Scratch, one sprite, for example, to
+
+00:00:05.768 --> 00:00:11.628
+send some message that other sprites like the dinosaur, in this case, could receive.
+
+00:00:11.628 --> 00:00:14.868
+So we have the ability to send or broadcast messages.
+
+00:00:14.868 --> 00:00:18.258
+And then we have the ability for other sprites to receive those messages.
+
+00:00:18.258 --> 00:00:22.638
+When they receive a message, the sprites are going to respond in some way.
+
+00:00:22.978 --> 00:00:24.748
+Let&#x27;s go back to the cat.
+
+00:00:24.748 --> 00:00:31.619
+And after the cat says hello dinosaur for let&#x27;s go back to two seconds, then under
+
+00:00:31.619 --> 00:00:37.318
+Event, I&#x27;m going to use this broadcast block to broadcast a message.
+
+00:00:37.318 --> 00:00:39.688
+And I&#x27;m going to choose a new message from the dropdown.
+
+00:00:39.688 --> 00:00:41.458
+And I can just name this message.
+
+00:00:41.458 --> 00:00:44.008
+This is any message that I&#x27;m now going to send.
+
+00:00:44.008 --> 00:00:48.876
+And I&#x27;m going to call the message greet, just because it&#x27;s going to be a message
+
+00:00:48.876 --> 00:00:52.588
+that signals to the dinosaur that it&#x27;s time to greet the cat.
+
+00:00:52.588 --> 00:00:56.638
+So the cat says hello dinosaur and then broadcasts greet.
+
+00:00:56.638 --> 00:01:02.977
+And the dinosaur now instead of saying hello cat when the flag is clicked, I&#x27;m going
+
+00:01:02.977 --> 00:01:09.316
+to get rid of the when flag is clicked event entirely and replace it with this event
+
+00:01:09.316 --> 00:01:11.278
+here when I receive greet.
+
+00:01:11.278 --> 00:01:15.263
+So the cat is first going to say hello dinosaur for two seconds
+
+00:01:15.263 --> 00:01:17.288
+and then broadcast this message.
+
+00:01:17.288 --> 00:01:19.258
+The message is greet.
+
+00:01:19.258 --> 00:01:24.767
+And then the dinosaur when it receives the greet message is then going to say hello
+
+00:01:24.767 --> 00:01:25.498
+to the cat.
+
+00:01:25.498 --> 00:01:29.445
+And so now the cat says hello dinosaur, and immediately the
+
+00:01:29.445 --> 00:01:31.318
+dinosaur responds hello cat.
+
+00:01:31.318 --> 00:01:34.858
+The cat broadcasted a message and the dinosaur received it.
+
+00:01:34.858 --> 00:01:36.778
+And now it doesn&#x27;t matter if there&#x27;s a delay.
+
+00:01:36.778 --> 00:01:40.858
+I could add a delay of a second to the cat.
+
+00:01:40.858 --> 00:01:45.198
+And so the cat will now wait a second before speaking, but the dinosaur still
+
+00:01:45.198 --> 00:01:46.438
+responds right on cue.
+
+00:01:46.438 --> 00:01:51.256
+I didn&#x27;t have to change any of the timing, because the cat broadcasted a message
+
+00:01:51.256 --> 00:01:55.473
+once the cat was done doing whatever it was doing and the dinosaur was
+
+00:01:55.473 --> 00:01:56.497
+then able to respond.
+
+00:01:56.500 --> 00:01:57.658
+Well, we can use broadcasting.
+
+00:01:57.658 --> 00:02:03.101
+Remember that broadcasting allows one sprite to send a message to another sprite to
+
+00:02:03.101 --> 00:02:07.626
+indicate that it&#x27;s now their turn to do something or say something or
+
+00:02:07.626 --> 00:02:08.938
+appear on the stage.
+
+00:02:08.938 --> 00:02:12.688
+So I&#x27;ll go to Events and we&#x27;ll broadcast a message.
+
+00:02:12.688 --> 00:02:19.418
+And the message will be a new message just called begin.
+
+00:02:19.418 --> 00:02:22.668
+Begin is going to mean, all right, now is the time to actually begin the game.
+
+00:02:22.668 --> 00:02:24.568
+We&#x27;re done giving the instructions.
+
+00:02:24.568 --> 00:02:29.938
+And now the crystal needs to respond to that begin message.
+
+00:02:29.938 --> 00:02:34.108
+So when I receive begin, now the crystal can decide what to do.
+
+00:02:34.108 --> 00:02:38.313
+But as I&#x27;m thinking ahead to the way that I want to organize the code in this game,
+
+00:02:38.313 --> 00:02:40.998
+I&#x27;m realizing that I might not just want one crystal.
+
+00:02:40.998 --> 00:02:44.452
+I might not just have one crystal that&#x27;s falling, but I probably want to have
+
+00:02:44.452 --> 00:02:45.618
+multiple crystals falling.
+
+00:02:45.618 --> 00:02:49.491
+Once one crystal falls, I want another crystal to appear, and maybe there are
+
+00:02:49.491 --> 00:02:52.408
+eventually going to be multiple crystals at the same time.
+
+00:02:52.408 --> 00:02:58.430
+And so thinking ahead, when I receive begin, let&#x27;s go ahead and create
+
+00:02:58.430 --> 00:03:00.408
+a clone of the crystal.
+
+00:03:00.792 --> 00:03:05.059
+So how can the crystal tell the cat that something has happened in the project?
+
+00:03:05.059 --> 00:03:06.599
+Well, that&#x27;s going to be a broadcast.
+
+00:03:06.599 --> 00:03:10.739
+Broadcast as a way of sending messages, again, between sprites.
+
+00:03:10.739 --> 00:03:12.579
+I&#x27;ll broadcast a message.
+
+00:03:12.579 --> 00:03:16.709
+But instead of begin, the message is going to be game over.
+
+00:03:16.709 --> 00:03:17.789
+The game is over.
+
+00:03:17.789 --> 00:03:20.069
+Let&#x27;s make sure the cat knows that.
+
+00:03:20.069 --> 00:03:26.729
+And let&#x27;s drag that into this logic right after we change misses by one.
+
+00:03:26.729 --> 00:03:29.339
+So we increase the number of misses, and then we check.
+
+00:03:29.339 --> 00:03:31.259
+Is our number of misses equal to three?
+
+00:03:31.259 --> 00:03:34.049
+If so we broadcast that the game is over.
+
+00:03:34.049 --> 00:03:41.039
+And now last step here, in the cat I need to respond to that event.
+
+00:03:41.039 --> 00:03:45.759
+When I receive game over, what should happen?
+
+00:03:45.759 --> 00:03:49.769
+Well, when I receive game over, let&#x27;s go ahead and say the score.
+
+00:03:49.769 --> 00:03:53.489
+Let&#x27;s say-- and I could just say the score directly.
+
+00:03:53.489 --> 00:03:56.189
+But to make it a little nicer, I&#x27;ll join together two words.
+
+00:03:56.189 --> 00:04:04.889
+I&#x27;ll say your score is and then a space and then I&#x27;ll drag in the number of catches.
+
+00:04:04.889 --> 00:04:07.019
+And I&#x27;ll say that for five seconds.
+
+00:04:07.019 --> 00:04:12.113
+So when the game is over, when I receive that message, the cat is going to say your
+
+00:04:12.113 --> 00:04:14.833
+score is this for five seconds and then the game will be over.
+
+00:04:14.943 --> 00:04:19.683
+And it doesn&#x27;t just have to be sprites that are broadcasting messages.
+
+00:04:19.683 --> 00:04:23.103
+The stage, the background can broadcast messages too.
+
+00:04:23.103 --> 00:04:24.843
+I&#x27;ll show you an example of that.
+
+00:04:24.843 --> 00:04:26.613
+I&#x27;ll delete all of these sprites for now.
+
+00:04:26.613 --> 00:04:28.023
+Let&#x27;s add a backdrop.
+
+00:04:28.023 --> 00:04:31.023
+And let&#x27;s go back to our underwater backdrop.
+
+00:04:31.023 --> 00:04:33.603
+And let&#x27;s bring our fish back.
+
+00:04:33.603 --> 00:04:40.023
+So I&#x27;ll add a new sprite and add back the fish.
+
+00:04:40.023 --> 00:04:46.381
+And now what I would like to do is in the backdrop, I&#x27;ll click on the backdrop, add
+
+00:04:46.381 --> 00:04:52.585
+some code here, I&#x27;ll say whenever the stage is clicked, when stage clicked, let&#x27;s
+
+00:04:52.585 --> 00:04:54.423
+now broadcast a message.
+
+00:04:54.423 --> 00:04:57.903
+And the message is going to be visit.
+
+00:04:57.903 --> 00:05:04.623
+I would like the fish to visit wherever I click on the stage.
+
+00:05:04.623 --> 00:05:11.462
+And now for the fish whenever it receives the visit message, let&#x27;s have the fish
+
+00:05:11.462 --> 00:05:17.018
+point towards the mouse pointer and then take one second to glide
+
+00:05:17.018 --> 00:05:18.813
+to the mouse pointer.
+
+00:05:18.813 --> 00:05:19.913
+So now I press the flag.
+
+00:05:19.913 --> 00:05:21.303
+At first, nothing happens.
+
+00:05:21.303 --> 00:05:26.153
+But if I choose a location and then click, the fish goes there.
+
+00:05:26.153 --> 00:05:31.133
+I choose the location and click, and the fish visits wherever I happen to click.
+
+00:05:31.133 --> 00:05:31.883
+I click over here.
+
+00:05:31.883 --> 00:05:33.063
+The fish goes there.
+
+00:05:33.063 --> 00:05:36.923
+And every time when I click, the backdrop is broadcasting a message.
+
+00:05:36.923 --> 00:05:41.535
+The stage is broadcasting this visit message and the fish is now receiving that
+
+00:05:41.535 --> 00:05:46.263
+visit message and doing something in response, pointing towards the mouse pointer
+
+00:05:46.263 --> 00:05:47.313
+and gliding there.

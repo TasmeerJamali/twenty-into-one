@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.321
+So in essence, a double spend is when you have a piece of information and
+
+00:00:05.321 --> 00:00:06.647
+you use it twice.
+
+00:00:06.647 --> 00:00:10.877
+And we happen to call this piece of information &quot;money,&quot; but you use it twice.
+
+00:00:10.877 --> 00:00:14.287
+You can send an email to two people and that&#x27;s OK.
+
+00:00:14.287 --> 00:00:18.307
+I mean, it&#x27;s a little embarrassing if you&#x27;re sending it to one friend telling them
+
+00:00:18.307 --> 00:00:21.493
+you&#x27;re available for dinner and the other friend thought you told
+
+00:00:21.493 --> 00:00:22.817
+them you weren&#x27;t available.
+
+00:00:22.817 --> 00:00:25.397
+But you can still send it to two places.
+
+00:00:25.397 --> 00:00:31.150
+But in the system of money, it&#x27;s a critical thing that you don&#x27;t use it twice.
+
+00:00:31.167 --> 00:00:39.967
+So a peer-to-peer cash-- this is the actual doc top of an email that was sent out on
+
+00:00:39.967 --> 00:00:43.769
+Halloween 2008 by Satoshi Nakamoto.
+
+00:00:43.769 --> 00:00:48.850
+We don&#x27;t actually know who Satoshi Nakamoto is, but it&#x27;s a study question a few
+
+00:00:48.850 --> 00:00:53.609
+lectures from now to ask you to tell me who you think Satoshi Nakamoto is.
+
+00:00:53.609 --> 00:00:56.629
+So I won&#x27;t ask that now.
+
+00:00:56.629 --> 00:01:00.739
+And he started with a very simple sentence in his email.
+
+00:01:00.739 --> 00:01:07.363
+&quot;I&#x27;ve been working on a new electronic cash system that&#x27;s fully peer-to-peer with no
+
+00:01:07.363 --> 00:01:08.939
+trusted third party.
+
+00:01:08.939 --> 00:01:13.219
+It&#x27;s kind of a modest statement.
+
+00:01:13.219 --> 00:01:17.397
+And so the question is, is this another internet layer?
+
+00:01:17.417 --> 00:01:25.396
+And embedded in most blockchains, not 100% of them, there is something, I put quotes
+
+00:01:25.396 --> 00:01:33.166
+around it, monetary policy, in essence, that limits the supply of the currency.
+
+00:01:33.166 --> 00:01:37.906
+Not every blockchain has this, but the vast majority do.
+
+00:01:37.906 --> 00:01:42.936
+And when we start talking about initial coin offerings, you&#x27;ll find some that don&#x27;t.
+
+00:01:42.936 --> 00:01:45.246
+But Bitcoin limits it.
+
+00:01:45.246 --> 00:01:47.236
+And I&#x27;m just going to say what it is.
+
+00:01:47.236 --> 00:01:50.216
+It&#x27;s created in a coinbase transaction in each block.
+
+00:01:53.036 --> 00:01:56.546
+It was initially 50 Bitcoins per block.
+
+00:01:56.546 --> 00:02:02.705
+But now, because it&#x27;s halved every 210,000 blocks, it&#x27;s just 12
+
+00:02:02.705 --> 00:02:04.856
+and one half Bitcoins.
+
+00:02:04.856 --> 00:02:10.912
+That&#x27;s the number of Bitcoins you earn each time if you mine a block that&#x27;s
+
+00:02:10.912 --> 00:02:17.614
+approximately $75,000 US dollars in value today, give or take, or $80,000, roughly,
+
+00:02:17.614 --> 00:02:18.906
+to mine a block.
+
+00:02:18.906 --> 00:02:23.946
+The inflation rate for Bitcoin right now is 4.1%.
+
+00:02:23.946 --> 00:02:29.672
+So think-- for any of you that have taken monetary policy courses or financial
+
+00:02:29.672 --> 00:02:34.737
+courses that talk about the Federal Reserve, Bitcoin is growing about
+
+00:02:34.737 --> 00:02:36.206
+4% a year right now.
+
+00:02:36.206 --> 00:02:41.066
+But it halves every 210,000 blocks.
+
+00:02:41.066 --> 00:02:45.821
+So the inflation rate will go down to 2%, and then later to about 1%, and later
+
+00:02:45.821 --> 00:02:47.206
+about a half a percent.
+
+00:02:47.206 --> 00:02:51.856
+And it caps around the year 2040.
+
+00:02:51.856 --> 00:02:58.942
+So whether Satoshi was one person or a team of people, back in 2008 they put in
+
+00:02:58.942 --> 00:03:05.938
+place a monetary policy that is hard-coded into the computer base code, and is
+
+00:03:05.938 --> 00:03:12.576
+supposedly going to be there forever to cap Bitcoin at 21 million Bitcoin.
+
+00:03:12.667 --> 00:03:18.282
+So Isabel is saying that Bitcoin fits into the history of money because, like fiat
+
+00:03:18.282 --> 00:03:24.198
+currencies and like Jihei said about gold, it doesn&#x27;t necessarily have any inherent
+
+00:03:24.198 --> 00:03:28.760
+monetary value, but it&#x27;s a societal set of norms that people are
+
+00:03:28.760 --> 00:03:30.827
+accepting it as having value.
+
+00:03:30.827 --> 00:03:34.487
+But the key distinction that Isabel said was that it&#x27;s no central.
+
+00:03:34.487 --> 00:03:36.737
+It&#x27;s not backed by any kind of central bank.
+
+00:03:36.737 --> 00:03:39.987
+It&#x27;s not backed by a central bank or a central authority.

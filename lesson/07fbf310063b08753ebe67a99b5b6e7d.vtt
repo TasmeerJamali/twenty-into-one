@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.584
+But let&#x27;s add to this a little bit and start to add state into
+
+00:00:03.584 --> 00:00:05.337
+our React components as well.
+
+00:00:05.337 --> 00:00:09.156
+And state is going to mean any kind of data that we want to store
+
+00:00:09.156 --> 00:00:10.977
+inside of the component itself.
+
+00:00:10.977 --> 00:00:15.715
+And for this, let&#x27;s try to recreate the counter application that we created when we
+
+00:00:15.715 --> 00:00:20.111
+first introduced JavaScript, where we were really just creating a button that
+
+00:00:20.111 --> 00:00:24.107
+allowed you to count, and it counted up from 0, 1, 2, 3, 4, et cetera.
+
+00:00:24.107 --> 00:00:25.877
+So to do this, let&#x27;s create a new file.
+
+00:00:25.877 --> 00:00:29.627
+I&#x27;ll create a new file and just call it counter.html.
+
+00:00:29.627 --> 00:00:34.121
+And we can start just by copying the contents of react.html
+
+00:00:34.121 --> 00:00:36.177
+into our counter.html file.
+
+00:00:36.177 --> 00:00:40.121
+We&#x27;re still going to use the same script tags and we can still have an app
+
+00:00:40.121 --> 00:00:43.905
+component, but what&#x27;s going to be inside this app component is going to
+
+00:00:43.905 --> 00:00:45.077
+be a little different.
+
+00:00:45.542 --> 00:00:50.822
+So what I&#x27;m going to do now is factor this 0 out into what&#x27;s known as state inside
+
+00:00:50.822 --> 00:00:52.269
+of my React component.
+
+00:00:52.269 --> 00:00:58.496
+And here, one way to create state in my React component is to use a special function
+
+00:00:58.496 --> 00:01:00.869
+inside of React called useState.
+
+00:01:00.869 --> 00:01:05.249
+This is one example of a React hook that allows me to add some additional
+
+00:01:05.249 --> 00:01:07.529
+functionality into my React component.
+
+00:01:07.529 --> 00:01:12.629
+And the argument to React.useState is going to be the initial value of that state.
+
+00:01:12.629 --> 00:01:17.346
+I&#x27;m going to start counting and I want to start counting from the number 0, so I&#x27;m
+
+00:01:17.346 --> 00:01:21.489
+going to include the number 0 as the argument to this useState function.
+
+00:01:21.489 --> 00:01:23.279
+So we&#x27;re going to start counting at 0.
+
+00:01:23.279 --> 00:01:28.599
+And what this useState function returns is really an array of two things.
+
+00:01:28.599 --> 00:01:33.636
+It&#x27;s going to be a variable that I can give a name to-- I&#x27;ll call it count-- and
+
+00:01:33.636 --> 00:01:36.659
+also a function that I&#x27;m going to call setCount.
+
+00:01:36.659 --> 00:01:41.477
+And that function is going to allow me to set the value for the state, if ever I
+
+00:01:41.477 --> 00:01:44.292
+need to change the state at some point in the future.

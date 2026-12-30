@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.399
+So data structures have this property that&#x27;s called the representation invariant,
+
+00:00:06.399 --> 00:00:08.085
+RI, or Rep Invariant.
+
+00:00:15.975 --> 00:00:21.017
+Actually, before I get there, the rep invariant says that the data in the data
+
+00:00:21.017 --> 00:00:26.382
+structures is organized in this way, and as long as it&#x27;s organized in this way, the
+
+00:00:26.382 --> 00:00:28.645
+data structure functions correctly.
+
+00:00:28.645 --> 00:00:34.985
+Can someone guess for a sorted array what&#x27;s the representation invariant?
+
+00:00:34.985 --> 00:00:37.445
+It can mean sorted.
+
+00:00:37.445 --> 00:00:38.115
+Yeah.
+
+00:00:38.115 --> 00:00:39.505
+A sorted array should be sorted.
+
+00:00:39.505 --> 00:00:41.845
+Sounds like a very good rep invariant.
+
+00:00:41.845 --> 00:00:43.685
+So the elements should be stored an array.
+
+00:00:43.685 --> 00:00:48.495
+Every element should be smaller than any element after it.
+
+00:00:48.495 --> 00:00:53.940
+And as long as the rep invariant holds, so as long as elements are stored in the
+
+00:00:53.940 --> 00:00:58.415
+right way in the data structure, the queries will return the right results.
+
+00:00:58.466 --> 00:01:02.167
+So to convince ourselves that this is going to do the right thing, we could talk
+
+00:01:02.167 --> 00:01:04.896
+about something that we often refer to as a loop invariant.
+
+00:01:04.896 --> 00:01:07.466
+We&#x27;re going to write a loop, but we&#x27;re going to walk through this.
+
+00:01:07.466 --> 00:01:10.856
+And the invariant here-- and we want to just demonstrate if it&#x27;s true at the
+
+00:01:10.856 --> 00:01:12.506
+beginning and it&#x27;s true at each step.
+
+00:01:12.506 --> 00:01:16.566
+Therefore, by induction as we did earlier, I can conclude it&#x27;s true always.
+
+00:01:16.566 --> 00:01:21.773
+Is that if I&#x27;m given the prefix or the first part of a list from 0 up to i, and a
+
+00:01:21.773 --> 00:01:26.786
+suffix or a second part of the list from i plus 1 up to the end of the overall
+
+00:01:26.786 --> 00:01:31.993
+list-- given that, then I want to assert that the invariant is that the prefix is
+
+00:01:31.993 --> 00:01:36.042
+sorted and no element of the prefix is larger than the smallest
+
+00:01:36.042 --> 00:01:37.456
+element of the suffix.
+
+00:01:37.456 --> 00:01:38.496
+Just what I said earlier.
+
+00:01:38.496 --> 00:01:42.869
+It says, at any stage here-- if this is the amount of sort I&#x27;ve done so far-- I can
+
+00:01:42.869 --> 00:01:45.556
+guarantee, I&#x27;m going to claim, this will be sorted.
+
+00:01:45.556 --> 00:01:50.096
+And everything here is bigger than that thing there.
+
+00:01:50.096 --> 00:01:51.766
+How do I prove it?
+
+00:01:51.766 --> 00:01:54.966
+Well the base case is really easy.
+
+00:01:54.966 --> 00:01:56.896
+In the base case, the prefix is empty.
+
+00:01:56.896 --> 00:01:58.916
+I don&#x27;t have anything, so it&#x27;s obviously sorted.
+
+00:01:58.916 --> 00:02:01.736
+And everything in the suffix is bigger than anything in the prefix.
+
+00:02:01.736 --> 00:02:03.366
+So I&#x27;m fine.
+
+00:02:03.366 --> 00:02:08.233
+And then I just want to say, as long as I write my code so that this step is true,
+
+00:02:08.233 --> 00:02:13.217
+then I&#x27;m going to move the smallest element from the suffix-- the second part of the
+
+00:02:13.217 --> 00:02:15.116
+list-- to the end of the prefix.
+
+00:02:15.116 --> 00:02:18.476
+Since the prefix was sorted, this is now sorted.
+
+00:02:18.476 --> 00:02:22.817
+And everything in the suffix is still going to be bigger than
+
+00:02:22.817 --> 00:02:24.596
+everything in the prefix.
+
+00:02:24.596 --> 00:02:29.625
+And as a consequence, by induction, this is going to give me something that says
+
+00:02:29.625 --> 00:02:29.667
+it&#x27;s always going to be correct.
+
+00:02:30.253 --> 00:02:34.236
+When you do an update to a data structure, you have to make sure that the rep
+
+00:02:34.236 --> 00:02:35.943
+invariant still holds at the end.
+
+00:02:35.943 --> 00:02:40.435
+Sort of a correctness proof for an update algorithm says that if the rep invariant
+
+00:02:40.435 --> 00:02:44.543
+holds at the beginning, the rep invariant is guaranteed to hold at the end.
+
+00:02:44.543 --> 00:02:47.283
+Why do we care about this rep invariant stuff?
+
+00:02:47.283 --> 00:02:54.841
+Suppose you have a problem, say on the next Pset, that asks you to find the place
+
+00:02:54.841 --> 00:02:59.133
+that&#x27;s slow in your code and then speed it up.
+
+00:02:59.133 --> 00:03:04.355
+And suppose you recognize the data structure there, and you say that&#x27;s inefficient,
+
+00:03:04.355 --> 00:03:09.263
+and you want to implement another data structure that would be more efficient.
+
+00:03:09.263 --> 00:03:11.643
+You&#x27;re going to implement it.
+
+00:03:11.643 --> 00:03:14.033
+You might have bugs in an update.
+
+00:03:14.033 --> 00:03:16.103
+How do you find the bugs?
+
+00:03:16.103 --> 00:03:18.213
+Queries give you the wrong answers.
+
+00:03:18.213 --> 00:03:23.088
+You might do queries a long time after you do updates, and you&#x27;re not going to know
+
+00:03:23.088 --> 00:03:24.263
+which update failed.
+
+00:03:24.263 --> 00:03:29.068
+The right way to do this is you implement the method called Check RI-- that&#x27;s what I
+
+00:03:29.068 --> 00:03:31.813
+call it-- so check the representation invariant.
+
+00:03:31.813 --> 00:03:36.177
+And that method walks through the entire data structure and make sure that the rep
+
+00:03:36.177 --> 00:03:40.434
+invariant holds, and if it doesn&#x27;t, it raises an exception because you know that
+
+00:03:40.434 --> 00:03:44.106
+whatever you try to do from there is not going to work, so there&#x27;s no
+
+00:03:44.106 --> 00:03:45.223
+reason to keep going.
+
+00:03:45.223 --> 00:03:51.682
+So at the end of every update, you add a call to this Check RI method until you&#x27;re
+
+00:03:51.682 --> 00:03:54.123
+sure that your code is correct.
+
+00:03:54.123 --> 00:03:58.542
+And after you&#x27;re done debugging your code, you remove this method and
+
+00:03:58.542 --> 00:03:59.823
+you submit the code.
+
+00:03:59.823 --> 00:04:01.953
+Why do I want to remove the method?
+
+00:04:01.953 --> 00:04:05.624
+It might be painfully slow and inefficient, much slower than the
+
+00:04:05.624 --> 00:04:07.167
+actual queries and updates.

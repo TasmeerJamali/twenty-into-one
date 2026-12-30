@@ -1,0 +1,439 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.743
+But in Python, what&#x27;s nice is that Python actually has not only strs, or strings, as
+
+00:00:05.743 --> 00:00:11.440
+first-class objects that come with the language itself, Python itself as a language
+
+00:00:11.440 --> 00:00:14.186
+is known as an object-oriented language.
+
+00:00:14.186 --> 00:00:15.606
+And it has other features as well.
+
+00:00:15.606 --> 00:00:19.061
+And some of you in high school, if you ever studied Java or the like, you might
+
+00:00:19.061 --> 00:00:22.166
+already know about object-oriented programming, otherwise known as OOP.
+
+00:00:22.166 --> 00:00:28.206
+And what this is referring to is a new and improved version of C structs.
+
+00:00:28.206 --> 00:00:33.292
+Recall that in C we had structs whereby we could create our own data types for like
+
+00:00:33.292 --> 00:00:38.194
+persons or nodes-- for instance, by creating our own data types that have one or
+
+00:00:38.194 --> 00:00:40.216
+more other values inside of them.
+
+00:00:40.216 --> 00:00:45.102
+Well, what C doesn&#x27;t offer you-- at least not easily-- is to associate functionality
+
+00:00:45.102 --> 00:00:46.846
+with those structures as well.
+
+00:00:46.846 --> 00:00:50.152
+For instance, for a person object, wouldn&#x27;t it be nice if there were a function,
+
+00:00:50.152 --> 00:00:53.499
+especially if running the code on your phone, that was a call function that would
+
+00:00:53.499 --> 00:00:56.474
+just automatically call that person or an email function that would just
+
+00:00:56.474 --> 00:00:59.077
+automatically email that person if we&#x27;re keeping track of their
+
+00:00:59.077 --> 00:00:59.986
+email address as well?
+
+00:00:59.986 --> 00:01:03.766
+Well, you could implement a call function and pass the person in as input.
+
+00:01:03.766 --> 00:01:07.331
+You could implement a call function and pass the person in as input,
+
+00:01:07.331 --> 00:01:08.536
+and then it would work.
+
+00:01:08.536 --> 00:01:13.061
+But wouldn&#x27;t it be nice to associate more tightly and encapsulate related
+
+00:01:13.061 --> 00:01:16.966
+functionality, just like we&#x27;ve been encapsulating related data?
+
+00:01:16.966 --> 00:01:20.046
+And this is what object-oriented programming allows you to do.
+
+00:01:20.046 --> 00:01:25.310
+Instead of having what are called structs in C, you have what are called objects in
+
+00:01:25.310 --> 00:01:28.036
+Python and certain other languages as well.
+
+00:01:28.036 --> 00:01:32.763
+And those objects are typically defined-- what&#x27;s called a class, when a Class is
+
+00:01:32.763 --> 00:01:36.545
+really just like a blueprint or a template out of which multiple
+
+00:01:36.545 --> 00:01:37.726
+objects can be made.
+
+00:01:37.726 --> 00:01:43.245
+And, specifically, in the context of this here example, we could consult the
+
+00:01:43.245 --> 00:01:49.126
+documentation for the functions that come with the str object, the string object.
+
+00:01:49.126 --> 00:01:53.507
+And technically, whenever functionality is associated with a specific data type,
+
+00:01:53.507 --> 00:01:57.833
+it&#x27;s encapsulated inside-- it&#x27;s still a function, but you technically call it a
+
+00:01:57.833 --> 00:01:59.458
+method, in that case, instead.
+
+00:01:59.458 --> 00:02:03.319
+What we&#x27;re introducing today, by way of object-oriented programming, is just a
+
+00:02:03.319 --> 00:02:05.122
+different way of modeling the world.
+
+00:02:05.122 --> 00:02:08.113
+It&#x27;s not really compelling with an example like this,
+
+00:02:08.113 --> 00:02:10.032
+frankly, that&#x27;s relatively simple.
+
+00:02:10.032 --> 00:02:11.032
+It&#x27;s not very complex.
+
+00:02:11.032 --> 00:02:12.332
+There&#x27;s not much functionality.
+
+00:02:12.332 --> 00:02:15.792
+Honestly, the version that we just typed up-- these 10 lines-- this is fine.
+
+00:02:15.792 --> 00:02:17.122
+This solves this problem.
+
+00:02:17.122 --> 00:02:21.106
+But as our code gets longer, as we start collaborating with other people, as the
+
+00:02:21.106 --> 00:02:25.090
+problems we&#x27;re trying to solve with code get more sophisticated, you&#x27;re going to
+
+00:02:25.090 --> 00:02:27.032
+find that your code gets messy quickly.
+
+00:02:27.032 --> 00:02:30.175
+And you&#x27;re going to find that you have a huge number of functions,
+
+00:02:30.175 --> 00:02:31.412
+for instance, in one file.
+
+00:02:31.412 --> 00:02:34.872
+And some of them are related to each other, but some of them are not.
+
+00:02:34.872 --> 00:02:38.412
+Well, at that point, wouldn&#x27;t it be nice to just organize them a little differently?
+
+00:02:38.412 --> 00:02:42.331
+And in the world of Harry Potter, let&#x27;s have a class for student; let&#x27;s have a class
+
+00:02:42.331 --> 00:02:45.363
+for Professor; let&#x27;s have a class for the sorting hat; let&#x27;s have
+
+00:02:45.363 --> 00:02:46.622
+a class for something else.
+
+00:02:46.622 --> 00:02:51.418
+And so once your world gets much more complicated than some of the demonstrations we
+
+00:02:51.418 --> 00:02:55.700
+do here in class when we want to focus on individual ideas, object-oriented
+
+00:02:55.700 --> 00:03:00.153
+programming is just a way of encapsulating related data-- that is, variables--
+
+00:03:00.153 --> 00:03:04.492
+related functionality-- that is, methods-- inside of things that have names.
+
+00:03:04.492 --> 00:03:06.532
+These things are called classes.
+
+00:03:06.532 --> 00:03:08.662
+So it&#x27;s just another way to solve problems.
+
+00:03:08.917 --> 00:03:11.963
+So we&#x27;ve told Python we wanted to define an object.
+
+00:03:11.963 --> 00:03:14.853
+So inside the class definition we&#x27;re going to put attributes.
+
+00:03:14.853 --> 00:03:17.203
+So what are attributes?
+
+00:03:17.203 --> 00:03:22.383
+Attributes are going to be data and procedures that belong to the class, OK?
+
+00:03:22.383 --> 00:03:26.934
+Data are going to be the data representations and procedures are going to be ways
+
+00:03:26.934 --> 00:03:29.013
+that we can interact with the object.
+
+00:03:29.013 --> 00:03:33.552
+The fact that they belong to the class means that the data and the procedures that
+
+00:03:33.552 --> 00:03:36.873
+we write are only going to work with an object of this type.
+
+00:03:36.873 --> 00:03:37.653
+OK.
+
+00:03:37.653 --> 00:03:43.817
+If you try to use any of the data or the procedures with an object of a different
+
+00:03:43.817 --> 00:03:49.828
+type, you&#x27;re going to get an error because these data and these attributes will
+
+00:03:49.828 --> 00:03:52.263
+belong to this particular class.
+
+00:03:54.793 --> 00:04:00.193
+So the data attributes is, what is the object, right?
+
+00:04:00.193 --> 00:04:02.873
+What is the data that makes up the object?
+
+00:04:02.873 --> 00:04:07.803
+So for our coordinate example, it&#x27;s going to be the x and y values for coordinate.
+
+00:04:07.803 --> 00:04:11.897
+We can decide that can be ints, we can decide that we can let them be floats, but
+
+00:04:11.897 --> 00:04:14.779
+it&#x27;s going to have one value for the x-coordinate and one
+
+00:04:14.779 --> 00:04:16.143
+value for the y-coordinate.
+
+00:04:19.343 --> 00:04:21.063
+So those are data attributes.
+
+00:04:21.063 --> 00:04:24.993
+And procedure attributes are better known as methods.
+
+00:04:24.993 --> 00:04:27.473
+And you can think of a method as a function.
+
+00:04:27.473 --> 00:04:32.713
+Except that it&#x27;s a function that only works with this particular type of object.
+
+00:04:32.713 --> 00:04:36.293
+So with a coordinate object, in this case.
+
+00:04:36.293 --> 00:04:39.483
+So the methods are going to define how you can interact with the object.
+
+00:04:39.483 --> 00:04:43.712
+So in a list, for example, we&#x27;ve said that you can append an item to the end of the
+
+00:04:43.712 --> 00:04:45.903
+list, we can sort a list, things like that.
+
+00:04:45.903 --> 00:04:49.051
+So when you&#x27;re defining methods, you&#x27;re defining ways that people
+
+00:04:49.051 --> 00:04:50.503
+can interact with your object.
+
+00:04:50.503 --> 00:04:54.539
+So for example, for a coordinate object, we can say that we can take the distance
+
+00:04:54.539 --> 00:04:56.033
+between two coordinate points.
+
+00:04:56.033 --> 00:04:56.763
+OK?
+
+00:04:56.763 --> 00:05:01.743
+And that&#x27;s going to be a way that you can interact with two coordinate points.
+
+00:05:01.743 --> 00:05:06.379
+And just to be clear, these are going to belong to this class, which means that if
+
+00:05:06.379 --> 00:05:10.280
+you try to use this distance method on two lists, for example, you&#x27;re
+
+00:05:10.280 --> 00:05:11.523
+going to get an error.
+
+00:05:12.072 --> 00:05:17.966
+But it turns out, at the moment, our use of classes is not very robust, even though
+
+00:05:17.966 --> 00:05:23.790
+we have this mechanism, very cleverly, if I may, in our init method of making sure
+
+00:05:23.790 --> 00:05:29.755
+that we&#x27;re validating name and house, making sure that name is not blank, and making
+
+00:05:29.755 --> 00:05:34.442
+sure that house is a valid house among those four Hogwarts houses.
+
+00:05:34.442 --> 00:05:39.695
+It turns out that classes will still let me get at those attributes, those so-called
+
+00:05:39.695 --> 00:05:42.572
+instance variables, using dot notation anyway.
+
+00:05:42.572 --> 00:05:46.322
+Let me scroll down then and try to do this a little adversarially.
+
+00:05:46.322 --> 00:05:51.832
+Suppose that online 16 I go ahead and call get_student, which exists as before, and
+
+00:05:51.832 --> 00:05:56.612
+then I store the return value in a student variable-- again, on line 16.
+
+00:05:56.612 --> 00:06:02.112
+That will ensure that get_student gets called, which calls input and input.
+
+00:06:02.112 --> 00:06:05.474
+And then it calls the student constructor, which invokes,
+
+00:06:05.474 --> 00:06:07.362
+automatically, this init method.
+
+00:06:07.362 --> 00:06:11.713
+So by way of how we&#x27;ve laid out my code, we&#x27;re going to ensure that name is not
+
+00:06:11.713 --> 00:06:14.742
+blank and house is definitely one of those four values.
+
+00:06:14.742 --> 00:06:18.362
+My error correction-- or error checking is in place.
+
+00:06:18.362 --> 00:06:22.532
+But if I&#x27;m a little adversarial, I can still circumvent it.
+
+00:06:22.532 --> 00:06:27.362
+Suppose that-- fine, going to require me to type in Harry and Gryffindor?
+
+00:06:27.362 --> 00:06:31.666
+I&#x27;m going to go ahead and type in student.house equals, quote, unquote, &quot;Number
+
+00:06:31.666 --> 00:06:35.152
+Four, Privet Drive,&quot; and you&#x27;re not going to be able to stop me.
+
+00:06:35.152 --> 00:06:35.902
+Why?
+
+00:06:35.902 --> 00:06:40.540
+Well, it turns out, with classes and objects thereof, you and I can still access
+
+00:06:40.540 --> 00:06:43.902
+those instance variables using this familiar dot notation.
+
+00:06:43.902 --> 00:06:47.702
+That&#x27;s how we began the story of classes-- just setting these attributes ourselves.
+
+00:06:47.702 --> 00:06:52.572
+But you can also read these attributes themselves and change them later if you want.
+
+00:06:52.572 --> 00:06:58.223
+And this will effectively circumvent the if condition and the other if condition in
+
+00:06:58.223 --> 00:07:02.172
+our init method because that is only called when you first
+
+00:07:02.172 --> 00:07:03.942
+create the student object.
+
+00:07:03.942 --> 00:07:08.878
+There&#x27;s nothing stopping me, at the moment, from just changing the house
+
+00:07:08.878 --> 00:07:10.073
+or the name after.
+
+00:07:10.083 --> 00:07:13.509
+OK, so information hiding is great.
+
+00:07:13.509 --> 00:07:17.789
+But having said that, Python&#x27;s actually not very great at information hiding, OK?
+
+00:07:17.789 --> 00:07:21.779
+Python allows you to do certain things that you should never be doing.
+
+00:07:21.779 --> 00:07:22.619
+OK.
+
+00:07:22.619 --> 00:07:25.679
+So the first, we&#x27;ve just seen.
+
+00:07:25.679 --> 00:07:30.989
+The first is to access data attributes from outside of the class, OK?
+
+00:07:30.989 --> 00:07:36.561
+So if I were to say a.age, Python allows me to do that without using
+
+00:07:36.561 --> 00:07:38.199
+a getter and setter.
+
+00:07:38.199 --> 00:07:44.749
+Python also allows you to write to data attributes from outside the class.
+
+00:07:44.749 --> 00:07:51.235
+So if I implemented the class Animal assuming that age was a number, an integer, and
+
+00:07:51.235 --> 00:07:57.721
+all of my methods work as long as age is an integer, but someone decided to be smart
+
+00:07:57.721 --> 00:08:04.130
+and, outside of the class, set age to be infinite as a string, that might cause the
+
+00:08:04.130 --> 00:08:05.519
+code to crash, OK?
+
+00:08:05.519 --> 00:08:07.289
+Python allows you to do that.
+
+00:08:07.289 --> 00:08:12.859
+But now you&#x27;re breaking the fact that age has to be an integer, right?
+
+00:08:12.859 --> 00:08:15.650
+So now the methods should probably be checking the fact that age is
+
+00:08:15.650 --> 00:08:16.649
+an integer all the time.
+
+00:08:19.199 --> 00:08:24.426
+The other thing that you&#x27;re allowed to do is to create data attributes outside of
+
+00:08:24.426 --> 00:08:26.039
+the class definition, OK?
+
+00:08:26.039 --> 00:08:30.086
+So if I wanted to create a new data attribute called &quot;size&quot; for this particular
+
+00:08:30.086 --> 00:08:32.289
+instance, Python also allows me to do that.
+
+00:08:32.289 --> 00:08:35.049
+And I can set it to whatever I want, OK?
+
+00:08:35.049 --> 00:08:40.326
+So Python allows you to do all these things, but it&#x27;s actually not good style to do
+
+00:08:40.326 --> 00:08:41.089
+any of them.
+
+00:08:41.089 --> 00:08:44.250
+So just don&#x27;t do it.

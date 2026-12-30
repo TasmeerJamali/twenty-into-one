@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.280 --> 00:00:04.010
+So here&#x27;s a very simple linked list.
+
+00:00:04.010 --> 00:00:07.783
+This is what you&#x27;d call a doubly linked list because it has
+
+00:00:07.783 --> 00:00:09.510
+previous and next pointers.
+
+00:00:09.510 --> 00:00:11.850
+So the next pointer points to this node.
+
+00:00:11.850 --> 00:00:14.570
+The previous pointer points to this node.
+
+00:00:14.570 --> 00:00:16.540
+Next pointer points to null.
+
+00:00:16.540 --> 00:00:19.400
+The previous pointer points to null, let&#x27;s say.
+
+00:00:19.400 --> 00:00:21.390
+So that&#x27;s a two node doubly linked list.
+
+00:00:21.390 --> 00:00:25.465
+You presume we have a pointer to the head of the list, maybe a pointer to the tail
+
+00:00:25.465 --> 00:00:26.360
+of list, whatever.
+
+00:00:26.360 --> 00:00:28.850
+So this is a structure in the pointer machine.
+
+00:00:29.506 --> 00:00:31.876
+So let&#x27;s insert a new node into a doubly-linked list.
+
+00:00:31.876 --> 00:00:35.774
+We talked about doing this for singly-linked lists as well, but there&#x27;s a couple of
+
+00:00:35.774 --> 00:00:37.606
+extra catches with doubly-linked lists.
+
+00:00:37.606 --> 00:00:41.975
+We&#x27;re in the head of the list here and some arbitrary value, and we want to get the
+
+00:00:41.975 --> 00:00:44.186
+new head of the list out of this function.
+
+00:00:44.186 --> 00:00:46.996
+That&#x27;s why it returns a dllnode star.
+
+00:00:46.996 --> 00:00:47.916
+So what are the steps?
+
+00:00:47.916 --> 00:00:51.256
+They are, again, very similar to singly-linked lists with one extra addition.
+
+00:00:51.256 --> 00:00:54.486
+We want to allocates space for a new node and check to make sure it&#x27;s valid.
+
+00:00:54.486 --> 00:00:58.146
+We want to fill that node up with whatever information we want to put in it.
+
+00:00:58.146 --> 00:01:02.626
+The last thing we need to do-- the extra thing we need to do, rather-- is to fix the
+
+00:01:02.626 --> 00:01:05.026
+Previous pointer of the old head of the list.
+
+00:01:05.026 --> 00:01:08.823
+Remember that because of doubly-linked lists, we can move forward and backwards--
+
+00:01:08.823 --> 00:01:12.666
+which means that each node actually points to two other nodes instead of just one.
+
+00:01:12.666 --> 00:01:16.541
+And so we need to fix the old head of the list to point backward to the new head of
+
+00:01:16.541 --> 00:01:19.576
+the linked list, which was something we didn&#x27;t have to do before.
+
+00:01:19.576 --> 00:01:23.000
+And as before, we just return a pointer to the new head of the list.
+
+00:01:23.000 --> 00:01:24.960
+Final note here on linked lists.
+
+00:01:24.960 --> 00:01:29.106
+So both singly- and doubly-linked lists, as we&#x27;ve seen, support really efficient
+
+00:01:29.106 --> 00:01:30.920
+insertion and deletion of elements.
+
+00:01:30.920 --> 00:01:32.710
+You can pretty much do it in constant time.
+
+00:01:32.710 --> 00:01:35.290
+What did we have to do to delete an element just a second ago?
+
+00:01:35.290 --> 00:01:36.400
+We moved one pointer.
+
+00:01:36.400 --> 00:01:37.880
+We moved another pointer.
+
+00:01:37.880 --> 00:01:39.880
+We freed X-- took three operations.
+
+00:01:39.880 --> 00:01:46.460
+It always takes three operations to delete that node-- to free a node.
+
+00:01:46.460 --> 00:01:47.240
+How do we insert?
+
+00:01:47.240 --> 00:01:51.360
+Well, we&#x27;re just always tacking on the beginning if we&#x27;re inserting efficiently.
+
+00:01:51.360 --> 00:01:56.113
+So we need to rearrange-- depending on if it&#x27;s a singly- or doubly-linked list, we
+
+00:01:56.113 --> 00:01:58.780
+might need to do three or four operations max.
+
+00:01:58.780 --> 00:02:00.330
+But again, it&#x27;s always three or four.
+
+00:02:00.330 --> 00:02:04.069
+It doesn&#x27;t matter how many elements are in our list, it&#x27;s always three or four
+
+00:02:04.069 --> 00:02:07.280
+operations-- just like deletion is always three or four operations.
+
+00:02:07.280 --> 00:02:08.880
+It&#x27;s constant time.
+
+00:02:08.880 --> 00:02:10.130
+So that&#x27;s really great.
+
+00:02:10.130 --> 00:02:12.580
+With arrays, we were doing something like insertion sort.
+
+00:02:12.580 --> 00:02:16.700
+You probably recall that insertion sort is not a constant time algorithm.
+
+00:02:16.700 --> 00:02:17.990
+It&#x27;s actually pretty expensive.
+
+00:02:17.990 --> 00:02:20.800
+So this is a lot better for inserting.
+
+00:02:20.800 --> 00:02:24.516
+But as I mentioned in the singly-linked list video, we&#x27;ve got a
+
+00:02:24.516 --> 00:02:25.990
+downside here too, right?
+
+00:02:25.990 --> 00:02:29.540
+We&#x27;ve lost the ability to randomly access elements.
+
+00:02:29.540 --> 00:02:34.602
+We can&#x27;t say, I want element number four or element number 10 of a linked list the
+
+00:02:34.602 --> 00:02:38.676
+same way that we can do that with an array or we can just directly
+
+00:02:38.676 --> 00:02:40.590
+index into our array&#x27;s element.
+
+00:02:40.590 --> 00:02:46.376
+And so trying to find an element in a linked list-- if searching is important-- may
+
+00:02:46.376 --> 00:02:47.840
+now take linear time.
+
+00:02:47.840 --> 00:02:51.996
+As the list gets longer, it might take one additional step for every single element
+
+00:02:51.996 --> 00:02:54.600
+in the list in order to find what we&#x27;re looking for.
+
+00:02:54.600 --> 00:02:55.520
+So there&#x27;s trade offs.
+
+00:02:55.520 --> 00:02:57.740
+There&#x27;s a bit of a pro and con element here.

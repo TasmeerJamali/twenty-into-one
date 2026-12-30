@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.113
+Now it turns out that for N equals 365, the magic number for N is 23, that by 23
+
+00:00:07.113 --> 00:00:09.826
+people, we got a 50-50 chance.
+
+00:00:09.826 --> 00:00:14.906
+In fact, the probability of a match on 23 people is 0.506.
+
+00:00:14.906 --> 00:00:18.186
+It&#x27;s a little bit better than 50-50 chance at 23.
+
+00:00:18.186 --> 00:00:19.516
+Now, maybe we should figure out.
+
+00:00:19.516 --> 00:00:23.241
+It&#x27;s too late for homework to figure out what the chances are of going this long
+
+00:00:23.241 --> 00:00:23.986
+without a match.
+
+00:00:23.986 --> 00:00:26.556
+That maybe worth figuring that out.
+
+00:00:26.556 --> 00:00:32.984
+Now, it may seem surprising at first that 23 people is enough to have a 50/50 chance
+
+00:00:32.984 --> 00:00:38.416
+because the chance of any pair matching is 1 in 365, by our assumption.
+
+00:00:38.416 --> 00:00:45.062
+And that&#x27;s small, but there&#x27;s lots of pairs of people and every pair of people have
+
+00:00:45.062 --> 00:00:51.000
+a chance to match and that&#x27;s why 23 turns out to be enough to get to 50-50.
+
+00:00:51.000 --> 00:00:56.226
+All we got to do now is just count the number of sample points where there&#x27;s a
+
+00:00:56.226 --> 00:01:01.799
+matching birthday and then we multiply by that one probability 1 over N to the M.
+
+00:01:01.799 --> 00:01:07.096
+Now, it turns out that rather than counting the number of sample points where
+
+00:01:07.096 --> 00:01:12.669
+there&#x27;s a matching birthday, it&#x27;s easier to count the number of sample points for
+
+00:01:12.669 --> 00:01:14.870
+all the birthdays are different.
+
+00:01:14.870 --> 00:01:20.852
+And this is often the case when you&#x27;re doing a counting problem, it&#x27;s easier to
+
+00:01:20.852 --> 00:01:23.880
+count the opposite of what you&#x27;re after.
+
+00:01:23.880 --> 00:01:26.200
+That can be the case and it is the case here.
+
+00:01:26.200 --> 00:01:28.040
+So we&#x27;re going to do that.
+
+00:01:31.460 --> 00:01:41.728
+So let&#x27;s count how many sample points are all different birthdays, so no pair of
+
+00:01:41.728 --> 00:01:43.910
+bi&#x27;s is the same.
+
+00:01:43.910 --> 00:01:44.960
+Let&#x27;s do that.
+
+00:01:44.960 --> 00:01:47.500
+How many choices are there for b1?
+
+00:01:47.500 --> 00:01:48.760
+365 or N.
+
+00:01:48.760 --> 00:01:54.180
+Let&#x27;s do this in terms of N because we&#x27;re going to use this for general N.
+
+00:01:54.180 --> 00:01:57.250
+How many choices for b2?
+
+00:01:57.250 --> 00:01:58.140
+N minus 1.
+
+00:01:58.140 --> 00:02:00.730
+Given you are the first one, you can&#x27;t match it.
+
+00:02:00.730 --> 00:02:09.140
+And then N minus 2 all the way over to the last one is N minus M plus 1.
+
+00:02:09.140 --> 00:02:12.830
+And this is a formula you should all remember.
+
+00:02:12.830 --> 00:02:18.210
+That&#x27;s just N factorial over N minus M factorial.
+
+00:02:18.210 --> 00:02:23.574
+You did this sort of stuff a couple weeks ago with counting sets and probability is
+
+00:02:23.574 --> 00:02:26.030
+really-- a lot of it&#x27;s about counting.
+
+00:02:26.030 --> 00:02:29.770
+So now we can compute the probability that all the birthdays are different.
+
+00:02:36.410 --> 00:02:44.757
+It&#x27;s just adding up all the sample points of which there&#x27;s n factorial over N minus
+
+00:02:44.757 --> 00:02:52.199
+M factorial and multiply by the probability of each one, which is 1 over N
+
+00:02:52.199 --> 00:02:53.406
+to the M.
+
+00:02:53.406 --> 00:02:54.210
+All right.
+
+00:02:54.862 --> 00:03:03.890
+Now, if N is 365 and M is 23, the probability comes out to be about 0.49, so about
+
+00:03:03.890 --> 00:03:07.082
+50-50, they&#x27;re all different.
+
+00:03:11.532 --> 00:03:12.032
+Now.
+
+00:03:12.032 --> 00:03:17.632
+For general M and N, we&#x27;d like to know when do you get to the 50-50 point?
+
+00:03:17.632 --> 00:03:23.432
+We&#x27;d like to derive an equation for M in terms of N where the probability of being
+
+00:03:23.432 --> 00:03:24.500
+all different is about 1/2.
+
+00:03:24.500 --> 00:03:27.968
+Now, the birthday principle comes up all over the place in computer
+
+00:03:27.968 --> 00:03:31.105
+science and it&#x27;s worth remembering.
+
+00:03:34.025 --> 00:03:38.545
+For example, the generic form for this is when you have a hash function.
+
+00:03:41.395 --> 00:03:48.125
+Let&#x27;s say I have a hash function, h, from a large set of items into a

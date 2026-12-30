@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.629
+But the difference here is that we&#x27;re no longer using unary or base one as a
+
+00:00:03.629 --> 00:00:06.039
+mathematician would say, but rather base two.
+
+00:00:06.039 --> 00:00:11.297
+Because if we take into account not just the total number of fingers that I&#x27;m using,
+
+00:00:11.297 --> 00:00:16.179
+but whether each finger is down or up being therefore in two potential states.
+
+00:00:16.179 --> 00:00:20.604
+Down, up, A, B, black, white, however you want to distinguish those two states of
+
+00:00:20.604 --> 00:00:25.194
+the world, you&#x27;re now operating what&#x27;s called base two, and perhaps more familiarly,
+
+00:00:25.194 --> 00:00:29.619
+even if you&#x27;re not a computer person per se, this is the so-called binary system.
+
+00:00:29.619 --> 00:00:34.177
+And odds are, even if you&#x27;re not a computer science person at all, you probably
+
+00:00:34.177 --> 00:00:38.909
+generally know that computers only understand or speak what alphabet, so to speak?
+
+00:00:38.909 --> 00:00:43.279
+So ones and zeros, zeros and ones, otherwise known as the binary system.
+
+00:00:43.958 --> 00:00:49.427
+All right, binary numbers are exactly the same except we only have
+
+00:00:49.427 --> 00:00:51.598
+two digits to choose from.
+
+00:00:51.598 --> 00:00:57.046
+Typically written as 0 and 1 and everything is represented by a
+
+00:00:57.046 --> 00:00:59.208
+sequence of those digits.
+
+00:00:59.208 --> 00:01:09.019
+The rightmost place is 2 to the 0, the next place is 2 to the 1, 2 to the 3, 2 to
+
+00:01:09.019 --> 00:01:11.078
+the 4, et cetera.
+
+00:01:11.078 --> 00:01:22.466
+So for example, if we look at the binary number 1-0-1, we see that&#x27;s equal to 1
+
+00:01:22.466 --> 00:01:29.098
+times 4, plus 0 times 2, plus 1 times 1, or 5.
+
+00:01:32.268 --> 00:01:37.847
+So one of the first things we&#x27;ll notice is binary numbers take a lot more digits to
+
+00:01:37.847 --> 00:01:41.278
+represent them, or take more digits than decimal numbers.
+
+00:01:41.292 --> 00:01:45.109
+Instead of just having fingers up or fingers down, I&#x27;m taking into account the
+
+00:01:45.109 --> 00:01:49.466
+positions of those fingers and giving meaning to like this finger here, this finger
+
+00:01:49.466 --> 00:01:53.035
+here, this finger here, and so forth, different weights if you will.
+
+00:01:53.365 --> 00:01:56.925
+So the binary system is indeed all computers.
+
+00:01:57.085 --> 00:02:00.035
+And you might be familiar with some terminology here.
+
+00:02:00.155 --> 00:02:04.777
+Binary digit is not really something anyone really says, but the shorthand for that
+
+00:02:04.777 --> 00:02:05.835
+is going to be bit.
+
+00:02:06.115 --> 00:02:11.304
+So if you&#x27;ve heard of bits, and we&#x27;ll soon see bytes and then kilobytes and
+
+00:02:11.304 --> 00:02:17.047
+megabytes and gigabytes and terabytes and more, this just refers to a bit meaning a
+
+00:02:17.047 --> 00:02:19.745
+single binary digit, either a 0 or a 1.
+
+00:02:20.792 --> 00:02:24.723
+I do know why computers work in base 2.
+
+00:02:24.723 --> 00:02:29.843
+And that&#x27;s because it&#x27;s easy to build switches in electronic hardware.
+
+00:02:29.843 --> 00:02:37.793
+A switch is some physical device that has only two possible positions, on or off.
+
+00:02:37.793 --> 00:02:45.788
+We can build very efficient switches in hardware and so it&#x27;s easy to represent a
+
+00:02:45.788 --> 00:02:52.483
+number as a sequence of on and off bits, which is either on or off.
+
+00:02:52.483 --> 00:02:56.486
+Originally they were relays, then they became transistors,
+
+00:02:56.486 --> 00:02:59.453
+now they&#x27;re something altogether different.
+
+00:02:59.453 --> 00:03:05.214
+But, what they all had in common was they were stable in the off position, they were
+
+00:03:05.214 --> 00:03:09.603
+stable in the on position, and they never had to get in between.
+
+00:03:09.603 --> 00:03:13.692
+Hence, we represent everything in computers in binary.
+
+00:03:14.934 --> 00:03:22.815
+In fact, if I give you n digits, n binary digits, how many different binary numbers
+
+00:03:22.815 --> 00:03:26.234
+can I represent with those n digits?
+
+00:03:32.824 --> 00:03:38.754
+Well, if I gave you n decimal digits, how many different numbers can I represent?
+
+00:03:38.754 --> 00:03:40.564
+How many different values can I represent?
+
+00:03:40.564 --> 00:03:41.484
+10 to the n.
+
+00:03:41.484 --> 00:03:42.234
+Pardon?
+
+00:03:42.234 --> 00:03:43.884
+10 to the n.
+
+00:03:43.884 --> 00:03:44.974
+10 to the n.
+
+00:03:44.974 --> 00:03:47.884
+And so, for a binary number it&#x27;s going to be 2 to the n.

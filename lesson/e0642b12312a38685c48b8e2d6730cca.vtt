@@ -1,0 +1,265 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.600
+So I&#x27;m using Chrome here, but most any browser nowadays has the ability to give you
+
+00:00:04.600 --> 00:00:09.115
+developer tools natively, which is to say somewhere there should be a menu option
+
+00:00:09.115 --> 00:00:13.685
+that lets you use developer tools that are conducive to someone who knows a bit of
+
+00:00:13.685 --> 00:00:17.420
+programming to poking around underneath the hood of the browser and
+
+00:00:17.420 --> 00:00:18.534
+see what&#x27;s going on.
+
+00:00:18.574 --> 00:00:23.308
+For instance, I&#x27;m going to go ahead and open up a new window here and I&#x27;m going to
+
+00:00:23.308 --> 00:00:28.042
+right click on the background or I can go to the appropriate menu in Chrome&#x27;s menu
+
+00:00:28.042 --> 00:00:31.679
+and I&#x27;m going to go to inspect, which pulls up what we&#x27;re going
+
+00:00:31.679 --> 00:00:33.064
+to call developer tools.
+
+00:00:33.154 --> 00:00:36.294
+I&#x27;m doing it incognito mode for reasons we&#x27;ll see next week.
+
+00:00:36.424 --> 00:00:40.373
+This has the effect of clearing automatically any of my cookies, my browser history,
+
+00:00:40.373 --> 00:00:44.228
+because most any time I do something with the web browser today, I want to pretend
+
+00:00:44.228 --> 00:00:47.284
+like I&#x27;m doing it for the very first time so that the behavior is
+
+00:00:47.284 --> 00:00:48.694
+exactly as we suspect. expect.
+
+00:00:49.124 --> 00:00:53.107
+So down here now that I&#x27;ve opened up the so-called developer tools in Chrome and
+
+00:00:53.107 --> 00:00:57.238
+they look almost the same in Safari and Edge and a bunch of other browsers as well,
+
+00:00:57.238 --> 00:01:01.370
+I will see a tab called Elements which shows me all of the elements of this webpage
+
+00:01:01.370 --> 00:01:04.954
+once it appears, including the so-called HTML code we&#x27;re about to write.
+
+00:01:05.244 --> 00:01:09.402
+I can see a console where error message might sometimes appear similar in spirit to
+
+00:01:09.402 --> 00:01:10.954
+the terminal window in VS code.
+
+00:01:11.164 --> 00:01:13.044
+I can also see the network connections.
+
+00:01:13.134 --> 00:01:15.682
+The browser is making to the server and that&#x27;s where I thought
+
+00:01:15.682 --> 00:01:16.914
+we&#x27;d start our attention here.
+
+00:01:17.055 --> 00:01:21.265
+And let me reveal one other feature now of those so-called developer tools.
+
+00:01:21.265 --> 00:01:25.626
+Previously, I opened up developer tools when I wanted to play around with HTTP, the
+
+00:01:25.626 --> 00:01:29.305
+protocol that just gets the web pages from browser to server and back.
+
+00:01:29.305 --> 00:01:33.339
+But now it turns out I&#x27;m going to use another feature of my developer tools by
+
+00:01:33.339 --> 00:01:36.597
+right-clicking or Control-clicking anywhere on my page or going
+
+00:01:36.597 --> 00:01:37.735
+through the main menu.
+
+00:01:37.735 --> 00:01:39.115
+I&#x27;m going to click Inspect.
+
+00:01:39.115 --> 00:01:43.676
+And now Inspect makes a little more sense, because now, I&#x27;m literally inspecting the
+
+00:01:43.676 --> 00:01:44.545
+web page itself.
+
+00:01:44.545 --> 00:01:52.145
+Notice at left here is a visualization of the underlying HTML of this web page.
+
+00:01:52.145 --> 00:01:55.760
+And some of it&#x27;s hidden, but I&#x27;m going to click the little triangles to reveal the
+
+00:01:55.760 --> 00:01:56.245
+rest of it.
+
+00:01:56.245 --> 00:02:01.228
+And you will see essentially, at left here, under the Elements tab in Chrome, a list
+
+00:02:01.228 --> 00:02:04.195
+of all of the elements that compose this web page.
+
+00:02:04.195 --> 00:02:07.645
+And again, an element is everything between an open tag and a close tag.
+
+00:02:07.645 --> 00:02:08.605
+So in this case.
+
+00:02:08.605 --> 00:02:12.125
+I&#x27;m seeing a very pretty printed version of my own source code.
+
+00:02:12.125 --> 00:02:14.836
+And some things are broken out onto different lines, just to make
+
+00:02:14.836 --> 00:02:16.005
+clear that here&#x27;s some text.
+
+00:02:16.005 --> 00:02:16.855
+Here&#x27;s a link.
+
+00:02:16.855 --> 00:02:20.155
+Here&#x27;s some other text, both of which are inside of this body tag.
+
+00:02:20.155 --> 00:02:25.090
+And notice too, as I hover over things, Chrome-- just to be helpful, because if I&#x27;m
+
+00:02:25.090 --> 00:02:30.025
+a developer, I want some help here, I can see in light blue what I am hovering over
+
+00:02:30.025 --> 00:02:33.415
+in my HTML being mirrored in the actual body of the page.
+
+00:02:33.415 --> 00:02:37.405
+If I hover over the body, I see everything to the body as well.
+
+00:02:37.405 --> 00:02:41.575
+Now, what I can take away from this is the following.
+
+00:02:41.575 --> 00:02:44.125
+This here is my web page and it&#x27;s very pretty printed.
+
+00:02:44.125 --> 00:02:47.965
+If I close this tab, I can see my same code in another way.
+
+00:02:47.965 --> 00:02:52.155
+If I right-click or Control-click, I can also go to View Page Source.
+
+00:02:52.155 --> 00:02:54.895
+View Page Source is a feature that&#x27;s been in browsers for years.
+
+00:02:54.895 --> 00:02:59.095
+And you can see the same code, but exactly as it came from the server.
+
+00:02:59.095 --> 00:03:02.305
+I happen to be pretty nitpicky, so it&#x27;s all nicely indented as well.
+
+00:03:02.305 --> 00:03:08.173
+But this is a static version of the page, whereas the developer tools allows me to
+
+00:03:08.173 --> 00:03:10.535
+actually poke around with things.
+
+00:03:10.656 --> 00:03:12.876
+Let me right-click or Control-click on the page.
+
+00:03:12.876 --> 00:03:14.136
+Let me click Inspect.
+
+00:03:14.136 --> 00:03:17.976
+And as before, you can see all of your HTML at left under elements.
+
+00:03:17.976 --> 00:03:22.422
+But notice at right, all this time, even though I didn&#x27;t mention it before, you can
+
+00:03:22.422 --> 00:03:24.296
+also see styles for things as well.
+
+00:03:24.296 --> 00:03:28.476
+So for instance, if I click on the body, watch what happens at right.
+
+00:03:28.476 --> 00:03:34.411
+I will then see a summary from my browser of all of the CSS properties that are
+
+00:03:34.411 --> 00:03:37.266
+being applied to the body of the page.
+
+00:03:37.266 --> 00:03:39.586
+One of them is apparently text align center.
+
+00:03:39.586 --> 00:03:45.467
+And then there&#x27;s two others, even though I didn&#x27;t type these out-- display: block,
+
+00:03:45.467 --> 00:03:46.686
+margin: 8 pixels.
+
+00:03:46.686 --> 00:03:48.456
+And that&#x27;s the user agent stylesheet.
+
+00:03:48.456 --> 00:03:52.563
+Long story short, there are certain default properties that browsers have, be it
+
+00:03:52.563 --> 00:03:55.026
+Chrome or Edge or Safari or Firefox or the like.
+
+00:03:55.026 --> 00:03:57.657
+And what I&#x27;m seeing in italics there for the body are some
+
+00:03:57.657 --> 00:03:58.926
+of the default stylizations.
+
+00:03:58.926 --> 00:04:04.400
+And this is why, therefore, some browsers will render the exact same HTML slightly
+
+00:04:04.400 --> 00:04:09.206
+differently, unless you try to standardize it somehow with your own CSS.
+
+00:04:09.206 --> 00:04:13.254
+But what&#x27;s nice about Chrome&#x27;s developer tools, and any of these browsers is here
+
+00:04:13.254 --> 00:04:17.151
+too, instead of going back and forth and back and forth between VS Code and my
+
+00:04:17.151 --> 00:04:21.298
+browser tab, and reloading each time I want to see a change, I can change things in
+
+00:04:21.298 --> 00:04:24.146
+real time-- not permanently, but in the browser&#x27;s memory.
+
+00:04:24.146 --> 00:04:28.100
+So if I&#x27;m just curious, and I want to see what this text would look like when
+
+00:04:28.100 --> 00:04:30.256
+aligned to the left, I can type in &quot;left.&quot;
+
+00:04:30.256 --> 00:04:32.246
+And notice, it immediately jumps there.
+
+00:04:32.246 --> 00:04:37.031
+If I delete that altogether, notice that Chrome actually shows me a dropdown menu, a
+
+00:04:37.031 --> 00:04:41.246
+la autocomplete, of all of the possible valid values for the CSS property.
+
+00:04:41.246 --> 00:04:42.956
+So it&#x27;s a great learning technique too.
+
+00:04:42.956 --> 00:04:45.846
+I don&#x27;t have to constantly look things up or watch a video online.
+
+00:04:45.846 --> 00:04:50.014
+I can let the browser tell me what are the possible values, if I&#x27;m learning or I
+
+00:04:50.014 --> 00:04:52.046
+just forget, I can possibly type there.

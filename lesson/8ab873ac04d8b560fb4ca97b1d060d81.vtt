@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.781
+React Native is a framework that relies on React Core.
+
+00:00:02.781 --> 00:00:07.571
+And so a lot of the paradigms that apply to React also apply to React Native.
+
+00:00:07.571 --> 00:00:11.331
+And it allows us to build mobile apps using only JavaScript.
+
+00:00:11.331 --> 00:00:16.967
+And so, as the React team like to say when this was released, you can
+
+00:00:16.967 --> 00:00:19.581
+learn once and write everywhere.
+
+00:00:19.581 --> 00:00:24.872
+And so React Native supports iOS and Android, and we&#x27;ll see later today
+
+00:00:24.872 --> 00:00:25.790
+how we get that going.
+
+00:00:25.792 --> 00:00:31.149
+So in React Web the way we did that was just by adding a class name and then styling
+
+00:00:31.149 --> 00:00:35.515
+in CSS, but in React Native we don&#x27;t have this concept of CSS.
+
+00:00:35.515 --> 00:00:40.359
+So the way that React Native handles that is by actually using JavaScript objects
+
+00:00:40.359 --> 00:00:44.665
+for styling and what that gives us is the ability to use dynamic styles.
+
+00:00:44.665 --> 00:00:50.593
+Object keys in these objects are based on CSS properties, so we have stuff like
+
+00:00:50.593 --> 00:00:53.745
+margin top, margin bottom, margin padding.
+
+00:00:53.745 --> 00:00:57.762
+And the layout system that we used is Flexbox and so, if you&#x27;re familiar with the
+
+00:00:57.762 --> 00:01:01.135
+Flexbox system in web, it&#x27;s almost exactly the same in React Native.
+
+00:01:01.135 --> 00:01:08.818
+One of the key differences is that rather than defaulting to row we default to
+
+00:01:08.818 --> 00:01:11.675
+laying out things in columns.
+
+00:01:11.675 --> 00:01:16.806
+So, in React Web, we have this concept of pixels or percentages, but in React Native
+
+00:01:16.806 --> 00:01:19.555
+we actually use unit-less numbers for length.
+
+00:01:19.555 --> 00:01:23.908
+Which is good because there are so many different devices that this runs on with
+
+00:01:23.908 --> 00:01:28.425
+different pixel densities that having a unit-less number allows us to abstract that
+
+00:01:28.425 --> 00:01:29.405
+pixel density out.
+
+00:01:32.695 --> 00:01:37.495
+The style prop, so the way that you style a given component is by assigning that
+
+00:01:37.495 --> 00:01:42.175
+JavaScript object to a style prop and it can actually take an array of styles.
+
+00:01:42.175 --> 00:01:46.809
+And so, if you wanted to have a bunch of different class names in React Web you&#x27;d
+
+00:01:46.809 --> 00:01:49.555
+just start adding those with a space in between.
+
+00:01:49.555 --> 00:01:52.625
+But in React Native you handled that by passing an array of styles.
+
+00:01:53.517 --> 00:01:56.047
+So let&#x27;s talk about event handling.
+
+00:01:56.047 --> 00:01:59.757
+So unlike Web not every component has every single interaction.
+
+00:01:59.757 --> 00:02:04.154
+And so in Web, if we had a div, we can assign an onClick to that div or if we add a
+
+00:02:04.154 --> 00:02:07.227
+list item or a list, anything we can assign an onClick to.
+
+00:02:07.227 --> 00:02:11.976
+But unlike Web there are only a few touchable components in React Native and those
+
+00:02:11.976 --> 00:02:14.177
+are a button, which we&#x27;ve used before.
+
+00:02:14.177 --> 00:02:18.703
+These three things called touchable opacity, touchable highlight and touchable
+
+00:02:18.703 --> 00:02:23.576
+without feedback, which are just three basic components that have slightly different
+
+00:02:23.576 --> 00:02:25.317
+reactions when you touch them.
+
+00:02:25.317 --> 00:02:29.577
+An then lastly, this thing called touchable native feedback which is this native
+
+00:02:29.577 --> 00:02:31.867
+component that you can only use on Android.
+
+00:02:35.157 --> 00:02:40.433
+And so in Web, when you had an event handler, that handler would receive that event
+
+00:02:40.433 --> 00:02:41.387
+as an argument.
+
+00:02:41.387 --> 00:02:47.267
+But that&#x27;s not necessarily true for all React Native handlers.
+
+00:02:47.267 --> 00:02:50.838
+And so in order just to find out how those work you basically have
+
+00:02:50.838 --> 00:02:52.407
+to consult the documentation.
+
+00:02:52.407 --> 00:02:54.547
+The documentation for React Native is really good.
+
+00:02:54.547 --> 00:02:59.094
+I recommend that you peruse them just to see what components are available to you
+
+00:02:59.094 --> 00:03:00.497
+and those component APIs.
+
+00:03:00.497 --> 00:03:05.360
+And basically most of the stuff that you want to do is already pre-built for you.
+
+00:03:05.375 --> 00:03:10.557
+So what are some common inefficiencies in React Native apps?
+
+00:03:10.557 --> 00:03:13.157
+So one is just re-rendering way too often.
+
+00:03:13.157 --> 00:03:17.985
+Another one is unnecessarily changing props, and lastly, unnecessary
+
+00:03:17.985 --> 00:03:19.547
+logic in mount update.
+
+00:03:19.547 --> 00:03:22.827
+And so what does it mean to re-render too often?
+
+00:03:22.827 --> 00:03:26.987
+Well, components actually automatically re-render whenever they receive new props.
+
+00:03:26.987 --> 00:03:30.267
+We&#x27;ve been talking about this since nearly day one.
+
+00:03:30.267 --> 00:03:35.837
+But sometimes a prop that isn&#x27;t necessarily needed is passed.
+
+00:03:35.837 --> 00:03:40.187
+And then if that changed, it also requires the entire component to re-render.
+
+00:03:40.187 --> 00:03:43.458
+And sometimes that&#x27;s completely unnecessary.

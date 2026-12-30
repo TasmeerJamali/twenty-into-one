@@ -1,0 +1,307 @@
+WEBVTT
+
+00:00:00.573 --> 00:00:05.029
+All right, so let&#x27;s look at how does Kerberos work or what&#x27;s the overall
+
+00:00:05.029 --> 00:00:06.453
+architecture, at least.
+
+00:00:06.453 --> 00:00:12.613
+So the plan that these guys had in mind is that there would be this Kerberos server.
+
+00:00:12.613 --> 00:00:16.413
+We have drawn it up there but let&#x27;s draw it in a slightly bigger scale.
+
+00:00:16.413 --> 00:00:19.653
+So this is the Kerberos server.
+
+00:00:19.653 --> 00:00:25.763
+And today, it&#x27;s typically called KDC-- Key Distribution Center.
+
+00:00:25.763 --> 00:00:34.497
+And there&#x27;s all these users out here somewhere and also services that you might want
+
+00:00:34.497 --> 00:00:35.953
+to connect to.
+
+00:00:35.953 --> 00:00:42.507
+And the plan is that the Kerberos server is going to be responsible for storing a
+
+00:00:42.507 --> 00:00:48.979
+shared key between the Kerberos server and every entity in the world, or in this
+
+00:00:48.979 --> 00:00:50.193
+realm at least.
+
+00:00:50.193 --> 00:00:55.859
+So if the user has some sort of a key KC for client, than the Kerberos server is
+
+00:00:55.859 --> 00:00:58.833
+going to remember this key somewhere here.
+
+00:00:58.833 --> 00:01:04.680
+And similarly for the server, the key KS is going to be known to the service itself
+
+00:01:04.680 --> 00:01:08.413
+and to the Kerberos server but hopefully no one else.
+
+00:01:08.413 --> 00:01:11.633
+So you can think of it as like a generalization of passwords, right?
+
+00:01:11.633 --> 00:01:15.053
+So you know a password and the Kerberos server knows your password but no one else.
+
+00:01:15.053 --> 00:01:19.243
+And this is how you guys are going to prove to each other, yeah, I&#x27;m the right guy.
+
+00:01:19.243 --> 00:01:22.113
+I know this password and no one else does.
+
+00:01:22.113 --> 00:01:23.263
+Makes sense?
+
+00:01:23.263 --> 00:01:28.570
+And the other thing the Kerberos server is going to have to do is, of course, keep
+
+00:01:28.570 --> 00:01:31.483
+track of who is it that owns this key, right?
+
+00:01:31.483 --> 00:01:36.193
+So it&#x27;s going to have this table mapping some sort of a name.
+
+00:01:36.193 --> 00:01:38.193
+So this is some sort of a user.
+
+00:01:38.193 --> 00:01:44.743
+This is maybe service maybe AFS or something like this.
+
+00:01:44.743 --> 00:01:51.024
+And the KDC is responsible for storing the gigantic table-- well, not very large in
+
+00:01:51.024 --> 00:01:57.304
+terms of the number of bytes, necessarily, but one entry per entity at MIT that the
+
+00:01:57.304 --> 00:01:59.208
+Kerberos server knows about.
+
+00:01:59.305 --> 00:02:02.441
+The paper is a little fuzzy above this or it pretends like
+
+00:02:02.441 --> 00:02:03.955
+there&#x27;s really two services.
+
+00:02:03.955 --> 00:02:08.415
+But really, what&#x27;s going on is that there&#x27;s two interfaces to the same machine.
+
+00:02:08.415 --> 00:02:14.427
+One of them is called Kerberos in the paper and one of them is called
+
+00:02:14.427 --> 00:02:17.215
+TGS for Ticket Granting Service.
+
+00:02:17.215 --> 00:02:21.885
+And really, these are just two ways of talking to the same thing in the back end.
+
+00:02:21.885 --> 00:02:26.095
+And the protocol is a little different for these things.
+
+00:02:26.095 --> 00:02:30.435
+So initially, when the user logs in, they&#x27;re going to talk to this guy over here.
+
+00:02:30.435 --> 00:02:34.085
+And they&#x27;re going to send their client name, C.
+
+00:02:34.085 --> 00:02:36.915
+So this might be your Athena username.
+
+00:02:36.915 --> 00:02:45.280
+And the server is going to respond to back with a ticket, a TGS or-- well, some sort
+
+00:02:45.280 --> 00:02:46.475
+of a ticket.
+
+00:02:46.475 --> 00:02:48.295
+We&#x27;ll look at the details in a bit.
+
+00:02:48.295 --> 00:02:53.956
+And then when you want to talk to some server down here, KS, then you&#x27;re going to
+
+00:02:53.956 --> 00:02:58.149
+talk to this TGS first and say, oh, hey, I already logged in
+
+00:02:58.149 --> 00:03:00.315
+through the Kerberos interface.
+
+00:03:00.315 --> 00:03:02.410
+Now, I want to talk to the server S.
+
+00:03:02.410 --> 00:03:04.736
+So you&#x27;d tell the TGS about the server you want
+
+00:03:04.736 --> 00:03:05.315
+to talk to.
+
+00:03:05.315 --> 00:03:12.944
+And then it returns you back some sort of a ticket for talking to the server S.
+
+00:03:12.944 --> 00:03:13.393
+And
+
+00:03:13.393 --> 00:03:21.373
+then you can finally start talking to the server over here by initially passing it
+
+00:03:21.373 --> 00:03:23.276
+this ticket for S.
+
+00:03:23.276 --> 00:03:25.493
+Does this all make sense?
+
+00:03:25.999 --> 00:03:29.919
+All right, so I guess there&#x27;s this main data structure that Kerberos
+
+00:03:29.919 --> 00:03:31.129
+uses called a ticket.
+
+00:03:31.129 --> 00:03:34.999
+And this ticket looks like this.
+
+00:03:34.999 --> 00:03:38.609
+So there&#x27;s a ticket to between a client and a server.
+
+00:03:38.609 --> 00:03:46.529
+And this guy is basically the names of the server and the client that we&#x27;re talking
+
+00:03:46.529 --> 00:03:54.545
+about-- the IP address of the client, some kind of timestamp, and an expiration time
+
+00:03:54.545 --> 00:03:57.599
+for how long the stick is valid.
+
+00:03:57.599 --> 00:04:03.299
+And there&#x27;s also a key, KCS, that&#x27;s going to be shared between the
+
+00:04:03.299 --> 00:04:05.199
+client and the server.
+
+00:04:05.199 --> 00:04:07.129
+So that&#x27;s what&#x27;s in a ticket.
+
+00:04:07.129 --> 00:04:10.702
+And there&#x27;s also this other weird data structure that Kerberos
+
+00:04:10.702 --> 00:04:12.719
+introduces called an authenticator.
+
+00:04:12.719 --> 00:04:16.929
+And an authenticator goes with a particular client C.
+
+00:04:16.929 --> 00:04:24.159
+And this thing is just the client&#x27;s name, the IP address of the client, and the time
+
+00:04:24.159 --> 00:04:28.549
+stamp when the client generated this authenticator.
+
+00:04:28.549 --> 00:04:31.609
+And typically, both of these things are encrypted.
+
+00:04:31.609 --> 00:04:35.743
+And authenticator is typically scripted with the key between the
+
+00:04:35.743 --> 00:04:37.099
+client on the server.
+
+00:04:37.099 --> 00:04:41.732
+So the authenticator sort of has to do with a particular connection between a client
+
+00:04:41.732 --> 00:04:42.449
+and a server.
+
+00:04:42.449 --> 00:04:49.171
+And the Kerberos ticket itself here is typically encrypted with the
+
+00:04:49.171 --> 00:04:51.479
+key for the service KS.
+
+00:04:51.479 --> 00:04:56.833
+So the subscript notation denotes here encryption with a particular key.
+
+00:04:56.833 --> 00:05:01.786
+So another interesting question is why is this key KCS included twice in the ticket
+
+00:05:01.786 --> 00:05:02.999
+in some form, right?
+
+00:05:02.999 --> 00:05:09.811
+So it&#x27;s included once here and another time actually sort of implicitly in this
+
+00:05:09.811 --> 00:05:10.554
+ticket T.
+
+00:05:10.554 --> 00:05:14.639
+Why do we have two copies of the same key KCS?
+
+00:05:14.639 --> 00:05:15.139
+Yeah.
+
+00:05:15.139 --> 00:05:19.049
+The client can&#x27;t decrypt that ticket because it&#x27;s encrypted with a service key.
+
+00:05:19.049 --> 00:05:21.299
+Yeah, so it&#x27;s actually kind of cute, right?
+
+00:05:21.299 --> 00:05:23.439
+Like, there&#x27;s this key that the client can get to.
+
+00:05:23.439 --> 00:05:25.269
+But then there&#x27;s another copy of it in here.
+
+00:05:25.269 --> 00:05:27.669
+It&#x27;s encrypted with KS.
+
+00:05:27.669 --> 00:05:32.465
+And the reason for this is that the Kerberos server is actually trying to set up the
+
+00:05:32.465 --> 00:05:35.719
+client and this other guy to talk to each other securely.
+
+00:05:35.719 --> 00:05:40.480
+So the Kerberos generates this hopefully random key KCS and wants to give one copy
+
+00:05:40.480 --> 00:05:45.009
+to the client and one copy to the write other server that you want to talk to.
+
+00:05:45.009 --> 00:05:48.961
+And one thing you could imagine doing naively is maybe the Kerberos will just go and
+
+00:05:48.961 --> 00:05:51.219
+say, hey service, this guy wants to talk to you.
+
+00:05:51.219 --> 00:05:52.139
+Here&#x27;s the key for it.
+
+00:05:52.139 --> 00:05:53.719
+But that would be kind of unfortunate.
+
+00:05:53.719 --> 00:05:57.749
+You&#x27;d have to have the Kerberos server call back to the service and so on.
+
+00:05:57.749 --> 00:06:02.049
+So instead, these guys have this nice trick where they just to give the client does
+
+00:06:02.049 --> 00:06:05.571
+blob that the client can&#x27;t actually do anything with other than give
+
+00:06:05.571 --> 00:06:06.659
+to the right service.
+
+00:06:06.659 --> 00:06:10.629
+And if the service has the right key KS, they&#x27;ll decrypt it and say, aha.
+
+00:06:10.629 --> 00:06:14.789
+Well, here&#x27;s the key I should be using to speak to this client.
+
+00:06:14.789 --> 00:06:19.152
+And that&#x27;s how these two guys, the client and the service, are going to establish a
+
+00:06:19.152 --> 00:06:21.569
+shared key for protecting their communication.

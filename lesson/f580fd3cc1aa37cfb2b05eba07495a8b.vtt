@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.019 --> 00:00:01.349
+Well, what is a VPN?
+
+00:00:01.349 --> 00:00:06.220
+It allows us, recall, to connect from point A to another point B
+
+00:00:06.220 --> 00:00:08.959
+using a completely encrypted tunnel.
+
+00:00:08.959 --> 00:00:12.825
+So it doesn&#x27;t matter if there are machines in the middle, as indeed, there will be
+
+00:00:12.825 --> 00:00:13.579
+on the internet.
+
+00:00:13.579 --> 00:00:18.649
+All of the traffic between A and B on a VPN is encrypted or scrambled.
+
+00:00:18.649 --> 00:00:19.979
+So what does this do?
+
+00:00:19.979 --> 00:00:24.945
+This allows you to access sometimes a corporate network or a university network that
+
+00:00:24.945 --> 00:00:29.852
+might have servers or services that are only accessible if you are on physically or
+
+00:00:29.852 --> 00:00:32.689
+if you are on virtually that particular network.
+
+00:00:32.689 --> 00:00:37.402
+This ensures that even if you&#x27;re at home, or in a cafe, or an airport, at least, you
+
+00:00:37.402 --> 00:00:42.115
+have an encrypted, more secure connection to the campus or the corporate network, at
+
+00:00:42.115 --> 00:00:45.482
+which point, the campus or company might be more comfortable
+
+00:00:45.482 --> 00:00:47.389
+with you accessing those services.
+
+00:00:47.667 --> 00:00:53.174
+She has this encrypted tunnel to Bob, which typically makes it appear as though
+
+00:00:53.174 --> 00:00:59.030
+Alice&#x27;s IP address, her internet address, her unique identifier on the internet, is
+
+00:00:59.030 --> 00:01:01.641
+actually that of Bob and not her own.
+
+00:01:01.641 --> 00:01:07.294
+That is to say, if Alice connects to her company&#x27;s VPN server, she then gets another
+
+00:01:07.294 --> 00:01:11.131
+IP address from her company&#x27;s own VPN server effectively.
+
+00:01:11.131 --> 00:01:16.923
+So if Alice then visits gmail.com, or amazon.com, or any other website, those
+
+00:01:16.923 --> 00:01:23.091
+websites will actually think that Alice&#x27;s IP address is that of Bob and not Alice.
+
+00:01:23.091 --> 00:01:27.519
+So this is very commonly used if you&#x27;re in one country, and you want to masquerade
+
+00:01:27.519 --> 00:01:29.031
+as though you&#x27;re in another.
+
+00:01:29.031 --> 00:01:32.481
+And this might be because you need to in order to access company resources.
+
+00:01:32.481 --> 00:01:36.367
+Perhaps, from a show of smiles, this might be because you want to access a streaming
+
+00:01:36.367 --> 00:01:40.161
+media service that you don&#x27;t have access to when you&#x27;re in one country or another.
+
+00:01:40.161 --> 00:01:45.650
+The point, though, is that you have this encrypted connection between points A and
+
+00:01:45.650 --> 00:01:46.013
+B.
+
+00:01:46.013 --> 00:01:50.737
+And thereafter, you can visit any website, any service, as though you are
+
+00:01:50.737 --> 00:01:52.344
+physically at location B.
+
+00:01:52.344 --> 00:01:56.360
+Beyond that, there are other technologies that you can use
+
+00:01:56.360 --> 00:01:58.101
+to encrypt communications.

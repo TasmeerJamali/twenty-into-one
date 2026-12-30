@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.048
+And a tuple is often used if you have a couple of values that aren&#x27;t going to change
+
+00:00:04.048 --> 00:00:08.114
+but you need to store a pair of values like two values together, or three values
+
+00:00:08.114 --> 00:00:09.689
+together, or something like it.
+
+00:00:09.689 --> 00:00:14.608
+You might imagine that if were writing a program to deal with graphing in two
+
+00:00:14.608 --> 00:00:19.335
+dimensions, for example, you might want to represent a point as an x value
+
+00:00:19.335 --> 00:00:20.229
+and a y value.
+
+00:00:20.229 --> 00:00:22.039
+And you could create two variables for it.
+
+00:00:22.039 --> 00:00:26.959
+I could say, you know, let me do, say, a coordinate x is going to be equal to 10.0.
+
+00:00:26.959 --> 00:00:29.759
+And coordinate y is equal to 20.0.
+
+00:00:29.759 --> 00:00:35.975
+But now I&#x27;m creating two variables for what&#x27;s really one unit that just so happens
+
+00:00:35.975 --> 00:00:37.339
+to have two parts.
+
+00:00:37.339 --> 00:00:44.532
+And so to represent this, we can use a tuple in Python, and just say something like
+
+00:00:44.532 --> 00:00:47.479
+coordinate equals 10.0 comma 20.0.
+
+00:00:47.479 --> 00:00:52.087
+So whereas in lists we use square brackets to denote where the list begins and where
+
+00:00:52.087 --> 00:00:56.695
+the list ends, in a tuple, we just use parentheses to say we&#x27;re grouping a number of
+
+00:00:56.695 --> 00:01:00.809
+values together, we&#x27;re grouping one value, 10.0, with a second value, 20.0.
+
+00:01:00.809 --> 00:01:05.620
+And now we can pass around these two values as a single unit just by referencing
+
+00:01:05.620 --> 00:01:09.289
+them using the single name, which in this case is coordinate.
+
+00:01:09.500 --> 00:01:15.409
+So the way we create tuples are with these open and close parentheses.
+
+00:01:15.409 --> 00:01:20.276
+This shouldn&#x27;t be confused with a function, because there&#x27;s nothing-- there&#x27;s no--
+
+00:01:20.276 --> 00:01:21.879
+this isn&#x27;t a function call.
+
+00:01:21.879 --> 00:01:24.059
+It&#x27;s just how you represent a tuple.
+
+00:01:24.059 --> 00:01:28.089
+For a function call, you&#x27;d have something right before the parentheses.
+
+00:01:28.089 --> 00:01:32.149
+This is just how we chose to represent a tuple.
+
+00:01:32.149 --> 00:01:35.529
+And just a plain open and close parentheses represents an empty tuple.
+
+00:01:35.529 --> 00:01:36.489
+So it&#x27;s of length 0.
+
+00:01:36.489 --> 00:01:38.150
+There&#x27;s nothing in it.
+
+00:01:38.167 --> 00:01:43.063
+You can create a tuple that contains some elements by separating each
+
+00:01:43.063 --> 00:01:44.605
+element with a comma.
+
+00:01:44.605 --> 00:01:50.359
+So in this case, this is a tuple that can be accessed with a variable t that
+
+00:01:50.359 --> 00:01:52.175
+contains three elements.
+
+00:01:52.175 --> 00:01:57.167
+The first is an integer, the second is a string, and the third is another integer.
+
+00:01:57.657 --> 00:02:09.487
+And they&#x27;re complicated because the big difference is that tuples are immutable.
+
+00:02:09.487 --> 00:02:18.217
+And by that, I mean once you&#x27;ve created a tuple, you cannot change its value.
+
+00:02:18.217 --> 00:02:24.947
+You can create a new tuple. but you can&#x27;t change the value of the old tuple.
+
+00:02:24.947 --> 00:02:31.727
+In contrast, lists are mutable.
+
+00:02:31.727 --> 00:02:36.457
+Once you&#x27;ve created a list, you can actually change it.
+
+00:02:36.457 --> 00:02:43.873
+It&#x27;s the first mutable type we&#x27;ve looked at because you&#x27;ll recall assignment didn&#x27;t
+
+00:02:43.873 --> 00:02:47.357
+actually change the value of an object.
+
+00:02:47.357 --> 00:02:53.587
+It just changed the object to which an identifier was bound.
+
+00:02:53.587 --> 00:02:59.187
+Mutability is the first time we&#x27;ve seen a way to actually change the
+
+00:02:59.187 --> 00:03:01.327
+value of an object itself.
+
+00:03:04.187 --> 00:03:11.457
+And that&#x27;s, as we&#x27;ll see, both a powerful concept and an opportunity to mess
+
+00:03:11.457 --> 00:03:16.717
+yourself up by committing serious programming blunders.
+
+00:03:17.578 --> 00:03:22.838
+Well, tuples have this nice feature of being able to be unpacked as well.
+
+00:03:22.838 --> 00:03:29.259
+So if I have these two distinct values, I could unpack them into distinct variables
+
+00:03:29.259 --> 00:03:30.188
+at any time.
+
+00:03:30.188 --> 00:03:35.526
+And by &quot;unpack,&quot; I mean take these individual components and make
+
+00:03:35.526 --> 00:03:38.318
+them their own distinct variables.
+
+00:03:38.318 --> 00:03:44.561
+So here, I could type something like latitude and longitude, two new variables, and
+
+00:03:44.561 --> 00:03:46.818
+set them equal to coordinates.
+
+00:03:46.818 --> 00:03:53.046
+And the way to read this is, I&#x27;ll take the coordinate&#x27;s tuple and unpack its values
+
+00:03:53.046 --> 00:03:56.948
+into two distinct variables, latitude and longitude.
+
+00:03:56.948 --> 00:04:00.578
+The first value in coordinates will go to latitude.
+
+00:04:00.578 --> 00:04:04.018
+The second value in coordinates will go to longitude.

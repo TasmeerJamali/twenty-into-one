@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.048 --> 00:00:03.088
+Why does she care about data types?
+
+00:00:03.448 --> 00:00:06.548
+The data type, in this case was a string.
+
+00:00:07.608 --> 00:00:10.993
+So we can think for a second, like, why do we need to even mention
+
+00:00:10.993 --> 00:00:11.968
+that it&#x27;s a string?
+
+00:00:12.048 --> 00:00:13.038
+Why is that important?
+
+00:00:14.028 --> 00:00:15.518
+I&#x27;ll give you a second to think about that.
+
+00:00:19.008 --> 00:00:25.327
+So if we remember that all information in this in computers are stored in bytes,
+
+00:00:25.327 --> 00:00:28.408
+which are, for example, this is a byte.
+
+00:00:29.538 --> 00:00:34.788
+We also remember that this could represent a number, like an integer.
+
+00:00:35.668 --> 00:00:41.692
+In this case, 65 at the same time the same bye could also convey
+
+00:00:41.692 --> 00:00:44.328
+the capital letter A, right?
+
+00:00:44.448 --> 00:00:50.395
+We remember um in with the Asy table we&#x27;ve assigned certain letters
+
+00:00:50.395 --> 00:00:52.348
+to certain um numbers.
+
+00:00:52.988 --> 00:00:59.828
+And that&#x27;s how we know whether or not something is, say, a char or an integer.
+
+00:01:00.158 --> 00:01:05.826
+So these things can have different meanings in the computer and so it&#x27;s up to us to
+
+00:01:05.826 --> 00:01:11.562
+tell the computer, hey, this is supposed to be a letter, or hey, this is supposed to
+
+00:01:11.562 --> 00:01:12.518
+be an integer.
+
+00:01:12.875 --> 00:01:18.527
+And here, for instance, is how big these data types in C typically are nowadays.
+
+00:01:18.527 --> 00:01:20.687
+Technically, it varies by computer or device.
+
+00:01:20.687 --> 00:01:24.617
+But typically, it&#x27;s safe to assume these values here.
+
+00:01:24.617 --> 00:01:28.847
+So a Boolean, a true or false, takes up one byte, even though that&#x27;s overkill.
+
+00:01:28.847 --> 00:01:31.967
+You technically just need one bit, but C uses a full byte.
+
+00:01:31.967 --> 00:01:33.767
+An integer is typically four bytes.
+
+00:01:33.767 --> 00:01:35.687
+Four bytes is 32 bits.
+
+00:01:35.687 --> 00:01:39.287
+That means you can count from 0 to 2 to the 32nd power.
+
+00:01:39.287 --> 00:01:43.900
+That&#x27;s 0 to 4 billion, or if you want to support negative numbers, negative 2
+
+00:01:43.900 --> 00:01:45.697
+billion to positive 2 billion.
+
+00:01:45.697 --> 00:01:47.267
+A long is 8 bytes.
+
+00:01:47.267 --> 00:01:51.520
+That&#x27;s in the quintillions, depending on whether you want negatives or positive
+
+00:01:51.520 --> 00:01:52.327
+values as well.
+
+00:01:52.327 --> 00:01:53.327
+Float is 4.
+
+00:01:53.327 --> 00:01:54.167
+Double is 8.
+
+00:01:54.167 --> 00:01:55.817
+A char, a single character, is 1.
+
+00:01:55.817 --> 00:01:57.197
+That&#x27;s going to be germane today.
+
+00:01:57.458 --> 00:02:00.233
+But here&#x27;s where data types in C and programming more
+
+00:02:00.233 --> 00:02:02.225
+generally might sometimes mislead you.
+
+00:02:02.225 --> 00:02:05.045
+Even though we call it, obviously, a phone number.
+
+00:02:05.045 --> 00:02:09.589
+It&#x27;s probably best to represent it generally as strings, in fact, so that you can
+
+00:02:09.589 --> 00:02:13.853
+have the pluses-- you can have the dashes so that it doesn&#x27;t get too big and
+
+00:02:13.853 --> 00:02:14.975
+overflow an integer.
+
+00:02:14.975 --> 00:02:17.285
+Maybe it&#x27;s an international number for which there&#x27;s even more digits.
+
+00:02:17.285 --> 00:02:19.065
+You don&#x27;t want to risk overflowing a value.
+
+00:02:19.065 --> 00:02:23.375
+And in general, the rule of thumb in programming is even if in English we call
+
+00:02:23.375 --> 00:02:27.684
+something a number, if you wouldn&#x27;t do math on it ever, you should probably be
+
+00:02:27.684 --> 00:02:30.005
+storing it as a string, not as an integer.
+
+00:02:30.005 --> 00:02:34.005
+And it makes no logical sense to do math on phone numbers, per se.
+
+00:02:34.005 --> 00:02:36.515
+So those are best instinctively left as strings.

@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.403
+Now, today, we&#x27;ll introduce you to a few new DBMSes, or database management systems,
+
+00:00:06.403 --> 00:00:10.696
+like MySQL and PostgreSQL-- or just Postgres for short.
+
+00:00:10.696 --> 00:00:17.089
+And developers often reach to these when they want to scale some application or some
+
+00:00:17.089 --> 00:00:23.407
+database because, whereas SQLite was a embedded database, MySQL and Postgres, these
+
+00:00:23.407 --> 00:00:25.006
+are database servers.
+
+00:00:25.006 --> 00:00:30.980
+That means they often run on their own dedicated hardware that you connect to over
+
+00:00:30.980 --> 00:00:33.676
+the internet to run your SQL queries.
+
+00:00:33.676 --> 00:00:37.306
+And now, being a database server, they have a few advantages.
+
+00:00:37.306 --> 00:00:43.614
+They can store data not just on disk, like on an SSD or a hard drive, but in RAM, or
+
+00:00:43.614 --> 00:00:48.196
+Random Access Memory, which often allows for faster querying.
+
+00:00:48.196 --> 00:00:53.365
+They also have a full feature set to take advantage of ways you could scale, like
+
+00:00:53.365 --> 00:00:57.250
+replication and sharding, that we&#x27;ll talk about later on today.
+
+00:00:57.333 --> 00:01:02.283
+If I want to list all databases, I don&#x27;t type show databases.
+
+00:01:02.283 --> 00:01:05.553
+I just type backslash l for list.
+
+00:01:05.553 --> 00:01:06.783
+And I&#x27;ll Enter here.
+
+00:01:06.783 --> 00:01:10.462
+And now I&#x27;ll see a collection of default databases that come
+
+00:01:10.462 --> 00:01:12.363
+with the Postgres installation.
+
+00:01:12.363 --> 00:01:17.682
+Similar to MySQL, these are databases that contain configuration information,
+
+00:01:17.682 --> 00:01:20.583
+metadata on this installation of Postgres.
+
+00:01:20.583 --> 00:01:25.113
+But now I want to create my own database, one called MBTA.
+
+00:01:25.113 --> 00:01:31.020
+So I&#x27;ll say create database, same as before, and call it MBTA
+
+00:01:31.020 --> 00:01:33.343
+now using double quotes.
+
+00:01:33.343 --> 00:01:38.833
+If I hit Enter now, I should see create database, confirming this statement.
+
+00:01:38.833 --> 00:01:47.113
+And if I type backslash l I&#x27;ll now see MBTA is included in my list of databases.
+
+00:01:47.113 --> 00:01:52.773
+So if I want to connect to a database, in MySQL I used use.
+
+00:01:52.773 --> 00:01:56.193
+In Postgres I&#x27;ll use backslash C.
+
+00:01:56.193 --> 00:02:01.443
+So I&#x27;ll say backslash C and then MBTA, hit Enter.
+
+00:02:01.443 --> 00:02:09.330
+And now I&#x27;m connected to the database MBTA as this user whose name is Postgres.
+
+00:02:09.333 --> 00:02:14.994
+Like if I want to create a new table, I can do it the very same way I did it before.
+
+00:02:14.994 --> 00:02:16.914
+I could use create table.
+
+00:02:16.914 --> 00:02:20.304
+I could say create table, let&#x27;s say, cards.
+
+00:02:20.304 --> 00:02:28.226
+And then let me include, in this case, an ID column of type serial, which means an
+
+00:02:28.226 --> 00:02:31.704
+integer that auto increments for me.
+
+00:02:31.704 --> 00:02:37.404
+Then I&#x27;ll apply the primary key constraint, familiar old friend here.
+
+00:02:37.404 --> 00:02:41.154
+Then I&#x27;ll close out cards, like this, hit Enter.
+
+00:02:41.154 --> 00:02:45.174
+And I should see it confirms I created this table.
+
+00:02:45.174 --> 00:02:54.024
+If I now type slash dt to list my tables, I&#x27;ll see I have a table called cards.
+
+00:02:54.024 --> 00:03:00.625
+And if I want to look at this table in particular to understand its schema, I could
+
+00:03:00.625 --> 00:03:06.114
+type slash d and the name of that table, cards, like this, hit Enter.
+
+00:03:06.114 --> 00:03:10.704
+And now I should see some more information on this cards table.
+
+00:03:10.704 --> 00:03:17.463
+It has a column called ID, a type called integer, and some more information like we
+
+00:03:17.463 --> 00:03:21.203
+saw in MySQL, but now just in a different format.

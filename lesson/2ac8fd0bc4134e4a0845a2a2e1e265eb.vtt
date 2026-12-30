@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.241
+And it deals with recurrences in the form T of n equals a times T of n over
+
+00:00:06.241 --> 00:00:07.477
+b plus f of n.
+
+00:00:07.477 --> 00:00:11.617
+And this is generally interpreted as I have a problem of size n.
+
+00:00:11.617 --> 00:00:20.348
+I can solve it by solving a problems of size n over b, and it costs me f of n work
+
+00:00:20.348 --> 00:00:27.801
+to do that division and accumulate whatever the results are of that to
+
+00:00:27.801 --> 00:00:30.037
+make my final result.
+
+00:00:30.037 --> 00:00:36.097
+For all these recurrences, the unstated base case is that this is a running time.
+
+00:00:36.097 --> 00:00:41.857
+So T of n is constant if n is small.
+
+00:00:42.591 --> 00:00:49.747
+And so, if I just look at this structure that I have here, I can write a recurrence
+
+00:00:49.747 --> 00:00:52.851
+for merge sort that looks like this.
+
+00:00:52.851 --> 00:01:00.918
+So when I say complexity, I can say T of n, which is the work done for n items, is
+
+00:01:00.918 --> 00:01:06.821
+going to be some constant time in order to divide the array.
+
+00:01:06.821 --> 00:01:11.241
+So this could be the part corresponding to dividing the array.
+
+00:01:11.241 --> 00:01:15.241
+And there&#x27;s going to be two problems of size n over 2.
+
+00:01:15.241 --> 00:01:17.691
+And so I have 2 T of n over 2.
+
+00:01:17.691 --> 00:01:19.591
+And this is the recursive part.
+
+00:01:23.531 --> 00:01:28.841
+And I&#x27;m going to have c times n, which is the merge part.
+
+00:01:28.841 --> 00:01:35.279
+And that&#x27;s some constant times n, which is what we have, here, with respect to the
+
+00:01:35.279 --> 00:01:36.771
+theta n complexity.
+
+00:01:36.771 --> 00:01:40.477
+So you have a recurrence like this and I know some of you have
+
+00:01:40.477 --> 00:01:42.031
+seen recurrences in 6.042.
+
+00:01:42.031 --> 00:01:44.121
+And you know how to solve this.
+
+00:01:44.121 --> 00:01:49.914
+What I&#x27;d like to do is show you this recursion tree expansion that, not only tells
+
+00:01:49.914 --> 00:01:55.778
+you how to solve this occurrence, but also gives you a means of solving recurrences
+
+00:01:55.778 --> 00:02:00.441
+where, instead of having c of n, you have something else out here.
+
+00:02:00.441 --> 00:02:04.161
+You have f of n, which is a different function from the linear function.
+
+00:02:04.161 --> 00:02:13.080
+And this recursion tree is, in my mind, the simplest way of arguing the theta n log
+
+00:02:13.080 --> 00:02:15.750
+n complexity of merge sort.
+
+00:02:15.750 --> 00:02:19.406
+Well, actually, before we do that, can you see the difference between this
+
+00:02:19.406 --> 00:02:22.540
+recurrence, linear, and divide-and-conquer recurrences?
+
+00:02:25.580 --> 00:02:27.450
+Right?
+
+00:02:27.450 --> 00:02:30.520
+What do I have here inside for a divide-and-conquer recurrence?
+
+00:02:33.800 --> 00:02:36.040
+I get a fraction of n, right?
+
+00:02:36.040 --> 00:02:40.039
+And here, I&#x27;m subtracting a constant from n, usually like 1, 2, 3,
+
+00:02:40.039 --> 00:02:41.130
+an integer from n.
+
+00:02:41.130 --> 00:02:45.340
+So linear is when inside you have n minus 1, n minus 2.
+
+00:02:45.340 --> 00:02:48.350
+Divide and conquer, you got n/2 or 3/4 n.
+
+00:02:48.350 --> 00:02:52.235
+And it makes a huge difference in the solution.
+
+00:02:52.250 --> 00:02:55.887
+So let&#x27;s analyze the work of this algorithm.
+
+00:02:55.887 --> 00:03:02.247
+So what&#x27;s the recurrence for this algorithm-- for the work of this algorithm?
+
+00:03:02.247 --> 00:03:03.797
+So how many subproblems do we have?
+
+00:03:03.797 --> 00:03:04.577
+Eight
+
+00:03:04.577 --> 00:03:05.367
+Eight.
+
+00:03:05.367 --> 00:03:11.337
+And what&#x27;s the size of each Subproblem n over 2.
+
+00:03:11.337 --> 00:03:15.297
+And how much work are we doing to set up the recursive calls?
+
+00:03:18.387 --> 00:03:20.747
+A constant amount of work.
+
+00:03:20.747 --> 00:03:26.777
+So the recurrences is W of n is equal to 8 W n over 2 plus theta of 1.
+
+00:03:26.777 --> 00:03:30.937
+And what does that solve to? n cubed.

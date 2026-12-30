@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.915
+It&#x27;s worth noting that inside of add.html, we created this form
+
+00:00:03.915 --> 00:00:05.357
+sort of from scratch.
+
+00:00:05.357 --> 00:00:08.867
+I created an input field whose type is text and whose name is task.
+
+00:00:08.867 --> 00:00:12.372
+But creating forms is something that happens so often in the world of web
+
+00:00:12.372 --> 00:00:16.213
+programming, oftentimes with many different fields that you might want to change
+
+00:00:16.213 --> 00:00:20.199
+over time, but Django has added a number of ways to make it easier to create forms,
+
+00:00:20.199 --> 00:00:23.944
+to validate the data inside of those forms just to make our lives a little bit
+
+00:00:23.944 --> 00:00:27.017
+easier when it comes to dealing with and interacting with forms.
+
+00:00:27.017 --> 00:00:30.807
+And so now we&#x27;ll explore an alternative way of doing the same thing.
+
+00:00:30.807 --> 00:00:32.187
+What we did here just works.
+
+00:00:32.187 --> 00:00:36.527
+We can create a form just using raw HTML, as we&#x27;ve seen before.
+
+00:00:36.527 --> 00:00:39.887
+But Django also has the ability to create forms for us.
+
+00:00:39.887 --> 00:00:44.979
+So in order to do this, I&#x27;ll go into views.py and at the top, add
+
+00:00:44.979 --> 00:00:46.937
+from django import forms.
+
+00:00:46.937 --> 00:00:50.057
+And now I&#x27;m going to create a new class to represent this form.
+
+00:00:50.057 --> 00:00:54.588
+I&#x27;ll create a Python class that I&#x27;ll just call NewTaskForm, since I&#x27;ll use it to
+
+00:00:54.588 --> 00:00:55.607
+create a new task.
+
+00:00:55.607 --> 00:00:58.447
+It will inherit from forms.form.
+
+00:00:58.447 --> 00:01:02.497
+And now inside of this class, I need to define all of the fields I would like for
+
+00:01:02.497 --> 00:01:06.247
+this form to have, all of the inputs that I would like the user to provide.
+
+00:01:06.247 --> 00:01:10.641
+And so I want them to provide the name of a task which will be a character field, or
+
+00:01:10.641 --> 00:01:13.727
+a CharField, meaning I want the user to type in characters.
+
+00:01:13.727 --> 00:01:18.047
+And I can give this a label, call it New Task, for example.
+
+00:01:18.047 --> 00:01:23.421
+And now what I can do is, when I render add.html, I can add some context and say,
+
+00:01:23.421 --> 00:01:28.065
+give this template access to a variable called form which will just be
+
+00:01:28.065 --> 00:01:29.127
+a new task form.
+
+00:01:29.127 --> 00:01:33.707
+So I&#x27;m going to create a new task form, pass it into this add.html template.
+
+00:01:33.707 --> 00:01:38.850
+And now inside of add.html, instead of writing the input whose type is text, name is
+
+00:01:38.850 --> 00:01:43.870
+task, and having to do that on my own, I can just use double curly braces and say,
+
+00:01:43.870 --> 00:01:45.217
+plug in the form here.
+
+00:01:45.217 --> 00:01:50.762
+And that will automatically take care of-- Django will generate the necessary HTML
+
+00:01:50.762 --> 00:01:52.317
+to make that form work.
+
+00:01:52.317 --> 00:01:55.708
+So if I refresh this page, now I see that here is the form that
+
+00:01:55.708 --> 00:01:57.107
+Django has created for me.
+
+00:01:57.107 --> 00:01:58.087
+It&#x27;s created an input field.
+
+00:01:58.087 --> 00:02:01.727
+It&#x27;s given it a label of New Task, so I know that it&#x27;s where in new tasks should go.
+
+00:02:01.875 --> 00:02:06.560
+So if the user is not authenticated, then we&#x27;re going to redirect them to the log in
+
+00:02:06.560 --> 00:02:09.287
+view, where what is the log in view going to do?
+
+00:02:09.287 --> 00:02:16.987
+Well, the log in view for now, let&#x27;s just go ahead and render users/login.html.
+
+00:02:16.987 --> 00:02:20.097
+Some form where the user can log themselves in.
+
+00:02:20.097 --> 00:02:21.667
+We&#x27;ll need to create some templates.
+
+00:02:21.667 --> 00:02:25.807
+I&#x27;ll create a templates folder inside of which is a user&#x27;s folder.
+
+00:02:25.807 --> 00:02:31.517
+Inside of which we&#x27;ll just create a basic layout, as we&#x27;ve done multiple times now.
+
+00:02:31.517 --> 00:02:35.327
+This is, again, going to be the general structure for pages in this app.
+
+00:02:35.327 --> 00:02:41.252
+Title will be users, and the body will just have a block called body that I can
+
+00:02:41.252 --> 00:02:43.727
+later fill in with other content.
+
+00:02:43.727 --> 00:02:50.522
+And now that I have this HTML layout, I can go ahead and create a new file called
+
+00:02:50.522 --> 00:02:55.387
+login.html, where login.html will extend user/layout.html.
+
+00:02:55.387 --> 00:03:01.937
+And inside the body block, I can just display in HTML form.
+
+00:03:01.937 --> 00:03:06.772
+So I can say something like, I would like for there to be a form, whose action, when
+
+00:03:06.772 --> 00:03:11.550
+I submit the forum-- let&#x27;s go ahead and still go to the log in URL, but let&#x27;s do so
+
+00:03:11.550 --> 00:03:13.277
+using the post request method.
+
+00:03:13.277 --> 00:03:15.437
+Again, I&#x27;m logging in, I&#x27;m submitting a form.
+
+00:03:15.437 --> 00:03:19.052
+Generally, when you&#x27;re doing that, you want to submit form data via post, especially
+
+00:03:19.052 --> 00:03:20.687
+in the case of user name and password.
+
+00:03:20.687 --> 00:03:24.748
+Because if you do this sort of thing, you don&#x27;t want the user name and password to
+
+00:03:24.748 --> 00:03:27.917
+be passed in as get parameters because those show up in the URL.
+
+00:03:27.917 --> 00:03:31.847
+Our form will have our CSRF token for security as before.
+
+00:03:31.847 --> 00:03:36.119
+And input whose type is text, whose name is username, and just for user
+
+00:03:36.119 --> 00:03:40.932
+friendliness, let&#x27;s give it a placeholder also of user name so the user knows to
+
+00:03:40.932 --> 00:03:42.677
+type in their user name here.
+
+00:03:42.677 --> 00:03:47.303
+We&#x27;ll also have an input whose type is password, whose name is also password, and
+
+00:03:47.303 --> 00:03:52.044
+when an input&#x27;s type is password, that just means our HTML will know in the browser
+
+00:03:52.044 --> 00:03:55.814
+that chrome or Safari or whatnot will know to show the password as
+
+00:03:55.814 --> 00:03:57.527
+dots instead of as characters.
+
+00:03:57.527 --> 00:04:01.007
+And we&#x27;ll give that a placeholder of password.
+
+00:04:01.007 --> 00:04:05.327
+And then an input of type submit whose value is log in.

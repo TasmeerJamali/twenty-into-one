@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.036 --> 00:00:05.409
+And at the simplest level, you can think of that in the visual system as just a part
+
+00:00:05.409 --> 00:00:08.606
+of the visual field that a neuron will respond to.
+
+00:00:08.606 --> 00:00:12.356
+So if you flash of light over here, the neuron might respond.
+
+00:00:12.356 --> 00:00:14.547
+If you flash of light over here, it won&#x27;t respond.
+
+00:00:14.547 --> 00:00:20.306
+So there&#x27;s this region of the visual field where neurons respond, but it&#x27;s more than
+
+00:00:20.306 --> 00:00:21.266
+just a region.
+
+00:00:21.266 --> 00:00:28.786
+There&#x27;s actually a pattern of features within that area that will make a neuron
+
+00:00:28.786 --> 00:00:34.496
+spike, and other patterns will keep the neuron from spiking.
+
+00:00:34.496 --> 00:00:40.212
+And so we can think of a neuron as having some spatial filter that has positive
+
+00:00:40.212 --> 00:00:45.782
+parts, and I&#x27;ll use green throughout my lecture today for positive parts of a
+
+00:00:45.782 --> 00:00:48.386
+receptive field, and negative parts.
+
+00:00:48.386 --> 00:00:54.929
+And this is a classic organization of receptive fields, let&#x27;s say, in the retina or
+
+00:00:54.929 --> 00:01:01.471
+in the thalamus, where you have an excitatory central part of a receptive field and
+
+00:01:01.471 --> 00:01:05.096
+an inhibitory surround of the receptive field.
+
+00:01:05.096 --> 00:01:10.287
+So we can think of this as a filter that acts on the sensory input.
+
+00:01:10.287 --> 00:01:15.089
+And the better the stimulus overlaps with that filter, the more
+
+00:01:15.089 --> 00:01:16.766
+the neuron will spike.
+
+00:01:17.042 --> 00:01:19.910
+So let&#x27;s say we have a two-dimensional receptive field.
+
+00:01:19.910 --> 00:01:22.910
+We&#x27;re going to call that G of x and y.
+
+00:01:22.910 --> 00:01:27.030
+So remember, we had intensity as a function of x and y.
+
+00:01:27.030 --> 00:01:29.630
+There&#x27;s our stimulus input.
+
+00:01:29.630 --> 00:01:33.878
+And we&#x27;re going to ask, how well does that stimulus overlap
+
+00:01:33.878 --> 00:01:35.750
+with this receptive field?
+
+00:01:35.750 --> 00:01:42.650
+And we&#x27;re going to describe the receptive field as a function on this
+
+00:01:42.650 --> 00:01:44.150
+space, x and y.
+
+00:01:44.150 --> 00:01:52.905
+And our linear model is going to be how well the stimulus matches or overlaps with
+
+00:01:52.905 --> 00:01:55.040
+the receptive field.
+
+00:01:55.040 --> 00:02:00.808
+And we do that just by multiplying the receptive field times the stimulus and
+
+00:02:00.808 --> 00:02:06.800
+integrating over x and y. x and y, just think of it as a position on the retina.
+
+00:02:07.375 --> 00:02:09.251
+So let&#x27;s walk through what that looks like.
+
+00:02:09.251 --> 00:02:11.691
+So here&#x27;s G of x, the receptive field.
+
+00:02:11.691 --> 00:02:15.871
+Let&#x27;s say that&#x27;s our intensity profile.
+
+00:02:15.871 --> 00:02:21.561
+So we&#x27;re going to have a bright spot of light surrounded by a darker side lobe.
+
+00:02:21.561 --> 00:02:27.474
+So the way to think about this is, in visual neuroscience experiments, usually the
+
+00:02:27.474 --> 00:02:29.421
+background is kind of gray.
+
+00:02:29.421 --> 00:02:37.811
+And you&#x27;ll have bright spots, like here, and dark spots, like there.
+
+00:02:37.811 --> 00:02:39.821
+And the rest will just be gray.
+
+00:02:39.821 --> 00:02:46.438
+So that&#x27;s how you get positive and negative intensities here, because they&#x27;re
+
+00:02:46.438 --> 00:02:49.961
+relative to some kind of gray background.
+
+00:02:49.961 --> 00:02:52.601
+And so now we can just multiply those two together.
+
+00:02:52.601 --> 00:02:56.821
+And you can see that when you multiply positive times positive, you get positive.
+
+00:02:56.821 --> 00:03:02.301
+And when you multiply negative times negative, you get positive.
+
+00:03:02.301 --> 00:03:09.481
+And when you integrate over position x, you get a big number.
+
+00:03:09.481 --> 00:03:12.741
+You get some positive number.
+
+00:03:12.741 --> 00:03:19.739
+So that neuron, that stimulus, would make this a neuron with this receptive field
+
+00:03:19.739 --> 00:03:20.667
+likely to spike.
+
+00:03:21.275 --> 00:03:28.800
+We refer to this correlation process, this linear filter as linear, because you can
+
+00:03:28.800 --> 00:03:34.511
+see that if you put in half the light intensity, let&#x27;s say, you
+
+00:03:34.511 --> 00:03:36.415
+get half the product.
+
+00:03:36.415 --> 00:03:40.725
+And when you integrate, you get half the neural response.
+
+00:03:40.725 --> 00:03:47.028
+If you take the stimulus and you cut it in half so that you only apply light and
+
+00:03:47.028 --> 00:03:51.993
+dark to half the receptive field, then you&#x27;ll also get half the
+
+00:03:51.993 --> 00:03:53.805
+response of the neuron.
+
+00:03:53.805 --> 00:03:58.320
+Because this will contribute to the integral and this won&#x27;t, and so you&#x27;ll get a
+
+00:03:58.320 --> 00:04:00.295
+neural response that&#x27;s half as big.
+
+00:04:00.295 --> 00:04:07.199
+So in this model, the response varies linearly with this overlap of the receptive
+
+00:04:07.199 --> 00:04:09.245
+field and the intensity.
+
+00:04:09.245 --> 00:04:12.042
+So that&#x27;s where the term linear comes from.
+
+00:04:13.633 --> 00:04:19.643
+All right, so a brief review of mathematical models of receptive fields-- so the
+
+00:04:19.643 --> 00:04:25.804
+basic, most common model for thinking about how neurons respond to sensory stimuli
+
+00:04:25.804 --> 00:04:28.133
+is the linear/non-linear model.
+
+00:04:28.133 --> 00:04:31.733
+And again, the basic idea is that we have a sensory stimulus.
+
+00:04:31.733 --> 00:04:35.843
+In this case, this is the intensity of a visual field.
+
+00:04:35.843 --> 00:04:41.115
+So it&#x27;s intensity as a function of position x and y-- let&#x27;s say on the
+
+00:04:41.115 --> 00:04:42.773
+screen or on a retina.
+
+00:04:42.773 --> 00:04:46.133
+Then that stimulus goes through a filter.
+
+00:04:46.133 --> 00:04:52.118
+And the filter is basically a pattern of sensitivity of the neuron
+
+00:04:52.118 --> 00:04:54.023
+to the sensory input.
+
+00:04:54.023 --> 00:05:01.964
+And so in this case, I&#x27;ve represented this filter as a filter that&#x27;s sensitive to a
+
+00:05:01.964 --> 00:05:05.983
+ring of light around a center of darkness.
+
+00:05:05.983 --> 00:05:10.793
+So this might be like an off neuron in the retina.
+
+00:05:10.793 --> 00:05:14.063
+So that filter acts on the stimulus.
+
+00:05:14.063 --> 00:05:20.333
+It filters some aspect of the stimulus, and develops a response to the stimulus.
+
+00:05:20.333 --> 00:05:26.049
+That response goes to what&#x27;s called an output non-linearity, which typically looks
+
+00:05:26.049 --> 00:05:31.486
+something like this, where a very negative response produces no spiking of the
+
+00:05:31.486 --> 00:05:37.132
+neuron, no output of the neuron, whereas a large overlap of the stimulus with the
+
+00:05:37.132 --> 00:05:41.873
+filter, with the receptive field, produces a large spiking response.
+
+00:05:41.873 --> 00:05:49.466
+So a typical way this would look for a neuron is that if the filter response, L, is
+
+00:05:49.466 --> 00:05:54.773
+0, the neuron might have some spontaneous firing rate, r0.
+
+00:05:54.773 --> 00:06:01.008
+And the firing rate of the neuron is modulated linearly around that spontaneous
+
+00:06:01.008 --> 00:06:06.533
+firing rate r by an amount proportional to the response of the filter.
+
+00:06:06.533 --> 00:06:11.925
+And then obviously if the response of the filter is very negative, then the firing
+
+00:06:11.925 --> 00:06:14.625
+rate of the neuron at some point reaches 0.

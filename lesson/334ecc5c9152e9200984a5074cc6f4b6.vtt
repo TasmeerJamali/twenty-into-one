@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.090 --> 00:00:04.840
+Conditionals, or conditional statements, in Python and in other languages, are this
+
+00:00:04.840 --> 00:00:09.591
+ability to ask questions and answer those questions, in order to decide do you want
+
+00:00:09.591 --> 00:00:11.250
+to execute this line of code?
+
+00:00:11.250 --> 00:00:12.210
+Or this line of code?
+
+00:00:12.210 --> 00:00:14.010
+Or this other line of code instead?
+
+00:00:14.010 --> 00:00:17.382
+They allow you to take the proverbial forks in the road, within
+
+00:00:17.382 --> 00:00:18.720
+your own code, logically.
+
+00:00:18.868 --> 00:00:21.008
+Here though highlighted is the beginning of what we&#x27;ll call.
+
+00:00:21.158 --> 00:00:23.868
+Conditions, conditionals like a fork in the road.
+
+00:00:23.958 --> 00:00:24.868
+Do I go this way?
+
+00:00:25.028 --> 00:00:27.178
+Do I go this way, or some other way altogether?
+
+00:00:27.348 --> 00:00:29.908
+How do you decide what road to go down?
+
+00:00:30.158 --> 00:00:35.059
+We&#x27;re going to call these questions you ask yourself Boolean expressions, named
+
+00:00:35.059 --> 00:00:40.146
+after a mathematician Bull, and a boolean expression is just a question that has a
+
+00:00:40.146 --> 00:00:44.178
+yes or no answer or a true or false answer or a 1 or zero answer.
+
+00:00:44.238 --> 00:00:47.278
+Just it&#x27;s a binary state, yes or no typically.
+
+00:00:47.667 --> 00:00:52.249
+So in programming, there&#x27;s three sort of simple ways that you can add control flow
+
+00:00:52.249 --> 00:00:53.253
+to your programs.
+
+00:00:53.253 --> 00:00:57.720
+And that&#x27;s making one decision and choosing whether to execute
+
+00:00:57.720 --> 00:01:00.313
+something or execute something else.
+
+00:01:00.313 --> 00:01:04.143
+The first is a simple if.
+
+00:01:04.143 --> 00:01:11.234
+And given a program that just linearly has statements that get executed, whenever I
+
+00:01:11.234 --> 00:01:16.273
+reach an if statement, you&#x27;re going to check the condition.
+
+00:01:16.273 --> 00:01:19.784
+The condition is going to be something that&#x27;s going to get evaluated
+
+00:01:19.784 --> 00:01:21.023
+to either true or false.
+
+00:01:24.023 --> 00:01:27.463
+So I&#x27;ve reached the condition here.
+
+00:01:27.463 --> 00:01:31.883
+And if the condition is true, then I&#x27;m going to additionally execute
+
+00:01:31.883 --> 00:01:33.833
+this extra set of expressions.
+
+00:01:33.833 --> 00:01:37.944
+But if the condition is false, then I&#x27;m just going to keep going through the program
+
+00:01:37.944 --> 00:01:40.243
+and not execute that extra set of instructions.
+
+00:01:43.913 --> 00:01:46.803
+How does Python know which instructions to execute?
+
+00:01:46.803 --> 00:01:50.873
+They&#x27;re going to be inside this what we call code block.
+
+00:01:50.873 --> 00:01:54.013
+And the code block is denoted by indentation.
+
+00:01:54.013 --> 00:02:00.373
+So it&#x27;s going to be everything that&#x27;s indented is part of that if code block.
+
+00:02:00.373 --> 00:02:03.000
+Typically, four spaces is indentation.
+
+00:02:03.277 --> 00:02:08.142
+So we&#x27;re able to either choose one thing, choose one thing or another, but what if
+
+00:02:08.142 --> 00:02:10.337
+we want to have more than one choice?
+
+00:02:10.337 --> 00:02:14.437
+So if some number is equal to zero, I want to do this.
+
+00:02:14.437 --> 00:02:16.297
+If it&#x27;s equal to 1, I want to do this.
+
+00:02:16.297 --> 00:02:19.027
+If it&#x27;s equal to 2, I want to do this, and so on.
+
+00:02:19.027 --> 00:02:21.787
+That&#x27;s where this last one comes in.
+
+00:02:21.787 --> 00:02:28.507
+And we introduced this other key word here called elif.
+
+00:02:28.507 --> 00:02:32.077
+So that stands for short form for else if.
+
+00:02:32.077 --> 00:02:36.017
+So first we check if this condition is true.
+
+00:02:36.017 --> 00:02:40.113
+So we&#x27;re going through our program, we&#x27;ve reached our decision point, if the
+
+00:02:40.113 --> 00:02:44.047
+condition is true, we&#x27;re going to execute maybe this set of instructions.
+
+00:02:47.087 --> 00:02:52.617
+If the condition is not true, maybe we&#x27;ll check-- if the condition is not true, we
+
+00:02:52.617 --> 00:02:54.707
+will check this next condition.
+
+00:02:54.707 --> 00:02:57.567
+That&#x27;s part of the elif right here.
+
+00:02:57.567 --> 00:03:01.487
+And if that one&#x27;s true, we&#x27;re going to execute a different set of instructions.
+
+00:03:01.487 --> 00:03:04.027
+You can have more than one elif.
+
+00:03:04.027 --> 00:03:07.154
+And depending on which one&#x27;s true, you&#x27;re going to execute a
+
+00:03:07.154 --> 00:03:08.717
+different set of instructions.
+
+00:03:08.717 --> 00:03:13.684
+And then this last else is sort of a catch all where if none of the previous
+
+00:03:13.684 --> 00:03:17.867
+conditions were true, then just do this last set of expressions.
+
+00:03:17.867 --> 00:03:23.400
+So in this case, you&#x27;re going to choose between one of these three-- one of these
+
+00:03:23.400 --> 00:03:25.927
+four roots, or however many you have.
+
+00:03:25.927 --> 00:03:29.690
+And then when you&#x27;re done making your choice, you&#x27;re going to execute the remaining
+
+00:03:29.690 --> 00:03:30.597
+set of instructions.
+
+00:03:34.037 --> 00:03:39.055
+So the way this works is if more than one condition is true, you&#x27;re actually just
+
+00:03:39.055 --> 00:03:40.727
+going to enter one of them.
+
+00:03:40.727 --> 00:03:43.787
+And you&#x27;re going to enter the very first one that&#x27;s true.
+
+00:03:43.787 --> 00:03:48.407
+So you&#x27;re never going to enter more than one of these code blocks.
+
+00:03:48.407 --> 00:03:52.657
+You always enter one, and you enter the first one that evaluates to true.

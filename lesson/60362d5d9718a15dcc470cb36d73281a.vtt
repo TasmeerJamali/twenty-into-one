@@ -1,0 +1,229 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.998
+And so flexbox and grid are some very powerful tools that we can use and just to
+
+00:00:04.998 --> 00:00:09.721
+make it easier for us to be able to use mobile responsive design, to be able to make
+
+00:00:09.721 --> 00:00:14.387
+sure that our pages look good no matter what kind of browser or what kind of device
+
+00:00:14.387 --> 00:00:17.030
+the user is using in order to look at our page.
+
+00:00:17.030 --> 00:00:20.936
+But it turns out that exists a lot of libraries out there that do a lot of this for
+
+00:00:20.936 --> 00:00:24.747
+us, some people that have already written CSS code to make our text look good, to
+
+00:00:24.747 --> 00:00:28.700
+make our buttons look good, in order to make sure that things are mobile responsive.
+
+00:00:28.700 --> 00:00:31.160
+And one of those is called Bootstrap.
+
+00:00:31.160 --> 00:00:35.427
+Bootstrap was a very popular CSS library that we can use in order to use some
+
+00:00:35.427 --> 00:00:38.973
+styling that they have written, such that we don&#x27;t need to write
+
+00:00:38.973 --> 00:00:40.580
+all the styling from scratch.
+
+00:00:40.580 --> 00:00:42.540
+So this is what Bootstrap&#x27;s website looks like.
+
+00:00:42.540 --> 00:00:46.453
+I&#x27;ll go ahead and show it to you now just to give you a sampling for what&#x27;s
+
+00:00:46.453 --> 00:00:48.800
+available inside of a library like Bootstrap.
+
+00:00:48.800 --> 00:00:54.340
+If I go to getbootstrap.com, here&#x27;s Bootstrap&#x27;s website.
+
+00:00:54.340 --> 00:00:58.876
+And if I go to their documentation on this first link here, I can look at all of the
+
+00:00:58.876 --> 00:01:01.360
+Bootstrap components that I&#x27;m given access to.
+
+00:01:01.360 --> 00:01:03.790
+These are things like alerts, for example.
+
+00:01:03.790 --> 00:01:06.430
+That here&#x27;s an alert that&#x27;s styled in a very particular way.
+
+00:01:06.430 --> 00:01:07.600
+It&#x27;s in a specific font.
+
+00:01:07.600 --> 00:01:10.210
+It&#x27;s got a certain amount of padding and certain colors.
+
+00:01:10.210 --> 00:01:15.037
+And if I want to just copy this alert, once I&#x27;ve used Bootstrap&#x27;s code, I can just
+
+00:01:15.037 --> 00:01:19.983
+apply certain classes to a div and Bootstrap will handle the process of applying the
+
+00:01:19.983 --> 00:01:21.160
+right styles for me.
+
+00:01:21.160 --> 00:01:24.330
+I don&#x27;t need to write all of these styles by myself from scratch.
+
+00:01:24.330 --> 00:01:27.583
+Bootstrap&#x27;s written a lot of the styling already.
+
+00:01:27.583 --> 00:01:32.414
+Bootstrap even includes a way to make sure that web pages are mobile responsive
+
+00:01:32.414 --> 00:01:35.434
+using something called Bootstrap&#x27;s column model.
+
+00:01:35.434 --> 00:01:37.274
+So I&#x27;ll show you an example of that now.
+
+00:01:37.274 --> 00:01:42.344
+Bootstrap divides its page into 12 distinct columns.
+
+00:01:42.344 --> 00:01:46.180
+So one thing I can do is I&#x27;ve pulled this up in an example I have
+
+00:01:46.180 --> 00:01:48.304
+in advanced called column zero.html.
+
+00:01:48.304 --> 00:01:53.900
+Notice that inside of the body of my page now, I have a div whose class is container
+
+00:01:53.900 --> 00:01:56.164
+and then a div whose class is row.
+
+00:01:56.164 --> 00:02:01.004
+And Bootstrap divides every row into a 12-unit column.
+
+00:02:01.004 --> 00:02:05.854
+So here, for example, I have a whole bunch of divs that are each 3-unit columns.
+
+00:02:05.854 --> 00:02:11.371
+So if I have four 3-unit columns, that will take up a total amount of space equal to
+
+00:02:11.371 --> 00:02:14.654
+12, meaning filling up the entirety of the screen.
+
+00:02:14.654 --> 00:02:20.794
+So if I now open up source column zero.html, here&#x27;s what that looks like.
+
+00:02:20.794 --> 00:02:24.394
+I have four columns, each of which is of width 3.
+
+00:02:24.394 --> 00:02:28.871
+And as a result, as I shrink it, those columns will automatically resize to make
+
+00:02:28.871 --> 00:02:31.444
+sure that they&#x27;re always the appropriate size.
+
+00:02:31.444 --> 00:02:35.534
+Now, as long as they add up to 12, they don&#x27;t only to be the same size.
+
+00:02:35.534 --> 00:02:40.594
+So, for example, if I only wanted three columns, instead of four, I could get rid of
+
+00:02:40.594 --> 00:02:43.064
+the fourth column by deleting those rows.
+
+00:02:43.064 --> 00:02:47.929
+And maybe change the second column instead of being a column of size 3, let&#x27;s make
+
+00:02:47.929 --> 00:02:49.234
+it a column of size 6.
+
+00:02:49.234 --> 00:02:52.264
+So that&#x27;s a length 6 column instead.
+
+00:02:52.264 --> 00:02:57.363
+And now if I refresh the page, now suddenly I see three columns where the middle one
+
+00:02:57.363 --> 00:03:00.034
+is twice as large as the ones on either end.
+
+00:03:00.034 --> 00:03:04.944
+And as I shrink this down, I can see that it shrinks down as well.
+
+00:03:04.944 --> 00:03:08.593
+And one of the advantages of using Bootstrap columns is that they too
+
+00:03:08.593 --> 00:03:09.914
+can be mobile responsive.
+
+00:03:09.914 --> 00:03:13.724
+They too can wrap around other lines if they ever need to.
+
+00:03:13.993 --> 00:03:17.683
+And suddenly, everything would seem to look prettier.
+
+00:03:17.683 --> 00:03:19.393
+And in fact, let me go ahead and do this.
+
+00:03:19.393 --> 00:03:22.711
+Let me copy an example I brought with me as well-- this one, a
+
+00:03:22.711 --> 00:03:24.103
+second phone book example.
+
+00:03:24.103 --> 00:03:28.713
+If we open this new and improved version of phonebook.html, notice a few things.
+
+00:03:28.713 --> 00:03:32.053
+In the head of my page, I&#x27;ve included a link tag this time.
+
+00:03:32.053 --> 00:03:36.493
+But it&#x27;s not referring to a file of my own, like styles.css from before.
+
+00:03:36.493 --> 00:03:40.694
+But rather, it&#x27;s referring to an absolute URL that ultimately, per the end of this
+
+00:03:40.694 --> 00:03:44.946
+URL, points to a file somewhere in the cloud called bootstrap.min.css, where min is
+
+00:03:44.946 --> 00:03:49.096
+just saying that this is a minified file, which means a lot of the whitespace has
+
+00:03:49.096 --> 00:03:52.273
+been deleted from it, just to shrink the file&#x27;s ultimate size.
+
+00:03:52.273 --> 00:03:54.523
+But it is, in fact, a CSS file.
+
+00:03:54.523 --> 00:03:59.767
+Meanwhile, lower down in this file, if I close my terminal window here, we&#x27;ll see in
+
+00:03:59.767 --> 00:04:04.513
+the table tag that I&#x27;ve used a class attribute, the value of which is table.
+
+00:04:04.513 --> 00:04:05.153
+Why is this?
+
+00:04:05.153 --> 00:04:09.241
+Well, according to Bootstrap&#x27;s own documentation, they just told me, if I want to
+
+00:04:09.241 --> 00:04:13.480
+use their stylization, their stylesheet, be sure to add a class of table to your own
+
+00:04:13.480 --> 00:04:17.417
+HTML table, so that they don&#x27;t presume to change the aesthetics of all of your
+
+00:04:17.417 --> 00:04:20.193
+tables-- just the one to which you&#x27;ve added this class.
+
+00:04:20.193 --> 00:04:24.569
+Meanwhile, the documentation also advised me to add scope equals column and scope
+
+00:04:24.569 --> 00:04:27.433
+equals column to two of these table headings up here.
+
+00:04:27.433 --> 00:04:30.823
+But otherwise, the data itself is exactly the same.

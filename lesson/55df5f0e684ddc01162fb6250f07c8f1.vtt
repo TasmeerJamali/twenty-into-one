@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:07.937
+So merge sort doesn&#x27;t work, and the reason it doesn&#x27;t work in practice-- if you&#x27;re
+
+00:00:07.937 --> 00:00:13.390
+really into performance-- is because of the auxiliary space
+
+00:00:13.390 --> 00:00:15.700
+that merge sort requires.
+
+00:00:15.700 --> 00:00:20.430
+So if you recall there&#x27;s the notion of in-place sorting.
+
+00:00:20.430 --> 00:00:26.520
+So let&#x27;s move onto the next thing here, which is quicksort, which is
+
+00:00:26.520 --> 00:00:28.670
+a new sorting algorithm.
+
+00:00:28.670 --> 00:00:30.960
+And I want to motivate it for just a couple of minutes.
+
+00:00:34.620 --> 00:00:38.749
+And the primary motivation really is practical
+
+00:00:38.749 --> 00:00:42.250
+performance, not asymptotic complexity.
+
+00:00:42.250 --> 00:00:45.550
+So I&#x27;ll be upfront about that.
+
+00:00:45.550 --> 00:00:50.220
+It&#x27;s all about practical performance corresponding to quicksort.
+
+00:00:50.220 --> 00:00:59.350
+And quicksort is a divide and conquer randomized algorithm invented in &#x27;62.
+
+00:00:59.350 --> 00:01:04.610
+Unlike merge sort, it&#x27;s got two interesting properties.
+
+00:01:04.610 --> 00:01:07.820
+The first is that it&#x27;s in place, like I just said.
+
+00:01:07.820 --> 00:01:10.180
+So no auxiliary space.
+
+00:01:10.180 --> 00:01:17.200
+In Mozart, you can try and get around this.
+
+00:01:17.200 --> 00:01:19.120
+I should say order n auxiliary space.
+
+00:01:19.120 --> 00:01:26.040
+You need a little temporary variable in order to do a swapping.
+
+00:01:26.040 --> 00:01:30.800
+But you don&#x27;t have the order n auxiliary space.
+
+00:01:30.800 --> 00:01:32.640
+So you don&#x27;t have to constantly allocate.
+
+00:01:32.640 --> 00:01:33.930
+And remember, n could be large.
+
+00:01:33.930 --> 00:01:35.970
+It could be in the billions or trillions.
+
+00:01:35.970 --> 00:01:43.146
+So, from that standpoint, quicksort ends up winning simply because of relatively
+
+00:01:43.146 --> 00:01:47.583
+mundane things like memory allocation in your computer.
+
+00:01:47.795 --> 00:01:50.345
+So what happens at randomized quicksort?
+
+00:01:50.345 --> 00:01:57.055
+An x is chosen at random from the array, A.
+
+00:01:57.055 --> 00:02:00.195
+So you&#x27;re not choosing A1 or An.
+
+00:02:00.195 --> 00:02:07.149
+You might just flip-- well, effectively an n-sided die-- and pick a particular
+
+00:02:07.149 --> 00:02:13.835
+index, and then go grab the pivot corresponding to the value at that index.
+
+00:02:13.835 --> 00:02:15.935
+You&#x27;re not going to randomize over values.
+
+00:02:15.935 --> 00:02:21.732
+You don&#x27;t know what these values are, but you can pick a random index and then grab
+
+00:02:21.732 --> 00:02:24.604
+the pivot based on the value at that index.
+
+00:02:24.904 --> 00:02:31.604
+So let&#x27;s take a look at the analysis of basic quicksort, and what I&#x27;m interested in,
+
+00:02:31.604 --> 00:02:34.634
+of course, is the worst case analysis.
+
+00:02:34.634 --> 00:02:42.362
+And I asked this question, I think, before when we were doing median finding, but
+
+00:02:42.362 --> 00:02:50.280
+what is the worst case complexity of the basic quicksort algorithm that chooses the
+
+00:02:50.280 --> 00:02:51.424
+pivot as A1?
+
+00:02:51.424 --> 00:02:52.644
+What is the complexity?
+
+00:02:54.494 --> 00:02:55.784
+Order n square.
+
+00:02:55.784 --> 00:02:57.324
+It&#x27;s order n square.
+
+00:02:57.324 --> 00:03:05.622
+And the reason for that is that you may have an array that is sorted or reverse
+
+00:03:05.622 --> 00:03:11.294
+sorted-- depending on whether you&#x27;re picking A1 or An.
+
+00:03:11.294 --> 00:03:23.337
+You can have a worst case situation where one side, L or G, has n minus 1 elements,
+
+00:03:23.337 --> 00:03:26.958
+and the other has 0 elements.
+
+00:03:26.978 --> 00:03:29.168
+It works well on random inputs and practice.
+
+00:03:29.168 --> 00:03:36.282
+And it turns out that it&#x27;s a fashion of algorithm, partly because it&#x27;s in place and
+
+00:03:36.282 --> 00:03:41.853
+it&#x27;s easy to code, that what people do is they take their inputs,
+
+00:03:41.853 --> 00:03:43.738
+and they shuffle them.
+
+00:03:43.738 --> 00:03:47.828
+You might get a bad input, and it might take you a long time to run.
+
+00:03:47.828 --> 00:03:52.335
+But if you take an input and you shuffle it and you do that in theta n time, you
+
+00:03:52.335 --> 00:03:55.038
+just move things around and randomize the input.
+
+00:03:55.038 --> 00:03:58.833
+Then effectively, you have a random input, and this thing works
+
+00:03:58.833 --> 00:04:00.278
+pretty well in practice.
+
+00:04:00.278 --> 00:04:01.798
+Now, what is pretty well?
+
+00:04:01.798 --> 00:04:07.950
+Well, we&#x27;re going to do an analysis that is going to not be exactly the analysis
+
+00:04:07.950 --> 00:04:14.332
+that you&#x27;d have to do on basic quicksort on random inputs, but essentially, you can
+
+00:04:14.332 --> 00:04:20.099
+say that basic quicksort on random inputs is going to run in expected theta
+
+00:04:20.099 --> 00:04:21.098
+m log n time.
+
+00:04:21.098 --> 00:04:22.078
+OK?
+
+00:04:22.078 --> 00:04:29.165
+It&#x27;s something that you&#x27;ll see a little bit of how to do that today and in section,
+
+00:04:29.165 --> 00:04:33.178
+perhaps for median finding in section tomorrow.
+
+00:04:33.178 --> 00:04:37.428
+But that&#x27;s all I wanted to say about basic quicksort.
+
+00:04:37.428 --> 00:04:39.238
+It&#x27;s a practical algorithm.
+
+00:04:39.238 --> 00:04:44.155
+It does require a little bit of shuffling up at the beginning, and then you can
+
+00:04:44.155 --> 00:04:45.648
+simply use the pivot A1.
+
+00:04:45.648 --> 00:04:49.728
+And because you&#x27;ve done the shuffle, generally you get balance partitions.
+
+00:04:49.728 --> 00:04:54.448
+The L and G&#x27;s look balanced, and you don&#x27;t end up with theta n square.
+
+00:04:54.448 --> 00:04:58.976
+If you have any sort of balance associated with the two partitions L and G, you&#x27;re
+
+00:04:58.976 --> 00:05:02.896
+going to get a nice divide and conquer, which is going to give you your
+
+00:05:02.896 --> 00:05:03.668
+theta n log n.

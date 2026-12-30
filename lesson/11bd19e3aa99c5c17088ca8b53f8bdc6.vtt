@@ -1,0 +1,199 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.145
+So let me now introduce a more powerful tool that&#x27;s generally known as a debugger.
+
+00:00:04.145 --> 00:00:07.589
+And within the VS Code environment that you&#x27;re using, we actually have a command
+
+00:00:07.589 --> 00:00:11.205
+that makes it a little easier to use this tool, but we didn&#x27;t write the tool itself.
+
+00:00:11.205 --> 00:00:15.360
+You are about to see a very graphical, a very popular industry standard tool called
+
+00:00:15.360 --> 00:00:19.214
+a debugger, but we&#x27;ll start the debugger using a CS50-specific command called
+
+00:00:19.214 --> 00:00:23.169
+debug50, which just makes it easier with a single command to start the debugger
+
+00:00:23.169 --> 00:00:26.473
+without having to configure a text file with all of your preferred
+
+00:00:26.473 --> 00:00:27.725
+settings and all of that.
+
+00:00:27.725 --> 00:00:30.405
+It&#x27;s just an annoying hoop otherwise to jump through.
+
+00:00:30.405 --> 00:00:32.795
+So what I&#x27;m going to do is go back to my code here.
+
+00:00:32.795 --> 00:00:37.231
+I have already compiled it, but just for good measure, I&#x27;ll make buggy again because
+
+00:00:37.231 --> 00:00:39.555
+the debugger needs your code to be compiled.
+
+00:00:39.555 --> 00:00:43.892
+It&#x27;s not going to help with syntax errors like the stupid mistakes I just made
+
+00:00:43.892 --> 00:00:48.563
+unintentionally, it will help you though with programmatic errors, logical errors in
+
+00:00:48.563 --> 00:00:50.565
+your code once your code is running.
+
+00:00:50.565 --> 00:00:55.690
+So to run debug50, I&#x27;m going to do this. debug50, space, and then the exact same
+
+00:00:55.690 --> 00:00:59.535
+command I would normally run to just run the program itself.
+
+00:00:59.535 --> 00:01:00.885
+So ./buggy.
+
+00:01:00.885 --> 00:01:04.845
+So exact same thing, ./buggy, but I prefix it now with debug50.
+
+00:01:04.845 --> 00:01:08.598
+When I hit Enter, a whole bunch of-- another error is going to pop up on the screen,
+
+00:01:08.598 --> 00:01:11.905
+which is a good reminder because this will happen to you, too, invariably.
+
+00:01:11.905 --> 00:01:15.255
+It&#x27;s reminding me that I have to set what&#x27;s called a breakpoint.
+
+00:01:15.255 --> 00:01:19.755
+And as that word suggests, it is the point at which you want your code to break.
+
+00:01:19.755 --> 00:01:24.615
+Not break in make the situation worse sense, but rather, where do you want to pause?
+
+00:01:24.615 --> 00:01:29.029
+Execution, break, execution-- like hitting the brakes on a car so the program
+
+00:01:29.029 --> 00:01:30.405
+doesn&#x27;t run all at once.
+
+00:01:30.405 --> 00:01:34.769
+And you can put this any number of places, and you might have done this accidentally
+
+00:01:34.769 --> 00:01:38.354
+if you&#x27;ve ever hovered over the gutter of VS Code, the left-hand side
+
+00:01:38.354 --> 00:01:39.705
+next to your line numbers.
+
+00:01:39.705 --> 00:01:41.875
+See the little red dot that appears?
+
+00:01:41.875 --> 00:01:46.255
+If I click on any of these lines, that&#x27;s going to set a breakpoint, so to speak.
+
+00:01:46.255 --> 00:01:49.005
+And I want to break execution at main.
+
+00:01:49.005 --> 00:01:51.735
+So I&#x27;m just going to click to the left of line 6 in this case.
+
+00:01:51.735 --> 00:01:56.655
+That makes it a darker red circle, a stop sign of sorts that tells the debugger to
+
+00:01:56.655 --> 00:02:01.275
+pause execution on that line, though I could put it elsewhere if I so choose.
+
+00:02:01.502 --> 00:02:04.172
+So now notice the arrows at the top of the screen.
+
+00:02:04.172 --> 00:02:07.402
+I can either hit Play to say, like, just keep running the whole program.
+
+00:02:07.402 --> 00:02:10.352
+Or I can do something like this-- Step Over.
+
+00:02:10.352 --> 00:02:15.752
+So this second arrow here, Step Over, will actually run line 8, but then pause on
+
+00:02:15.752 --> 00:02:17.152
+the next line for me.
+
+00:02:17.152 --> 00:02:19.592
+And we&#x27;ll see what else we can do in a moment.
+
+00:02:19.592 --> 00:02:21.272
+So I&#x27;m going to click Step Over.
+
+00:02:21.272 --> 00:02:24.812
+And now notice, in my terminal, I have been prompted for a height.
+
+00:02:24.812 --> 00:02:27.000
+Let&#x27;s go ahead and type 3, Enter.
+
+00:02:27.000 --> 00:02:29.105
+Let&#x27;s step into this function.
+
+00:02:29.105 --> 00:02:29.885
+Why this one?
+
+00:02:29.885 --> 00:02:31.565
+Because I wrote print_column.
+
+00:02:31.565 --> 00:02:33.095
+Ironically, I also wrote get_int.
+
+00:02:33.095 --> 00:02:35.465
+But I&#x27;m pretty sure get_int is not incorrect.
+
+00:02:35.465 --> 00:02:40.895
+I&#x27;m pretty sure print_column is incorrect, so let&#x27;s step into it.
+
+00:02:40.895 --> 00:02:47.165
+The icon for that is the third icon here, the second arrow, Step Into, click.
+
+00:02:47.165 --> 00:02:51.875
+And now notice that execution has jumped into the print column function.
+
+00:02:52.167 --> 00:02:55.379
+So the takeaways here really are just what tools now exist?
+
+00:02:55.379 --> 00:02:59.489
+Printf is your friend, but only for quick-and-dirty debugging techniques.
+
+00:02:59.489 --> 00:03:04.829
+Get into the habit now of using debug50, and in turn, VS Code&#x27;s debugger.
+
+00:03:04.829 --> 00:03:09.876
+You will invariably not take this advice, say, for problem set 2 as you first begin
+
+00:03:09.876 --> 00:03:14.557
+because it&#x27;s going to feel easier and quicker just to use printf, just to use
+
+00:03:14.557 --> 00:03:16.199
+printf, just to use printf.
+
+00:03:16.199 --> 00:03:20.170
+And the problem with that logic is that you begin to build up like technical debt,
+
+00:03:20.170 --> 00:03:24.237
+so to speak, where you really should have learned it earlier, you really should have
+
+00:03:24.237 --> 00:03:28.208
+learned it earlier, you really should have learned it earlier, at which point, you
+
+00:03:28.208 --> 00:03:32.228
+end up spending more time wasted using printf and doing things manually than if you
+
+00:03:32.228 --> 00:03:36.005
+had just spent 10 minutes, 30 minutes just learning the user interface and the
+
+00:03:36.005 --> 00:03:37.409
+buttons of a proper debugger.
+
+00:03:37.409 --> 00:03:43.767
+So please take that advice because it will save you significant amounts
+
+00:03:43.767 --> 00:03:44.167
+of time over time.

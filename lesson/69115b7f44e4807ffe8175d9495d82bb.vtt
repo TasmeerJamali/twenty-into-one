@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.597
+And, as promised, we&#x27;re going to learn together about these things called loops,
+
+00:00:03.597 --> 00:00:06.897
+these structures that let us repeat some code some number of times.
+
+00:00:06.897 --> 00:00:10.851
+Now, for this, I brought along a friend, the CS50 duck debugger, which is great to
+
+00:00:10.851 --> 00:00:13.792
+talk to about my code, illogic in my thoughts, but also great
+
+00:00:13.792 --> 00:00:14.997
+for thinking about loops.
+
+00:00:14.997 --> 00:00:18.660
+In particular, if you have a duck or any kind of object to squeeze, you could use
+
+00:00:18.660 --> 00:00:21.147
+that to think about how loops work underneath the hood.
+
+00:00:21.147 --> 00:00:24.927
+So let&#x27;s go ahead and jump in and see what this duck can teach us about loops.
+
+00:00:25.250 --> 00:00:27.656
+This loop is called a while loop.
+
+00:00:27.656 --> 00:00:33.696
+A while loop lets us repeat some set of code while some condition is true.
+
+00:00:33.696 --> 00:00:37.013
+So let&#x27;s see what that looks like now in R.
+
+00:00:37.013 --> 00:00:39.667
+I will remove what I currently have and,
+
+00:00:39.667 --> 00:00:42.156
+instead, implement this while loop.
+
+00:00:42.156 --> 00:00:49.001
+So if I want to make a while loop, I can use while, just like this, and I&#x27;ll make a
+
+00:00:49.001 --> 00:00:51.146
+condition to repeat under.
+
+00:00:51.146 --> 00:00:55.129
+As long as this condition is true, I will repeat the code inside
+
+00:00:55.129 --> 00:00:56.996
+this while loops curly braces.
+
+00:00:56.996 --> 00:01:02.661
+So I could say, maybe, while i is not equal to 0, I want to repeat whatever code is
+
+00:01:02.661 --> 00:01:04.436
+inside of this while loop.
+
+00:01:04.436 --> 00:01:09.513
+Well, I want to quack, so I&#x27;ll say quack just like before, backslash n, make a new
+
+00:01:09.513 --> 00:01:13.723
+line, and then why don&#x27;t I go ahead and add back this kind of helper
+
+00:01:13.723 --> 00:01:15.086
+object I had called i?
+
+00:01:15.086 --> 00:01:17.156
+I is assigned the value 3.
+
+00:01:17.156 --> 00:01:21.816
+And after I quack, well, I&#x27;ll subtract one from i just like this.
+
+00:01:21.816 --> 00:01:24.656
+I is now assigned the value i minus 1.
+
+00:01:24.656 --> 00:01:28.925
+So a bit shorter than our repeat loop, but I&#x27;d argue they do the
+
+00:01:28.925 --> 00:01:30.326
+same exact thing now.
+
+00:01:30.326 --> 00:01:33.566
+So let&#x27;s visualize what&#x27;s happening in this program.
+
+00:01:33.566 --> 00:01:38.256
+Well, the first thing we do is we set i equal to 3, just like this.
+
+00:01:38.256 --> 00:01:43.924
+And then we ask the question-- before we do anything else, we ask the question, is i
+
+00:01:43.924 --> 00:01:44.936
+not equal to 0?
+
+00:01:44.936 --> 00:01:49.709
+If it&#x27;s not equal to 0, if that is true, we&#x27;re going to squeeze our duck and
+
+00:01:49.709 --> 00:01:50.966
+subtract one from i.
+
+00:01:50.966 --> 00:01:55.526
+And then we&#x27;ll ask the question again, is i not equal to 0?
+
+00:01:55.526 --> 00:02:01.082
+And if ever in our loop that question is false, that is, this condition is no longer
+
+00:02:01.082 --> 00:02:03.875
+true, we will stop, exit our loop entirely.
+
+00:02:03.875 --> 00:02:09.062
+Now, notice there&#x27;s no need for me now to increment or decrement i, to add or
+
+00:02:09.062 --> 00:02:13.736
+subtract 1, because this is all taken care of thanks to our for loop.
+
+00:02:13.736 --> 00:02:20.006
+What the for loop will do is first set i equal to 1, and then it&#x27;ll say quack.
+
+00:02:20.006 --> 00:02:23.516
+And then set i equal to 2, and then quack again.
+
+00:02:23.516 --> 00:02:26.966
+And then set i equal to 3, and quack again.
+
+00:02:26.966 --> 00:02:32.221
+But then, at the end of this vector, once there are no more elements to iterate
+
+00:02:32.221 --> 00:02:34.416
+over, well, our for loop is done.
+
+00:02:34.416 --> 00:02:40.436
+So i, as it iterates, kind of assumes the value of 1 and then 2 and then 3.
+
+00:02:40.436 --> 00:02:45.150
+And if I were to click source now, I would see quack, quack, and quack
+
+00:02:45.150 --> 00:02:46.766
+down here in my console.
+
+00:02:46.766 --> 00:02:50.726
+If I could simplify this just a little bit more, I could maybe make a vector that&#x27;s
+
+00:02:50.726 --> 00:02:52.826
+going to be a little more dynamic than this.
+
+00:02:52.826 --> 00:02:58.702
+Like I could imagine myself typing in 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 to quack 10
+
+00:02:58.702 --> 00:03:01.826
+times now, if I were to click source here.
+
+00:03:01.826 --> 00:03:06.023
+But that&#x27;s going to get really tedious if I want to quack more than, let&#x27;s say,
+
+00:03:06.023 --> 00:03:07.086
+three or four times.
+
+00:03:07.086 --> 00:03:11.370
+So what I could do instead is use our syntax to give me some vector
+
+00:03:11.370 --> 00:03:13.416
+that is between certain numbers.
+
+00:03:13.416 --> 00:03:17.925
+So 1 colon 10, for instance, would say, give me a vector that includes 1 through 10
+
+00:03:17.925 --> 00:03:20.696
+inclusive, which I can show you in my console here.
+
+00:03:20.696 --> 00:03:24.416
+1 colon 10 gives me one through 10 inclusive.
+
+00:03:24.416 --> 00:03:28.196
+With this, could I actually change how many times I loop?
+
+00:03:28.196 --> 00:03:30.686
+If I click source, I&#x27;ll see 10 quacks.
+
+00:03:30.686 --> 00:03:36.737
+If I change this to 1 colon 3, well, now I&#x27;m able to see quack, quack, quack down
+
+00:03:36.737 --> 00:03:38.156
+here in my console.
+
+00:03:38.156 --> 00:03:43.527
+So a for loop is going to be the tool for you if you have some list, some vector
+
+00:03:43.527 --> 00:03:48.159
+elements to loop over, and then you want to do some piece of code for
+
+00:03:48.159 --> 00:03:49.125
+each of those elements there.
+
+00:03:49.683 --> 00:03:52.730
+Last thing I want to say is just a little bit of a comparison between
+
+00:03:52.730 --> 00:03:53.613
+for and while loops.
+
+00:03:53.613 --> 00:03:56.403
+So when would you use one or the other.
+
+00:03:56.403 --> 00:03:58.313
+This might be useful in your problem sets.
+
+00:03:58.313 --> 00:04:02.733
+So for loops you usually use when you know the number of iterations.
+
+00:04:02.733 --> 00:04:06.521
+While loops are very useful when, for example, you&#x27;re getting user input, and user
+
+00:04:06.521 --> 00:04:07.583
+input is unpredictable.
+
+00:04:07.583 --> 00:04:11.883
+You don&#x27;t know how many times they&#x27;re going to do a certain task.
+
+00:04:11.883 --> 00:04:15.903
+For both for and while loops, you can end out of the loop early using the break.
+
+00:04:15.903 --> 00:04:17.673
+The for loop uses this counter.
+
+00:04:17.673 --> 00:04:20.583
+It&#x27;s inherent inside the for loop.
+
+00:04:20.583 --> 00:04:24.710
+A while loop you can use a counter in order-- you can use a while
+
+00:04:24.710 --> 00:04:26.043
+loop to count things.
+
+00:04:26.043 --> 00:04:28.973
+But you must initialize the counter before the while loop.
+
+00:04:28.973 --> 00:04:31.343
+And you have to remember to increment it within the loop.
+
+00:04:31.343 --> 00:04:35.913
+Otherwise, you maybe lead to an infinite loop.
+
+00:04:35.913 --> 00:04:41.171
+We&#x27;ve seen as the very first example of a for loop that the while-- the for loop
+
+00:04:41.171 --> 00:04:46.363
+could be rewritten as a while loop, but the vice versa is not necessarily true.
+
+00:04:46.363 --> 00:04:49.653
+And the counterexample to that is just user input.
+
+00:04:49.653 --> 00:04:53.235
+So you might not know how many times you might do a certain task.

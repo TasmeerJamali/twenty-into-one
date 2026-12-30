@@ -1,0 +1,259 @@
+WEBVTT
+
+00:00:00.208 --> 00:00:08.157
+So how many cycles does it take if the value that you&#x27;re fetching from memory is not
+
+00:00:08.157 --> 00:00:11.468
+in cache or whatever or a register?
+
+00:00:11.468 --> 00:00:15.229
+If I&#x27;m fetching something from memory, how many cycles of the machine does it
+
+00:00:15.229 --> 00:00:16.498
+typically take these days.
+
+00:00:19.268 --> 00:00:19.838
+Yeah.
+
+00:00:19.838 --> 00:00:21.168
+A few hundred?
+
+00:00:21.168 --> 00:00:25.518
+Yeah, a couple of hundred or more, yeah, a couple hundred cycles.
+
+00:00:25.518 --> 00:00:28.528
+To fetch something from memory.
+
+00:00:28.528 --> 00:00:30.058
+It&#x27;s so slow.
+
+00:00:30.058 --> 00:00:32.968
+No, it&#x27;s the processors are so fast.
+
+00:00:32.968 --> 00:00:38.795
+And so clearly, if you can get things into registers, most registers you can access
+
+00:00:38.795 --> 00:00:40.058
+in a single cycle.
+
+00:00:40.058 --> 00:00:44.618
+So we want to move things close to the processor, operate on them, shove them back.
+
+00:00:44.618 --> 00:00:49.178
+And while we pull things from memory, we want other things to be to be working on.
+
+00:00:49.178 --> 00:00:53.658
+And so the hardware is all organized to do that.
+
+00:00:53.658 --> 00:00:56.978
+Now, of course, we spend a lot of time fetching stuff from memory.
+
+00:00:56.978 --> 00:00:58.628
+And that&#x27;s one reason we use caching.
+
+00:00:58.628 --> 00:01:01.548
+And we&#x27;ll have a big thing-- caching is really important.
+
+00:01:01.548 --> 00:01:05.370
+We&#x27;re going spend a bunch of time on how to get the best out of your cache.
+
+00:01:05.789 --> 00:01:12.503
+The other nice thing about cache oblivious algorithms is it corresponds much more
+
+00:01:12.503 --> 00:01:15.239
+closely to how these caches work.
+
+00:01:15.239 --> 00:01:19.112
+When you write code on your CPU, you may have noticed you don&#x27;t usually do block
+
+00:01:19.112 --> 00:01:22.259
+reads and block writes, unless you&#x27;re dealing with flash or disk.
+
+00:01:22.259 --> 00:01:24.089
+All of this is taking care for you.
+
+00:01:24.089 --> 00:01:25.999
+It&#x27;s all done internal to the processor.
+
+00:01:25.999 --> 00:01:31.970
+When you access a word, behind the scenes, magically, the system, the computer,
+
+00:01:31.970 --> 00:01:35.599
+finds which word to read or which block to read.
+
+00:01:35.599 --> 00:01:40.121
+It moves the entire block into a higher level cache, and then it&#x27;s just serving you
+
+00:01:40.121 --> 00:01:41.429
+words out of that block.
+
+00:01:41.429 --> 00:01:44.699
+And you don&#x27;t have explicit control over that.
+
+00:01:44.699 --> 00:01:52.270
+So the way that works is when you access a word in memory-- and I&#x27;m going to think
+
+00:01:52.270 --> 00:01:58.179
+of memory as everything; this is what&#x27;s stored in the disk, say.
+
+00:02:01.749 --> 00:02:04.779
+This is the entire memory system, the entire memory hierarchy.
+
+00:02:04.779 --> 00:02:14.617
+And, as usual in this class, we&#x27;re going to think of the entire memory as a giant
+
+00:02:14.617 --> 00:02:16.439
+array of words.
+
+00:02:16.439 --> 00:02:17.909
+Each of these squares is one word.
+
+00:02:21.159 --> 00:02:25.539
+But then also, the memory is now divided into blocks.
+
+00:02:25.539 --> 00:02:26.939
+So let&#x27;s say every four.
+
+00:02:26.939 --> 00:02:28.659
+Let&#x27;s say B equals 4.
+
+00:02:28.659 --> 00:02:37.459
+Every four words is a block boundary, just for the sake of drawing a figure.
+
+00:02:37.459 --> 00:02:39.949
+So this is B equals 4.
+
+00:02:39.949 --> 00:02:43.989
+When you access a single word, like this one, you get the
+
+00:02:43.989 --> 00:02:46.329
+entire block containing the word.
+
+00:02:49.599 --> 00:02:56.208
+Let&#x27;s say, to emphasize, it&#x27;s not you personally; the system somehow fetches the
+
+00:02:56.208 --> 00:02:58.439
+block containing that word.
+
+00:03:06.809 --> 00:03:08.139
+It has to do this automatically.
+
+00:03:08.445 --> 00:03:11.946
+Pretty much every algorithm you see in the class so far works
+
+00:03:11.946 --> 00:03:13.265
+horribly in this model.
+
+00:03:13.265 --> 00:03:17.445
+So that&#x27;s the point of today and next class is to fix that.
+
+00:03:21.625 --> 00:03:31.585
+For this kind of amortization to work, I&#x27;m using &quot;use&quot; in a vague sense so far.
+
+00:03:31.585 --> 00:03:33.145
+We&#x27;ll make it formal in a moment.
+
+00:03:33.145 --> 00:03:38.395
+When I fetch an entire block, all of the elements in that block should be useful.
+
+00:03:38.395 --> 00:03:41.725
+We should be able to compute something on them that we needed to compute.
+
+00:03:41.725 --> 00:03:47.443
+Otherwise, if I if I only needed the one item that I read out of the block, that&#x27;s
+
+00:03:47.443 --> 00:03:49.465
+not going to help me so much.
+
+00:03:49.465 --> 00:03:54.939
+So I really want to structure my data in such a way that when I access one element,
+
+00:03:54.939 --> 00:03:58.105
+I&#x27;m also going to access the elements nearby it.
+
+00:03:58.105 --> 00:04:00.195
+Then this blocking will actually be useful.
+
+00:04:00.195 --> 00:04:03.165
+This is a property normally called spatial locality.
+
+00:04:04.070 --> 00:04:09.022
+If you&#x27;re always accessing the weight when you access an edge, then it&#x27;s actually
+
+00:04:09.022 --> 00:04:13.670
+better for a cache locality to interleave the weights with the edge targets.
+
+00:04:13.670 --> 00:04:18.200
+So instead of creating two arrays of size m, you have one array of size 2m.
+
+00:04:18.200 --> 00:04:22.220
+And every other entry is the weight.
+
+00:04:22.220 --> 00:04:26.604
+And this improves cache locality because every time you access an edge, its weight
+
+00:04:26.604 --> 00:04:28.850
+is going to be right next to it in memory.
+
+00:04:28.850 --> 00:04:31.650
+And it&#x27;s going to likely be on the same cache line.
+
+00:04:31.650 --> 00:04:33.945
+So that&#x27;s one way to improve cache locality.
+
+00:04:33.958 --> 00:04:36.945
+So let me just talk a little bit about false sharing.
+
+00:04:36.945 --> 00:04:41.981
+So true sharing is when two processors are trying to access
+
+00:04:41.981 --> 00:04:44.115
+the same memory location.
+
+00:04:44.115 --> 00:04:48.696
+And false sharing is when multiple processors are accessing different memory
+
+00:04:48.696 --> 00:04:52.735
+locations, but those locations happen to be on the same cache line.
+
+00:04:52.735 --> 00:04:53.635
+So here&#x27;s an example.
+
+00:04:53.635 --> 00:04:57.195
+Let&#x27;s say we have two variables, x and y.
+
+00:04:57.195 --> 00:05:02.725
+And the compiler happens to place x and y on the same cache line.
+
+00:05:02.725 --> 00:05:08.402
+Now, when the first processor writes to x, it&#x27;s going to bring this
+
+00:05:08.402 --> 00:05:10.605
+cache line into its cache.
+
+00:05:10.605 --> 00:05:16.264
+When the other processor writes to y, since it&#x27;s on the same cache line, it&#x27;s going
+
+00:05:16.264 --> 00:05:18.855
+to bring this cache line to y&#x27;s cache.
+
+00:05:18.855 --> 00:05:23.939
+And then now, the first processor writes x, it&#x27;s going to bring this cache line back
+
+00:05:23.939 --> 00:05:25.815
+to the first processor&#x27;s cache.
+
+00:05:25.815 --> 00:05:30.505
+And then you can keep-- you can see this phenomenon keep happening.
+
+00:05:30.505 --> 00:05:35.606
+So here, even though the processors are writing to different memory locations,
+
+00:05:35.606 --> 00:05:40.773
+because they happen to be on the same cache line, the cache line is going to be
+
+00:05:40.773 --> 00:05:46.005
+bouncing back and forth on the machine between the different processors&#x27; caches.
+
+00:05:46.005 --> 00:05:50.805
+And this problem gets worse if more processors are accessing this cache line.

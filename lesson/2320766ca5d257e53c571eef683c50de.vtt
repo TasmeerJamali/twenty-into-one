@@ -1,0 +1,265 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.091
+So up until now, most every program we&#x27;ve written just stores all the information
+
+00:00:04.091 --> 00:00:08.374
+that it collects in memory-- that is, in variables or inside of the program itself,
+
+00:00:08.374 --> 00:00:12.554
+a downside of which is that, as soon as the program exits, anything you typed in,
+
+00:00:12.554 --> 00:00:15.031
+anything that you did with that program is lost.
+
+00:00:15.031 --> 00:00:18.409
+Now, with files, of course, on your Mac or PC, you can hang on
+
+00:00:18.409 --> 00:00:19.771
+to information long term.
+
+00:00:19.771 --> 00:00:24.582
+And File I/O within the context of programming is all about writing code that can
+
+00:00:24.582 --> 00:00:28.264
+read from, that is load information from, or write to, that is
+
+00:00:28.264 --> 00:00:30.521
+save information to, files themselves.
+
+00:00:30.811 --> 00:00:35.346
+But for now, we have one final to do beyond scanf, which is file IO, which is a
+
+00:00:35.346 --> 00:00:37.471
+fancy way of saying input and output.
+
+00:00:37.471 --> 00:00:42.169
+Because now that we a little bit of hexadecimal, now that we know a little bit about
+
+00:00:42.169 --> 00:00:46.587
+pointers, we actually have some more functions available to us that will let us
+
+00:00:46.587 --> 00:00:51.005
+actually manipulate files on a computer&#x27;s hard drive, like image files, or text
+
+00:00:51.005 --> 00:00:53.131
+files, or anything else we might want.
+
+00:00:53.131 --> 00:00:58.242
+Among the most common functions that are related to files are these here. fopen is
+
+00:00:58.242 --> 00:01:03.103
+going to be a function that lets you open a file, doing in code what you might
+
+00:01:03.103 --> 00:01:06.781
+otherwise do by going to File, Open in a graphical program.
+
+00:01:06.781 --> 00:01:08.111
+Fclose does the opposite.
+
+00:01:08.111 --> 00:01:11.461
+It&#x27;s the way you, in code, click on an X and close a file.
+
+00:01:11.461 --> 00:01:15.863
+Nothing&#x27;s going to happen visually, but it&#x27;s how you give access to a program to the
+
+00:01:15.863 --> 00:01:20.055
+contents of a file. fprintf, it allows you to print, not to the screen, but to a
+
+00:01:20.055 --> 00:01:24.352
+file. fscanf lets you read data, not from the keyboard, but from a file. fread and
+
+00:01:24.352 --> 00:01:28.597
+fwrite write are similarly used to read and write data from a file, but generally
+
+00:01:28.597 --> 00:01:32.946
+binary data, like images, or something that&#x27;s not Ascii or Unicode text. fseek is a
+
+00:01:32.946 --> 00:01:36.981
+function that lets you move around in a file left to right, kind of like fast
+
+00:01:36.981 --> 00:01:41.068
+forwarding or rewinding through Netflix, or similar when you want to jump to a
+
+00:01:41.068 --> 00:01:43.951
+different location in a video, or in this case, a file.
+
+00:01:43.958 --> 00:01:51.057
+I can open a file called phonebook.csv by literally using fopen phonebook.csv.
+
+00:01:51.057 --> 00:01:54.477
+And I have to tell fopen how I want to open it.
+
+00:01:54.477 --> 00:01:57.117
+Do I want to open it for reading with R?
+
+00:01:57.117 --> 00:01:59.787
+Do I want to open it for writing with W?
+
+00:01:59.787 --> 00:02:02.287
+Or do I want to open it with appending, A?
+
+00:02:02.287 --> 00:02:06.767
+And for something like a phone book, if I run this program again and again, I&#x27;m
+
+00:02:06.767 --> 00:02:11.531
+going to actually do append so that new contacts get added to the file, and we don&#x27;t
+
+00:02:11.531 --> 00:02:12.716
+overwrite it with W.
+
+00:02:12.716 --> 00:02:14.197
+Now, what is fopen return?
+
+00:02:14.197 --> 00:02:18.377
+It technically returns a pointer to a file.
+
+00:02:18.377 --> 00:02:19.627
+But this one&#x27;s a little weird.
+
+00:02:19.627 --> 00:02:22.957
+It&#x27;s all capitalized, but it is a thing in C.
+
+00:02:22.957 --> 00:02:27.737
+File in all caps star file is going to be a pointer to that file in memory.
+
+00:02:27.737 --> 00:02:31.280
+So think of fopen as opening the file and returning the address
+
+00:02:31.280 --> 00:02:33.137
+thereof in the computer&#x27;s memory.
+
+00:02:33.250 --> 00:02:37.012
+So this is indeed a mouthful, but there&#x27;s a function called fread, whose purpose in
+
+00:02:37.012 --> 00:02:38.998
+life is to read one or more bytes for you.
+
+00:02:38.998 --> 00:02:40.268
+How does it work?
+
+00:02:40.268 --> 00:02:45.335
+Well, just like swap, just like scanf, you have to tell it where to
+
+00:02:45.335 --> 00:02:47.378
+load those bytes in memory.
+
+00:02:47.378 --> 00:02:51.069
+So if I want to put them in the byte called b, I can&#x27;t just say b because that&#x27;s
+
+00:02:51.069 --> 00:02:51.808
+passed by value.
+
+00:02:51.808 --> 00:02:53.138
+I need to pass by reference.
+
+00:02:53.138 --> 00:02:57.107
+So I say the address of b is where I want you to put one byte from the
+
+00:02:57.107 --> 00:02:57.958
+file at a time.
+
+00:02:57.958 --> 00:02:59.248
+How big is a byte?
+
+00:02:59.248 --> 00:03:02.518
+Technically, I could just say one because we all know how big a byte is.
+
+00:03:02.518 --> 00:03:06.237
+But I&#x27;m just going to be super proper and generalize this as size of b so it just
+
+00:03:06.237 --> 00:03:09.728
+figures it out for me, just in case we ever do more than one bite at a time.
+
+00:03:09.728 --> 00:03:12.038
+How many bytes do I want to copy at a time?
+
+00:03:12.038 --> 00:03:13.868
+One, just to keep it simple.
+
+00:03:13.868 --> 00:03:16.988
+And where do I want to read those bytes from?
+
+00:03:16.988 --> 00:03:22.828
+The source file. fread, if you read the documentation, just tells you how many bytes
+
+00:03:22.828 --> 00:03:24.428
+were successfully read.
+
+00:03:24.428 --> 00:03:28.845
+Logically, it should either be one was read, or zero were read, based on what I&#x27;m
+
+00:03:28.845 --> 00:03:29.718
+asking it to do.
+
+00:03:29.718 --> 00:03:33.138
+I&#x27;m asking it to read one at a time, so it&#x27;s either going to succeed or fail.
+
+00:03:33.138 --> 00:03:37.270
+So I want to do this for as long as it succeeds because it&#x27;s going to succeed until
+
+00:03:37.270 --> 00:03:41.253
+it gets to the end of the file, and then there&#x27;s no more bytes to read, at which
+
+00:03:41.253 --> 00:03:42.495
+point it will return zero.
+
+00:03:42.500 --> 00:03:47.512
+But now that we have learned how to fread, let&#x27;s talk about fwrite.
+
+00:03:47.512 --> 00:03:51.944
+So we&#x27;re not only just want to open information, we also want to make sure we know
+
+00:03:51.944 --> 00:03:52.862
+how to modify it.
+
+00:03:52.862 --> 00:03:57.602
+So the syntax is, again, very similar, but just slightly different.
+
+00:03:57.602 --> 00:03:59.792
+And let&#x27;s go through it one by one.
+
+00:03:59.792 --> 00:04:06.322
+So with fwrite, the first argument that I have is from where.
+
+00:04:06.322 --> 00:04:10.262
+So contrary to fread, we&#x27;re sort of like flipping things here.
+
+00:04:10.262 --> 00:04:12.782
+So first, from where.
+
+00:04:12.782 --> 00:04:17.582
+I want to write from buffer-- again, how many and what size?
+
+00:04:17.582 --> 00:04:20.252
+Well, in this case, four blocks of size 1.
+
+00:04:20.252 --> 00:04:23.302
+And then the last bit is to where.
+
+00:04:23.302 --> 00:04:27.152
+To my output file or once again whatever variable you choose to have.
+
+00:04:27.152 --> 00:04:32.382
+So flipping things a little bit compared to fread, but still the same idea.
+
+00:04:32.382 --> 00:04:35.442
+I want to read from buffer.
+
+00:04:35.442 --> 00:04:44.093
+I want to write from buffer for blocks of size 1, and I want to store them or write
+
+00:04:44.093 --> 00:04:46.802
+them into the output file.
+
+00:04:46.802 --> 00:04:50.652
+And so this is how we can visualize it again.
+
+00:04:50.652 --> 00:04:59.983
+So if I have these four bytes in storing in my buffer, what a fright would do is
+
+00:04:59.983 --> 00:05:03.482
+just copy them over to output.
+
+00:05:03.482 --> 00:05:09.250
+So now my output file has those bytes.

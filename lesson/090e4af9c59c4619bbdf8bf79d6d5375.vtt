@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.296 --> 00:00:13.596
+And so Gram-Schmidt, number one, is the standard way that would be taught in 18.06.
+
+00:00:13.596 --> 00:00:16.546
+So what&#x27;s Gram-Schmidt about?
+
+00:00:16.546 --> 00:00:21.256
+I&#x27;ll just put down here general facts of Gram-Schmidt.
+
+00:00:21.256 --> 00:00:23.826
+We start with a matrix A.
+
+00:00:23.826 --> 00:00:25.796
+It&#x27;s got n columns.
+
+00:00:30.786 --> 00:00:32.916
+But they&#x27;re not orthogonal.
+
+00:00:32.916 --> 00:00:36.576
+And, in fact, they may be badly conditioned.
+
+00:00:36.576 --> 00:00:40.336
+Columns might be nearly dependent on the others.
+
+00:00:40.336 --> 00:00:43.836
+I&#x27;m going to assume the columns are independent, but they
+
+00:00:43.836 --> 00:00:45.556
+might be barely independent.
+
+00:00:49.336 --> 00:00:54.466
+So those lines then would be sort of like pointing very nearly parallel.
+
+00:00:54.466 --> 00:01:03.532
+But Gram-Schmidt opens up the picture to get a matrix Q, an orthogonal matrix with
+
+00:01:03.532 --> 00:01:08.066
+columns Q1 to Qn, which our ortho-normal.
+
+00:01:08.066 --> 00:01:12.566
+So it gets a perfect basis of Qs.
+
+00:01:12.566 --> 00:01:16.666
+And so that&#x27;s what Gram-Schmidt does.
+
+00:01:20.306 --> 00:01:24.561
+Usually, because they&#x27;re nearly singular in some way, the
+
+00:01:24.561 --> 00:01:26.726
+columns are nearly dependent.
+
+00:01:26.726 --> 00:01:30.146
+So that would be the columns in bad condition.
+
+00:01:30.146 --> 00:01:37.531
+You just picked a terrible basis, or nature did, or somehow you got a matrix A whose
+
+00:01:37.531 --> 00:01:42.806
+columns are virtually dependent-- almost linearly dependent.
+
+00:01:42.806 --> 00:01:49.346
+The inverse matrix is really big, but it exists.
+
+00:01:49.346 --> 00:01:53.276
+Then that&#x27;s when you go in, and you fix the columns.
+
+00:01:53.276 --> 00:01:55.256
+You orthogonalize columns.
+
+00:01:55.256 --> 00:02:04.269
+Instead of accepting the columns A1, A2, up to An of the given matrix, you go in,
+
+00:02:04.269 --> 00:02:11.947
+and you find orthonormal vectors in that column space and orthonormal
+
+00:02:11.947 --> 00:02:13.616
+basis Q1 to Qn.
+
+00:02:13.616 --> 00:02:15.986
+And the two are connected by Gram-Schmidt.
+
+00:02:15.986 --> 00:02:22.606
+And the famous matrix statement of Gram-Schmidt is here are the columns of A.
+
+00:02:22.606 --> 00:02:30.896
+Here are the columns of Q, and there&#x27;s a triangular matrix that connects the two.
+
+00:02:30.896 --> 00:02:38.686
+So that is the central topic of Gram-Schmidt in that idea of orthogonalizing.
+
+00:02:39.292 --> 00:02:40.530
+There&#x27;s just one catch.
+
+00:02:40.530 --> 00:02:52.470
+And it&#x27;s the same catch that Gram-Schmidt were aiming to help to remove.
+
+00:02:52.470 --> 00:02:57.482
+That is this basis that I&#x27;m-- right now, I&#x27;m working with all
+
+00:02:57.482 --> 00:02:59.700
+combinations of these guys.
+
+00:02:59.700 --> 00:03:05.080
+And those could be very, very dependent.
+
+00:03:05.080 --> 00:03:07.070
+That might be a terrible basis.
+
+00:03:07.070 --> 00:03:12.590
+Anytime you want to do big computations, what kind of a basis do you want?
+
+00:03:15.510 --> 00:03:16.490
+Yes?
+
+00:03:16.490 --> 00:03:22.641
+So what sort of a basis is good to project onto to find the
+
+00:03:22.641 --> 00:03:26.290
+best solution within that subspace?
+
+00:03:26.290 --> 00:03:30.490
+So we&#x27;re sort of finding a projection.
+
+00:03:30.490 --> 00:03:34.610
+And you&#x27;ve got vectors that span the space.
+
+00:03:34.610 --> 00:03:39.870
+So you know what you&#x27;re projecting onto.
+
+00:03:39.870 --> 00:03:45.780
+But those vectors, they might be nearly dependent.
+
+00:03:45.780 --> 00:03:49.740
+They might all be pointing almost the same direction.
+
+00:03:49.740 --> 00:03:53.280
+In which case, your calculations are terrible.
+
+00:03:53.280 --> 00:03:55.520
+So what do you do?
+
+00:03:55.520 --> 00:04:00.480
+Orth-- Orthogonalize.
+
+00:04:00.480 --> 00:04:02.820
+And that&#x27;s where Arnoldi comes in.
+
+00:04:02.820 --> 00:04:05.850
+And there&#x27;s also a Hungarian guy named Lanczos.
+
+00:04:10.780 --> 00:04:18.320
+So that&#x27;s what they contribute is how to orthogonalize that basis.
+
+00:04:18.320 --> 00:04:23.470
+And then, once you&#x27;ve done that, you have an orthogonal basis.
+
+00:04:23.470 --> 00:04:29.430
+And, of course, an orthogonal basis is perfect to do a projection.
+
+00:04:32.140 --> 00:04:34.120
+Everybody has to know that.

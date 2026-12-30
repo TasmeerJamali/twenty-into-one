@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.065
+Today we&#x27;re going to do another divide and conquer algorithm called
+
+00:00:03.065 --> 00:00:04.455
+the fast Fourier transform.
+
+00:00:04.455 --> 00:00:08.355
+It&#x27;s probably the most taught algorithm at MIT.
+
+00:00:08.355 --> 00:00:14.657
+It&#x27;s used in all sorts of contexts, especially digital signal processing like MP3
+
+00:00:14.657 --> 00:00:17.535
+compression, and all sorts of things.
+
+00:00:17.535 --> 00:00:22.064
+But we&#x27;re going to think about it today in the context of divide
+
+00:00:22.064 --> 00:00:23.605
+and conquer and polynomials.
+
+00:00:23.675 --> 00:00:26.718
+And you can take any audio stream, convert it by a
+
+00:00:26.718 --> 00:00:29.275
+Fourier transform, do manipulations there.
+
+00:00:29.275 --> 00:00:32.640
+For example, you&#x27;ve probably heard of high-pass filters that removes all the high
+
+00:00:32.640 --> 00:00:35.425
+frequencies, or low-pass filters remove all of the low frequencies.
+
+00:00:35.425 --> 00:00:39.506
+You just convert to this space and zero out the parts you want, and then you convert
+
+00:00:39.506 --> 00:00:41.255
+back with inverse Fourier transform.
+
+00:00:41.255 --> 00:00:45.165
+If you&#x27;ve used Adobe Audition or Audacity, they can all do these things.
+
+00:00:45.165 --> 00:00:49.525
+And there are tons of contexts where converting to Fourier space makes life easy.
+
+00:00:49.525 --> 00:00:53.585
+And, in general, if you have any time-based signal you should always think about
+
+00:00:53.585 --> 00:00:57.747
+what do you get with FFT when you transform to frequency-based signal, and you can
+
+00:00:57.747 --> 00:01:00.190
+do lots of cool things you couldn&#x27;t do otherwise.
+
+00:01:00.208 --> 00:01:03.856
+This shows an example where we took a cosine as a function of time.
+
+00:01:03.856 --> 00:01:05.826
+At some frequency, here, 20 hertz.
+
+00:01:05.826 --> 00:01:08.416
+We compute the Fourier transform of that and plot that.
+
+00:01:08.416 --> 00:01:10.626
+So that&#x27;s what this looks like.
+
+00:01:10.626 --> 00:01:13.596
+Here is a cosine at 20 hertz.
+
+00:01:13.596 --> 00:01:18.443
+And you can see if you take the fast Fourier transform of that, you can see that
+
+00:01:18.443 --> 00:01:21.896
+what you see is the real part as a function of frequency.
+
+00:01:21.896 --> 00:01:27.126
+It has two peaks, one at plus 20 hertz, one at minus 20 hertz.
+
+00:01:27.126 --> 00:01:29.526
+And the imaginary part is 0.
+
+00:01:29.526 --> 00:01:31.986
+So we have two peaks.
+
+00:01:31.986 --> 00:01:37.568
+One produces a complex exponential that goes around the unit circle like
+
+00:01:37.568 --> 00:01:38.886
+this at 20 hertz.
+
+00:01:38.886 --> 00:01:43.689
+The other peak produces a complex exponential that goes around the other
+
+00:01:43.689 --> 00:01:44.756
+way at 20 hertz.
+
+00:01:44.756 --> 00:01:51.029
+The imaginary parts cancel and leave you with a real part that goes back and forth
+
+00:01:51.029 --> 00:01:52.176
+at 20 hertz OK?
+
+00:01:52.176 --> 00:01:54.438
+So that&#x27;s what those two peaks are doing.
+
+00:01:55.522 --> 00:02:03.453
+So there&#x27;s this cute trick called zero-padding, where you don&#x27;t perfectly
+
+00:02:03.453 --> 00:02:10.732
+reconstruct the original signal, but basically you can interpolate.
+
+00:02:10.732 --> 00:02:17.247
+So you can extract the values of the original signal times between where you
+
+00:02:17.247 --> 00:02:18.962
+actually sampled it.
+
+00:02:18.962 --> 00:02:19.462
+OK?
+
+00:02:19.462 --> 00:02:22.942
+And basically the trick is as follows.
+
+00:02:22.942 --> 00:02:24.712
+We take our sampled signal.
+
+00:02:24.712 --> 00:02:26.962
+We Fourier transform it.
+
+00:02:26.962 --> 00:02:29.812
+And what we do is we just add zeros.
+
+00:02:29.812 --> 00:02:33.392
+We pad that Fourier transform with zeros.
+
+00:02:33.392 --> 00:02:33.952
+OK?
+
+00:02:33.952 --> 00:02:40.611
+So we just take positive frequencies and the negative frequencies, and we just stick
+
+00:02:40.611 --> 00:02:44.812
+a bunch of zeros between and make it a longer vector.
+
+00:02:44.812 --> 00:02:50.464
+And then when we inverse Fourier transform this, you can see that you
+
+00:02:50.464 --> 00:02:52.102
+have a longer array.
+
+00:02:52.102 --> 00:02:59.281
+When you inverse transform, inverse Fourier transform, what you&#x27;re going to have is
+
+00:02:59.281 --> 00:03:06.200
+your original samples back, plus a bunch of samples in between that interpolate,
+
+00:03:06.200 --> 00:03:13.292
+that are measures of the original signal at the times where you didn&#x27;t measure it.
+
+00:03:13.292 --> 00:03:21.238
+So you can essentially increase the sampling rate of your signal after the fact.

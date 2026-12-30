@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.190 --> 00:00:04.971
+Why is it that we want to develop a simplified mathematical model of neurons that we
+
+00:00:04.971 --> 00:00:06.280
+can study analytically?
+
+00:00:06.280 --> 00:00:11.123
+Well, the reason is that we can really develop our intuition
+
+00:00:11.123 --> 00:00:13.060
+about how networks work.
+
+00:00:13.060 --> 00:00:18.115
+And that intuition applies not just to the very simplified mathematical model that
+
+00:00:18.115 --> 00:00:23.171
+we&#x27;re developing, but also applies more broadly to real networks with real neurons
+
+00:00:23.171 --> 00:00:27.980
+that actually generate spikes and interact with each other by the more complex
+
+00:00:27.980 --> 00:00:31.310
+biophysical mechanisms that are going on in the brain.
+
+00:00:31.310 --> 00:00:36.987
+So a good example of this is how we simplified the detailed spiking neurons of the
+
+00:00:36.987 --> 00:00:42.457
+Hodgkin-Huxley model and approximate that as an integrate and fire model, which
+
+00:00:42.457 --> 00:00:45.850
+captures a lot of the properties of real neurons.
+
+00:00:45.850 --> 00:00:53.328
+Simplifies it enough to develop an intuition, but captures a lot of the important
+
+00:00:53.328 --> 00:00:55.040
+properties of real neural circuits.
+
+00:00:55.530 --> 00:01:01.550
+All right, so let&#x27;s start by developing the basic idea of a rate model.
+
+00:01:01.550 --> 00:01:02.760
+Let&#x27;s start with two neurons.
+
+00:01:02.760 --> 00:01:05.430
+We have an input neuron and an output neuron.
+
+00:01:05.430 --> 00:01:09.623
+The input neuron has some firing rate given by u.
+
+00:01:09.623 --> 00:01:12.138
+And the output neuron has some
+
+00:01:12.138 --> 00:01:14.339
+firing rate given by v.
+
+00:01:14.339 --> 00:01:19.182
+So we&#x27;re going to essentially ignore the times of the spikes
+
+00:01:19.182 --> 00:01:25.470
+and describe the inputs and outputs of this network just with firing rates.
+
+00:01:25.470 --> 00:01:30.750
+You can think of the rate as just having units have spikes per second, for example.
+
+00:01:30.750 --> 00:01:34.945
+Those neurons, the input neuron and the output neuron, are connected to each other
+
+00:01:34.945 --> 00:01:35.610
+by a synapse.
+
+00:01:35.610 --> 00:01:42.915
+And we&#x27;re going to replace all of the complex structure of synapses, vesicle
+
+00:01:42.915 --> 00:01:50.027
+release, neurotransmitter receptors, long-term depression and paired spike
+
+00:01:50.027 --> 00:01:56.850
+facilitation and depression, all that stuff we&#x27;re just going to ignore.
+
+00:01:56.850 --> 00:02:01.280
+And we&#x27;re going to replace that synapse with a synaptic weight w.
+
+00:02:05.700 --> 00:02:11.750
+Just to give you the simplest intuition of how a rate model works, there are models
+
+00:02:11.750 --> 00:02:17.873
+where we can just treat the firing rate of the output neuron, for example, as linear
+
+00:02:17.873 --> 00:02:18.820
+in its input.
+
+00:02:18.820 --> 00:02:25.112
+And we can simplify this even to the point where we can describe the firing rate of
+
+00:02:25.112 --> 00:02:29.964
+the output neuron as the synaptic weight w times the firing rate
+
+00:02:29.964 --> 00:02:31.417
+of the input neuron.
+
+00:02:32.167 --> 00:02:38.857
+The output firing rate is some function of a weight times the firing
+
+00:02:38.857 --> 00:02:41.317
+rate of the input neuron.
+
+00:02:46.487 --> 00:02:52.531
+And everything else about the rate model is just different rate models have
+
+00:02:52.531 --> 00:02:57.527
+different numbers of input neurons where we have more than one
+
+00:02:57.527 --> 00:03:00.267
+contribution to the input current.
+
+00:03:00.267 --> 00:03:02.517
+They can have many output neurons.
+
+00:03:02.517 --> 00:03:06.177
+They can have different FI curves for the output neurons.
+
+00:03:06.177 --> 00:03:08.817
+Some of them are non-linear like this.
+
+00:03:08.817 --> 00:03:09.750
+Some of them are linear.
+
+00:03:09.750 --> 00:03:17.196
+So let&#x27;s take one particularly simple version of the rate model called
+
+00:03:17.196 --> 00:03:19.329
+a linear rate model.
+
+00:03:19.329 --> 00:03:24.069
+And the linear rate model has a particular FI curve.
+
+00:03:24.069 --> 00:03:30.234
+That FI curve says that the firing rate of the neuron is linear
+
+00:03:30.234 --> 00:03:32.289
+in the input current.
+
+00:03:32.289 --> 00:03:38.139
+Now why is this a really weird model of a neuron?
+
+00:03:38.139 --> 00:03:43.959
+What&#x27;s fundamentally non-biological about this?
+
+00:03:43.959 --> 00:03:45.809
+Negative firing rate.
+
+00:03:45.809 --> 00:03:48.639
+I&#x27;m hearing a bunch of right answers at the same time.
+
+00:03:48.639 --> 00:03:49.929
+Negative firing rate.
+
+00:03:49.929 --> 00:03:56.916
+This neuron is allowed to fire at a negative firing rate if the
+
+00:03:56.916 --> 00:03:59.799
+input current is negative.
+
+00:04:03.499 --> 00:04:05.450
+That&#x27;s a pretty crazy thing to do.

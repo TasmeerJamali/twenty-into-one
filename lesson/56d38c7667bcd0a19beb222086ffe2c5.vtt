@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.573
+So roughly speaking, this is what a stored program computer looks like.
+
+00:00:04.573 --> 00:00:08.673
+This is 6004 in 40 seconds.
+
+00:00:08.673 --> 00:00:11.013
+It&#x27;s got memory.
+
+00:00:11.013 --> 00:00:14.053
+Lots of it today.
+
+00:00:14.053 --> 00:00:18.683
+A control unit that basically tells it what to do.
+
+00:00:18.683 --> 00:00:25.077
+For example, fetch some data from memory, put some data into memory, send some
+
+00:00:25.077 --> 00:00:29.093
+output to a screen, all of those kinds of things.
+
+00:00:29.093 --> 00:00:34.365
+What for historical reasons we call the arithmetic logic unit, this is, in some
+
+00:00:34.365 --> 00:00:36.633
+sense, the brains of the computer.
+
+00:00:36.633 --> 00:00:40.573
+The thing that actually does computations.
+
+00:00:40.573 --> 00:00:45.713
+An accumulator, which is part of the ALU that stores results.
+
+00:00:45.713 --> 00:00:48.823
+And a bunch of input and output devices.
+
+00:00:48.823 --> 00:00:52.343
+The things that we actually see when we use a computer.
+
+00:00:52.343 --> 00:00:54.383
+And that&#x27;s it.
+
+00:00:54.383 --> 00:00:59.133
+And again, the key thing to notice is, there&#x27;s only one kind of memory.
+
+00:00:59.133 --> 00:01:02.103
+There&#x27;s not a memory for program and a memory for data.
+
+00:01:02.103 --> 00:01:03.843
+There&#x27;s just the memory.
+
+00:01:04.708 --> 00:01:09.943
+Let&#x27;s start by talking at a high level what does a computer do.
+
+00:01:09.943 --> 00:01:13.433
+Fundamentally, it does two things.
+
+00:01:13.433 --> 00:01:16.263
+One, performs calculations.
+
+00:01:16.263 --> 00:01:18.073
+It performs a lot of calculations.
+
+00:01:18.073 --> 00:01:24.020
+Computers these days are really, really fast, a billion calculations per second is
+
+00:01:24.020 --> 00:01:25.543
+probably not far off.
+
+00:01:25.543 --> 00:01:28.853
+It performs these calculations and it has to store them somewhere.
+
+00:01:28.853 --> 00:01:29.353
+Right?
+
+00:01:29.353 --> 00:01:31.333
+Stores them in computer memory.
+
+00:01:31.333 --> 00:01:34.373
+So a computer also has to remember results.
+
+00:01:34.373 --> 00:01:38.989
+And these days, it&#x27;s not uncommon to find computers with hundreds
+
+00:01:38.989 --> 00:01:40.693
+of gigabytes of storage.
+
+00:01:40.693 --> 00:01:45.593
+The kinds of calculations that computers do, there are two kinds.
+
+00:01:45.593 --> 00:01:47.893
+One are calculations that are built into the language.
+
+00:01:47.893 --> 00:01:53.120
+These are the very low level types of calculations, things like addition,
+
+00:01:53.120 --> 00:01:55.913
+subtraction, multiplication, and so on.
+
+00:01:55.913 --> 00:02:02.061
+And once you have a language that has these primitive calculation types, you, as a
+
+00:02:02.061 --> 00:02:07.983
+programmer, can put these types together and then define your own calculations.
+
+00:02:07.983 --> 00:02:10.513
+You can create new types of calculations.
+
+00:02:10.513 --> 00:02:14.873
+And the computer will be able to perform those, as well.
+
+00:02:14.873 --> 00:02:20.399
+I think, one thing I want to stress-- and we&#x27;re going to come back to this again
+
+00:02:20.399 --> 00:02:25.993
+during this entire lecture, actually-- is computers only know what you tell them.
+
+00:02:25.993 --> 00:02:28.523
+Computers only do what you tell them to do.
+
+00:02:28.523 --> 00:02:30.163
+They&#x27;re not magical.
+
+00:02:30.163 --> 00:02:32.973
+They don&#x27;t have a mind.
+
+00:02:32.973 --> 00:02:36.643
+They just know how to perform calculations really, really quickly.
+
+00:02:36.643 --> 00:02:40.243
+But you have to tell them what calculations to do.
+
+00:02:43.243 --> 00:02:44.803
+Computers don&#x27;t know anything.
+
+00:02:44.958 --> 00:02:48.890
+I do know why computers work in base 2.
+
+00:02:48.890 --> 00:02:54.010
+And that&#x27;s because it&#x27;s easy to build switches in electronic hardware.
+
+00:02:54.010 --> 00:03:01.960
+A switch is some physical device that has only two possible positions, on or off.
+
+00:03:01.960 --> 00:03:09.955
+We can build very efficient switches in hardware and so it&#x27;s easy to represent a
+
+00:03:09.955 --> 00:03:16.650
+number as a sequence of on and off bits, which is either on or off.
+
+00:03:16.650 --> 00:03:20.653
+Originally they were relays, then they became transistors,
+
+00:03:20.653 --> 00:03:23.620
+now they&#x27;re something altogether different.
+
+00:03:23.620 --> 00:03:29.381
+But, what they all had in common was they were stable in the off position, they were
+
+00:03:29.381 --> 00:03:33.770
+stable in the on position, and they never had to get in between.
+
+00:03:33.770 --> 00:03:37.858
+Hence, we represent everything in computers in binary.
+
+00:03:37.875 --> 00:03:41.115
+Historically, there were two different types of computers.
+
+00:03:43.705 --> 00:03:47.965
+Originally, there were these things called fixed-program computers.
+
+00:03:47.965 --> 00:03:53.788
+And I&#x27;m old enough to have used something like this, where there&#x27;s just numbers and
+
+00:03:53.788 --> 00:03:57.085
+plus, minus, multiplication, divide, and equal.
+
+00:03:57.085 --> 00:03:59.515
+But calculators these days are a lot more complicated.
+
+00:03:59.515 --> 00:04:04.375
+But way back then, an example of a fixed-program computer is this calculator.
+
+00:04:04.375 --> 00:04:08.905
+It only knows how to do addition, multiplication, subtraction, division.
+
+00:04:08.905 --> 00:04:10.645
+If you want to plot something, you can&#x27;t.
+
+00:04:10.645 --> 00:04:15.945
+If you want to go on the internet, send email with it, you can&#x27;t.
+
+00:04:15.945 --> 00:04:19.205
+It can only do this one thing.
+
+00:04:19.205 --> 00:04:23.844
+And if you wanted to create a machine that did another thing, then you&#x27;d have to
+
+00:04:23.844 --> 00:04:28.135
+create another fixed-program computer that did a completely separate test.
+
+00:04:28.135 --> 00:04:30.055
+That&#x27;s not very great.
+
+00:04:30.055 --> 00:04:34.075
+That&#x27;s when stored-program computers came into play.
+
+00:04:34.075 --> 00:04:38.695
+And these were machines that could store a sequence of instructions.
+
+00:04:38.695 --> 00:04:42.895
+And these machines could execute the sequence of instructions.
+
+00:04:42.895 --> 00:04:47.027
+And you could change the sequence of instructions and execute this different
+
+00:04:47.027 --> 00:04:48.385
+sequence of instructions.
+
+00:04:48.385 --> 00:04:51.655
+You could do different tasks in the same machine.
+
+00:04:51.655 --> 00:04:55.625
+And that&#x27;s the computer as we know it these days.

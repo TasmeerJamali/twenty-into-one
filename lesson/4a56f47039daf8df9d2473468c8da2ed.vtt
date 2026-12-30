@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.524
+Oh-- one matrix fact is about something called similar matrices.
+
+00:00:11.524 --> 00:00:13.494
+So I have on my matrix A.
+
+00:00:13.494 --> 00:00:25.254
+Then I have the idea of what it means to be similar to A, so B is similar to A.
+
+00:00:25.254 --> 00:00:32.464
+What does that mean?
+
+00:00:32.464 --> 00:00:35.134
+So here&#x27;s what it means, first of all.
+
+00:00:35.134 --> 00:00:42.719
+It means that B can be found from A, by-- this is the key operation here--
+
+00:00:42.719 --> 00:00:48.664
+multiplying by a matrix M, and its inverse-- M inverse AM.
+
+00:00:48.664 --> 00:00:59.634
+When I see two matrices, B and A, that are connected by that kind of a change, M
+
+00:00:59.634 --> 00:01:03.884
+could be any invertible matrix.
+
+00:01:03.884 --> 00:01:08.014
+Then I would say B was similar to A.
+
+00:01:08.014 --> 00:01:14.644
+And that changed-- that appearance of AM is pretty natural.
+
+00:01:14.644 --> 00:01:23.574
+If I change variables here by M, then I get-- that similar matrix will show up.
+
+00:01:23.574 --> 00:01:24.834
+So what&#x27;s the key factor?
+
+00:01:24.834 --> 00:01:29.484
+Do you remember the key fact about similar matrices?
+
+00:01:29.484 --> 00:01:32.694
+If B and A are connected like that--
+
+00:01:32.694 --> 00:01:34.404
+They have the same eigenvalues.
+
+00:01:34.404 --> 00:01:37.104
+They have the same eigenvalues.
+
+00:01:37.104 --> 00:01:39.894
+So this is just a useful point to remember.
+
+00:01:39.894 --> 00:01:51.504
+So I&#x27;ll-- this is like one fact in the discussion of eigenvalues and eigenvectors.
+
+00:01:51.504 --> 00:02:04.324
+So similar matrices, same eigenvalues.
+
+00:02:05.045 --> 00:02:07.531
+Now let&#x27;s go on to part B.
+
+00:02:07.531 --> 00:02:11.437
+So now A and B are 3 by 3 similar matrices
+
+00:02:11.437 --> 00:02:13.845
+with the same eigenvalues.
+
+00:02:13.845 --> 00:02:18.375
+And their eigenvalues are distinct.
+
+00:02:18.375 --> 00:02:20.775
+So it turns out that b is true as well.
+
+00:02:25.515 --> 00:02:28.625
+And why is that?
+
+00:02:28.625 --> 00:02:32.705
+A matrix with distinct eigenvalues is diagonalizable.
+
+00:02:32.705 --> 00:02:42.679
+So we can write A as S lambda S inverse, where lambda is
+
+00:02:42.679 --> 00:02:47.665
+just this eigenvalue matrix.
+
+00:02:50.235 --> 00:02:58.247
+We can also write B as T lambda T inverse, where lambda is the same in both cases
+
+00:02:58.247 --> 00:03:02.105
+because they have the same eigenvalues.
+
+00:03:02.105 --> 00:03:02.995
+Good.
+
+00:03:02.995 --> 00:03:10.245
+Now I&#x27;ll let you-- so before we check it, let&#x27;s just say the point.
+
+00:03:10.245 --> 00:03:14.617
+The point is if two matrices are similar to the same matrix, then
+
+00:03:14.617 --> 00:03:16.635
+they&#x27;re similar to each other.
+
+00:03:16.635 --> 00:03:19.785
+Similarity is a transitive relation.
+
+00:03:19.785 --> 00:03:31.274
+And I&#x27;ll just let you check that you can take T S inverse A times T S inverse
+
+00:03:31.274 --> 00:03:35.875
+inverse, and you&#x27;ll get B.
+
+00:03:35.875 --> 00:03:41.825
+This follows directly from these two relations.
+
+00:03:41.833 --> 00:03:46.565
+Well, what does it mean for A and B to be similar?
+
+00:03:46.565 --> 00:03:56.388
+Right, we know there&#x27;s some matrix M, such that-- that&#x27;s what &quot;st&quot; means-- when I
+
+00:03:56.388 --> 00:04:04.149
+multiply A on the left by M and the right by M inverse, I get B.
+
+00:04:04.149 --> 00:04:04.635
+OK.
+
+00:04:04.635 --> 00:04:13.685
+So let&#x27;s take that same matrix M and multiply it on the left and the right of 2 A
+
+00:04:13.685 --> 00:04:18.155
+cubed plus A minus 3 times the identity.
+
+00:04:20.905 --> 00:04:21.705
+OK.
+
+00:04:21.705 --> 00:04:23.795
+What do we get here?
+
+00:04:23.795 --> 00:04:32.385
+Well, the point is what M times A cubed times M inverse, we can just write that as
+
+00:04:32.385 --> 00:04:34.585
+three M A M inverses.
+
+00:04:39.265 --> 00:04:51.055
+Similarly, we have an M*A M inverse and an M times the identity times M inverse.
+
+00:04:51.055 --> 00:04:53.345
+Good.
+
+00:04:53.345 --> 00:04:57.613
+Remember that M times A times M inverse is B.
+
+00:04:57.613 --> 00:05:01.455
+So we just get 2 B cubed-- three B&#x27;s--
+
+00:05:01.455 --> 00:05:06.453
+plus B minus-- well, M times the identity is just M.
+
+00:05:06.453 --> 00:05:09.179
+So we just get the identity
+
+00:05:09.179 --> 00:05:12.945
+back, and we have 3 times the identity.
+
+00:05:12.945 --> 00:05:13.835
+Good.
+
+00:05:13.835 --> 00:05:19.640
+And this is a general remark, that if you have matrices A and B that are similar,
+
+00:05:19.640 --> 00:05:24.155
+then any polynomials in these matrices A and B will be similar.

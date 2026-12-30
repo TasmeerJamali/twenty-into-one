@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.520
+Well, groups will allow us to recreate some of what we tried to do a little bit of
+
+00:00:05.520 --> 00:00:09.898
+last week, trying to understand the average rating of some books.
+
+00:00:09.898 --> 00:00:12.208
+So let&#x27;s take a look at groups now.
+
+00:00:12.208 --> 00:00:15.508
+Well, you could imagine that I have my ratings table.
+
+00:00:15.508 --> 00:00:19.168
+And in this ratings table, I have book_ids.
+
+00:00:19.168 --> 00:00:21.808
+And I also have ratings.
+
+00:00:21.808 --> 00:00:26.398
+Here, I see that the book-id of 1 has several ratings from people who
+
+00:00:26.398 --> 00:00:27.928
+gave the book a rating.
+
+00:00:27.928 --> 00:00:29.998
+It has 4, 3, and 4.
+
+00:00:29.998 --> 00:00:35.908
+And similarly, book-id with 2 has two ratings from folks-- 2 and 3.
+
+00:00:35.908 --> 00:00:42.458
+Now, I want to find the average rating across these ratings for each book_id.
+
+00:00:42.458 --> 00:00:45.238
+So let me try that in my terminal.
+
+00:00:45.238 --> 00:00:49.890
+Come back over here and let me, first, try to find the average rating
+
+00:00:49.890 --> 00:00:51.508
+for each of these books.
+
+00:00:51.508 --> 00:00:52.528
+So I&#x27;ll go back.
+
+00:00:52.528 --> 00:01:00.448
+And I&#x27;ll say, why don&#x27;t I SELECT average &quot;rating&quot; FROM my &quot;ratings&quot; table.
+
+00:01:00.448 --> 00:01:03.358
+And I think this should be good enough, so I&#x27;ll hit semicolon.
+
+00:01:03.358 --> 00:01:08.038
+And I&#x27;ll see, well, 3.83644.
+
+00:01:08.038 --> 00:01:11.038
+And this seems to be an average.
+
+00:01:11.038 --> 00:01:14.188
+But I wanted the average of each book.
+
+00:01:14.188 --> 00:01:17.698
+So what did I do wrong here?
+
+00:01:17.698 --> 00:01:19.948
+What am I actually seeing in this case?
+
+00:01:22.778 --> 00:01:26.628
+Isn&#x27;t it an average of all books in the entire table?
+
+00:01:26.628 --> 00:01:28.048
+Yeah, good instinct.
+
+00:01:28.048 --> 00:01:32.158
+So let me try to put back our table here, and we can see what&#x27;s actually going on.
+
+00:01:32.158 --> 00:01:33.838
+I&#x27;ll come back over here.
+
+00:01:33.838 --> 00:01:37.088
+And I will show us, again, this table.
+
+00:01:37.088 --> 00:01:39.958
+So we had a table of ratings.
+
+00:01:39.958 --> 00:01:44.758
+And we had the rating column that has individual ratings inside of it.
+
+00:01:44.758 --> 00:01:49.868
+When I say SELECT the average rating from this table, well, what am I getting?
+
+00:01:49.868 --> 00:01:56.618
+I&#x27;m getting the average of all of these ratings not grouped by book_id.
+
+00:01:56.618 --> 00:02:02.095
+So if I want to find the average rating for each book, I need to employ
+
+00:02:02.095 --> 00:02:03.638
+this idea of groups.
+
+00:02:04.439 --> 00:02:10.225
+Now, though, let&#x27;s say I only want those books that are pretty well rated, greater
+
+00:02:10.225 --> 00:02:12.059
+than 4.0 out of 5.0 stars.
+
+00:02:12.059 --> 00:02:17.039
+To include a WHERE clause, I could try following up on this GROUP BY.
+
+00:02:17.039 --> 00:02:23.024
+And you might think, I could say, well, WHERE the average-- WHERE &quot;average rating&quot;--
+
+00:02:23.024 --> 00:02:27.299
+that new column I created-- is greater than or equal to 4.0.
+
+00:02:27.299 --> 00:02:31.889
+But I can&#x27;t because these are now not individual rows.
+
+00:02:31.889 --> 00:02:33.209
+They are groups.
+
+00:02:33.209 --> 00:02:36.708
+SQL uses a different keyword for conditions on groups than
+
+00:02:36.708 --> 00:02:38.759
+for conditions on individual rows.
+
+00:02:38.759 --> 00:02:42.329
+And this keyword is called HAVING-- H-A-V-I-N-G.
+
+00:02:42.329 --> 00:02:45.259
+Let me try that-- H-A-V-I-N-G.
+
+00:02:45.259 --> 00:02:52.215
+I want to GROUP BY the &quot;book_id&quot; and only keep those that have an average rating of
+
+00:02:52.215 --> 00:02:53.333
+greater than 4.0.
+
+00:02:53.333 --> 00:03:02.536
+So I&#x27;ll say SELECT &quot;book_id&quot; and the rounded average rating to two decimal places,
+
+00:03:02.536 --> 00:03:06.743
+calling that column &quot;average rating&quot;.
+
+00:03:06.743 --> 00:03:10.703
+And I&#x27;ll SELECT this FROM the &quot;ratings&quot; table.
+
+00:03:10.703 --> 00:03:14.573
+Well, now, we want not just to find the average rating.
+
+00:03:14.573 --> 00:03:17.513
+We also want to SORT by that column too.
+
+00:03:17.513 --> 00:03:22.903
+And in fact, use HAVING to only find those books that have 4.0 or higher.
+
+00:03:22.903 --> 00:03:23.783
+Well, let&#x27;s try this.
+
+00:03:23.783 --> 00:03:29.663
+I&#x27;ll say FROM &quot;ratings&quot;, and I&#x27;ll still GROUP BY &quot;book_id&quot;.
+
+00:03:29.663 --> 00:03:37.756
+Now, I&#x27;ll say I only want to filter to those groups that have a &quot;average rating&quot; of
+
+00:03:37.756 --> 00:03:39.413
+greater than 4.0.
+
+00:03:39.413 --> 00:03:45.533
+And finally, after I&#x27;ve filtered out all of these rows, I want to order them.
+
+00:03:45.533 --> 00:03:46.493
+I want to sort them.
+
+00:03:46.493 --> 00:03:52.283
+So I&#x27;ll order them by &quot;average rating&quot;, this column I made up top.
+
+00:03:52.283 --> 00:03:55.313
+And I&#x27;ll say order them in descending order.
+
+00:03:55.313 --> 00:03:57.863
+I want biggest to smallest.

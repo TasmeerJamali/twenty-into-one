@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.114
+So first, I start the exact same way.
+
+00:00:02.114 --> 00:00:06.665
+I don&#x27;t know what to do initially, so I just have to consider one of the options and
+
+00:00:06.665 --> 00:00:08.724
+consider what the min player might do.
+
+00:00:08.724 --> 00:00:11.334
+Min has three options, 4, 8, and 5.
+
+00:00:11.334 --> 00:00:16.176
+And between those three options, min says, 4 is the best they can do, because they
+
+00:00:16.176 --> 00:00:18.184
+want to try to minimize the score.
+
+00:00:18.184 --> 00:00:23.341
+Now, I, the max player, will consider my second option, making this move here and
+
+00:00:23.341 --> 00:00:26.524
+considering what my opponent would do in response.
+
+00:00:26.524 --> 00:00:28.264
+What will the min player do?
+
+00:00:28.264 --> 00:00:31.354
+Well, the min player is going to, from that state, look at their options.
+
+00:00:31.354 --> 00:00:32.504
+And I would say, all right.
+
+00:00:32.504 --> 00:00:35.774
+9 is an option, 3 is an option.
+
+00:00:35.774 --> 00:00:41.134
+And if I am doing the math from this initial state, doing all this calculation, when
+
+00:00:41.134 --> 00:00:46.495
+I see a 3, that should immediately be a red flag for me, because when I see a 3 down
+
+00:00:46.495 --> 00:00:51.664
+here at this state, I know that the value of this state is going to be at most 3.
+
+00:00:51.664 --> 00:00:55.850
+It&#x27;s going to be 3 or something less than 3, even though I haven&#x27;t yet looked at
+
+00:00:55.850 --> 00:00:59.356
+this last action or even further actions if there were more actions
+
+00:00:59.356 --> 00:01:00.664
+that could be taken here.
+
+00:01:00.664 --> 00:01:01.694
+How do I know that?
+
+00:01:01.694 --> 00:01:05.794
+Well, I know that the min player is going to try to minimize my score.
+
+00:01:05.794 --> 00:01:10.962
+And if they see a 3, the only way this could be something other than a 3 is if this
+
+00:01:10.962 --> 00:01:16.193
+remaining thing that I haven&#x27;t yet looked at is less than 3, which means there is no
+
+00:01:16.193 --> 00:01:21.237
+way for this value to be anything more than 3, because the min player can already
+
+00:01:21.237 --> 00:01:24.724
+guarantee a 3, and they are trying to minimize my score.
+
+00:01:24.724 --> 00:01:26.174
+So what does that tell me?
+
+00:01:26.174 --> 00:01:31.082
+Well, it tells me that if I choose this action, my score is going to be 3, or maybe
+
+00:01:31.082 --> 00:01:33.034
+even less than 3, if I&#x27;m unlucky.
+
+00:01:33.034 --> 00:01:37.294
+But I already know that this action will guarantee me a 4.
+
+00:01:37.294 --> 00:01:41.694
+And so given that I know that this action guarantees me a score of 4, and this
+
+00:01:41.694 --> 00:01:46.320
+action means I can&#x27;t do better than 3, if I&#x27;m trying to maximize my options, there
+
+00:01:46.320 --> 00:01:49.084
+is no need for me to consider this triangle here.
+
+00:01:49.084 --> 00:01:53.569
+There is no value, no number that could go here, that would change my mind between
+
+00:01:53.569 --> 00:01:54.554
+these two options.
+
+00:01:54.554 --> 00:01:59.499
+I&#x27;m always going to opt for this path that gets me a 4, as opposed to this path,
+
+00:01:59.499 --> 00:02:03.070
+where the best I can do is a 3, if my opponent plays optimally.
+
+00:02:03.118 --> 00:02:04.598
+So I&#x27;ll do an example.
+
+00:02:04.598 --> 00:02:06.028
+Let&#x27;s say you have this tree.
+
+00:02:06.028 --> 00:02:10.839
+And if max discovered a move that min wouldn&#x27;t let you do, because it&#x27;s too good,
+
+00:02:10.839 --> 00:02:14.878
+then max&#x27;s other children don&#x27;t need to be searched, which is what a
+
+00:02:14.878 --> 00:02:15.828
+beta cut off is.
+
+00:02:15.828 --> 00:02:17.968
+So you&#x27;d start at the root.
+
+00:02:17.968 --> 00:02:21.838
+And then you go down to the lowest left leaf.
+
+00:02:21.838 --> 00:02:24.248
+And you see that it&#x27;s three.
+
+00:02:24.248 --> 00:02:25.838
+So you propagate three up.
+
+00:02:25.838 --> 00:02:30.388
+And then you can see that in this sub-tree, you can do at least three.
+
+00:02:30.388 --> 00:02:32.578
+And then you keep searching your children.
+
+00:02:32.578 --> 00:02:34.318
+And then you see six.
+
+00:02:34.318 --> 00:02:39.088
+And then you say, OK, now you update your alpha value to be six.
+
+00:02:39.088 --> 00:02:40.518
+Now, you search four.
+
+00:02:40.518 --> 00:02:42.748
+But four is worse than six.
+
+00:02:42.748 --> 00:02:44.118
+So you don&#x27;t have to do anything.
+
+00:02:44.118 --> 00:02:47.148
+So you first search the leftmost subtree.
+
+00:02:47.148 --> 00:02:51.948
+And then you see the best move that you could possibly make there.
+
+00:02:51.948 --> 00:02:55.998
+So you propagate six up to the root.
+
+00:02:55.998 --> 00:02:58.888
+And then you search your other subtrees.
+
+00:02:58.888 --> 00:03:02.968
+But now, you have this value of six that you basically use in the other subtrees.
+
+00:03:02.968 --> 00:03:04.648
+So you look at two.
+
+00:03:04.648 --> 00:03:06.228
+And you see that two is less than six.
+
+00:03:06.228 --> 00:03:08.378
+So you propagate it up.
+
+00:03:08.378 --> 00:03:09.708
+But now, you look at nine.
+
+00:03:09.708 --> 00:03:13.068
+And you see that nine is greater than six.
+
+00:03:13.068 --> 00:03:18.708
+So you say that this subtree would let purple do nine, which is greater than six.
+
+00:03:18.708 --> 00:03:25.608
+And so that would be too good, because orange would never let purple do that well.
+
+00:03:25.608 --> 00:03:28.278
+So you don&#x27;t have to evaluate five anymore.
+
+00:03:28.278 --> 00:03:30.418
+So you cut off five.
+
+00:03:30.418 --> 00:03:31.298
+Does that make sense?
+
+00:03:35.328 --> 00:03:39.188
+OK, so, basically, now you apply the same thing to the regular subtree.
+
+00:03:39.188 --> 00:03:40.108
+And you look at seven.
+
+00:03:40.108 --> 00:03:42.338
+And you see that seven is greater than six.
+
+00:03:42.338 --> 00:03:43.398
+So you propagate that up.
+
+00:03:43.398 --> 00:03:45.688
+And now you&#x27;re done, because seven is greater than six.
+
+00:03:45.688 --> 00:03:48.998
+So you don&#x27;t have to search the rest of the subtree.
+
+00:03:48.998 --> 00:03:52.018
+So that&#x27;s how you evaluate fewer moves than the entire tree.
+
+00:03:52.885 --> 00:03:58.017
+And there&#x27;s a theorem that says for a game tree with branching factor b and depth d,
+
+00:03:58.017 --> 00:04:02.905
+and alpha beta search with moves searched in best-first order examines exactly b
+
+00:04:02.905 --> 00:04:07.549
+raised to the d over 2, plus b raised to the d over 2 minus 1 nodes apply d.
+
+00:04:07.549 --> 00:04:08.038
+So best
+
+00:04:08.038 --> 00:04:12.865
+first order means that you sorted the moves in terms of your static evaluation.
+
+00:04:15.935 --> 00:04:18.275
+The naive algorithm examines b to the d nodes.
+
+00:04:18.275 --> 00:04:21.785
+And in the example I did, you can see how you prune.
+
+00:04:21.785 --> 00:04:24.025
+And for the same work, the search stuff is doubled.
+
+00:04:24.025 --> 00:04:26.105
+And for the same depth, the work is square rooted.
+
+00:04:26.105 --> 00:04:29.108
+So this is a huge benefit over the naive evaluation.

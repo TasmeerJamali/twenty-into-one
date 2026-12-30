@@ -1,0 +1,232 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.084
+Now, if you find yourself in this kind of situation where you&#x27;re repeating something
+
+00:00:04.084 --> 00:00:08.552
+for each maybe guest you have, you might think to use something like a for loop.
+
+00:00:08.552 --> 00:00:13.122
+A for loop, in fact, is great when you know how many times you want to iterate or
+
+00:00:13.122 --> 00:00:17.635
+you want to do something, like write a letter, for each person or each thing you
+
+00:00:17.635 --> 00:00:20.512
+have in some list, like a guest list, in this case.
+
+00:00:21.087 --> 00:00:26.141
+You can use a for loop not just to count from 0 to 1 to 2, you can use Python to
+
+00:00:26.141 --> 00:00:27.847
+just iterate over anything.
+
+00:00:27.847 --> 00:00:29.397
+Not just numbers, but strings.
+
+00:00:29.397 --> 00:00:31.077
+So I could actually do this.
+
+00:00:31.077 --> 00:00:37.083
+For student in students, colon, and then indented underneath that, I
+
+00:00:37.083 --> 00:00:39.027
+can say print student.
+
+00:00:39.027 --> 00:00:44.449
+Now it doesn&#x27;t matter if I have 3 students or 4 or 400, these two lines of code,
+
+00:00:44.449 --> 00:00:48.787
+this loop will print all of those students for me one at a time.
+
+00:00:48.787 --> 00:00:53.679
+So if I now run Python of hogwarts.py, there&#x27;s the same list, but I don&#x27;t need to
+
+00:00:53.679 --> 00:00:56.397
+know in advance how long that actual list is.
+
+00:00:56.397 --> 00:00:59.107
+Now notice, I made a conscious decision here.
+
+00:00:59.107 --> 00:01:04.947
+I didn&#x27;t call this variable underscore, because this time I&#x27;m using the variable.
+
+00:01:04.947 --> 00:01:08.632
+And while I could do this, now, no, no, no, no, your code is
+
+00:01:08.632 --> 00:01:10.107
+getting way too cryptic.
+
+00:01:10.107 --> 00:01:14.207
+If you&#x27;re naming the variable underscore and you&#x27;re using the variable underscore,
+
+00:01:14.207 --> 00:01:15.507
+now you&#x27;re helping no one.
+
+00:01:15.507 --> 00:01:19.959
+Now you&#x27;re confusing the reader, yourself down the line, you should call your
+
+00:01:19.959 --> 00:01:21.347
+variables what they are.
+
+00:01:21.347 --> 00:01:25.333
+So a very appropriate name, though I&#x27;m sure you could come up with others, would be
+
+00:01:25.333 --> 00:01:28.407
+student, and here, you could say you would stay student as well.
+
+00:01:28.407 --> 00:01:32.396
+If you&#x27;d prefer to be more succinct, it&#x27;s not unreasonable to do something succinct
+
+00:01:32.396 --> 00:01:33.357
+in a loop like this.
+
+00:01:33.357 --> 00:01:38.594
+For s in students, using maybe the same letter that the list itself begins with, but
+
+00:01:38.594 --> 00:01:39.717
+again, why bother?
+
+00:01:39.717 --> 00:01:41.487
+Python is meant to be more readable.
+
+00:01:41.487 --> 00:01:46.250
+If you have a list of students, iterate over them one student at a time.
+
+00:01:46.274 --> 00:01:49.914
+Here&#x27;s how we can iterate in Python over every character in a string.
+
+00:01:49.994 --> 00:01:50.714
+I don&#x27;t need to bother.
+
+00:01:50.814 --> 00:01:56.205
+I and indexing into the string or anything like that, I can using a Python 4 loop,
+
+00:01:56.205 --> 00:02:01.727
+simply say for each character C in that string called before, go ahead and print out
+
+00:02:01.727 --> 00:02:06.724
+the uppercase version of that character, but don&#x27;t yet print out a new line.
+
+00:02:06.764 --> 00:02:11.274
+But at the very end of this loop, go ahead and print out nothing but a new line.
+
+00:02:11.524 --> 00:02:13.244
+Let me go ahead and open my terminal, run.
+
+00:02:13.344 --> 00:02:18.842
+Python of uppercase.ie enter type in cat in all lower case, cross my fingers, and
+
+00:02:18.842 --> 00:02:22.644
+after each and every one of the characters is uppercase.
+
+00:02:22.734 --> 00:02:27.206
+And what&#x27;s nice about this, if nothing else, is that this 4 loop in Python there on
+
+00:02:27.206 --> 00:02:31.732
+line 3 is pretty elegant, whereby you implicitly get access to each character in the
+
+00:02:31.732 --> 00:02:35.774
+string because that&#x27;s how Python knows how to iterate over a string object.
+
+00:02:36.480 --> 00:02:40.860
+Well, if I&#x27;m going to open this file and read all the lines and then iterate over
+
+00:02:40.860 --> 00:02:45.295
+all of those lines and print them each out, I could actually combine this into one
+
+00:02:45.295 --> 00:02:48.270
+thing because, right now, I&#x27;m doing twice as much work.
+
+00:02:48.270 --> 00:02:53.268
+I&#x27;m reading all of the lines, then I&#x27;m iterating over all of the lines just to print
+
+00:02:53.268 --> 00:02:54.280
+out each of them.
+
+00:02:54.280 --> 00:02:56.910
+Well, in Python, with files, you can actually do this.
+
+00:02:56.910 --> 00:03:00.740
+I&#x27;m going to erase almost all of these lines now, keeping only
+
+00:03:00.740 --> 00:03:02.100
+with statement at top.
+
+00:03:02.100 --> 00:03:08.250
+And inside of this with statement, I&#x27;m going to say this, for line in file, go ahead
+
+00:03:08.250 --> 00:03:13.010
+and print out, quote/unquote, hello, comma, and then line.rstrip.
+
+00:03:13.010 --> 00:03:15.970
+So I&#x27;m going to take the approach of stripping off the end of the line.
+
+00:03:15.970 --> 00:03:19.270
+But notice how elegant this is, so to speak.
+
+00:03:19.270 --> 00:03:21.460
+I&#x27;ve opened the file in line 1.
+
+00:03:21.460 --> 00:03:25.466
+And if I want to iterate over every line in the file, I don&#x27;t have to very
+
+00:03:25.466 --> 00:03:29.040
+explicitly read all the lines, then iterate over all of the lines.
+
+00:03:29.040 --> 00:03:30.580
+I can combine this into one thought.
+
+00:03:30.580 --> 00:03:35.580
+In Python, you can simply say, for line in file, and that&#x27;s going to have the effect
+
+00:03:35.580 --> 00:03:40.462
+of giving you a for loop that iterates over every line in the file, one at a time,
+
+00:03:40.462 --> 00:03:45.463
+and on each iteration, updating the value of this variable line to be Hermione, then
+
+00:03:45.463 --> 00:03:47.130
+Harry, then Ron, then Draco.
+
+00:03:47.130 --> 00:03:51.763
+So this, again, is one of the appealing aspects of Python is that it reads rather
+
+00:03:51.763 --> 00:03:54.280
+like English-- for line in file, print this.
+
+00:03:54.280 --> 00:03:57.330
+It&#x27;s a little more compact when written this way.
+
+00:03:57.417 --> 00:04:03.651
+So we have a few rules here, or a few pieces of advice.
+
+00:04:03.651 --> 00:04:09.211
+So generally, Python&#x27;s for-in syntax helps you iterate through components of what we
+
+00:04:09.211 --> 00:04:13.581
+call an iterable, while referring to them by some convenient name.
+
+00:04:13.581 --> 00:04:19.241
+So before I said c, and then I said words, I could have used any name for those.
+
+00:04:19.241 --> 00:04:24.319
+If the iterable, the thing I could iterate over in a loop, is a list, I&#x27;ll iterate
+
+00:04:24.319 --> 00:04:26.301
+over every element of that list.
+
+00:04:26.301 --> 00:04:32.321
+And if it&#x27;s a string, I&#x27;ll iterate over every character of that string.
+
+00:04:32.321 --> 00:04:36.486
+So feel free to keep these in mind as you work in Python with
+
+00:04:36.486 --> 00:04:38.671
+these particular kinds of loops.
+
+00:04:38.671 --> 00:04:44.961
+And indeed, this vocabulary word called an iterable just stands for anything we
+
+00:04:44.961 --> 00:04:51.277
+could really have a loop over, whether a string, or a list, or other data types,

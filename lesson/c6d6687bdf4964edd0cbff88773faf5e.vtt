@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.774
+But, even in the world of spreadsheets, I would argue that this way of associating
+
+00:00:04.774 --> 00:00:08.941
+TV stars with the TV shows they were in is maybe not the best design.
+
+00:00:08.941 --> 00:00:09.441
+Why?
+
+00:00:09.441 --> 00:00:13.626
+Well, here I have just five of the TV stars from The Office, but there were
+
+00:00:13.626 --> 00:00:16.081
+certainly many others in that ensemble show.
+
+00:00:16.081 --> 00:00:17.911
+But so where does this design end?
+
+00:00:17.911 --> 00:00:21.646
+Do I add another star column, another star column, another star
+
+00:00:21.646 --> 00:00:22.891
+column, and the like?
+
+00:00:22.891 --> 00:00:26.823
+But that doesn&#x27;t seem like the best design because then, when I add a second TV show
+
+00:00:26.823 --> 00:00:30.568
+to this same design, then I&#x27;m going to have a different number of stars for that
+
+00:00:30.568 --> 00:00:33.751
+show and a different number of stars for the next show and so forth.
+
+00:00:33.751 --> 00:00:39.914
+So this doesn&#x27;t feel like the best design to use columns to store each and every TV
+
+00:00:39.914 --> 00:00:41.251
+star in a TV show.
+
+00:00:41.251 --> 00:00:45.363
+Well, let me propose that we look at a second version of this that I whipped up in
+
+00:00:45.363 --> 00:00:47.971
+advance, whereby maybe we stick to just two columns.
+
+00:00:47.971 --> 00:00:52.186
+I like this better because from the get-go, I&#x27;ve got two and only two columns, and
+
+00:00:52.186 --> 00:00:56.041
+this thing isn&#x27;t going to grow wider and wider with more and more TV stars.
+
+00:00:56.041 --> 00:00:58.241
+But I also don&#x27;t think I love this design.
+
+00:00:58.241 --> 00:00:58.741
+Why?
+
+00:00:58.741 --> 00:01:03.818
+Well, because, in the first column, I&#x27;ve got the title of the show, The Office, but
+
+00:01:03.818 --> 00:01:08.834
+I&#x27;ve got it again and again and again and again, one such row for every TV star in
+
+00:01:08.834 --> 00:01:10.241
+the second column here.
+
+00:01:10.241 --> 00:01:12.431
+So this feels more compact, sure.
+
+00:01:12.431 --> 00:01:14.471
+But there&#x27;s a lot of duplication now.
+
+00:01:14.471 --> 00:01:19.141
+I&#x27;m literally repeating The Office, The Office again and again and again.
+
+00:01:19.208 --> 00:01:22.815
+Often what we&#x27;ll want to do as we begin to deal with data in larger and larger sets
+
+00:01:22.815 --> 00:01:25.897
+with more and more columns is we&#x27;ll want to normalize this data.
+
+00:01:25.897 --> 00:01:31.532
+Separating things out into multiple different tables that just reference one another
+
+00:01:31.532 --> 00:01:32.337
+in some way.
+
+00:01:32.337 --> 00:01:36.983
+So instead of just having a single flights table what we might consider doing is
+
+00:01:36.983 --> 00:01:41.686
+saying that flights are one type of object but another type of object that I care
+
+00:01:41.686 --> 00:01:42.847
+about is an airport.
+
+00:01:42.847 --> 00:01:46.602
+So I might just have a separate table just for airports where this
+
+00:01:46.602 --> 00:01:47.967
+table has three columns.
+
+00:01:47.967 --> 00:01:51.207
+A column for the ID of the airport, just some unique number that
+
+00:01:51.207 --> 00:01:52.927
+can identify a particular airport.
+
+00:01:52.927 --> 00:01:57.612
+One column for the three letter code for that airport, and one letter for the city,
+
+00:01:57.612 --> 00:02:00.547
+or one column for the city where that airport is in.
+
+00:02:00.547 --> 00:02:04.277
+Now this is a much more straightforward, simpler representation of
+
+00:02:04.277 --> 00:02:05.407
+all of the airports.
+
+00:02:05.407 --> 00:02:08.587
+The question becomes what happens to my flights table?
+
+00:02:08.587 --> 00:02:14.174
+My flights table that here had an id, an origin, destination, and duration where the
+
+00:02:14.174 --> 00:02:18.097
+type of origin and destination were in this case just text.
+
+00:02:18.097 --> 00:02:23.130
+Text-based data representing the name of the city from which the flight is departing
+
+00:02:23.130 --> 00:02:25.227
+or to which the flight is arriving.
+
+00:02:25.227 --> 00:02:29.594
+Well now that I have the separate airports table where every row in the airports
+
+00:02:29.594 --> 00:02:34.125
+table has its own unique id, then what I can do in this case is, instead of storing
+
+00:02:34.125 --> 00:02:38.437
+an origin and a destination as text, I can store what we&#x27;ll call a foreign key.
+
+00:02:38.437 --> 00:02:43.395
+A reference to a key in another table and rename these columns to
+
+00:02:43.395 --> 00:02:45.607
+origin id and destination id.
+
+00:02:45.607 --> 00:02:52.464
+That instead of storing text are going to store a number where origin_id 1 means the
+
+00:02:52.464 --> 00:02:57.687
+origin of flight one is whatever airport number 1 happens to be.
+
+00:02:57.687 --> 00:03:02.481
+I could go to the airports table, look up which airport has an id of 1, and that
+
+00:03:02.481 --> 00:03:04.877
+would tell me the origin of this flight.
+
+00:03:04.877 --> 00:03:09.162
+And if I went to the airports table and looked up which airport had an ID of 4 that
+
+00:03:09.162 --> 00:03:11.897
+would tell me the destination of this flight as well.
+
+00:03:11.897 --> 00:03:14.467
+So by combining two different tables.
+
+00:03:14.467 --> 00:03:18.637
+One table for representing airports, and one table for representing flights.
+
+00:03:18.637 --> 00:03:23.197
+I&#x27;m able to connect these two different tables together by way of a foreign key.
+
+00:03:23.667 --> 00:03:29.624
+And as you go off into CS50 and beyond, I would keep in mind these three ideas, that
+
+00:03:29.624 --> 00:03:34.388
+is best often to have one table for each entity in your data set.
+
+00:03:34.388 --> 00:03:38.488
+So an entity could be something like a book or an author, for instance.
+
+00:03:38.488 --> 00:03:40.368
+Those are two different entities.
+
+00:03:40.368 --> 00:03:45.992
+, Second every table should often have its very own primary key, some unique ID,
+
+00:03:45.992 --> 00:03:51.053
+like a number, that identifies it and differentiates it from every other
+
+00:03:51.053 --> 00:03:52.318
+row in that table.
+
+00:03:52.318 --> 00:03:58.095
+And then like we discussed here, the information in that table should depend on the
+
+00:03:58.095 --> 00:03:59.278
+primary key only.
+
+00:03:59.278 --> 00:04:04.787
+Or another way of saying this is that every table should have only the information
+
+00:04:04.787 --> 00:04:10.362
+on that particular entity, so only information on books in the books table and only
+
+00:04:10.362 --> 00:04:12.157
+information on authors in the authors table.

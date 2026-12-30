@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.608
+Consider the experiment where I start with a coin and I start flipping
+
+00:00:05.608 --> 00:00:06.990
+it over and over.
+
+00:00:06.990 --> 00:00:11.390
+And I do this until I obtain heads for the first time.
+
+00:00:11.390 --> 00:00:14.330
+So what are possible outcomes of this experiment?
+
+00:00:14.330 --> 00:00:19.650
+One possible outcome is that I obtain heads at the first toss, and then I stop.
+
+00:00:19.650 --> 00:00:23.760
+In this case, my random variable takes the value 1.
+
+00:00:23.760 --> 00:00:28.080
+Or it&#x27;s possible that I obtain tails and then heads.
+
+00:00:28.080 --> 00:00:31.220
+How many tosses did it take until heads appeared?
+
+00:00:31.220 --> 00:00:33.110
+This would be x equals to 2.
+
+00:00:33.110 --> 00:00:41.025
+Or more generally, I might obtain tails for k minus 1 times, and then obtain heads
+
+00:00:41.025 --> 00:00:48.650
+at the k-th time, in which case, our random variable takes the value, little k.
+
+00:00:48.650 --> 00:00:49.930
+So that&#x27;s the experiment.
+
+00:00:49.930 --> 00:00:54.070
+So capital X is a well defined random variable.
+
+00:00:54.070 --> 00:00:59.430
+It&#x27;s the number of tosses it takes until I see heads for the first time.
+
+00:00:59.430 --> 00:01:01.050
+These are the possible outcomes.
+
+00:01:01.050 --> 00:01:03.430
+These are elements of our sample space.
+
+00:01:03.430 --> 00:01:07.470
+And these are the values of X depending on the outcome.
+
+00:01:07.470 --> 00:01:12.670
+Clearly X is a function of the outcome.
+
+00:01:12.670 --> 00:01:16.290
+You tell me the outcome, I&#x27;m going to tell you what X is.
+
+00:01:16.290 --> 00:01:22.890
+So what we want to do now is to calculate the PMF of X.
+
+00:01:22.890 --> 00:01:28.879
+So Px of k is, by definition, the probability that our random
+
+00:01:28.879 --> 00:01:31.530
+variable takes the value k.
+
+00:01:31.530 --> 00:01:36.426
+For the random variable to take the value of k, the first head
+
+00:01:36.426 --> 00:01:38.400
+appears at toss number k.
+
+00:01:38.400 --> 00:01:44.370
+The only way that this event can happen is if we obtain this sequence of events.
+
+00:01:44.370 --> 00:01:50.540
+T&#x27;s the first k minus 1 times, tails, and heads at the k-th flip.
+
+00:01:50.540 --> 00:01:56.815
+So this event, that the random variable is equal to k, is the same as this event, k
+
+00:01:56.815 --> 00:01:59.125
+minus 1 tails followed by 1 head.
+
+00:01:59.717 --> 00:02:03.017
+So now let&#x27;s look at the opposite kind of question.
+
+00:02:03.017 --> 00:02:09.564
+Instead of fixing the time and asking how many arrivals, now let us fix the number
+
+00:02:09.564 --> 00:02:13.237
+of arrivals and ask how much time did it take.
+
+00:02:13.237 --> 00:02:18.207
+And let&#x27;s start with the time until the first arrival.
+
+00:02:18.207 --> 00:02:24.897
+So the process starts.
+
+00:02:24.897 --> 00:02:26.147
+We got our slots.
+
+00:02:29.497 --> 00:02:36.087
+And we see, perhaps, a sequence of 0&#x27;s and then at some point we get a 1.
+
+00:02:36.087 --> 00:02:41.927
+The number of trials it took until we get a 1, we&#x27;re going to call it T1.
+
+00:02:41.927 --> 00:02:44.447
+And it&#x27;s the time of the first arrival.
+
+00:02:48.447 --> 00:02:49.107
+OK.
+
+00:02:49.107 --> 00:02:52.557
+What is the probability distribution of T1?
+
+00:02:52.557 --> 00:02:55.857
+What kind of random variable is it?
+
+00:02:55.857 --> 00:02:57.267
+We&#x27;ve gone through this before.
+
+00:02:59.787 --> 00:03:09.032
+The event that the first arrival happens at time little t is the event that the
+
+00:03:09.032 --> 00:03:18.277
+first t-1 trials were failures, and the trial number t happens to be a success.
+
+00:03:18.277 --> 00:03:25.734
+So for the first success to happen at time slot number 5, it means that the first 4
+
+00:03:25.734 --> 00:03:30.227
+slots had failures and the 5th slot had a success.
+
+00:03:30.458 --> 00:03:36.818
+Given that I tell you that you already did a few flips and they were failures, the
+
+00:03:36.818 --> 00:03:43.284
+remaining number of flips until the first head has the same geometric distribution
+
+00:03:43.284 --> 00:03:46.202
+as if you were starting from scratch.
+
+00:03:46.202 --> 00:03:51.355
+Whatever happened in the past, it happened, but has no bearing what&#x27;s going to
+
+00:03:51.355 --> 00:03:52.742
+happen in the future.
+
+00:03:52.742 --> 00:04:00.075
+Remaining coin flips until a head has the same distribution, whether you&#x27;re starting
+
+00:04:00.075 --> 00:04:05.662
+right now, or whether you had done some other stuff in the past.
+
+00:04:05.662 --> 00:04:10.352
+So this is a property that we call the memorylessness property
+
+00:04:10.352 --> 00:04:12.622
+of the geometric distribution.
+
+00:04:12.622 --> 00:04:17.189
+Essentially, it says that whatever happens in the future is independent from
+
+00:04:17.189 --> 00:04:18.992
+whatever happened in the past.
+
+00:04:18.992 --> 00:04:23.822
+And that&#x27;s true almost by definition, because we&#x27;re assuming independent coin flips.
+
+00:04:23.822 --> 00:04:29.389
+Really, independence means that information about one part of the experiment has no
+
+00:04:29.389 --> 00:04:33.538
+bearing about what&#x27;s going to happen in the other parts of the experiment.

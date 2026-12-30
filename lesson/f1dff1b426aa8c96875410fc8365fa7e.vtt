@@ -1,0 +1,238 @@
+WEBVTT
+
+00:00:00.048 --> 00:00:05.031
+Now let&#x27;s look at a different method, and this is probably the most common method
+
+00:00:05.031 --> 00:00:06.568
+used in machine learning.
+
+00:00:06.568 --> 00:00:11.108
+It&#x27;s called logistic regression.
+
+00:00:11.108 --> 00:00:16.321
+It&#x27;s, in some ways, if you look at it, similar to a linear regression, but different
+
+00:00:16.321 --> 00:00:17.748
+in some important ways.
+
+00:00:20.768 --> 00:00:28.148
+Linear regression, you will I&#x27;m sure recall, is designed to predict a real number.
+
+00:00:31.198 --> 00:00:41.048
+Now what we want here is a probability, so the probability of some event.
+
+00:00:41.048 --> 00:00:50.265
+We know that the dependent variable can only take on a finite set of values, so we
+
+00:00:50.265 --> 00:00:55.098
+want to predict survived or didn&#x27;t survive.
+
+00:00:55.098 --> 00:01:00.264
+It&#x27;s no good to say we predict this person half survived, you know survived, but is
+
+00:01:00.264 --> 00:01:01.758
+brain dead or something.
+
+00:01:01.758 --> 00:01:03.318
+I don&#x27;t know.
+
+00:01:03.318 --> 00:01:05.778
+That&#x27;s not what we&#x27;re trying to do.
+
+00:01:05.778 --> 00:01:10.860
+The problem with just using regular linear regression is a lot of
+
+00:01:10.860 --> 00:01:13.518
+time you get nonsense predictions.
+
+00:01:13.518 --> 00:01:21.683
+Now you can claim, OK 0.5 is there, and it means has a half probability of dying,
+
+00:01:21.683 --> 00:01:23.598
+not that half died.
+
+00:01:23.598 --> 00:01:30.503
+But in fact, if you look at what goes on, you could get more than one or less than 0
+
+00:01:30.503 --> 00:01:34.613
+out of linear regression, and that&#x27;s nonsense when
+
+00:01:34.613 --> 00:01:37.408
+we&#x27;re talking about probabilities.
+
+00:01:37.408 --> 00:01:41.150
+So we need a different method, and that&#x27;s logistic regression.
+
+00:01:41.167 --> 00:01:46.561
+What logistic regression does is it finds what are called the
+
+00:01:46.561 --> 00:01:48.831
+weights for each feature.
+
+00:01:48.831 --> 00:01:53.976
+You may recall I complained when Professor used the word weights
+
+00:01:53.976 --> 00:01:56.951
+to mean something somewhat different.
+
+00:01:56.951 --> 00:02:06.442
+We take each feature, for example the gender, the cabin class, the age, and compute
+
+00:02:06.442 --> 00:02:13.531
+for that weight that we&#x27;re going to use in making predictions.
+
+00:02:13.531 --> 00:02:18.953
+So think of the weights as corresponding to the coefficients we get when
+
+00:02:18.953 --> 00:02:20.911
+we do a linear regression.
+
+00:02:20.911 --> 00:02:25.901
+So we have now a coefficient associated with each variable.
+
+00:02:25.901 --> 00:02:32.324
+We&#x27;re going to take those coefficients, add them up, multiply them by something, and
+
+00:02:32.324 --> 00:02:33.701
+make a prediction.
+
+00:02:33.701 --> 00:02:40.924
+A positive weight implies-- and I&#x27;ll come back to this later-- it almost implies
+
+00:02:40.924 --> 00:02:46.341
+that the variable is positively correlated with the outcome.
+
+00:02:46.341 --> 00:02:55.772
+So we would, for example, say the have scales is positively correlated
+
+00:02:55.772 --> 00:02:58.601
+with being a reptile.
+
+00:02:58.601 --> 00:03:04.819
+A negative weight implies that the variable is negatively correlated with the
+
+00:03:04.819 --> 00:03:09.341
+outcome, so number of legs might have a negative weight.
+
+00:03:09.341 --> 00:03:14.651
+The more legs an animal has, the less likely it is to be a reptile.
+
+00:03:14.651 --> 00:03:21.521
+It&#x27;s not absolute, it&#x27;s just a correlation.
+
+00:03:21.521 --> 00:03:26.825
+The absolute magnitude is related to the strength of the correlation, so if it&#x27;s
+
+00:03:26.825 --> 00:03:30.471
+being positive it means it&#x27;s a really strong indicator.
+
+00:03:30.471 --> 00:03:34.391
+If it&#x27;s big negative, it&#x27;s a really strong negative indicator.
+
+00:03:34.625 --> 00:03:40.904
+But what we see here is that for the label survived, pretty good sized positive
+
+00:03:40.904 --> 00:03:43.983
+weight for being in first class cabin.
+
+00:03:46.663 --> 00:03:51.793
+Moderate for being in the second, and if you&#x27;re in the third class well, tough luck.
+
+00:03:51.793 --> 00:03:55.843
+So what we see here is that rich people did better than the poor people.
+
+00:03:55.843 --> 00:03:58.803
+Shocking.
+
+00:03:58.803 --> 00:04:03.483
+If We look at age, we&#x27;ll see it&#x27;s negatively correlated.
+
+00:04:03.483 --> 00:04:05.673
+What does this mean?
+
+00:04:05.673 --> 00:04:13.131
+It&#x27;s not a huge weight, but it basically says that if you&#x27;re older, the bigger your
+
+00:04:13.131 --> 00:04:18.433
+age, the less likely you are to have survived the disaster.
+
+00:04:18.433 --> 00:04:26.547
+And finally, it says it&#x27;s really bad to be a male, that the men-- being a male was
+
+00:04:26.547 --> 00:04:30.250
+very negatively correlated with surviving.
+
+00:04:30.335 --> 00:04:34.045
+You start by importing something called sklearn.linear_model.
+
+00:04:37.385 --> 00:04:46.685
+Sklearn is a Python library, and in that is a class called logistic regression.
+
+00:04:46.685 --> 00:04:53.005
+It&#x27;s the name of a class, and here are three methods of that class.
+
+00:04:53.005 --> 00:05:02.897
+Fit, which takes a sequence of feature vectors and a sequence of labels and returns
+
+00:05:02.897 --> 00:05:07.425
+an object of type logistic regression.
+
+00:05:07.425 --> 00:05:12.205
+So this is the place where the optimization is done.
+
+00:05:12.205 --> 00:05:18.588
+Now all the examples I&#x27;m going to show you, these two sequences will
+
+00:05:18.588 --> 00:05:20.465
+be-- well all right.
+
+00:05:20.465 --> 00:05:26.061
+So think of this as the sequence of feature vectors, one per passenger, and the
+
+00:05:26.061 --> 00:05:28.115
+labels associated with those.
+
+00:05:28.115 --> 00:05:30.295
+So this and this have to be the same length.
+
+00:05:35.525 --> 00:05:44.090
+That produces an object of this type, and then I can ask for the coefficients, which
+
+00:05:44.090 --> 00:05:49.595
+will return the weight of each variable, each feature.
+
+00:05:49.595 --> 00:05:59.080
+And then I can make a prediction, given a feature vector returned the probabilities
+
+00:05:59.080 --> 00:06:00.083
+of different labels.
+
+00:06:00.083 --> 00:06:05.178
+You&#x27;ll notice it actually runs-- maybe you won&#x27;t notice, but it does
+
+00:06:05.178 --> 00:06:06.748
+run faster than KNN.
+
+00:06:06.748 --> 00:06:12.242
+One of the nice things about logistic regression is building the model takes a
+
+00:06:12.242 --> 00:06:18.018
+while, but once you&#x27;ve got the model, applying it to a large number of variables--
+
+00:06:18.018 --> 00:06:19.708
+feature vectors is fast.
+
+00:06:19.708 --> 00:06:25.048
+It&#x27;s independent of the number of training examples, because we&#x27;ve got our weights.
+
+00:06:25.048 --> 00:06:29.290
+So solving the optimization problem, getting the weights, depends upon
+
+00:06:29.290 --> 00:06:31.228
+the number of training examples.
+
+00:06:31.228 --> 00:06:35.398
+Once we&#x27;ve got the weights, it&#x27;s just evaluating a polynomial.
+
+00:06:35.398 --> 00:06:39.038
+It&#x27;s very fast, so that&#x27;s a nice advantage.

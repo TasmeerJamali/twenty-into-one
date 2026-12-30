@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.708
+Now all we&#x27;ve done, again, is we&#x27;ve just now moved from having just a simple list of
+
+00:00:04.708 --> 00:00:09.471
+names to, again, two dimensions, associating like we would on paper-pencil something
+
+00:00:09.471 --> 00:00:12.364
+with something else, keys with values respectively.
+
+00:00:12.364 --> 00:00:17.392
+Allow me, if you will, even though I realize this is getting a little fancy, allow
+
+00:00:17.392 --> 00:00:22.052
+me to escalate things slightly here and transition from looking at just, for
+
+00:00:22.052 --> 00:00:26.896
+instance, that pattern there, just a hard coding those values there to actually
+
+00:00:26.896 --> 00:00:29.104
+printing these out more dynamically.
+
+00:00:29.104 --> 00:00:35.359
+Let me go ahead and use our loop, and this question came up earlier as well, let me
+
+00:00:35.359 --> 00:00:41.691
+go ahead and say for each student in students, go ahead and print out, for instance,
+
+00:00:41.691 --> 00:00:46.364
+the students variable at-- well, let&#x27;s just say student first.
+
+00:00:46.364 --> 00:00:47.394
+Let&#x27;s keep it simple.
+
+00:00:47.394 --> 00:00:51.750
+So this is not going to be that interesting yet, but when I run Python of
+
+00:00:51.750 --> 00:00:54.914
+hogwarts.py and hit Enter, notice, what should I see?
+
+00:00:54.914 --> 00:01:00.192
+Let me take a question here to see what am I going to see when I hit Enter now when
+
+00:01:00.192 --> 00:01:02.354
+I&#x27;m doing for student in students?
+
+00:01:02.354 --> 00:01:04.744
+Yeah, I think we will only see keys.
+
+00:01:04.744 --> 00:01:05.624
+Perfect.
+
+00:01:05.624 --> 00:01:06.464
+So good intuition.
+
+00:01:06.464 --> 00:01:07.424
+It could have gone both ways.
+
+00:01:07.424 --> 00:01:08.984
+Could have been values, the houses.
+
+00:01:08.984 --> 00:01:14.829
+But when you use a for loop in Python to iterate over a dictionary, by design, it
+
+00:01:14.829 --> 00:01:16.994
+iterates over all of the keys.
+
+00:01:16.994 --> 00:01:21.404
+So we should see, I think, Hermione, Harry, Ron, and Draco.
+
+00:01:21.404 --> 00:01:26.024
+Let me hit Enter now, Enter, and indeed, you&#x27;re exactly right, we see just the keys.
+
+00:01:26.024 --> 00:01:30.669
+But that&#x27;s not really that useful if what I really care about is who lives where,
+
+00:01:30.669 --> 00:01:31.874
+can I print out both?
+
+00:01:31.874 --> 00:01:33.374
+Well, I think I can.
+
+00:01:33.374 --> 00:01:34.794
+Let me go ahead and do this.
+
+00:01:34.794 --> 00:01:41.281
+Let me print out not just the student&#x27;s name, the key, but let me use the key, their
+
+00:01:41.281 --> 00:01:43.984
+name, to index into the dictionary.
+
+00:01:43.984 --> 00:01:46.814
+If I know the word in the dictionary, let me look up its definition.
+
+00:01:46.814 --> 00:01:51.795
+If I know the student&#x27;s name, let me look up their house, and the syntax for this,
+
+00:01:51.795 --> 00:01:54.164
+just like a list, is students, bracket.
+
+00:01:54.164 --> 00:01:59.739
+And just like in the past we used i when i was a number, we can also with a
+
+00:01:59.739 --> 00:02:01.524
+dictionary use a string.
+
+00:02:01.750 --> 00:02:04.873
+And there is, again, a dictionary method to do just that.
+
+00:02:04.873 --> 00:02:07.033
+This one is called items.
+
+00:02:07.033 --> 00:02:13.618
+So if I type the name of my dictionary words dot items, this gives me back a set
+
+00:02:13.618 --> 00:02:20.533
+where it actually gives me both the key and the value associated with my dictionary.
+
+00:02:20.533 --> 00:02:26.045
+So for instance, if I do a loop here, for, word, comma, points, in words dot items--
+
+00:02:26.045 --> 00:02:31.558
+I&#x27;ll fill this in later-- what I&#x27;m really getting back from words dot items is a way
+
+00:02:31.558 --> 00:02:36.676
+to iterate over, in this case, the keys, this is the first value here, and the
+
+00:02:36.676 --> 00:02:37.923
+values, the points.
+
+00:02:37.923 --> 00:02:42.783
+I could also write this like this-- key comma value.
+
+00:02:42.783 --> 00:02:46.306
+This is really what we&#x27;re doing just generally, iterating over the
+
+00:02:46.306 --> 00:02:47.373
+keys and the values.
+
+00:02:47.373 --> 00:02:51.783
+But in this case, I have words as keys and points as values.
+
+00:02:51.783 --> 00:02:54.783
+So I&#x27;ll say this word comma points.
+
+00:02:54.783 --> 00:02:58.113
+And I could then use these values inside of my loop.
+
+00:02:58.113 --> 00:02:59.523
+I could say something like this.
+
+00:02:59.523 --> 00:03:06.186
+Let&#x27;s print an F string and say word-- this key that I have-- was worth some number
+
+00:03:06.186 --> 00:03:08.193
+of points just like this.
+
+00:03:08.193 --> 00:03:14.682
+And now if I run this program, python of bee dot py, I&#x27;ll then see all the keys and
+
+00:03:14.682 --> 00:03:19.625
+all the values now, in this case, in my terminal thanks to items.

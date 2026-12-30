@@ -1,0 +1,232 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.484
+The problem is is that while the computer is perfectly happy to look at this, this
+
+00:00:04.484 --> 00:00:05.530
+is gibberish to us.
+
+00:00:05.530 --> 00:00:11.114
+And most people, most sane people, if they&#x27;re actually looking at computer code,
+
+00:00:11.114 --> 00:00:12.510
+can&#x27;t decipher this.
+
+00:00:12.510 --> 00:00:17.060
+So this is where programming languages come in.
+
+00:00:17.060 --> 00:00:18.530
+We can move up a level.
+
+00:00:18.530 --> 00:00:23.958
+We can abstract away from this, and maybe say something like this stands for -- move
+
+00:00:23.958 --> 00:00:27.060
+a number into a register or something like that.
+
+00:00:27.060 --> 00:00:28.780
+You don&#x27;t have to know what this means.
+
+00:00:28.780 --> 00:00:32.200
+All you have to know is that this is a little bit more readable than this.
+
+00:00:32.200 --> 00:00:35.500
+And it represents an instruction that the computer can understand.
+
+00:00:35.500 --> 00:00:39.195
+The problem is that even at this level, this is still very atomic and very low
+
+00:00:39.195 --> 00:00:41.800
+level, and really you can&#x27;t understand what&#x27;s going on.
+
+00:00:41.800 --> 00:00:46.960
+So-- just so I can fill this in.
+
+00:00:52.250 --> 00:01:01.825
+We move into say, I&#x27;m gonna say x is equal to 1 and I&#x27;m gonna add x plus 5 and then
+
+00:01:01.825 --> 00:01:03.440
+multiply by 2.
+
+00:01:03.440 --> 00:01:05.820
+This is a lot easier for us to understand.
+
+00:01:05.820 --> 00:01:09.409
+And this is what we&#x27;re talking about when we&#x27;re talking about any sort of
+
+00:01:09.409 --> 00:01:12.310
+programming language that we&#x27;ll be studying in this course.
+
+00:01:12.310 --> 00:01:14.350
+And we&#x27;re studying Python.
+
+00:01:14.350 --> 00:01:20.140
+So there are hundreds of languages that allow you to express these concepts in a
+
+00:01:20.140 --> 00:01:21.660
+form similar to that.
+
+00:01:21.660 --> 00:01:25.530
+And all it does is it allows us to talk to the computer in this language.
+
+00:01:25.542 --> 00:01:28.712
+So what instructions will you be using?
+
+00:01:28.712 --> 00:01:31.962
+Well, that&#x27;s what a programming language does.
+
+00:01:31.962 --> 00:01:39.752
+So a programming language provides a set of primitive instructions.
+
+00:01:39.752 --> 00:01:44.782
+A set of primitive control structures.
+
+00:01:44.782 --> 00:01:51.802
+So instructions and mechanisms for controlling the order in which they get executed.
+
+00:01:51.802 --> 00:01:54.212
+And that&#x27;s all.
+
+00:01:54.212 --> 00:01:56.742
+And then you can do whatever you want with them.
+
+00:01:56.742 --> 00:02:01.055
+And what distinguishes one programming language from another is
+
+00:02:01.055 --> 00:02:02.562
+what these things are.
+
+00:02:02.562 --> 00:02:04.332
+What are your instructions?
+
+00:02:04.332 --> 00:02:06.642
+What of your flow of control?
+
+00:02:06.642 --> 00:02:08.932
+And how do you combine them?
+
+00:02:08.932 --> 00:02:11.902
+What are the combining mechanisms?
+
+00:02:11.902 --> 00:02:16.894
+And in fact, it&#x27;s the combining mechanisms more than anything else that separate one
+
+00:02:16.894 --> 00:02:18.202
+language from another.
+
+00:02:19.234 --> 00:02:23.303
+And, whereas a language like C, as you&#x27;ve probably come to appreciate, for better or
+
+00:02:23.303 --> 00:02:27.275
+for worse, is very low level-- like, if you want the computer to do something, you
+
+00:02:27.275 --> 00:02:30.036
+have to do most everything yourself, including asking for
+
+00:02:30.036 --> 00:02:31.344
+memory, giving memory back.
+
+00:02:31.344 --> 00:02:35.226
+Python is actually representative of a type of programming language that&#x27;s generally
+
+00:02:35.226 --> 00:02:37.952
+referred to as a higher-level language, which does a lot of
+
+00:02:37.952 --> 00:02:39.384
+that lower-level stuff for you.
+
+00:02:39.384 --> 00:02:41.764
+In other words, you don&#x27;t have to manage your own memory.
+
+00:02:41.764 --> 00:02:45.642
+You can iterate over things much more quickly than using a traditional
+
+00:02:45.642 --> 00:02:46.584
+for loop as in C.
+
+00:02:46.584 --> 00:02:51.145
+And so, in short, a language like Python is just easier and more pleasant, daresay,
+
+00:02:51.145 --> 00:02:52.024
+more fun to use.
+
+00:02:52.024 --> 00:02:56.006
+Moreover, it has even more of an ecosystem of libraries, libraries being code that
+
+00:02:56.006 --> 00:02:57.754
+other people wrote that you can use.
+
+00:02:57.754 --> 00:03:02.225
+And, as we&#x27;ll see today, it&#x27;s so much easier to get real work done and really focus
+
+00:03:02.225 --> 00:03:04.594
+on the problems that are of interest to you.
+
+00:03:04.708 --> 00:03:07.484
+Well, Python is much more useful in a lot of cases than C.
+
+00:03:07.484 --> 00:03:12.254
+In fact, personally, I only use C between September and October of each year.
+
+00:03:12.254 --> 00:03:14.843
+And then I sort of have to relearn it the next year because I just don&#x27;t
+
+00:03:14.843 --> 00:03:15.454
+use it that much.
+
+00:03:15.454 --> 00:03:19.425
+It&#x27;s still incredibly popular and omnipresent, but for fairly low-level
+
+00:03:19.425 --> 00:03:22.557
+applications, where performance and speed and memory are
+
+00:03:22.557 --> 00:03:24.234
+really precious and important.
+
+00:03:24.234 --> 00:03:28.510
+But most of us, when we start solving problems with code, are probably going to
+
+00:03:28.510 --> 00:03:32.839
+reach for something like Python or R or Java or some higher level language, like
+
+00:03:32.839 --> 00:03:36.086
+JavaScript as well, just because it&#x27;s easier to solve common
+
+00:03:36.086 --> 00:03:37.983
+problems with those there languages.
+
+00:03:38.000 --> 00:03:41.526
+It turns out that now we&#x27;re getting to the point in the course where you&#x27;re not just
+
+00:03:41.526 --> 00:03:44.850
+choosing between this language and another, you&#x27;re generally using a suite of
+
+00:03:44.850 --> 00:03:46.059
+languages to solve problems.
+
+00:03:46.099 --> 00:03:49.339
+And indeed in the coming weeks of the class when we transition to web-based
+
+00:03:49.339 --> 00:03:51.499
+applications, you&#x27;re going to use a bit of Python.
+
+00:03:51.539 --> 00:03:54.696
+You&#x27;re going to use a bit of SQL, you&#x27;re going to use a bit of JavaScript and two
+
+00:03:54.696 --> 00:03:56.059
+other languages called HTML and CS.
+
+00:03:56.349 --> 00:03:59.208
+You might be using like 5 different languages at a time just
+
+00:03:59.208 --> 00:04:00.399
+to build one application.
+
+00:04:00.509 --> 00:04:00.859
+Why?
+
+00:04:01.149 --> 00:04:04.378
+Because some of them are better for the job than others, and indeed that&#x27;s the
+
+00:04:04.378 --> 00:04:06.819
+ecosystem in which real world software development is done.

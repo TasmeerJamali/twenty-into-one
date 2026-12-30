@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.031
+So an eigenvector-- if I multiply A by x, I get some vector.
+
+00:00:08.031 --> 00:00:16.872
+And sometimes, if x is especially chosen well, Ax comes out in the
+
+00:00:16.872 --> 00:00:19.551
+same direction as x.
+
+00:00:19.551 --> 00:00:25.391
+Ax comes out some number times x.
+
+00:00:25.391 --> 00:00:35.289
+So there are-- normally, there would be, for an n by n matrix-- so let&#x27;s say A is n
+
+00:00:35.289 --> 00:00:36.601
+by n today.
+
+00:00:36.601 --> 00:00:45.108
+Normally, if we live right, there will be n different independent vectors-- x
+
+00:00:45.108 --> 00:00:49.580
+eigenvectors-- that have this special property.
+
+00:00:50.389 --> 00:00:54.449
+So eigenvectors are not unique.
+
+00:00:54.449 --> 00:01:06.889
+So if x eigenvector of A, then any scaled version of x is also an eigenvector.
+
+00:01:06.889 --> 00:01:15.526
+Remember, an eigenvector is a vector that when you multiply it by a matrix just gets
+
+00:01:15.526 --> 00:01:18.199
+stretched and not rotated.
+
+00:01:18.199 --> 00:01:22.527
+What that means is that any vector in that direction will also be
+
+00:01:22.527 --> 00:01:24.259
+stretched and not rotated.
+
+00:01:24.259 --> 00:01:27.109
+So eigenvectors are not unique.
+
+00:01:27.109 --> 00:01:33.229
+Any scaled version of an eigenvector is also an eigenvector.
+
+00:01:33.229 --> 00:01:40.418
+When we write down eigenvectors of a matrix, we usually write down unit vectors to
+
+00:01:40.418 --> 00:01:42.259
+avoid this ambiguity.
+
+00:01:46.649 --> 00:01:49.708
+So we usually write eigenvectors as unit vectors.
+
+00:01:50.983 --> 00:01:58.031
+Hi again, OK, so the observation that makes our life really easy
+
+00:01:58.031 --> 00:02:00.343
+is the following one.
+
+00:02:00.343 --> 00:02:11.283
+So say v is an eigenvector with associated eigenvalue lambda to the matrix A.
+
+00:02:11.283 --> 00:02:23.272
+Then, if we hit v with A squared, well, this we can write it as A times A*v, but A*v
+
+00:02:23.272 --> 00:02:25.983
+is lambda*v, right?
+
+00:02:25.983 --> 00:02:30.013
+So we have A*lambda*v.
+
+00:02:30.013 --> 00:02:38.344
+Lambda is a scalar, so we can move it in front and get lambda*A*v, and lambda*A*v
+
+00:02:38.344 --> 00:02:44.442
+is, when we plug in A*v, lambda*v, is just lambda squared v.
+
+00:02:44.442 --> 00:02:46.983
+So, what we&#x27;ve find out
+
+00:02:46.983 --> 00:02:55.313
+is that if v is an eigenvector for A then it&#x27;s also an eigenvector for A squared.
+
+00:02:55.313 --> 00:02:58.738
+Just that the eigenvalue is the eigenvalue squared.
+
+00:02:59.263 --> 00:03:07.493
+Similarly, if we hit A inverse-- if you hit v with A inverse.
+
+00:03:07.493 --> 00:03:16.692
+So in this case we can write v as A*v over lambda, given that of
+
+00:03:16.692 --> 00:03:20.573
+course, lambda is non-zero.
+
+00:03:20.573 --> 00:03:28.456
+But the eigenvalues of an invertible matrix are always non-zero, which is an
+
+00:03:28.456 --> 00:03:31.983
+exercise you should do yourselves.
+
+00:03:31.983 --> 00:03:42.216
+So if we just, then, take out the A and combine it with A inverse, this is the
+
+00:03:42.216 --> 00:03:47.660
+identity, and so we get 1 over lambda v.
+
+00:03:47.660 --> 00:03:53.104
+So v is also an eigenvector for a inverse,
+
+00:03:53.104 --> 00:03:58.483
+with eigenvalue the reciprocal of lambda.
+
+00:03:58.483 --> 00:04:11.892
+OK, and from here, of course, A inverse minus the identity is lambda inverse minus 1
+
+00:04:11.892 --> 00:04:22.730
+v, so the eigenvalue of A inverse minus the identity is 1 over lambda minus 1.
+
+00:04:22.849 --> 00:04:31.943
+So the spectral theorem, of course, is that for a symmetric matrix S, the
+
+00:04:31.943 --> 00:04:39.169
+eigenvalues are real, and the eigenvectors are orthogonal.
+
+00:04:39.169 --> 00:04:48.934
+And don&#x27;t forget what the real, full statement is here, because there could be
+
+00:04:48.934 --> 00:04:52.189
+repeated real eigenvalues.
+
+00:04:52.189 --> 00:05:01.234
+And what does the spectral theorem tell me for symmetric matrices, if lambda equals
+
+00:05:01.234 --> 00:05:10.280
+5 is repeated four times-- if it&#x27;s a four times solution of the equation that gives
+
+00:05:10.280 --> 00:05:14.639
+eigenvalues, then what&#x27;s the conclusion?
+
+00:05:14.639 --> 00:05:21.669
+Then there are four independent, orthogonal eigenvectors to go with it.
+
+00:05:21.669 --> 00:05:25.379
+We can&#x27;t say that about matrices-- about all matrices.
+
+00:05:25.379 --> 00:05:29.609
+But we can say it about all symmetric matrices.
+
+00:05:29.609 --> 00:05:32.839
+And in fact, those eigenvectors are orthogonal.
+
+00:05:32.839 --> 00:05:34.799
+So we&#x27;re even saying more.
+
+00:05:34.799 --> 00:05:39.809
+We can find four orthogonal eigenvectors that go with
+
+00:05:39.809 --> 00:05:42.739
+a multiplicity for eigenvalues.
+
+00:05:42.739 --> 00:05:43.239
+OK.
+
+00:05:43.239 --> 00:05:44.875
+That&#x27;s spectral theorem.

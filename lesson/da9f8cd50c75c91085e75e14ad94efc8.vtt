@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.851
+Now, password managers are not all upside.
+
+00:00:02.851 --> 00:00:08.546
+Indeed, if you lose or forget that primary password, you might lose access to all of
+
+00:00:08.546 --> 00:00:09.901
+your other accounts.
+
+00:00:09.901 --> 00:00:14.400
+Fortunately, there is an alternative that&#x27;s increasingly available on websites and
+
+00:00:14.400 --> 00:00:15.661
+apps known as passkeys.
+
+00:00:15.661 --> 00:00:20.305
+And what&#x27;s nice about passkeys is that moving forward, it will be your Mac, your PC,
+
+00:00:20.305 --> 00:00:23.788
+or your phone that generates a passkey for a new website or app
+
+00:00:23.788 --> 00:00:25.391
+for which you&#x27;re registering.
+
+00:00:25.391 --> 00:00:29.551
+You yourself don&#x27;t have to remember what that passkey is, and indeed it isn&#x27;t even
+
+00:00:29.551 --> 00:00:30.311
+just one value.
+
+00:00:30.311 --> 00:00:34.795
+Rather it&#x27;s a pair of values, a private value and a public value, that have a
+
+00:00:34.795 --> 00:00:37.241
+mathematical relationship between the two.
+
+00:00:37.241 --> 00:00:39.441
+And those two values are used.
+
+00:00:39.441 --> 00:00:43.772
+The next time you try to access that website or application, your Mac, your PC, or
+
+00:00:43.772 --> 00:00:47.891
+your phone will use those values to automatically authenticate you thereafter.
+
+00:00:47.891 --> 00:00:52.250
+And better yet those values are synchronized as needed across your devices so that
+
+00:00:52.250 --> 00:00:55.440
+you can use your Mac and your PC and your phone or any other
+
+00:00:55.440 --> 00:00:56.981
+such devices to authenticate.
+
+00:00:57.125 --> 00:01:02.422
+Now it turns out, there is yet one other application of this world of public key
+
+00:01:02.422 --> 00:01:05.745
+cryptography that solves a problem from last time.
+
+00:01:05.745 --> 00:01:10.541
+Recall that we ended our first class on a note of emphasizing that passwords and
+
+00:01:10.541 --> 00:01:15.337
+password managers can improve our security if used properly, but there&#x27;s another
+
+00:01:15.337 --> 00:01:18.335
+technology that&#x27;s becoming increasingly available.
+
+00:01:18.335 --> 00:01:21.095
+And it&#x27;s colloquially called passkeys.
+
+00:01:21.095 --> 00:01:25.565
+Or more technically, it&#x27;s an implementation of a standard called web authentication.
+
+00:01:25.565 --> 00:01:30.812
+And it turns out that these passkeys, which are available on certain platforms and
+
+00:01:30.812 --> 00:01:36.123
+certain websites and evermore will be available soon quite shortly, they, too, rely
+
+00:01:36.123 --> 00:01:38.555
+on public and private keys as follows.
+
+00:01:38.555 --> 00:01:43.399
+And thankfully now, as fancy as the mathematics we&#x27;re alluding to today sound, there
+
+00:01:43.399 --> 00:01:48.071
+really are only two ways to use these public and private keys-- to either encrypt
+
+00:01:48.071 --> 00:01:50.955
+with one and decrypt with the other or vice versa.
+
+00:01:50.955 --> 00:01:54.363
+So we have just a fairly basic building block that we can use in
+
+00:01:54.363 --> 00:01:55.695
+one direction or another.
+
+00:01:55.695 --> 00:01:57.675
+So how do passkeys work?
+
+00:01:57.675 --> 00:02:01.648
+In the near-future, as you will find, when you go to certain websites or
+
+00:02:01.648 --> 00:02:06.228
+applications, you probably will not be prompted as frequently to type in a username
+
+00:02:06.228 --> 00:02:10.643
+and pick a password, which is to say, you don&#x27;t have to generate a hard-to-guess
+
+00:02:10.643 --> 00:02:14.065
+password, you don&#x27;t have to memorize a hard-to-guess password.
+
+00:02:14.065 --> 00:02:19.704
+You don&#x27;t have to even store a hard-to-guess password in a password manager because
+
+00:02:19.704 --> 00:02:21.675
+passkeys eliminate passwords.
+
+00:02:21.675 --> 00:02:26.295
+It moves us more toward a world of passwordless accounts.
+
+00:02:26.295 --> 00:02:27.915
+Now how can that be?
+
+00:02:27.915 --> 00:02:30.556
+Because up until now, we&#x27;ve been using usernames and
+
+00:02:30.556 --> 00:02:32.385
+passwords to authenticate ourselves.
+
+00:02:32.385 --> 00:02:36.305
+Well, it turns out, we humans have been getting really good at this math, even if it
+
+00:02:36.305 --> 00:02:40.131
+doesn&#x27;t feel like it today, we&#x27;ve been getting really good at using mathematics to
+
+00:02:40.131 --> 00:02:41.485
+solve these problems as well.
+
+00:02:41.485 --> 00:02:43.245
+So imagine the following scenario.
+
+00:02:43.245 --> 00:02:48.159
+When you go to a website in the future or app, rather than being prompted to create
+
+00:02:48.159 --> 00:02:52.245
+a username and password, you&#x27;ll just be prompted to create a passkey.
+
+00:02:52.245 --> 00:02:57.285
+What that means is your laptop or desktop or phone will probably prompt you with
+
+00:02:57.285 --> 00:02:58.545
+some form of factor.

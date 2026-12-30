@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:04.180
+Now, what might go wrong with dictionaries?
+
+00:00:04.180 --> 00:00:07.540
+Well, let&#x27;s say we&#x27;re not using Voyager 1 anymore.
+
+00:00:07.540 --> 00:00:12.601
+We&#x27;re using a new spacecraft, or more specifically, a kind of telescope called the
+
+00:00:12.601 --> 00:00:17.785
+James Webb Space Telescope, one of the most recent space telescopes created that can
+
+00:00:17.785 --> 00:00:20.500
+help us see far beyond the reaches of space.
+
+00:00:20.500 --> 00:00:24.565
+So here I&#x27;ll make a new dictionary, and I&#x27;ll set the name to
+
+00:00:24.565 --> 00:00:26.530
+&quot;James Webb Space Telescope.&quot;
+
+00:00:26.530 --> 00:00:31.380
+But I&#x27;m actually not quite sure how far away this telescope is from Earth.
+
+00:00:31.380 --> 00:00:34.170
+So I&#x27;ll leave that key empty here.
+
+00:00:34.170 --> 00:00:38.380
+Well, I can go ahead and try to run python of report.py.
+
+00:00:38.380 --> 00:00:44.360
+But before I do, maybe think about what might go wrong when I call create_report().
+
+00:00:44.360 --> 00:00:45.350
+Let&#x27;s see here.
+
+00:00:45.350 --> 00:00:46.450
+I&#x27;ll hit Enter.
+
+00:00:46.450 --> 00:00:50.060
+And I&#x27;ll actually get what&#x27;s called a key error down below.
+
+00:00:50.060 --> 00:00:53.060
+I see key error, colon, &#x27;distance.&#x27;
+
+00:00:53.060 --> 00:00:57.914
+And it seems to me that we tried to access this key named &quot;distance&quot; in
+
+00:00:57.914 --> 00:01:01.880
+create_report(), but our assumption was not quite correct.
+
+00:01:01.880 --> 00:01:05.810
+Spacecraft does not have a key called &quot;distance.&quot;
+
+00:01:05.833 --> 00:01:09.493
+Well, it turns out that to access some key, we don&#x27;t need to always
+
+00:01:09.493 --> 00:01:10.994
+use this bracket notation.
+
+00:01:10.994 --> 00:01:15.726
+In fact, there is some other method, one called get, we can use to
+
+00:01:15.726 --> 00:01:17.374
+try to access some key.
+
+00:01:17.374 --> 00:01:21.045
+And if that key doesn&#x27;t exist, we&#x27;ll actually get some other
+
+00:01:21.045 --> 00:01:22.574
+value we specify instead.
+
+00:01:22.574 --> 00:01:29.583
+So here, perhaps in &quot;distance,&quot; I could, instead of using bracket &quot;distance&quot; here, I
+
+00:01:29.583 --> 00:01:31.084
+could use dot get.
+
+00:01:31.084 --> 00:01:37.232
+So the name of my dictionary, spacecraft, dot get, followed by the key I hope to
+
+00:01:37.232 --> 00:01:41.074
+access in my dictionary, in this case, &quot;distance.&quot;
+
+00:01:41.074 --> 00:01:47.558
+I could, if I wanted to, supply another value that will actually be returned if this
+
+00:01:47.558 --> 00:01:50.954
+&quot;distance&quot; key is not part of my dictionary.
+
+00:01:50.954 --> 00:01:54.494
+And we saw earlier that &quot;distance&quot; is not part of this dictionary.
+
+00:01:54.494 --> 00:01:58.514
+So what we should hopefully see instead is &quot;unknown.&quot;
+
+00:01:58.514 --> 00:02:04.799
+Why don&#x27;t I go ahead and try python of report.py, hit Enter, and now we&#x27;ll actually
+
+00:02:04.799 --> 00:02:09.267
+see that get returned to us &quot;Unknown&quot; instead of the actual
+
+00:02:09.267 --> 00:02:11.614
+value for this nonexistent key.
+
+00:02:11.614 --> 00:02:14.984
+This avoids the key error we saw earlier as well.
+
+00:02:14.984 --> 00:02:16.004
+So let&#x27;s try this here.
+
+00:02:16.004 --> 00:02:21.284
+I&#x27;ll do spacecraft.get, and I&#x27;ll try to get the name of the spacecraft.
+
+00:02:21.284 --> 00:02:24.874
+Otherwise, we can go ahead and return &quot;Unknown&quot; as well.
+
+00:02:24.874 --> 00:02:29.783
+So in general, you&#x27;ll find that most of the time, you can use that same bracket
+
+00:02:29.783 --> 00:02:31.274
+notation we saw earlier.
+
+00:02:31.274 --> 00:02:37.396
+But if you aren&#x27;t sure if some key will exist, you could use get to try to get that
+
+00:02:37.396 --> 00:02:43.443
+key but return some other value if that key in fact, does not exist inside of your
+
+00:02:43.443 --> 00:02:45.833
+particular dictionary in this case.
+
+00:02:45.894 --> 00:02:48.404
+Unfortunately this code is not quite going to work.
+
+00:02:48.574 --> 00:02:54.314
+Let me go ahead and run Pythonofavours.ie and Dang it, there&#x27;s a key error.
+
+00:02:54.984 --> 00:02:57.574
+Let me minimize the terminal window so we can see both at once.
+
+00:02:57.904 --> 00:03:06.231
+Why is there a key error apparently on line 11, wherein I&#x27;m indexing into the counts
+
+00:03:06.231 --> 00:03:08.214
+array uh dictionary.
+
+00:03:09.654 --> 00:03:10.154
+What&#x27;s going on?
+
+00:03:10.234 --> 00:03:16.408
+Yeah, yeah, it&#x27;s a little subtle, but if this is like the very first time through
+
+00:03:16.408 --> 00:03:18.924
+the file, there is no key Python.
+
+00:03:18.974 --> 00:03:23.371
+There is no key C or scratch because no one has put them there and yet recall that
+
+00:03:23.371 --> 00:03:26.804
+plus equal means you&#x27;re going to that location in the dictionary
+
+00:03:26.804 --> 00:03:28.574
+and just blindly incrementing it.
+
+00:03:28.614 --> 00:03:29.234
+But what is it?
+
+00:03:29.374 --> 00:03:33.184
+Well, it&#x27;s effectively a garbage value, but it&#x27;s not even that because there&#x27;s no
+
+00:03:33.184 --> 00:03:33.984
+actual key there.
+
+00:03:34.094 --> 00:03:36.774
+So we need to do a little bit of logic here and we can solve this in
+
+00:03:36.774 --> 00:03:37.444
+a couple of ways.
+
+00:03:37.804 --> 00:03:41.204
+Well, I could say something very pedantically like this.
+
+00:03:41.244 --> 00:03:46.986
+I could just say, well, if this favorite is in the counts dictionary, this is the
+
+00:03:46.986 --> 00:03:51.594
+Pythonic way to ask that question is this key in this dictionary?
+
+00:03:51.804 --> 00:03:55.274
+If so, well then it&#x27;s safe to go ahead and increment it just as I&#x27;ve done before.
+
+00:03:55.444 --> 00:04:02.004
+But if it&#x27;s not, what I think I want to do is set counts favorites equal to.
+
+00:04:05.074 --> 00:04:11.431
+One instead because either I want to increment the current count by 1 or this is the
+
+00:04:11.431 --> 00:04:16.426
+first time logic like I&#x27;ve seen this favorite, so I want to set it
+
+00:04:16.426 --> 00:04:17.864
+equal to 1 instead.

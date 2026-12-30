@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.092 --> 00:00:03.132
+But the first time we&#x27;ll need to think about is an agent.
+
+00:00:03.132 --> 00:00:07.312
+An agent is just some entity that perceives its environment, it somehow is able to
+
+00:00:07.312 --> 00:00:10.932
+perceive the things around it, and act on that environment in some way.
+
+00:00:10.932 --> 00:00:14.873
+So in the case of the driving directions, your agent might be some representation of
+
+00:00:14.873 --> 00:00:18.016
+a car that is trying to figure out what actions to take in order to
+
+00:00:18.016 --> 00:00:19.142
+arrive at a destination.
+
+00:00:19.142 --> 00:00:23.716
+In the case of the 15 puzzle with the sliding tiles, the agent might be the AI or
+
+00:00:23.716 --> 00:00:28.346
+the person that is trying to solve that puzzle, trying to figure out what tiles to
+
+00:00:28.346 --> 00:00:30.042
+move in order to get to that solution.
+
+00:00:30.377 --> 00:00:32.417
+So the game is going to need a couple of things.
+
+00:00:32.417 --> 00:00:37.008
+We&#x27;ll need some sort of initial state, that we&#x27;ll in this case call S0, which is how
+
+00:00:37.008 --> 00:00:40.397
+the game begins, like an empty tic-tac-toe board, for example.
+
+00:00:40.397 --> 00:00:46.450
+We&#x27;ll also need a function called player, where the player function is going to take
+
+00:00:46.450 --> 00:00:49.368
+as input a state, here represented by S.
+
+00:00:49.368 --> 00:00:52.286
+And the output of the player function is
+
+00:00:52.286 --> 00:00:55.097
+going to be, which player&#x27;s turn is it?
+
+00:00:55.097 --> 00:00:59.270
+We need to be able to give a tic-tac-toe board to the computer, run it through a
+
+00:00:59.270 --> 00:01:02.087
+function, and that function tells us whose turn it is.
+
+00:01:02.087 --> 00:01:04.517
+We&#x27;ll need some notion of actions that we can take.
+
+00:01:04.517 --> 00:01:06.627
+We&#x27;ll see examples of that in just a moment.
+
+00:01:06.627 --> 00:01:09.557
+We need some notion of a transition model-- same as before.
+
+00:01:09.557 --> 00:01:13.672
+If I have a state, and I take an action, I need to know what results as a
+
+00:01:13.672 --> 00:01:14.687
+consequence of it.
+
+00:01:14.687 --> 00:01:17.457
+I need some way of knowing when the game is over.
+
+00:01:17.457 --> 00:01:21.648
+So this is equivalent to kind of like a goal test, but I need some terminal test,
+
+00:01:21.648 --> 00:01:25.736
+some way to check to see if a state is a terminal state, where a terminal state
+
+00:01:25.736 --> 00:01:26.927
+means the game is over.
+
+00:01:26.927 --> 00:01:31.224
+In the classic game of tic-tac-toe , a terminal state means either someone has
+
+00:01:31.224 --> 00:01:35.687
+gotten three in a row, or all of the squares of the tic-tac-toe board are filled.
+
+00:01:35.875 --> 00:01:40.268
+So this is now the logic of Minimax, to consider all of the possible options that I
+
+00:01:40.268 --> 00:01:43.497
+can take, all of the actions that I can take, and then to put
+
+00:01:43.497 --> 00:01:45.085
+myself in my opponent&#x27;s shoes.
+
+00:01:45.085 --> 00:01:49.414
+I decide what move I&#x27;m going to make now by considering what move my opponent will
+
+00:01:49.414 --> 00:01:50.575
+make on the next turn.
+
+00:01:50.575 --> 00:01:55.089
+And to do that, I consider what move I would make on the turn after that, so on and
+
+00:01:55.089 --> 00:01:59.331
+so forth, until I get all the way down to the end of the game, to one of these
+
+00:01:59.331 --> 00:02:00.745
+so-called terminal states.
+
+00:02:00.745 --> 00:02:05.215
+In fact, this very decision point, where I am trying to decide as the O player what
+
+00:02:05.215 --> 00:02:09.362
+to make a decision about, might have just been a part of the logic that the X
+
+00:02:09.362 --> 00:02:12.055
+player, my opponent, was using the move before me.
+
+00:02:12.055 --> 00:02:16.313
+This might be part of some larger tree where X is trying to make a move in this
+
+00:02:16.313 --> 00:02:20.518
+situation and needs to pick between three different options in order to make a
+
+00:02:20.518 --> 00:02:22.125
+decision about what to happen.
+
+00:02:22.125 --> 00:02:24.197
+So what do we do in order to solve this problem?
+
+00:02:24.197 --> 00:02:27.893
+Instead of looking through all these states, which is totally intractable for a
+
+00:02:27.893 --> 00:02:29.717
+computer, we need some better approach.
+
+00:02:29.717 --> 00:02:33.044
+And it turns out that better approach generally takes the form
+
+00:02:33.044 --> 00:02:35.297
+of something called depth-limited Minimax.
+
+00:02:35.297 --> 00:02:39.426
+Where normally Minimax is depth-unlimited-- we just keep going, layer after layer,
+
+00:02:39.426 --> 00:02:43.404
+move after move, until we get to the end of the game-- depth-limited Minimax is
+
+00:02:43.404 --> 00:02:45.217
+instead going to say, you know what?
+
+00:02:45.217 --> 00:02:49.834
+After a certain number of moves-- maybe I&#x27;ll look 10 moves ahead, maybe I&#x27;ll look 12
+
+00:02:49.834 --> 00:02:54.231
+moves ahead, but after that point, I&#x27;m going to stop and not consider additional
+
+00:02:54.231 --> 00:02:58.299
+moves that might come after that, just because it would be computationally
+
+00:02:58.299 --> 00:03:01.267
+intractable to consider all of those possible options.
+
+00:03:01.267 --> 00:03:05.697
+But what do we do after we get 10 or 12 moves deep, and we arrive at a situation
+
+00:03:05.697 --> 00:03:07.137
+where the game&#x27;s not over?
+
+00:03:07.137 --> 00:03:11.549
+Minimax still needs a way to assign a score to that game board or game state to
+
+00:03:11.549 --> 00:03:16.128
+figure out what its current value is, which is easy to do if the game is over, but
+
+00:03:16.128 --> 00:03:18.697
+not so easy to do if the game is not yet over.
+
+00:03:18.697 --> 00:03:23.164
+So in order to do that, we need to add one additional feature to depth-limited
+
+00:03:23.164 --> 00:03:27.918
+Minimax called an evaluation function, which is just some function that is going to
+
+00:03:27.918 --> 00:03:31.297
+estimate the expected utility of a game from a given state.
+
+00:03:31.297 --> 00:03:36.318
+So in a game like chess, if you imagine that a game value of 1 means white wins,
+
+00:03:36.318 --> 00:03:41.276
+negative 1 means black wins, 0 means it&#x27;s a draw, then you might imagine that a
+
+00:03:41.276 --> 00:03:46.297
+score of 0.8 means white is very likely to win, though certainly not guaranteed.
+
+00:03:46.297 --> 00:03:51.786
+And you would have an evaluation function that estimates how good the game state
+
+00:03:51.786 --> 00:03:52.747
+happens to be.

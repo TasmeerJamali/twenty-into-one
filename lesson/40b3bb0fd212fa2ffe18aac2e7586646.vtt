@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.139 --> 00:00:08.914
+But I&#x27;m thinking about cases where either the matrix is rectangular, or
+
+00:00:08.914 --> 00:00:11.879
+it has zero eigenvalues.
+
+00:00:11.879 --> 00:00:18.169
+It could be square, but it has a null space, other than just the 0 vector.
+
+00:00:18.169 --> 00:00:21.129
+In other words, the columns are dependent.
+
+00:00:21.129 --> 00:00:24.699
+What can we do then about inverting it?
+
+00:00:24.699 --> 00:00:26.679
+We can&#x27;t literally invert it.
+
+00:00:26.679 --> 00:00:36.066
+If A has a null space, then when I multiply by a vector x in that null space, Ax
+
+00:00:36.066 --> 00:00:37.239
+will be 0.
+
+00:00:37.239 --> 00:00:41.049
+And when I multiply by A inverse, still 0.
+
+00:00:41.049 --> 00:00:43.179
+That can&#x27;t change the 0.
+
+00:00:43.179 --> 00:00:48.889
+So if there is an x in the null space, then this can&#x27;t happen.
+
+00:00:48.889 --> 00:00:51.329
+So we just do the best we can.
+
+00:00:51.329 --> 00:00:53.719
+And that&#x27;s what this pseudo inverse is.
+
+00:00:54.042 --> 00:01:00.244
+So what&#x27;s the least squares problem, and what are these four ways, each bringing--
+
+00:01:00.244 --> 00:01:03.862
+so let me speak about the pseudo inverse first.
+
+00:01:03.862 --> 00:01:06.482
+OK, the pseudo inverse of a matrix.
+
+00:01:06.482 --> 00:01:06.982
+All right.
+
+00:01:06.982 --> 00:01:07.482
+Good.
+
+00:01:12.332 --> 00:01:17.222
+So we have a matrix A, m by n.
+
+00:01:17.222 --> 00:01:21.392
+And the pseudo inverse I&#x27;m going to call A plus.
+
+00:01:21.392 --> 00:01:25.573
+And it naturally is going to be n by m.
+
+00:01:25.573 --> 00:01:28.082
+I&#x27;m going to multiply those together.
+
+00:01:28.082 --> 00:01:32.282
+And I&#x27;m going to get as near to the identity as I can.
+
+00:01:32.282 --> 00:01:37.825
+That&#x27;s the idea, of course, of the pseudo inverse, The word pseudo is in there, so
+
+00:01:37.825 --> 00:01:39.042
+no one&#x27;s deceived.
+
+00:01:39.042 --> 00:01:41.042
+It&#x27;s not an actual inverse.
+
+00:01:41.042 --> 00:01:46.922
+Oh, if the matrix is square and has an inverse, of course.
+
+00:01:46.922 --> 00:01:55.611
+Then if A inverse exists, which requires-- everybody remembers it requires the
+
+00:01:55.611 --> 00:02:02.072
+matrix to be square, because I mean inverse on both sides.
+
+00:02:02.072 --> 00:02:07.622
+And it requires rank n, full rank.
+
+00:02:07.622 --> 00:02:09.422
+Then the inverse will exist.
+
+00:02:09.422 --> 00:02:10.712
+You can check it.
+
+00:02:10.712 --> 00:02:17.252
+MATLAB would check it by computing the pivots in elimination and finding n pivots.
+
+00:02:17.252 --> 00:02:28.380
+So if A inverse exists, which means A times A inverse, and A inverse times A, both
+
+00:02:28.380 --> 00:02:34.352
+give I, then A plus is A inverse, of course.
+
+00:02:37.002 --> 00:02:40.522
+The pseudo inverse is the inverse when there is one.
+
+00:02:40.792 --> 00:02:48.620
+And so let me draw a picture of the picture you know of the row space
+
+00:02:48.620 --> 00:02:50.809
+and the null space.
+
+00:02:50.809 --> 00:02:52.399
+OK, and it&#x27;s there, you see.
+
+00:02:52.399 --> 00:02:54.229
+There is a null space.
+
+00:02:54.229 --> 00:03:00.159
+And over here I have the column space and the null space of A transpose.
+
+00:03:00.159 --> 00:03:01.129
+OK.
+
+00:03:01.129 --> 00:03:03.899
+So this is the row space, of course.
+
+00:03:03.899 --> 00:03:10.919
+That&#x27;s the column space of A transpose, and there is the column space of A.
+
+00:03:10.919 --> 00:03:11.309
+OK.
+
+00:03:11.309 --> 00:03:15.072
+So which part of that picture is invertible, and which part of
+
+00:03:15.072 --> 00:03:16.529
+the picture is hopeless?
+
+00:03:16.529 --> 00:03:18.989
+The top part is invertible.
+
+00:03:18.989 --> 00:03:25.319
+This is the r-dimensional row space, r-dimensional column space.
+
+00:03:25.319 --> 00:03:31.925
+A takes a vector in here, zaps it into every-- you always end up
+
+00:03:31.925 --> 00:03:33.989
+in the column space.
+
+00:03:33.989 --> 00:03:41.489
+Here I take a vector in the row space-- say, x-- and it gets mapped to Ax.
+
+00:03:41.489 --> 00:03:49.359
+And between those two spaces, A is entirely invertible.
+
+00:03:49.359 --> 00:03:56.545
+You get separate vectors here, go to separate vectors in the column space, and the
+
+00:03:56.545 --> 00:03:58.999
+inverse just brings it back.
+
+00:03:58.999 --> 00:04:03.049
+So we know what the pseudo inverse should do.
+
+00:04:03.049 --> 00:04:11.439
+It will take A will go that way, and A plus, the pseudo inverse will be just--
+
+00:04:15.549 --> 00:04:19.089
+on the top half of the picture, it&#x27;ll give us A plus.
+
+00:04:19.089 --> 00:04:26.079
+We&#x27;ll take Ax back to x in the top half.

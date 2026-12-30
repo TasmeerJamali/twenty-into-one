@@ -1,0 +1,310 @@
+WEBVTT
+
+00:00:00.454 --> 00:00:06.483
+So if theta hat leads to a candidate distribution P theta hat, and this is the true
+
+00:00:06.483 --> 00:00:12.294
+theta star, it leads to the true distribution P theta star according to which my
+
+00:00:12.294 --> 00:00:13.384
+data was drawn.
+
+00:00:13.384 --> 00:00:14.414
+That&#x27;s my candidate.
+
+00:00:17.504 --> 00:00:20.930
+As a statistician, I&#x27;m supposed to come up with a good candidate, and
+
+00:00:20.930 --> 00:00:21.824
+this is the truth.
+
+00:00:25.384 --> 00:00:30.528
+And what I want is that if you actually give me the distribution, then I want when
+
+00:00:30.528 --> 00:00:35.483
+I&#x27;m computing probabilities for this guy, I know what the probabilities for the
+
+00:00:35.483 --> 00:00:36.424
+other guys are.
+
+00:00:36.424 --> 00:00:43.121
+And so really what I want is that if I compute a probability under theta hat of some
+
+00:00:43.121 --> 00:00:49.659
+interval a, b, it should be pretty close to the probability under theta star of a,
+
+00:00:49.659 --> 00:00:50.031
+b.
+
+00:00:50.031 --> 00:00:55.240
+And more generally, if I want to take the union of two intervals, I
+
+00:00:55.240 --> 00:00:56.914
+want this to be true.
+
+00:00:56.914 --> 00:01:01.402
+If I take just 1/2 lines, I want this to be true from 0 to infinity, for example,
+
+00:01:01.402 --> 00:01:02.344
+things like this.
+
+00:01:02.344 --> 00:01:04.994
+I want this to be true for all of them at once.
+
+00:01:04.994 --> 00:01:09.064
+And so what I do is that I write A for a probability event.
+
+00:01:09.064 --> 00:01:15.127
+And I want that P hat of A is close to P star of A for any event A
+
+00:01:15.127 --> 00:01:16.964
+in the sample space.
+
+00:01:16.964 --> 00:01:20.434
+Does that sound like a reasonable goal for a statistician?
+
+00:01:20.434 --> 00:01:23.919
+So in particular, if I want those to be close, I want the absolute value of their
+
+00:01:23.919 --> 00:01:25.124
+difference to be close to 0.
+
+00:01:27.664 --> 00:01:33.029
+And this turns out to be-- if I want this to hold for all possible A&#x27;s, I have all
+
+00:01:33.029 --> 00:01:37.544
+possible events, so I&#x27;m going to actually maximize over these events.
+
+00:01:37.544 --> 00:01:41.166
+And I&#x27;m going to look at the worst possible event on which theta hat
+
+00:01:41.166 --> 00:01:42.604
+can depart from theta star.
+
+00:01:42.604 --> 00:01:47.427
+And so rather than defining it specifically for theta hat and theta star, I&#x27;m just
+
+00:01:47.427 --> 00:01:52.132
+going to say, well, if you give me two probability measures, P theta and P theta
+
+00:01:52.132 --> 00:01:54.544
+prime, I want to know how close they are.
+
+00:01:54.750 --> 00:02:02.601
+So if the total variation between theta and theta prime is small, it means that for
+
+00:02:02.601 --> 00:02:11.141
+all possible A&#x27;s that you give me, then P theta of A is going to be close to P theta
+
+00:02:11.141 --> 00:02:19.273
+prime of A, because if-- let&#x27;s say I just found the bound on the total variation
+
+00:02:19.273 --> 00:02:21.713
+distance, which is 0.01.
+
+00:02:21.713 --> 00:02:22.213
+All right.
+
+00:02:22.213 --> 00:02:32.884
+So that means that this is going to be larger than the max over A of P theta minus P
+
+00:02:32.884 --> 00:02:43.173
+theta prime of A, which means that for any A-- actually, let me write P theta hat
+
+00:02:43.173 --> 00:02:50.413
+and P theta star, like we said, theta hat and theta star.
+
+00:02:50.413 --> 00:02:57.911
+And so if I have a bound, say, on the total variation, which is 0.01, that means
+
+00:02:57.911 --> 00:03:05.784
+that P theta hat-- every time I compute a probability on P theta hat, it&#x27;s basically
+
+00:03:05.784 --> 00:03:11.969
+in the interval P theta star of A, the one that I really wanted to
+
+00:03:11.969 --> 00:03:14.593
+compute, plus or minus 0.01.
+
+00:03:14.593 --> 00:03:16.593
+This has nothing to do with confidence interval.
+
+00:03:16.593 --> 00:03:21.083
+This is just telling me how far I am from the value of actually trying to compute.
+
+00:03:21.083 --> 00:03:23.263
+And that&#x27;s true for all A.
+
+00:03:23.263 --> 00:03:24.553
+And that&#x27;s key.
+
+00:03:24.553 --> 00:03:27.203
+That&#x27;s where this max comes into play.
+
+00:03:27.203 --> 00:03:30.673
+It just says, I want this bound to hold for all possible A&#x27;s at once.
+
+00:03:35.103 --> 00:03:39.153
+So this is actually a very well-known distance between probability measures.
+
+00:03:39.153 --> 00:03:40.573
+It&#x27;s the total variation distance.
+
+00:03:40.573 --> 00:03:44.683
+It&#x27;s extremely central to probabilistic analysis.
+
+00:03:44.875 --> 00:03:51.171
+So the total variation has some properties.
+
+00:03:51.171 --> 00:04:01.341
+So let&#x27;s keep on the board the definition that involves, say, the densities.
+
+00:04:01.341 --> 00:04:02.841
+So think Gaussian in your mind.
+
+00:04:02.841 --> 00:04:06.741
+And you have two Gaussians, one with mean theta and one with mean theta prime.
+
+00:04:06.741 --> 00:04:10.491
+And I&#x27;m looking at the total variation between those two guys.
+
+00:04:10.491 --> 00:04:16.461
+So if I look at P theta minus-- sorry.
+
+00:04:16.461 --> 00:04:24.925
+TV between P theta and P theta prime, this is equal to 1/2 of the integral between f
+
+00:04:24.925 --> 00:04:27.041
+theta, f theta prime.
+
+00:04:27.041 --> 00:04:30.731
+And when I don&#x27;t write it-- so I don&#x27;t write the X, dx but it&#x27;s there.
+
+00:04:30.731 --> 00:04:32.912
+And then I integrate over E.
+
+00:04:32.912 --> 00:04:35.821
+So what is this thing doing for me?
+
+00:04:35.821 --> 00:04:38.371
+It&#x27;s just saying, well, if I have-- so think of two Gaussians.
+
+00:04:38.371 --> 00:04:40.871
+For example, I have one that&#x27;s here and one that&#x27;s here.
+
+00:04:43.541 --> 00:04:47.601
+So this is let&#x27;s say f theta, f theta prime.
+
+00:04:47.601 --> 00:04:48.681
+This guy is doing what?
+
+00:04:48.681 --> 00:04:53.841
+It&#x27;s computing the absolute value of the difference between f and f theta prime.
+
+00:04:53.841 --> 00:05:02.101
+You can check for yourself that graphically, this I can represent as an area not
+
+00:05:02.101 --> 00:05:06.231
+under the curve, but between the curves.
+
+00:05:06.231 --> 00:05:07.691
+So this is this guy.
+
+00:05:12.301 --> 00:05:15.971
+Now, this guy is really the integral of the absolute value.
+
+00:05:15.971 --> 00:05:21.151
+So this thing here, this area, this is 2 times the total variation.
+
+00:05:24.171 --> 00:05:25.911
+The scaling 1/2 really doesn&#x27;t matter.
+
+00:05:25.911 --> 00:05:30.586
+It&#x27;s just if I want to have an actual correspondence between the maximum and the
+
+00:05:30.586 --> 00:05:32.281
+other guy, I have to do this.
+
+00:05:35.561 --> 00:05:37.221
+So this is what it looks like.
+
+00:05:37.221 --> 00:05:38.730
+So we have this definition.
+
+00:05:38.750 --> 00:05:44.056
+And so we have a couple of properties that come into this.
+
+00:05:44.056 --> 00:05:45.596
+The first one is that it&#x27;s symmetric.
+
+00:05:45.596 --> 00:05:50.474
+TV of P theta and P theta prime is the same as the TV between P theta
+
+00:05:50.474 --> 00:05:51.746
+prime and P theta.
+
+00:05:51.746 --> 00:05:55.486
+Well, that&#x27;s pretty obvious from this definition.
+
+00:05:55.486 --> 00:05:57.866
+I just flip those two, I get the same number.
+
+00:05:57.866 --> 00:06:01.076
+It&#x27;s actually also true if I take the maximum.
+
+00:06:01.076 --> 00:06:04.126
+Those things are completely symmetric in theta and theta prime.
+
+00:06:04.126 --> 00:06:06.396
+You can just flip them.
+
+00:06:06.396 --> 00:06:07.606
+It&#x27;s non-negative.
+
+00:06:07.606 --> 00:06:11.416
+Is that clear to everyone that this thing is non-negative?
+
+00:06:11.416 --> 00:06:16.214
+I integrate an absolute value, so this thing is going to give
+
+00:06:16.214 --> 00:06:18.416
+me some non-negative number.
+
+00:06:18.416 --> 00:06:21.275
+And so if I integrate this non-negative number, it&#x27;s going to
+
+00:06:21.275 --> 00:06:22.446
+be a non-negative number.
+
+00:06:22.446 --> 00:06:28.456
+The fact also that it&#x27;s an area tells me that it&#x27;s going to be non-negative.
+
+00:06:28.456 --> 00:06:35.836
+The nice thing is that if TV is equal to zero, then the two distributions, the two
+
+00:06:35.836 --> 00:06:38.266
+probabilities are the same.
+
+00:06:38.266 --> 00:06:44.486
+That means that for every A, P theta of A is equal to P theta prime of A.
+
+00:06:44.486 --> 00:06:46.636
+Now, there&#x27;s two ways to see that.
+
+00:06:46.636 --> 00:06:51.249
+The first one is to say that if this integral is equal to 0, that means that for
+
+00:06:51.249 --> 00:06:54.016
+almost all X, f theta is equal to f theta prime.
+
+00:06:54.016 --> 00:06:59.202
+The only way I can integrate a non-negative and get 0 is that it&#x27;s
+
+00:06:59.202 --> 00:07:01.166
+0 pretty much everywhere.
+
+00:07:01.166 --> 00:07:04.648
+And so what it means is that the two densities have to be the same pretty much
+
+00:07:04.648 --> 00:07:07.326
+everywhere, which means that the distributions are the same.

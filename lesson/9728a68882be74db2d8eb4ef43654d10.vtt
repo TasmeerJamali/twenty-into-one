@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.106 --> 00:00:02.566
+And one of them technically is called packet sniffing.
+
+00:00:02.566 --> 00:00:06.918
+So, again, a packet is the a virtual envelope of sorts that you might use when
+
+00:00:06.918 --> 00:00:08.536
+sending data on the internet.
+
+00:00:08.536 --> 00:00:12.254
+And so, in fact, here is a pretty standard envelope in which, in the human world, I
+
+00:00:12.254 --> 00:00:15.792
+might put a letter, and then write something on the outside, and send it off to
+
+00:00:15.792 --> 00:00:17.226
+someone through the mail system.
+
+00:00:17.226 --> 00:00:22.037
+Well, you can think of packets in the context of computer systems as being analogous
+
+00:00:22.037 --> 00:00:26.790
+to this, whereby this is an envelope, whose purpose in life is to get data from one
+
+00:00:26.790 --> 00:00:29.826
+point, A, to another point, B-- so from Alice to Bob.
+
+00:00:29.826 --> 00:00:34.078
+And inside of this packet is the actual message that Alice is sending to Bob, and
+
+00:00:34.078 --> 00:00:36.126
+Bob is hopefully sending back to Alice.
+
+00:00:36.126 --> 00:00:38.436
+So it might not all fit in one packet.
+
+00:00:38.436 --> 00:00:41.286
+So indeed, the internet tends to use multiple packets like these.
+
+00:00:41.286 --> 00:00:44.340
+But that&#x27;s an appropriate metaphor to think about what it is
+
+00:00:44.340 --> 00:00:46.326
+we&#x27;re doing here, otherwise, digitally.
+
+00:00:46.326 --> 00:00:51.283
+So packet sniffing then is kind like-- --- trying to get a sense of what&#x27;s going on
+
+00:00:51.283 --> 00:00:52.836
+inside of these envelopes.
+
+00:00:52.836 --> 00:00:57.035
+And, indeed, if the contents of these envelopes are not encrypted, scrambled
+
+00:00:57.035 --> 00:01:01.456
+securely in some way, well then any machine in the middle can technically take a
+
+00:01:01.456 --> 00:01:06.098
+quick glance inside of these envelopes, so to speak, see what&#x27;s inside of them, even
+
+00:01:06.098 --> 00:01:09.856
+change what&#x27;s inside of them, as we&#x27;ve seen, and then pass it along.
+
+00:01:09.875 --> 00:01:12.890
+So how should we think about security in a network?
+
+00:01:12.890 --> 00:01:18.179
+So I guess we could try to start from first principles and try to figure out, what
+
+00:01:18.179 --> 00:01:19.470
+is our threat model?
+
+00:01:19.470 --> 00:01:25.330
+So what do we think the attacker is going to be able to do in our network?
+
+00:01:25.330 --> 00:01:31.458
+Well, relatively straightforwardly, there&#x27;s presumably being able to intercept
+
+00:01:31.458 --> 00:01:35.230
+packets, and probably being able to modify them.
+
+00:01:38.120 --> 00:01:42.748
+So if you send a packet over the network, it might be prudent to assume that some
+
+00:01:42.748 --> 00:01:47.490
+bad guy out there is going to see your packet and might be able to change it before
+
+00:01:47.490 --> 00:01:52.176
+it reaches the destination, might be able to drop it, and in fact might be able to
+
+00:01:52.176 --> 00:01:56.290
+inject packets of their own that you never sent with arbitrary contents.
+
+00:01:56.290 --> 00:02:01.118
+And probably-- so this you can sort of come up with fairly straightforwardly by just
+
+00:02:01.118 --> 00:02:05.543
+thinking, well, if you don&#x27;t trust the network, some bad guy is going to send
+
+00:02:05.543 --> 00:02:08.590
+arbitrary packets, see yours, modify them, et cetera.
+
+00:02:08.590 --> 00:02:13.019
+Somewhat more worryingly, as this paper talks about, the bad guy can also
+
+00:02:13.019 --> 00:02:14.840
+participate in your protocols.
+
+00:02:14.840 --> 00:02:16.300
+They have their own machine, right?
+
+00:02:16.300 --> 00:02:21.110
+So the attacker has their own computer that they have full control over.
+
+00:02:21.110 --> 00:02:26.551
+So even if all the computers that you trust are reasonably maintained, they all
+
+00:02:26.551 --> 00:02:31.166
+behave correctly, the bad guy has his own computer that he can make
+
+00:02:31.166 --> 00:02:32.820
+it do whatever he wants.
+
+00:02:32.820 --> 00:02:36.860
+And in fact, he can participate in a protocol or distribute a system.
+
+00:02:42.270 --> 00:02:46.070
+So if you have a routing protocol, which involves many people talking to each other,
+
+00:02:46.070 --> 00:02:49.600
+at some scale, it&#x27;s probably going to be impractical to keep the bad guys out.
+
+00:02:49.600 --> 00:02:52.913
+If you&#x27;re running a routing protocol with 10 participants, then maybe you can just
+
+00:02:52.913 --> 00:02:55.500
+call all them up and say, well, yeah, yeah, I know all you guys.
+
+00:02:55.500 --> 00:03:00.076
+But at the scale of the internet today, it&#x27;s unfeasible to have sort of direct
+
+00:03:00.076 --> 00:03:04.360
+knowledge of what everyone else or who everyone else in this protocol is.
+
+00:03:04.360 --> 00:03:06.993
+So probably some bad guy is going to be participating in
+
+00:03:06.993 --> 00:03:08.780
+your protocols or distributed systems.

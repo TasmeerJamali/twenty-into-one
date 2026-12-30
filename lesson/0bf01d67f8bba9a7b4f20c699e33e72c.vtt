@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.381 --> 00:00:05.071
+And this then gets us that a model known as tf-idf, which is a method for ranking
+
+00:00:05.071 --> 00:00:09.761
+what words are important in the document by multiplying these two ideas together.
+
+00:00:09.761 --> 00:00:15.761
+Multiply term frequency, or TF, by inverse document frequency, or IDF, where the
+
+00:00:15.761 --> 00:00:20.861
+idea here now is that how important a word is depends on two things.
+
+00:00:20.861 --> 00:00:24.668
+It depends on how often it shows up in the document using the heuristic that, if a
+
+00:00:24.668 --> 00:00:27.221
+word shows up more often, it&#x27;s probably more important.
+
+00:00:27.221 --> 00:00:31.503
+And we multiply that by inverse document frequency IDF, because if the word is
+
+00:00:31.503 --> 00:00:35.895
+rarer, but it shows up in the document, it&#x27;s probably more important than if the
+
+00:00:35.895 --> 00:00:40.506
+word shows up across most or all of the documents, because then it&#x27;s probably a less
+
+00:00:40.506 --> 00:00:45.063
+important factor in what the different topics across the different documents in the
+
+00:00:45.063 --> 00:00:45.417
+corpus happen to be.
+
+00:00:45.464 --> 00:00:48.819
+I also have another corpus, which is a corpus of all of the
+
+00:00:48.819 --> 00:00:51.094
+Federalist Papers from American history.
+
+00:00:51.094 --> 00:00:56.066
+If I go ahead and run tfidf on the Federalist Papers, we can begin to see what the
+
+00:00:56.066 --> 00:01:00.977
+important words in each of the various different Federalist Papers happen to be--
+
+00:01:00.977 --> 00:01:05.464
+that in Federalist Paper Number 61, seems like it&#x27;s a lot about elections.
+
+00:01:05.464 --> 00:01:08.744
+In Federalist Papers 66, but the Senate and impeachments.
+
+00:01:08.744 --> 00:01:13.381
+You can start to extract what the important terms and what the important words are
+
+00:01:13.381 --> 00:01:18.131
+just by looking at what things show up across-- and don&#x27;t show up across many of the
+
+00:01:18.131 --> 00:01:22.034
+documents, but show up frequently enough in certain of the documents.
+
+00:01:22.034 --> 00:01:26.897
+And so this can be a helpful tool for trying to figure out this kind of topic
+
+00:01:26.897 --> 00:01:31.625
+modeling, figuring out what it is that a particular document happens to be about.

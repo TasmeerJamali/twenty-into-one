@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.001 --> 00:00:04.171
+So when you run a query, you get back some results.
+
+00:00:04.171 --> 00:00:08.978
+And those results are often called a result set, some set of values that you&#x27;ve
+
+00:00:08.978 --> 00:00:10.681
+gotten back from your table.
+
+00:00:10.681 --> 00:00:15.592
+So let&#x27;s take a look at what sets are and how we could use them to refine our
+
+00:00:15.592 --> 00:00:19.865
+queries and to find relationships among different groups of people,
+
+00:00:19.865 --> 00:00:21.331
+places, or even things.
+
+00:00:21.331 --> 00:00:23.711
+So let me ask a question of you.
+
+00:00:23.711 --> 00:00:28.094
+Maybe in this world, we have authors and we have translators, at least in the
+
+00:00:28.094 --> 00:00:29.631
+publishing industry, right?
+
+00:00:29.631 --> 00:00:33.411
+If you&#x27;re in this set, you are an author.
+
+00:00:33.411 --> 00:00:37.440
+If you are in this set, then you are a translator.
+
+00:00:37.458 --> 00:00:39.797
+You&#x27;re either an author or a translator.
+
+00:00:39.797 --> 00:00:42.737
+You could be both, too, but you&#x27;re in either camp.
+
+00:00:42.737 --> 00:00:45.557
+You&#x27;re either an author or a translator.
+
+00:00:45.557 --> 00:00:49.157
+And for this, we could use a SQL keyword called UNION.
+
+00:00:49.157 --> 00:00:55.179
+I&#x27;ll take my set of authors and combine them with my set of translators and get
+
+00:00:55.179 --> 00:00:59.033
+back, in this case, the entirety of these two sets.
+
+00:00:59.042 --> 00:01:05.638
+And let&#x27;s first try to find all of those who are either translators or authors.
+
+00:01:05.638 --> 00:01:06.988
+Well, what can I do?
+
+00:01:06.988 --> 00:01:08.168
+I could try this.
+
+00:01:08.168 --> 00:01:14.634
+Let me try SELECT-- SELECT &quot;name&quot; FROM &quot;translators&quot;, like this, from my translators
+
+00:01:14.634 --> 00:01:16.558
+table-- semicolon, Enter.
+
+00:01:16.558 --> 00:01:19.468
+These are all of my translators.
+
+00:01:19.468 --> 00:01:21.928
+Now, I want to find authors.
+
+00:01:21.928 --> 00:01:29.788
+I could then say SELECT &quot;name&quot; FROM &quot;authors&quot;; hit Enter.
+
+00:01:29.788 --> 00:01:32.518
+Now I have all of my authors.
+
+00:01:32.518 --> 00:01:38.195
+If I wanted, though, to combine these results, these results sets, I
+
+00:01:38.195 --> 00:01:40.198
+could do so using UNION.
+
+00:01:40.198 --> 00:01:41.338
+So let&#x27;s try it.
+
+00:01:41.338 --> 00:01:50.038
+I&#x27;ll say SELECT &quot;name&quot; FROM &quot;translators&quot; and not finish my query yet.
+
+00:01:50.038 --> 00:01:52.348
+I&#x27;ll hit Enter, just for style&#x27;s sake.
+
+00:01:52.348 --> 00:01:57.395
+And I&#x27;ll say UNION-- UNION with some other result I&#x27;ll get back
+
+00:01:57.395 --> 00:01:59.398
+from some separate query.
+
+00:01:59.398 --> 00:02:00.328
+I&#x27;ll hit Enter.
+
+00:02:00.328 --> 00:02:06.369
+Now I&#x27;ll say SELECT &quot;name&quot; FROM-- let&#x27;s go for &quot;authors&quot; now,
+
+00:02:06.369 --> 00:02:09.538
+end quote, semicolon, hit Enter.
+
+00:02:09.538 --> 00:02:13.678
+And now I&#x27;ll see both authors and translators.
+
+00:02:13.678 --> 00:02:20.788
+And we should see here that every author and every translator is in here only once.
+
+00:02:20.788 --> 00:02:24.988
+We can assume that we have unique names for these authors and translators.
+
+00:02:24.988 --> 00:02:30.274
+And I could scroll through and figure out who is either an author or a translator--
+
+00:02:30.274 --> 00:02:32.625
+actually see them both in the same set.
+
+00:02:32.625 --> 00:02:37.435
+If I wanted, I could distinguish between &quot;authors&quot; and &quot;translators&quot; by adjusting my
+
+00:02:37.435 --> 00:02:38.835
+query just a little bit.
+
+00:02:38.835 --> 00:02:47.970
+I could say SELECT-- let&#x27;s go for SELECT &#x27;author&#x27;, the string, AS &quot;profession&quot; and
+
+00:02:47.970 --> 00:02:53.985
+also select &quot;name&quot; FROM the author&#x27;s table, semicolon.
+
+00:02:53.985 --> 00:02:59.900
+This would give me back not just one column of names, but also another column called
+
+00:02:59.900 --> 00:03:04.125
+profession that has just author inside of it I&#x27;ll hit Enter.
+
+00:03:04.125 --> 00:03:07.372
+And I&#x27;ll see I, indeed, have this column-- if I scroll all the
+
+00:03:07.372 --> 00:03:08.785
+way up-- called profession.
+
+00:03:08.785 --> 00:03:12.735
+And I have the value being author.
+
+00:03:12.735 --> 00:03:14.085
+Let&#x27;s combine these.
+
+00:03:14.085 --> 00:03:19.185
+Let&#x27;s UNION this set with the set of translators and give them their profession too.
+
+00:03:19.185 --> 00:03:26.909
+I&#x27;ll say SELECT &quot;authors&quot; AS &quot;profession&quot; and then, also, &quot;name&quot;
+
+00:03:26.909 --> 00:03:29.685
+FROM the authors table.
+
+00:03:29.685 --> 00:03:31.095
+And now I&#x27;ll hit Enter.
+
+00:03:31.095 --> 00:03:35.535
+And I&#x27;ll say UNION that set with the set of translators.
+
+00:03:35.535 --> 00:03:41.835
+I&#x27;ll say SELECT &#x27;translator&#x27;, the string, AS the column &quot;profession&quot;.
+
+00:03:41.835 --> 00:03:47.913
+Then I&#x27;ll say &quot;name&quot; FROM the &quot;translators&quot;-- &quot;name&quot; FROM the &quot;translators&quot; table,
+
+00:03:47.913 --> 00:03:50.655
+quote, unquote, semicolon, hit Enter.
+
+00:03:50.655 --> 00:03:55.335
+And now I could actually see who is a translator and who is an author.
+
+00:03:55.335 --> 00:03:57.315
+If I scroll through here, I&#x27;ll see translators.
+
+00:03:57.315 --> 00:03:59.745
+And now, I&#x27;ll also see authors.
+
+00:03:59.745 --> 00:04:05.935
+So I&#x27;ve combined these two sets into one that works for me here.
+
+00:04:05.935 --> 00:04:08.625
+So this is how to UNION, or combine, our sets.

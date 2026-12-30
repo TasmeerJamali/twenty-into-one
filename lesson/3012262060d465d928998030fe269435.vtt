@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.909
+Well, within the world of cryptography, there are different types of encryption.
+
+00:00:04.909 --> 00:00:08.959
+And the first we&#x27;ll look at is known as secret key cryptography.
+
+00:00:08.959 --> 00:00:15.979
+The presumption is that the security of your data relies on the secrecy of some key.
+
+00:00:15.979 --> 00:00:21.976
+So if A wants to send a message to B, then A and B must keep secret whatever key
+
+00:00:21.976 --> 00:00:26.099
+they are using to configure their choice of algorithms.
+
+00:00:26.099 --> 00:00:27.749
+So what do we mean by that?
+
+00:00:27.749 --> 00:00:32.369
+Well, secret key cryptography, specifically in the context of encryption and
+
+00:00:32.369 --> 00:00:37.414
+scrambling data, is also known as symmetric key encryption for the reason that both
+
+00:00:37.414 --> 00:00:40.939
+A and B in this story are going to use the exact same key.
+
+00:00:41.042 --> 00:00:45.422
+And so the first approach we&#x27;ll look at is what&#x27;s known as secret-key cryptography.
+
+00:00:45.422 --> 00:00:51.286
+In secret-key cryptography, I have not just the plaintext, but some key, some secret
+
+00:00:51.286 --> 00:00:56.942
+piece of information that can be used in order to encrypt or decrypt information.
+
+00:00:56.942 --> 00:01:02.359
+And so I&#x27;ll use both the key and the plaintext to generate what&#x27;s known as the
+
+00:01:02.359 --> 00:01:07.082
+ciphertext, the encrypted version of the message I&#x27;m trying to send.
+
+00:01:07.082 --> 00:01:11.770
+And then, instead of sending the plaintext across the internet to the other person,
+
+00:01:11.770 --> 00:01:16.346
+I might instead want to just send the ciphertext across the internet to the other
+
+00:01:16.346 --> 00:01:21.092
+person so that I&#x27;m not sending the plain version of the message across the internet.
+
+00:01:21.092 --> 00:01:22.952
+So the ciphertext goes across.
+
+00:01:22.952 --> 00:01:25.662
+And the other person will also need the key.
+
+00:01:25.662 --> 00:01:30.752
+Now, if the other person has both the ciphertext and the key, well, then using that
+
+00:01:30.752 --> 00:01:35.781
+information, the other person can use the key to decrypt the ciphertext and obtain
+
+00:01:35.781 --> 00:01:37.192
+the original plaintext.
+
+00:01:37.192 --> 00:01:42.232
+And this key is what we might call a symmetric key encryption and decryption key.
+
+00:01:42.232 --> 00:01:45.212
+You use the key in order to encrypt messages.
+
+00:01:45.212 --> 00:01:48.992
+And you use the same key in order to do the decryption process.
+
+00:01:48.992 --> 00:01:53.414
+And as long as both I and the person I&#x27;m communicating with both have access to that
+
+00:01:53.414 --> 00:01:57.152
+key, well, then we&#x27;ll be able to encrypt messages and decrypt messages.
+
+00:01:57.152 --> 00:02:01.983
+And someone who just has the ciphertext but not the key likely won&#x27;t be able to
+
+00:02:01.983 --> 00:02:04.162
+figure out what that original message was.

@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.105
+And the fourth and final operation that we do in SQL most commonly is to delete,
+
+00:00:04.105 --> 00:00:07.280
+which strikes or completely removes information from a table.
+
+00:00:07.280 --> 00:00:11.420
+The basic framework looks something like this-- DELETE from some table WHERE
+
+00:00:11.420 --> 00:00:14.470
+predicate, or, again, where some condition is satisfied.
+
+00:00:14.470 --> 00:00:17.821
+So, for example, you might want to DELETE from our users table WHERE
+
+00:00:17.821 --> 00:00:19.300
+the user name equals &#x27;newman.&#x27;
+
+00:00:19.300 --> 00:00:22.680
+Now, if we did that, and this was our table to start with, you can probably guess
+
+00:00:22.680 --> 00:00:23.640
+what&#x27;s going to happen.
+
+00:00:23.640 --> 00:00:28.756
+After that query executes, the row whose username is newman is no
+
+00:00:28.756 --> 00:00:29.830
+longer in our table.
+
+00:00:29.949 --> 00:00:34.499
+Notice how this one called imaginative landscape, the acquired date is null.
+
+00:00:34.549 --> 00:00:36.329
+We don&#x27;t know when we got it.
+
+00:00:36.669 --> 00:00:39.509
+Well, let&#x27;s say that we eventually sell it, it&#x27;s no longer part of our database.
+
+00:00:39.709 --> 00:00:44.289
+We could use a condition based on null to remove this particular artwork.
+
+00:00:44.549 --> 00:00:50.283
+So I&#x27;ll say this, let me try to delete from collections where title equals, not
+
+00:00:50.283 --> 00:00:55.509
+spring outing, but uh where the acquired date, sorry, the acquired date.
+
+00:00:56.099 --> 00:00:58.759
+Is null semicolon.
+
+00:00:59.219 --> 00:01:04.327
+I could also use is not null where acquired is not null, but that would delete all
+
+00:01:04.327 --> 00:01:07.939
+the pieces of artwork that actually have an acquired date.
+
+00:01:08.329 --> 00:01:11.739
+Here, I want to delete only those that do not have an acquired date.
+
+00:01:11.989 --> 00:01:14.959
+So I&#x27;ll say where acquired is null.
+
+00:01:15.579 --> 00:01:16.829
+Now I&#x27;ll hit enter.
+
+00:01:17.099 --> 00:01:22.099
+Nothing seems to happen, but I&#x27;ll say select star from collections, semicolon.
+
+00:01:22.569 --> 00:01:26.519
+And I&#x27;ll see that that piece of artwork is now gone.
+
+00:01:26.649 --> 00:01:29.839
+I only have those that have an acquired date.
+
+00:01:30.833 --> 00:01:35.846
+OK, so one final idea here that we&#x27;re getting at, we&#x27;re kind of touching at with
+
+00:01:35.846 --> 00:01:39.873
+this transactions table, is this idea of having a soft deletion.
+
+00:01:40.533 --> 00:01:46.286
+So when I dropped something from my collections table, it actually ended
+
+00:01:46.286 --> 00:01:48.523
+up in my transactions table.
+
+00:01:48.613 --> 00:01:51.833
+So it wasn&#x27;t fully deleted in the sense that I&#x27;m keeping a record
+
+00:01:51.833 --> 00:01:52.873
+of it somewhere else.
+
+00:01:54.093 --> 00:01:57.499
+There&#x27;s also one more way, among many others, to implement this
+
+00:01:57.499 --> 00:01:58.743
+idea of soft deletions.
+
+00:01:58.813 --> 00:02:02.699
+It is not quite fully deleting something from my database, but instead keeping it
+
+00:02:02.699 --> 00:02:05.193
+around with a log that we&#x27;ve removed it in some way.
+
+00:02:05.693 --> 00:02:07.393
+Let&#x27;s look at this table here.
+
+00:02:07.733 --> 00:02:14.772
+I have collections, but I also have this column called deleted, and by default, the
+
+00:02:14.772 --> 00:02:16.553
+value here will be 0.
+
+00:02:16.773 --> 00:02:22.359
+That is, by default, I&#x27;ll add some artwork to my collections table,
+
+00:02:22.359 --> 00:02:24.193
+and deleted will be 0.
+
+00:02:24.733 --> 00:02:27.593
+If I want to delete a piece of artwork though.
+
+00:02:27.953 --> 00:02:28.823
+What could I do?
+
+00:02:29.113 --> 00:02:33.554
+Instead of deleting it fully from my table or removing the row, I could
+
+00:02:33.554 --> 00:02:34.743
+mark it as deleted.
+
+00:02:34.833 --> 00:02:38.033
+I could change the deleted column from a 0 to a 1.
+
+00:02:38.473 --> 00:02:40.873
+Let&#x27;s say I want to delete farmers working at dawn.
+
+00:02:41.253 --> 00:02:46.195
+Instead of writing literally delete from collections where a title equals farmers
+
+00:02:46.195 --> 00:02:51.015
+working at dawn, I could say update the deleted column of collections where the
+
+00:02:51.015 --> 00:02:54.493
+title is Farmers Working at dawn and make it not 0 but 1.
+
+00:02:55.383 --> 00:02:58.003
+Now, I&#x27;ve marked this item as deleted.
+
+00:02:58.303 --> 00:03:03.604
+I could run a query that excludes deleted items, but this row is still
+
+00:03:03.604 --> 00:03:05.043
+around in my table.
+
+00:03:05.583 --> 00:03:10.790
+So let&#x27;s try implanting this idea of a soft deletion inside of our collections table
+
+00:03:10.790 --> 00:03:15.563
+so that we don&#x27;t lose records of things we&#x27;ve actually had in our collection.

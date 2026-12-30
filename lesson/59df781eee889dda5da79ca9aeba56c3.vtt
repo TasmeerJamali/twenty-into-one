@@ -1,0 +1,322 @@
+WEBVTT
+
+00:00:00.065 --> 00:00:04.598
+And that&#x27;s because, as we&#x27;ll see, Python is generally described as an interpreted
+
+00:00:04.598 --> 00:00:08.235
+language where a C is generally described as a compiled language.
+
+00:00:08.235 --> 00:00:09.565
+And that&#x27;s not a characteristic.
+
+00:00:09.565 --> 00:00:12.275
+That&#x27;s intrinsic to the language just by convention.
+
+00:00:12.275 --> 00:00:17.357
+Most everyone in the world, when writing C code, compiles it thereafter from source
+
+00:00:17.357 --> 00:00:20.846
+code to machine code, the 0&#x27;s and 1&#x27;s that your computer,
+
+00:00:20.846 --> 00:00:22.805
+your CPU ultimately understands.
+
+00:00:22.805 --> 00:00:27.064
+But Python and other languages like it are a little more user-friendly in that you
+
+00:00:27.064 --> 00:00:31.322
+don&#x27;t need to write your code, compile your code, run your code, change your code,
+
+00:00:31.322 --> 00:00:33.035
+compile your code, run your code.
+
+00:00:33.035 --> 00:00:37.197
+You can actually skip the compilation step and just use a program that
+
+00:00:37.197 --> 00:00:39.515
+coincidentally is called Python itself.
+
+00:00:39.515 --> 00:00:43.857
+But, whereas Clang, for instance, was a compiler that converted source code to
+
+00:00:43.857 --> 00:00:48.533
+machine code, Python, in this case, is an interpreter, which, for now, you can think
+
+00:00:48.533 --> 00:00:53.153
+of as just running your code top to bottom, left to right, and looking at each line
+
+00:00:53.153 --> 00:00:57.216
+of code and figuring out what to do with it without actually compiling it
+
+00:00:57.216 --> 00:00:58.385
+to 0&#x27;s and 1&#x27;s first.
+
+00:00:58.385 --> 00:01:00.845
+So it&#x27;s a little more user-friendly, half as many steps.
+
+00:01:00.958 --> 00:01:04.306
+So we begin with our very first Python program, just a program
+
+00:01:04.306 --> 00:01:05.715
+that says, &quot;hello, world.&quot;
+
+00:01:05.715 --> 00:01:07.725
+We&#x27;re going to be writing it in a text file.
+
+00:01:07.725 --> 00:01:11.055
+And the program just looks like a single line, just like this.
+
+00:01:11.055 --> 00:01:15.170
+And if you&#x27;ve used other programming languages before, like C, or Java, or other
+
+00:01:15.170 --> 00:01:18.205
+languages, this probably looks pretty familiar syntax-wise.
+
+00:01:18.205 --> 00:01:22.242
+But just to break it down, we have a function called Print built into the Python
+
+00:01:22.242 --> 00:01:23.655
+programming language for us.
+
+00:01:23.655 --> 00:01:28.351
+And like many other programming languages, functions in Python take their arguments
+
+00:01:28.351 --> 00:01:29.595
+inside of parentheses.
+
+00:01:29.595 --> 00:01:34.034
+So inside of these parentheses are the argument, or the input, to the Print
+
+00:01:34.034 --> 00:01:37.703
+function, which in this case is just the words, &quot;hello, world&quot;
+
+00:01:37.703 --> 00:01:39.655
+followed by an exclamation point.
+
+00:01:39.655 --> 00:01:42.675
+So here&#x27;s how we can actually take this program and run it.
+
+00:01:42.675 --> 00:01:48.768
+I&#x27;m going to go into my text editor and create a new file that I&#x27;ll call hello.py.
+
+00:01:48.768 --> 00:01:53.745
+dot-py or dot-py is the conventional extension for Python programs.
+
+00:01:53.745 --> 00:01:58.554
+So I create a file called hello.pi inside of which will just be the Python code that
+
+00:01:58.554 --> 00:01:59.985
+we just saw a moment ago.
+
+00:01:59.985 --> 00:02:01.615
+We&#x27;ll call the Print function.
+
+00:02:01.615 --> 00:02:06.335
+And as an argument, or the input, to the Print function, I&#x27;ll
+
+00:02:06.335 --> 00:02:09.275
+say, &quot;hello, world&quot; exclamation point.
+
+00:02:09.275 --> 00:02:14.175
+Now in order to run this program, we&#x27;re going to use a program in our terminal that
+
+00:02:14.175 --> 00:02:16.595
+also just so happens to be called Python.
+
+00:02:16.595 --> 00:02:20.897
+Python is what you might call an interpreted language, meaning we&#x27;re going to run a
+
+00:02:20.897 --> 00:02:25.095
+program called Python, which is an interpreter that is going to read our .py file
+
+00:02:25.095 --> 00:02:29.449
+line by line, executing each line and interpreting what it is that it means in a way
+
+00:02:29.449 --> 00:02:31.625
+that the computer can actually understand.
+
+00:02:31.625 --> 00:02:36.198
+So we&#x27;ll run Python followed by the name of the program that we&#x27;d like to interpret,
+
+00:02:36.198 --> 00:02:37.395
+in this case hello.py.
+
+00:02:37.395 --> 00:02:40.653
+And when we run this program, we see that the words &quot;hello, world&quot;
+
+00:02:40.653 --> 00:02:42.035
+are printed to the terminal.
+
+00:02:42.035 --> 00:02:42.885
+And that&#x27;s it.
+
+00:02:42.885 --> 00:02:44.135
+That&#x27;s the end of the program.
+
+00:02:44.417 --> 00:02:47.594
+So Python is a general purpose language.
+
+00:02:47.594 --> 00:02:55.433
+It&#x27;s used for all sorts of things, web development, small device development,
+
+00:02:55.433 --> 00:02:58.284
+desktop programs, et cetera.
+
+00:02:58.284 --> 00:03:08.542
+It&#x27;s an interpreted language, which means that if I have a program, blah, blah,
+
+00:03:08.542 --> 00:03:15.944
+blah, blah, then Python executes it for me straight away.
+
+00:03:15.944 --> 00:03:27.975
+Some languages, compiled languages, have to go through a compiler, and then you have
+
+00:03:27.975 --> 00:03:29.694
+to run them.
+
+00:03:29.694 --> 00:03:30.654
+All right.
+
+00:03:30.654 --> 00:03:32.574
+It&#x27;s an extra step.
+
+00:03:32.574 --> 00:03:36.756
+The nice thing about having an interpreted language is that as you may changes to
+
+00:03:36.756 --> 00:03:40.032
+the code, you can instantly see what&#x27;s going on with your program.
+
+00:03:40.042 --> 00:03:44.272
+It is easier to debug than most languages.
+
+00:03:44.272 --> 00:03:50.167
+And the reason it&#x27;s easier to debug than most languages, or than many,
+
+00:03:50.167 --> 00:03:52.862
+is it&#x27;s an interpreted language.
+
+00:03:52.862 --> 00:03:57.722
+So you&#x27;ll remember, I talked about a computer as an interpreter.
+
+00:03:57.722 --> 00:04:04.522
+Something that you feed in a bunch of instructions, called the source code.
+
+00:04:04.522 --> 00:04:06.682
+You do some checking.
+
+00:04:06.682 --> 00:04:11.552
+And then it executes the instructions, including the flow of control instructions.
+
+00:04:11.552 --> 00:04:14.392
+Produces some output.
+
+00:04:14.392 --> 00:04:21.602
+The nice thing that goes on there is if something untoward happens, the interpreter
+
+00:04:21.602 --> 00:04:27.162
+can describe in the language of the source code what went wrong.
+
+00:04:27.162 --> 00:04:30.602
+The source code is the code that you wrote.
+
+00:04:30.602 --> 00:04:38.025
+On the other hand, the way a compiler works is, you take the source code, you check
+
+00:04:38.025 --> 00:04:44.732
+it, but then you translate it into another language called the object code.
+
+00:04:44.732 --> 00:04:50.809
+This is a language closer to the language that the computer, the
+
+00:04:50.809 --> 00:04:53.942
+hardware, knows how to interpret.
+
+00:04:53.942 --> 00:04:59.199
+Then the hardware interpreter interprets the compiled code, the
+
+00:04:59.199 --> 00:05:01.952
+object code, and produces output.
+
+00:05:01.952 --> 00:05:08.536
+And the problem here is if something goes wrong, it wants to give you an error
+
+00:05:08.536 --> 00:05:14.782
+message in terms of the object code, which you&#x27;ve never seen in your life.
+
+00:05:14.782 --> 00:05:17.572
+And that can make it very obscure.
+
+00:05:17.583 --> 00:05:20.982
+So let me talk a little bit about these things.
+
+00:05:20.982 --> 00:05:26.932
+So interpreters, such as in Python, are versatile but slow.
+
+00:05:29.292 --> 00:05:32.657
+It&#x27;s one of these things where they said, we&#x27;re going to take some of our
+
+00:05:32.657 --> 00:05:36.252
+performance and use it to make a more flexible, easier-to-program environment.
+
+00:05:36.252 --> 00:05:37.572
+OK?
+
+00:05:37.572 --> 00:05:42.787
+The interpreter basically reads, interprets, and performs each program statement and
+
+00:05:42.787 --> 00:05:44.712
+then updates the machine state.
+
+00:05:44.712 --> 00:05:50.211
+So it&#x27;s not just-- it&#x27;s actually going through and, each time, reading your code,
+
+00:05:50.211 --> 00:05:53.742
+figuring out what it does, and then implementing it.
+
+00:05:53.742 --> 00:05:59.442
+So there&#x27;s like all this overhead compared to just doing its operations.
+
+00:05:59.442 --> 00:06:04.129
+So interpreters can easily support high-level programming features, and they can do
+
+00:06:04.129 --> 00:06:08.422
+things like dynamic code alteration and so forth at the cost of performance.
+
+00:06:08.422 --> 00:06:12.834
+So that, you know, typically the cycle for an interpreter is, you read the next
+
+00:06:12.834 --> 00:06:15.012
+statement, you interpret the statement.
+
+00:06:15.012 --> 00:06:19.526
+You then perform the statement, and then you update the state of the machine, and
+
+00:06:19.526 --> 00:06:21.532
+then you fetch the next instruction.
+
+00:06:21.532 --> 00:06:22.032
+OK?
+
+00:06:22.032 --> 00:06:26.162
+And you&#x27;re going through that each time, and that&#x27;s done in software.
+
+00:06:26.162 --> 00:06:26.802
+OK?
+
+00:06:26.802 --> 00:06:31.866
+When you have things compiled to machine code, it goes through a similar thing, but
+
+00:06:31.866 --> 00:06:35.832
+it&#x27;s highly optimized just for the things that machines are done.
+
+00:06:35.832 --> 00:06:36.732
+OK?
+
+00:06:36.732 --> 00:06:41.407
+And so when you compile, you&#x27;re able to take advantage of the hardware and
+
+00:06:41.407 --> 00:06:46.588
+interpreter of machine instructions, and that&#x27;s much, much lower overhead than the
+
+00:06:46.588 --> 00:06:49.242
+big software overhead you get with Python.

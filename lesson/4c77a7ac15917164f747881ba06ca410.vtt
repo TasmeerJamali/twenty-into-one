@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.960
+This is an example of what you might call a search problem.
+
+00:00:02.960 --> 00:00:07.940
+The 15 puzzle begins in an initially mixed up state and we need some way of finding
+
+00:00:07.940 --> 00:00:11.780
+moves to make in order to return the puzzle to its solved state.
+
+00:00:11.780 --> 00:00:14.450
+But there are similar problems that you can frame in other ways.
+
+00:00:14.450 --> 00:00:17.540
+Trying to find your way through a maze, for example, is another example
+
+00:00:17.540 --> 00:00:18.410
+of a search problem.
+
+00:00:18.410 --> 00:00:22.548
+You begin in one place, you have some goal of where you&#x27;re trying to get to, and you
+
+00:00:22.548 --> 00:00:26.439
+need to figure out the correct sequence of actions that will take you from that
+
+00:00:26.439 --> 00:00:27.720
+initial state to the goal.
+
+00:00:27.720 --> 00:00:31.512
+And while this is a little bit abstract, anytime we talk about maze solving in this
+
+00:00:31.512 --> 00:00:34.207
+class, you can translate it to something a little more real
+
+00:00:34.207 --> 00:00:36.080
+world, something like driving directions.
+
+00:00:36.080 --> 00:00:39.996
+If you ever wonder how Google Maps is able to figure out what is the best way for
+
+00:00:39.996 --> 00:00:43.960
+you to get from point A to point B and what turns to make, at what time, depending
+
+00:00:43.960 --> 00:00:45.120
+on traffic, for example.
+
+00:00:45.120 --> 00:00:47.510
+It&#x27;s often some sort of search algorithm.
+
+00:00:47.510 --> 00:00:52.283
+You have an AI that is trying to get from an initial position to some sort of goal
+
+00:00:52.283 --> 00:00:54.320
+by taking some sequence of actions.
+
+00:00:54.648 --> 00:00:57.848
+So let me tell you just for fun, as an example.
+
+00:01:01.388 --> 00:01:05.988
+This Pocket Cube, which is a two by two by two Rubik&#x27;s Cube.
+
+00:01:05.988 --> 00:01:10.302
+What we have in mind is called the configuration graph
+
+00:01:10.302 --> 00:01:12.938
+or sometimes configuration space.
+
+00:01:12.938 --> 00:01:15.158
+But it&#x27;s a graph, so we&#x27;ll call it a graph.
+
+00:01:18.498 --> 00:01:25.928
+This graph has a vertex for each possible state of the cube.
+
+00:01:34.798 --> 00:01:36.988
+So this is a state.
+
+00:01:37.542 --> 00:01:40.991
+And if we think about this problem a little bit more abstractly, and abstracting
+
+00:01:40.991 --> 00:01:44.989
+away from this specific problem, and thinking more generally about problems like it,
+
+00:01:44.989 --> 00:01:48.702
+you can often formulate these problems by thinking about them as a state-space
+
+00:01:48.702 --> 00:01:50.273
+landscape, as we&#x27;ll soon call it.
+
+00:01:50.273 --> 00:01:54.513
+Here in this diagram of a state-space landscape, each of these vertical bars
+
+00:01:54.513 --> 00:01:57.693
+represents a particular state that our world could be in.
+
+00:01:57.693 --> 00:02:01.167
+So for example, each of these vertical bars represents a
+
+00:02:01.167 --> 00:02:03.773
+particular configuration of two hospitals.
+
+00:02:03.773 --> 00:02:08.674
+And the height of this vertical bar is generally going to represent some function of
+
+00:02:08.674 --> 00:02:10.833
+that state, some value of that state.
+
+00:02:10.833 --> 00:02:15.393
+So maybe, in this case, the height of the vertical bar represents what is the cost
+
+00:02:15.393 --> 00:02:20.009
+of this particular configuration of hospitals in terms of, what is the sum total of
+
+00:02:20.009 --> 00:02:23.903
+all of the distances from all of the houses to their nearest hospital?
+
+00:02:23.903 --> 00:02:28.021
+And generally speaking, when we have a state-space landscape, we want to
+
+00:02:28.021 --> 00:02:29.223
+do one of two things.
+
+00:02:29.223 --> 00:02:33.898
+We might be trying to maximize the value of this function, trying to find a global
+
+00:02:33.898 --> 00:02:38.574
+maximum, so to speak, of this state-space landscape, a single state whose value is
+
+00:02:38.574 --> 00:02:42.623
+higher than all of the other states that we could possibly choose from.
+
+00:02:42.623 --> 00:02:46.929
+And generally, in this case, when we&#x27;re trying to find a global maximum, we&#x27;ll call
+
+00:02:46.929 --> 00:02:51.029
+the function that we&#x27;re trying to optimize them some &quot;objective function,&quot; some
+
+00:02:51.029 --> 00:02:55.283
+function that measures for any given state how good is that state such that we can
+
+00:02:55.283 --> 00:02:59.486
+take any state, pass it into the objective function, and get a value for how good
+
+00:02:59.486 --> 00:03:00.213
+that state is.
+
+00:03:00.213 --> 00:03:04.426
+And ultimately, what our goal is is to find one of these states that has the
+
+00:03:04.426 --> 00:03:07.253
+highest-possible value for that objective function.
+
+00:03:07.253 --> 00:03:11.442
+An equivalent but reverse problem is the problem of finding a global minimum, some
+
+00:03:11.442 --> 00:03:15.733
+state that has a value after you passed it into this function that is lower than all
+
+00:03:15.733 --> 00:03:18.543
+of the other possible values that we might choose from.
+
+00:03:18.543 --> 00:03:22.070
+And generally speaking, when we&#x27;re trying to find a global minimum, we call the
+
+00:03:22.070 --> 00:03:24.303
+function that we&#x27;re calculating a &quot;cost function.&quot;
+
+00:03:24.303 --> 00:03:28.635
+Generally, each state has some sort of cost, whether that cost is a monetary cost,
+
+00:03:28.635 --> 00:03:32.914
+or a time cost, or, in the case of the houses and hospitals we&#x27;ve been looking at
+
+00:03:32.914 --> 00:03:36.559
+just now, a distance cost in terms of how far away each of the houses
+
+00:03:36.559 --> 00:03:37.532
+is from a hospital.

@@ -1,0 +1,223 @@
+WEBVTT
+
+00:00:00.044 --> 00:00:04.148
+And finally, one other data structure that&#x27;s quite powerful and that&#x27;s going to come
+
+00:00:04.148 --> 00:00:06.884
+up a number of times during this course is a dictionary.
+
+00:00:06.884 --> 00:00:11.297
+In Python, shortened to just a dict, which is the collection of what we&#x27;re going to
+
+00:00:11.297 --> 00:00:12.414
+call key-value pairs.
+
+00:00:12.414 --> 00:00:16.124
+And the way I like to think of this as with an actual physical dictionary that you
+
+00:00:16.124 --> 00:00:18.974
+might find in the library that maps words to their definitions.
+
+00:00:18.974 --> 00:00:23.905
+In a physical dictionary, you open up the dictionary and you look up a word and you
+
+00:00:23.905 --> 00:00:25.034
+get the definition.
+
+00:00:25.034 --> 00:00:27.144
+And a dict in Python is going to be very similar.
+
+00:00:27.144 --> 00:00:31.884
+It&#x27;s going to be a data structure where I can look something up by one keyword or
+
+00:00:31.884 --> 00:00:34.634
+one value and get some other value as a result.
+
+00:00:34.634 --> 00:00:37.694
+We call the thing that I&#x27;m looking up the key.
+
+00:00:37.694 --> 00:00:41.204
+And we call what I get when I do the looking up the value.
+
+00:00:41.204 --> 00:00:43.214
+So we keep pairs of keys and values.
+
+00:00:43.214 --> 00:00:47.598
+In the case of an actual dictionary in the real world, the key is the word that we
+
+00:00:47.598 --> 00:00:50.164
+want to look up and the value is its definition.
+
+00:00:50.164 --> 00:00:54.886
+But we can use this more generally in Python anytime we want to map something to
+
+00:00:54.886 --> 00:00:59.076
+some other value such that we can very easily look up that value inside
+
+00:00:59.076 --> 00:01:00.320
+of this data structure.
+
+00:01:00.333 --> 00:01:04.612
+If I want to be able to look something up, I can use a Python dictionary just as a
+
+00:01:04.612 --> 00:01:07.663
+data structure to be able to store these sorts of values.
+
+00:01:07.663 --> 00:01:11.533
+So I&#x27;ll create a new file called dictionaries.py.
+
+00:01:11.533 --> 00:01:16.364
+And maybe I want to create a dictionary that is going to keep track of, say, what
+
+00:01:16.364 --> 00:01:19.643
+house each of the students at Hogwarts happen to be in.
+
+00:01:19.643 --> 00:01:22.363
+So I might have a dictionary called Houses.
+
+00:01:22.363 --> 00:01:27.907
+And the way we specify a dictionary is by specifying a key colon of value when we&#x27;re
+
+00:01:27.907 --> 00:01:30.613
+defining a dictionary for the first time.
+
+00:01:30.613 --> 00:01:40.603
+So I might say Harry colon Gryffindor and then Draco colon Slytherin, for example.
+
+00:01:40.603 --> 00:01:44.013
+And so what this line of code is doing is it is creating a new dictionary.
+
+00:01:44.013 --> 00:01:45.723
+This dictionary is called Houses.
+
+00:01:45.723 --> 00:01:49.983
+And inside this dictionary, I have two keys, two things that I can look up.
+
+00:01:49.983 --> 00:01:52.803
+I can look up Harry or I can look up Draco.
+
+00:01:52.803 --> 00:01:57.903
+And when I look up those keys, I get the value that follows their colon.
+
+00:01:57.903 --> 00:02:02.328
+So after Harry, if I look up Harry, I get Gryffindor If I look up Draco, I get
+
+00:02:02.328 --> 00:02:03.633
+Slytherin, for example.
+
+00:02:04.261 --> 00:02:08.101
+We can add things to this dictionary as well using the same syntax.
+
+00:02:08.101 --> 00:02:13.153
+In the same way that I use square brackets to access the value inside of a
+
+00:02:13.153 --> 00:02:18.683
+dictionary, if I want to change the value in a dictionary or add something new to
+
+00:02:18.683 --> 00:02:22.847
+it, I could say houses and Hermione, and say that Hermione is
+
+00:02:22.847 --> 00:02:25.031
+also in Gryffindor, for example.
+
+00:02:25.031 --> 00:02:30.817
+And so this line of code here says take the Houses dictionary and look up Hermione
+
+00:02:30.817 --> 00:02:32.581
+in the Houses dictionary.
+
+00:02:32.581 --> 00:02:36.831
+And when you do, that should be set equal to this value here, Gryffindor.
+
+00:02:36.831 --> 00:02:41.506
+So we took that value and we are going to assign it to Hermione inside of the
+
+00:02:41.506 --> 00:02:46.424
+dictionary, such that now if we wanted to, we could print out Hermione&#x27;s house as
+
+00:02:46.424 --> 00:02:50.491
+well, run the program, and see that Hermione is also in Gryffindor.
+
+00:02:50.792 --> 00:02:55.896
+Here are the key things to keep in mind about dictionaries.
+
+00:02:55.896 --> 00:03:00.146
+The values can be anything, any type, mutable, immutable.
+
+00:03:00.146 --> 00:03:01.186
+They could be duplicates.
+
+00:03:01.186 --> 00:03:04.655
+That&#x27;d actually makes sense, I could have the same value associated, for example,
+
+00:03:04.655 --> 00:03:07.696
+the same grade associated with different people, that&#x27;s perfectly fine.
+
+00:03:07.696 --> 00:03:10.578
+The values could be lists, they could be other data structures, they
+
+00:03:10.578 --> 00:03:11.976
+could even be other dictionaries.
+
+00:03:11.976 --> 00:03:14.826
+They can be anything, which is great.
+
+00:03:14.826 --> 00:03:19.746
+The keys, the first part of it are a little more structure.
+
+00:03:19.746 --> 00:03:21.906
+They need to be unique.
+
+00:03:21.906 --> 00:03:23.046
+Well duh, that make sense.
+
+00:03:23.046 --> 00:03:26.380
+If I have that same key in two places in the dictionary, when I go to look it up,
+
+00:03:26.380 --> 00:03:28.026
+how am I going to know which one I want?
+
+00:03:28.026 --> 00:03:31.933
+So it needs to be unique, and they also need to be immutable,
+
+00:03:31.933 --> 00:03:33.406
+which also makes sense.
+
+00:03:33.406 --> 00:03:37.131
+If I&#x27;m storing something in a key in the dictionary, and I can go and change the
+
+00:03:37.131 --> 00:03:40.296
+value of the key, how am I going to remember what I was looking for?
+
+00:03:40.296 --> 00:03:45.946
+So they can only be things like ints, floats, strings, tuples, Booleans.
+
+00:03:45.946 --> 00:03:49.647
+I don&#x27;t recommend using floats because you need to make sure it&#x27;s exactly the same
+
+00:03:49.647 --> 00:03:53.347
+float and that&#x27;s sometimes a little bit challenging, but nonetheless, you can have
+
+00:03:53.347 --> 00:03:54.746
+any immutable type as your key.
+
+00:03:54.746 --> 00:03:57.826
+And notice that there&#x27;s no order to the keys or the values.
+
+00:03:57.826 --> 00:04:02.646
+They are simply stored arbitrarily by the Python as it puts them in.
+
+00:04:02.646 --> 00:04:07.401
+So if I compare these two, lists or ordered sequences indexed by integers, I look
+
+00:04:07.401 --> 00:04:12.156
+them up by integer index, and the indices have to have an order as a consequence.
+
+00:04:12.156 --> 00:04:16.986
+Dictionaries are this nice generalization, arbitrarily match keys to values.
+
+00:04:16.986 --> 00:04:21.606
+I simply look up one item by looking up things under the appropriate key.
+
+00:04:21.606 --> 00:04:24.208
+All I require is that the keys have to be immutable.

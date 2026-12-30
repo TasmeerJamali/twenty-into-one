@@ -1,0 +1,220 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.252
+And my first question is, what are they good for?
+
+00:00:05.252 --> 00:00:11.902
+Why does course after course introduce eigenvectors?
+
+00:00:11.902 --> 00:00:18.502
+And to me the key property is seen by looking at A squared.
+
+00:00:18.502 --> 00:00:19.972
+So let me look at A squared.
+
+00:00:23.492 --> 00:00:26.752
+So it&#x27;s another n by n matrix.
+
+00:00:26.752 --> 00:00:30.202
+And we would ask, suppose we know these guys?
+
+00:00:30.202 --> 00:00:33.952
+Suppose we&#x27;ve found those somehow.
+
+00:00:33.952 --> 00:00:36.472
+What about A squared?
+
+00:00:36.472 --> 00:00:41.082
+Is x an eigenvector of A squared also?
+
+00:00:41.082 --> 00:00:47.452
+Well, the way to find out is to multiply A squared by x, and see what happens.
+
+00:00:47.452 --> 00:00:49.702
+Do you see what&#x27;s going to happen here?
+
+00:00:49.702 --> 00:01:04.212
+This is A times Ax, which is A times-- Ax is lambda x-- and now what do I do now?
+
+00:01:04.212 --> 00:01:07.212
+Because I&#x27;m shooting for the answer yes.
+
+00:01:07.212 --> 00:01:10.362
+X is an eigenvector of A squared also.
+
+00:01:10.362 --> 00:01:11.312
+So what do I do?
+
+00:01:11.312 --> 00:01:15.072
+That number-- that lambda is just a number.
+
+00:01:15.072 --> 00:01:16.992
+I can put it anywhere I like.
+
+00:01:16.992 --> 00:01:19.272
+So I can put it out front.
+
+00:01:19.272 --> 00:01:22.232
+And then I have Ax, which is?
+
+00:01:22.232 --> 00:01:23.452
+Lambda x.
+
+00:01:23.452 --> 00:01:24.062
+Lambda x.
+
+00:01:24.062 --> 00:01:24.562
+Thanks.
+
+00:01:24.562 --> 00:01:25.862
+So I have another lambda x.
+
+00:01:25.862 --> 00:01:27.262
+So there&#x27;s lambda squared x.
+
+00:01:27.262 --> 00:01:35.843
+So I learned the crucial thing here-- that x is also an eigenvector of A squared,
+
+00:01:35.843 --> 00:01:38.833
+and the eigenvalue is lambda squared.
+
+00:01:38.833 --> 00:01:44.403
+Now, what&#x27;s the first step in finding powers of a matrix?
+
+00:01:44.403 --> 00:01:49.323
+Well, we need to find the eigenvalues and eigenvectors of this matrix.
+
+00:01:49.323 --> 00:01:51.453
+So how do we do that?
+
+00:01:51.453 --> 00:02:07.685
+We compute the determinant of C minus lambda I, which is just the determinant of
+
+00:02:07.685 --> 00:02:21.482
+this matrix: 2b minus a minus lambda, 2b minus 2a; a minus b, and 2a
+
+00:02:21.482 --> 00:02:25.743
+minus b minus lambda.
+
+00:02:25.743 --> 00:02:27.203
+OK.
+
+00:02:27.203 --> 00:02:33.363
+If you compute this, well, we have a lambda squared term.
+
+00:02:33.363 --> 00:02:35.183
+OK.
+
+00:02:35.183 --> 00:02:43.661
+Our lambda term, if you look at it, you&#x27;ll see we get 2b minus a plus 2a minus b,
+
+00:02:43.661 --> 00:02:46.382
+which is just a plus b.
+
+00:02:46.382 --> 00:02:49.103
+And we have a negative sign.
+
+00:02:49.103 --> 00:02:53.503
+And it&#x27;s negative a plus b times lambda.
+
+00:02:53.503 --> 00:02:57.353
+And our last term is a little tougher to compute.
+
+00:02:57.353 --> 00:02:59.463
+So I&#x27;ll let you do it yourself.
+
+00:02:59.463 --> 00:03:03.813
+But you&#x27;re just going to get plus a*b.
+
+00:03:03.813 --> 00:03:11.237
+And this will factor as lambda minus a times lambda minus b.
+
+00:03:11.237 --> 00:03:13.711
+So our eigenvalues are
+
+00:03:13.711 --> 00:03:15.923
+just a and b.
+
+00:03:15.923 --> 00:03:19.793
+Now we need to find our eigenvectors.
+
+00:03:20.000 --> 00:03:22.274
+Now we have our eigenvalues and our eigenvectors.
+
+00:03:22.274 --> 00:03:29.474
+So now we can write C in a nice easy way that allows us to take powers of it.
+
+00:03:29.474 --> 00:03:30.964
+So what&#x27;s that way?
+
+00:03:30.964 --> 00:03:40.724
+So that&#x27;s C equals S lambda S inverse.
+
+00:03:40.724 --> 00:03:44.574
+So this is just, what is S?
+
+00:03:44.574 --> 00:03:49.414
+Remember, S is our matrix of eigenvectors.
+
+00:03:49.414 --> 00:03:56.364
+So S is the matrix 1, 2; 1, 1.
+
+00:03:56.364 --> 00:03:57.344
+Good.
+
+00:03:57.344 --> 00:03:58.914
+Now what is lambda?
+
+00:03:58.914 --> 00:04:00.614
+Lambda is the matrix of eigenvalues.
+
+00:04:00.614 --> 00:04:01.114
+Right?
+
+00:04:01.114 --> 00:04:04.266
+So it&#x27;s just a and b.
+
+00:04:04.266 --> 00:04:08.994
+Those are the diagonal entries of my lambda matrix.
+
+00:04:08.994 --> 00:04:12.774
+And then, we just find S inverse.
+
+00:04:12.774 --> 00:04:21.390
+So we just take negative signs here and recall that we have to
+
+00:04:21.390 --> 00:04:25.004
+divide by the determinant.
+
+00:04:25.004 --> 00:04:30.504
+And the determinant of this matrix is just -1.
+
+00:04:30.504 --> 00:04:32.744
+So we just change the signs there.
+
+00:04:32.744 --> 00:04:33.344
+Good.
+
+00:04:33.344 --> 00:04:37.974
+So this is our nice decomposition of C.
+
+00:04:37.974 --> 00:04:40.404
+Now how do we take powers of C?
+
+00:04:40.404 --> 00:04:45.484
+Well, C to the k is just S lambda to the k S inverse.
+
+00:04:48.024 --> 00:04:58.704
+; a to the k, b to the k; .
+
+00:04:58.704 --> 00:04:59.684
+Good.
+
+00:04:59.684 --> 00:05:08.774
+And multiplying these matrices together, just do a little arithmetic here.
+
+00:05:14.324 --> 00:05:18.475
+Got a bunch of powers of a and b.
+
+00:05:18.475 --> 00:05:20.980
+Because we take powers of the eigenvalues.

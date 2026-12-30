@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.973
+So one type of problem is known as information retrieval, or IR, which is the task
+
+00:00:04.973 --> 00:00:08.322
+of finding relevant documents in response to a query.
+
+00:00:08.322 --> 00:00:12.311
+So this is something like you type in a query into a search engine, like Google, or
+
+00:00:12.311 --> 00:00:16.252
+you&#x27;re typing in something into some system that&#x27;s going to look for-- inside of a
+
+00:00:16.252 --> 00:00:19.952
+library catalog, for example-- that&#x27;s going to look for responses to a query.
+
+00:00:19.952 --> 00:00:24.700
+I want to look for documents that are about the US constitution or something, and I
+
+00:00:24.700 --> 00:00:29.162
+would like to get a whole bunch of documents that match that query back to me.
+
+00:00:29.162 --> 00:00:33.629
+But you might imagine that what I really want to be able to do is, in order to solve
+
+00:00:33.629 --> 00:00:38.042
+this task effectively, I need to be able to take documents and figure out, what are
+
+00:00:38.042 --> 00:00:39.212
+those documents about?
+
+00:00:39.212 --> 00:00:43.905
+I want to be able to say what is it that these particular documents are about-- what
+
+00:00:43.905 --> 00:00:48.431
+of the topics of those documents-- so that I can then more effectively be able to
+
+00:00:48.431 --> 00:00:51.392
+retrieve information from those particular documents.
+
+00:00:51.392 --> 00:00:56.125
+And this refers to a set of tasks generally known as topic modeling, where I&#x27;d like
+
+00:00:56.125 --> 00:00:59.262
+to discover what the topics are for a set of documents.
+
+00:00:59.833 --> 00:01:05.743
+So topic modeling on all of the words, as a bag of words-- so no sequence
+
+00:01:05.743 --> 00:01:09.143
+information, just the collection of words.
+
+00:01:09.143 --> 00:01:17.563
+And so we calculated 75 topics from using LDA on all these notes.
+
+00:01:17.563 --> 00:01:24.896
+So just to remind you, the LDA process is a model that says every document consists
+
+00:01:24.896 --> 00:01:29.224
+of a certain mixture of topics, and each of those
+
+00:01:29.224 --> 00:01:33.553
+topics probabilistically generates certain words.
+
+00:01:33.553 --> 00:01:38.489
+And so you can build a model like this, and then solve
+
+00:01:38.489 --> 00:01:41.413
+it using complicated techniques.
+
+00:01:41.413 --> 00:01:47.383
+And you&#x27;d wind up with topics, in this study, as follows.
+
+00:01:47.383 --> 00:01:47.923
+I don&#x27;t know.
+
+00:01:47.923 --> 00:01:49.243
+Can you read these?
+
+00:01:49.243 --> 00:01:52.333
+They may be too small.
+
+00:01:52.333 --> 00:01:56.713
+So these are unsupervised topics.
+
+00:01:56.713 --> 00:02:03.187
+And if you look at the first one, it says patient, alcohol, withdrawal, depression,
+
+00:02:03.187 --> 00:02:09.661
+drinking, and Ativan, ETOH, drinks, medications, clinic inpatient, diagnosis, days,
+
+00:02:09.661 --> 00:02:13.483
+hospital, substance, use treatment program, name.
+
+00:02:13.483 --> 00:02:19.273
+That&#x27;s a de-identified use/abuse problem number.
+
+00:02:19.273 --> 00:02:22.153
+And we had our experts look at these topics.
+
+00:02:22.153 --> 00:02:26.340
+And they said, oh, well, that topic is related to alcohol
+
+00:02:26.340 --> 00:02:28.543
+abuse, which seems reasonable.
+
+00:02:28.543 --> 00:02:34.944
+And then you see, on the bottom, psychosis, thought features, paranoid psychosis,
+
+00:02:34.944 --> 00:02:38.263
+paranoia symptoms, psychiatric, et cetera.
+
+00:02:38.263 --> 00:02:41.093
+And they said, OK, that&#x27;s a psychosis topic.
+
+00:02:41.093 --> 00:02:44.923
+So in retrospect, you can assign meaning to these topics.
+
+00:02:44.923 --> 00:02:50.173
+But in fact, they&#x27;re generated without any a priori notion of what they ought to be.
+
+00:02:50.173 --> 00:02:56.554
+They&#x27;re just a statistical summarization of the common co-occurrences
+
+00:02:56.554 --> 00:02:58.750
+of words in these documents.

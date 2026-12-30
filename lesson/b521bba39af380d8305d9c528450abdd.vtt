@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.031
+So an eigenvector-- if I multiply A by x, I get some vector.
+
+00:00:08.031 --> 00:00:16.872
+And sometimes, if x is especially chosen well, Ax comes out in the
+
+00:00:16.872 --> 00:00:19.551
+same direction as x.
+
+00:00:19.551 --> 00:00:25.391
+Ax comes out some number times x.
+
+00:00:25.391 --> 00:00:35.289
+So there are-- normally, there would be, for an n by n matrix-- so let&#x27;s say A is n
+
+00:00:35.289 --> 00:00:36.601
+by n today.
+
+00:00:36.601 --> 00:00:45.108
+Normally, if we live right, there will be n different independent vectors-- x
+
+00:00:45.108 --> 00:00:49.580
+eigenvectors-- that have this special property.
+
+00:00:50.389 --> 00:00:54.449
+So eigenvectors are not unique.
+
+00:00:54.449 --> 00:01:06.889
+So if x eigenvector of A, then any scaled version of x is also an eigenvector.
+
+00:01:06.889 --> 00:01:15.526
+Remember, an eigenvector is a vector that when you multiply it by a matrix just gets
+
+00:01:15.526 --> 00:01:18.199
+stretched and not rotated.
+
+00:01:18.199 --> 00:01:22.527
+What that means is that any vector in that direction will also be
+
+00:01:22.527 --> 00:01:24.259
+stretched and not rotated.
+
+00:01:24.259 --> 00:01:27.109
+So eigenvectors are not unique.
+
+00:01:27.109 --> 00:01:33.229
+Any scaled version of an eigenvector is also an eigenvector.
+
+00:01:33.229 --> 00:01:40.418
+When we write down eigenvectors of a matrix, we usually write down unit vectors to
+
+00:01:40.418 --> 00:01:42.259
+avoid this ambiguity.
+
+00:01:46.649 --> 00:01:49.708
+So we usually write eigenvectors as unit vectors.
+
+00:01:49.708 --> 00:01:54.960
+And my first question is, what are they good for?
+
+00:01:54.960 --> 00:02:01.610
+Why does course after course introduce eigenvectors?
+
+00:02:01.610 --> 00:02:08.210
+And to me the key property is seen by looking at A squared.
+
+00:02:08.210 --> 00:02:09.680
+So let me look at A squared.
+
+00:02:13.200 --> 00:02:16.460
+So it&#x27;s another n by n matrix.
+
+00:02:16.460 --> 00:02:19.910
+And we would ask, suppose we know these guys?
+
+00:02:19.910 --> 00:02:23.660
+Suppose we&#x27;ve found those somehow.
+
+00:02:23.660 --> 00:02:26.180
+What about A squared?
+
+00:02:26.180 --> 00:02:30.790
+Is x an eigenvector of A squared also?
+
+00:02:30.790 --> 00:02:37.160
+Well, the way to find out is to multiply A squared by x, and see what happens.
+
+00:02:37.160 --> 00:02:39.410
+Do you see what&#x27;s going to happen here?
+
+00:02:39.410 --> 00:02:53.920
+This is A times Ax, which is A times-- Ax is lambda x-- and now what do I do now?
+
+00:02:53.920 --> 00:02:56.920
+Because I&#x27;m shooting for the answer yes.
+
+00:02:56.920 --> 00:03:00.070
+X is an eigenvector of A squared also.
+
+00:03:00.070 --> 00:03:01.020
+So what do I do?
+
+00:03:01.020 --> 00:03:04.780
+That number-- that lambda is just a number.
+
+00:03:04.780 --> 00:03:06.700
+I can put it anywhere I like.
+
+00:03:06.700 --> 00:03:08.980
+So I can put it out front.
+
+00:03:08.980 --> 00:03:11.940
+And then I have Ax, which is?
+
+00:03:11.940 --> 00:03:13.160
+Lambda x.
+
+00:03:13.160 --> 00:03:13.770
+Lambda x.
+
+00:03:13.770 --> 00:03:14.270
+Thanks.
+
+00:03:14.270 --> 00:03:15.570
+So I have another lambda x.
+
+00:03:15.570 --> 00:03:16.970
+So there&#x27;s lambda squared x.
+
+00:03:16.970 --> 00:03:25.551
+So I learned the crucial thing here-- that x is also an eigenvector of A squared,
+
+00:03:25.551 --> 00:03:28.542
+and the eigenvalue is lambda squared.
+
+00:03:28.902 --> 00:03:33.852
+Instead of A0, I take A1 minus a shift.
+
+00:03:33.852 --> 00:03:37.782
+So a shift is some multiple of the identity.
+
+00:03:37.782 --> 00:03:41.640
+If I just move a matrix by a multiple of the identity, what
+
+00:03:41.640 --> 00:03:43.472
+happens to its eigenvectors?
+
+00:03:43.472 --> 00:03:46.142
+What happens to its eigenvalues?
+
+00:03:46.142 --> 00:03:51.032
+Something pretty simple, right, because I&#x27;m just shifting by sI.
+
+00:03:51.032 --> 00:03:52.702
+What happens to its eigenvectors?
+
+00:03:52.702 --> 00:03:53.912
+They stay the same.
+
+00:03:53.912 --> 00:03:56.242
+They&#x27;re the same.
+
+00:03:56.242 --> 00:03:58.032
+And what happens to the eigenvalues?
+
+00:03:58.032 --> 00:03:59.152
+They change by s.
+
+00:03:59.152 --> 00:04:01.054
+They change by s.
+
+00:04:01.054 --> 00:04:07.711
+If A0 V equaled lambda v, then when I multiply this by V, there
+
+00:04:07.711 --> 00:04:16.481
+will be an extra-- it&#x27;ll be lambda minus s because the identity times the V is just
+
+00:04:16.481 --> 00:04:16.964
+V.
+
+00:04:16.964 --> 00:04:21.303
+So it just shifts all the eigenvalues by s.
+
+00:04:21.303 --> 00:04:24.195
+And you try to shift-- you
+
+00:04:24.195 --> 00:04:25.250
+look for a shift.

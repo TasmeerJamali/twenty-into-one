@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.358
+So in React Web the way we did that was just by adding a class name and then styling
+
+00:00:05.358 --> 00:00:09.723
+in CSS, but in React Native we don&#x27;t have this concept of CSS.
+
+00:00:09.723 --> 00:00:14.567
+So the way that React Native handles that is by actually using JavaScript objects
+
+00:00:14.567 --> 00:00:18.873
+for styling and what that gives us is the ability to use dynamic styles.
+
+00:00:18.873 --> 00:00:24.801
+Object keys in these objects are based on CSS properties, so we have stuff like
+
+00:00:24.801 --> 00:00:27.953
+margin top, margin bottom, margin padding.
+
+00:00:27.953 --> 00:00:31.970
+And the layout system that we used is Flexbox and so, if you&#x27;re familiar with the
+
+00:00:31.970 --> 00:00:35.343
+Flexbox system in web, it&#x27;s almost exactly the same in React Native.
+
+00:00:35.343 --> 00:00:43.026
+One of the key differences is that rather than defaulting to row we default to
+
+00:00:43.026 --> 00:00:45.883
+laying out things in columns.
+
+00:00:45.883 --> 00:00:51.014
+So, in React Web, we have this concept of pixels or percentages, but in React Native
+
+00:00:51.014 --> 00:00:53.763
+we actually use unit-less numbers for length.
+
+00:00:53.763 --> 00:00:58.117
+Which is good because there are so many different devices that this runs on with
+
+00:00:58.117 --> 00:01:02.633
+different pixel densities that having a unit-less number allows us to abstract that
+
+00:01:02.633 --> 00:01:03.613
+pixel density out.
+
+00:01:06.903 --> 00:01:11.703
+The style prop, so the way that you style a given component is by assigning that
+
+00:01:11.703 --> 00:01:16.383
+JavaScript object to a style prop and it can actually take an array of styles.
+
+00:01:16.383 --> 00:01:21.017
+And so, if you wanted to have a bunch of different class names in React Web you&#x27;d
+
+00:01:21.017 --> 00:01:23.763
+just start adding those with a space in between.
+
+00:01:23.763 --> 00:01:26.833
+But in React Native you handled that by passing an array of styles.
+
+00:01:27.708 --> 00:01:31.220
+And so let&#x27;s make it a little bit bigger so that&#x27;s easier to see.
+
+00:01:31.220 --> 00:01:32.710
+And so how are we going to do that?
+
+00:01:32.710 --> 00:01:37.910
+Let&#x27;s create this constant called styles and let&#x27;s have stylesheet.create.
+
+00:01:42.540 --> 00:01:47.780
+And let&#x27;s just have a font size of 72.
+
+00:01:52.230 --> 00:02:02.160
+And then here let&#x27;s just do style is that Styles object that we created.
+
+00:02:02.160 --> 00:02:04.410
+And if we save this and run it what&#x27;s going to happen?
+
+00:02:04.410 --> 00:02:06.240
+It&#x27;s going to error.
+
+00:02:06.240 --> 00:02:07.200
+And why is it erroring?
+
+00:02:07.200 --> 00:02:11.240
+Well it says cannot find variable called stylesheet, which makes sense right?
+
+00:02:11.240 --> 00:02:16.270
+In this file here nowhere is there a variable called stylesheet.
+
+00:02:16.270 --> 00:02:18.850
+And so we actually also have to import that from React Native.
+
+00:02:23.220 --> 00:02:26.835
+And so if we run that and save it, lo and behold, it rhymes and
+
+00:02:26.835 --> 00:02:28.040
+the style is applied.
+
+00:02:28.040 --> 00:02:29.688
+We see a big number 0 there.

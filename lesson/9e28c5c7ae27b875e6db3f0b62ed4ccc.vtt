@@ -1,0 +1,286 @@
+WEBVTT
+
+00:00:00.271 --> 00:00:04.854
+So security, in general, is all about achieving some goal when there
+
+00:00:04.854 --> 00:00:06.471
+is an adversary present.
+
+00:00:09.131 --> 00:00:12.935
+So think of it as there&#x27;s some bad guy out there that wants to make
+
+00:00:12.935 --> 00:00:14.241
+sure you don&#x27;t succeed.
+
+00:00:14.241 --> 00:00:15.491
+They want to steal your files.
+
+00:00:15.491 --> 00:00:18.171
+They want to delete your entire hard drive contents.
+
+00:00:18.171 --> 00:00:21.583
+They want to make sure nothing works and your phone doesn&#x27;t
+
+00:00:21.583 --> 00:00:23.491
+connect, all these things, right?
+
+00:00:23.491 --> 00:00:27.628
+And a secure system is one that can actually do something, regardless of what the
+
+00:00:27.628 --> 00:00:29.211
+bad guy is trying to do to you.
+
+00:00:29.211 --> 00:00:33.660
+So it&#x27;s kind of cool that we can actually potentially build systems that are
+
+00:00:33.660 --> 00:00:37.874
+resilient to a whole range of bad guys, adversaries, attackers, whatever
+
+00:00:37.874 --> 00:00:39.161
+you want to call them.
+
+00:00:39.161 --> 00:00:42.958
+And we can still build computer systems that allow us to get our work done.
+
+00:00:43.308 --> 00:00:51.178
+And the general way to think about security is sort of break it up into three parts.
+
+00:00:51.178 --> 00:00:56.528
+One part is roughly the policy that you want your system to enforce.
+
+00:00:56.528 --> 00:00:58.608
+This is roughly the goal that you want to achieve.
+
+00:00:58.608 --> 00:01:04.488
+Like well, maybe, only I should be able to read the grades file for 6.858.
+
+00:01:04.488 --> 00:01:07.278
+Or maybe the TAs as well, and all the co-lecturers, et cetera.
+
+00:01:07.278 --> 00:01:11.508
+But there is some statement about what I want my system to be able to do.
+
+00:01:11.508 --> 00:01:17.877
+And then, if you want sort of think about what kinds of policies you might write,
+
+00:01:17.877 --> 00:01:24.325
+typical ones have to do with either confidentiality of data, so the grades file is
+
+00:01:24.325 --> 00:01:27.628
+only accessible to the 6.858 course staff.
+
+00:01:27.628 --> 00:01:31.038
+Another example of a security policy has something to do with integrity.
+
+00:01:31.038 --> 00:01:33.898
+For example, only the course staff can also modify the grades file.
+
+00:01:33.898 --> 00:01:37.148
+Or only the course staff can upload the final grades to the registrar&#x27;s office.
+
+00:01:37.148 --> 00:01:38.588
+That&#x27;ll be great.
+
+00:01:38.588 --> 00:01:43.068
+Then you can also think about things like availability.
+
+00:01:43.068 --> 00:01:48.607
+So for example, a website should be available, even if the bad guys try to take it
+
+00:01:48.607 --> 00:01:53.268
+down and mount some sort of a DOS-- Denial of Service-- attack on it.
+
+00:01:53.268 --> 00:01:54.478
+So this is all well and good.
+
+00:01:54.478 --> 00:01:58.158
+So these are the policies that we might actually care about from a system.
+
+00:01:58.158 --> 00:02:00.518
+But because it&#x27;s security, there&#x27;s a bad guy involved.
+
+00:02:00.518 --> 00:02:03.278
+We need to understand, what are we thinking the bad guy is going to do?
+
+00:02:03.278 --> 00:02:05.488
+And this is typically what we call a threat model.
+
+00:02:08.388 --> 00:02:18.388
+And this is basically just a set of assumptions about the bad guy or adversary.
+
+00:02:18.388 --> 00:02:22.985
+And it&#x27;s important to have some sort of assumptions about the bad guy because, if
+
+00:02:22.985 --> 00:02:27.582
+the bad guy is omnipresent and is everywhere at once and you can do anything they
+
+00:02:27.582 --> 00:02:31.328
+want, it&#x27;s going to be hard to achieve some semblance of security.
+
+00:02:31.328 --> 00:02:35.432
+So for example, you probably want to assume the bad guy doesn&#x27;t exactly know your
+
+00:02:35.432 --> 00:02:39.537
+password, or they don&#x27;t actually have physical access to your phone and your keys
+
+00:02:39.537 --> 00:02:40.348
+and your laptop.
+
+00:02:40.348 --> 00:02:45.078
+Otherwise, it&#x27;s going to be hard to make some sort of progress in this game.
+
+00:02:45.702 --> 00:02:50.429
+Before we get into a little bit more on the solutions here, is that way back when,
+
+00:02:50.429 --> 00:02:53.772
+there was a lot of denial that hand washing was a problem.
+
+00:02:53.772 --> 00:02:55.922
+But there was a real reason for that.
+
+00:02:55.922 --> 00:03:00.792
+In the 1800s, running water was not exactly common in hospitals.
+
+00:03:00.792 --> 00:03:02.532
+Latex gloves did not exist yet.
+
+00:03:02.532 --> 00:03:07.359
+So to ask someone to merely wash their hands for each procedure was actually a
+
+00:03:07.359 --> 00:03:08.472
+pretty tall order.
+
+00:03:08.472 --> 00:03:12.372
+And the same thing can be said of security today, in almost any context.
+
+00:03:12.372 --> 00:03:15.052
+There&#x27;s no magic pixie dust you can sprinkle.
+
+00:03:15.052 --> 00:03:19.952
+There are no magic latex gloves you can put to somehow magically add security.
+
+00:03:19.952 --> 00:03:24.754
+So when you ask a manufacturer or clinician to, say, keep your device secure, it&#x27;s a
+
+00:03:24.754 --> 00:03:25.782
+pretty tall order.
+
+00:03:25.782 --> 00:03:27.612
+So it&#x27;s going to take some time, I think.
+
+00:03:27.612 --> 00:03:31.518
+But if they were alive today, they might be saying medical devices should be secure,
+
+00:03:31.518 --> 00:03:34.632
+and doctors are gentleman and therefore their computers are secure.
+
+00:03:34.632 --> 00:03:39.808
+But I&#x27;m optimistic we&#x27;re going to get there, because most manufacturers I talk to
+
+00:03:39.808 --> 00:03:41.852
+now realize it&#x27;s a real problem.
+
+00:03:41.852 --> 00:03:44.062
+They&#x27;re just not necessarily sure on what to do next.
+
+00:03:44.062 --> 00:03:47.411
+So maybe they&#x27;ll be hiring you people for the future, to help
+
+00:03:47.411 --> 00:03:49.332
+them solve these security problems.
+
+00:03:49.332 --> 00:03:52.661
+But what it all boils down to is it&#x27;s very difficult to add security
+
+00:03:52.661 --> 00:03:53.542
+on after the fact.
+
+00:03:53.542 --> 00:03:55.412
+Bolting it on is very challenging.
+
+00:03:55.412 --> 00:03:59.702
+It&#x27;s possible in some cases, but it&#x27;s really hard, and often very expensive.
+
+00:03:59.792 --> 00:04:02.424
+Actually, I shouldn&#x27;t have said that ease of development has nothing
+
+00:04:02.424 --> 00:04:03.231
+to do with security.
+
+00:04:03.231 --> 00:04:07.118
+This is completely silly, because you want to make it as easy as
+
+00:04:07.118 --> 00:04:09.001
+possible to write correct code.
+
+00:04:09.001 --> 00:04:10.581
+And it&#x27;s all about covering mistakes.
+
+00:04:10.581 --> 00:04:15.788
+So in some ways, having a system where it&#x27;s easy to write correct code is the most
+
+00:04:15.788 --> 00:04:18.391
+important security consideration to have.
+
+00:04:18.391 --> 00:04:21.951
+So in some sense, you&#x27;re right, that it avoids the bugs.
+
+00:04:21.951 --> 00:04:24.551
+But you don&#x27;t want your application written in C.
+
+00:04:24.551 --> 00:04:26.331
+Or I don&#x27;t know why Apple has Objective C.
+
+00:04:26.331 --> 00:04:29.157
+It&#x27;s actually a little bit of a problem in this regard, because you could easily
+
+00:04:29.157 --> 00:04:30.641
+have buffer overflows in your application.
+
+00:04:30.641 --> 00:04:35.251
+And if that application matters a lot, then it&#x27;s vulnerable potentially.
+
+00:04:35.251 --> 00:04:39.638
+Not with respect to compromising other applications, but you&#x27;re bank app, I don&#x27;t
+
+00:04:39.638 --> 00:04:41.371
+want that bank app written in C.
+
+00:04:41.458 --> 00:04:45.464
+And that&#x27;s why security really is going to be this multipronged approach, especially
+
+00:04:45.464 --> 00:04:46.848
+when it comes to our systems.
+
+00:04:46.848 --> 00:04:49.188
+It&#x27;s not enough to just use antivirus software.
+
+00:04:49.188 --> 00:04:51.228
+It&#x27;s not enough just to have a good password.
+
+00:04:51.228 --> 00:04:55.581
+It really is a layered defense so that you create this gauntlet of defenses
+
+00:04:55.581 --> 00:04:58.368
+ultimately that adversaries have to get through.
+
+00:04:58.368 --> 00:05:00.498
+And if they get through one, hopefully you&#x27;re fine.
+
+00:05:00.498 --> 00:05:02.568
+If they get through two, hopefully you&#x27;re still fine.
+
+00:05:02.568 --> 00:05:05.238
+If they get through three, maybe then you should start worrying.
+
+00:05:05.238 --> 00:05:07.488
+But security really isn&#x27;t this absolute.
+
+00:05:07.488 --> 00:05:12.292
+Recall from where we began, we really just want to raise the bar, raise the cost,
+
+00:05:12.292 --> 00:05:17.037
+raise the risk to the adversary so that, again, they hopefully, lose interest in
+
+00:05:17.037 --> 00:05:17.868
+little old me.

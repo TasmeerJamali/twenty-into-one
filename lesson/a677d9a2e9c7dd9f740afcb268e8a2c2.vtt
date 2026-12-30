@@ -1,0 +1,259 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.221
+Well, in R we have this idea of tidy data, where data that is tidy
+
+00:00:04.221 --> 00:00:06.407
+should adhere to three principles.
+
+00:00:06.407 --> 00:00:09.037
+We&#x27;re going to walk through those principles step by step here.
+
+00:00:09.037 --> 00:00:14.447
+The first principle is this-- that each observation is a row, and each
+
+00:00:14.447 --> 00:00:16.147
+row is an observation.
+
+00:00:16.147 --> 00:00:18.407
+But what does that mean?
+
+00:00:18.407 --> 00:00:23.618
+Well, if I look at this table here of hurricanes, we know that because this is a
+
+00:00:23.618 --> 00:00:27.787
+table of hurricanes, our observations are individual hurricanes.
+
+00:00:27.787 --> 00:00:33.397
+And so it stands to reason that every row in this table should be about a hurricane.
+
+00:00:33.397 --> 00:00:38.517
+And as a corollary, we shouldn&#x27;t have any rows that aren&#x27;t about hurricanes.
+
+00:00:38.517 --> 00:00:41.997
+So here I seem to have maybe met that guideline.
+
+00:00:41.997 --> 00:00:46.047
+My first column here-- or my first row here, that seems to be a hurricane.
+
+00:00:46.047 --> 00:00:50.397
+My next row, that seems to be a hurricane as well, and so on down the line.
+
+00:00:50.397 --> 00:00:55.010
+I also don&#x27;t have any rows that aren&#x27;t about hurricanes, so this seems to adhere to
+
+00:00:55.010 --> 00:00:57.177
+that very first principle of tidy data.
+
+00:00:57.177 --> 00:01:03.305
+The next one, though, has to do with columns, where each variable is a column, and
+
+00:01:03.305 --> 00:01:05.247
+each column is a variable.
+
+00:01:05.247 --> 00:01:07.317
+Well, let&#x27;s show an example again.
+
+00:01:07.317 --> 00:01:12.318
+So if we have this table of hurricanes, it stands to reason that these hurricanes
+
+00:01:12.318 --> 00:01:13.737
+could vary in some way.
+
+00:01:13.737 --> 00:01:15.897
+Maybe they happened in different years.
+
+00:01:15.897 --> 00:01:17.907
+Maybe they have different names.
+
+00:01:17.907 --> 00:01:19.887
+Maybe they have different wind speeds.
+
+00:01:19.887 --> 00:01:24.897
+Well, the way these hurricanes can vary, those should be the columns of our tables.
+
+00:01:24.897 --> 00:01:29.180
+And more importantly, we should only have the ways a hurricane can
+
+00:01:29.180 --> 00:01:30.477
+vary as our columns.
+
+00:01:30.477 --> 00:01:35.107
+We should not have columns that aren&#x27;t a way that a hurricane could vary.
+
+00:01:35.107 --> 00:01:39.517
+And I think that this table satisfies that second constraint of tidy data.
+
+00:01:39.517 --> 00:01:44.865
+I have here one column for the year, one column for the name, and one column for the
+
+00:01:44.865 --> 00:01:47.347
+wind speed of each of these hurricanes.
+
+00:01:47.347 --> 00:01:53.733
+Now our third and final principle of tidy data in the R universe is this-- that each
+
+00:01:53.733 --> 00:01:57.457
+value is a cell, and each cell is a single value.
+
+00:01:57.717 --> 00:02:03.099
+And we said before there was one called dplyr. dplyr, whose name is a bit of a play
+
+00:02:03.099 --> 00:02:04.137
+on these pliers.
+
+00:02:04.137 --> 00:02:08.200
+So maybe you&#x27;ve used pliers in the real world to bend something into shape, to make
+
+00:02:08.200 --> 00:02:09.717
+it the shape you want it to be.
+
+00:02:09.717 --> 00:02:14.578
+Well, it&#x27;s a similar idea with dplyr, but now what you have are not these physical
+
+00:02:14.578 --> 00:02:18.847
+pliers but actual functions we can use to manipulate and transform data.
+
+00:02:18.847 --> 00:02:21.597
+So let&#x27;s see exactly what those functions are.
+
+00:02:21.597 --> 00:02:23.337
+We&#x27;re going to have six of them actually.
+
+00:02:23.337 --> 00:02:28.825
+One called select, which we can use to select certain columns from our data frames,
+
+00:02:28.825 --> 00:02:34.314
+one called filter to filter rows, one called arrange to sort those rows, one called
+
+00:02:34.314 --> 00:02:39.802
+distinct to find unique rows, and ones group_by and summarize to find groups in our
+
+00:02:39.802 --> 00:02:42.447
+data and summarize data in those groups.
+
+00:02:42.624 --> 00:02:47.761
+Well, one function called select actually lets us determine which columns we want
+
+00:02:47.761 --> 00:02:50.234
+from our table and which ones we don&#x27;t.
+
+00:02:50.234 --> 00:02:51.704
+So I&#x27;ll use select here.
+
+00:02:51.704 --> 00:02:56.861
+And because it comes from the dplyr package, one thing I could do is tell R
+
+00:02:56.861 --> 00:03:01.604
+explicitly use the select function from the dplyr package as follows.
+
+00:03:01.604 --> 00:03:06.628
+I&#x27;ll type &quot;dplyr&quot; first, the package name, followed by two colons and the name of
+
+00:03:06.628 --> 00:03:09.294
+the function I want to use, just like this.
+
+00:03:09.294 --> 00:03:14.513
+So now this is saying I want to use the select function that is part
+
+00:03:14.513 --> 00:03:16.124
+of the dplyr package.
+
+00:03:16.124 --> 00:03:17.818
+This is not built into R.
+
+00:03:17.818 --> 00:03:19.512
+It&#x27;s part of some package I
+
+00:03:19.512 --> 00:03:22.004
+downloaded, installed, and loaded here.
+
+00:03:22.004 --> 00:03:26.204
+Now the first argument to select is the data frame we want to work with.
+
+00:03:26.204 --> 00:03:27.464
+In this case, storms.
+
+00:03:27.464 --> 00:03:30.104
+So I&#x27;ll put storms here as the first argument.
+
+00:03:30.104 --> 00:03:35.264
+And the next one is a vector of the columns we either want to keep or remove.
+
+00:03:35.264 --> 00:03:38.834
+If I want to keep the columns, I can simply use c, just as it is here.
+
+00:03:38.834 --> 00:03:43.292
+But if I want to drop some columns or remove them, I could select them inside this
+
+00:03:43.292 --> 00:03:47.804
+vector and use either exclamation point or minus to say, uh-uh, I don&#x27;t want those.
+
+00:03:47.804 --> 00:03:50.042
+I want you to remove them overall.
+
+00:03:50.042 --> 00:03:52.042
+Well, that&#x27;s a great job for filter.
+
+00:03:52.042 --> 00:03:53.992
+I&#x27;ve removed all the columns I want.
+
+00:03:53.992 --> 00:03:55.712
+Now I should remove some rows.
+
+00:03:55.712 --> 00:03:59.512
+So filter is good for removing rows and finding subsets of our data.
+
+00:03:59.512 --> 00:04:03.631
+It works very similar to subset, like we saw last time, but a different kind of
+
+00:04:03.631 --> 00:04:04.622
+function name here.
+
+00:04:04.622 --> 00:04:06.502
+So why don&#x27;t I try using filter?
+
+00:04:06.502 --> 00:04:07.642
+And I&#x27;ll do so like this.
+
+00:04:07.642 --> 00:04:12.616
+Maybe I want to type &quot;dplyr&quot; because it&#x27;s part of the dplyr package here, and then
+
+00:04:12.616 --> 00:04:17.530
+&quot;filter,&quot; and the first argument to filter is the data frame I want to work with,
+
+00:04:17.530 --> 00:04:18.622
+similar to select.
+
+00:04:18.622 --> 00:04:24.604
+So maybe what I could do is pass in this updated data frame as the first argument to
+
+00:04:24.604 --> 00:04:26.242
+filter, just like that.
+
+00:04:26.242 --> 00:04:31.994
+And now as the next argument, the second argument to filter, I can supply a logical
+
+00:04:31.994 --> 00:04:36.152
+expression, any kind that involves the data frame&#x27;s columns.
+
+00:04:36.152 --> 00:04:41.799
+So if I looked at my table again, I would see that the status column tells me what
+
+00:04:41.799 --> 00:04:47.583
+kind of storm this was, so I could write a logical expression to say I only now want
+
+00:04:47.583 --> 00:04:51.922
+those rows where the status is equal in this case to hurricane.
+
+00:04:51.922 --> 00:04:54.142
+Let me go ahead and run this and see if it works.
+
+00:04:54.142 --> 00:04:56.042
+I&#x27;ll run this top to bottom.
+
+00:04:56.042 --> 00:05:01.556
+And now I see I&#x27;ve subset my data frame now to only those that include hurricane in
+
+00:05:01.556 --> 00:05:02.752
+the status column.

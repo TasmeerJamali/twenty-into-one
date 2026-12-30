@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.166
+Well, there&#x27;s this notion of state in React, and state is basically an internally
+
+00:00:06.166 --> 00:00:09.366
+managed configuration for any component.
+
+00:00:09.366 --> 00:00:12.532
+And so now components become classes, and this .state is a
+
+00:00:12.532 --> 00:00:14.606
+property on that component&#x27;s instance.
+
+00:00:17.676 --> 00:00:18.926
+So how do we update the state?
+
+00:00:18.926 --> 00:00:24.943
+Well, there&#x27;s a method called this.setState, which is implemented in this thing
+
+00:00:24.943 --> 00:00:29.970
+called a React.Component, which we have to extend in order to have
+
+00:00:29.970 --> 00:00:31.646
+access to that method.
+
+00:00:31.646 --> 00:00:36.026
+And this goes ahead and changes that value.
+
+00:00:36.026 --> 00:00:39.666
+So you can pass an object to be merged or a function of the previous state.
+
+00:00:39.666 --> 00:00:43.759
+And so if we pass this.setState, an object, it will go ahead and merge that in with
+
+00:00:43.759 --> 00:00:44.696
+the existing state.
+
+00:00:44.696 --> 00:00:49.284
+So if we pass it in an updater function, it&#x27;s basically a function that gets run
+
+00:00:49.284 --> 00:00:51.176
+when we want to change the state.
+
+00:00:51.176 --> 00:00:56.826
+And the set state calls are batched and run asynchronously.
+
+00:00:56.826 --> 00:01:01.718
+And of course, any change in state will also cause a re-render, because it would be
+
+00:01:01.718 --> 00:01:04.500
+silly if we were to change the state but not reflect that in the UI.
+
+00:01:04.500 --> 00:01:07.775
+So back to this example in React.
+
+00:01:07.775 --> 00:01:11.435
+So we&#x27;re up to this point where we have a class called app.
+
+00:01:11.435 --> 00:01:15.593
+Right now, we have no state associated with it, and all we&#x27;re doing is rendering
+
+00:01:15.593 --> 00:01:16.425
+this empty list.
+
+00:01:16.425 --> 00:01:21.257
+And so how might we go about implementing these features that we have in
+
+00:01:21.257 --> 00:01:22.465
+our to do project?
+
+00:01:22.465 --> 00:01:26.045
+Well, first, we&#x27;re going to want to start tracking something in state, right?
+
+00:01:26.045 --> 00:01:29.745
+Maybe we want to track the to dos.
+
+00:01:29.745 --> 00:01:33.445
+And so how do we go ahead and create something called state?
+
+00:01:33.445 --> 00:01:38.664
+Well, first, we want to invoke the constructor, which for now takes no arguments,
+
+00:01:38.664 --> 00:01:41.885
+since we&#x27;re not actually passing any props to app.
+
+00:01:41.885 --> 00:01:47.225
+First thing we do in the constructor is always called the super, which is invoking
+
+00:01:47.225 --> 00:01:52.565
+the constructor on React.Component, which gives us things like this dot set state.
+
+00:01:52.565 --> 00:01:58.777
+And then now we have the opportunity to initialize our state, so we can go ahead and
+
+00:01:58.777 --> 00:02:00.995
+do this.state equals whatever.
+
+00:02:00.995 --> 00:02:03.065
+And so what might we want to store in state?
+
+00:02:03.065 --> 00:02:04.465
+To do list.
+
+00:02:04.465 --> 00:02:06.005
+Yeah, the to do list.
+
+00:02:06.005 --> 00:02:07.835
+Is there anything else that we should store?
+
+00:02:10.075 --> 00:02:12.655
+Nothing I can think of off the top of the head.
+
+00:02:12.655 --> 00:02:15.655
+But thankfully, if we want to add something later, it&#x27;s very easy to do.
+
+00:02:15.655 --> 00:02:20.667
+And so let&#x27;s just do to dos, and let&#x27;s store this all on an empty list.

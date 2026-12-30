@@ -1,0 +1,340 @@
+WEBVTT
+
+00:00:00.791 --> 00:00:07.549
+So sort and sorted both sort lists, but one of them mutates the list and the other
+
+00:00:07.549 --> 00:00:08.621
+one does not.
+
+00:00:08.621 --> 00:00:13.121
+And sometimes it&#x27;s useful to use one, and sometimes it&#x27;s useful to use the other.
+
+00:00:13.121 --> 00:00:19.941
+So if I have this list L is equal to 9,6,0,3, sorted-- you can think of it as giving
+
+00:00:19.941 --> 00:00:25.246
+me the sorted version of L-- gives you back the sorted version of L.
+
+00:00:25.246 --> 00:00:26.761
+So it returns a
+
+00:00:26.761 --> 00:00:32.565
+new list that&#x27;s the sorted version of the input list and does not mutate L.
+
+00:00:32.565 --> 00:00:33.338
+So it
+
+00:00:33.338 --> 00:00:35.531
+keeps L the exact same way.
+
+00:00:38.171 --> 00:00:42.745
+So this will be replaced by the sorted version of the list, which you can assign to
+
+00:00:42.745 --> 00:00:45.501
+a variable, and then do whatever you want with it.
+
+00:00:45.501 --> 00:00:49.901
+Like L2 is equal to sorted L, for example.
+
+00:00:52.481 --> 00:00:54.991
+And it keeps L the same.
+
+00:00:54.991 --> 00:00:59.996
+On the other hand, if you just want to mutate L, and you don&#x27;t care about getting
+
+00:00:59.996 --> 00:01:02.901
+another copy that&#x27;s sorted, you just do L.sort.
+
+00:01:02.901 --> 00:01:09.394
+And that&#x27;s going to automatically sort L for you, and L now-- L is now the sorted
+
+00:01:09.394 --> 00:01:10.724
+version of L.
+
+00:01:10.724 --> 00:01:16.047
+Similarly, reverse is going to take L and reverse all the character--
+
+00:01:16.047 --> 00:01:17.891
+all the elements in it.
+
+00:01:17.891 --> 00:01:22.083
+So the last one is the first one, the second to last one is the second
+
+00:01:22.208 --> 00:01:23.528
+There is, indeed.
+
+00:01:23.528 --> 00:01:26.048
+And as always, the documentation is your friend.
+
+00:01:26.048 --> 00:01:29.682
+So if the goal is to sort them, not in alphabetical order, which is the default, but
+
+00:01:29.682 --> 00:01:33.230
+maybe reverse alphabetical order, you can take a look, for instance, at the formal
+
+00:01:33.230 --> 00:01:34.398
+Python documentation there.
+
+00:01:34.398 --> 00:01:36.278
+And what you&#x27;ll see is this summary.
+
+00:01:36.278 --> 00:01:39.843
+You&#x27;ll see that the sorted function takes the first argument, generally
+
+00:01:39.843 --> 00:01:40.898
+known as an iterable.
+
+00:01:40.898 --> 00:01:43.838
+And something that&#x27;s iterable means that you can iterate over it.
+
+00:01:43.838 --> 00:01:46.358
+That is you can loop over it one thing at a time.
+
+00:01:46.358 --> 00:01:50.377
+What the rest of this line here means is that you can specify a key, like, how you
+
+00:01:50.377 --> 00:01:52.338
+want to sort it, but more on that later.
+
+00:01:52.338 --> 00:01:54.938
+But this last named parameter here is reverse.
+
+00:01:54.938 --> 00:01:57.878
+And by default, per the documentation, it&#x27;s false.
+
+00:01:57.878 --> 00:01:59.718
+It will not be reversed by default.
+
+00:01:59.718 --> 00:02:02.388
+But if we change that to true, I bet we can do that.
+
+00:02:02.388 --> 00:02:05.088
+So let me go back to VS Code here and do just that.
+
+00:02:05.088 --> 00:02:09.502
+Let me go ahead and pass in a second argument to sorted in addition to this
+
+00:02:09.502 --> 00:02:13.563
+iterable, which is my names list-- iterable, again, in the sense that
+
+00:02:13.563 --> 00:02:14.858
+it can be looped over.
+
+00:02:14.858 --> 00:02:20.478
+And let me pass in reverse=True, thereby overriding the default of false.
+
+00:02:20.478 --> 00:02:22.568
+Let me now run python of names.py.
+
+00:02:22.568 --> 00:02:26.148
+And now Ron&#x27;s at the top, and Draco&#x27;s at the bottom.
+
+00:02:26.208 --> 00:02:28.368
+So it turns out, we can do this.
+
+00:02:28.368 --> 00:02:32.388
+We can tell the sorted function not just to reverse things or not.
+
+00:02:32.388 --> 00:02:38.248
+It takes another positional-- it takes another named parameter called key, where you
+
+00:02:38.248 --> 00:02:43.758
+can specify what key should be used in order to sort some list of dictionaries.
+
+00:02:43.758 --> 00:02:45.798
+And I&#x27;m going to propose that we do this.
+
+00:02:45.798 --> 00:02:50.328
+I&#x27;m going to first define a function-- temporarily, for now-- called get_name.
+
+00:02:50.328 --> 00:02:55.581
+And this function&#x27;s purpose in life, given a student, is to, quite simply, return
+
+00:02:55.581 --> 00:02:58.888
+the student&#x27;s name from that particular dictionary.
+
+00:02:58.888 --> 00:03:03.148
+So if student is a dictionary, this is going to return literally the student&#x27;s name,
+
+00:03:03.148 --> 00:03:03.858
+and that&#x27;s it.
+
+00:03:03.858 --> 00:03:06.918
+That&#x27;s the sole purpose of this function in life.
+
+00:03:06.918 --> 00:03:08.508
+What do I now want to do?
+
+00:03:08.508 --> 00:03:12.817
+Well now that I have a function that, given a student, will return to me the
+
+00:03:12.817 --> 00:03:14.518
+student&#x27;s name, I can do this.
+
+00:03:14.518 --> 00:03:19.588
+I can change sorted to say, use a key that&#x27;s equal to whatever the
+
+00:03:19.588 --> 00:03:21.738
+return value of get_name is.
+
+00:03:21.738 --> 00:03:24.198
+And this now is a feature of Python.
+
+00:03:24.198 --> 00:03:30.688
+Python allows you to pass functions as arguments into other functions.
+
+00:03:30.688 --> 00:03:32.568
+So get_name is a function.
+
+00:03:32.568 --> 00:03:34.098
+Sorted is a function.
+
+00:03:34.098 --> 00:03:40.998
+And I&#x27;m passing in get_name to sorted as the value of that key parameter.
+
+00:03:40.998 --> 00:03:42.928
+Now, why am I doing that?
+
+00:03:42.928 --> 00:03:47.319
+Well, if you think of the get_name function, it&#x27;s just a block of code that will get
+
+00:03:47.319 --> 00:03:48.468
+the name of a student.
+
+00:03:48.468 --> 00:03:51.798
+That&#x27;s handy because that&#x27;s the capability that sorted needs.
+
+00:03:51.798 --> 00:03:55.658
+When given a list of students, each of which is a dictionary, sorted needs to know,
+
+00:03:55.658 --> 00:03:57.378
+how do I get the name of the student?
+
+00:03:57.378 --> 00:03:59.268
+In order to do alphabetical sorting for you.
+
+00:03:59.268 --> 00:04:03.527
+The authors of Python didn&#x27;t know that we were going to be creating students here in
+
+00:04:03.527 --> 00:04:07.279
+this class, so they couldn&#x27;t have anticipated writing code in advance that
+
+00:04:07.279 --> 00:04:10.423
+specifically sorts on a field called student, let alone called
+
+00:04:10.423 --> 00:04:11.538
+name, let alone house.
+
+00:04:11.538 --> 00:04:13.338
+So what did they do?
+
+00:04:13.338 --> 00:04:18.702
+They instead built into the sorted function this named parameter key that allows us,
+
+00:04:18.702 --> 00:04:22.788
+all these years later, to tell their function sorted how to sort
+
+00:04:22.788 --> 00:04:24.448
+this list of dictionaries.
+
+00:04:24.768 --> 00:04:30.040
+What I might like to do now is something like sort all of these people and then
+
+00:04:30.040 --> 00:04:31.308
+print them all out.
+
+00:04:31.308 --> 00:04:37.438
+So I might want to say people.sort, and then print all the people.
+
+00:04:37.438 --> 00:04:40.598
+But if I try to run this, I&#x27;ll get an exception.
+
+00:04:40.598 --> 00:04:46.141
+I get an exception, type error less than not supported between dict and dict, which
+
+00:04:46.141 --> 00:04:50.549
+is sort of weird because I&#x27;m not using any less than symbol at all
+
+00:04:50.549 --> 00:04:52.018
+anywhere in a program.
+
+00:04:52.018 --> 00:04:55.409
+But in the trace-back, you&#x27;ll see that the line of code that it&#x27;s
+
+00:04:55.409 --> 00:04:56.818
+catching on is people.sort.
+
+00:04:56.818 --> 00:05:02.737
+Somehow, people.sort is causing a type error because it&#x27;s trying to use less than to
+
+00:05:02.737 --> 00:05:04.498
+compare two dictionaries.
+
+00:05:04.498 --> 00:05:08.075
+And what this appears to mean is that Python doesn&#x27;t know how
+
+00:05:08.075 --> 00:05:09.658
+to sort these dictionaries.
+
+00:05:09.658 --> 00:05:14.271
+It doesn&#x27;t know, does Harry belong before or after Cho because it doesn&#x27;t know how
+
+00:05:14.271 --> 00:05:15.958
+to compare these two elements.
+
+00:05:15.958 --> 00:05:20.841
+And so if I want to do something like this, then I need to tell the sort function
+
+00:05:20.841 --> 00:05:22.348
+how to sort these people.
+
+00:05:22.348 --> 00:05:27.019
+And so in order to do that, one way I could do this is by defining a function that
+
+00:05:27.019 --> 00:05:31.348
+tells the sort function how to do the sorting, what to look at when sorting.
+
+00:05:31.348 --> 00:05:36.482
+So if I want to sort by people&#x27;s name, let me define a function that I&#x27;ll just call
+
+00:05:36.482 --> 00:05:41.431
+f, that takes a person as input and returns that person&#x27;s name by looking up the
+
+00:05:41.431 --> 00:05:43.658
+name field inside of the dictionary.
+
+00:05:43.658 --> 00:05:48.165
+And now I can sort people by their name by saying sort key equals f.
+
+00:05:48.165 --> 00:05:49.067
+What this means
+
+00:05:49.067 --> 00:05:50.548
+is sort all the people.
+
+00:05:50.548 --> 00:05:55.124
+And the way to sort them, the way you know how to compare them, is by running this
+
+00:05:55.124 --> 00:05:59.198
+function where this function takes a person and gives us back their name.
+
+00:05:59.198 --> 00:06:01.448
+And this will sort everyone by name.
+
+00:06:01.448 --> 00:06:06.467
+Now, if I run Python lambda.py, you will see that I first get Cho, then Draco, then
+
+00:06:06.467 --> 00:06:11.425
+Harry in alphabetical order by name, whereas if instead I had tried to sort people
+
+00:06:11.425 --> 00:06:16.383
+by their house by changing my function that I&#x27;m using to sort and then rerun this,
+
+00:06:16.383 --> 00:06:19.830
+now I see that its first Harry who is in Gryffindor, then
+
+00:06:19.830 --> 00:06:22.188
+Ravenclaw, then Slytherin, for example.
+
+00:06:22.188 --> 00:06:25.660
+So we get the houses in alphabetical order instead.

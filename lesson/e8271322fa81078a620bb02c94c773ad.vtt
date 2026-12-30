@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.752
+So inside the index route, I&#x27;ll include a line like this.
+
+00:00:03.752 --> 00:00:10.038
+I&#x27;ll check to see if tasks is not in request.session, meaning if I look inside the
+
+00:00:10.038 --> 00:00:16.477
+session-- and you can think of the session as like a big dictionary representing all
+
+00:00:16.477 --> 00:00:22.840
+the data we have on file inside the session about the user-- and if tasks is not in
+
+00:00:22.840 --> 00:00:28.052
+that session, well, let me add to request.session tasks and set that
+
+00:00:28.052 --> 00:00:29.892
+equal to the empty list.
+
+00:00:29.892 --> 00:00:33.452
+And so what I&#x27;ve done here is I&#x27;m looking inside of the session.
+
+00:00:33.452 --> 00:00:37.240
+I&#x27;m looking inside the session to see is there already a list of
+
+00:00:37.240 --> 00:00:38.542
+tasks in that session.
+
+00:00:38.542 --> 00:00:42.138
+And if there isn&#x27;t, if there isn&#x27;t already a list of tasks in the session, well,
+
+00:00:42.138 --> 00:00:43.352
+then I&#x27;d like to create it.
+
+00:00:43.352 --> 00:00:48.752
+Then I&#x27;d like to set request.session square bracket tasks equal to the empty list.
+
+00:00:48.752 --> 00:00:54.226
+If the user doesn&#x27;t already have a list of tasks, go ahead and give them an empty
+
+00:00:54.226 --> 00:00:55.172
+list of tasks.
+
+00:00:55.172 --> 00:01:01.557
+And now here in tasks, instead of rendering the variable tasks which no longer
+
+00:01:01.557 --> 00:01:06.879
+exists, I&#x27;ll render request.session tasks to pass in that list of
+
+00:01:06.879 --> 00:01:09.662
+tasks to this particular template.
+
+00:01:09.662 --> 00:01:13.162
+And now, index.html, we&#x27;re still looping over that list of tasks.
+
+00:01:13.497 --> 00:01:19.837
+And now we&#x27;ll see if I go back to Tasks, I see, no such table django_session.
+
+00:01:19.837 --> 00:01:21.337
+So this is a bit of a strange error.
+
+00:01:21.337 --> 00:01:24.127
+What&#x27;s going on here, no such table django_session?
+
+00:01:24.127 --> 00:01:27.837
+Well it turns out, as we&#x27;ll see in the future, Django tends to store
+
+00:01:27.837 --> 00:01:29.037
+data inside of tables.
+
+00:01:29.037 --> 00:01:32.560
+And we haven&#x27;t yet gotten to what that ultimately means or how to manipulate or
+
+00:01:32.560 --> 00:01:34.477
+interact with data stored inside of tables.
+
+00:01:34.477 --> 00:01:37.766
+But Django stores data about sessions that would happen inside of
+
+00:01:37.766 --> 00:01:38.727
+a table by default.
+
+00:01:38.727 --> 00:01:41.917
+And you can change to have Django store data about sessions elsewhere.
+
+00:01:41.917 --> 00:01:45.967
+But ultimately, Django is keeping data about who you are and what your tasks are.
+
+00:01:45.967 --> 00:01:48.007
+And that data needs to be stored somewhere.
+
+00:01:48.007 --> 00:01:51.547
+And by default, Django wants to store it inside of a table.
+
+00:01:51.547 --> 00:01:53.467
+And right now that table doesn&#x27;t exist.
+
+00:01:53.467 --> 00:01:55.187
+So we need to create it.
+
+00:01:55.187 --> 00:02:00.098
+And the way to give Django access to that table that it wants to create, that it has
+
+00:02:00.098 --> 00:02:04.541
+been waiting to create, but it hasn&#x27;t yet, is to run this command inside the
+
+00:02:04.541 --> 00:02:06.587
+terminal, python manage.py migrate.
+
+00:02:06.587 --> 00:02:10.925
+And we&#x27;ll learn more about what that means in terms of what a migration is and what
+
+00:02:10.925 --> 00:02:13.067
+it means to migrate data into a database.
+
+00:02:13.067 --> 00:02:17.856
+But for now, just know that python manage.py migrate will allow us to create all of
+
+00:02:17.856 --> 00:02:20.567
+the default tables inside of Django&#x27;s database.
+
+00:02:20.567 --> 00:02:24.263
+Next time we&#x27;ll take a look at actually creating databases of our own, and adding
+
+00:02:24.263 --> 00:02:26.407
+tables of our own to store our own custom data.
+
+00:02:26.407 --> 00:02:30.217
+But Django has some initial default tables that it wants to create.
+
+00:02:30.217 --> 00:02:34.417
+And running python manage.py migrate allows for those tables to be created.
+
+00:02:34.417 --> 00:02:38.774
+But now, importantly, if you imagine someone in an incognito window or on a
+
+00:02:38.774 --> 00:02:43.690
+different computer visiting that same website going back to this page, what they see
+
+00:02:43.690 --> 00:02:48.196
+is an entirely different list of tasks because they have a different session.
+
+00:02:48.196 --> 00:02:51.933
+Their sessions are determined by cookies, these little hand stamps that help the
+
+00:02:51.933 --> 00:02:55.763
+browser to be able to give some information to Django&#x27;s web server to say, here is
+
+00:02:55.763 --> 00:02:58.006
+who I am, so Django knows what data to show you.
+
+00:02:58.006 --> 00:03:01.602
+And in this case, my original case, Django knows who I am, knows to
+
+00:03:01.602 --> 00:03:02.676
+show me these tasks.
+
+00:03:02.676 --> 00:03:06.536
+And in this case, it&#x27;s a different user in an incognito window, in this case.
+
+00:03:06.536 --> 00:03:11.537
+And so what they see is a list that has no tasks inside it at all.

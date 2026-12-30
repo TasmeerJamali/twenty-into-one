@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.968
+You can rewrite data types that already exist, or you can write data
+
+00:00:03.968 --> 00:00:05.084
+types of your own.
+
+00:00:05.084 --> 00:00:10.003
+The first thing you do is you define a type in the normal way, and then you just
+
+00:00:10.003 --> 00:00:13.384
+alias it to something else-- typedef old name new name.
+
+00:00:13.384 --> 00:00:14.634
+Pretty straightforward, right?
+
+00:00:14.634 --> 00:00:19.696
+So we could typedef for example, the already existing data type of
+
+00:00:19.696 --> 00:00:21.384
+unsigned char as byte.
+
+00:00:21.384 --> 00:00:25.531
+And then, from now on, after we&#x27;ve made this type definition-- again, which is
+
+00:00:25.531 --> 00:00:29.997
+usually going to be at the top of our dot C files, or in a dot H file separately, we
+
+00:00:29.997 --> 00:00:33.294
+can just use bite everywhere we would have used unsigned char.
+
+00:00:33.294 --> 00:00:35.414
+That&#x27;s a lot shorter to type.
+
+00:00:35.414 --> 00:00:40.394
+In CS50&#x27;s library, we do this-- we typedef char star as string.
+
+00:00:40.394 --> 00:00:42.514
+Because we abstracted away the idea of pointers.
+
+00:00:42.514 --> 00:00:46.289
+And the fact that a string is really a pointer to the first character-- an array of
+
+00:00:46.289 --> 00:00:49.928
+characters, because it&#x27;s just so confusing to get your head around that-- but in
+
+00:00:49.928 --> 00:00:50.974
+fact that&#x27;s what we do.
+
+00:00:50.974 --> 00:00:56.301
+And this line of code actually exists in CS50 dot H typedef char star string, just
+
+00:00:56.301 --> 00:00:59.625
+to make that a little less cumbersome to have to deal with.
+
+00:00:59.724 --> 00:01:06.364
+This whole struct is what we wanted a person to be, and the way we brought a person
+
+00:01:06.364 --> 00:01:12.204
+into existence in C was we defined a type using the typedef keyword in C.
+
+00:01:12.204 --> 00:01:15.456
+That&#x27;s actually going to be the trick to what we&#x27;ve been doing in CS50
+
+00:01:15.456 --> 00:01:16.524
+for the past few weeks.
+
+00:01:16.524 --> 00:01:19.224
+We&#x27;re using typedef to define our own type.
+
+00:01:19.224 --> 00:01:23.664
+We want to create an alias, for instance, from one thing to another.
+
+00:01:23.664 --> 00:01:27.584
+So just to keep things simple at first, suppose that I&#x27;m really confused by int.
+
+00:01:27.584 --> 00:01:29.704
+It&#x27;s an integer I get, but why int?
+
+00:01:29.704 --> 00:01:30.204
+Why int?
+
+00:01:30.204 --> 00:01:34.434
+Suppose I want to create a synonym called integer for ints.
+
+00:01:34.434 --> 00:01:38.394
+I could literally say typedef int integer semicolon, and this will bring into
+
+00:01:38.394 --> 00:01:42.509
+existence a data type called integer, which doesn&#x27;t really solve a problem other
+
+00:01:42.509 --> 00:01:46.829
+than helping you remember that ints is really just short for integer, but the syntax
+
+00:01:46.829 --> 00:01:48.114
+can be as simple as that.
+
+00:01:48.114 --> 00:01:51.174
+It doesn&#x27;t need to be multiple lines with structures and
+
+00:01:51.174 --> 00:01:52.704
+Person attributes like that.
+
+00:01:52.704 --> 00:01:57.264
+So, accordingly, how can I define a data type for a string?
+
+00:01:57.264 --> 00:02:03.243
+I can say typedef char *, which is, admittedly, more mind-bending, but I want to
+
+00:02:03.243 --> 00:02:05.634
+think of it instead as a string.
+
+00:02:05.634 --> 00:02:11.394
+So, inside of cs50.h, since week 1 has been literally this line of code, a bunch of
+
+00:02:11.394 --> 00:02:12.504
+other lines too.
+
+00:02:12.504 --> 00:02:17.260
+But this one-liner, because you are including it atop your code, brings into
+
+00:02:17.260 --> 00:02:19.074
+existence the keyword string.
+
+00:02:19.074 --> 00:02:25.964
+But it&#x27;s just like doing an automatic find and replace between string and char *.
+
+00:02:25.964 --> 00:02:29.294
+That&#x27;s all that&#x27;s actually happening, really underneath the hood.
+
+00:02:29.667 --> 00:02:34.006
+Using what&#x27;s called a struct, we can create our own data structure that actually has
+
+00:02:34.006 --> 00:02:35.190
+some structure in it.
+
+00:02:35.190 --> 00:02:37.320
+It&#x27;s not just one thing like a string or an int.
+
+00:02:37.320 --> 00:02:38.490
+Maybe it&#x27;s two strings.
+
+00:02:38.490 --> 00:02:39.360
+Maybe it&#x27;s two ints.
+
+00:02:39.360 --> 00:02:40.380
+Maybe it&#x27;s one of each.
+
+00:02:40.380 --> 00:02:44.718
+So a structure can be a variable that contains any number of other
+
+00:02:44.718 --> 00:02:46.230
+variables, so to speak.
+
+00:02:46.230 --> 00:02:51.013
+And typedef is a cryptic keyword that just means define the following type-- invent
+
+00:02:51.013 --> 00:02:52.800
+the following data type for me.
+
+00:02:52.800 --> 00:02:54.490
+And the syntax is a little weird.
+
+00:02:54.490 --> 00:02:56.790
+But you say typedef struct curly brace.
+
+00:02:56.790 --> 00:03:00.584
+Inside of the curly braces, you put all of the types of variables you want to
+
+00:03:00.584 --> 00:03:02.260
+associate with this new data type.
+
+00:03:02.260 --> 00:03:06.000
+And then after the curly brace, you invent the name that you want to give it.
+
+00:03:06.000 --> 00:03:11.261
+And this will create a new data type in C called person, even though no one thought
+
+00:03:11.261 --> 00:03:15.572
+of this decades ago when C was created alongside of the ints and the
+
+00:03:15.572 --> 00:03:16.792
+floats and so forth.

@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.235
+And the way they operate is using something called the call stack.
+
+00:00:03.235 --> 00:00:05.375
+And the way the call stack works is as follows.
+
+00:00:05.375 --> 00:00:09.837
+If you call a function, basically what happens is a big chunk of memory is set aside
+
+00:00:09.837 --> 00:00:12.865
+somewhere in the system for that function to do its work.
+
+00:00:12.865 --> 00:00:16.916
+So for example, if you call a function and the first thing you do is declare a
+
+00:00:16.916 --> 00:00:21.070
+couple of variables, what&#x27;s going to happen is a stack frame or a function frame
+
+00:00:21.070 --> 00:00:25.225
+will be created, a big chunk of memory, and those variables will be given space.
+
+00:00:25.225 --> 00:00:29.581
+So if it&#x27;s three integers, you&#x27;ll get three, four-byte chunks, just like the size of
+
+00:00:29.581 --> 00:00:33.678
+an integer, as well as some space to do some calculations and whatever else the
+
+00:00:33.678 --> 00:00:34.715
+function might need.
+
+00:00:34.715 --> 00:00:36.965
+And that&#x27;s where the function will do all of its work.
+
+00:00:37.470 --> 00:00:41.763
+When you call a new function, a new frame is what&#x27;s called pushed onto
+
+00:00:41.763 --> 00:00:43.050
+the top of the stack.
+
+00:00:43.050 --> 00:00:46.688
+So if you call a new function, that function immediately gets space and memory, and
+
+00:00:46.688 --> 00:00:48.090
+is put on top of the call stack.
+
+00:00:48.090 --> 00:00:49.920
+And it becomes the active frame.
+
+00:00:49.920 --> 00:00:53.460
+And whatever was the active frame, if there was one, is on pause.
+
+00:00:53.460 --> 00:00:54.760
+It&#x27;s just sitting there.
+
+00:00:54.760 --> 00:00:58.363
+It&#x27;s a holding pattern, waiting to become the active frame again.
+
+00:00:58.420 --> 00:01:02.763
+When a function finishes its work, such as by returning, most commonly, or perhaps
+
+00:01:02.763 --> 00:01:06.895
+reaching the end of the line if it&#x27;s a void function, it doesn&#x27;t have a return
+
+00:01:06.895 --> 00:01:10.020
+value, that frame is what&#x27;s called popped off of the stack.
+
+00:01:10.020 --> 00:01:13.917
+And then the frame that was in second place, since this frame is now gone, that
+
+00:01:13.917 --> 00:01:15.150
+becomes the active frame.
+
+00:01:15.150 --> 00:01:16.390
+It resumes where it left off.
+
+00:01:16.390 --> 00:01:18.870
+If you would hit pause on that function, it&#x27;s going to pick up
+
+00:01:18.870 --> 00:01:20.070
+immediately where it left off.
+
+00:01:20.070 --> 00:01:24.515
+This is actually why recursion works because all these frames are running, but only
+
+00:01:24.515 --> 00:01:26.550
+one of them is moving at a given time.
+
+00:01:26.550 --> 00:01:29.340
+The rest of them are all running, but they&#x27;re on pause.
+
+00:01:29.340 --> 00:01:32.880
+They&#x27;re just waiting to become the new top of the stack again.
+
+00:01:33.187 --> 00:01:34.937
+So this won&#x27;t actually overflow the queue.
+
+00:01:34.937 --> 00:01:37.367
+But this one will overflow the stack.
+
+00:01:37.367 --> 00:01:42.137
+So we have a function called recurse.
+
+00:01:42.137 --> 00:01:55.017
+And recurse let&#x27;s console that log, recursion, and then return recurse.
+
+00:01:58.407 --> 00:01:59.907
+So what do we expect to happen here?
+
+00:02:02.737 --> 00:02:03.367
+Yeah.
+
+00:02:03.367 --> 00:02:05.697
+So recurse is going to console long recursion.
+
+00:02:05.697 --> 00:02:07.837
+And in return, the return value of recurse.
+
+00:02:07.837 --> 00:02:09.297
+What&#x27;s the return value of resurce?
+
+00:02:09.297 --> 00:02:12.027
+Well, it&#x27;s recurse is return value.
+
+00:02:12.027 --> 00:02:17.047
+And so we&#x27;re going to keep going down that rabbit hole until we run out of stack.
+
+00:02:17.047 --> 00:02:22.077
+So if we run this, oh, maximum call size exceeded.
+
+00:02:22.077 --> 00:02:27.237
+Because if we scroll-- I&#x27;m actually scrolling.
+
+00:02:27.237 --> 00:02:34.747
+There are a lot of these, a lot of them.
+
+00:02:34.747 --> 00:02:37.527
+So that&#x27;s what happens when we run out of stack size.

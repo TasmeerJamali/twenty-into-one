@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.855
+So indeed, we get a static semantic error of a particular kind, called the type
+
+00:00:06.855 --> 00:00:11.875
+error, saying you cannot concatenate an str and an int.
+
+00:00:15.575 --> 00:00:19.785
+Type errors are actually good things.
+
+00:00:22.625 --> 00:00:30.347
+The language does type checking in order to reduce the probability that a programmer
+
+00:00:30.347 --> 00:00:36.415
+will write a program with a meaning that will surprise its author.
+
+00:00:36.415 --> 00:00:41.917
+So it looks at it and says, somebody might have a weird guess what this means, but
+
+00:00:41.917 --> 00:00:47.485
+just to be safe, we&#x27;re going to disallow it rather than-- it could, of course, make
+
+00:00:47.485 --> 00:00:50.035
+up some funny meaning if it wanted to.
+
+00:00:50.035 --> 00:00:51.405
+But it doesn&#x27;t.
+
+00:00:51.405 --> 00:01:00.288
+And I think you&#x27;ll find type checking saves you from a lot of careless programming
+
+00:01:00.288 --> 00:01:00.792
+errors as you go on.
+
+00:01:00.792 --> 00:01:05.495
+Well, it turns out in Python and through operator overloading, there is a
+
+00:01:05.495 --> 00:01:06.865
+way to do just this.
+
+00:01:06.865 --> 00:01:11.913
+If you consult the documentation, there&#x27;s this and so many other special methods
+
+00:01:11.913 --> 00:01:13.365
+that come with classes.
+
+00:01:13.365 --> 00:01:19.905
+The third one we&#x27;ll see here is this one here-- __add__.
+
+00:01:19.905 --> 00:01:24.133
+And you&#x27;ll see that it very generically is described in the documentation is working
+
+00:01:24.133 --> 00:01:27.405
+for any object, be it a vault or str or a list or something else.
+
+00:01:27.405 --> 00:01:31.958
+By convention, it&#x27;s going to take a first argument called self, and then it&#x27;s going
+
+00:01:31.958 --> 00:01:36.511
+to take some other argument, by convention, called other. self, in effect, is going
+
+00:01:36.511 --> 00:01:41.064
+to be referring to whatever object is on the left of a plus sign. other is going to
+
+00:01:41.064 --> 00:01:45.671
+be referring to whatever is on the right-hand side of a plus sign, thereby giving us
+
+00:01:45.671 --> 00:01:50.170
+a way of describing, in code, the operand on the left and the operand on the right
+
+00:01:50.170 --> 00:01:52.035
+of the operator, plus, in between.
+
+00:01:52.035 --> 00:01:57.527
+That is to say, if I go back to VS Code here, what I&#x27;m trying to do is implement
+
+00:01:57.527 --> 00:01:58.695
+support for this.
+
+00:01:58.695 --> 00:02:04.612
+Well, let me try, without writing any other code just yet-- Python of vault.py,
+
+00:02:04.612 --> 00:02:10.155
+Enter-- TypeError: unsupported operand type(s) for +: &#x27;Vault&#x27; and &#x27;vault.&#x27;
+
+00:02:10.155 --> 00:02:14.265
+That is to say Python, at this moment, does not know what it means to
+
+00:02:14.265 --> 00:02:15.695
+add two vaults together.
+
+00:02:15.695 --> 00:02:17.115
+You and I might have an instinct.
+
+00:02:17.115 --> 00:02:21.405
+Probably want to combine the galleons and the sickles and the knuts respectively.
+
+00:02:21.405 --> 00:02:22.575
+Python doesn&#x27;t know that.
+
+00:02:22.575 --> 00:02:24.905
+It just knows that you have a new class called Vault.
+
+00:02:24.905 --> 00:02:26.865
+But let&#x27;s teach Python to do this.

@@ -1,0 +1,220 @@
+WEBVTT
+
+00:00:00.203 --> 00:00:03.773
+So let&#x27;s say you have n matrices, you want to compute their product.
+
+00:00:03.773 --> 00:00:06.415
+So you remember matrix multiplication is not commutative, I
+
+00:00:06.415 --> 00:00:07.623
+can&#x27;t reorder these things.
+
+00:00:07.623 --> 00:00:13.089
+All I can do is, if I want to do it by sequence of pairwise multiplications, is I
+
+00:00:13.089 --> 00:00:18.757
+get to choose where the parentheses are, and do whatever I want for the parentheses,
+
+00:00:18.757 --> 00:00:20.443
+because it&#x27;s associative.
+
+00:00:20.443 --> 00:00:22.103
+It doesn&#x27;t matter where they go.
+
+00:00:22.103 --> 00:00:27.230
+Now it turns out if you use straightforward matrix multiplication, really any
+
+00:00:27.230 --> 00:00:31.823
+algorithm for matrix multiplication, it matters how you parenthesize.
+
+00:00:31.823 --> 00:00:36.292
+Some will be cheaper than others, and we can use dynamic programming to find out
+
+00:00:36.292 --> 00:00:37.073
+which is best.
+
+00:00:37.073 --> 00:00:40.923
+So let me draw a simple example.
+
+00:00:40.923 --> 00:00:49.593
+Suppose I have a column vector times a row vector times a column vector.
+
+00:00:49.593 --> 00:00:52.773
+And there are two ways to compute this product.
+
+00:00:52.773 --> 00:01:03.013
+One is like this, and the other is like this.
+
+00:01:05.743 --> 00:01:09.705
+If I compute the product this way, it&#x27;s every row times every column, and then every
+
+00:01:09.705 --> 00:01:12.393
+row times every column, and every row times every column.
+
+00:01:12.393 --> 00:01:19.568
+This subresult is a square matrix, so if these are-- say everything here is n, and
+
+00:01:19.568 --> 00:01:22.193
+this will be an n by n matrix.
+
+00:01:22.193 --> 00:01:28.925
+Then we multiply it by a vector and this computation has to take, if you do it well,
+
+00:01:28.925 --> 00:01:35.576
+it will take theta n squared time, because I need to compute n squared values here,
+
+00:01:35.576 --> 00:01:40.063
+and then it&#x27;s n squared to do this final multiplication.
+
+00:01:42.763 --> 00:01:48.449
+Versus if I do it this way, I take all the rows here, multiply them on all the
+
+00:01:48.449 --> 00:01:53.623
+columns here, it&#x27;s a single number, and then I multiply by this column.
+
+00:01:53.623 --> 00:01:57.663
+This will take linear time.
+
+00:01:57.663 --> 00:02:00.700
+So this is better parenthesization than this one.
+
+00:02:00.708 --> 00:02:05.013
+Now we have a sequence of matrices here, so we naturally think of these as
+
+00:02:05.013 --> 00:02:10.047
+subproblems, but before we get to the subproblems, let me ask you, what you think
+
+00:02:10.047 --> 00:02:11.104
+you should guess?
+
+00:02:13.654 --> 00:02:18.605
+Let&#x27;s just say from the outset, if I give you this entire sequence, what feature of
+
+00:02:18.605 --> 00:02:22.244
+the solution of the optimal solution would you like to guess?
+
+00:02:22.244 --> 00:02:25.271
+Can&#x27;t know the whole solution, because there&#x27;s exponentially
+
+00:02:25.271 --> 00:02:26.584
+many ways to parenthesize.
+
+00:02:26.584 --> 00:02:31.874
+What&#x27;s one piece of it that you&#x27;d like to guess that will make progress?
+
+00:02:31.874 --> 00:02:32.374
+Any idea?
+
+00:02:35.624 --> 00:02:36.624
+It&#x27;s not so easy.
+
+00:02:43.234 --> 00:02:45.444
+Well, wouldn&#x27;t you need the last operation?
+
+00:02:45.444 --> 00:02:48.194
+What&#x27;s the last operation we&#x27;re going to do, exactly.
+
+00:02:51.764 --> 00:02:56.444
+You might call it the outermost multiplication or the last multiplication.
+
+00:03:03.954 --> 00:03:13.695
+So that&#x27;s going to look like we somehow multiply a 0 through ak minus 1, and then we
+
+00:03:13.695 --> 00:03:21.234
+somehow multiply aK through an minus 1, and this is the last one.
+
+00:03:21.234 --> 00:03:22.664
+So now we have two subproblems.
+
+00:03:22.664 --> 00:03:26.399
+Somehow we want to multiply this, somehow-- I mean, there&#x27;s got to be some last
+
+00:03:26.399 --> 00:03:27.014
+thing you do.
+
+00:03:27.014 --> 00:03:29.244
+I don&#x27;t know what it is, so just guess it.
+
+00:03:29.244 --> 00:03:34.234
+Try all possibilities for k, it&#x27;s got to be one of them, take the best.
+
+00:03:34.234 --> 00:03:39.681
+If somehow we know the optimal way to do a0 to k minus 1 and the optimal way to ak
+
+00:03:39.681 --> 00:03:41.874
+to an minus 1, then we&#x27;re golden.
+
+00:03:42.220 --> 00:03:46.051
+This is supposed to be the solution to the subproblem i colon j.
+
+00:03:46.051 --> 00:03:47.525
+I want to write it
+
+00:03:47.525 --> 00:03:52.701
+recursively, in terms of smaller subproblems, and I want to minimize the cost, so
+
+00:03:52.701 --> 00:03:54.810
+I&#x27;m going to write a min overall.
+
+00:03:54.810 --> 00:04:00.609
+And for each choice of k, so there&#x27;s going to be a for loop, I&#x27;m going to use Python
+
+00:04:00.609 --> 00:04:02.610
+notation here with iterators.
+
+00:04:02.610 --> 00:04:11.920
+So k is going to be in the range, I think range ij is correct.
+
+00:04:11.920 --> 00:04:16.720
+I&#x27;m going to double check there&#x27;s no off by 1&#x27;s here.
+
+00:04:16.720 --> 00:04:18.950
+Says i plus 1j.
+
+00:04:18.950 --> 00:04:20.300
+I think that&#x27;s probably right.
+
+00:04:28.040 --> 00:04:37.648
+Once I choose where k is, where I&#x27;m going to split my multiplication, I do the cost
+
+00:04:37.648 --> 00:04:47.140
+for i up to k, that&#x27;s the left multiplication, plus the cost for k up to j, plus--
+
+00:04:47.140 --> 00:04:52.580
+so those are the two recursive multiplications.
+
+00:04:52.580 --> 00:04:55.620
+So then I also have to do this outermost one.
+
+00:04:55.620 --> 00:04:56.840
+So how much does that cost?
+
+00:04:56.840 --> 00:05:06.724
+Well, it&#x27;s something, so cost of the product ai colon k times the product ak colon
+
+00:05:06.724 --> 00:05:07.266
+j.
+
+00:05:07.266 --> 00:05:16.487
+So I&#x27;m assuming I can compute this cost, not even going to try to write down a
+
+00:05:16.487 --> 00:05:24.080
+general formula, you could do it, it&#x27;s not hard, it&#x27;s like xyz.
+
+00:05:26.200 --> 00:05:28.160
+For a standard matrix multiplication algorithm.
+
+00:05:28.160 --> 00:05:31.721
+But whatever algorithm you&#x27;re using, assuming you could figure out the dimensions of
+
+00:05:31.721 --> 00:05:34.645
+this matrix, it doesn&#x27;t matter how it&#x27;s computed, the dimensions will
+
+00:05:34.645 --> 00:05:35.450
+always be the same.
+
+00:05:35.450 --> 00:05:40.052
+You compute the dimensions of this matrix that will result from that product, it&#x27;s
+
+00:05:40.052 --> 00:05:43.742
+always going to be the first dimension here, with the last dimension there.

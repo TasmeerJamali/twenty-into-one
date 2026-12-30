@@ -1,0 +1,208 @@
+WEBVTT
+
+00:00:00.273 --> 00:00:03.473
+So let me tell you just for fun, as an example.
+
+00:00:07.013 --> 00:00:11.613
+This Pocket Cube, which is a two by two by two Rubik&#x27;s Cube.
+
+00:00:11.613 --> 00:00:15.927
+What we have in mind is called the configuration graph
+
+00:00:15.927 --> 00:00:18.563
+or sometimes configuration space.
+
+00:00:18.563 --> 00:00:20.783
+But it&#x27;s a graph, so we&#x27;ll call it a graph.
+
+00:00:24.123 --> 00:00:31.553
+This graph has a vertex for each possible state of the cube.
+
+00:00:40.423 --> 00:00:42.613
+So this is a state.
+
+00:00:43.623 --> 00:00:51.253
+For every move-- every move takes you from one configuration to another.
+
+00:00:51.253 --> 00:00:54.343
+You could traverse it in one direction and make that move.
+
+00:00:54.343 --> 00:00:55.593
+You could also undo that move.
+
+00:00:55.593 --> 00:01:00.323
+Because every move is undoable in a Rubik&#x27;s Cube, this graph is undirected.
+
+00:01:00.323 --> 00:01:03.953
+Or you can think of it as every edge works in both directions.
+
+00:01:03.953 --> 00:01:04.993
+So this is a move.
+
+00:01:04.993 --> 00:01:07.213
+It&#x27;s called a quarter twist.
+
+00:01:07.213 --> 00:01:09.023
+This is a controversy if you will.
+
+00:01:09.023 --> 00:01:11.813
+Some people allow a whole half twist as a single move.
+
+00:01:11.813 --> 00:01:15.763
+Whether you define that as a single move or a double move is not that big a deal.
+
+00:01:15.763 --> 00:01:19.303
+It just changes some of the answers.
+
+00:01:19.303 --> 00:01:22.353
+But you&#x27;re still exploring essentially the same graph.
+
+00:01:22.750 --> 00:01:27.608
+So we said before, that we&#x27;re going to build a graph where the vertices are
+
+00:01:27.608 --> 00:01:31.351
+configurations, and the edges are moves that get us from
+
+00:01:31.351 --> 00:01:34.225
+one configuration to another configuration.
+
+00:01:34.225 --> 00:01:39.615
+Can they afford to build this graph first and then run BFS on it?
+
+00:01:39.615 --> 00:01:40.955
+Not going to work, right?
+
+00:01:40.955 --> 00:01:44.175
+We don&#x27;t have enough RAM for this.
+
+00:01:44.175 --> 00:01:48.345
+So instead we&#x27;re going to have to operate on an implicit graph for presentation.
+
+00:01:48.345 --> 00:01:51.105
+Well, fortunately, BFS doesn&#x27;t want the whole graph.
+
+00:01:51.105 --> 00:01:56.452
+The way BFS works is it has a list of nodes that it has to visit, and when it visits
+
+00:01:56.452 --> 00:01:58.935
+a node, it wants to know its neighbors.
+
+00:01:58.935 --> 00:02:01.045
+And that&#x27;s it.
+
+00:02:01.045 --> 00:02:02.165
+Yes?
+
+00:02:02.165 --> 00:02:04.055
+Everyone happy with it?
+
+00:02:04.055 --> 00:02:09.538
+So all they have to do is, in order to build this implicit graph representation, is
+
+00:02:09.538 --> 00:02:13.435
+we have to know the start node, So BFS can start somewhere.
+
+00:02:13.435 --> 00:02:16.877
+And we have to be able to give it a node, we have to be able to
+
+00:02:16.877 --> 00:02:18.625
+generate all the neighbor nodes.
+
+00:02:18.625 --> 00:02:23.576
+So given the configuration, we have to be able to generate the configurations that
+
+00:02:23.576 --> 00:02:25.917
+would result by applying most of that configuration.
+
+00:02:25.936 --> 00:02:27.996
+That&#x27;s the cool thing about BFS.
+
+00:02:27.996 --> 00:02:29.526
+Yeah, BFS explores the vertices.
+
+00:02:29.526 --> 00:02:31.326
+Sometimes, that&#x27;s all you care about.
+
+00:02:31.326 --> 00:02:35.904
+But in some sense, what really matters, is it finds the shortest way to get from
+
+00:02:35.904 --> 00:02:37.106
+anywhere to anywhere.
+
+00:02:37.106 --> 00:02:42.170
+For a Rubik&#x27;s Cube, that&#x27;s nice because you run BFS from the start
+
+00:02:42.170 --> 00:02:44.166
+state of the Rubik&#x27;s Cube.
+
+00:02:44.166 --> 00:02:46.096
+Then you say, oh, I&#x27;m in this state.
+
+00:02:46.096 --> 00:02:47.626
+You look up this state.
+
+00:02:47.626 --> 00:02:48.546
+You look at its level.
+
+00:02:48.546 --> 00:02:51.496
+It says, oh, you can get there in nine steps.
+
+00:02:51.496 --> 00:02:53.166
+That&#x27;s, I think, the average.
+
+00:02:53.166 --> 00:02:54.406
+So I&#x27;m guessing.
+
+00:02:54.406 --> 00:02:56.156
+I don&#x27;t know how to do this in nine steps.
+
+00:02:59.376 --> 00:03:01.126
+Great, so now you know how to solve it.
+
+00:03:01.126 --> 00:03:02.626
+You just look at the parent pointer.
+
+00:03:02.626 --> 00:03:03.996
+The parent pointer gives you another configuration.
+
+00:03:03.996 --> 00:03:05.936
+You say, oh, what move was that?
+
+00:03:05.936 --> 00:03:07.386
+And then you do that move.
+
+00:03:07.386 --> 00:03:08.846
+I&#x27;m not going to solve it.
+
+00:03:08.846 --> 00:03:10.266
+Then you look at the parent pointer of that.
+
+00:03:10.266 --> 00:03:10.956
+You do that move.
+
+00:03:10.956 --> 00:03:12.416
+You look at the parent pointer of that.
+
+00:03:12.416 --> 00:03:12.986
+You do that move.
+
+00:03:12.986 --> 00:03:15.855
+Eventually, you&#x27;ll get to the solved state, and you will do it
+
+00:03:15.855 --> 00:03:17.336
+using the fewest possible moves.
+
+00:03:17.336 --> 00:03:22.842
+So if you can afford to put the whole graph in memory, which you can&#x27;t for a big
+
+00:03:22.842 --> 00:03:28.418
+Rubik&#x27;s Cube but you can for a small one, then this will give you a strategy, the
+
+00:03:28.418 --> 00:03:33.306
+optimal strategy, God&#x27;s algorithm if you will, for every configuration.
+
+00:03:33.306 --> 00:03:35.106
+It solves all of them.
+
+00:03:35.106 --> 00:03:36.417
+Which is great.

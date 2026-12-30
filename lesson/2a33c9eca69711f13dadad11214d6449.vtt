@@ -1,0 +1,343 @@
+WEBVTT
+
+00:00:00.042 --> 00:00:04.962
+Now, beyond social engineering, there&#x27;s another threat that&#x27;s a variant of that, but
+
+00:00:04.962 --> 00:00:06.602
+is more technical in nature.
+
+00:00:06.602 --> 00:00:07.472
+And that is phishing.
+
+00:00:07.472 --> 00:00:11.072
+And most of you probably have heard about phishing in this context.
+
+00:00:11.072 --> 00:00:15.639
+And you can think about it sort of physically like going fishing, but trying to hook
+
+00:00:15.639 --> 00:00:18.902
+a sucker, someone like me or you who is duped into providing
+
+00:00:18.902 --> 00:00:20.642
+information that they shouldn&#x27;t.
+
+00:00:20.642 --> 00:00:22.772
+And this very often happens via emails.
+
+00:00:22.772 --> 00:00:27.939
+Odds are, if you go through your spam folder sometime, you will see emails that seem
+
+00:00:27.939 --> 00:00:33.044
+to be coming from paypal.com or seem to be coming from Google or maybe a politician
+
+00:00:33.044 --> 00:00:33.782
+or the like.
+
+00:00:33.782 --> 00:00:39.636
+And very often those emails are encouraging you to click a link and maybe make a
+
+00:00:39.636 --> 00:00:44.393
+donation, click a link, maybe change your password, click a link,
+
+00:00:44.393 --> 00:00:46.442
+and verify your information.
+
+00:00:46.442 --> 00:00:51.285
+Phishing is all about trying to use social engineering, in this case in a technical
+
+00:00:51.285 --> 00:00:56.187
+way, to try to convince you through very convincing looking emails and even websites
+
+00:00:56.187 --> 00:01:00.855
+that it is a legitimate email from paypal.com or it is a legitimate email from a
+
+00:01:00.855 --> 00:01:05.582
+politician or it is a legitimate email or request from a teacher here at Harvard.
+
+00:01:05.582 --> 00:01:06.602
+But it&#x27;s not.
+
+00:01:06.602 --> 00:01:11.709
+What they&#x27;re trying to do, the adversaries in this case, are prey on your trust for
+
+00:01:11.709 --> 00:01:13.862
+those certain companies or persons.
+
+00:01:13.862 --> 00:01:19.305
+They&#x27;re trying to prey on your comfort with familiar user interfaces, things that
+
+00:01:19.305 --> 00:01:20.582
+you&#x27;ve seen before.
+
+00:01:20.582 --> 00:01:24.926
+But unfortunately, it&#x27;s all too easy for an adversary to make a very
+
+00:01:24.926 --> 00:01:30.038
+official-looking email, to make a very legitimate-looking website, even one that
+
+00:01:30.038 --> 00:01:34.382
+looks identical to paypal.com, identical to Gmail or other services.
+
+00:01:34.382 --> 00:01:38.984
+And frankly, if you take some of CS50&#x27;s other courses, it kind of boils down to copy
+
+00:01:38.984 --> 00:01:43.366
+and paste in the simplest of scenarios, just copying and pasting some legitimate
+
+00:01:43.366 --> 00:01:45.722
+website and pretending that you own it too.
+
+00:01:46.003 --> 00:01:51.766
+It turns out that the attacks with which you&#x27;re familiar in the real world, namely
+
+00:01:51.766 --> 00:01:55.843
+phishing attacks, are all too easily waged via HTML alone.
+
+00:01:55.843 --> 00:01:59.578
+To be phished typically means to receive some kind of spam email that&#x27;s trying to
+
+00:01:59.578 --> 00:02:03.221
+trick you into clicking on a link that purports to be legitimate, but is really
+
+00:02:03.221 --> 00:02:06.956
+taking you to some adversary-- some bad guy&#x27;s website that&#x27;s trying to steal your
+
+00:02:06.956 --> 00:02:10.553
+credit card information, your username, your password, or something like that.
+
+00:02:10.553 --> 00:02:14.125
+And those emails in Gmail, in Outlook, and other tools, they
+
+00:02:14.125 --> 00:02:15.673
+themselves are using HTML.
+
+00:02:15.673 --> 00:02:19.998
+Any time you get an email that&#x27;s not just black and white text, but has colors, and
+
+00:02:19.998 --> 00:02:22.343
+maybe images and formatting, it&#x27;s using HTML.
+
+00:02:22.343 --> 00:02:26.813
+So HTML is used not only for web pages, not only for mobile apps, but also for
+
+00:02:26.813 --> 00:02:27.673
+emails as well.
+
+00:02:27.673 --> 00:02:31.143
+And here&#x27;s how easy it is to, unfortunately, deceive users.
+
+00:02:31.143 --> 00:02:36.470
+Suppose that I still have a link here to Harvard, but I actually changed the actual
+
+00:02:36.470 --> 00:02:37.753
+href to be yale.edu.
+
+00:02:37.753 --> 00:02:43.132
+If I go back to my actual browser here and close my developer tools and click
+
+00:02:43.132 --> 00:02:47.323
+Reload, the page still says, like the HTML, &quot;Visit Harvard.&quot;
+
+00:02:47.323 --> 00:02:51.986
+And this is super-subtle, but if I hover over this link, in the bottom corner of my
+
+00:02:51.986 --> 00:02:56.143
+browser now I&#x27;m actually going to be led to yale.edu if I click this link.
+
+00:02:56.143 --> 00:03:00.373
+In fact, if I actually do that, voila, now I&#x27;m actually at yale.edu.
+
+00:03:00.373 --> 00:03:01.903
+So not a big deal in this case.
+
+00:03:01.903 --> 00:03:04.543
+I&#x27;m just sending one student from one place to another.
+
+00:03:04.543 --> 00:03:08.516
+But you could imagine making a website that looks like a bank&#x27;s website, that looks
+
+00:03:08.516 --> 00:03:12.488
+like Paypal&#x27;s website, that looks like something legitimate, such that when I click
+
+00:03:12.488 --> 00:03:16.461
+on a link-- no one&#x27;s really looking in the bottom left-hand corner of their browser
+
+00:03:16.461 --> 00:03:17.083
+all the time.
+
+00:03:17.083 --> 00:03:22.272
+You could all too easily trick a user into visiting a page, and maybe filling out a
+
+00:03:22.272 --> 00:03:25.273
+form on a page that they didn&#x27;t actually intend.
+
+00:03:25.273 --> 00:03:29.517
+And we say this not to empower you to do such things, but the opposite-- to detect
+
+00:03:29.517 --> 00:03:31.173
+when such behavior is happening.
+
+00:03:31.173 --> 00:03:35.391
+And frankly, getting into the habit of hovering over links that you&#x27;re a little
+
+00:03:35.391 --> 00:03:37.793
+suspicious about is probably a good practice.
+
+00:03:37.793 --> 00:03:43.087
+But for today, know just how easily these threats can be waged, and why there are so
+
+00:03:43.087 --> 00:03:45.167
+many of these threats to us online.
+
+00:03:45.402 --> 00:03:50.157
+For example, let me go ahead and go to bankofamerica.com, just
+
+00:03:50.157 --> 00:03:52.152
+Bank of America&#x27;s website.
+
+00:03:52.152 --> 00:03:54.102
+You can go to any other website instead.
+
+00:03:54.102 --> 00:03:58.285
+If I wanted to create a fake version of Bank of America&#x27;s website, for example, to
+
+00:03:58.285 --> 00:04:02.417
+trick people into thinking they&#x27;re going to Bank of America&#x27;s website when really
+
+00:04:02.417 --> 00:04:06.651
+they&#x27;re going to my website, well, then what I can do is just go ahead and view the
+
+00:04:06.651 --> 00:04:07.672
+source of this page.
+
+00:04:07.672 --> 00:04:10.192
+I go ahead and view page source.
+
+00:04:10.192 --> 00:04:14.242
+And here is all of the HTML for Bank of America&#x27;s website.
+
+00:04:14.242 --> 00:04:19.912
+And nothing then stops me from copying all this content, going into an HTML file,
+
+00:04:19.912 --> 00:04:23.692
+and creating a new file that I&#x27;ll just call bank.html.
+
+00:04:23.692 --> 00:04:29.346
+And I&#x27;ll go ahead and paste in the contents of that HTML file, secure then all of
+
+00:04:29.346 --> 00:04:30.952
+Bank of America&#x27;s HTML.
+
+00:04:30.952 --> 00:04:36.698
+And now, if I open up bank.html-- that HTML file that I have now written, but really
+
+00:04:36.698 --> 00:04:39.982
+just copied from Bank of America-- I open it up.
+
+00:04:39.982 --> 00:04:44.932
+And now here, on my page, is a web page that appears to look like Bank of America.
+
+00:04:44.932 --> 00:04:47.422
+It&#x27;s using all of Bank of America&#x27;s HTML.
+
+00:04:47.422 --> 00:04:52.382
+But instead, it is my HTML page and not, actually, Bank of America.
+
+00:04:52.382 --> 00:04:57.333
+And so you might imagine combining these to create an even more concerning attack
+
+00:04:57.333 --> 00:05:00.878
+vector where, instead of linking to google.com, let me try
+
+00:05:00.878 --> 00:05:02.712
+and link to bankofamerica.com.
+
+00:05:02.712 --> 00:05:08.024
+But where I&#x27;m actually going to link to is bank.html, my version
+
+00:05:08.024 --> 00:05:10.432
+of Bank of America&#x27;s website.
+
+00:05:10.432 --> 00:05:15.684
+Now, if I open up link.html, here appears to be a link that links me
+
+00:05:15.684 --> 00:05:17.152
+to Bank of America.
+
+00:05:17.152 --> 00:05:21.502
+If I click on that link, I get to a page that looks like Bank of America&#x27;s website.
+
+00:05:21.502 --> 00:05:23.512
+But it&#x27;s not Bank of America&#x27;s website.
+
+00:05:23.512 --> 00:05:26.742
+It&#x27;s my bank.html file that I have written.
+
+00:05:26.742 --> 00:05:31.610
+It just so happens to look like Bank of America&#x27;s website because I copied all of
+
+00:05:31.610 --> 00:05:32.872
+that underlying HTML.
+
+00:05:32.872 --> 00:05:36.112
+So HTML has the ability to describe the structure of our web page.
+
+00:05:36.112 --> 00:05:40.612
+But anytime you&#x27;re writing this HTML, it&#x27;s good to be mindful of the fact that
+
+00:05:40.612 --> 00:05:44.362
+anyone can copy your HTML, could theoretically pretend to be you.
+
+00:05:44.660 --> 00:05:51.797
+And the final bit that web browsers do to try to help us along in this plan is for
+
+00:05:51.797 --> 00:05:58.848
+the UI aspect, they&#x27;re going to introduce some kind of a lock icon that users are
+
+00:05:58.848 --> 00:06:00.240
+supposed to see.
+
+00:06:00.240 --> 00:06:04.909
+So there&#x27;s a lock icon in your browser, plus you&#x27;re supposed to look at the URL to
+
+00:06:04.909 --> 00:06:06.730
+figure out which site you&#x27;re on.
+
+00:06:06.730 --> 00:06:11.610
+Now that&#x27;s how web browser developers expect you to think of the world.
+
+00:06:11.610 --> 00:06:15.977
+Like, if you&#x27;re ever entering confidential stuff into some website, then you should
+
+00:06:15.977 --> 00:06:20.290
+look at the URL, make sure that&#x27;s the actual host name that you want to be talking
+
+00:06:20.290 --> 00:06:24.551
+to, and then look for some sort of a lock icon, and then you should assume things
+
+00:06:24.551 --> 00:06:25.340
+are good to go.
+
+00:06:25.340 --> 00:06:27.320
+So that&#x27;s the UI aspect of it.
+
+00:06:27.320 --> 00:06:27.940
+It&#x27;s not great.
+
+00:06:27.940 --> 00:06:33.674
+It turns out that many phishing sites will just include an image of a lock icon in
+
+00:06:33.674 --> 00:06:36.540
+the site itself and have a different URL.
+
+00:06:36.540 --> 00:06:42.669
+And if you don&#x27;t know exactly what to look for or what&#x27;s going on, a user might be
+
+00:06:42.669 --> 00:06:43.790
+fooled by this.
+
+00:06:43.790 --> 00:06:49.370
+So this UI side is a little messy, partly because users are messy, like humans.
+
+00:06:49.370 --> 00:06:52.220
+And it&#x27;s really hard to tell what&#x27;s the right thing to do here.

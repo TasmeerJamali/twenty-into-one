@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.045 --> 00:00:05.099
+One is this notion of rate limiting where we might want to make sure that no user is
+
+00:00:05.099 --> 00:00:09.852
+able to make more than a certain number of requests to an API in any particular
+
+00:00:09.852 --> 00:00:10.755
+amount of time.
+
+00:00:10.755 --> 00:00:14.775
+This is in response to a security threat that has to do with the scalability of a
+
+00:00:14.775 --> 00:00:18.844
+system, which is known as a DOS or Denial of Service Attack where, effectively, if
+
+00:00:18.844 --> 00:00:22.964
+you just make a whole bunch of requests to a single server over, and over, and over
+
+00:00:22.964 --> 00:00:26.934
+again, you could potentially shut down that system because you&#x27;re making so many
+
+00:00:26.934 --> 00:00:30.805
+requests that it&#x27;s not able to handle that many requests all at the same time.
+
+00:00:30.805 --> 00:00:35.055
+And for that reason, because it&#x27;s so easy to make an API request-- you can do so
+
+00:00:35.055 --> 00:00:39.253
+using just a single line of Python or JavaScript, for example-- APIs will often
+
+00:00:39.253 --> 00:00:43.716
+institute some kind of rate limiting to limit the number of requests you can make so
+
+00:00:43.716 --> 00:00:48.072
+that you&#x27;re not going to overwhelm the server or overwhelm the database that needs
+
+00:00:48.072 --> 00:00:50.835
+to be queried in order to respond to those requests.
+
+00:00:50.875 --> 00:00:56.288
+Well, a computer, long story short, only has so much memory, only can do so much per
+
+00:00:56.288 --> 00:00:57.142
+unit of time.
+
+00:00:57.142 --> 00:01:01.958
+And if you completely distract a computer or server by all of these requests that
+
+00:01:01.958 --> 00:01:06.714
+are bogus, then the good requests from the real, users the real customers, can&#x27;t
+
+00:01:06.714 --> 00:01:08.082
+necessarily squeeze in.
+
+00:01:08.082 --> 00:01:10.662
+And so you&#x27;re denying service to other people.
+
+00:01:10.662 --> 00:01:13.722
+And distributed is particularly malicious.
+
+00:01:13.722 --> 00:01:14.262
+Why?
+
+00:01:14.262 --> 00:01:18.259
+Well, once a company figured out what&#x27;s happening, like Google, they could just
+
+00:01:18.259 --> 00:01:22.407
+block with their firewall my IP address, for instance, coming from my phone, or my
+
+00:01:22.407 --> 00:01:23.622
+laptop, or other device.
+
+00:01:23.622 --> 00:01:26.706
+Once they know where the attack is coming from, they can just deny or
+
+00:01:26.706 --> 00:01:28.002
+they can block service there.
+
+00:01:28.002 --> 00:01:32.804
+But if it&#x27;s distributed, if it&#x27;s coming from all of us or thousands of people,
+
+00:01:32.804 --> 00:01:36.252
+thousands of IP addresses, then it gets a little harder.
+
+00:01:36.252 --> 00:01:40.542
+Technically, they could just block all of our IP addresses, thousands of IPs.
+
+00:01:40.542 --> 00:01:45.388
+But very often, you and I share IP addresses if we&#x27;re on the same campus, on the
+
+00:01:45.388 --> 00:01:46.782
+same corporate network.
+
+00:01:46.782 --> 00:01:51.795
+Even though locally we might have unique addresses, to the outside world we might
+
+00:01:51.795 --> 00:01:55.632
+all share one public address from our whole company or school.
+
+00:01:55.632 --> 00:02:00.250
+And at some point, it&#x27;s not going to be in Google&#x27;s best interest in this story to
+
+00:02:00.250 --> 00:02:02.052
+block all of those IP addresses.
+
+00:02:02.052 --> 00:02:06.925
+Because then we might be denying service to actual good people on this campus, at
+
+00:02:06.925 --> 00:02:11.738
+this company, who just happened to be on the same network as this attacker or as
+
+00:02:11.738 --> 00:02:13.122
+this infected computer.
+
+00:02:13.500 --> 00:02:17.754
+Well, beyond just wreaking havoc on your own computer, by deleting all of your
+
+00:02:17.754 --> 00:02:22.379
+files, spamming people, bitcoin mining, and the like, actually what adversaries have
+
+00:02:22.379 --> 00:02:26.619
+been increasingly been doing over the years is creating botnets, so to speak.
+
+00:02:26.619 --> 00:02:31.545
+That is it turns out it&#x27;s more valuable to an adversary not to completely disable
+
+00:02:31.545 --> 00:02:36.593
+your system, because that doesn&#x27;t really serve them long term, but maybe to install
+
+00:02:36.593 --> 00:02:40.059
+software on your computer that&#x27;s just constantly running.
+
+00:02:40.059 --> 00:02:42.369
+And it&#x27;s not actually doing anything bad to you.
+
+00:02:42.369 --> 00:02:46.029
+None of your files are deleted, no spam is being sent, but you are infected.
+
+00:02:46.029 --> 00:02:49.239
+And there&#x27;s just some piece of software constantly running on your computer.
+
+00:02:49.239 --> 00:02:52.722
+But maybe this adversary has somehow figured out how to infect not just your
+
+00:02:52.722 --> 00:02:56.527
+computer, but my computer, and your computer, and your computer, and your computer,
+
+00:02:56.527 --> 00:02:59.139
+and hundreds, thousannds of other computers in the world.
+
+00:02:59.139 --> 00:03:04.628
+Now, if this software is smart and it&#x27;s constantly listening for commands, an
+
+00:03:04.628 --> 00:03:10.617
+attacker can send some kind of commands, not unlike those virtual envelopes, to this
+
+00:03:10.617 --> 00:03:16.391
+entire botnet of computers and say, OK computers, now everyone at the same moment
+
+00:03:16.391 --> 00:03:21.881
+start attacking some server, or everyone at this moment start sending emails,
+
+00:03:21.881 --> 00:03:25.089
+everyone at this moment start mining bitcoin.
+
+00:03:25.089 --> 00:03:30.434
+And so you can leverage the network of hundreds or thousands of computers all at
+
+00:03:30.434 --> 00:03:34.509
+once and have a much more powerful attack therefore possible.
+
+00:03:34.509 --> 00:03:36.519
+And what form do those attacks take?
+
+00:03:36.519 --> 00:03:40.869
+Well, quite often what we&#x27;d call a denial of service attack, or DOS.
+
+00:03:40.869 --> 00:03:42.819
+And this is exactly as the name suggests.
+
+00:03:42.819 --> 00:03:47.054
+Sometimes adversaries&#x27; goal in life is just to deny service to everyone else,
+
+00:03:47.054 --> 00:03:50.739
+whether it&#x27;s for political reasons, financial reasons, or the like.
+
+00:03:50.739 --> 00:03:55.020
+It&#x27;s one thing for me on me on my laptop or my phone to maybe visit-- maybe I&#x27;m a
+
+00:03:55.020 --> 00:03:59.142
+little annoyed at Google today, so I go to google.com, and then I keep hitting
+
+00:03:59.142 --> 00:04:03.159
+reload, reload, reload, reload-- or faster-- reload, reload, reload, reload.
+
+00:04:03.159 --> 00:04:08.058
+I&#x27;m trying to deny service to other people, but realistically, Google has way more
+
+00:04:08.058 --> 00:04:13.077
+resources than me, so a denial of service attack only really works if you have a lot
+
+00:04:13.077 --> 00:04:17.199
+of resources yourself, more resources than the site you&#x27;re attacking.

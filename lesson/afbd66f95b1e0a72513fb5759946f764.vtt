@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.118
+So a queue, similar to a stack, is another kind of data structure that we can use to
+
+00:00:04.118 --> 00:00:06.100
+maintain data in an organized way.
+
+00:00:06.100 --> 00:00:10.690
+Similar to a stack, it can be implemented as an array or a linked list.
+
+00:00:10.690 --> 00:00:15.574
+Unlike a stack, the rules that we use to determine when things get added and removed
+
+00:00:15.574 --> 00:00:17.900
+from a queue are a little bit different.
+
+00:00:17.900 --> 00:00:25.695
+Unlike a stack, which is a LIFO structure, last in, first out, a queue is a FIFO
+
+00:00:25.695 --> 00:00:28.958
+structure, FIFO, first in, first out.
+
+00:00:29.018 --> 00:00:33.048
+Similar to a stack, we have two operations that we can perform on queues.
+
+00:00:33.048 --> 00:00:38.864
+The names are enqueue, which is to add a new element to the end of the queue, and
+
+00:00:38.864 --> 00:00:44.248
+dequeue, which is to remove the oldest element from the front of the queue.
+
+00:00:44.248 --> 00:00:49.470
+So we&#x27;re going to add elements onto the end of the queue, and we&#x27;re going to remove
+
+00:00:49.470 --> 00:00:51.798
+elements from the front of the queue.
+
+00:00:51.798 --> 00:00:56.131
+Again, with the stack, we were adding elements to the top of the stack and removing
+
+00:00:56.131 --> 00:00:57.958
+elements from the top of the stack.
+
+00:00:57.958 --> 00:01:02.148
+So with enqueue, it&#x27;s adding to the end, removing from the front.
+
+00:01:02.148 --> 00:01:06.390
+So the oldest thing in there is always the next thing to come out if
+
+00:01:06.390 --> 00:01:07.750
+we try and dequeue something.
+
+00:01:08.234 --> 00:01:12.424
+But now what if I wanted to add another element to our list?
+
+00:01:12.424 --> 00:01:12.814
+Right?
+
+00:01:12.824 --> 00:01:14.644
+What if I wanted to add something else?
+
+00:01:14.654 --> 00:01:18.484
+We&#x27;ll recall that and see if we wanted to make our race bigger.
+
+00:01:18.574 --> 00:01:23.516
+We had to go through a whole process of various tedious things from allocating the
+
+00:01:23.516 --> 00:01:25.264
+memory in the very beginning.
+
+00:01:25.484 --> 00:01:30.035
+Reallocating the memory to resize the arrays, make them bigger, accounting for how
+
+00:01:30.035 --> 00:01:34.531
+much bigger we want them error checking along the way to make sure we&#x27;re actually
+
+00:01:34.531 --> 00:01:36.584
+getting back the memory that we want.
+
+00:01:36.684 --> 00:01:41.124
+But in Python now all it takes to add another element to the list is
+
+00:01:41.124 --> 00:01:42.234
+one line of code.
+
+00:01:42.364 --> 00:01:50.177
+So now if I simply write my list dot append and inside of the parentheses, I put the
+
+00:01:50.177 --> 00:01:57.711
+value or the element, I would like to add to the list that is all it takes and it
+
+00:01:57.711 --> 00:02:00.874
+gets added to the end of our list.

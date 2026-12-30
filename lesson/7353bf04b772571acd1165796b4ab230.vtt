@@ -1,0 +1,298 @@
+WEBVTT
+
+00:00:00.363 --> 00:00:02.283
+And for that you need a visual diagnostic.
+
+00:00:02.283 --> 00:00:06.583
+Like, how do I check if something departs from being normal, for example?
+
+00:00:06.583 --> 00:00:11.533
+How do I check if a distribution-- why is a distribution not a uniform distribution?
+
+00:00:11.533 --> 00:00:13.903
+Why is a distribution not an exponential distribution?
+
+00:00:13.903 --> 00:00:15.063
+There&#x27;s many, many, right?
+
+00:00:15.063 --> 00:00:19.281
+If I have an exponential distribution and half of my values are negative, for
+
+00:00:19.281 --> 00:00:23.883
+example, well, there&#x27;s like pretty obvious reasons why it should not be exponential.
+
+00:00:23.883 --> 00:00:28.998
+But it could be the case that it&#x27;s just the tails are little heavier or there&#x27;s more
+
+00:00:28.998 --> 00:00:30.703
+concentration at some point.
+
+00:00:30.703 --> 00:00:32.023
+Maybe it has two modes.
+
+00:00:32.023 --> 00:00:33.613
+There&#x27;s things like this.
+
+00:00:33.613 --> 00:00:39.365
+But the real thing, we don&#x27;t believe that the Gaussian is so important because it
+
+00:00:39.365 --> 00:00:41.283
+looks like this close to 0.
+
+00:00:41.283 --> 00:00:45.715
+What we like about the Gaussian is that the tails here decay at this rate--
+
+00:00:45.715 --> 00:00:50.443
+exponential minus x squared over 2 that we described in the maybe first lecture.
+
+00:00:50.443 --> 00:00:53.828
+And in particular, if there were like kinks around here, it
+
+00:00:53.828 --> 00:00:55.263
+wouldn&#x27;t matter too much.
+
+00:00:55.263 --> 00:00:58.673
+This is not what makes issues for the Gaussian.
+
+00:00:58.673 --> 00:01:04.927
+And so what we want is to have a visual diagnostic that tells us if the tails of my
+
+00:01:04.927 --> 00:01:10.353
+distribution are comparable to the tails of a Gaussian one, for example.
+
+00:01:10.353 --> 00:01:14.497
+And those are what&#x27;s called quantile-quantile plots, and in
+
+00:01:14.497 --> 00:01:16.253
+particular-- or QQ plots.
+
+00:01:16.253 --> 00:01:21.487
+And the basic QQ plots we&#x27;re going to be using are the ones that are called normal
+
+00:01:21.487 --> 00:01:25.637
+QQ plots that are comparing your data to a Gaussian distribution,
+
+00:01:25.637 --> 00:01:27.233
+or a normal distribution.
+
+00:01:27.233 --> 00:01:31.400
+But in general, you could be comparing your data to any distribution you want.
+
+00:01:31.717 --> 00:01:36.233
+And the way you do this is by comparing the quantiles of your data, the empirical
+
+00:01:36.233 --> 00:01:39.634
+quantiles, to the quantiles of the actual distribution you&#x27;re
+
+00:01:39.634 --> 00:01:41.307
+trying to compare yourself to.
+
+00:01:41.307 --> 00:01:47.487
+So this, in a way, is a visual way of performing these goodness-of-fit tests.
+
+00:01:47.487 --> 00:01:51.327
+And what&#x27;s nice about visual is that there&#x27;s room for debate.
+
+00:01:51.327 --> 00:01:54.819
+You can see something that somebody else cannot see, and you can always-- because
+
+00:01:54.819 --> 00:01:56.587
+you want to say that things are Gaussian.
+
+00:01:56.587 --> 00:02:02.954
+And we&#x27;ll see some examples where you can actually say it if you are good at debate,
+
+00:02:02.954 --> 00:02:06.517
+but it&#x27;s actually going to be clearly not true.
+
+00:02:06.517 --> 00:02:07.017
+All right.
+
+00:02:07.017 --> 00:02:09.007
+So this is a quick and easy check.
+
+00:02:09.007 --> 00:02:10.467
+That&#x27;s something I do all the time.
+
+00:02:10.467 --> 00:02:11.997
+You give me data, I&#x27;m just going to run this.
+
+00:02:11.997 --> 00:02:17.343
+One of the first things I do so I can check if I can start entering the Gaussian
+
+00:02:17.343 --> 00:02:20.217
+world without compromising myself too much.
+
+00:02:20.217 --> 00:02:25.780
+And the idea is to say, well, if F is close to-- if F-- if my data comes from an F,
+
+00:02:25.780 --> 00:02:31.074
+and if I know that Fn is close to F, then rather than computing some norm, some
+
+00:02:31.074 --> 00:02:36.168
+number that tells me how far they are, summarizing how far they are, I could
+
+00:02:36.168 --> 00:02:40.257
+actually plot the two functions and see if they&#x27;re far apart.
+
+00:02:40.257 --> 00:02:45.667
+So let&#x27;s think for one second what this kind of a plot would look like.
+
+00:02:45.667 --> 00:02:47.377
+Well, I would go between 0 and 1.
+
+00:02:47.377 --> 00:02:48.917
+That&#x27;s where everything would happen.
+
+00:02:48.917 --> 00:02:51.967
+Let&#x27;s say my distribution is the Gaussian distribution.
+
+00:02:51.967 --> 00:02:56.397
+So this is the CDF of N(0, 1).
+
+00:02:56.687 --> 00:03:02.390
+What should happen if all these points-- if all my points actually come from F, from
+
+00:03:02.390 --> 00:03:04.427
+a distribution that has CDF F?
+
+00:03:04.427 --> 00:03:05.287
+What should happen?
+
+00:03:05.287 --> 00:03:06.037
+What should I see?
+
+00:03:09.377 --> 00:03:14.634
+Well, since Fn should be close to F, Fn inverse should be close to F inverse, which
+
+00:03:14.634 --> 00:03:17.927
+means that this point should be close to that point.
+
+00:03:17.927 --> 00:03:19.637
+This point should be close to that point.
+
+00:03:19.637 --> 00:03:28.303
+So ideally, if I actually pick the right F, I should see a plot that looks like
+
+00:03:28.303 --> 00:03:35.652
+this, something where all my points are very close to the line y is
+
+00:03:35.652 --> 00:03:37.627
+equal to x, right?
+
+00:03:37.627 --> 00:03:42.437
+And I&#x27;m going to have some fluctuations, but something very close to this.
+
+00:03:42.437 --> 00:03:44.987
+Now, that&#x27;s if F is exactly the right one.
+
+00:03:44.987 --> 00:03:54.595
+If F is not exactly the right one, in particular, in the case of a Gaussian one, if
+
+00:03:54.595 --> 00:04:03.277
+I actually plotted here the quantiles-- so if I plotted F 0, 1 of t, right?
+
+00:04:03.277 --> 00:04:07.759
+So let&#x27;s say those are the ones I actually plot, but I really don&#x27;t know what-- mu
+
+00:04:07.759 --> 00:04:09.727
+hat is not 0 and sigma hat is not 0.
+
+00:04:09.727 --> 00:04:12.037
+And so this is not the one I should be getting.
+
+00:04:12.037 --> 00:04:20.082
+Since we actually know that phi of mu hat sigma hat squared t is equal to phi 0, 1
+
+00:04:20.082 --> 00:04:28.127
+of t minus mu hat divided by sigma hat, there&#x27;s just this change of axis, which is
+
+00:04:28.127 --> 00:04:30.187
+actually very simple.
+
+00:04:30.187 --> 00:04:35.758
+This change of axis is just a simple translation scaling, which means that this line
+
+00:04:35.758 --> 00:04:40.135
+here is going to be transformed into another line with a different
+
+00:04:40.135 --> 00:04:42.257
+slope and a different intercept.
+
+00:04:42.257 --> 00:04:47.413
+And so some software will actually decide to go with this curve and just show you
+
+00:04:47.413 --> 00:04:52.506
+what the reference curve should be, rather than actually putting everything back
+
+00:04:52.506 --> 00:04:54.097
+onto the 45-degree curve.
+
+00:04:54.097 --> 00:04:55.847
+So if you get any straight line?
+
+00:04:55.847 --> 00:04:58.017
+Any straight line, you&#x27;re happy.
+
+00:04:58.017 --> 00:05:00.167
+I mean, depending on the software.
+
+00:05:00.210 --> 00:05:04.233
+But so here what you expect to see is that all the plots should be
+
+00:05:04.233 --> 00:05:06.000
+on the 45-degree line, right?
+
+00:05:06.000 --> 00:05:07.420
+This should be the right one.
+
+00:05:07.420 --> 00:05:10.520
+And if you see, when I start having 10,000 samples, this
+
+00:05:10.520 --> 00:05:12.070
+is exactly what&#x27;s happening.
+
+00:05:12.070 --> 00:05:13.520
+So this is as good as it gets.
+
+00:05:13.520 --> 00:05:17.890
+This is an N(0, 1) plotted against the theoretical quantile of an N(0, 1).
+
+00:05:17.890 --> 00:05:19.680
+As good as it gets.
+
+00:05:19.680 --> 00:05:24.649
+And if you see, for the second one, which is 50, sample size of size-- sample of
+
+00:05:24.649 --> 00:05:27.320
+size 50, there is some fudge factor, right?
+
+00:05:27.320 --> 00:05:29.900
+I mean, those things-- doesn&#x27;t look like there&#x27;s a straight line, right?
+
+00:05:29.900 --> 00:05:34.222
+It sort of appears that there are some weird things happening here
+
+00:05:34.222 --> 00:05:35.400
+at the lower tail.
+
+00:05:35.400 --> 00:05:38.686
+And the reason why this is happening is because we&#x27;re trying to
+
+00:05:38.686 --> 00:05:39.990
+compare the tails, right?
+
+00:05:39.990 --> 00:05:44.096
+When I look at this picture, the only thing that goes wrong somehow is always at the
+
+00:05:44.096 --> 00:05:47.615
+tip, because those are sort of rare and extreme values, and they&#x27;re sort
+
+00:05:47.615 --> 00:05:48.690
+of all over the place.
+
+00:05:48.690 --> 00:05:52.200
+And so things are never really super smooth and super clean.
+
+00:05:52.200 --> 00:05:54.510
+So this is what your best shot is.

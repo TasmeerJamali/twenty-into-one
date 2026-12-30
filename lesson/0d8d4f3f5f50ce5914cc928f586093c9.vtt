@@ -1,0 +1,259 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.897
+Yeah, at the time-- the whole internet set of protocols was designed I guess about
+
+00:00:04.897 --> 00:00:05.959
+40 years ago now.
+
+00:00:05.959 --> 00:00:07.629
+The requirements were totally different.
+
+00:00:07.629 --> 00:00:12.084
+It was to connect a bunch of relatively trusting sites that all knew
+
+00:00:12.084 --> 00:00:13.329
+each other by name.
+
+00:00:13.329 --> 00:00:17.679
+And I think this is often the case in any system that becomes successful.
+
+00:00:17.679 --> 00:00:18.859
+The requirements change.
+
+00:00:18.859 --> 00:00:22.289
+So it used to be that this was a protocol for a small number of sites.
+
+00:00:22.289 --> 00:00:23.789
+Now it&#x27;s the entire world.
+
+00:00:23.789 --> 00:00:26.429
+And you don&#x27;t know all the people connected to the internet by name anymore.
+
+00:00:26.429 --> 00:00:29.729
+You can&#x27;t call them up on the phone if they do something bad, et cetera.
+
+00:00:29.729 --> 00:00:32.429
+So I think this is a story for many of the protocols we look at.
+
+00:00:32.429 --> 00:00:35.819
+And many of you guys have questions, like, what the hell were these guys thinking?
+
+00:00:35.819 --> 00:00:36.569
+This is so broken.
+
+00:00:36.569 --> 00:00:39.069
+But in fact, they were designing a totally different system.
+
+00:00:39.069 --> 00:00:39.919
+It got adopted.
+
+00:00:39.919 --> 00:00:43.319
+Same for the web, like we were looking at in the last couple of weeks.
+
+00:00:43.319 --> 00:00:45.209
+It was designed for a very different goal.
+
+00:00:45.209 --> 00:00:46.199
+And it expanded.
+
+00:00:46.199 --> 00:00:50.918
+And you sort of have these growing pains you have to figure out how to make the
+
+00:00:50.918 --> 00:00:53.009
+protocol adapt to new requirements.
+
+00:00:53.009 --> 00:00:56.989
+And another thing that somewhat suddenly happened is I think people also in the
+
+00:00:56.989 --> 00:01:01.019
+process gained a much greater appreciation for the kinds of problems you have to
+
+00:01:01.019 --> 00:01:02.229
+worry about in security.
+
+00:01:02.229 --> 00:01:06.490
+And it used to be the case that you didn&#x27;t really understand all the things that you
+
+00:01:06.490 --> 00:01:09.129
+should worry about an attacker doing to your system.
+
+00:01:09.129 --> 00:01:13.174
+And I think it&#x27;s partly for this reason that it&#x27;s sort of interesting to look at
+
+00:01:13.174 --> 00:01:17.321
+what happened to TCP security, what went wrong, how could we fix it, et cetera, to
+
+00:01:17.321 --> 00:01:21.467
+both figure out what kinds of problems you might want to avoid when designing your
+
+00:01:21.467 --> 00:01:24.856
+own protocols, and also what&#x27;s the right mindset for thinking about
+
+00:01:24.856 --> 00:01:26.019
+these kinds of attacks.
+
+00:01:26.296 --> 00:01:31.306
+But it turns out to also be useful for providing some security properties.
+
+00:01:31.306 --> 00:01:33.356
+Here&#x27;s an example of these requirements changing.
+
+00:01:33.356 --> 00:01:36.356
+So initially, no one was thinking TCP provides any security properties.
+
+00:01:36.356 --> 00:01:41.323
+But then applications started using TCP and sort of relying on these TCP connections
+
+00:01:41.323 --> 00:01:46.053
+not being able to be broken by some arbitrary attacker, or an attacker not being
+
+00:01:46.053 --> 00:01:49.246
+able to inject data into your existing TCP connection.
+
+00:01:49.246 --> 00:01:54.827
+And all of a sudden, this mechanism that was initially meant for just packet
+
+00:01:54.827 --> 00:01:58.720
+ordering now gets used to guarantee some semblance of
+
+00:01:58.720 --> 00:02:00.996
+security for these connections.
+
+00:02:00.996 --> 00:02:10.924
+So in this case, I guess the problem stems from what could a server assume about
+
+00:02:10.924 --> 00:02:13.406
+this TCP connection.
+
+00:02:13.406 --> 00:02:19.628
+So typically, the server assumes-- implicitly, you might imagine-- that this
+
+00:02:19.628 --> 00:02:25.276
+connection is established with the right client at this IP address C.
+
+00:02:25.276 --> 00:02:27.536
+It seems like a natural thing to assume.
+
+00:02:27.536 --> 00:02:29.876
+Is there any basis for making this assumption?
+
+00:02:29.876 --> 00:02:35.476
+If a server gets this message saying, here&#x27;s some data on this connection from a
+
+00:02:35.476 --> 00:02:41.356
+client to a server, and it has sequence number C, why might the server conclude that
+
+00:02:41.356 --> 00:02:44.646
+this was actually the real client sending this?
+
+00:02:44.646 --> 00:02:46.936
+Because the sequence number is hard to guess.
+
+00:02:46.936 --> 00:02:50.530
+Right, so that&#x27;s sort of the implicit thing going on, that it has to have the right
+
+00:02:50.530 --> 00:02:51.526
+sequence number C here.
+
+00:02:51.948 --> 00:02:56.819
+All right, and I guess the sort of last bad thing that happens because these
+
+00:02:56.819 --> 00:03:00.281
+sequence numbers are somewhat predictable is just data
+
+00:03:00.281 --> 00:03:02.588
+injection into existing connections.
+
+00:03:02.588 --> 00:03:08.091
+So suppose there is some protocol like rlogin, but maybe rlogin doesn&#x27;t-- suppose we
+
+00:03:08.091 --> 00:03:13.529
+have some hypothetical protocol that&#x27;s kind of like rlogin, but actually it doesn&#x27;t
+
+00:03:13.529 --> 00:03:15.298
+do IP-based authentication.
+
+00:03:15.298 --> 00:03:18.698
+You have to type in your password to log in, all this great stuff.
+
+00:03:18.698 --> 00:03:22.432
+The problem is once you&#x27;ve typed your password, maybe your TCP connection is just
+
+00:03:22.432 --> 00:03:24.368
+established and can accept arbitrary data.
+
+00:03:24.368 --> 00:03:27.408
+So wait for one of you guys to log into a machine, type in your password.
+
+00:03:27.408 --> 00:03:28.548
+I don&#x27;t know what that password is.
+
+00:03:28.548 --> 00:03:32.079
+But once you&#x27;ve established TCP connection, I&#x27;ll just try to guess your sequence
+
+00:03:32.079 --> 00:03:34.638
+number and inject some data into your existing connection.
+
+00:03:34.638 --> 00:03:38.712
+So if I can guess your sequence numbers correctly, then this allows me to make it
+
+00:03:38.712 --> 00:03:41.830
+pretend like you&#x27;ve typed some command after you authenticated
+
+00:03:41.830 --> 00:03:43.288
+correctly with your password.
+
+00:03:43.288 --> 00:03:50.225
+So this all sort of suggests that you really don&#x27;t want to rely on these 32-bit
+
+00:03:50.225 --> 00:03:53.167
+sequence numbers for providing security.
+
+00:03:53.167 --> 00:03:59.009
+You shouldn&#x27;t really be relying on TCP to provide security very strongly.
+
+00:03:59.009 --> 00:04:01.089
+Because you&#x27;re right, it&#x27;s only 4 billion guesses.
+
+00:04:01.089 --> 00:04:05.656
+And you can probably send that many packets certainly within a day if you have a
+
+00:04:05.656 --> 00:04:06.969
+fast enough connection.
+
+00:04:09.699 --> 00:04:13.713
+So it&#x27;s sort of an interesting argument we&#x27;re having here in the sense that at some
+
+00:04:13.713 --> 00:04:15.309
+level, TCP is hopefully insecure.
+
+00:04:15.309 --> 00:04:16.459
+Because it&#x27;s only 32 bits.
+
+00:04:16.459 --> 00:04:18.279
+There&#x27;s no way we could make it secure.
+
+00:04:18.279 --> 00:04:22.994
+But I think many applications rely on it enough that not providing any security at
+
+00:04:22.994 --> 00:04:26.559
+all is so much of a nuisance that it really becomes a problem.
+
+00:04:26.559 --> 00:04:28.249
+But you&#x27;re absolutely right.
+
+00:04:28.249 --> 00:04:32.283
+In practice, you do want to do some sort of encryption on top of this that will
+
+00:04:32.283 --> 00:04:36.521
+provide stronger guarantees that no one tampered with your data, but where the keys
+
+00:04:36.521 --> 00:04:37.899
+are more than 32 bits long.
+
+00:04:43.309 --> 00:04:48.242
+It still turns out to be useful to prevent people from tampering with TCP
+
+00:04:48.242 --> 00:04:48.667
+connections in most cases.

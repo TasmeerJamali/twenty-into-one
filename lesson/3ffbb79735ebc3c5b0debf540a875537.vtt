@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.517
+I know you&#x27;re tired and you&#x27;re quiet, but if I were to give you an exam, one of the
+
+00:00:05.517 --> 00:00:09.200
+20 questions I would give you on vocabulary is ledgers.
+
+00:00:09.200 --> 00:00:14.320
+Because ledgers matter to blockchain, and blockchain matters to ledgers.
+
+00:00:14.320 --> 00:00:21.287
+I&#x27;m not saying that there is no use for blockchain technology absent ledgers, but
+
+00:00:21.287 --> 00:00:28.511
+I&#x27;m hard pressed to think of a really good use case within finance, at least, unless
+
+00:00:28.511 --> 00:00:33.500
+you have some ledger, some recordation of things of value.
+
+00:00:33.500 --> 00:00:37.479
+If you&#x27;re keeping a record of things of value, then the immutable nature of
+
+00:00:37.479 --> 00:00:39.230
+blockchain becomes more relevant.
+
+00:00:42.610 --> 00:00:47.346
+If it&#x27;s not things of value, I&#x27;m just saying I&#x27;m a little bit harder pressed to say,
+
+00:00:47.346 --> 00:00:50.560
+well, you need the complexity of this database structure.
+
+00:00:50.560 --> 00:00:55.314
+You could use other database structures to keep it, even though Stuart Haber has
+
+00:00:55.314 --> 00:00:59.950
+that wonderful blockchain that&#x27;s published in The New York Times for notaries.
+
+00:01:02.530 --> 00:01:06.230
+So ledgers are records of economic activity and financial relationships.
+
+00:01:06.230 --> 00:01:08.830
+They are embedded in every part of finance.
+
+00:01:08.830 --> 00:01:12.058
+Insurance companies have ledgers, investment banks have ledgers,
+
+00:01:12.058 --> 00:01:13.420
+central banks have ledgers.
+
+00:01:13.420 --> 00:01:19.162
+They are embedded in every part and they have been around for thousands of years,
+
+00:01:19.162 --> 00:01:24.975
+and they&#x27;re right at the center of blockchain because the UTXO set in Bitcoin is a
+
+00:01:24.975 --> 00:01:26.180
+form of a ledger.
+
+00:01:26.180 --> 00:01:30.125
+And there&#x27;s an account based ledger in Etherium.
+
+00:01:30.125 --> 00:01:38.930
+Agricultural products are something of value, whether it&#x27;s corn, wheat, grapes.
+
+00:01:38.930 --> 00:01:40.400
+It&#x27;s something of value.
+
+00:01:40.400 --> 00:01:46.799
+And when it moves from one owner to another owner, if you keep that on a ledger, you
+
+00:01:46.799 --> 00:01:52.360
+can record that Amanda has the grapes, and Gary no longer has the grapes.
+
+00:01:52.360 --> 00:01:58.241
+And another thing that blockchains help with is they lower the
+
+00:01:58.241 --> 00:02:01.940
+cost of reconciling multiple databases.
+
+00:02:01.940 --> 00:02:06.557
+We could keep-- as in agriculture-- we can keep
+
+00:02:06.557 --> 00:02:10.190
+separate ledgers, separate databases.
+
+00:02:10.190 --> 00:02:14.630
+The farmers keeping their database.
+
+00:02:14.630 --> 00:02:20.122
+The wholesaler with the grain elevators are keeping their database, and up the
+
+00:02:20.122 --> 00:02:25.824
+supply chain, from the farm, to the grain elevator, to the millers and merchants,
+
+00:02:25.824 --> 00:02:30.470
+all the way to General Mills, all the way to Kroger and the store.
+
+00:02:30.470 --> 00:02:34.573
+Right now, those are multiple databases that, by and large,
+
+00:02:34.573 --> 00:02:36.380
+don&#x27;t have to communicate.
+
+00:02:36.380 --> 00:02:41.810
+So the question is, will Walmart get to the place where that&#x27;s a good idea?
+
+00:02:41.810 --> 00:02:48.812
+But I&#x27;m just pointing out if you&#x27;re moving things of value where you want to keep
+
+00:02:48.812 --> 00:02:55.986
+final settlement that you know who owns that thing of value in ledgers, and lastly,
+
+00:02:55.986 --> 00:02:59.530
+if you want to lower any reconciliation--
+
+00:03:03.750 --> 00:03:10.507
+if you have multiple ledgers and things of value, blockchain, I
+
+00:03:10.507 --> 00:03:12.285
+think, is more valuable.

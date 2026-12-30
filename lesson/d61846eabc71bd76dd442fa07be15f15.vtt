@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.136 --> 00:00:05.563
+Let&#x27;s assume that I have some hypothesized line that I think fits this data, y
+
+00:00:05.563 --> 00:00:06.816
+equals ax plus b.
+
+00:00:06.816 --> 00:00:09.007
+I know the a and the b.
+
+00:00:09.007 --> 00:00:09.946
+I&#x27;ve hypothesized it.
+
+00:00:09.946 --> 00:00:16.577
+Then predicted will basically say given the x value, the line predicts here&#x27;s what
+
+00:00:16.577 --> 00:00:18.356
+the y value should be.
+
+00:00:18.356 --> 00:00:23.366
+And so I&#x27;m going to take the difference between those two and square them.
+
+00:00:23.366 --> 00:00:24.616
+So the difference makes sense.
+
+00:00:24.616 --> 00:00:28.113
+It tells me how far away is the observed value from what the line
+
+00:00:28.113 --> 00:00:29.296
+predicts it should be.
+
+00:00:29.296 --> 00:00:30.206
+Why am I squaring it?
+
+00:00:30.206 --> 00:00:31.376
+Well, there are two reasons.
+
+00:00:31.376 --> 00:00:35.026
+The first one is that squaring is going to get rid of the sign.
+
+00:00:35.026 --> 00:00:39.554
+It shouldn&#x27;t matter if my observed value is some amount above the predicted value or
+
+00:00:39.554 --> 00:00:42.896
+some amount below-- the same amount below the predicted value.
+
+00:00:42.896 --> 00:00:45.376
+The displacement in direction shouldn&#x27;t matter.
+
+00:00:45.376 --> 00:00:47.326
+It&#x27;s how far away is it.
+
+00:00:47.326 --> 00:00:50.876
+Now, you could say, well, why not just use absolute value?
+
+00:00:50.876 --> 00:00:55.761
+And the answer is you could, but we&#x27;re going to see in a couple of slides that by
+
+00:00:55.761 --> 00:00:59.680
+using the square we get a really nice property that helps us find
+
+00:00:59.680 --> 00:01:01.006
+the best fitting line.
+
+00:01:01.006 --> 00:01:05.596
+So my objective function here basically says, given a bunch of observed values, use
+
+00:01:05.596 --> 00:01:10.240
+the hypothesized line to predict what the value should be, measure the difference in
+
+00:01:10.240 --> 00:01:14.497
+the y direction-- which is what I&#x27;m doing because I&#x27;m measuring predicted and
+
+00:01:14.497 --> 00:01:17.206
+observed y values-- square them, sum them all up.
+
+00:01:17.479 --> 00:01:18.989
+What are we doing here?
+
+00:01:18.989 --> 00:01:22.356
+We&#x27;re fitting a curve, which is a function of the independent
+
+00:01:22.356 --> 00:01:24.289
+variable to the dependent variable.
+
+00:01:24.289 --> 00:01:25.369
+What does it mean by that?
+
+00:01:25.369 --> 00:01:26.719
+I&#x27;ve got a set of x values.
+
+00:01:26.719 --> 00:01:30.199
+I&#x27;m trying to predict what the y values should be, the displacement should be.
+
+00:01:30.199 --> 00:01:32.299
+I want to get a good fit to that.
+
+00:01:32.299 --> 00:01:36.279
+The idea is that given an independent value, it gives me an estimate of what it
+
+00:01:36.279 --> 00:01:40.159
+should be, and I really want to know which fit provides the better estimates.
+
+00:01:40.159 --> 00:01:45.105
+And since I was simply minimizing mean squared error, average square error, an
+
+00:01:45.105 --> 00:01:50.179
+obvious thing to do is just to use the goodness of fit by looking at that error.
+
+00:01:50.179 --> 00:01:54.229
+Why not just measure where am I on that surface and see which one does better?
+
+00:01:54.229 --> 00:01:58.239
+Or actually it would be two surfaces, one for a linear fit, one for a quadratic one.
+
+00:02:00.159 --> 00:02:01.279
+We&#x27;ll do what we always do.
+
+00:02:01.279 --> 00:02:02.679
+Let&#x27;s write a little bit of code.
+
+00:02:02.679 --> 00:02:05.959
+I can write something that&#x27;s going to get the average, mean squared error.
+
+00:02:05.959 --> 00:02:09.659
+Takes in a set of data points, a set of predicted values, simply measures the
+
+00:02:09.659 --> 00:02:13.552
+difference between them, squares them, adds them all up in a little loop here and
+
+00:02:13.552 --> 00:02:16.099
+returns that divided by the number of samples I have.
+
+00:02:16.099 --> 00:02:18.153
+So it gives me the average squared error.
+
+00:02:18.184 --> 00:02:22.534
+Let&#x27;s compare the linear fit to a quadratic fit.
+
+00:02:22.534 --> 00:02:25.554
+So now I&#x27;m using polyfit with a degree of 2.
+
+00:02:30.094 --> 00:02:31.344
+See what we get here.
+
+00:02:33.664 --> 00:02:41.994
+Well our eyes tell us it&#x27;s not a perfect fit, but it&#x27;s a lot better fit, right.
+
+00:02:41.994 --> 00:02:46.229
+So this is suggesting that maybe the arrow is traveling in a parabola,
+
+00:02:46.229 --> 00:02:47.924
+rather than a straight line.
+
+00:02:52.404 --> 00:02:56.334
+The next question is, our eyes tell us it&#x27;s better.
+
+00:02:56.334 --> 00:02:58.984
+How much better?
+
+00:02:58.984 --> 00:03:03.134
+How do we go about measuring which fit is better?
+
+00:03:06.894 --> 00:03:12.862
+Recall that we started by saying what polyfit is doing is minimizing
+
+00:03:12.862 --> 00:03:14.794
+the mean square error.
+
+00:03:14.794 --> 00:03:19.052
+So one way to compare two fits would be to say what&#x27;s the mean square
+
+00:03:19.052 --> 00:03:20.164
+error of the line?
+
+00:03:20.164 --> 00:03:23.134
+What&#x27;s the mean square error of the parabola?
+
+00:03:23.134 --> 00:03:28.034
+Well, pretty clear it&#x27;s going to be smaller for the parabola.
+
+00:03:28.034 --> 00:03:32.494
+So that would tell us OK it is a better fit.
+
+00:03:32.494 --> 00:03:40.018
+And in fact computing the mean square error is a good way to compare the
+
+00:03:40.018 --> 00:03:42.944
+fit of two different curves.
+
+00:03:42.944 --> 00:03:51.096
+On the other hand, it&#x27;s not particularly useful for telling us the goodness of the
+
+00:03:51.096 --> 00:03:53.284
+fit in absolute terms.
+
+00:03:53.284 --> 00:03:59.284
+So I can tell you that the parabola is better than the line, but in some sense mean
+
+00:03:59.284 --> 00:04:04.634
+square error can&#x27;t be used to tell me how good it is in an absolute sense.

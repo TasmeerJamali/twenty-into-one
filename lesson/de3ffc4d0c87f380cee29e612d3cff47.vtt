@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.174
+So you can also represent negative numbers, which is useful, and this is called the
+
+00:00:04.174 --> 00:00:05.810
+two&#x27;s complement representation.
+
+00:00:05.810 --> 00:00:10.730
+And here&#x27;s the formula for computing the two&#x27;s complement representation of a word.
+
+00:00:10.730 --> 00:00:17.900
+So for bit 0 all the way up to bit w minus 2, you do the same thing as above.
+
+00:00:17.900 --> 00:00:26.902
+But for the leftmost bit or bit w minus 1, you subtract that bit multiplied by 2 to
+
+00:00:26.902 --> 00:00:28.420
+the w minus 1.
+
+00:00:28.420 --> 00:00:35.120
+So for this example here, we saw 2 plus 4 plus 16.
+
+00:00:35.120 --> 00:00:36.650
+That&#x27;s the same as above.
+
+00:00:36.650 --> 00:00:42.658
+But for the leftmost bit, since we have a 1 here, we&#x27;re going to subtract 2 the 7,
+
+00:00:42.658 --> 00:00:43.610
+which is 128.
+
+00:00:43.610 --> 00:00:50.540
+And this gives us the signed value for the integer, which is negative 106.
+
+00:00:50.540 --> 00:00:51.960
+Does that make sense?
+
+00:00:51.960 --> 00:00:54.420
+Any questions about this representation?
+
+00:00:58.580 --> 00:01:05.492
+So the leftmost bit is known as a sign bit because it tells you whether you need to
+
+00:01:05.492 --> 00:01:08.740
+subtract by this negative value or not.
+
+00:01:08.740 --> 00:01:11.030
+So if it&#x27;s 0, then you don&#x27;t have to subtract anything.
+
+00:01:11.030 --> 00:01:16.940
+If it&#x27;s 1, then you subtract by a large integer value.
+
+00:01:16.940 --> 00:01:21.620
+So in two&#x27;s complement, the all 0&#x27;s word is just 0.
+
+00:01:21.620 --> 00:01:24.590
+So you just apply the above formula and everything is 0.
+
+00:01:24.590 --> 00:01:27.970
+So you just get 0.
+
+00:01:27.970 --> 00:01:29.800
+What&#x27;s the value of the all 1&#x27;s word?
+
+00:01:33.200 --> 00:01:33.700
+Yes.
+
+00:01:33.700 --> 00:01:35.020
+1.
+
+00:01:35.020 --> 00:01:37.390
+Negative 1, right?
+
+00:01:37.390 --> 00:01:43.630
+So the reason why it&#x27;s negative 1, so you can just use the formula.
+
+00:01:43.630 --> 00:01:46.780
+And we&#x27;re going to sum up a bunch of powers of 2.
+
+00:01:46.780 --> 00:01:49.990
+All of the x sub k&#x27;s are going to be 1.
+
+00:01:49.990 --> 00:01:56.421
+So we&#x27;re summing up 2 to the k from k equals 0 to w minus 2, and that&#x27;s a geometric
+
+00:01:56.421 --> 00:02:00.140
+series which sums to 2 to the w minus 1 minus 1.
+
+00:02:00.140 --> 00:02:04.600
+And then for the sign bit, we&#x27;re going to subtract 2 to the w minus 1.
+
+00:02:04.932 --> 00:02:10.851
+And this leads to important identity which says that x plus the one&#x27;s complement of
+
+00:02:10.851 --> 00:02:16.842
+x-- the one&#x27;s complement is just all the bits of x flipped-- is equal to negative 1.
+
+00:02:16.842 --> 00:02:22.037
+This is because if you add x with all of it bits flipped, then you&#x27;re just going to
+
+00:02:22.037 --> 00:02:23.852
+end up with the all 1&#x27;s word.
+
+00:02:23.852 --> 00:02:27.572
+And we saw on the previous slide that that&#x27;s equal to negative 1.
+
+00:02:27.572 --> 00:02:32.994
+And from this identity, we have that negative x is equal to the one&#x27;s complement of
+
+00:02:32.994 --> 00:02:33.582
+x plus 1.
+
+00:02:33.582 --> 00:02:38.952
+So this relates the two&#x27;s complement to the one&#x27;s complement representation.
+
+00:02:38.952 --> 00:02:41.232
+Let&#x27;s look at an example.
+
+00:02:41.232 --> 00:02:46.382
+So let&#x27;s look at-- let&#x27;s say x is equal to this constant here.
+
+00:02:46.382 --> 00:02:52.982
+The one&#x27;s complement of x or tilde of x is just all of the bits of x flipped.
+
+00:02:52.982 --> 00:02:58.532
+And then to get negative x, we add 1 to the one&#x27;s complement of x.
+
+00:02:58.532 --> 00:03:04.651
+And the fact of adding 1 here is we&#x27;re going to take the rightmost 0 bit in the
+
+00:03:04.651 --> 00:03:07.362
+one&#x27;s complement, flip that to a 1.
+
+00:03:07.362 --> 00:03:11.342
+And then for all of the bits to the right of that, we flip them to 0&#x27;s.
+
+00:03:14.502 --> 00:03:19.954
+So another way to see this is you look at the representation of x and you flip all
+
+00:03:19.954 --> 00:03:25.407
+of the bits up to the rightmost 1 but not including that rightmost 1 bit, and then
+
+00:03:25.407 --> 00:03:27.402
+you just copy everything over.

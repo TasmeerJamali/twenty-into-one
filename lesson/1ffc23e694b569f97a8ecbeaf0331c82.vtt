@@ -1,0 +1,271 @@
+WEBVTT
+
+00:00:00.202 --> 00:00:04.473
+Recall again that the Markov model really just refers to some sequence of events
+
+00:00:04.473 --> 00:00:08.850
+that happen one time step after a one time step, where every unit has some ability
+
+00:00:08.850 --> 00:00:13.227
+to predict what the next unit is going to be-- or maybe the past two units predict
+
+00:00:13.227 --> 00:00:17.551
+with the next unit is going to be, or the past three predict with the next one is
+
+00:00:17.551 --> 00:00:18.192
+going to be.
+
+00:00:18.192 --> 00:00:23.072
+And we can use a Markov model and apply it to language for a very naive and simple
+
+00:00:23.072 --> 00:00:27.834
+approach at trying to generate natural language, at getting our AI to be able to
+
+00:00:27.834 --> 00:00:29.262
+speak English-like text.
+
+00:00:29.262 --> 00:00:33.597
+And the way it&#x27;s going to work is we&#x27;re going to say something like, come up with
+
+00:00:33.597 --> 00:00:35.202
+some probability distribution.
+
+00:00:35.202 --> 00:00:39.917
+Given these two words, what is the probability distribution over what the third word
+
+00:00:39.917 --> 00:00:42.162
+could possibly be based on all the data?
+
+00:00:42.162 --> 00:00:45.582
+If you see it was, what are the possible third words we might?
+
+00:00:45.582 --> 00:00:47.112
+Have how often do they come up?
+
+00:00:47.112 --> 00:00:51.117
+And using that information, we can try and construct what we expect
+
+00:00:51.117 --> 00:00:52.372
+the third word to be.
+
+00:00:52.372 --> 00:00:56.837
+And if you keep doing this, the effect is that our Markov model can effectively
+
+00:00:56.837 --> 00:01:01.471
+start to generate text-- can be able to generate text that was not in the original
+
+00:01:01.471 --> 00:01:04.692
+corpus, but that sounds kind of like the original corpus.
+
+00:01:04.692 --> 00:01:09.052
+It&#x27;s using the same sorts of rules that the original corpus was using.
+
+00:01:09.083 --> 00:01:13.247
+So once we&#x27;ve done this, once we&#x27;ve done the tokenization, once we&#x27;ve built up our
+
+00:01:13.247 --> 00:01:16.193
+corpus of n-grams, what can we do with that information?
+
+00:01:16.193 --> 00:01:19.688
+Well, the one thing that we might try, is we could build a Markov chain, which you
+
+00:01:19.688 --> 00:01:21.863
+might recall from when we talked about probability.
+
+00:01:21.863 --> 00:01:26.882
+Recall that a Markov chain is some sequence of values where we can predict one value
+
+00:01:26.882 --> 00:01:29.273
+based on the values that came before it.
+
+00:01:29.273 --> 00:01:34.309
+And as a result, if we know all of the common n-grams in the English language, what
+
+00:01:34.309 --> 00:01:39.224
+words tend to be associated with what other words in sequence, we can use that to
+
+00:01:39.224 --> 00:01:42.683
+predict what word might come next in a sequence of words.
+
+00:01:42.683 --> 00:01:47.406
+And so we could build a Markov chain for language in order to try to generate
+
+00:01:47.406 --> 00:01:52.253
+natural language that follows the same statistical patterns as some input data.
+
+00:01:52.253 --> 00:01:56.603
+So let&#x27;s take a look at that and build a Markov chain for natural language.
+
+00:01:56.603 --> 00:02:01.133
+And as input, I&#x27;m going to use the works of William Shakespeare.
+
+00:02:01.133 --> 00:02:05.311
+So here, I have a file, shakespeare.txt, which is just a bunch of
+
+00:02:05.311 --> 00:02:07.433
+the works of William Shakespeare.
+
+00:02:07.433 --> 00:02:10.463
+It&#x27;s a long text file, so plenty of data to analyze.
+
+00:02:10.463 --> 00:02:15.337
+And here in generator.py, I&#x27;m using a third-party python library in order
+
+00:02:15.337 --> 00:02:16.673
+to do this analysis.
+
+00:02:16.673 --> 00:02:21.533
+We&#x27;re going to read in the sample of text, and then we&#x27;re going to train a Markov
+
+00:02:21.533 --> 00:02:23.033
+model based on that text.
+
+00:02:23.033 --> 00:02:27.083
+And then we&#x27;re going to have the Markov chain generate some sentences.
+
+00:02:27.083 --> 00:02:31.487
+We&#x27;re going to generate a sentence that doesn&#x27;t appear in the original text, but
+
+00:02:31.487 --> 00:02:35.726
+that follows the same statistical patterns, that&#x27;s generating it based on the
+
+00:02:35.726 --> 00:02:40.131
+n-grams, trying to predict what word is likely to come next that we would expect
+
+00:02:40.131 --> 00:02:42.113
+based on those statistical patterns.
+
+00:02:42.113 --> 00:02:47.643
+So we&#x27;ll go ahead and go into our Markov directory, run this generator with the
+
+00:02:47.643 --> 00:02:50.303
+works of William Shakespeare as input.
+
+00:02:50.303 --> 00:02:54.991
+And what we&#x27;re going to get, are five new sentences, where these sentences are not
+
+00:02:54.991 --> 00:02:59.736
+necessarily sentences from the original input text itself, but just that follow the
+
+00:02:59.736 --> 00:03:01.223
+same statistical patterns.
+
+00:03:01.223 --> 00:03:05.645
+It&#x27;s predicting what word is likely to come next, based on the input data that we&#x27;ve
+
+00:03:05.645 --> 00:03:09.383
+seen and the types of words that tend to appear in sequence there, too.
+
+00:03:09.383 --> 00:03:11.875
+And so we&#x27;re able to generate these sentences.
+
+00:03:11.957 --> 00:03:17.657
+And now, given those statistics, we can then build a generator.
+
+00:03:17.657 --> 00:03:21.167
+So we can say, all right.
+
+00:03:21.167 --> 00:03:26.457
+Suppose I start with the token, which is the beginning of a sentence, or the
+
+00:03:26.457 --> 00:03:28.407
+separator between sentences.
+
+00:03:28.407 --> 00:03:34.685
+And I say sample a random bigram starting with the beginning of a sentence and a
+
+00:03:34.685 --> 00:03:41.121
+word, according to its probability, and then sample the next bigram from that word
+
+00:03:41.121 --> 00:03:47.714
+and all the other words, according to its probability, and keep doing that until you
+
+00:03:47.714 --> 00:03:50.147
+hit the end of sentence marker.
+
+00:03:50.147 --> 00:03:57.309
+So for example, here I&#x27;m generating the sentence, I, starts with I, then followed by
+
+00:03:57.309 --> 00:04:03.959
+want, followed by two, followed by get, followed by Chinese, followed by food,
+
+00:04:03.959 --> 00:04:06.347
+followed by end of sentence.
+
+00:04:06.347 --> 00:04:10.878
+So I&#x27;ve just generated, &quot;I want to get Chinese food,&quot; which sounds
+
+00:04:10.878 --> 00:04:12.958
+like a perfectly good sentence.
+
+00:04:13.653 --> 00:04:15.783
+So what about n-gram models?
+
+00:04:15.783 --> 00:04:21.077
+Well, remember, if we make this Markov assumption, then all we have to do is pay
+
+00:04:21.077 --> 00:04:26.503
+attention to the last n tokens before the one that we&#x27;re interested in predicting.
+
+00:04:26.503 --> 00:04:30.993
+And so people have generated these large corpora n-grams.
+
+00:04:30.993 --> 00:04:36.433
+So for example, somebody, a couple of decades ago, took all of Shakespeare&#x27;s
+
+00:04:36.433 --> 00:04:42.301
+writings-- I think they were trying to decide whether he had written all his works
+
+00:04:42.301 --> 00:04:48.313
+or whether the earl of somebody or other was actually the guy who wrote Shakespeare.
+
+00:04:48.313 --> 00:04:51.003
+You know about this controversy?
+
+00:04:51.003 --> 00:04:52.763
+Yeah.
+
+00:04:52.763 --> 00:04:54.383
+So that&#x27;s why they were doing it.
+
+00:04:54.383 --> 00:04:57.083
+But anyway, they created this corpus.
+
+00:04:57.083 --> 00:05:06.720
+And they said-- so Shakespeare had a vocabulary of about 30,000 words and about
+
+00:05:06.720 --> 00:05:13.673
+300,000 bigrams, and out of 844 million possible bigrams.
+
+00:05:13.673 --> 00:05:19.163
+So 99.96% of bigrams were never seen.
+
+00:05:19.163 --> 00:05:23.363
+So there&#x27;s a certain regularity to his production of language.
+
+00:05:23.363 --> 00:05:26.503
+Now, Google, of course, did Shakespeare one better.
+
+00:05:26.503 --> 00:05:32.423
+And they said, hmm, we can take a terabyte corpus-- this was in 2006.
+
+00:05:32.423 --> 00:05:36.593
+I wouldn&#x27;t be surprised if it&#x27;s a petabyte corpus today.
+
+00:05:36.593 --> 00:05:37.733
+And they published this.
+
+00:05:37.733 --> 00:05:39.383
+They just made it available.
+
+00:05:39.383 --> 00:05:44.895
+So there were 13.6 million unique words that occurred at least 200
+
+00:05:44.895 --> 00:05:47.483
+times in this tera-word corpus.
+
+00:05:47.483 --> 00:05:53.693
+And there were 1.2 billion five-word sequences that occurred at least 40 times.
+
+00:05:53.693 --> 00:05:55.253
+So these are the statistics.

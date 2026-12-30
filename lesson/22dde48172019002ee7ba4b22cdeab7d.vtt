@@ -1,0 +1,307 @@
+WEBVTT
+
+00:00:00.127 --> 00:00:05.272
+So they&#x27;re used, of course, in URLs-- Uniform Resource Locators, which specifically
+
+00:00:05.272 --> 00:00:10.479
+are the addresses that we use to get to useful information on the World Wide Web, or
+
+00:00:10.479 --> 00:00:11.347
+web for short.
+
+00:00:11.347 --> 00:00:14.157
+Here, for instance, is one of the simplest URLs we can talk about.
+
+00:00:14.157 --> 00:00:18.950
+I&#x27;m going to use HTTPS deliberately to imply that you really do want to try to use
+
+00:00:18.950 --> 00:00:20.587
+secure sites alone nowadays.
+
+00:00:20.587 --> 00:00:26.165
+But this domain name would seem to be www.example.com, or that&#x27;s the fully qualified
+
+00:00:26.165 --> 00:00:27.427
+domain name itself.
+
+00:00:27.792 --> 00:00:32.192
+So here is a URL, canonical URL, in that it has a whole bunch of components.
+
+00:00:32.302 --> 00:00:34.430
+Let&#x27;s consider what some of the jargon is that we&#x27;re going to
+
+00:00:34.430 --> 00:00:35.302
+start taking for granted.
+
+00:00:35.402 --> 00:00:42.412
+So if you go to HTTPS www.example.com/, you are implicitly requesting
+
+00:00:42.412 --> 00:00:44.952
+the root of that website.
+
+00:00:45.132 --> 00:00:48.824
+Root just means the default directory, the default folder, if you will, and that&#x27;s
+
+00:00:48.824 --> 00:00:52.562
+what the yellow highlighted slash here just means like give me the default webpage.
+
+00:00:52.932 --> 00:00:56.735
+Technically speaking, what you&#x27;re going to receive in your browser, unbeknownst to
+
+00:00:56.735 --> 00:00:57.802
+you, is an actual file.
+
+00:00:57.852 --> 00:01:03.012
+By convention it&#x27;s a file called index.html, maybe index.htm or any number of other
+
+00:01:03.012 --> 00:01:08.172
+files, but it would be pretty stupid if we as humans all had to type out the actual
+
+00:01:08.172 --> 00:01:09.602
+file name that we want.
+
+00:01:09.772 --> 00:01:12.332
+So the server by default is just going to return you the root.
+
+00:01:12.762 --> 00:01:14.012
+Of the website.
+
+00:01:14.322 --> 00:01:18.888
+If though you&#x27;re inside of a folder or you do actually click on a link that leads
+
+00:01:18.888 --> 00:01:23.511
+you to a file, you might very well have at the end of this domain name a full path
+
+00:01:23.511 --> 00:01:28.021
+as well, which might contain zero or more folder names and 0 or more file 0 or 1
+
+00:01:28.021 --> 00:01:29.092
+file names as well.
+
+00:01:29.282 --> 00:01:35.482
+In fact, it could be explicitly file.html or folder or folder file.html.
+
+00:01:35.562 --> 00:01:39.117
+You&#x27;ve probably seen thousands of these over time, even if you haven&#x27;t really given
+
+00:01:39.117 --> 00:01:39.802
+it much thought.
+
+00:01:40.122 --> 00:01:44.208
+So we today onward will be creating all of this stuff here, but we need to
+
+00:01:44.208 --> 00:01:46.582
+understand what&#x27;s going on to the left too.
+
+00:01:46.832 --> 00:01:50.780
+So here&#x27;s the so-called domain name, or more properly the fully qualified domain
+
+00:01:50.780 --> 00:01:52.902
+name, and it has a few different parts too.
+
+00:01:53.112 --> 00:01:57.310
+So this is technically the domain name as we all refer to it,
+
+00:01:57.310 --> 00:02:03.022
+something.something.com means commercial and that.com is more specifically known as
+
+00:02:03.022 --> 00:02:04.926
+a top level domain or T.
+
+00:02:04.926 --> 00:02:08.734
+LD back in the day there were only a few of these.gov.com,
+
+00:02:08.734 --> 00:02:11.212
+.net.org.edu, and a bunch of others.
+
+00:02:11.292 --> 00:02:13.482
+Now there&#x27;s hundreds if not thousands of them.
+
+00:02:13.542 --> 00:02:16.916
+Here, of course, is the scheme and the host name and the domain and the TLD, but
+
+00:02:16.916 --> 00:02:19.726
+after the URL, things can get a little more interesting than just
+
+00:02:19.726 --> 00:02:20.937
+folder names and file names.
+
+00:02:20.977 --> 00:02:25.194
+In fact, it&#x27;s quite common to see URLs that have somewhere in them a question mark
+
+00:02:25.194 --> 00:02:29.154
+and then a bunch of other key value pairs, which is this omnipresent computer
+
+00:02:29.154 --> 00:02:32.703
+science thing, it seems, including in the context of URLs, whereby if
+
+00:02:32.703 --> 00:02:33.577
+you want to pass.
+
+00:02:33.677 --> 00:02:39.709
+A input to a web server, one means by which you can do that is literally
+
+00:02:39.709 --> 00:02:41.217
+in the URL itself.
+
+00:02:41.467 --> 00:02:45.615
+So for instance, if you visit google.com and you want to search for something, you
+
+00:02:45.615 --> 00:02:49.257
+and I are all in the habit, of course, of just typing into a search box.
+
+00:02:49.507 --> 00:02:54.307
+But how is that search box actually getting the data into Google&#x27;s servers?
+
+00:02:54.387 --> 00:02:58.160
+Well, it&#x27;s via these URLs, and if there&#x27;s not one input but 2 inputs, the URL might
+
+00:02:58.160 --> 00:03:00.297
+be a bit longer and there might be one or more.
+
+00:03:00.627 --> 00:03:06.012
+Persands in the URL that just separate more key value pairs and it turns out we can
+
+00:03:06.012 --> 00:03:08.477
+see this in the real world as follows.
+
+00:03:08.517 --> 00:03:10.307
+Let me go back to VS code here.
+
+00:03:10.637 --> 00:03:15.277
+Let me open up a new tab and let me open up Google.com and I&#x27;m just going to hit
+
+00:03:15.277 --> 00:03:20.149
+enter on the shortest way of saying it, so I get to Google&#x27;s home homepage here even
+
+00:03:20.149 --> 00:03:23.397
+though notice I ended up at some longer form of the URL.
+
+00:03:23.437 --> 00:03:26.249
+In fact, I&#x27;m going to delete everything else from the URL that&#x27;s not
+
+00:03:26.249 --> 00:03:27.117
+relevant to us today.
+
+00:03:27.427 --> 00:03:31.038
+It&#x27;s still forcibly coming back, so Google is somehow trying to track me by putting
+
+00:03:31.038 --> 00:03:31.647
+that in there.
+
+00:03:32.017 --> 00:03:32.647
+That&#x27;s fine.
+
+00:03:32.777 --> 00:03:34.577
+All I&#x27;m gonna do is search for cats.
+
+00:03:34.707 --> 00:03:37.877
+Now there&#x27;s a whole bunch of other functionality that&#x27;s clearly happening like
+
+00:03:37.877 --> 00:03:41.047
+autocomplete and it&#x27;s trying to figure out what results or words I might want.
+
+00:03:41.177 --> 00:03:42.617
+I&#x27;m just gonna go ahead and hit enter.
+
+00:03:42.947 --> 00:03:47.563
+And this is all to say that notice if I zoom in on the URL at the top of my screen,
+
+00:03:47.563 --> 00:03:51.900
+it&#x27;s a crazy long URL because Google probably is doing a bunch of tracking and
+
+00:03:51.900 --> 00:03:56.405
+advertising and analytics, technologically none of which is relevant to us today,
+
+00:03:56.405 --> 00:04:01.076
+but notice after www.google.com there&#x27;s slashear, which is the path on their server,
+
+00:04:01.076 --> 00:04:03.857
+the search program that someone there has written.
+
+00:04:04.057 --> 00:04:07.882
+There&#x27;s a question mark, and then there is an HTTP parameter, as
+
+00:04:07.882 --> 00:04:09.317
+these things are called.
+
+00:04:09.447 --> 00:04:14.037
+The more precise name for key value pairers and URLs, this is an HTTP parameter.
+
+00:04:14.247 --> 00:04:17.727
+Its value after the equal sign is in fact cats.
+
+00:04:17.833 --> 00:04:22.587
+If I go back to this URL here and I search for something like David, it&#x27;s not that
+
+00:04:22.587 --> 00:04:24.905
+big a deal that it ends up in the URL.
+
+00:04:24.905 --> 00:04:29.532
+And, in fact, what&#x27;s nice about HTTP parameters ending up in the URL is that URLs
+
+00:04:29.532 --> 00:04:30.845
+are therefore stateful.
+
+00:04:30.845 --> 00:04:35.813
+If you copy this URL and paste it into an email, assuming the web server is still up
+
+00:04:35.813 --> 00:04:38.355
+and running at that URL, it will just work.
+
+00:04:38.355 --> 00:04:42.248
+And the human to whom you send that link, they will see David or Carter or whatever
+
+00:04:42.248 --> 00:04:45.155
+name&#x27;s actually in that form, which may be as useful behavior.
+
+00:04:45.155 --> 00:04:48.687
+Not so much for this application, but imagine now that you want to send someone a
+
+00:04:48.687 --> 00:04:49.995
+link of Google search results.
+
+00:04:49.995 --> 00:04:55.250
+It&#x27;s a good thing that Google puts q=cats or dogs or birds or whatever in the URL
+
+00:04:55.250 --> 00:04:57.845
+because then the URL itself is stateful.
+
+00:04:57.845 --> 00:05:02.760
+What you see is what the recipient will see because all of the inputs of the server
+
+00:05:02.760 --> 00:05:04.655
+that&#x27;s requisite is in that URL.
+
+00:05:04.917 --> 00:05:07.310
+But for authentication, that seems a little bit weird.
+
+00:05:07.310 --> 00:05:15.139
+Would we really want to do something like https:// some URL?username=jordan password
+
+00:05:15.139 --> 00:05:16.910
+equals my password.
+
+00:05:16.910 --> 00:05:18.650
+That doesn&#x27;t sound very smart, right?
+
+00:05:18.650 --> 00:05:21.050
+Imagine somebody was using my computer after me.
+
+00:05:21.050 --> 00:05:22.550
+They want to visit that URL.
+
+00:05:22.550 --> 00:05:26.674
+And all of a sudden, my browser auto-completed the whole thing that
+
+00:05:26.674 --> 00:05:28.460
+said, oh, user equals Jordan.
+
+00:05:28.460 --> 00:05:30.210
+Password equals my password.
+
+00:05:30.210 --> 00:05:33.870
+Now all of a sudden, I&#x27;m compromised, and everybody knows my password.
+
+00:05:33.870 --> 00:05:39.287
+So this probably isn&#x27;t the greatest way to transmit secure information.

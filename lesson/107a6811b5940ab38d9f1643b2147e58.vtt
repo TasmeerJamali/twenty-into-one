@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.091
+And the big differentiator, what I&#x27;ll call now the opportunity, is data.
+
+00:00:04.091 --> 00:00:09.834
+So whereas in the past, much of the work in artificial intelligence in medicine was
+
+00:00:09.834 --> 00:00:10.942
+not data driven.
+
+00:00:10.942 --> 00:00:15.428
+It was based on trying to elicit as much domain knowledge as one
+
+00:00:15.428 --> 00:00:17.742
+can from clinical domain experts.
+
+00:00:17.742 --> 00:00:20.802
+In some cases, gathering a little bit of data.
+
+00:00:20.802 --> 00:00:25.904
+Today, we have an amazing opportunity because of the prevalence of electronic
+
+00:00:25.904 --> 00:00:29.682
+medical records, both in the United States and elsewhere.
+
+00:00:29.682 --> 00:00:35.481
+Now, here the United States, for example, the story wasn&#x27;t that way, even back in
+
+00:00:35.481 --> 00:00:41.352
+2008, when the adoption of electronic medical records was under 10% across the US.
+
+00:00:41.352 --> 00:00:44.831
+But then there wasn&#x27;t an economic disaster in the US.
+
+00:00:44.831 --> 00:00:52.008
+And as part of the economic stimulus package, which President Obama initiated, there
+
+00:00:52.008 --> 00:00:56.535
+was something like $30 billion allocated to hospitals
+
+00:00:56.535 --> 00:00:59.782
+purchasing electronic medical records.
+
+00:00:59.782 --> 00:01:05.148
+And this is already a first example that we see of policy being really influential
+
+00:01:05.148 --> 00:01:10.514
+to create the-- to open the stage to the types of work that we&#x27;re going to be able
+
+00:01:10.514 --> 00:01:12.282
+to do in this course today.
+
+00:01:12.282 --> 00:01:15.263
+So money was then made available as incentives for hospitals
+
+00:01:15.263 --> 00:01:17.202
+to purchase electronic medical records.
+
+00:01:17.202 --> 00:01:20.502
+And as a result, the adoption increased dramatically.
+
+00:01:20.502 --> 00:01:25.662
+This is a really old number from 2015 of 84% of hospitals, and now today, it&#x27;s
+
+00:01:25.662 --> 00:01:27.052
+actually much larger.
+
+00:01:27.052 --> 00:01:31.412
+So data is being collected in an electronic form, and that presents an opportunity
+
+00:01:31.412 --> 00:01:32.902
+to try to do research on it.
+
+00:01:32.902 --> 00:01:36.871
+It presents an opportunity to do machine learning on it, and it presents an
+
+00:01:36.871 --> 00:01:41.316
+opportunity to start to deploy machine learning algorithms, where rather than having
+
+00:01:41.316 --> 00:01:45.603
+to manually input data for a patient, we can just draw it automatically from data
+
+00:01:45.603 --> 00:01:46.750
+that&#x27;s already available in electronic form.
+
+00:01:46.914 --> 00:01:48.664
+Then there are tons of notes.
+
+00:01:48.664 --> 00:01:52.566
+So an important one that we&#x27;re going to look at in this
+
+00:01:52.566 --> 00:01:54.624
+class is discharge summaries.
+
+00:01:54.624 --> 00:01:59.369
+So these are the typically long notes that are written at the
+
+00:01:59.369 --> 00:02:01.314
+end of a hospitalization.
+
+00:02:01.314 --> 00:02:08.273
+So this is a summary of why you came in, what they did to you, the main things they
+
+00:02:08.273 --> 00:02:14.394
+discovered about you, and then plans for what to do after your discharge.
+
+00:02:14.394 --> 00:02:16.264
+Where are you going to go?
+
+00:02:16.264 --> 00:02:18.174
+What drugs are you going to be taking?
+
+00:02:18.174 --> 00:02:21.574
+When are you supposed to come back for follow up, et cetera.
+
+00:02:21.574 --> 00:02:27.574
+I&#x27;ll show you an excruciatingly long one of those later in the lecture today.
+
+00:02:27.574 --> 00:02:30.979
+But we also have notes from attendings and/or
+
+00:02:30.979 --> 00:02:34.914
+residents, nurses, various specialties, consultants.
+
+00:02:34.914 --> 00:02:39.727
+The referring physician-- if somebody sends you to the hospital, that doctor will
+
+00:02:39.727 --> 00:02:43.234
+usually write a note saying this is what I&#x27;m interested in.
+
+00:02:43.234 --> 00:02:46.034
+Here&#x27;s why I&#x27;m sending in the patient.
+
+00:02:46.034 --> 00:02:50.277
+There are letters back to the referring physician saying, OK, this is
+
+00:02:50.277 --> 00:02:51.384
+what we found out.
+
+00:02:51.384 --> 00:02:54.734
+Here&#x27;s the answer to the question you were asking.
+
+00:02:54.734 --> 00:02:56.744
+There are emergency department notes.
+
+00:02:56.744 --> 00:03:02.334
+So that&#x27;s often the first contact between the patient and the health care system.
+
+00:03:02.334 --> 00:03:04.167
+So these are all important.
+
+00:03:04.523 --> 00:03:10.223
+So LOINK is the Logical Observation Identifiers Names and Codes.
+
+00:03:10.223 --> 00:03:17.316
+It was developed by our colleagues at Regenstrief Clinic in Indiana about 15 years
+
+00:03:17.316 --> 00:03:20.603
+ago, maybe 20 years ago at this point.
+
+00:03:20.603 --> 00:03:26.457
+And the attempt was to say every different type of laboratory test ought to have a
+
+00:03:26.457 --> 00:03:32.168
+unique name, and they ought to be hierarchical so that if you have, for example,
+
+00:03:32.168 --> 00:03:37.808
+three different ways of measuring serum potassium, that they&#x27;re related to each
+
+00:03:37.808 --> 00:03:43.734
+other but that they&#x27;re distinct from each other, because there may be circumstances
+
+00:03:43.734 --> 00:03:47.732
+under which the errors that you get from one measurement
+
+00:03:47.732 --> 00:03:49.803
+versus another are different.
+
+00:03:49.803 --> 00:03:52.943
+And so this is the standard way.
+
+00:03:52.943 --> 00:04:00.696
+If you send off your blood sample to a lab, they send back a string like this to the
+
+00:04:00.696 --> 00:04:08.450
+hospital or to your doctor&#x27;s office that says, it&#x27;s coded in this OBX coding system,
+
+00:04:08.450 --> 00:04:14.543
+and here is the LOINK code, and this is the SNOMED interpretation.
+
+00:04:14.543 --> 00:04:20.402
+And so this string is the way that your hospital&#x27;s EHR or your doctor&#x27;s office
+
+00:04:20.402 --> 00:04:24.083
+system figures out what the result of the test was.
+
+00:04:24.083 --> 00:04:27.351
+And so patients lie.
+
+00:04:27.351 --> 00:04:29.901
+They really do because they don&#x27;t want to tell you things.
+
+00:04:33.061 --> 00:04:35.401
+Medications, by the way, is a big deal.
+
+00:04:35.401 --> 00:04:42.060
+So there is this whole field called med red, medication reconciliation, which is the
+
+00:04:42.060 --> 00:04:46.420
+hospitals or the doctors&#x27; offices attempt to figure out
+
+00:04:46.420 --> 00:04:49.591
+what medications you&#x27;re actually taking.
+
+00:04:49.591 --> 00:04:56.536
+So I&#x27;m a member of the MIT health plan, and if I sign into my health plan account,
+
+00:04:56.536 --> 00:05:02.888
+it tells me that I&#x27;m taking some pills that I got 12 years ago as part of a
+
+00:05:02.888 --> 00:05:08.986
+laboratory test, where I took two pills which were supposed to have some
+
+00:05:08.986 --> 00:05:13.221
+physiological effect, and then they measured that.
+
+00:05:13.221 --> 00:05:18.739
+And I&#x27;ve never gotten another pill and never taken one since then, nor would it be
+
+00:05:18.739 --> 00:05:20.421
+particularly good for me.
+
+00:05:20.421 --> 00:05:24.621
+But it&#x27;s still on my record, and there&#x27;s no notice of it
+
+00:05:24.621 --> 00:05:26.871
+ever having been discontinued.
+
+00:05:26.871 --> 00:05:32.899
+And that&#x27;s a real problem because if you&#x27;re taking care of a patient, you&#x27;d like to
+
+00:05:32.899 --> 00:05:36.613
+understand what drugs they&#x27;re actually taking, and it&#x27;s hard to know.

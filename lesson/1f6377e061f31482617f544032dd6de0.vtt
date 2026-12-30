@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.274 --> 00:00:02.064
+So how do these workflows get structured?
+
+00:00:02.064 --> 00:00:03.644
+What is the syntax of them?
+
+00:00:03.644 --> 00:00:07.703
+Well they use a particular type of syntax known as YAML, which is some language, a
+
+00:00:07.703 --> 00:00:11.811
+configuration language, that can be used in order to describe-- often described for
+
+00:00:11.811 --> 00:00:14.484
+configuration of various different tools and software.
+
+00:00:14.484 --> 00:00:16.174
+GitHub Actions happens to use it.
+
+00:00:16.174 --> 00:00:18.094
+Other technologies use it as well.
+
+00:00:18.094 --> 00:00:22.526
+And YAML is a file format that structures its data sort of like this, in terms of
+
+00:00:22.526 --> 00:00:26.849
+key value pairs, much in the same way that a JSON object or a Python dictionary
+
+00:00:26.849 --> 00:00:31.062
+might, where we&#x27;ll have the name of a key followed by a colon followed by its
+
+00:00:31.062 --> 00:00:34.564
+value-- name of a key, followed by a colon, followed by a value.
+
+00:00:34.564 --> 00:00:38.354
+And the value doesn&#x27;t necessarily need to be just a single value.
+
+00:00:38.354 --> 00:00:41.414
+It could be a sequence of values, like a list of values, for example.
+
+00:00:41.414 --> 00:00:46.519
+And those are generated this way, by like a hyphen indicating a list-- item 1, item
+
+00:00:46.519 --> 00:00:47.134
+2, item 3.
+
+00:00:47.134 --> 00:00:51.441
+And in addition to just having single values and lists of items, these ideas-- these
+
+00:00:51.441 --> 00:00:55.595
+lists, these sequences, these values-- can be nested within one another, that you
+
+00:00:55.595 --> 00:00:59.902
+might have one key that leads to another set of keys that are associated with values
+
+00:00:59.902 --> 00:01:03.184
+that leads to other sets of keys associated with values as well.
+
+00:01:03.184 --> 00:01:08.507
+Much in the same way, that a JSON object, like a representation of keys and values,
+
+00:01:08.507 --> 00:01:12.034
+can also have nested JSON objects within a JSON object.
+
+00:01:12.034 --> 00:01:16.662
+Likewise, too, we can have nested key value pairs as the value for
+
+00:01:16.662 --> 00:01:18.040
+a particular key too.
+
+00:01:18.063 --> 00:01:19.273
+I give the workflow a name.
+
+00:01:19.273 --> 00:01:22.700
+It&#x27;s called Testing because what I want the workflow to do is
+
+00:01:22.700 --> 00:01:24.273
+test my airline application.
+
+00:01:24.273 --> 00:01:30.003
+Then I specify an on key to mean when should this workflow run.
+
+00:01:30.003 --> 00:01:35.489
+And here, I have said on push, meaning anytime someone pushes their code to GitHub,
+
+00:01:35.489 --> 00:01:37.803
+we would like to run this workflow.
+
+00:01:37.803 --> 00:01:40.093
+Every workflow consists of some jobs.
+
+00:01:40.093 --> 00:01:41.133
+And so what are the jobs?
+
+00:01:41.133 --> 00:01:46.833
+What tasks should happen anytime that I try and push to this repository?
+
+00:01:46.833 --> 00:01:48.863
+Well, I&#x27;ve defined a job called test_project.
+
+00:01:48.863 --> 00:01:50.653
+And this is a name that I chose for myself.
+
+00:01:50.653 --> 00:01:53.073
+You can choose any name for a job that you would like.
+
+00:01:53.073 --> 00:01:57.273
+And now I need to specify two things for what happens on a job.
+
+00:01:57.273 --> 00:02:01.293
+One thing I need to specify is what sort of machine is it going to run on?
+
+00:02:01.293 --> 00:02:05.787
+That GitHub has its own virtual machines, otherwise known as VMs, and I would like
+
+00:02:05.787 --> 00:02:08.473
+to run this job on one of those virtual machines.
+
+00:02:08.473 --> 00:02:11.433
+And there are virtual machines for various different operating systems.
+
+00:02:11.433 --> 00:02:16.429
+Here I&#x27;m just saying, go ahead, and run on the latest version of Ubuntu, which is a
+
+00:02:16.429 --> 00:02:20.343
+later version of Linux that I would like for this test to run on.
+
+00:02:20.343 --> 00:02:25.514
+And then for the job, I specify what steps should happen where I can now specify
+
+00:02:25.514 --> 00:02:30.104
+what actions should happen when someone tries test a project when I try
+
+00:02:30.104 --> 00:02:31.203
+and run this job.
+
+00:02:31.203 --> 00:02:34.183
+And here I&#x27;m using a particular GitHub action.
+
+00:02:34.183 --> 00:02:38.123
+And this is a GitHub action written by GitHub called actions/checkout.
+
+00:02:38.123 --> 00:02:42.563
+And what this is going to do is it&#x27;s going to check out my code in the Git
+
+00:02:42.563 --> 00:02:46.523
+repository and allow me to run programs that operate on that code.
+
+00:02:46.523 --> 00:02:49.023
+And you can write your own GitHub actions if you would like.
+
+00:02:49.023 --> 00:02:53.442
+But here, all we really need to do is go ahead and check out the code, as by looking
+
+00:02:53.442 --> 00:02:55.863
+at what&#x27;s on the branch that I just pushed to.
+
+00:02:55.863 --> 00:02:58.033
+And then I&#x27;m going to run Django unit tests.
+
+00:02:58.033 --> 00:03:02.463
+This is just a description for me to know what&#x27;s going on in this particular step.
+
+00:03:02.463 --> 00:03:04.513
+And here is what I would like to run.
+
+00:03:04.513 --> 00:03:08.728
+I&#x27;m going to first go ahead and install Django because I&#x27;m going to need to install
+
+00:03:08.728 --> 00:03:10.963
+Django to be able to run all of these tests.
+
+00:03:10.963 --> 00:03:14.500
+But after-- and if there are other requirements, I might need to install those
+
+00:03:14.500 --> 00:03:15.453
+requirements as well.
+
+00:03:15.453 --> 00:03:17.233
+But the airline program is fairly simple.
+
+00:03:17.233 --> 00:03:20.103
+All we really need in order to run the tests is just Django.
+
+00:03:20.103 --> 00:03:22.022
+So I&#x27;ll go ahead and install Django.

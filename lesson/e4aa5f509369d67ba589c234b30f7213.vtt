@@ -1,0 +1,331 @@
+WEBVTT
+
+00:00:00.514 --> 00:00:03.934
+So let me finish up with one last example of a recursive procedure.
+
+00:00:03.934 --> 00:00:06.104
+Again, my goal here is to let you see, what am I doing?
+
+00:00:06.104 --> 00:00:08.154
+I keep repeating this, but it&#x27;s important.
+
+00:00:08.154 --> 00:00:12.234
+To solve a problem, figure out how to break it down into a simpler
+
+00:00:12.234 --> 00:00:13.964
+version of the same problem.
+
+00:00:13.964 --> 00:00:20.474
+One of the classic examples of recursion is Fibonacci.
+
+00:00:20.474 --> 00:00:23.254
+How many people here know the Fibonacci numbers?
+
+00:00:23.254 --> 00:00:24.774
+A few more, good.
+
+00:00:24.774 --> 00:00:27.224
+For those of you who don&#x27;t, here&#x27;s the story.
+
+00:00:27.224 --> 00:00:30.834
+Probably heard the phrase, &quot;They breed like rabbits.&quot;
+
+00:00:30.834 --> 00:00:34.321
+It&#x27;s been used to describe a population that the speaker thinks
+
+00:00:34.321 --> 00:00:35.594
+is growing too quickly.
+
+00:00:35.594 --> 00:00:36.414
+Works with rabbits.
+
+00:00:36.414 --> 00:00:38.114
+It works if you put two pennies in a drawer.
+
+00:00:38.114 --> 00:00:40.954
+There&#x27;s a whole bunch of ways in which this happens.
+
+00:00:40.954 --> 00:00:42.974
+The history of this is actually very old.
+
+00:00:42.974 --> 00:00:48.701
+It goes back to 1202, when an Italian mathematician named Leonardo of Pisa, also
+
+00:00:48.701 --> 00:00:54.642
+known as Fibonacci, developed a formula that he thought would help him quantify the
+
+00:00:54.642 --> 00:00:57.434
+notion of how rapidly do rabbits breed.
+
+00:00:57.434 --> 00:00:58.444
+And here was his model.
+
+00:00:58.444 --> 00:01:00.014
+His model is not great, and we&#x27;ll see that in a second.
+
+00:01:00.014 --> 00:01:01.494
+But here&#x27;s his model.
+
+00:01:01.494 --> 00:01:05.964
+You start with a newborn pair of rabbits, one male and one female.
+
+00:01:05.964 --> 00:01:07.934
+You put them in a pen.
+
+00:01:07.934 --> 00:01:12.704
+You assume that rabbits are able to mate at the age of one month.
+
+00:01:12.704 --> 00:01:15.894
+And you further assume that they have a one-month gestation period.
+
+00:01:15.894 --> 00:01:20.164
+So they can produce offspring at the end of a month.
+
+00:01:20.164 --> 00:01:25.282
+Finally, let&#x27;s suppose that these mythical rabbits never die and that the female
+
+00:01:25.282 --> 00:01:30.401
+always produces one new pair-- that is, a male and a female every month from its
+
+00:01:30.401 --> 00:01:31.424
+second month on.
+
+00:01:31.424 --> 00:01:36.583
+The question is, how many female rabbits will there be at the end of a year?
+
+00:01:36.583 --> 00:01:39.920
+So an example of something with multiple base cases might be
+
+00:01:39.920 --> 00:01:42.002
+this-- the Fibonacci number sequence.
+
+00:01:42.002 --> 00:01:47.526
+You may recall from elementary school days that the Fibonacci sequence is defined
+
+00:01:47.526 --> 00:01:49.912
+like this-- the first element is 0.
+
+00:01:49.912 --> 00:01:51.062
+The second element is 1.
+
+00:01:51.062 --> 00:01:53.402
+Both of those are just by definition.
+
+00:01:53.402 --> 00:02:00.092
+Then every other element is defined as the sum of n minus 1 and n minus 2.
+
+00:02:00.092 --> 00:02:04.502
+So the third element would be 0 plus 1 is 1.
+
+00:02:04.502 --> 00:02:09.186
+And then the fourth element would be the second element, 1, plus
+
+00:02:09.186 --> 00:02:10.722
+the third element, 1.
+
+00:02:10.722 --> 00:02:12.682
+And that would be 2.
+
+00:02:12.682 --> 00:02:13.512
+And so on and so on.
+
+00:02:13.512 --> 00:02:15.852
+So in this case, we have two base cases.
+
+00:02:15.852 --> 00:02:19.022
+If n is equal to 1, return 0.
+
+00:02:19.022 --> 00:02:22.732
+If n is equal to 2, return 1.
+
+00:02:22.732 --> 00:02:30.102
+Otherwise, return Fibonacci of n minus 1 plus Fibonacci of n minus 2.
+
+00:02:30.102 --> 00:02:31.352
+So that&#x27;s multiple base cases.
+
+00:02:31.667 --> 00:02:37.326
+This is a C function fib, which computes the nth Fibonacci number in one of the
+
+00:02:37.326 --> 00:02:40.955
+worst computational ways possible, it turns out.
+
+00:02:40.955 --> 00:02:46.428
+But it computes the nth Fibonacci number f of n recursively using the formula f of n
+
+00:02:46.428 --> 00:02:48.905
+is equal to n when n is either 0 or 1.
+
+00:02:48.905 --> 00:02:54.895
+Or it computes f of n minus 1 and f of n minus 2 and takes their sum.
+
+00:02:54.895 --> 00:02:58.485
+This is an exponential time algorithm to compute Fibonacci numbers.
+
+00:02:58.485 --> 00:03:02.105
+I would say, don&#x27;t run this at home, except, invariably, you&#x27;ll run this at home.
+
+00:03:02.105 --> 00:03:05.355
+There are much faster algorithms to compute Fibonacci numbers.
+
+00:03:05.355 --> 00:03:07.865
+But this is good enough for a didactic example.
+
+00:03:07.865 --> 00:03:12.575
+We&#x27;re not really worried about how fast can we compute fib today.
+
+00:03:12.575 --> 00:03:17.495
+Now the C code fib.c is even simpler than the recurrence implies.
+
+00:03:17.495 --> 00:03:21.089
+We&#x27;re not even going to bother checking that the input value n
+
+00:03:21.089 --> 00:03:22.655
+is some non-negative value.
+
+00:03:22.655 --> 00:03:26.834
+What we&#x27;re going to do is say, look, if n is less than 2, go ahead and return that
+
+00:03:26.834 --> 00:03:27.395
+value of n.
+
+00:03:27.395 --> 00:03:30.292
+Otherwise, do the recursive thing.
+
+00:03:30.292 --> 00:03:37.354
+Fibonacci, fib n minus 1 plus fib n minus 2, initially, that kind of looks linear.
+
+00:03:37.354 --> 00:03:37.694
+Right?
+
+00:03:37.694 --> 00:03:44.329
+We just went over the recursive factorial, and it made the call to a sub problem the
+
+00:03:44.329 --> 00:03:45.514
+size n minus 1.
+
+00:03:45.514 --> 00:03:48.274
+And that was linear.
+
+00:03:48.274 --> 00:03:50.164
+Fibonacci&#x27;s a little bit different.
+
+00:03:50.164 --> 00:03:58.078
+If you actually draw out in a tree, you start to see like at every level of the
+
+00:03:58.078 --> 00:04:01.084
+tree, we expand the call by 2.
+
+00:04:01.084 --> 00:04:04.684
+Now imagine this is just for Fibonacci of 6.
+
+00:04:04.684 --> 00:04:08.887
+Whenever you&#x27;re doing big O complexity, you want to imagine it
+
+00:04:08.887 --> 00:04:10.514
+and put 100,000, 50,000.
+
+00:04:10.514 --> 00:04:12.584
+And you could imagine how big that tree grows.
+
+00:04:15.704 --> 00:04:25.122
+Intuitively, the point to see here is that they&#x27;re going to be about n levels to get
+
+00:04:25.122 --> 00:04:29.494
+down to 1 from your initial input of 6.
+
+00:04:29.494 --> 00:04:34.254
+So to get down to 1 from an initial input of size n is going to take about n levels.
+
+00:04:34.254 --> 00:04:38.784
+The branching factor of this tree at each level is 2.
+
+00:04:38.784 --> 00:04:43.945
+So if we have n levels, and at each level, we increase our branching factor by
+
+00:04:43.945 --> 00:04:48.511
+another 2, we can say that a loose bound on the complexity of this is
+
+00:04:48.511 --> 00:04:49.834
+actually 2 to the n.
+
+00:04:52.694 --> 00:04:56.611
+This is something that&#x27;s even less intuitive, I think, than what we
+
+00:04:56.611 --> 00:04:58.424
+did before with the logarithms.
+
+00:04:58.424 --> 00:05:00.634
+So try and work through it again.
+
+00:05:00.634 --> 00:05:02.014
+Play with it a little bit.
+
+00:05:02.014 --> 00:05:07.067
+There&#x27;s actually a tighter bound on this, which is like 1.62 to the n, which is a
+
+00:05:07.067 --> 00:05:10.124
+lot more complicated math that you could look up.
+
+00:05:10.124 --> 00:05:15.074
+But for the purposes of this class, it&#x27;s sufficient to say that Fibonacci is order 2
+
+00:05:15.074 --> 00:05:15.604
+to the n.
+
+00:05:16.544 --> 00:05:32.657
+But in other cases, let&#x27;s say good old Fibonacci, we can write the recursive version
+
+00:05:32.657 --> 00:05:38.604
+and then the iterative version.
+
+00:05:41.374 --> 00:05:43.154
+So here&#x27;s recursive Fibonacci.
+
+00:05:43.154 --> 00:05:46.874
+We have our base case or cases.
+
+00:05:46.874 --> 00:05:50.254
+And then we have our recursive case.
+
+00:05:50.254 --> 00:05:55.324
+You can almost rewrite the mathematical formula from this directly.
+
+00:06:06.234 --> 00:06:07.484
+All right now.
+
+00:06:10.334 --> 00:06:11.654
+Now what was it?
+
+00:06:21.974 --> 00:06:24.144
+So here&#x27;s the iterative version of Fibonacci.
+
+00:06:29.374 --> 00:06:32.964
+We still have our base case.
+
+00:06:32.964 --> 00:06:41.204
+But when we get to what was the recursive case, we have to do a lot of bookkeeping.
+
+00:06:41.204 --> 00:06:48.234
+We have to save off the previous Fibonacci what we&#x27;re currently computing.
+
+00:06:48.234 --> 00:06:59.042
+And then we have to iterate, get the next Fibonacci and then save off the prior
+
+00:06:59.042 --> 00:07:01.094
+versions of it.
+
+00:07:01.094 --> 00:07:06.167
+This is all stuff that in the recursive version gets done for us by virtue of just
+
+00:07:06.167 --> 00:07:07.714
+calling another function.
+
+00:07:10.364 --> 00:07:17.165
+So this is an example of a case where your recursive version is actually a little
+
+00:07:17.165 --> 00:07:19.264
+bit easier to understand.
+
+00:07:19.264 --> 00:07:21.294
+Doesn&#x27;t mean that it&#x27;s more efficient.

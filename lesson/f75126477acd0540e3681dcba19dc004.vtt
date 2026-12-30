@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.137 --> 00:00:07.053
+One of the most important things that you can do in basically any programming, in
+
+00:00:07.053 --> 00:00:10.127
+Python also, is to print things out.
+
+00:00:10.127 --> 00:00:14.897
+Printing out is how you interact with the user.
+
+00:00:14.897 --> 00:00:16.857
+To print things out, you use the print command.
+
+00:00:19.457 --> 00:00:24.307
+If you&#x27;re in the shell, if you simply type &quot;3 plus 2,&quot; you do see a value here.
+
+00:00:24.307 --> 00:00:26.327
+Five, right?
+
+00:00:26.327 --> 00:00:28.457
+But that&#x27;s not actually printing something out.
+
+00:00:28.457 --> 00:00:34.247
+And that becomes apparent when you actually type things into the editor.
+
+00:00:34.247 --> 00:00:38.722
+If you just do &quot;3 plus 2,&quot; and you run the program-- that&#x27;s the green button here--
+
+00:00:38.722 --> 00:00:41.687
+you see on the right-hand side here, it ran my program.
+
+00:00:41.687 --> 00:00:44.807
+But it didn&#x27;t actually print anything.
+
+00:00:44.807 --> 00:00:50.751
+If you type this into the console, it does show you this value, but that&#x27;s just like
+
+00:00:50.751 --> 00:00:54.077
+peeking into the value for you as a programmer.
+
+00:00:54.077 --> 00:00:56.017
+It&#x27;s not actually printing it out to anyone.
+
+00:00:56.017 --> 00:01:02.597
+If you want to print something out, you have to use the print statement like that.
+
+00:01:02.597 --> 00:01:06.897
+In this case, this is actually going to print this number five to the console.
+
+00:01:12.907 --> 00:01:14.157
+That&#x27;s basically what it says.
+
+00:01:14.157 --> 00:01:17.017
+It just tells you it&#x27;s an interaction within the shell only.
+
+00:01:17.017 --> 00:01:19.137
+It&#x27;s not interacting with anyone else.
+
+00:01:19.137 --> 00:01:22.950
+And if you don&#x27;t have any &quot;Out,&quot; that means it got printed out to the console.
+
+00:01:22.958 --> 00:01:27.956
+But, in this file, I&#x27;m just going to do print, quote, unquote, &quot;Hello comma world&quot;,
+
+00:01:27.956 --> 00:01:28.800
+and that&#x27;s it.
+
+00:01:28.800 --> 00:01:30.510
+Well, what am I next going to do?
+
+00:01:30.510 --> 00:01:34.020
+Well, in order to run this code at right, I don&#x27;t need to compile it.
+
+00:01:34.020 --> 00:01:38.188
+I just need to interpret it by running a program called Python on a file called
+
+00:01:38.188 --> 00:01:40.350
+hello.py, crossing my fingers, as always.
+
+00:01:40.350 --> 00:01:45.450
+And, voila, now I have written my first program in Python, so kind of neat.
+
+00:01:45.450 --> 00:01:48.630
+And, so far at least, it&#x27;s now one line of code instead of six.
+
+00:01:48.630 --> 00:01:49.830
+There&#x27;s no curly braces.
+
+00:01:49.830 --> 00:01:50.880
+There&#x27;s no includes.
+
+00:01:50.880 --> 00:01:52.560
+There&#x27;s no int, main, and void.
+
+00:01:52.560 --> 00:01:55.590
+There&#x27;s just a lot of less-- there&#x27;s a lot less clutter in there.
+
+00:01:55.590 --> 00:01:57.500
+But the idea&#x27;s ultimately the same.
+
+00:01:57.846 --> 00:02:01.746
+Meanwhile, you can do this also a little bit differently if you prefer.
+
+00:02:01.746 --> 00:02:06.552
+You can instead trust that the print() function in Python can actually do even more
+
+00:02:06.552 --> 00:02:07.826
+for you automatically.
+
+00:02:07.826 --> 00:02:12.967
+The print() function in Python can take multiple arguments separated by commas in
+
+00:02:12.967 --> 00:02:13.856
+the usual way.
+
+00:02:13.856 --> 00:02:18.512
+And by default, Python is going to insert for you a single space between its first
+
+00:02:18.512 --> 00:02:20.386
+argument and its second argument.
+
+00:02:20.386 --> 00:02:24.631
+So notice what I&#x27;ve done here is my first argument is, quote unquote, &quot;hello,&quot; with
+
+00:02:24.631 --> 00:02:25.706
+a comma but no space.
+
+00:02:25.706 --> 00:02:29.343
+Then, outside of the quotes, I&#x27;m putting a comma because that just means, here comes
+
+00:02:29.343 --> 00:02:30.166
+my second argument.
+
+00:02:30.166 --> 00:02:32.716
+And then I put the same variable as before.
+
+00:02:32.716 --> 00:02:37.538
+And I&#x27;m just going to let Python figure out that it should, by default, per its
+
+00:02:37.538 --> 00:02:42.666
+documentation, can join these two variables, putting a single space in between them.

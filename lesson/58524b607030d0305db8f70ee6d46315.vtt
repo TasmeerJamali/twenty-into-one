@@ -1,0 +1,292 @@
+WEBVTT
+
+00:00:00.197 --> 00:00:05.077
+Now, in particular, there&#x27;s a new vocabulary word here called a buffer.
+
+00:00:05.077 --> 00:00:11.117
+And a buffer is simply a place we can temporarily store some data in our program.
+
+00:00:11.117 --> 00:00:16.554
+So let&#x27;s say we have a file, and like we saw before, I wanted to read, let&#x27;s say,
+
+00:00:16.554 --> 00:00:20.447
+three characters from that file-- H, i, exclamation point.
+
+00:00:20.447 --> 00:00:26.642
+I would have a variable, which serves as a buffer that is some place to store that
+
+00:00:26.642 --> 00:00:29.287
+data inside my program temporarily.
+
+00:00:29.287 --> 00:00:33.904
+So a buffer is simply some particular name for a kind of variable
+
+00:00:33.904 --> 00:00:36.177
+that stores often file contents.
+
+00:00:39.717 --> 00:00:46.307
+So let&#x27;s consider then why we might even want to use idea of a buffer.
+
+00:00:46.307 --> 00:00:49.227
+I&#x27;m curious what you all might think here.
+
+00:00:49.227 --> 00:00:56.682
+If a buffer is simply some place to store part of a file, not all of it, why would
+
+00:00:56.682 --> 00:00:58.137
+we use a buffer?
+
+00:00:58.137 --> 00:01:00.607
+Another way of asking this question is this.
+
+00:01:00.607 --> 00:01:07.087
+Why might we not want to read the entirety of our file into memory all at once?
+
+00:01:07.087 --> 00:01:08.967
+Why do we need a buffer in this case?
+
+00:01:12.317 --> 00:01:16.882
+If the goal of buffer is to break our file into smaller bits, why
+
+00:01:16.882 --> 00:01:18.217
+might we need that?
+
+00:01:21.127 --> 00:01:27.726
+So I&#x27;m seeing this idea of saving up memory, trying to use less memory overall,
+
+00:01:27.726 --> 00:01:29.397
+which is a good one.
+
+00:01:29.397 --> 00:01:30.327
+Let&#x27;s see.
+
+00:01:30.327 --> 00:01:33.267
+Trying to avoid overflow, which makes sense.
+
+00:01:33.267 --> 00:01:38.057
+Maybe we don&#x27;t quite know how big the file is.
+
+00:01:38.057 --> 00:01:39.657
+Trying to avoid segmentation fault.
+
+00:01:39.657 --> 00:01:41.087
+So I&#x27;m seeing some themes here.
+
+00:01:41.087 --> 00:01:45.639
+And among them are this idea that maybe our file is really big, like we don&#x27;t want
+
+00:01:45.639 --> 00:01:49.137
+to have that entire file loaded up at once and put into memory.
+
+00:01:49.137 --> 00:01:50.387
+That&#x27;s a good idea.
+
+00:01:50.387 --> 00:01:55.497
+The other idea is we often don&#x27;t know exactly how big a file is.
+
+00:01:55.497 --> 00:02:02.027
+So the best we can do is look at small bits of it one at a time until we get to the
+
+00:02:02.027 --> 00:02:04.040
+end of our file at the end of the day.
+
+00:02:04.042 --> 00:02:07.988
+At the very beginning of this video, I had the caveat that we would talk a little
+
+00:02:07.988 --> 00:02:09.047
+bit about pointers.
+
+00:02:09.047 --> 00:02:12.574
+Here is specifically where we&#x27;re going to talk about pointers in
+
+00:02:12.574 --> 00:02:14.007
+addition to file pointers.
+
+00:02:14.007 --> 00:02:17.077
+So this function looks kind of scary.
+
+00:02:17.077 --> 00:02:18.327
+It&#x27;s got several parameters.
+
+00:02:18.327 --> 00:02:19.637
+There&#x27;s a lot going on here.
+
+00:02:19.637 --> 00:02:21.967
+There&#x27;s a lot of different colors and texts.
+
+00:02:21.967 --> 00:02:27.067
+But really, it&#x27;s just the generic version of fgetc that allows us to
+
+00:02:27.067 --> 00:02:29.317
+get any amount of information.
+
+00:02:29.317 --> 00:02:33.059
+It can be a bit inefficient if we&#x27;re getting characters one at a time, iterating
+
+00:02:33.059 --> 00:02:34.977
+through the file one character at a time.
+
+00:02:34.977 --> 00:02:39.437
+Wouldn&#x27;t it be nicer to get 100 at a time or 500 at a time?
+
+00:02:39.437 --> 00:02:43.468
+Well, fread and its companion function fwrite, which we&#x27;ll talk about in a second,
+
+00:02:43.468 --> 00:02:44.697
+allow us to do just that.
+
+00:02:44.697 --> 00:02:47.947
+We can read an arbitrary amount of information from a file and we
+
+00:02:47.947 --> 00:02:49.497
+store it somewhere temporarily.
+
+00:02:49.497 --> 00:02:54.309
+Instead of being able to just fit it in a single variable, we might need to store it
+
+00:02:54.309 --> 00:02:54.997
+in an array.
+
+00:02:54.997 --> 00:03:01.543
+And so, we pass in four arguments to fread-- a pointer to the location where we&#x27;re
+
+00:03:01.543 --> 00:03:07.930
+going to store information, how large each unit of information will be, how many
+
+00:03:07.930 --> 00:03:13.667
+units of information we want to acquire, and from which file we want to get them.
+
+00:03:13.667 --> 00:03:19.075
+So it stands to reason, then, if we know how to break a file into smaller chunks, we
+
+00:03:19.075 --> 00:03:24.593
+need to answer these two questions, which is, how big are those chunks, and how many
+
+00:03:24.593 --> 00:03:26.367
+do we want to read at once?
+
+00:03:26.367 --> 00:03:28.337
+So let&#x27;s answer that first question.
+
+00:03:28.337 --> 00:03:30.567
+What size are these chunks?
+
+00:03:30.567 --> 00:03:32.637
+And this question is in bytes.
+
+00:03:32.637 --> 00:03:38.186
+So if we&#x27;re working now with, let&#x27;s say, a file that looks a bit like this-- maybe
+
+00:03:38.186 --> 00:03:43.803
+it&#x27;s a text file, has individual characters-- we could say the individual chunks of
+
+00:03:43.803 --> 00:03:46.037
+this file are simply 1 byte long.
+
+00:03:46.037 --> 00:03:53.177
+So we could tell fread we&#x27;re going to read chunks that are 1 byte big.
+
+00:03:53.177 --> 00:03:59.357
+But now the next question is, OK, I know my file is made of one-byte chunks.
+
+00:03:59.357 --> 00:04:03.017
+But how many of those should I read all at once?
+
+00:04:03.017 --> 00:04:08.978
+Well, we could say, maybe we want to read 4 at a time or 8 at a time or 2 or 1 at a
+
+00:04:08.978 --> 00:04:10.487
+time, whatever it is.
+
+00:04:10.487 --> 00:04:17.372
+In this case, let&#x27;s say, I want to read just 4 bytes at a time, able to see my file
+
+00:04:17.372 --> 00:04:20.607
+in 4 byte sliding windows, if you will.
+
+00:04:20.607 --> 00:04:25.007
+So here, if I read 4 bytes, visually, it looks a bit like this.
+
+00:04:25.007 --> 00:04:29.224
+I&#x27;m looking at my file here, and I want to read whatever is in
+
+00:04:29.224 --> 00:04:30.857
+these first four chunks.
+
+00:04:30.857 --> 00:04:33.707
+My pointer f points to the first one.
+
+00:04:33.707 --> 00:04:37.937
+I&#x27;ll take out the first four and put them in my buffer.
+
+00:04:37.937 --> 00:04:44.432
+I&#x27;ve made a copy of them from my file into my program, and now my file pointer
+
+00:04:44.432 --> 00:04:47.847
+points at whatever is still left to read.
+
+00:04:47.847 --> 00:04:53.357
+So if I have some sentence here, maybe I&#x27;m reading it four characters at a time.
+
+00:04:53.357 --> 00:04:55.937
+I see those first four characters.
+
+00:04:55.937 --> 00:04:59.357
+My file pointer gets updated and points to the rest of my file.
+
+00:04:59.357 --> 00:05:05.850
+If I call fread again and again and again, I&#x27;ll keep moving further and further and
+
+00:05:05.850 --> 00:05:10.042
+further and further down my file 4 bytes at a time, 4 bytes at a time.
+
+00:05:10.042 --> 00:05:14.126
+A question I see is, what happens if my chunk is bigger than the last
+
+00:05:14.126 --> 00:05:15.091
+bit in the file?
+
+00:05:15.091 --> 00:05:15.851
+A good question.
+
+00:05:15.851 --> 00:05:20.881
+So you could imagine, let&#x27;s say you&#x27;re reading maybe 8 bytes at a time.
+
+00:05:20.881 --> 00:05:25.651
+And you get to the end of your file, and there are only 4 bytes left to read.
+
+00:05:25.651 --> 00:05:29.904
+Well, what might happen with fread is it actually won&#x27;t read past the
+
+00:05:29.904 --> 00:05:30.951
+end of your file.
+
+00:05:30.951 --> 00:05:35.881
+And instead of giving you 8 bytes, it&#x27;ll give you 4 back.
+
+00:05:35.881 --> 00:05:40.274
+And the cool thing about fread is that it&#x27;ll return to you the number
+
+00:05:40.274 --> 00:05:41.801
+of elements it has read.
+
+00:05:41.801 --> 00:05:48.720
+So if you say, read me eight elements of 1 byte size each, it&#x27;ll return to you the
+
+00:05:48.720 --> 00:05:51.841
+number 8 if it successfully did that.
+
+00:05:51.841 --> 00:05:54.841
+If it only read four it&#x27;ll return to you 4.
+
+00:05:54.841 --> 00:05:57.181
+Or if it only read three, it&#x27;ll return to you 3.
+
+00:05:57.181 --> 00:06:00.211
+Or zero, it&#x27;ll return to you 0.
+
+00:06:00.211 --> 00:06:05.959
+So fread does have a return value you can use to figure out, are you at the end of
+
+00:06:05.959 --> 00:06:07.032
+your file, or are you not?

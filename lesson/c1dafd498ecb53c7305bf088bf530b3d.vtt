@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.470 --> 00:00:06.547
+So we have briefly mentioned digital signatures in the lecture, but mainly as an
+
+00:00:06.547 --> 00:00:12.700
+application of Hatch, so now I&#x27;m going to introduce it as a standalone primitive.
+
+00:00:15.690 --> 00:00:21.232
+So as you may have already known, digital signature is used
+
+00:00:21.232 --> 00:00:24.520
+for verifying message authenticity.
+
+00:00:24.520 --> 00:00:37.030
+And it&#x27;s a pair of function sign and verify.
+
+00:00:37.030 --> 00:00:43.280
+So sign takes a secret key and the message.
+
+00:00:43.280 --> 00:00:52.510
+It outputs a signature, which we refer to as sigma.
+
+00:00:52.510 --> 00:01:01.991
+And verify takes a public key, a message, and a signature, and outputs on either
+
+00:01:01.991 --> 00:01:03.650
+true or false.
+
+00:01:03.650 --> 00:01:07.190
+It either accepts the signature or reject.
+
+00:01:07.190 --> 00:01:11.620
+So we use secret key to sign and public key to verify.
+
+00:01:11.620 --> 00:01:18.365
+That means so if I want to send the message, I should be the only one who was able
+
+00:01:18.365 --> 00:01:19.270
+to sign it.
+
+00:01:19.270 --> 00:01:23.958
+And everyone can verify that this message indeed comes from me.
+
+00:01:23.958 --> 00:01:27.162
+So what does it mean to sign something digitally?
+
+00:01:27.162 --> 00:01:32.272
+It&#x27;s not at all like this with a unique signature, it&#x27;s all mathematics involved.
+
+00:01:32.272 --> 00:01:36.464
+So, here, then, might be our algorithm for digitally signing some
+
+00:01:36.464 --> 00:01:38.592
+document or piece of information.
+
+00:01:38.592 --> 00:01:42.192
+And I claim that the input to this process is a message.
+
+00:01:42.192 --> 00:01:46.012
+A letter that you&#x27;ve written, a contract that you want to sign, something that you
+
+00:01:46.012 --> 00:01:47.782
+want to put your digital signature on.
+
+00:01:47.782 --> 00:01:51.932
+And the output of this message initially is going to be a hash.
+
+00:01:51.932 --> 00:01:57.999
+So we can use any number of hash functions we talked about earlier that take as
+
+00:01:57.999 --> 00:02:04.296
+input an arbitrary length input, like a message, a document, an essay, a contract,
+
+00:02:04.296 --> 00:02:07.982
+and produce as output a fixed length hash value.
+
+00:02:07.982 --> 00:02:12.159
+So we&#x27;ve seen that and we&#x27;ve stipulated that is indeed possible, similar in spirit
+
+00:02:12.159 --> 00:02:13.942
+to our password discussion earlier.
+
+00:02:13.942 --> 00:02:16.732
+You can even do it for larger inputs than passwords.
+
+00:02:16.732 --> 00:02:19.502
+You can do it for entire documents as well.
+
+00:02:19.502 --> 00:02:23.332
+Once you have that hash, here&#x27;s how you digitally sign the document.
+
+00:02:23.332 --> 00:02:29.817
+You use your private key, you pass that as input, as well as the hash value you just
+
+00:02:29.817 --> 00:02:36.147
+computed a moment ago into the digital signature algorithm, and the output of that
+
+00:02:36.147 --> 00:02:37.922
+process is a signature.
+
+00:02:37.922 --> 00:02:40.342
+So if you think about this intuitively, what are we doing?
+
+00:02:40.342 --> 00:02:42.952
+Well, we&#x27;re taking an arbitrary-sized document.
+
+00:02:42.952 --> 00:02:46.879
+Maybe it&#x27;s a letter that you&#x27;ve written, maybe it&#x27;s a contract that you&#x27;ve written
+
+00:02:46.879 --> 00:02:50.182
+that you need to sign that might be short or it might be really long.
+
+00:02:50.182 --> 00:02:53.372
+Here&#x27;s where the value of cryptographic hash functions come in.
+
+00:02:53.372 --> 00:02:58.409
+Recall that a cryptographic hash function, by definition, takes an arbitrary-sized
+
+00:02:58.409 --> 00:03:01.172
+input and reduces it to a fixed-sized output.
+
+00:03:01.172 --> 00:03:05.522
+So it doesn&#x27;t matter how big the original was, you can distill it into a distinct
+
+00:03:05.522 --> 00:03:07.132
+representation that&#x27;s shorter.
+
+00:03:07.132 --> 00:03:12.573
+So, per this diagram, if you take that hash value and you encrypt it with your
+
+00:03:12.573 --> 00:03:18.362
+private key, what we say is that the output of that process, which is just a really
+
+00:03:18.362 --> 00:03:23.563
+big number or some sequence of weird-looking text, is your digital signature.
+
+00:03:23.583 --> 00:03:26.850
+So that invites the question, well, how does the recipient
+
+00:03:26.850 --> 00:03:28.640
+verify your digital signature?
+
+00:03:28.640 --> 00:03:33.053
+How do they know that this weird-looking sequence of characters or numbers actually
+
+00:03:33.053 --> 00:03:34.010
+was signed by you?
+
+00:03:34.010 --> 00:03:38.670
+Well, recall that you have not only a private key, but a public key as well.
+
+00:03:38.670 --> 00:03:42.080
+And that public key is accessible to everyone, including that recipient.
+
+00:03:42.080 --> 00:03:44.270
+And so, what happens is this.
+
+00:03:44.270 --> 00:03:49.399
+When that recipient gets your document and your digital signature, so to speak, they
+
+00:03:49.399 --> 00:03:54.407
+probably want to and should verify the digital signature to confirm that, yes, you
+
+00:03:54.407 --> 00:03:56.850
+signed off on that document or contract.
+
+00:03:56.850 --> 00:03:58.740
+So what does that box look like?
+
+00:03:58.740 --> 00:04:02.539
+Well, they have received not only the document itself, the so-called message,
+
+00:04:02.539 --> 00:04:04.760
+they&#x27;ve also received your digital signature.
+
+00:04:04.760 --> 00:04:06.050
+So you&#x27;ve sent them two things.
+
+00:04:06.050 --> 00:04:09.745
+And the digital signature, you can think of it like a human signature, but it&#x27;s, of
+
+00:04:09.745 --> 00:04:11.570
+course, a big number or a string of text.
+
+00:04:11.570 --> 00:04:14.730
+But they&#x27;ve sent you two things-- the document and that signature.
+
+00:04:14.730 --> 00:04:15.660
+So what do you do?
+
+00:04:15.660 --> 00:04:20.121
+You take the document you&#x27;ve received and you run it through the exact same publicly
+
+00:04:20.121 --> 00:04:24.583
+available hash function, because the document might be long, so you want to collapse
+
+00:04:24.583 --> 00:04:28.620
+it into a short hash representation thereof, just like our use of passwords.
+
+00:04:28.620 --> 00:04:32.450
+So that you can just do easily, no private information involved.
+
+00:04:32.450 --> 00:04:33.860
+But then what do you do?
+
+00:04:33.860 --> 00:04:40.164
+You then take the public key of the person who signed this document, you take the
+
+00:04:40.164 --> 00:04:46.546
+signature that they claim is their signature, and you decrypt their signature with
+
+00:04:46.546 --> 00:04:47.870
+their public key.
+
+00:04:47.870 --> 00:04:56.220
+That should output the exact same hash that you just calculated.
+
+00:04:56.292 --> 00:04:59.581
+And it takes a while, I think, for these ideas, and certainly the mathematics to
+
+00:04:59.581 --> 00:05:04.535
+sink in, but for now, if you just trust that there&#x27;s two big numbers in the world,
+
+00:05:04.535 --> 00:05:09.550
+one public, one private, there&#x27;s a mathematical relationship between them such that
+
+00:05:09.550 --> 00:05:14.626
+one can reverse the effects of the other in either direction, we humans can use this
+
+00:05:14.626 --> 00:05:19.520
+now not only to secure our messages per our discussion of encryption, we can also
+
+00:05:19.520 --> 00:05:23.689
+use it to authenticate messages and attest, yes, this came from David
+
+00:05:23.689 --> 00:05:24.717
+Malan or did not.
+
+00:05:24.717 --> 00:05:29.658
+And unlike a human signature on a piece of paper that can obviously just be
+
+00:05:29.658 --> 00:05:35.060
+photographed, duplicated, traced over, the secrecy of digital signatures relies on
+
+00:05:35.060 --> 00:05:40.330
+keeping your private key private, and that notion does not exist in the world of
+
+00:05:40.330 --> 00:05:45.666
+human signatures, and so in that sense, digital signatures are objectively better
+
+00:05:45.666 --> 00:05:47.577
+than our old-form human ones.

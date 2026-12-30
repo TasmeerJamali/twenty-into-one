@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.417
+Text classification is the problem where we have some text, and we want to put that
+
+00:00:04.417 --> 00:00:06.137
+text into some kind of category.
+
+00:00:06.137 --> 00:00:08.867
+We want to apply some sort of label to that text.
+
+00:00:08.867 --> 00:00:12.017
+And this kind of problem shows up in a wide variety of places.
+
+00:00:12.017 --> 00:00:14.597
+A common place might be your email inbox, for example.
+
+00:00:14.597 --> 00:00:18.672
+You get an email and you want your computer to be able to identify whether the email
+
+00:00:18.672 --> 00:00:22.067
+belongs in your inbox, or whether it should be filtered out into spam.
+
+00:00:22.067 --> 00:00:24.107
+So we need to classify the text.
+
+00:00:24.107 --> 00:00:26.747
+Is it a good email or is it spam?
+
+00:00:26.747 --> 00:00:29.507
+Another common use case is sentiment analysis.
+
+00:00:29.507 --> 00:00:34.757
+We might want to know whether the sentiment of some text is positive or negative.
+
+00:00:34.958 --> 00:00:39.677
+It turns out that NLTK, in addition to having the ability to extract n-grams and
+
+00:00:39.677 --> 00:00:44.640
+tokenize things into words, also has the ability to be able to apply naive Bayes on
+
+00:00:44.640 --> 00:00:46.673
+some samples of text, for example.
+
+00:00:46.673 --> 00:00:48.183
+And so let&#x27;s go ahead and do that.
+
+00:00:48.183 --> 00:00:52.577
+What I&#x27;ve done is, inside of sentiment, I&#x27;ve prepared a corpus of just know reviews
+
+00:00:52.577 --> 00:00:55.753
+that I&#x27;ve generated, but you can imagine using real reviews.
+
+00:00:55.753 --> 00:00:58.083
+I just have a couple of positive reviews-- it was great.
+
+00:00:58.083 --> 00:00:58.623
+So much fun.
+
+00:00:58.623 --> 00:00:59.293
+Would recommend.
+
+00:00:59.293 --> 00:01:00.303
+My grandson loved it.
+
+00:01:00.303 --> 00:01:01.463
+Those sorts of messages.
+
+00:01:01.463 --> 00:01:05.117
+And then I have a whole bunch of negative reviews-- not worth it, kind of cheap,
+
+00:01:05.117 --> 00:01:08.223
+really bad, didn&#x27;t work the way we expected-- just one on each line.
+
+00:01:08.223 --> 00:01:11.613
+A whole bunch of positive reviews and negative reviews.
+
+00:01:11.613 --> 00:01:14.883
+And what I&#x27;d like to do now is analyze them somehow.
+
+00:01:14.883 --> 00:01:20.299
+So here then is sentiment up high, and what we&#x27;re going to do first is extract all
+
+00:01:20.299 --> 00:01:25.714
+of the positive and negative sentences, create a set of all of the words that were
+
+00:01:25.714 --> 00:01:31.129
+used across all of the messages, and then we&#x27;re going to go ahead and train NLTK&#x27;s
+
+00:01:31.129 --> 00:01:34.563
+naive Bayes classifier on all of this training data.
+
+00:01:34.563 --> 00:01:38.661
+And with the training data effectively is is I take all of the positive messages and
+
+00:01:38.661 --> 00:01:42.515
+give them the label positive, all the negative messages and give them the label
+
+00:01:42.515 --> 00:01:46.515
+negative, and then I&#x27;ll go ahead and apply this classifier to it, where I&#x27;d say, I
+
+00:01:46.515 --> 00:01:50.613
+would like to take all of this training data and now have the ability to classify it
+
+00:01:50.613 --> 00:01:51.783
+as positive or negative.
+
+00:01:51.783 --> 00:01:53.613
+I&#x27;ll then take some input from the user.
+
+00:01:53.613 --> 00:01:56.643
+They can just type in some sequence of words.
+
+00:01:56.643 --> 00:02:00.532
+And then I would like to classify that sequence as either positive or negative, and
+
+00:02:00.532 --> 00:02:04.233
+then I&#x27;ll go ahead and print out what the probabilities of each happened to be.
+
+00:02:04.233 --> 00:02:08.023
+And there are some helper functions here that just organize things in the way that
+
+00:02:08.023 --> 00:02:09.363
+NLTK is expecting them to be.
+
+00:02:09.363 --> 00:02:13.499
+But the key idea here is that I&#x27;m taking the positive messages, labeling them,
+
+00:02:13.499 --> 00:02:17.793
+taking the negative messages, labeling them, putting them inside of a classifier,
+
+00:02:17.793 --> 00:02:21.133
+and then now trying to classify some new text that comes about.
+
+00:02:21.606 --> 00:02:24.716
+And so naive Bayes has now given us the ability to classify text.
+
+00:02:24.716 --> 00:02:28.979
+Given enough training data, given enough examples, we can train our AI to be able to
+
+00:02:28.979 --> 00:02:33.191
+look at natural language, human words, figure out which words are likely to show up
+
+00:02:33.191 --> 00:02:35.932
+in positive as opposed to negative sentiment messages,
+
+00:02:35.932 --> 00:02:37.556
+and categorize them accordingly.
+
+00:02:37.556 --> 00:02:41.209
+And you could imagine doing the same thing anytime you want to take text and group
+
+00:02:41.209 --> 00:02:42.056
+it into categories.
+
+00:02:42.056 --> 00:02:46.405
+If I want to take an email and categorize as email-- as a good email or as a spam
+
+00:02:46.405 --> 00:02:48.446
+email, you could apply a similar idea.
+
+00:02:48.446 --> 00:02:52.912
+Try and look for the discriminating words, the words that make it more likely to be
+
+00:02:52.912 --> 00:02:57.270
+a spam email or not, and just train a naive Bayes classifier to be able to figure
+
+00:02:57.270 --> 00:03:01.521
+out what that distribution is and to be able to figure out how to categorize an
+
+00:03:01.521 --> 00:03:02.866
+email as good or as spam.
+
+00:03:02.866 --> 00:03:05.906
+Now, of course, it&#x27;s not going to be able to give us a definitive answer.
+
+00:03:05.906 --> 00:03:12.266
+It gives us a probability distribution, something like 63% positive, 37% negative.
+
+00:03:12.266 --> 00:03:16.565
+And that might be why our spam filters and our emails sometimes make mistakes,
+
+00:03:16.565 --> 00:03:20.588
+sometimes think that a good email is actually spam or vice versa, because
+
+00:03:20.588 --> 00:03:24.776
+ultimately, the best that it can do is calculate a probability distribution.
+
+00:03:24.776 --> 00:03:28.809
+If natural language is ambiguous, we can usually just deal in the world of
+
+00:03:28.809 --> 00:03:33.224
+probabilities to try and get an answer that is reasonably good, even if we aren&#x27;t
+
+00:03:33.224 --> 00:03:37.125
+able to guarantee for sure that it is the number that we actually expect

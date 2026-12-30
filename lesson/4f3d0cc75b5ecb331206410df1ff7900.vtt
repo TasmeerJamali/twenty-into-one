@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.471 --> 00:00:01.541
+Next we have ordering.
+
+00:00:01.751 --> 00:00:09.188
+So we can print out and select a chunk of entries like a number of rows, but perhaps
+
+00:00:09.188 --> 00:00:14.501
+we want that to be ordered in a certain way by some certain.
+
+00:00:15.671 --> 00:00:18.631
+A column or Metric.
+
+00:00:19.581 --> 00:00:25.990
+So one example of this could be, we have select star, which means just all of the
+
+00:00:25.990 --> 00:00:30.341
+columns from songs where the tempo is greater than 100.
+
+00:00:31.111 --> 00:00:34.451
+And then we&#x27;re also applying this order by keyword.
+
+00:00:34.901 --> 00:00:38.621
+So order by will then have a column specified.
+
+00:00:38.701 --> 00:00:41.151
+So which column do you want to order this by?
+
+00:00:41.501 --> 00:00:48.091
+And then you can also specify if you want it to be ordered descending or ascending.
+
+00:00:48.621 --> 00:00:54.667
+So in this case, what I&#x27;m actually doing here is I&#x27;m getting all of the songs from
+
+00:00:54.667 --> 00:00:58.501
+the table songs where the tempo is greater than 100.
+
+00:00:59.021 --> 00:01:06.581
+And it&#x27;s going to give me all of those songs from highest tempo to the lowest tempo.
+
+00:01:09.691 --> 00:01:15.291
+If I didn&#x27;t include descending that keyword, it would be ascending by default.
+
+00:01:15.341 --> 00:01:20.778
+So I could also specify ASC to specify that I want the tempo to be ordered in
+
+00:01:20.778 --> 00:01:26.215
+ascending order, so from the lowest to highest, but if you don&#x27;t include that
+
+00:01:26.215 --> 00:01:30.381
+keyword, it does that by default, so no need to include it.
+
+00:01:30.806 --> 00:01:34.588
+So how could we use ORDER BY with some characters or strings or some
+
+00:01:34.588 --> 00:01:35.756
+text in our database?
+
+00:01:35.756 --> 00:01:39.740
+Let&#x27;s try that one out too and see how that works with ASC for
+
+00:01:39.740 --> 00:01:41.926
+ascending and DESC for descending.
+
+00:01:41.926 --> 00:01:43.516
+So I&#x27;ll go back to my terminal.
+
+00:01:43.516 --> 00:01:46.876
+And I&#x27;ll demonstrate here how we can use this for some text.
+
+00:01:46.876 --> 00:01:52.966
+So let&#x27;s try to simply sorting our books alphabetically for, let&#x27;s say, our library.
+
+00:01:52.966 --> 00:01:58.066
+I&#x27;ll say SELECT &quot;title&quot; from &quot;longlist,&quot; Enter.
+
+00:01:58.066 --> 00:02:01.376
+And I want to order by title, just plain and simple.
+
+00:02:01.376 --> 00:02:02.756
+And then hit Semicolon.
+
+00:02:02.756 --> 00:02:03.916
+Let&#x27;s see what happens.
+
+00:02:03.916 --> 00:02:05.326
+I&#x27;ll hit Enter.
+
+00:02:05.326 --> 00:02:08.866
+And now I&#x27;ll see that these books are ordered.
+
+00:02:08.866 --> 00:02:11.146
+But they seem to be ordered alphabetically.
+
+00:02:11.146 --> 00:02:14.866
+So here, we have some titles lower in the alphabet.
+
+00:02:14.866 --> 00:02:17.486
+And up here, we have titles earlier in the alphabet.
+
+00:02:17.486 --> 00:02:21.946
+So by default ORDER BY seems to order alphabetically.
+
+00:02:21.946 --> 00:02:26.473
+If I change that default, though, from ascending to descending,
+
+00:02:26.473 --> 00:02:28.126
+let&#x27;s see what happens.
+
+00:02:28.126 --> 00:02:29.416
+I&#x27;ll go back over here.
+
+00:02:29.416 --> 00:02:34.156
+And I&#x27;ll try the same query but now using DESC.
+
+00:02:34.156 --> 00:02:35.926
+SELECT &quot;title&quot; from &quot;longlist.&quot;
+
+00:02:35.926 --> 00:02:40.276
+ORDER BY &quot;title&quot; now in descending order.
+
+00:02:40.276 --> 00:02:41.566
+Hit Enter.
+
+00:02:41.566 --> 00:02:45.796
+And now I&#x27;ll see these titles in reverse alphabetical order.
+
+00:02:45.796 --> 00:02:50.356
+So notice how earlier on, we have titles that are lower in the alphabet.
+
+00:02:50.356 --> 00:02:53.906
+But down below, we have titles that are earlier in the alphabet here.
+
+00:02:53.906 --> 00:02:57.496
+So you can use ORDER BY with these texts.
+
+00:02:57.496 --> 00:03:02.681
+But you then have to specify whether you want it in alphabetical order
+
+00:03:02.681 --> 00:03:03.375
+or in reverse alphabetical order.
+
+00:03:03.375 --> 00:03:07.052
+So let&#x27;s go ahead and select the language and the count from the
+
+00:03:07.052 --> 00:03:08.655
+favorites table yet again.
+
+00:03:08.865 --> 00:03:14.511
+Let&#x27;s group by language yet again, but this time let&#x27;s order by the
+
+00:03:14.511 --> 00:03:17.375
+counts column in descending order.
+
+00:03:17.625 --> 00:03:21.252
+So it&#x27;s a bit more of a mouthful and it takes some practice to memorize all of the
+
+00:03:21.252 --> 00:03:24.967
+syntax, but when I hit enter now, I get back the same answers, but Python. is at the
+
+00:03:24.967 --> 00:03:25.895
+very top of the list.
+
+00:03:26.105 --> 00:03:30.450
+Now Countar isn&#x27;t necessarily all that self explanatory and indeed it&#x27;s a little
+
+00:03:30.450 --> 00:03:34.089
+annoying that I have to write out Countar here at top right as well
+
+00:03:34.089 --> 00:03:35.175
+as in the beginning.
+
+00:03:35.345 --> 00:03:37.575
+So it turns out SQL also supports aliases.
+
+00:03:37.825 --> 00:03:42.944
+So if you want to change the temporary name of the column to be something else like
+
+00:03:42.944 --> 00:03:48.064
+N for number, well then I can actually define an alias with the keyword as order by
+
+00:03:48.064 --> 00:03:48.865
+N at the end.
+
+00:03:48.995 --> 00:03:52.415
+Of this statement and then hit enter and get back the same results too.

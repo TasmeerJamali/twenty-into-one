@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.139 --> 00:00:06.590
+We also have like, which is a helpful keyword for filtering by certain uh titles
+
+00:00:06.590 --> 00:00:09.009
+that are like a certain thing.
+
+00:00:09.339 --> 00:00:16.762
+And so in this case, let&#x27;s say I wanted to see, I only want names where there&#x27;s the
+
+00:00:16.762 --> 00:00:22.844
+word love in the song&#x27;s title and so there are a few ways you can do
+
+00:00:22.844 --> 00:00:25.259
+this by using this percent.
+
+00:00:25.849 --> 00:00:30.875
+Um, symbol and this indicates wild, wildcard characters in the
+
+00:00:30.875 --> 00:00:33.469
+relative location of the string.
+
+00:00:33.609 --> 00:00:39.849
+So what that means is that it could match anything where that percent sign is.
+
+00:00:40.779 --> 00:00:47.158
+So this first row in this table we have where name like percent love, which means
+
+00:00:47.158 --> 00:00:52.593
+that there could be anything before love, but I want my string to end
+
+00:00:52.593 --> 00:00:54.089
+with the word love.
+
+00:00:54.579 --> 00:00:59.729
+So this would match with a song called Somebody to Love, for example.
+
+00:01:00.599 --> 00:01:06.562
+And then the second example, we have love and then the percent sign, so this would
+
+00:01:06.562 --> 00:01:10.489
+be names that have love at the beginning of the title.
+
+00:01:11.499 --> 00:01:17.913
+Finally, if I did a percentile on both sides, that means I&#x27;m gonna match with any
+
+00:01:17.913 --> 00:01:21.159
+name that has love anywhere in the title.
+
+00:01:23.389 --> 00:01:25.539
+So for example, I love rock and roll would fit.
+
+00:01:26.669 --> 00:01:30.819
+Since I can have any characters before and any characters after love.
+
+00:01:31.208 --> 00:01:35.992
+Let&#x27;s focus not just on this percent sign, but also on this underscore.
+
+00:01:35.992 --> 00:01:40.931
+So if I want to find-- let&#x27;s say, I don&#x27;t know what a particular character
+
+00:01:40.931 --> 00:01:41.932
+is in my title.
+
+00:01:41.932 --> 00:01:45.562
+I could use this underscore to match any particular character.
+
+00:01:45.562 --> 00:01:48.802
+Not any string of characters, but any single character too.
+
+00:01:48.802 --> 00:01:51.232
+So let&#x27;s try this in our terminal.
+
+00:01:51.232 --> 00:01:54.412
+And there is a book, this one called a Pyre.
+
+00:01:54.412 --> 00:01:57.142
+And I actually keep forgetting how it&#x27;s spelled.
+
+00:01:57.142 --> 00:02:00.772
+I don&#x27;t know whether it&#x27;s P-I-R-E or P-Y-R-E.
+
+00:02:00.772 --> 00:02:04.742
+It could be either one, but I want to find it in my database.
+
+00:02:04.742 --> 00:02:05.752
+So let me try this.
+
+00:02:05.752 --> 00:02:12.682
+I&#x27;ll say SELECT, let&#x27;s say, &quot;title&quot; FROM &quot;longlist,&quot; WHERE, in this case, &quot;title&quot; is
+
+00:02:12.682 --> 00:02:16.119
+LIKE-- well, I know that it starts with a P.
+
+00:02:16.119 --> 00:02:18.869
+And I don&#x27;t know if this is an
+
+00:02:18.869 --> 00:02:19.612
+I or a Y.
+
+00:02:19.612 --> 00:02:23.503
+But I&#x27;ll at least leave it as an underscore now to say it could
+
+00:02:23.503 --> 00:02:24.862
+be any character here.
+
+00:02:24.862 --> 00:02:30.782
+Then I&#x27;ll say R-E single quote, Semicolon.
+
+00:02:30.782 --> 00:02:32.842
+And now I could try hitting Enter.
+
+00:02:32.842 --> 00:02:36.802
+And I&#x27;ll see I get back this title called Pyre.
+
+00:02:36.802 --> 00:02:40.290
+So notice in this case that the underscore is matching
+
+00:02:40.290 --> 00:02:42.292
+literally any single character.
+
+00:02:42.292 --> 00:02:43.792
+This could be a Y.
+
+00:02:43.792 --> 00:02:45.212
+It could be an I.
+
+00:02:45.212 --> 00:02:47.363
+But in this case, I have this Y here.
+
+00:02:47.375 --> 00:02:51.785
+To the question of matching things case-insensitively, let&#x27;s actually revisit LIKE
+
+00:02:51.785 --> 00:02:54.342
+just briefly here to show you what that can do.
+
+00:02:54.342 --> 00:03:01.682
+So I go back to my terminal, and let&#x27;s say I want to find just a book title.
+
+00:03:01.682 --> 00:03:03.432
+And I want to type it in kind of sloppily.
+
+00:03:03.432 --> 00:03:05.642
+I don&#x27;t want to capitalize it like capital books are.
+
+00:03:05.642 --> 00:03:10.272
+So I&#x27;ll say SELECT let&#x27;s say &quot;title&quot; from &quot;longlist.&quot;
+
+00:03:10.272 --> 00:03:14.452
+And maybe, I&#x27;ll want to find that book Pyre again.
+
+00:03:14.452 --> 00:03:21.232
+So I could say WHERE &quot;title&quot; is LIKE &#x27;pyre&#x27;, but all in lowercase.
+
+00:03:21.232 --> 00:03:22.632
+Now I&#x27;ll hit Enter.
+
+00:03:22.632 --> 00:03:25.062
+And I&#x27;ll see I do get back Pyre.
+
+00:03:25.062 --> 00:03:31.244
+So even though I said WHERE &quot;title&quot; is LIKE lowercase &#x27;pyre&#x27;, I
+
+00:03:31.244 --> 00:03:33.402
+got back capital Pyre.
+
+00:03:33.402 --> 00:03:38.622
+Now this is in contrast to saying WHERE &quot;title&quot; equals lowercase &#x27;pyre&#x27;.
+
+00:03:38.622 --> 00:03:40.132
+Let&#x27;s try that.
+
+00:03:40.132 --> 00:03:41.352
+I&#x27;ll come back over here.
+
+00:03:41.352 --> 00:03:51.972
+And I&#x27;ll say again SELECT &quot;title&quot; from &quot;longlist,&quot; but now WHERE &quot;title&quot; equals,
+
+00:03:51.972 --> 00:03:56.352
+quote, unquote, &#x27;pyre&#x27; Semicolon.
+
+00:03:56.352 --> 00:03:57.312
+I&#x27;ll hit Enter.
+
+00:03:57.312 --> 00:03:59.092
+And now I see no results.
+
+00:03:59.092 --> 00:04:02.532
+So in this case, the equal is going to be case-sensitive.
+
+00:04:02.532 --> 00:04:07.458
+Case matters in this case, but LIKE is case-insensitive.

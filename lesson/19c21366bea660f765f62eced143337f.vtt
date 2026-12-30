@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.841
+Well, instead of running Clang, and then the name of the file, we can actually
+
+00:00:03.841 --> 00:00:05.479
+provide more arguments to Clang.
+
+00:00:05.479 --> 00:00:09.212
+And I haven&#x27;t used this term in this context before, but there&#x27;s a new term of art
+
+00:00:09.212 --> 00:00:11.489
+we&#x27;ll explore today called command line arguments.
+
+00:00:11.489 --> 00:00:15.938
+And all that means is that, when you run a command in your terminal window, you can
+
+00:00:15.938 --> 00:00:19.797
+type not only the name of the command or program you&#x27;re running, like ls
+
+00:00:19.797 --> 00:00:20.709
+or Make or Clang.
+
+00:00:20.709 --> 00:00:24.459
+You can give arguments that is input to that program.
+
+00:00:24.459 --> 00:00:26.379
+And I didn&#x27;t use that phrasing last week.
+
+00:00:26.667 --> 00:00:30.640
+So let&#x27;s come full circle to where we began, where and I mentioned that some
+
+00:00:30.640 --> 00:00:33.492
+programs include support for command line arguments.
+
+00:00:33.492 --> 00:00:39.072
+Like Clang takes command line arguments words after the word clang.
+
+00:00:39.072 --> 00:00:42.132
+CD, which you&#x27;ve used in Linux, takes command line arguments.
+
+00:00:42.132 --> 00:00:46.332
+If you type cd, space, pset1 or cd, space, mario in order to
+
+00:00:46.332 --> 00:00:49.062
+change directories into another folder.
+
+00:00:49.062 --> 00:00:53.228
+If you do rm like I did earlier, you can remove a file by using a command line
+
+00:00:53.228 --> 00:00:56.592
+argument, a second word that tells the computer what to remove.
+
+00:00:56.592 --> 00:01:02.047
+Well, it turns out that you, too, can write code that takes words at the command
+
+00:01:02.047 --> 00:01:04.092
+prompt and uses them as input.
+
+00:01:04.092 --> 00:01:07.913
+Up until now, you and I have only gotten user input via get_string, get_int,
+
+00:01:07.913 --> 00:01:09.672
+get_float, and functions like that.
+
+00:01:09.672 --> 00:01:14.271
+You, too, can write code that take command line arguments which, frankly, just save
+
+00:01:14.271 --> 00:01:15.102
+the human time.
+
+00:01:15.102 --> 00:01:19.197
+They can type their entire thought at the command line, hit Enter, and boom, the
+
+00:01:19.197 --> 00:01:22.882
+program can complete without prompting them and re-prompting them again.
+
+00:01:22.882 --> 00:01:26.542
+So here&#x27;s where we can now start to take off some more training wheels.
+
+00:01:26.542 --> 00:01:30.720
+Up until now, we&#x27;ve just put void inside of the parentheses here
+
+00:01:30.720 --> 00:01:32.482
+any time we implement main.
+
+00:01:32.482 --> 00:01:36.912
+It turns out that you can put something else in parentheses when using C.
+
+00:01:36.912 --> 00:01:44.662
+It&#x27;s a mouthful, but you can replace void with this bigger expression.
+
+00:01:44.662 --> 00:01:50.791
+But it&#x27;s two things. int, called argc by convention, and a string, but not a string,
+
+00:01:50.791 --> 00:01:53.782
+actually an array of strings called argv.
+
+00:01:53.782 --> 00:01:57.968
+And these terms are a little arcane, but argc means argument count-- how many words
+
+00:01:57.968 --> 00:01:59.632
+did the human type at the prompt?
+
+00:01:59.632 --> 00:02:03.385
+Argv stands for argument vector, which is generally another term for an array--
+
+00:02:03.385 --> 00:02:05.332
+you&#x27;ve heard it perhaps from mathematics.
+
+00:02:05.332 --> 00:02:09.302
+It&#x27;s like a list of values, or in this case, a list of command line arguments.
+
+00:02:09.302 --> 00:02:10.652
+So C is special.
+
+00:02:10.652 --> 00:02:16.055
+If you declare main as not taking void inside of parentheses, but rather, an int and
+
+00:02:16.055 --> 00:02:21.266
+an array of strings, C will figure out whatever the human typed at the prompt and
+
+00:02:21.266 --> 00:02:24.482
+hand it to you as an array and the length thereof.
+
+00:02:24.500 --> 00:02:29.101
+Argc stands for argument count, and you should know, by the way, that you could call
+
+00:02:29.101 --> 00:02:30.526
+argc whatever you want it.
+
+00:02:30.526 --> 00:02:32.636
+You can call argv whatever you wanted.
+
+00:02:32.636 --> 00:02:36.586
+These are just conventional names that we use for them-- argument count, and as
+
+00:02:36.586 --> 00:02:38.836
+we&#x27;ll see in a second, argument vector, argv.
+
+00:02:38.836 --> 00:02:41.987
+But you don&#x27;t have to call them argc and argv if you don&#x27;t want to, but
+
+00:02:41.987 --> 00:02:43.496
+conventionally, that&#x27;s what we do.
+
+00:02:43.496 --> 00:02:45.426
+So anyway, argc, the argument count.
+
+00:02:45.426 --> 00:02:49.358
+It&#x27;s an integer-type variable and so, as you might expect, if we have two things
+
+00:02:49.358 --> 00:02:53.438
+that we&#x27;re going to be finding out what these are typed and how much stuff the user
+
+00:02:53.438 --> 00:02:56.486
+typed, argc is going to tell us how much stuff the user typed.
+
+00:02:56.486 --> 00:02:59.322
+So it gives you a number of command-line arguments user typed when
+
+00:02:59.322 --> 00:03:00.396
+the program was executed.
+
+00:03:00.396 --> 00:03:06.973
+So if your program is run dot slash greedy, and inside of your greedy program your
+
+00:03:06.973 --> 00:03:13.470
+main function has the declaration int main int argc, string argv square brackets,
+
+00:03:13.470 --> 00:03:15.876
+then argc in that case is one.
+
+00:03:15.876 --> 00:03:20.516
+Now notice we don&#x27;t count how many things the user typed after the program name.
+
+00:03:20.516 --> 00:03:24.636
+The program name itself counts as a command-line argument.
+
+00:03:24.636 --> 00:03:29.450
+So dot slash greedy, in that case, argc is one.
+
+00:03:29.589 --> 00:03:34.429
+So going back to our Caesar example, which some folks might already started on the
+
+00:03:34.429 --> 00:03:37.499
+problem set, but if not, this is what you might see.
+
+00:03:37.499 --> 00:03:43.699
+The first word that we have, Caesar, will be argv 0.
+
+00:03:43.699 --> 00:03:44.699
+It is the first element.
+
+00:03:44.699 --> 00:03:47.169
+And then 13 is argv 1.
+
+00:03:47.169 --> 00:03:52.729
+And what is our argc, the argument count?
+
+00:03:52.729 --> 00:03:53.399
+How many?
+
+00:03:53.399 --> 00:03:53.899
+Two.
+
+00:03:53.899 --> 00:03:54.479
+Exactly.
+
+00:03:54.479 --> 00:03:58.979
+So we have two command line arguments, so argc will be equal to 2.
+
+00:03:58.979 --> 00:04:05.526
+And using argc and argv will really help you filter out the content that you want to
+
+00:04:05.526 --> 00:04:06.929
+get from the user.
+
+00:04:06.929 --> 00:04:10.582
+Say you always want to get that number like 13 or 14, like you
+
+00:04:10.582 --> 00:04:11.879
+always need that code.
+
+00:04:11.879 --> 00:04:16.864
+So you can even specify, well, if I&#x27;m not getting argc equals 2,
+
+00:04:16.864 --> 00:04:18.889
+then something went wrong.
+
+00:04:18.889 --> 00:04:22.875
+Exit and then ask the user again or restart the program.
+
+00:04:22.875 --> 00:04:26.410
+So command line arguments and getting user input is like the interchangeable thing.
+
+00:04:26.410 --> 00:04:31.914
+Before we&#x27;ve only seen getInt or getString or getFloat, but those are
+
+00:04:31.914 --> 00:04:33.430
+only local to CS50.
+
+00:04:33.430 --> 00:04:39.890
+It is in the CS50 library, and it&#x27;s only local to this class.
+
+00:04:39.890 --> 00:04:44.710
+Command line arguments, on the other hand, is like a worldwide thing.
+
+00:04:44.710 --> 00:04:49.839
+So in this case, we&#x27;re just stripping off our training wheels and leveling up a
+
+00:04:49.839 --> 00:04:52.890
+little bit more to get rid of the CS50 library.

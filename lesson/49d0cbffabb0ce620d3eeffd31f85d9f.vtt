@@ -1,0 +1,241 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.917
+We&#x27;re talking about goodness-of-fit tests.
+
+00:00:01.917 --> 00:00:07.007
+Goodness-of-fit tests are, does my data come from a particular distribution?
+
+00:00:07.007 --> 00:00:08.467
+And why would we want to know this?
+
+00:00:08.467 --> 00:00:14.724
+Well, maybe we&#x27;re interested in, for example, knowing if the zodiac signs of the
+
+00:00:14.724 --> 00:00:18.087
+Fortune 500 CEOs are uniformly distributed.
+
+00:00:18.087 --> 00:00:23.046
+Or maybe we actually have slightly more-- slightly deeper endeavors, such as
+
+00:00:23.046 --> 00:00:27.026
+understanding if you can actually apply the t-test by testing
+
+00:00:27.026 --> 00:00:28.657
+normality of your sample.
+
+00:00:28.750 --> 00:00:32.713
+You can also think about testing whether a die is fair.
+
+00:00:32.713 --> 00:00:39.521
+So for a die the null hypothesis would be that every possible result when you roll
+
+00:00:39.521 --> 00:00:43.423
+the die has equal probability and equal to 1/6.
+
+00:00:43.423 --> 00:00:49.314
+And you also make the hypothesis that your die rolls are statistically independent
+
+00:00:49.314 --> 00:00:50.463
+from each other.
+
+00:00:50.463 --> 00:00:57.396
+So I take my die, I roll it a number of times, little n, and I count how many 1&#x27;s I
+
+00:00:57.396 --> 00:01:02.993
+got, how many 2&#x27;s I got, how many 3&#x27;s I got, and these are my data.
+
+00:01:02.993 --> 00:01:09.486
+I count how many times I observed a specific result in my die roll that
+
+00:01:09.486 --> 00:01:11.223
+was equal to sum i.
+
+00:01:11.223 --> 00:01:18.882
+And now I ask the question-- the Ni&#x27;s that I observed, are they compatible with my
+
+00:01:18.882 --> 00:01:20.563
+hypothesis or not?
+
+00:01:20.563 --> 00:01:25.123
+What does compatible to my hypothesis mean?
+
+00:01:25.123 --> 00:01:33.553
+Under the null hypothesis Ni should be approximately equal, or is equal in
+
+00:01:33.553 --> 00:01:37.313
+expectation to N times little Pi.
+
+00:01:37.313 --> 00:01:42.733
+And in our example this little Pi is of course 1/6.
+
+00:01:42.733 --> 00:01:49.363
+So if my die is fair the number of ones I expect to see is equal to the number of
+
+00:01:49.363 --> 00:01:50.673
+rolls times 1/6.
+
+00:01:50.673 --> 00:01:54.633
+The number of 2&#x27;s I expect to see is again that same number.
+
+00:01:54.633 --> 00:01:58.983
+Of course there&#x27;s randomness, so I do not expect to get exactly that number.
+
+00:01:58.983 --> 00:02:04.943
+But I can ask how far away from the expected values was i?
+
+00:02:04.943 --> 00:02:13.431
+If my capital Ni&#x27;s turn to be very different from N/6 this is evidence that my die
+
+00:02:13.431 --> 00:02:14.673
+is not fair.
+
+00:02:14.673 --> 00:02:21.611
+If those numbers turn out to be close to N times 1/6 then I&#x27;m going to say there&#x27;s
+
+00:02:21.611 --> 00:02:26.433
+no evidence that would lead me to reject this hypothesis.
+
+00:02:26.433 --> 00:02:29.458
+So this hypothesis remains alive.
+
+00:02:29.564 --> 00:02:31.414
+So what we do is we bin.
+
+00:02:31.414 --> 00:02:33.084
+We just bin stuff.
+
+00:02:33.084 --> 00:02:33.744
+OK?
+
+00:02:33.744 --> 00:02:40.268
+And so maybe if I have a binomial distribution with, say, 200,000 possible values,
+
+00:02:40.268 --> 00:02:46.234
+then it&#x27;s actually maybe not the level of precision I want to look at this.
+
+00:02:46.234 --> 00:02:47.064
+Maybe I want to bin.
+
+00:02:47.064 --> 00:02:51.575
+Maybe I want to say, let&#x27;s just think of all things that are between 0 and 100 to be
+
+00:02:51.575 --> 00:02:54.904
+the same thing, between 100 and 200 the same thing, et cetera.
+
+00:02:54.904 --> 00:02:57.254
+And so in fact, I&#x27;m actually going to bin.
+
+00:02:57.254 --> 00:02:59.674
+I don&#x27;t even have to think about things that are discrete.
+
+00:02:59.674 --> 00:03:02.314
+I can even think about continuous cases.
+
+00:03:02.314 --> 00:03:08.244
+And so if I want to test if I have a Gaussian distribution, for example, I can just
+
+00:03:08.244 --> 00:03:13.888
+approximate that by some, say, piecewise constant function that just says that,
+
+00:03:13.888 --> 00:03:19.674
+well, if I have a Gaussian distribution like this, I&#x27;m going to bin it like this.
+
+00:03:19.674 --> 00:03:23.344
+And I&#x27;m going to say, well, the probability that I&#x27;m less than this value is this.
+
+00:03:23.344 --> 00:03:25.884
+The probability that I&#x27;m between this and this value is this.
+
+00:03:25.884 --> 00:03:29.941
+The probability I&#x27;m between this and this value is this, and then
+
+00:03:29.941 --> 00:03:31.564
+this and then this, right?
+
+00:03:31.564 --> 00:03:37.434
+And now I&#x27;ve turned-- I&#x27;ve discretized, effectively, my Gaussian into a PMF.
+
+00:03:37.434 --> 00:03:39.334
+The value-- this is p1.
+
+00:03:39.334 --> 00:03:41.704
+The value here is p1.
+
+00:03:41.704 --> 00:03:43.654
+This is p2.
+
+00:03:43.654 --> 00:03:45.994
+This is p3.
+
+00:03:45.994 --> 00:03:48.424
+This is p4.
+
+00:03:48.424 --> 00:03:52.344
+This is p5 and p6, right?
+
+00:03:52.344 --> 00:03:55.114
+I have discretized my Gaussian into six possible values.
+
+00:03:55.114 --> 00:03:59.844
+That&#x27;s just the probability that they fall into a certain bin.
+
+00:03:59.844 --> 00:04:04.542
+And we can do this-- if you don&#x27;t know what K is, just stop at 10.
+
+00:04:04.542 --> 00:04:08.489
+For the true one, whether it&#x27;s parametric or not, I have a pj.
+
+00:04:08.489 --> 00:04:12.264
+And then I have p hat j, which is the proportion of observations that
+
+00:04:12.264 --> 00:04:13.249
+falls in this bin.
+
+00:04:13.249 --> 00:04:13.749
+All right?
+
+00:04:13.749 --> 00:04:15.249
+So I have a bunch of observations.
+
+00:04:15.249 --> 00:04:17.469
+I count how many of them fall in this bin.
+
+00:04:17.469 --> 00:04:23.629
+I divide by n, and that tells me what my estimated probability for this bin is.
+
+00:04:23.629 --> 00:04:25.659
+And theta hat, well, it&#x27;s the same as before.
+
+00:04:25.659 --> 00:04:30.009
+If I&#x27;m in a parametric family, I&#x27;m just estimating theta hat, maybe the maximum
+
+00:04:30.009 --> 00:04:33.919
+likelihood estimator, plug it in, and estimate those pj&#x27;s of theta hat.
+
+00:04:34.443 --> 00:04:39.173
+So that&#x27;s why there you can actually use the chi-square test to test for normality.
+
+00:04:39.173 --> 00:04:43.489
+Now here it&#x27;s going to be slightly weaker, because there&#x27;s only an asymptotic
+
+00:04:43.489 --> 00:04:47.133
+theory, whereas Kolmogorov-Smirnov and Kolmogorov-Lilliefors work
+
+00:04:47.133 --> 00:04:48.983
+actually even for finite samples.
+
+00:04:48.983 --> 00:04:51.353
+For the chi-square test, it&#x27;s only asymptotic.
+
+00:04:51.353 --> 00:04:54.053
+So you just pretend you actually know what the parameters are.
+
+00:04:54.053 --> 00:04:59.423
+You just stuff them into a theta, a mu hat, and sigma square hat.
+
+00:04:59.423 --> 00:05:03.439
+And you just go to-- you just cross your finger that n is large enough for
+
+00:05:03.439 --> 00:05:06.528
+everything to have converged by the time you make your decision.

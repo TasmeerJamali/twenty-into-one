@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.091
+So up until now, most every program we&#x27;ve written just stores all the information
+
+00:00:04.091 --> 00:00:08.374
+that it collects in memory-- that is, in variables or inside of the program itself,
+
+00:00:08.374 --> 00:00:12.554
+a downside of which is that, as soon as the program exits, anything you typed in,
+
+00:00:12.554 --> 00:00:15.031
+anything that you did with that program is lost.
+
+00:00:15.031 --> 00:00:18.409
+Now, with files, of course, on your Mac or PC, you can hang on
+
+00:00:18.409 --> 00:00:19.771
+to information long term.
+
+00:00:19.771 --> 00:00:24.582
+And File I/O within the context of programming is all about writing code that can
+
+00:00:24.582 --> 00:00:28.264
+read from, that is load information from, or write to, that is
+
+00:00:28.264 --> 00:00:30.521
+save information to, files themselves.
+
+00:00:30.551 --> 00:00:33.371
+In Python, there&#x27;s a bunch of ways to open files.
+
+00:00:33.371 --> 00:00:36.941
+One way to open a file is like this in Python.
+
+00:00:36.941 --> 00:00:41.021
+You can say file equals open, similar to fopen in C.
+
+00:00:41.021 --> 00:00:45.801
+You can specify the name of the file you want to open, like favorites.csv, and you
+
+00:00:45.801 --> 00:00:49.473
+can explicitly say you want to open the file for reading, quote
+
+00:00:49.473 --> 00:00:51.221
+unquote, &quot;r,&quot; just like fopen.
+
+00:00:51.221 --> 00:00:54.261
+Strictly speaking, in Python read is implied.
+
+00:00:54.261 --> 00:00:56.561
+So if you omit the second argument, it will still work.
+
+00:00:56.561 --> 00:00:59.471
+But for parity with fopen, I&#x27;ll do the same here.
+
+00:00:59.471 --> 00:01:05.054
+Then you can, maybe, do something with file, and then, at the end, you can close the
+
+00:01:05.054 --> 00:01:06.051
+file like this.
+
+00:01:06.051 --> 00:01:09.821
+So in Python, there really is a mapping between fopen and fclose.
+
+00:01:09.821 --> 00:01:13.541
+But in Python the functions are called open and close for short.
+
+00:01:13.541 --> 00:01:18.231
+But a more common way, a more Pythonic way, so to speak, i.e. the way people tend to
+
+00:01:18.231 --> 00:01:22.642
+do it in Python, is actually to use a keyword that didn&#x27;t exist in C, where you
+
+00:01:22.642 --> 00:01:23.591
+instead say with.
+
+00:01:23.591 --> 00:01:28.958
+And you say, with open this file name as a specific file name, and then indent it
+
+00:01:28.958 --> 00:01:29.951
+inside of that.
+
+00:01:29.951 --> 00:01:31.931
+Now you can do whatever you want with the file.
+
+00:01:31.931 --> 00:01:35.618
+And the implication of using with, even though it&#x27;s not obvious from the keyword
+
+00:01:35.618 --> 00:01:38.751
+itself, is that the file will be automatically closed for you later.
+
+00:01:38.751 --> 00:01:42.330
+So this is just a minor Python convenience so that you don&#x27;t have to remember to
+
+00:01:42.330 --> 00:01:43.001
+close the file.
+
+00:01:43.001 --> 00:01:47.227
+Unless something goes wrong, it will just close automatically as soon as you&#x27;re
+
+00:01:47.227 --> 00:01:48.671
+outside of this with block.
+
+00:01:48.850 --> 00:01:53.010
+Do we have to specify the mode that we&#x27;re reading the file in?
+
+00:01:53.010 --> 00:01:56.510
+You can if you&#x27;d like to, often good practice.
+
+00:01:56.510 --> 00:02:00.610
+So in C, remember, we had reading and writing mode, and other modes, too.
+
+00:02:00.610 --> 00:02:02.260
+In Python, we have the same thing.
+
+00:02:02.260 --> 00:02:06.560
+I could give it the filename, comma, the mode I want to use.
+
+00:02:06.560 --> 00:02:10.342
+In this case, I&#x27;m just reading so I&#x27;ll say the mode is R.
+
+00:02:10.342 --> 00:02:12.087
+I could also create a new
+
+00:02:12.087 --> 00:02:13.074
+file using w.
+
+00:02:13.074 --> 00:02:17.680
+And there are other modes, too, if you want to read, write, et cetera.
+
+00:02:17.680 --> 00:02:18.700
+To files as well.
+
+00:02:19.167 --> 00:02:24.252
+So let&#x27;s get a visual now for what it means to read and write from a file.
+
+00:02:24.252 --> 00:02:31.084
+So, often, one thing we&#x27;ll see is having a file a bit like this one, hi.txt, and our
+
+00:02:31.084 --> 00:02:35.882
+program on the left-hand side with some variable like text.
+
+00:02:35.882 --> 00:02:41.042
+And maybe we want to store whatever is inside this file in some variable.
+
+00:02:41.042 --> 00:02:45.672
+We want to get it into our program so we can modify it or use it in some way.
+
+00:02:45.672 --> 00:02:51.388
+Well, if we were to read this data, it&#x27;s basically like taking a copy of some chunk
+
+00:02:51.388 --> 00:02:54.762
+of our file and putting it inside of our program.
+
+00:02:54.762 --> 00:02:57.302
+So here I see this text, &quot;Hi!&quot;
+
+00:02:57.302 --> 00:03:02.282
+I&#x27;ll take a copy of it and put it inside this variable called text.
+
+00:03:02.282 --> 00:03:04.112
+And now it&#x27;s inside my program.
+
+00:03:04.112 --> 00:03:06.872
+I could use it, modify it as I wish.
+
+00:03:06.872 --> 00:03:11.292
+It&#x27;s simply a copy of whatever is inside this file.
+
+00:03:11.292 --> 00:03:17.278
+But now if I want to write data or modify this file, you could imagine maybe I have
+
+00:03:17.278 --> 00:03:22.902
+some value, like what&#x27;s currently in text, and I want to put that in the file.
+
+00:03:22.902 --> 00:03:28.607
+Well, I could write data by copying what I have in this particular variable and
+
+00:03:28.607 --> 00:03:32.362
+appending it-- that is, adding it to this file here.
+
+00:03:32.362 --> 00:03:36.642
+I&#x27;ll take &quot;Hi!&quot;, and now I&#x27;ll put it at the very end of this file.
+
+00:03:36.642 --> 00:03:40.917
+I&#x27;ve written data or added data to this file here.

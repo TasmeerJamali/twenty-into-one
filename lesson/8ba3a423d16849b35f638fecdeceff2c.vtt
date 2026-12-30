@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.933
+But you might be asking, what is a programming language, actually, anyway?
+
+00:00:02.933 --> 00:00:06.723
+Well, it turns out a programming language is something that we humans have created
+
+00:00:06.723 --> 00:00:09.773
+to actually talk to computers and have them solve problems for us.
+
+00:00:09.773 --> 00:00:12.597
+And you might have heard of lines of code, things that actually
+
+00:00:12.597 --> 00:00:13.763
+tell computers what to do.
+
+00:00:13.763 --> 00:00:17.400
+And you may have heard of programs being lines and lines and lines of code, telling
+
+00:00:17.400 --> 00:00:19.723
+computers step by step what it is we want them to do.
+
+00:00:19.723 --> 00:00:24.834
+And you might have heard as well there are other languages you could learn, like C,
+
+00:00:24.834 --> 00:00:27.113
+like Python, like R, like JavaScript.
+
+00:00:27.113 --> 00:00:30.383
+And so you could be asking yourself, why would I learn R?
+
+00:00:30.383 --> 00:00:35.543
+Well, R, it turns out, is this language built from the ground up to work with data.
+
+00:00:35.543 --> 00:00:40.297
+And so, if you are interested in data or some of these fields here, like data
+
+00:00:40.297 --> 00:00:45.483
+science, data visualization, research, or statistics, R could be a language for you.
+
+00:00:45.483 --> 00:00:50.507
+And although this course won&#x27;t actually teach data science or statistics or the math
+
+00:00:50.507 --> 00:00:54.753
+behind them, you will emerge being able to use R for these disciplines.
+
+00:00:54.958 --> 00:00:58.128
+So what instructions will you be using?
+
+00:00:58.128 --> 00:01:01.378
+Well, that&#x27;s what a programming language does.
+
+00:01:01.378 --> 00:01:09.168
+So a programming language provides a set of primitive instructions.
+
+00:01:09.168 --> 00:01:14.198
+A set of primitive control structures.
+
+00:01:14.198 --> 00:01:21.218
+So instructions and mechanisms for controlling the order in which they get executed.
+
+00:01:21.218 --> 00:01:23.628
+And that&#x27;s all.
+
+00:01:23.628 --> 00:01:26.158
+And then you can do whatever you want with them.
+
+00:01:26.158 --> 00:01:30.472
+And what distinguishes one programming language from another is
+
+00:01:30.472 --> 00:01:31.978
+what these things are.
+
+00:01:31.978 --> 00:01:33.748
+What are your instructions?
+
+00:01:33.748 --> 00:01:36.058
+What of your flow of control?
+
+00:01:36.058 --> 00:01:38.348
+And how do you combine them?
+
+00:01:38.348 --> 00:01:41.318
+What are the combining mechanisms?
+
+00:01:41.318 --> 00:01:46.311
+And in fact, it&#x27;s the combining mechanisms more than anything else that separate one
+
+00:01:46.311 --> 00:01:47.618
+language from another.
+
+00:01:48.394 --> 00:01:52.474
+Problem solving programming is really about input becoming output.
+
+00:01:52.474 --> 00:01:55.744
+And we&#x27;ll focus today then on a certain type of input becoming output.
+
+00:01:55.744 --> 00:01:59.826
+Someone has to get the source code, that&#x27;s written in a language like C, into the
+
+00:01:59.826 --> 00:02:03.454
+machine code, the zeros and ones that the computer actually understands.
+
+00:02:03.454 --> 00:02:05.724
+So source code today is going to be our input.
+
+00:02:05.724 --> 00:02:07.504
+Machine code is going to be our output.
+
+00:02:07.504 --> 00:02:12.423
+And we&#x27;re going to give you today a special program called a compiler, whose purpose
+
+00:02:12.423 --> 00:02:14.824
+in life is to translate one to the other.
+
+00:02:14.824 --> 00:02:17.284
+And there&#x27;s compilers for different languages in the world.
+
+00:02:17.284 --> 00:02:20.854
+We&#x27;re going to focus on one that supports today&#x27;s language, known as C.

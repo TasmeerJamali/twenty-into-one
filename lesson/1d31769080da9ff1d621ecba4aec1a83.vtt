@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.630
+Well, this is why, as always, there exist libraries.
+
+00:00:03.630 --> 00:00:08.347
+And another library that comes with Python that&#x27;s probably worth knowing something
+
+00:00:08.347 --> 00:00:10.590
+about is this one here called argparse.
+
+00:00:10.590 --> 00:00:15.384
+In fact, with a lot of the tools I myself or CS50&#x27;s team writes in Python, we very
+
+00:00:15.384 --> 00:00:20.177
+frequently use argparse whenever they are more complicated than a lot of our class
+
+00:00:20.177 --> 00:00:25.029
+demos and a little more similar to this one where we want to allow the user to pass
+
+00:00:25.029 --> 00:00:27.660
+in configuration options at the command line.
+
+00:00:27.660 --> 00:00:32.618
+And by supporting things like dash n, or dash a, or dash b, or dash c, argparse is a
+
+00:00:32.618 --> 00:00:37.340
+library that per its documentation just handles all of this parsing so to speak,
+
+00:00:37.340 --> 00:00:42.121
+this analysis of command line arguments for you automatically so you can focus on
+
+00:00:42.121 --> 00:00:47.020
+writing the interesting parts of your program, not the command line arguments part.
+
+00:00:47.020 --> 00:00:48.400
+So how might we use this?
+
+00:00:48.400 --> 00:00:50.280
+Well, let me go back to VS Code here.
+
+00:00:50.280 --> 00:00:51.870
+Let me clear my terminal window.
+
+00:00:51.870 --> 00:00:56.280
+And let me propose that I rewrite this using not sys but actually using argparse.
+
+00:00:56.280 --> 00:00:58.860
+And I&#x27;m going to start a little simple and then build back up.
+
+00:00:58.860 --> 00:01:04.200
+So let me throw all of this away for now and instead import argparse.
+
+00:01:04.200 --> 00:01:06.150
+Argparse stands for argument parser.
+
+00:01:06.150 --> 00:01:10.240
+To parse something means to read it, kind of pick it apart to analyze it.
+
+00:01:10.240 --> 00:01:12.540
+So this is indeed going to do just that for me.
+
+00:01:12.540 --> 00:01:14.190
+Now, let me go ahead and do this.
+
+00:01:14.190 --> 00:01:18.176
+And for this library, it&#x27;s helpful to know a little object-oriented programming like
+
+00:01:18.176 --> 00:01:18.840
+we all now do.
+
+00:01:18.840 --> 00:01:20.870
+I&#x27;m going to create a variable called parser.
+
+00:01:20.870 --> 00:01:22.500
+Though I could call it anything I want.
+
+00:01:22.500 --> 00:01:28.230
+I&#x27;m going to set it equal to the return value of argparse.ArgumentParser, with a
+
+00:01:28.230 --> 00:01:30.521
+capital A and a capital P.
+
+00:01:30.521 --> 00:01:33.959
+A constructor for a class called argument parser that
+
+00:01:33.959 --> 00:01:37.540
+comes with Python itself within this library here.
+
+00:01:37.540 --> 00:01:42.631
+Now, I&#x27;m going to configure this argument parser to know about the specific command
+
+00:01:42.631 --> 00:01:46.250
+line arguments that I myself want to support in my program.
+
+00:01:46.250 --> 00:01:50.000
+So I&#x27;m going to do this, parser.add_argument.
+
+00:01:50.000 --> 00:01:53.230
+So that&#x27;s apparently a method in the parser object.
+
+00:01:53.230 --> 00:01:55.840
+I&#x27;m going to add an argument of dash n.
+
+00:01:55.840 --> 00:01:56.710
+Easy enough.
+
+00:01:56.710 --> 00:02:00.010
+Now I&#x27;m going to go ahead and actually parse the command line arguments.
+
+00:02:00.292 --> 00:02:01.998
+And all I have to do now is this.
+
+00:02:01.998 --> 00:02:08.092
+If I want to iterate over that many numbers of arguments and that many meows rather,
+
+00:02:08.092 --> 00:02:09.108
+I can do this.
+
+00:02:09.108 --> 00:02:15.078
+For underscore in the range of the int conversion of args.n.
+
+00:02:15.078 --> 00:02:19.375
+So dot is the syntax we kept using to access things like properties
+
+00:02:19.375 --> 00:02:20.658
+inside of an object.
+
+00:02:20.658 --> 00:02:21.948
+And that&#x27;s what args is.
+
+00:02:21.948 --> 00:02:25.158
+It&#x27;s the object returned by the parse args function for me.
+
+00:02:25.158 --> 00:02:29.838
+I&#x27;m going to go ahead now and print out, quote unquote, meow this many times.
+
+00:02:29.838 --> 00:02:31.878
+So it&#x27;s not super simple.
+
+00:02:31.878 --> 00:02:36.318
+These are three new lines of code I need to write and rather understand.
+
+00:02:36.318 --> 00:02:40.746
+But it&#x27;s already a little simpler and more compact than my if, and my elif, and my
+
+00:02:40.746 --> 00:02:43.338
+ors, and my ands, and all of that Boolean logic.
+
+00:02:43.338 --> 00:02:45.358
+It&#x27;s handling a lot of this for me.

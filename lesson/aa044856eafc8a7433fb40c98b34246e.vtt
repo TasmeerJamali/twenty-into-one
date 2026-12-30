@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.356
+In Scratch, if you wanted to increment the counter, that is add 1 to it, you could
+
+00:00:04.356 --> 00:00:07.971
+literally use this puzzle piece here and specify you want to add 1.
+
+00:00:07.971 --> 00:00:12.421
+In C, it&#x27;s going to look like this-- counter equals counter plus 1 semicolon.
+
+00:00:12.421 --> 00:00:14.931
+Now, at a glance, this seems like a paradox of sorts.
+
+00:00:14.931 --> 00:00:18.891
+How can counter equal counter plus 1?
+
+00:00:18.891 --> 00:00:20.791
+I can&#x27;t make that math expression true.
+
+00:00:20.791 --> 00:00:22.471
+But it&#x27;s not math in this case.
+
+00:00:22.471 --> 00:00:24.271
+The single equal sign is assignment.
+
+00:00:24.271 --> 00:00:29.238
+So this means take the current value of counter, whatever it is, add 1 to it, and
+
+00:00:29.238 --> 00:00:34.327
+then copy that value from right to left into the same variable, thereby changing it
+
+00:00:34.327 --> 00:00:36.411
+from 1 to 2, 2 to 3, and so forth.
+
+00:00:36.411 --> 00:00:40.678
+This, though, is so common in programming, to be able to increment or even decrement
+
+00:00:40.678 --> 00:00:44.131
+numbers by one or two or more, is that you can tighten it like this.
+
+00:00:44.131 --> 00:00:48.416
+This is the exact same thing-- a little faster to type, saves you keystrokes, maybe
+
+00:00:48.416 --> 00:00:49.551
+less chance for error.
+
+00:00:49.551 --> 00:00:53.381
+Counter plus equals 1 semicolon is the exact same idea.
+
+00:00:53.381 --> 00:00:58.075
+Better still, this is so common in C and C++ and Java that there&#x27;s a third way to do
+
+00:00:58.075 --> 00:01:01.931
+this, to my comment earlier about solving problems in different ways.
+
+00:01:01.931 --> 00:01:07.063
+The most canonical, the most popular way is probably just to say counter++
+
+00:01:07.063 --> 00:01:11.501
+semicolon, which literally, automatically, adds 1 to that value.
+
+00:01:11.501 --> 00:01:12.521
+It only works for 1.
+
+00:01:12.521 --> 00:01:15.459
+If you want to do 2 or 3 or some other increment, you have to use one
+
+00:01:15.459 --> 00:01:16.481
+of the other approaches.
+
+00:01:16.481 --> 00:01:18.791
+But this simply does the same thing as this.
+
+00:01:18.791 --> 00:01:22.652
+And if you want to invert it to negative 1, you change the plus plus
+
+00:01:22.652 --> 00:01:24.071
+to a minus minus instead.
+
+00:01:24.317 --> 00:01:27.518
+But there&#x27;s an even shorter way to do much of this in C,
+
+00:01:27.518 --> 00:01:29.577
+this language we&#x27;re currently using.
+
+00:01:29.577 --> 00:01:32.659
+There&#x27;s this thing called syntactic sugar we could use to
+
+00:01:32.659 --> 00:01:34.227
+actually shorten these lines.
+
+00:01:34.227 --> 00:01:40.441
+I could take the very same operators, plus, minus, star, the slash for division
+
+00:01:40.441 --> 00:01:44.767
+here, and I could append an equal sign of it like this.
+
+00:01:44.767 --> 00:01:49.107
+I could say calls plus equals 2, calls minus equals 1.
+
+00:01:49.107 --> 00:01:56.442
+And that is shorthand for saying calls equals calls plus 2 or calls equals calls
+
+00:01:56.442 --> 00:02:02.417
+minus 1, just kind of a way to update that value in place over time.

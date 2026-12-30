@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.064 --> 00:00:05.604
+So a rendered texture is, recall, just a texture in Unity.
+
+00:00:05.604 --> 00:00:08.434
+So it&#x27;s an asset, it&#x27;s an Unity asset that you can create.
+
+00:00:08.434 --> 00:00:12.983
+The difference between a rendered texture and a texture that you might have imported
+
+00:00:12.983 --> 00:00:17.044
+from like Photoshop or Gimp, is that a rendered texture can be rendered to.
+
+00:00:17.044 --> 00:00:21.364
+And typically, this is used for things like cameras being rendered to it.
+
+00:00:21.364 --> 00:00:24.464
+Although, from what I understand, you can render anything to it.
+
+00:00:24.464 --> 00:00:26.984
+So you can create procedural textures this way as well.
+
+00:00:26.984 --> 00:00:32.900
+But in this example here, we&#x27;re essentially creating a screen into which we&#x27;re
+
+00:00:32.900 --> 00:00:36.844
+looking at the viewpoint of our other portal, right?
+
+00:00:36.844 --> 00:00:38.834
+From its forward direction.
+
+00:00:38.834 --> 00:00:44.080
+So we can see what it will look like once we walk out of the portal and
+
+00:00:44.083 --> 00:00:53.030
+In order to actually render to them, we go into whatever camera we want to render it
+
+00:00:53.030 --> 00:00:56.558
+to, render to the render texture.
+
+00:00:56.558 --> 00:01:00.742
+Because we&#x27;re effectively taking these render textures, and we&#x27;re rendering a camera
+
+00:01:00.742 --> 00:01:01.838
+view onto them, right?
+
+00:01:01.838 --> 00:01:04.908
+Each of the portals has a camera behind it looking out from it.
+
+00:01:04.908 --> 00:01:09.126
+And so we want to take that camera&#x27;s view, and we want to render that
+
+00:01:09.126 --> 00:01:10.898
+onto the other portal&#x27;s face.
+
+00:01:10.898 --> 00:01:15.348
+The other portal&#x27;s render texture, the texture that we&#x27;re going to put onto it.
+
+00:01:15.348 --> 00:01:20.378
+And so, all we need to do is say, &quot;Here&#x27;s my orange portal.
+
+00:01:20.378 --> 00:01:22.508
+I have my camera here.
+
+00:01:22.508 --> 00:01:26.268
+Every camera has a target texture just right out the gate.&quot;
+
+00:01:26.268 --> 00:01:29.980
+So you can just say, &quot;OK, I&#x27;m going to take my orange portal texture, my render
+
+00:01:29.980 --> 00:01:33.927
+texture that has been instantiated so it knows that it&#x27;s going to be able to receive
+
+00:01:33.927 --> 00:01:34.678
+an input source.
+
+00:01:34.678 --> 00:01:36.638
+And I&#x27;m going to just click and drag it there.&quot;
+
+00:01:36.638 --> 00:01:37.518
+And it&#x27;s that simple.
+
+00:01:37.583 --> 00:01:42.054
+So what would happen, do we think, if we use like a low res
+
+00:01:42.054 --> 00:01:44.451
+render texture, just logically?
+
+00:01:47.801 --> 00:01:52.931
+Or let&#x27;s say my rendered texture was like 200 pixels by 200 pixels?
+
+00:01:52.931 --> 00:01:58.411
+And the resolution of our game is like 10 EDP?
+
+00:01:58.411 --> 00:02:00.901
+Will that just be blown up?
+
+00:02:00.901 --> 00:02:04.792
+It won&#x27;t be blown up because what we&#x27;re doing is we&#x27;re taking a mesh, and we&#x27;re
+
+00:02:04.792 --> 00:02:06.121
+affixing the texture to it.
+
+00:02:06.121 --> 00:02:09.681
+So it&#x27;ll just scale to fill the mesh.
+
+00:02:09.681 --> 00:02:13.581
+But what will it look like when it&#x27;s rendered?
+
+00:02:13.581 --> 00:02:15.371
+Because it&#x27;s rendering a 200 pixel texture.
+
+00:02:18.431 --> 00:02:21.921
+It&#x27;ll apixelate it, it&#x27;ll look really nasty.
+
+00:02:21.921 --> 00:02:25.863
+And so in order to fix that problem, typically what you&#x27;ll do-- a smart way to do
+
+00:02:25.863 --> 00:02:28.783
+it, would be to dynamically figure out at runtime what&#x27;s the
+
+00:02:28.783 --> 00:02:30.291
+resolution of your game, right?
+
+00:02:30.291 --> 00:02:36.411
+If it&#x27;s going to be rendered in various resolutions up to 4K, maybe down to 720p.
+
+00:02:36.411 --> 00:02:40.751
+And then create a render texture that is the size of your game.
+
+00:02:40.751 --> 00:02:44.542
+And then by doing that, it will ensure that no matter what your resolution is, it
+
+00:02:44.542 --> 00:02:48.051
+will always be 1:1 pixel ratio, even if you&#x27;re right up close to it, right?
+
+00:02:48.051 --> 00:02:50.211
+It will fill up your whole screen.
+
+00:02:50.211 --> 00:02:53.853
+In this case, we went for a simpler method so we didn&#x27;t have to do any dynamic
+
+00:02:53.853 --> 00:02:56.981
+instantiation of the rendered texture, which you can absolutely do.
+
+00:02:56.981 --> 00:02:59.131
+And it is the more robust way to do it.
+
+00:02:59.131 --> 00:03:03.752
+But in this case, I just chose 1024x1024, figuring that that was going to be good
+
+00:03:03.752 --> 00:03:05.691
+enough for demonstration purposes.
+
+00:03:05.953 --> 00:03:10.557
+If it&#x27;s too high of a resolution, it&#x27;s just going to compress to fit the mesh,
+
+00:03:10.557 --> 00:03:12.033
+whatever it&#x27;s affixed to.
+
+00:03:12.033 --> 00:03:14.113
+And you&#x27;ll probably run into performance problems.
+
+00:03:14.113 --> 00:03:15.433
+But it&#x27;s not going to break.
+
+00:03:15.433 --> 00:03:16.393
+Yeah.
+
+00:03:16.393 --> 00:03:21.689
+Because your resolution doesn&#x27;t really have an effect necessarily on whatever is in
+
+00:03:21.689 --> 00:03:24.943
+your game world, and that doesn&#x27;t cause any issues.
+
+00:03:24.943 --> 00:03:26.413
+It gets interpolated.
+
+00:03:26.413 --> 00:03:29.333
+Unity will just calculate how to render it to the screen, right?
+
+00:03:33.013 --> 00:03:39.479
+Game textures, generally, are very high resolution, like 4K textures are often used,
+
+00:03:39.479 --> 00:03:42.713
+even if you&#x27;re running your game in 1080p.
+
+00:03:42.713 --> 00:03:47.006
+And a game engine will probably optimize it and down sampled the texture so that it
+
+00:03:47.006 --> 00:03:48.713
+is like actually a 1080p texture.
+
+00:03:48.713 --> 00:03:53.713
+And you&#x27;re not trying to calculate more, draw more than you need to.
+
+00:03:53.713 --> 00:03:55.613
+But Unity will figure that out for you.
+
+00:03:55.613 --> 00:03:57.073
+You don&#x27;t have to worry about that.

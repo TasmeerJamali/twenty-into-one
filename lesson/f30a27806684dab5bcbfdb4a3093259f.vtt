@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.498
+OK, interesting, but let&#x27;s make the program itself more dynamic.
+
+00:00:03.738 --> 00:00:07.712
+Suppose you wanted to write code that actually asks the human what their question
+
+00:00:07.712 --> 00:00:11.000
+is, because very quickly might we want to learn something more than
+
+00:00:11.000 --> 00:00:12.128
+just this one question.
+
+00:00:12.298 --> 00:00:15.018
+So up here, I&#x27;m going to go and change my code and type some.
+
+00:00:15.098 --> 00:00:19.678
+Like this type prompt equals input with parentheses.
+
+00:00:19.768 --> 00:00:23.984
+More on this another time too, but what I&#x27;m going to ask the user for is to give me
+
+00:00:23.984 --> 00:00:24.848
+an actual prompt.
+
+00:00:24.928 --> 00:00:27.398
+That is a question that I want this AI to answer.
+
+00:00:27.608 --> 00:00:32.103
+And down here, what you&#x27;ll notice, even if you&#x27;ve never programmed before, is that I
+
+00:00:32.103 --> 00:00:35.688
+can do something somewhat intuitive insofar as line 5 is now asking
+
+00:00:35.688 --> 00:00:36.758
+the human for input.
+
+00:00:36.888 --> 00:00:40.739
+Let&#x27;s just stipulate that this equal sign means store that answer in a variable
+
+00:00:40.739 --> 00:00:43.128
+called prompt, where variables just like in math.
+
+00:00:43.438 --> 00:00:44.144
+Y or Z.
+
+00:00:44.144 --> 00:00:46.028
+Let&#x27;s go ahead and store that in prompt.
+
+00:00:46.038 --> 00:00:49.678
+So the input I want to give to OpenAI now is that actual prompt.
+
+00:00:49.738 --> 00:00:53.658
+So it&#x27;s a placeholder containing whatever keystrokes the human typed in.
+
+00:00:53.908 --> 00:00:59.805
+If I now run that same command again, Python of chat.ie, hit enter, cross my
+
+00:00:59.805 --> 00:01:02.908
+fingers, I&#x27;ll see now dynamic prompting.
+
+00:01:03.038 --> 00:01:04.628
+So what&#x27;s the question I might want to ask?
+
+00:01:04.678 --> 00:01:09.538
+Well, let&#x27;s just say it again in one sentence, whoops, in one sentence,
+
+00:01:09.538 --> 00:01:10.838
+what is CS 50 mark?
+
+00:01:10.898 --> 00:01:11.398
+Enter.
+
+00:01:11.798 --> 00:01:16.808
+And now the answer comes back as probably roughly the same but a little bit
+
+00:01:16.808 --> 00:01:22.218
+different, a variant thereof, but maybe we can distill this even more succinctly.
+
+00:01:22.258 --> 00:01:23.488
+How about let&#x27;s run it again?
+
+00:01:23.618 --> 00:01:28.562
+Python of chat.pi and let&#x27;s say in one word what is CS 50 and see
+
+00:01:28.562 --> 00:01:30.768
+if the underlying AI obliges.
+
+00:01:31.888 --> 00:01:36.759
+And After a pause course in a word, so that&#x27;s not all that incorrect, and maybe we
+
+00:01:36.759 --> 00:01:38.898
+can have a little fun with this now.
+
+00:01:39.042 --> 00:01:43.727
+OK, so would not in fact oblige, but notice what I keep doing in this code.
+
+00:01:43.957 --> 00:01:47.947
+I keep providing a prompt as the human like in one sentence, in one word.
+
+00:01:48.077 --> 00:01:51.805
+Well, if you want the AI to behave in a certain way, why don&#x27;t we just tell the
+
+00:01:51.805 --> 00:01:55.674
+underlying system to behave in that way so why the human don&#x27;t have to keep asking
+
+00:01:55.674 --> 00:01:59.495
+it in one sentence, in one sentence in one word, so we can actually introduce one
+
+00:01:59.495 --> 00:02:03.364
+other feature that you&#x27;ll hear discussed in industry nowadays, which is not only a
+
+00:02:03.364 --> 00:02:05.157
+prompt from the user, which I&#x27;m gonna.
+
+00:02:05.237 --> 00:02:09.217
+Now temporarily renamed to user prompt just to make clear it&#x27;s coming from the user.
+
+00:02:09.347 --> 00:02:15.501
+I&#x27;m going to also give our what&#x27;s called a system prompt by setting this equal to
+
+00:02:15.501 --> 00:02:21.882
+some standardized instructions that I want the AI to respect, like limit your answer
+
+00:02:21.882 --> 00:02:24.237
+to one sentence, quote unquote.
+
+00:02:24.507 --> 00:02:30.157
+And now in addition to passing in as input, the user prompt, I&#x27;m going to actually
+
+00:02:30.157 --> 00:02:34.290
+tell OpenI. to use these instructions coming from this other
+
+00:02:34.290 --> 00:02:36.357
+variable called System prompt.
+
+00:02:36.397 --> 00:02:40.366
+So in other words, I&#x27;m still using the same underlying service, but I&#x27;m handing it
+
+00:02:40.366 --> 00:02:44.189
+now not only what the user typed in, but also this standardized text limit your
+
+00:02:44.189 --> 00:02:47.867
+answer to one sentence so the human like me doesn&#x27;t have to do that anymore.

@@ -1,0 +1,328 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.254
+Anything that happens in life is uncertain.
+
+00:00:03.254 --> 00:00:08.558
+There&#x27;s uncertainty anywhere, so whatever you try to do, you need to have some way
+
+00:00:08.558 --> 00:00:11.534
+of dealing or thinking about this uncertainty.
+
+00:00:11.534 --> 00:00:16.283
+And the way to do that in a systematic way is by using the models that are given to
+
+00:00:16.283 --> 00:00:17.714
+us by probability theory.
+
+00:00:17.714 --> 00:00:22.568
+So if you&#x27;re an engineer and you&#x27;re dealing with a communication system or signal
+
+00:00:22.568 --> 00:00:26.044
+processing, basically you&#x27;re facing a fight against noise.
+
+00:00:26.044 --> 00:00:27.984
+Noise is random, is uncertain.
+
+00:00:27.984 --> 00:00:29.054
+How do you model it?
+
+00:00:29.054 --> 00:00:30.724
+How do you deal with it?
+
+00:00:30.724 --> 00:00:34.421
+If you&#x27;re a manager, I guess you&#x27;re dealing with customer demand,
+
+00:00:34.421 --> 00:00:36.014
+which is, of course, random.
+
+00:00:36.014 --> 00:00:40.424
+Or you&#x27;re dealing with the stock market, which is definitely random.
+
+00:00:40.424 --> 00:00:45.794
+Or you play the casino, which is, again, random, and so on.
+
+00:00:45.794 --> 00:00:50.484
+And the same goes for pretty much any other field that you can think of.
+
+00:00:50.484 --> 00:00:56.743
+But, independent of which field you&#x27;re coming from, the basic concepts and tools are
+
+00:00:56.743 --> 00:00:58.234
+really all the same.
+
+00:00:58.234 --> 00:01:03.253
+So you may see in bookstores that there are books, probability for scientists,
+
+00:01:03.253 --> 00:01:06.405
+probability for engineers, probability for social
+
+00:01:06.405 --> 00:01:09.044
+scientists, probability for astrologists.
+
+00:01:09.044 --> 00:01:13.888
+Well, what all those books have inside them is exactly the same models, the same
+
+00:01:13.888 --> 00:01:15.644
+equations, the same problems.
+
+00:01:15.644 --> 00:01:19.114
+They just make them somewhat different word problems.
+
+00:01:19.114 --> 00:01:25.461
+The basic concepts are just one and the same, and we&#x27;ll take this as an excuse for
+
+00:01:25.461 --> 00:01:29.564
+not going too much into specific domain applications.
+
+00:01:29.564 --> 00:01:34.411
+We will have problems and examples that are motivated, in some loose sense, from
+
+00:01:34.411 --> 00:01:35.744
+real world situations.
+
+00:01:35.744 --> 00:01:40.662
+But we&#x27;re not really trying in this class to develop the
+
+00:01:40.662 --> 00:01:43.824
+skills for domain-specific problems.
+
+00:01:43.824 --> 00:01:48.458
+Rather, we&#x27;re going to try to stick to general understanding of the subject.
+
+00:01:48.502 --> 00:01:53.396
+The first piece in a probabilistic model is a description of the sample
+
+00:01:53.396 --> 00:01:54.982
+space of an experiment.
+
+00:01:54.982 --> 00:02:00.382
+So we do an experiment, and by experiment we just mean that
+
+00:02:00.382 --> 00:02:03.402
+just something happens out there.
+
+00:02:03.402 --> 00:02:10.268
+And that something that happens, it could be flipping a coin, or it could be rolling
+
+00:02:10.268 --> 00:02:14.682
+a dice, or it could be doing something in a card game.
+
+00:02:14.682 --> 00:02:17.322
+So we fix a particular experiment.
+
+00:02:17.322 --> 00:02:21.972
+And we come up with a list of all the possible things that may
+
+00:02:21.972 --> 00:02:24.222
+happen during this experiment.
+
+00:02:24.222 --> 00:02:28.012
+So we write down a list of all the possible outcomes.
+
+00:02:28.012 --> 00:02:32.182
+So here&#x27;s a list of all the possible outcomes of the experiment.
+
+00:02:32.182 --> 00:02:37.907
+I use the word &quot;list,&quot; but, if you want to be a little more formal, it&#x27;s better to
+
+00:02:37.907 --> 00:02:39.862
+think of that list as a set.
+
+00:02:39.862 --> 00:02:41.762
+So we have a set.
+
+00:02:41.762 --> 00:02:44.132
+That set is our sample space.
+
+00:02:44.132 --> 00:02:49.052
+And it&#x27;s a set whose elements are the possible outcomes of the experiment.
+
+00:02:49.659 --> 00:02:52.699
+So, an easy example now.
+
+00:02:52.699 --> 00:02:58.809
+So of course, the elementary examples are coins, cards, and dice.
+
+00:02:58.809 --> 00:03:00.229
+So let&#x27;s deal with dice.
+
+00:03:00.229 --> 00:03:05.203
+But to keep the diagram small, instead of a six-sided die, we&#x27;re going to think
+
+00:03:05.203 --> 00:03:07.659
+about the die that only has four faces.
+
+00:03:07.659 --> 00:03:10.539
+So you can do that with a tetrahedron, doesn&#x27;t really matter.
+
+00:03:10.539 --> 00:03:15.824
+Basically, it&#x27;s a die that when you roll it, you get a result which is one, two,
+
+00:03:15.824 --> 00:03:16.749
+three or four.
+
+00:03:16.749 --> 00:03:23.647
+However, the experiment that I&#x27;m going to think about will consist of two
+
+00:03:23.647 --> 00:03:25.159
+rolls of a dice.
+
+00:03:25.159 --> 00:03:31.917
+A crucial point here-- I&#x27;m rolling the die twice, but I&#x27;m thinking of this as just
+
+00:03:31.917 --> 00:03:37.604
+one experiment, not two different experiments, not a repetition twice
+
+00:03:37.604 --> 00:03:39.499
+of the same experiment.
+
+00:03:39.499 --> 00:03:41.429
+So it&#x27;s one big experiment.
+
+00:03:41.429 --> 00:03:47.012
+During that big experiment various things could happen, such as I&#x27;m rolling the die
+
+00:03:47.012 --> 00:03:49.769
+once, and then I&#x27;m rolling the die twice.
+
+00:03:49.769 --> 00:03:51.839
+OK.
+
+00:03:51.839 --> 00:03:54.669
+So what&#x27;s the sample space for that experiment?
+
+00:03:54.669 --> 00:03:58.089
+Well, the sample space consists of the possible outcomes.
+
+00:03:58.089 --> 00:04:04.595
+One possible outcome is that your first roll resulted in two and the second roll
+
+00:04:04.595 --> 00:04:06.059
+resulted in three.
+
+00:04:06.059 --> 00:04:12.229
+In which case, the outcome that you get is this one, a two followed by three.
+
+00:04:12.229 --> 00:04:15.229
+This is one possible outcome.
+
+00:04:15.229 --> 00:04:22.618
+The way I&#x27;m describing things, this outcome is to be distinguished from this outcome
+
+00:04:22.618 --> 00:04:26.049
+here, where a three is followed by two.
+
+00:04:26.049 --> 00:04:31.639
+If you&#x27;re playing backgammon, it doesn&#x27;t matter which one of the two happened.
+
+00:04:31.639 --> 00:04:36.988
+But if you&#x27;re dealing with a probabilistic model that you want to keep track of
+
+00:04:36.988 --> 00:04:42.405
+everything that happens in this composite experiment, there are good reasons for
+
+00:04:42.405 --> 00:04:45.249
+distinguishing between these two outcomes.
+
+00:04:45.249 --> 00:04:49.609
+I mean, when this happens, it&#x27;s definitely something different from that happening.
+
+00:04:49.609 --> 00:04:53.708
+A two followed by a three is different from a three followed by a two.
+
+00:04:53.708 --> 00:04:59.161
+Then the more interesting part is to assign probabilities to our model, that is to
+
+00:04:59.161 --> 00:05:03.633
+make some statements about what we believe to be likely and what we
+
+00:05:03.633 --> 00:05:05.168
+believe to be unlikely.
+
+00:05:05.168 --> 00:05:11.068
+The way we do that is by assigning probabilities to subsets of the sample space.
+
+00:05:11.068 --> 00:05:16.678
+So as we have our sample space here, we may have a subset A.
+
+00:05:16.678 --> 00:05:22.436
+And we assign a number to that subset P(A), which is the probability
+
+00:05:22.436 --> 00:05:24.468
+that this event happens.
+
+00:05:24.468 --> 00:05:28.885
+Or this is the probability that when we do the experiment and we get an outcome it&#x27;s
+
+00:05:28.885 --> 00:05:32.408
+the probability that the outcome happens to fall inside that event.
+
+00:05:32.408 --> 00:05:35.058
+We have certain rules that probabilities should satisfy.
+
+00:05:35.058 --> 00:05:36.768
+They&#x27;re non-negative.
+
+00:05:36.768 --> 00:05:41.436
+The probability of the overall sample space is equal to one, which expresses the
+
+00:05:41.436 --> 00:05:46.221
+fact that we&#x27;re are certain, no matter what, the outcome is going to be an element
+
+00:05:46.221 --> 00:05:47.388
+of the sample space.
+
+00:05:47.667 --> 00:05:51.535
+Now, there are a couple of basic axioms of probability that become relevant as we
+
+00:05:51.535 --> 00:05:54.713
+consider how we deal with probability and how we think about it.
+
+00:05:54.713 --> 00:05:59.023
+First and foremost, every probability value must range between
+
+00:05:59.023 --> 00:06:00.623
+zero and one inclusive.
+
+00:06:00.623 --> 00:06:04.707
+So the smallest value any probability can have is the number zero, which is an
+
+00:06:04.707 --> 00:06:08.897
+impossible event, something like I roll a die and the die is a seven is the roll
+
+00:06:08.897 --> 00:06:09.473
+that I get.
+
+00:06:09.473 --> 00:06:14.018
+If the die only has numbers one through six, the event that I roll a seven is
+
+00:06:14.018 --> 00:06:16.733
+impossible, so it would have probability zero.
+
+00:06:16.733 --> 00:06:20.714
+And on the other end of the spectrum, probability can range all the way up to the
+
+00:06:20.714 --> 00:06:24.696
+positive number one, meaning an event is certain to happen, that I roll a die and
+
+00:06:24.696 --> 00:06:26.663
+the number is less than 10, for example.
+
+00:06:26.663 --> 00:06:30.909
+That is an event that is guaranteed to happen if the only sides on my die are one
+
+00:06:30.909 --> 00:06:32.273
+through six, for instance.
+
+00:06:32.273 --> 00:06:36.656
+And then there can range through any real number in between these two values where,
+
+00:06:36.656 --> 00:06:41.093
+generally speaking, a higher value for the probability means an event is more likely
+
+00:06:41.093 --> 00:06:45.423
+to take place and a lower value for the probability means the event is less likely
+
+00:06:45.423 --> 00:06:45.833
+to take place.

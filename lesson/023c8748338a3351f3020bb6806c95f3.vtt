@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.590
+So think of a process where you have a light bulb.
+
+00:00:05.590 --> 00:00:09.152
+The time at the light bulb burns out, you can model it by
+
+00:00:09.152 --> 00:00:11.090
+an exponential random variable.
+
+00:00:13.910 --> 00:00:20.954
+And suppose that they tell you that so far, we&#x27;re are sitting at some time, T.
+
+00:00:20.954 --> 00:00:21.834
+And I
+
+00:00:21.834 --> 00:00:26.740
+tell you that the light bulb has not yet burned out.
+
+00:00:26.740 --> 00:00:30.520
+What does this tell you about the future of the light bulb?
+
+00:00:30.520 --> 00:00:35.950
+Is the fact that they didn&#x27;t burn out, so far, is it good news or is it bad news?
+
+00:00:35.950 --> 00:00:41.850
+Would you rather keep this light bulb that has worked for t times steps
+
+00:00:41.850 --> 00:00:43.180
+and is still OK?
+
+00:00:43.180 --> 00:00:49.970
+Or would you rather use a new light bulb that starts new at that point in time?
+
+00:00:49.970 --> 00:00:55.450
+Because of the memorylessness property, the past of that light bulb doesn&#x27;t matter.
+
+00:00:55.450 --> 00:01:01.335
+So the future of this light bulb is statistically the same as the future
+
+00:01:01.335 --> 00:01:02.970
+of a new light bulb.
+
+00:01:02.970 --> 00:01:06.391
+For both of them, the time until they burn out is going to
+
+00:01:06.391 --> 00:01:08.810
+be described an exponential distribution.
+
+00:01:08.810 --> 00:01:16.359
+So one way that people described the situation is to say that used is exactly as
+
+00:01:16.359 --> 00:01:17.680
+good as a new.
+
+00:01:17.680 --> 00:01:21.450
+So a used on is no worse than a new one.
+
+00:01:21.450 --> 00:01:24.180
+A used one is no better than a new one.
+
+00:01:24.180 --> 00:01:29.964
+So a used light bulb that hasn&#x27;t yet burnt out is exactly as good as
+
+00:01:29.964 --> 00:01:31.410
+a new light bulb.
+
+00:01:31.583 --> 00:01:38.948
+OK, now what&#x27;s the probabilistic model of what this person is facing?
+
+00:01:38.948 --> 00:01:44.628
+The time until that person obtains heads for the first time is X.
+
+00:01:44.628 --> 00:01:52.763
+So this number of flips until they obtain heads for the first time is going
+
+00:01:52.763 --> 00:01:54.498
+to be X minus 2.
+
+00:01:54.498 --> 00:02:00.228
+So X is the total number until the first head.
+
+00:02:00.228 --> 00:02:05.698
+X minus 2 is the number or flips, starting from here.
+
+00:02:05.698 --> 00:02:08.478
+Now what information do we have about that person?
+
+00:02:08.478 --> 00:02:12.388
+We have the information that their first two flips were tails.
+
+00:02:12.388 --> 00:02:17.068
+So we&#x27;re given the information that X was bigger than 2.
+
+00:02:17.068 --> 00:02:23.813
+So the probabilistic model that describes this piece of the experiment is that it&#x27;s
+
+00:02:23.813 --> 00:02:28.688
+going to take a random number of flips until the first head.
+
+00:02:28.688 --> 00:02:34.072
+That number of flips, starting from here until the next head, is that
+
+00:02:34.072 --> 00:02:35.398
+number X minus 2.
+
+00:02:35.398 --> 00:02:42.198
+But we&#x27;re given the information that this person has already wasted 2 coin flips.
+
+00:02:42.198 --> 00:02:47.944
+Now we argued that probabilistically, this person, this part of the experiment here
+
+00:02:47.944 --> 00:02:51.128
+is identical with that part of the experiment.
+
+00:02:51.128 --> 00:02:57.653
+So the PMF of this random variable, which is X minus 2, conditioned on this
+
+00:02:57.653 --> 00:03:03.568
+information, should be the same as that PMF that we have down there.
+
+00:03:03.568 --> 00:03:14.431
+So the formal statement that I&#x27;m making is that this PMF here of X minus 2, given
+
+00:03:14.431 --> 00:03:22.113
+that X is bigger than 2, is the same as the PMF of X itself.
+
+00:03:22.599 --> 00:03:27.194
+Now the Poisson process shares all the memorylessness properties
+
+00:03:27.194 --> 00:03:28.989
+of the Bernoulli process.
+
+00:03:28.989 --> 00:03:32.869
+And the way one can argue is just in terms of this picture.
+
+00:03:32.869 --> 00:03:38.745
+Since the Poisson process is the limit of Bernoulli processes, whatever qualitative
+
+00:03:38.745 --> 00:03:44.479
+processes you have in the Bernoulli process remain valid for the Poisson process.
+
+00:03:44.479 --> 00:03:47.589
+In particular we have this memorylessness property.
+
+00:03:47.589 --> 00:03:52.719
+You let the Poisson process run for some time, and then you start watching it.
+
+00:03:52.719 --> 00:03:56.339
+What ever happened in the past has no bearing about the future.
+
+00:03:56.339 --> 00:04:01.194
+Starting from right now, what&#x27;s going to happen in the future is described again by
+
+00:04:01.194 --> 00:04:05.756
+a Poisson process, in the sense that during every little slot of length delta,
+
+00:04:05.756 --> 00:04:09.909
+there&#x27;s going to be a probability of lambda delta of having an arrival.
+
+00:04:09.909 --> 00:04:15.145
+And that probably lambda delta is the same-- is always lambda delta-- no matter what
+
+00:04:15.145 --> 00:04:17.389
+happened in the past of the process.
+
+00:04:17.500 --> 00:04:19.816
+You start at time 0.
+
+00:04:19.816 --> 00:04:25.656
+There&#x27;s going to be a time at which the first arrival occurs, and call that time T1.
+
+00:04:25.656 --> 00:04:31.996
+This time turns out to have an exponential distribution with parameter lambda.
+
+00:04:31.996 --> 00:04:38.956
+Once you get an arrival, it&#x27;s as if the process starts fresh.
+
+00:04:38.956 --> 00:04:42.780
+The best way to understand why this is the case is by thinking in terms of the
+
+00:04:42.780 --> 00:04:44.496
+analogy with the Bernoulli process.
+
+00:04:44.496 --> 00:04:49.407
+If you believe that statement for the Bernoulli process, since this is a limiting
+
+00:04:49.407 --> 00:04:51.166
+case, it should also be true.
+
+00:04:51.166 --> 00:04:56.694
+So starting from this time, we&#x27;re going to wait a random amount of time until we get
+
+00:04:56.694 --> 00:05:00.906
+the second arrival This random amount of time, let&#x27;s call it T2.
+
+00:05:00.906 --> 00:05:04.812
+This time, T2 is also going to have an exponential distribution
+
+00:05:04.812 --> 00:05:06.796
+with the same parameter, lambda.
+
+00:05:06.796 --> 00:05:10.540
+And these two are going to be independent of each other.

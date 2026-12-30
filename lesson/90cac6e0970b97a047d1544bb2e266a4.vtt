@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.766
+So an estimator is different from an estimate.
+
+00:00:01.766 --> 00:00:02.966
+An estimate is a number.
+
+00:00:02.966 --> 00:00:05.066
+My estimate was 64.5.
+
+00:00:05.066 --> 00:00:10.886
+My estimator is this thing where I keep all the variables free.
+
+00:00:10.886 --> 00:00:15.636
+And in particular, I keep those variables to be random because I&#x27;m going to think of
+
+00:00:15.636 --> 00:00:20.330
+a random couple kissing left to right as the outcome of a random process, just like
+
+00:00:20.330 --> 00:00:22.706
+flipping a coin be getting heads or tails.
+
+00:00:22.706 --> 00:00:25.016
+And so this thing here is a random variable, Ri.
+
+00:00:25.016 --> 00:00:27.636
+And this average is, of course, an average of random variables.
+
+00:00:27.636 --> 00:00:28.886
+It&#x27;s itself a random variable.
+
+00:00:28.886 --> 00:00:30.716
+So an estimator is a random variable.
+
+00:00:30.716 --> 00:00:35.113
+An estimate is the realization of a random variable, or, in other words, is the
+
+00:00:35.113 --> 00:00:38.667
+value that you get for this random variable once you plug in the
+
+00:00:38.667 --> 00:00:44.225
+OK, so we know that the first thing we might want to check, and that&#x27;s definitely
+
+00:00:44.225 --> 00:00:50.093
+something we want about estimators that is consistent, because all consistency tells
+
+00:00:50.093 --> 00:00:55.961
+us is that just as I collect more and more data, my estimator is going to get closer
+
+00:00:55.961 --> 00:00:57.917
+and closer to the parameter.
+
+00:00:57.917 --> 00:00:59.547
+There&#x27;s other things we can look at.
+
+00:00:59.547 --> 00:01:04.998
+For each possible value of n-- now, right now, I have a
+
+00:01:04.998 --> 00:01:08.467
+finite number of observations-- 25.
+
+00:01:08.467 --> 00:01:11.067
+And I want to know something about my estimator.
+
+00:01:11.067 --> 00:01:15.287
+The first thing I want to check is maybe if in average, right?
+
+00:01:15.287 --> 00:01:16.497
+So this is a random variable.
+
+00:01:16.497 --> 00:01:21.157
+Is this random variable in average going to be close to theta or not?
+
+00:01:21.157 --> 00:01:26.757
+And so the difference how far I am from theta is actually called the bias.
+
+00:01:26.757 --> 00:01:35.252
+So the bias of an estimator is the expectation of theta hat minus the value that I
+
+00:01:35.252 --> 00:01:38.257
+hope it gets, which is theta.
+
+00:01:38.257 --> 00:01:45.257
+If this thing is equal to 0, we say that theta hat is unbiased.
+
+00:01:46.523 --> 00:01:49.343
+OK, so what does it mean to be unbiased?
+
+00:01:49.343 --> 00:01:53.624
+Maybe for this particular round of data you collected, you&#x27;re actually pretty far
+
+00:01:53.624 --> 00:01:54.893
+from the true estimator.
+
+00:01:54.893 --> 00:02:01.232
+But one thing that actually-- what it means is that if I redid this experiment over,
+
+00:02:01.232 --> 00:02:07.571
+and over, and over again, and I averaged all the values of my estimators that I got,
+
+00:02:07.571 --> 00:02:12.023
+then this would actually be the right-- the true parameter.
+
+00:02:12.023 --> 00:02:12.523
+OK.
+
+00:02:12.523 --> 00:02:13.643
+That&#x27;s what it means.
+
+00:02:13.643 --> 00:02:17.176
+If I were to repeat this experiment, in average, I would actually
+
+00:02:17.176 --> 00:02:17.958
+get the right thing.

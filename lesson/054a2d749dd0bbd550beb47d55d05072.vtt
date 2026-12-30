@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.115
+Now, what is it that print did?
+
+00:00:02.115 --> 00:00:07.245
+Well, down below in the console here, I see that it printed &quot;hello, world&quot;.
+
+00:00:07.245 --> 00:00:10.251
+And this is what&#x27;s known as the side effect of the function,
+
+00:00:10.251 --> 00:00:11.805
+something visual that happened.
+
+00:00:11.805 --> 00:00:16.485
+Side effects could also be something that happens via audio, something else I see.
+
+00:00:16.485 --> 00:00:22.035
+Whatever happens as the function is running, that is known as its side effect.
+
+00:00:22.458 --> 00:00:27.377
+So we&#x27;ve seen that functions are these things in programming languages that take
+
+00:00:27.377 --> 00:00:29.551
+inputs and produce outputs for us.
+
+00:00:29.551 --> 00:00:32.581
+Now, we&#x27;ve seen really that there are various kinds of outputs.
+
+00:00:32.581 --> 00:00:37.634
+One of them is called a return value, the value the function gives back to us after
+
+00:00:37.634 --> 00:00:38.851
+it finishes running.
+
+00:00:38.851 --> 00:00:43.996
+But it turns out there&#x27;s also a kind of output known as a side effect, which is not
+
+00:00:43.996 --> 00:00:49.141
+the return value but anything else that gets changed while our function is running.
+
+00:00:49.375 --> 00:00:50.588
+Print is not RETURN.
+
+00:00:55.948 --> 00:01:01.328
+When you call print print_is_not_return, it&#x27;s going to call this function.
+
+00:01:01.328 --> 00:01:06.458
+It will print out this string, but it&#x27;s not returning the string.
+
+00:01:06.458 --> 00:01:10.758
+What it&#x27;s returning is none, because there&#x27;s no return statement.
+
+00:01:10.758 --> 00:01:12.588
+That&#x27;s where this none comes from.
+
+00:01:15.908 --> 00:01:18.818
+RETURN is not print.
+
+00:01:18.818 --> 00:01:24.228
+So, if I say print this return value, it will print this; it will return a string.
+
+00:01:24.228 --> 00:01:31.998
+But if I just call this, it&#x27;s not going to print it again.
+
+00:01:34.648 --> 00:01:35.898
+It&#x27;s going to print nothing.
+
+00:01:36.083 --> 00:01:39.142
+So let&#x27;s say I want to find the area of my apartment.
+
+00:01:39.142 --> 00:01:41.632
+How much square feet is inside of it?
+
+00:01:41.632 --> 00:01:48.562
+Well, I know my apartment is about 50 feet wide and about, let&#x27;s say, 20 feet long.
+
+00:01:48.562 --> 00:01:53.861
+So to find the area of my apartment, I could multiply these two numbers together to
+
+00:01:53.861 --> 00:01:57.052
+get the total area inside in terms of square feet.
+
+00:01:57.052 --> 00:01:59.572
+So I wrote a program here to do just that.
+
+00:01:59.572 --> 00:02:05.272
+I have a function here called area that takes in two parameters, length and width.
+
+00:02:05.272 --> 00:02:10.936
+What I&#x27;ll then do is print the result of multiplying length times width converted,
+
+00:02:10.936 --> 00:02:15.149
+of course, to a string, and I&#x27;ll concatenate this result with
+
+00:02:15.149 --> 00:02:17.152
+the other string square feet.
+
+00:02:17.152 --> 00:02:18.802
+So let&#x27;s try this out.
+
+00:02:18.802 --> 00:02:25.042
+Here in my main function, I&#x27;m calling area with two particular arguments 50 and 20.
+
+00:02:25.042 --> 00:02:28.662
+And I should get, let&#x27;s say, about 1,000 square feet.
+
+00:02:28.662 --> 00:02:34.332
+I&#x27;ll run Python of area.py, hit Enter, and I will see 1,000 square feet.
+
+00:02:34.332 --> 00:02:38.042
+So area seems to be working just as I want it to.

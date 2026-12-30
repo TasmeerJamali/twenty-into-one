@@ -1,0 +1,295 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.427
+Here is the most important thing to remember as we start working with pointers.
+
+00:00:03.427 --> 00:00:05.667
+A pointer is nothing more than an address.
+
+00:00:05.667 --> 00:00:10.555
+I&#x27;ll say it again because it&#x27;s that important, a pointer is nothing
+
+00:00:10.555 --> 00:00:12.087
+more than an address.
+
+00:00:12.087 --> 00:00:17.117
+Pointers are addresses to locations in memory where variables live.
+
+00:00:17.117 --> 00:00:20.690
+Knowing that it becomes hopefully a little bit easier to work with them.
+
+00:00:20.708 --> 00:00:21.619
+So what is a pointer?
+
+00:00:21.719 --> 00:00:26.519
+A pointer is going to be a variable that can store in address.
+
+00:00:26.769 --> 00:00:30.751
+Now, yes, that address is technically just a number like an integer, but we
+
+00:00:30.751 --> 00:00:35.158
+distinguish between integers that we care about like 50 and things we might do math
+
+00:00:35.158 --> 00:00:39.565
+on, and a pointer which in this case is just going to be the address of a variable,
+
+00:00:39.565 --> 00:00:41.529
+uh, the address of a value in memory.
+
+00:00:41.939 --> 00:00:43.439
+So what does this mean?
+
+00:00:43.479 --> 00:00:45.629
+Well, we can start to do things like this.
+
+00:00:45.759 --> 00:00:50.387
+I can declare my variable N as before and set it equal to the value of 50, but I can
+
+00:00:50.387 --> 00:00:52.039
+actually get the address of N.
+
+00:00:52.339 --> 00:00:56.879
+And put that address in another variable, and that variable we now call a pointer.
+
+00:00:57.169 --> 00:00:59.559
+So P is going to be the name of this variable.
+
+00:00:59.809 --> 00:01:04.807
+It&#x27;s going to store the address of n, which we can get using the ampersand, but
+
+00:01:04.807 --> 00:01:10.120
+there&#x27;s one more piece of syntax which I promised before this asterisk here, and the
+
+00:01:10.120 --> 00:01:13.409
+asterisk here means that this variable p stores the.
+
+00:01:13.599 --> 00:01:17.649
+Dress of an integer, not an actual integer per se.
+
+00:01:17.869 --> 00:01:18.929
+It&#x27;s weird looking syntax.
+
+00:01:18.939 --> 00:01:20.779
+It kind of looks like multiplication, but it isn&#x27;t.
+
+00:01:20.869 --> 00:01:24.811
+It&#x27;s just the developers of C decades ago decided to use an asterisk even though
+
+00:01:24.811 --> 00:01:26.979
+it&#x27;s admittedly non-obvious what it&#x27;s doing.
+
+00:01:27.059 --> 00:01:31.897
+But in this context, when you see an asterisk right after a data type like in, it
+
+00:01:31.897 --> 00:01:36.675
+just means that the variable in question is not going to be an in per se, but an
+
+00:01:36.675 --> 00:01:37.989
+address of an integer.
+
+00:01:38.500 --> 00:01:42.820
+It turns out that, in C, if you use the ampersand operator, just one
+
+00:01:42.820 --> 00:01:43.900
+of them, not two.
+
+00:01:43.900 --> 00:01:47.790
+Two means and logically, just like two vertical bars meant or.
+
+00:01:47.790 --> 00:01:52.781
+If you use just one of them, as we are going to today, that is going to be the
+
+00:01:52.781 --> 00:01:54.700
+so-called address of operator.
+
+00:01:54.700 --> 00:01:59.491
+So you can write ampersand and the name of a variable, and the compiler essentially
+
+00:01:59.491 --> 00:02:03.070
+will tell you where that variable is in the computer&#x27;s memory.
+
+00:02:03.070 --> 00:02:07.670
+Or, more technically, when the program is running, you will be told where it is.
+
+00:02:07.670 --> 00:02:12.230
+The star operator or a single asterisk is not multiply in this context.
+
+00:02:12.230 --> 00:02:16.823
+It&#x27;s going to be the dereference operator, which is going to be a trick via which we
+
+00:02:16.823 --> 00:02:21.361
+can have an address and go there, sort of following a breadcrumb, following X marks
+
+00:02:21.361 --> 00:02:25.790
+the spot on a map and going to that location in memory and just see what&#x27;s there.
+
+00:02:25.790 --> 00:02:26.390
+Is it an int?
+
+00:02:26.390 --> 00:02:27.050
+Is it a char?
+
+00:02:27.050 --> 00:02:28.880
+Is it a string or something else?
+
+00:02:28.880 --> 00:02:31.430
+So these sort of reverse the effects of each other.
+
+00:02:31.430 --> 00:02:33.560
+This tells you the address of something.
+
+00:02:33.560 --> 00:02:36.620
+This tells you how to get to something.
+
+00:02:36.620 --> 00:02:40.692
+So the address of operator and the dereference operator, so to speak.
+
+00:02:40.708 --> 00:02:43.073
+Why do we care about where something lives.
+
+00:02:43.073 --> 00:02:47.769
+Well like I said, it&#x27;s pretty useful to know where something lives so you can go
+
+00:02:47.769 --> 00:02:48.943
+there and change it.
+
+00:02:48.943 --> 00:02:53.056
+Work with it and actually have the thing that you want to do to that variable take
+
+00:02:53.056 --> 00:02:55.413
+effect, and not take effect on some copy of it.
+
+00:02:55.413 --> 00:02:57.853
+This is called dereferencing.
+
+00:02:57.853 --> 00:03:00.393
+We go to the reference and we change the value there.
+
+00:03:00.393 --> 00:03:07.637
+So if we have a pointer and it&#x27;s called pc, and it points to a character, then we
+
+00:03:07.637 --> 00:03:14.613
+can say *pc and *pc is the name of what we&#x27;ll find if we go to the address pc.
+
+00:03:14.613 --> 00:03:19.108
+What we&#x27;ll find there is a character and *pc is how we refer to the
+
+00:03:19.108 --> 00:03:20.583
+data at that location.
+
+00:03:20.583 --> 00:03:28.610
+So we could say something like *pc=D or something like that, and that means that
+
+00:03:28.610 --> 00:03:36.837
+whatever was at memory address pc, whatever character was previously there, is now
+
+00:03:36.837 --> 00:03:38.743
+D, if we say *pc=D.
+
+00:03:38.743 --> 00:03:41.793
+So here we go again with some weird C stuff, right.
+
+00:03:41.793 --> 00:03:46.645
+So we&#x27;ve seen * previously as being somehow part of the data type, and now it&#x27;s
+
+00:03:46.645 --> 00:03:51.313
+being used in a slightly different context to access the data at a location.
+
+00:03:51.313 --> 00:03:55.148
+I know it&#x27;s a little confusing and that&#x27;s actually part of this whole like, why
+
+00:03:55.148 --> 00:03:58.497
+pointers have this mythology around them as being so complex, is kind
+
+00:03:58.497 --> 00:03:59.953
+of a syntax problem, honestly.
+
+00:03:59.953 --> 00:04:04.064
+But * is used in both contexts, both as part of the type name, and we&#x27;ll see a
+
+00:04:04.064 --> 00:04:05.803
+little later something else, too.
+
+00:04:05.803 --> 00:04:08.193
+And right now is the dereference operator.
+
+00:04:08.193 --> 00:04:12.551
+So it goes to the reference, it accesses the data at the location of the pointer,
+
+00:04:12.551 --> 00:04:14.703
+and allows you to manipulate it at will.
+
+00:04:15.042 --> 00:04:20.299
+Pointers allow us to pass variables between functions.
+
+00:04:20.299 --> 00:04:23.729
+And actually pass variables and not pass copies of them.
+
+00:04:23.729 --> 00:04:28.684
+Because if we know exactly where in memory to find a variable, we don&#x27;t need to make
+
+00:04:28.684 --> 00:04:33.049
+a copy of it, we can just go to that location and work with that variable.
+
+00:04:33.049 --> 00:04:36.297
+So in essence pointers sort of make a computer environment a lot more
+
+00:04:36.297 --> 00:04:37.569
+like the real world, right.
+
+00:04:37.569 --> 00:04:39.849
+So here&#x27;s an analogy.
+
+00:04:39.849 --> 00:04:43.289
+Let&#x27;s say that I have a notebook, right, and it&#x27;s full of notes.
+
+00:04:43.289 --> 00:04:45.439
+And I would like you to update it.
+
+00:04:45.439 --> 00:04:49.169
+You are a function that updates notes, right.
+
+00:04:49.169 --> 00:04:55.242
+In the way we&#x27;ve been working so far, what happens is you will take my notebook,
+
+00:04:55.242 --> 00:05:01.619
+you&#x27;ll go to the copy store, you&#x27;ll make a Xerox copy of every page of the notebook.
+
+00:05:01.619 --> 00:05:06.744
+You&#x27;ll leave my notebook back on my desk when you&#x27;re done, you&#x27;ll go and cross out
+
+00:05:06.744 --> 00:05:11.995
+things in my notebook that are out of date or wrong, and then you&#x27;ll pass back to me
+
+00:05:11.995 --> 00:05:16.933
+the stack of Xerox pages that is a replica of my notebook with the changes that
+
+00:05:16.933 --> 00:05:18.059
+you&#x27;ve made to it.
+
+00:05:18.059 --> 00:05:22.522
+And at that point, it&#x27;s up to me as the calling function, as the caller, to decide
+
+00:05:22.522 --> 00:05:25.789
+to take your notes and integrate them back into my notebook.
+
+00:05:25.789 --> 00:05:27.749
+So there&#x27;s a lot of steps involved here, right.
+
+00:05:27.749 --> 00:05:32.221
+Like wouldn&#x27;t it be better if I just say, hey, can you update my notebook for me,
+
+00:05:32.221 --> 00:05:36.859
+hand you my notebook, and you take things and literally cross them out and update my
+
+00:05:36.859 --> 00:05:38.019
+notes in my notebook.
+
+00:05:38.019 --> 00:05:40.349
+And then give me my notebook back.
+
+00:05:40.349 --> 00:05:44.833
+That&#x27;s kind of what pointers allow us to do, they make this environment a lot more
+
+00:05:44.833 --> 00:05:46.042
+like how we operate in reality.

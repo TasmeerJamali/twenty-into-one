@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.074 --> 00:00:04.810
+So the method of elimination, if you remember it from class, consisted of replacing
+
+00:00:04.810 --> 00:00:09.204
+this system with an equivalent system-- equivalent meaning they have the same
+
+00:00:09.204 --> 00:00:11.544
+solution-- by a series of row operations.
+
+00:00:11.544 --> 00:00:15.184
+Row operations are not supposed to change the solution to the system.
+
+00:00:15.184 --> 00:00:18.504
+And they&#x27;re, for example, exchange the order of two equations.
+
+00:00:18.504 --> 00:00:23.162
+Multiply an equation with a nonzero number, and add a nonzero multiple of one
+
+00:00:23.162 --> 00:00:24.494
+equation to the other.
+
+00:00:24.970 --> 00:00:28.910
+As we&#x27;re going to do this series of arithmetic operations, we don&#x27;t really want to
+
+00:00:28.910 --> 00:00:32.080
+copy the names of the variables and the equality signs every time.
+
+00:00:32.080 --> 00:00:36.159
+So we&#x27;re going to keep the important information which are these numbers. these
+
+00:00:36.159 --> 00:00:39.670
+coefficients here, we&#x27;re going to keep that information in a matrix.
+
+00:00:43.270 --> 00:00:45.540
+So let&#x27;s write a matrix.
+
+00:00:45.540 --> 00:00:49.538
+Each row is going to correspond to an equation, and each column is going to
+
+00:00:49.538 --> 00:00:50.870
+correspond to an unknown.
+
+00:00:50.870 --> 00:01:00.240
+So the first row is 1, -1, -1, 1.
+
+00:01:04.210 --> 00:01:15.470
+The second row, corresponding to the second equation, is 2, 0, 2, 0.
+
+00:01:15.470 --> 00:01:19.580
+And you want to be very careful to put 0&#x27;s on the right spots here.
+
+00:01:19.580 --> 00:01:29.860
+The third equation is 0-- I haven&#x27;t left myself enough room-- 0, -1, -2, 0.
+
+00:01:29.860 --> 00:01:41.010
+And the fourth row, corresponding to the fourth equation, is 3, -3, -2, 4.
+
+00:01:41.010 --> 00:01:44.893
+And as we care about the right-hand side as well, we&#x27;re going to copy this
+
+00:01:44.893 --> 00:01:48.250
+information as well, and get the augmented matrix of the system.
+
+00:01:48.250 --> 00:01:52.120
+0, 8, -8, 7.
+
+00:01:53.103 --> 00:01:56.293
+OK, and now let&#x27;s try reducing this matrix to an upper triangular one.
+
+00:01:59.583 --> 00:02:04.283
+We start with the first column, and we&#x27;re going to use this number, called a pivot,
+
+00:02:04.283 --> 00:02:08.133
+to get rid of all the numbers under it, so to get 0&#x27;s here and here.
+
+00:02:08.133 --> 00:02:15.575
+A way to do it is-- well, to get rid of this 2, I have to multiply the first row by
+
+00:02:15.575 --> 00:02:18.533
+-2, and add it to the second one.
+
+00:02:18.533 --> 00:02:22.512
+Writing this here is not strictly necessary, but I like to do a bit of bookkeeping,
+
+00:02:22.512 --> 00:02:25.053
+because I&#x27;m prone to make a lot of errors while doing
+
+00:02:25.053 --> 00:02:26.683
+this simple arithmetic operations.
+
+00:02:26.683 --> 00:02:30.481
+And then if I get to the end, figure out I made a mistake somewhere, this
+
+00:02:30.481 --> 00:02:33.863
+bookkeeping makes it easier to backtrack and find the place where
+
+00:02:33.863 --> 00:02:34.903
+I made this mistake.
+
+00:02:34.903 --> 00:02:38.133
+So we replace this matrix with another matrix.
+
+00:02:38.133 --> 00:02:40.503
+The first row stays the same.
+
+00:02:40.503 --> 00:02:46.963
+1, -1, -1, 1, 0.
+
+00:02:46.963 --> 00:02:52.063
+The second row gets replaced by the second row minus 2 times the first row.
+
+00:02:52.063 --> 00:02:55.483
+The aim of that is to get a 0 here, so that&#x27;s good.
+
+00:02:55.483 --> 00:03:03.123
+Next, on this position here, we get -2 times -1, which is 2, plus 0 which is 2.
+
+00:03:03.123 --> 00:03:09.823
+1 times -2, which is 2, plus 2, which is 4.
+
+00:03:09.823 --> 00:03:13.183
+2 plus 0 which is -2.
+
+00:03:13.183 --> 00:03:16.993
+And 8 minus 2 times 0 which is 8.
+
+00:03:16.993 --> 00:03:20.843
+The third row already has a 0 here, so I can just copy it over.
+
+00:03:20.843 --> 00:03:26.863
+0, -1, -2, 0, -8.
+
+00:03:26.863 --> 00:03:36.788
+And to get a 0 here, I&#x27;m going to multiply the first row by -3 and add it to the
+
+00:03:36.788 --> 00:03:43.363
+fourth row and get 0, -3 times -1 is 3, minus 3 is 0.
+
+00:03:43.363 --> 00:03:53.583
+3 minus 1-- oh, sorry-- 3 minus 2 is 1, and -3 plus 4 is 1.
+
+00:03:54.625 --> 00:04:06.645
+So the last equation here reads -u equals -4, which is, as equations go, a pretty
+
+00:04:06.645 --> 00:04:09.487
+easy one to solve.
+
+00:04:09.487 --> 00:04:11.687
+The solution is u equals 4.
+
+00:04:11.687 --> 00:04:13.357
+Now let&#x27;s go back to the third equation.
+
+00:04:13.357 --> 00:04:26.805
+The third equation reads y-- no, I&#x27;m sorry-- z-- the third column corresponds to z--
+
+00:04:26.805 --> 00:04:29.367
+plus u equals 7.
+
+00:04:29.367 --> 00:04:31.647
+But we know what&#x27;s u now.
+
+00:04:31.647 --> 00:04:43.937
+So, it reads z plus 4 equals 7, which just becomes z equals 3.
+
+00:04:43.937 --> 00:05:00.181
+The second equation is 2 times y plus 4 times z, but z is 3, minus 2 times u, but u
+
+00:05:00.181 --> 00:05:03.117
+is 4, equals 8.
+
+00:05:03.117 --> 00:05:07.827
+And from this, one can easily compute that y is equal to 2.
+
+00:05:07.827 --> 00:05:25.324
+And finally, the first equation reads x minus y minus z plus u equals 0,
+
+00:05:25.324 --> 00:05:28.727
+or x equals 1.
+
+00:05:28.727 --> 00:05:34.837
+And this is our solution. x, y, z, and u equal 1, 2, 3, and 4.

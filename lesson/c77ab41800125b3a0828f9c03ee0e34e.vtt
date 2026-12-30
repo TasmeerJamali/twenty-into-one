@@ -1,0 +1,301 @@
+WEBVTT
+
+00:00:00.137 --> 00:00:05.967
+A class is like a blueprint for pieces of data objects.
+
+00:00:05.967 --> 00:00:10.017
+A class is a mold that you can define and give a name.
+
+00:00:10.017 --> 00:00:15.095
+And when you use that mold or you use that blueprint, you get types of data that are
+
+00:00:15.095 --> 00:00:16.847
+designed exactly as you want.
+
+00:00:16.847 --> 00:00:21.755
+So in short, classes allow you to invent your own data types in Python
+
+00:00:21.755 --> 00:00:23.227
+and give them a name.
+
+00:00:23.227 --> 00:00:28.143
+And this is a primary feature of object oriented programming, to be able to create
+
+00:00:28.143 --> 00:00:33.058
+your own objects in this way and, in the case of Python in classes, even give them
+
+00:00:33.058 --> 00:00:34.110
+some custom names.
+
+00:00:34.125 --> 00:00:39.866
+On line 15, I am treating the name of this class-- Student with a capital
+
+00:00:39.866 --> 00:00:41.284
+S-- as a function.
+
+00:00:41.284 --> 00:00:45.284
+And I am passing in two values-- &quot;Name&quot; and &quot;House.&quot;
+
+00:00:45.284 --> 00:00:49.026
+What I&#x27;ve highlighted here on the screen, on line 15, is generally
+
+00:00:49.026 --> 00:00:50.614
+known as a constructor call.
+
+00:00:50.614 --> 00:00:56.244
+This is a line of code that is going to construct a student object for me.
+
+00:00:56.244 --> 00:01:02.154
+Using synonyms, it is going to instantiate a student object for me.
+
+00:01:02.154 --> 00:01:04.944
+And again, how is it going to create that object?
+
+00:01:04.944 --> 00:01:09.829
+It&#x27;s going to use the student class as a template, as a mold of sorts so that every
+
+00:01:09.829 --> 00:01:11.654
+student is structured the same.
+
+00:01:11.654 --> 00:01:13.244
+Every student is going to have a name.
+
+00:01:13.244 --> 00:01:14.824
+Every student&#x27;s going to have a house.
+
+00:01:14.824 --> 00:01:21.684
+But because I can pass in arguments to this Student function, capital S, I&#x27;m going
+
+00:01:21.684 --> 00:01:26.034
+to be able to customize the contents of that object.
+
+00:01:26.034 --> 00:01:30.043
+So if you think about the real world-- if you&#x27;ve ever been on a street or a
+
+00:01:30.043 --> 00:01:34.105
+neighborhood where all of the houses look the same but they might be painted
+
+00:01:34.105 --> 00:01:38.594
+differently; they might be decorated a little bit differently on the outside, all of
+
+00:01:38.594 --> 00:01:42.282
+those houses might have been built using the exact same blueprint-- a
+
+00:01:42.282 --> 00:01:43.244
+mold, if you will.
+
+00:01:43.244 --> 00:01:47.444
+But then you can specialize exactly the finer points of those houses.
+
+00:01:47.444 --> 00:01:50.507
+By painting the outside a different color or planting different trees,
+
+00:01:50.507 --> 00:01:51.864
+you can style them differently.
+
+00:01:51.864 --> 00:01:57.399
+Similar in spirit here, we have a Student blueprint that&#x27;s always going to have now
+
+00:01:57.399 --> 00:02:02.000
+a name and a house, but it&#x27;s up to you and me to pass in any name and
+
+00:02:02.000 --> 00:02:03.534
+any house that we want.
+
+00:02:04.176 --> 00:02:05.966
+Now objects are not necessarily generic.
+
+00:02:05.966 --> 00:02:10.275
+We can actually create our own specific kinds of objects just like we created our
+
+00:02:10.275 --> 00:02:12.296
+own specific types of structures in C.
+
+00:02:12.296 --> 00:02:15.116
+And the way we do that is using the class keyword.
+
+00:02:15.116 --> 00:02:18.926
+The class keyword introduces a new kind of object.
+
+00:02:18.926 --> 00:02:21.904
+Every class, so every new kind of object you create,
+
+00:02:21.904 --> 00:02:23.966
+requires an initialization function.
+
+00:02:23.966 --> 00:02:25.616
+We didn&#x27;t have to do this in C.
+
+00:02:25.616 --> 00:02:30.261
+But basically what it does-- and you&#x27;ll also hear this term as a constructor, you&#x27;ll
+
+00:02:30.261 --> 00:02:34.739
+hear that commonly used in languages like C++ for example-- and basically what it
+
+00:02:34.739 --> 00:02:38.610
+does is it creates an object for you and it puts some-- it assigns the
+
+00:02:38.610 --> 00:02:40.766
+value of some properties automatically.
+
+00:02:40.766 --> 00:02:47.716
+Remember that in Python we can only declare variables by assigning them a value.
+
+00:02:47.716 --> 00:02:49.956
+So basically, this is the analogous idea.
+
+00:02:49.956 --> 00:02:55.847
+We are creating an object of a particular class, and we are filling in all or many
+
+00:02:55.847 --> 00:02:59.296
+of the properties of that object with some data.
+
+00:02:59.296 --> 00:03:04.471
+Then, in addition to defining the properties of the object, we also have to define
+
+00:03:04.471 --> 00:03:07.626
+functions or methods that can apply to the object.
+
+00:03:07.626 --> 00:03:12.120
+Every method that we define inside of the class has at least one parameter, and that
+
+00:03:12.120 --> 00:03:16.614
+parameter is canonically-- although you don&#x27;t have to call it this-- is called self,
+
+00:03:16.614 --> 00:03:21.108
+and basically all it is is a reference to the object so that we can always know what
+
+00:03:21.108 --> 00:03:22.606
+object we are talking about.
+
+00:03:22.606 --> 00:03:27.618
+So every function that you write, every method that you write in a class to find
+
+00:03:27.618 --> 00:03:32.567
+some new kind of object, will always have one more parameter than you think you
+
+00:03:32.567 --> 00:03:36.326
+need, because the first parameter there will always be self.
+
+00:03:36.725 --> 00:03:41.905
+So here is a very simple class called student.
+
+00:03:41.905 --> 00:03:46.061
+So class Student with a capital S-- apparently this means that I am now going to
+
+00:03:46.061 --> 00:03:49.385
+create-- whenever I want to create a new student object I&#x27;ll use
+
+00:03:49.385 --> 00:03:50.995
+that capital S Student keyword.
+
+00:03:50.995 --> 00:03:52.715
+And I&#x27;m defining three functions.
+
+00:03:52.715 --> 00:03:57.180
+The first is that constructor, that initialization function, which is always called
+
+00:03:57.180 --> 00:03:59.815
+underscore underscore init underscore underscore.
+
+00:03:59.815 --> 00:04:02.275
+Now, my Student apparently is going to have two properties.
+
+00:04:02.275 --> 00:04:05.185
+They&#x27;re going to have a name and an ID.
+
+00:04:05.185 --> 00:04:09.346
+But because I&#x27;m defining a method inside of that class, I always have to include
+
+00:04:09.346 --> 00:04:13.507
+that self parameter so that I always know what object I am talking about or what
+
+00:04:13.507 --> 00:04:15.015
+object to being invoked here.
+
+00:04:15.015 --> 00:04:18.345
+Inside of my initialization function I&#x27;m doing something pretty straightforward.
+
+00:04:18.345 --> 00:04:22.425
+I&#x27;m just saying, self dot name equals name and self dot ID equals ID.
+
+00:04:22.425 --> 00:04:29.167
+So I&#x27;m assigning the name and ID properties of the Student object to be whatever I
+
+00:04:29.167 --> 00:04:30.235
+pass in here.
+
+00:04:30.235 --> 00:04:34.793
+And then I have another function called changeID, and apparently I use this to
+
+00:04:34.793 --> 00:04:38.416
+change the idea of a student, the ID number of a student after
+
+00:04:38.416 --> 00:04:39.935
+I&#x27;ve already created them.
+
+00:04:39.935 --> 00:04:43.819
+Because I&#x27;m assigning the ID when I initialize it, but here apparently I&#x27;ve already
+
+00:04:43.819 --> 00:04:46.345
+created the Student object and I&#x27;m going to change it.
+
+00:04:46.345 --> 00:04:51.915
+So changeID takes two parameter, self against so I know which Student, which capital
+
+00:04:51.915 --> 00:04:57.485
+S Student object I&#x27;m talking about, and the ID number that I want to change them to.
+
+00:04:57.485 --> 00:05:01.295
+And then I have a function called print, which takes just one parameter, self.
+
+00:05:01.295 --> 00:05:06.645
+It&#x27;s apparently not going to take anything else, but still I always have to indicate
+
+00:05:06.645 --> 00:05:07.855
+the self parameter.
+
+00:05:07.855 --> 00:05:12.715
+Always has to be part of any methods that you define for a class that you create.
+
+00:05:12.715 --> 00:05:16.772
+And apparently what I&#x27;m doing here is printing out self dot name and self dot ID
+
+00:05:16.772 --> 00:05:18.395
+with a little dash between them.
+
+00:05:18.395 --> 00:05:19.645
+That&#x27;s what&#x27;s happening there.
+
+00:05:19.645 --> 00:05:22.375
+It&#x27;s just some variable interpolation just like we saw before.
+
+00:05:22.375 --> 00:05:26.573
+I&#x27;m just printing out self dot name dash self dot ID.
+
+00:05:26.583 --> 00:05:28.675
+If you can do the same things as you can with dictionaries, why
+
+00:05:28.675 --> 00:05:29.498
+should you use classes?
+
+00:05:29.498 --> 00:05:33.368
+Because we are just scratching the surface now of what you can do with classes.
+
+00:05:33.368 --> 00:05:36.907
+Allow me to go back, now, to my keyboard and show you more of what you
+
+00:05:36.907 --> 00:05:37.918
+can do with classes.
+
+00:05:37.918 --> 00:05:41.288
+But in short, you can do much more with classes.
+
+00:05:41.288 --> 00:05:45.328
+You can ensure the correctness of your data much more with classes.
+
+00:05:45.328 --> 00:05:46.708
+You can error-check things.
+
+00:05:46.708 --> 00:05:50.918
+And generally, you can design more complicated software more effectively.

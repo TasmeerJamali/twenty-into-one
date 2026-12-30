@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.060 --> 00:00:06.964
+Generally, people are greedy when it comes to getting to work, trying to minimize
+
+00:00:06.964 --> 00:00:12.760
+the time and, in this case, on the time that they spend on the road.
+
+00:00:12.760 --> 00:00:15.510
+But we&#x27;ve had other examples.
+
+00:00:15.510 --> 00:00:24.433
+For example, when you look at interval scheduling, you might say, I&#x27;m going to pick
+
+00:00:24.433 --> 00:00:26.690
+the smallest request.
+
+00:00:26.690 --> 00:00:31.378
+And I&#x27;m going to pick the smallest request first, and I&#x27;m going to try and collect
+
+00:00:31.378 --> 00:00:33.550
+together as many requests as possible.
+
+00:00:33.550 --> 00:00:39.609
+And if the requests are small in the sense that si and fi, for the two requests, are
+
+00:00:39.609 --> 00:00:43.720
+close to each other, then maybe that&#x27;s the best strategy.
+
+00:00:43.720 --> 00:00:49.410
+So that&#x27;s an example of a greedy strategy for our particular example.
+
+00:00:49.410 --> 00:01:03.796
+But just to give you a slightly better definition of greedy than what I&#x27;ve said so
+
+00:01:03.796 --> 00:01:15.550
+far, a greedy algorithm is a myopic algorithm that does two things.
+
+00:01:15.550 --> 00:01:32.900
+It processes the input one piece at a time with no apparent look ahead.
+
+00:01:37.100 --> 00:01:42.830
+So what happens is that greedy algorithms are typically quite efficient.
+
+00:01:42.830 --> 00:01:50.343
+What you end up doing is looking at a small part of the problem instance and
+
+00:01:50.343 --> 00:01:52.320
+deciding what to do.
+
+00:01:52.320 --> 00:01:57.575
+Once you&#x27;ve done that, then you&#x27;re in a situation where the problem has gotten a
+
+00:01:57.575 --> 00:02:02.355
+little bit simpler because you&#x27;ve already solved part of it, and then you move on.
+
+00:02:02.786 --> 00:02:06.436
+It&#x27;s especially good, and intended for, optimization problems,
+
+00:02:06.436 --> 00:02:08.026
+things like shortest paths.
+
+00:02:08.026 --> 00:02:10.196
+You want to find the best way to do something.
+
+00:02:10.196 --> 00:02:15.526
+Shortest path is you want to find the shortest path, the minimum-length path.
+
+00:02:15.526 --> 00:02:19.503
+You want to minimize, maximize something, that&#x27;s an optimization problem, and
+
+00:02:19.503 --> 00:02:23.016
+typically good algorithms to solve them involve dynamic programming.
+
+00:02:23.016 --> 00:02:25.316
+It&#x27;s a bit of a broad statement.
+
+00:02:25.316 --> 00:02:30.626
+You can also think of dynamic programming as a kind of exhaustive search.
+
+00:02:30.626 --> 00:02:34.186
+Which is usually a bad thing to do because it leads to exponential time.
+
+00:02:34.186 --> 00:02:39.488
+But if you do it in a clever way, via dynamic programming,
+
+00:02:39.488 --> 00:02:42.596
+you typically get polynomial time.
+
+00:02:42.596 --> 00:02:52.096
+So one perspective is that dynamic programming is approximately careful brute force.
+
+00:02:52.096 --> 00:02:54.576
+It&#x27;s kind of a funny combination.
+
+00:02:54.576 --> 00:02:58.266
+A bit of an oxymoron.
+
+00:02:58.266 --> 00:03:03.322
+But we take the idea of brute force, which is, try all possibilities and you do it
+
+00:03:03.322 --> 00:03:06.036
+carefully and you get it to polynomial time.
+
+00:03:06.036 --> 00:03:09.762
+There are a lot of problems where essentially the only known polynomial time
+
+00:03:09.762 --> 00:03:11.576
+algorithm is via dynamic programming.
+
+00:03:11.576 --> 00:03:16.608
+It doesn&#x27;t always work, there&#x27;s some problems where we don&#x27;t think there are
+
+00:03:16.608 --> 00:03:21.625
+polynomial time algorithms, but when it&#x27;s possible DP is a nice, sort of, general
+
+00:03:21.625 --> 00:03:24.754
+Greedy algorithms are, in some sense, a special form of dynamic programming.
+
+00:03:36.424 --> 00:03:40.901
+So this is saying something like, if you can solve subproblems optimally, smaller
+
+00:03:40.901 --> 00:03:44.604
+subproblems, or whatever, then you can solve your original problem.
+
+00:03:44.604 --> 00:03:46.764
+And this may happen recursively, whatever.
+
+00:03:46.764 --> 00:03:51.744
+That&#x27;s essentially what makes a recurrence work for dynamic programming.
+
+00:03:51.744 --> 00:03:59.741
+And with dynamic programming, for this to be possible, we need to guess some feature
+
+00:03:59.741 --> 00:04:01.264
+of the solution.
+
+00:04:01.264 --> 00:04:04.810
+For example, in minimum spanning tree, maybe you guess one of the edges that&#x27;s in
+
+00:04:04.810 --> 00:04:05.554
+the right answer.
+
+00:04:08.414 --> 00:04:12.764
+And then, once you do that, you can reduce it to some other subproblems.
+
+00:04:12.764 --> 00:04:15.991
+And if you can solve those subproblems, you combine them and get an optimal solution
+
+00:04:15.991 --> 00:04:16.874
+to your original thing.
+
+00:04:16.874 --> 00:04:19.054
+So this is a familiar property.
+
+00:04:19.054 --> 00:04:24.177
+I don&#x27;t usually think of it this way for dynamic programming, but that is
+
+00:04:24.177 --> 00:04:27.124
+essentially what we&#x27;re doing via guessing.
+
+00:04:27.124 --> 00:04:29.334
+But with greedy algorithms, we&#x27;re not going to guess.
+
+00:04:29.334 --> 00:04:31.144
+We&#x27;re just going to be greedy.
+
+00:04:31.144 --> 00:04:32.614
+Eat the largest cookie.
+
+00:04:32.614 --> 00:04:34.914
+And so that&#x27;s the greedy choice property.

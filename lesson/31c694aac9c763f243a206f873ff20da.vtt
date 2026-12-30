@@ -1,0 +1,262 @@
+WEBVTT
+
+00:00:00.007 --> 00:00:04.217
+Now style, or the right type of style to use, is rather subjective, and it depends
+
+00:00:04.217 --> 00:00:08.478
+typically on the programmer, on the company, on the course, or on the language that
+
+00:00:08.478 --> 00:00:09.607
+you&#x27;re actually using.
+
+00:00:09.607 --> 00:00:14.159
+But within the Python community, it turns out that there&#x27;s some pretty regimented
+
+00:00:14.159 --> 00:00:18.654
+standards that most all python Programmers adhere to, or rather, are expected to
+
+00:00:18.654 --> 00:00:23.262
+adhere to, because this particular language and community has tried to codify some
+
+00:00:23.262 --> 00:00:26.746
+of their preferences for how your code should look in the form
+
+00:00:26.746 --> 00:00:28.207
+of something called PEP 8.
+
+00:00:28.207 --> 00:00:32.730
+So a PEP or P-E-P-- Python enhancement proposal-- is a set of proposals that the
+
+00:00:32.730 --> 00:00:37.195
+community within the world of Python typically generate to not only propose new
+
+00:00:37.195 --> 00:00:40.417
+ideas, but also to codify, ultimately, certain standards.
+
+00:00:40.417 --> 00:00:44.794
+And PEP 8 happens to be such a proposal that standardized, or rather tried to
+
+00:00:44.794 --> 00:00:49.568
+standardize, what our code should look like-- that is to say, it&#x27;s quite possible to
+
+00:00:49.568 --> 00:00:54.172
+write code that&#x27;s not only correct, it might even be well designed, but it&#x27;s just
+
+00:00:54.172 --> 00:00:54.967
+really a mess.
+
+00:00:54.967 --> 00:00:57.037
+And it just doesn&#x27;t look very good.
+
+00:00:57.037 --> 00:00:58.177
+It&#x27;s not very pretty.
+
+00:00:58.177 --> 00:00:59.947
+It&#x27;s therefore harder to read.
+
+00:00:59.947 --> 00:01:01.417
+It&#x27;s harder for others to read.
+
+00:01:01.417 --> 00:01:03.727
+And therefore, it&#x27;s just not as maintainable.
+
+00:01:03.727 --> 00:01:07.754
+And any time you make something harder to read or less maintainable, you&#x27;re just
+
+00:01:07.754 --> 00:01:11.377
+increasing the probability, dare say down the line, of introducing bugs.
+
+00:01:11.694 --> 00:01:16.596
+And the overarching premise of PEP 8, and really the notion of style in the Python
+
+00:01:16.596 --> 00:01:19.644
+community especially, is that &quot;readability counts.&quot;
+
+00:01:19.644 --> 00:01:23.249
+And typically, languages-- Python among them-- come with what&#x27;s generally
+
+00:01:23.249 --> 00:01:24.384
+known as a style guide.
+
+00:01:24.384 --> 00:01:28.947
+A style guide, not unlike PEP 8, is some kind of guide-- a document, either printed
+
+00:01:28.947 --> 00:01:33.290
+or perhaps internet based-- that just tries to standardize what everyone&#x27;s code
+
+00:01:33.290 --> 00:01:34.224
+should look like.
+
+00:01:34.224 --> 00:01:36.804
+So a course that you&#x27;re taking might have its own style guide.
+
+00:01:36.804 --> 00:01:39.324
+A company you&#x27;re working for might have its own style guide.
+
+00:01:39.324 --> 00:01:43.619
+You, down the road as a professional programmer, might have your own style guide for
+
+00:01:43.619 --> 00:01:44.334
+your own code.
+
+00:01:44.334 --> 00:01:48.339
+But within the Python community, they&#x27;ve tried generally to standardize for the most
+
+00:01:48.339 --> 00:01:49.674
+part a lot of these details.
+
+00:01:49.674 --> 00:01:53.724
+And ultimately-- quote, unquote too-- a style guide is about consistency,
+
+00:01:53.724 --> 00:01:57.774
+consistency with this style guide, in the context of Python is important.
+
+00:01:57.774 --> 00:02:00.384
+Consistency within a project is more important.
+
+00:02:00.384 --> 00:02:04.914
+And consistency within one module or function is the most important.
+
+00:02:05.000 --> 00:02:09.503
+But generally speaking, prioritizing readability is a very good thing.
+
+00:02:09.503 --> 00:02:13.318
+Making your code readable for someone else is a very good thing and very good for
+
+00:02:13.318 --> 00:02:17.180
+you too so that when you wake up the next morning, or you come back the next week,
+
+00:02:17.180 --> 00:02:21.136
+or the next year, you too can read your own code without having to waste time trying
+
+00:02:21.136 --> 00:02:22.313
+to remember what you did.
+
+00:02:22.313 --> 00:02:26.543
+And simplicity tends to be a good thing too-- keeping your code simple.
+
+00:02:26.543 --> 00:02:30.843
+So as you get more comfortable with programming, you might be tempted to try to
+
+00:02:30.843 --> 00:02:33.293
+combine an entire program into one long line.
+
+00:02:33.293 --> 00:02:35.783
+For instance, let me do just that.
+
+00:02:35.783 --> 00:02:38.723
+Technically speaking, we don&#x27;t really need x in a variable.
+
+00:02:38.723 --> 00:02:40.523
+We don&#x27;t really need y in a variable.
+
+00:02:40.523 --> 00:02:45.863
+We could also do this-- I could just get rid of x and y altogether.
+
+00:02:45.863 --> 00:02:50.123
+I could then now eliminate that and make it just one line of code.
+
+00:02:50.123 --> 00:02:53.783
+OK, so on some sense, you might be inclined to think, wow, that&#x27;s really nice.
+
+00:02:53.783 --> 00:02:56.453
+You made it one simple line of code.
+
+00:02:56.453 --> 00:02:58.563
+I would argue this actually isn&#x27;t that simple.
+
+00:02:58.563 --> 00:03:01.223
+Now I think I&#x27;m starting to nest too many things.
+
+00:03:01.223 --> 00:03:04.373
+I have to think about print and INT and input.
+
+00:03:04.373 --> 00:03:07.445
+I then have to notice that, OK, I&#x27;ve opened two parentheses, I&#x27;ve
+
+00:03:07.445 --> 00:03:08.343
+closed two of them.
+
+00:03:08.343 --> 00:03:09.083
+There&#x27;s a +.
+
+00:03:09.083 --> 00:03:12.773
+You&#x27;re making me think too much and any time you make me think, you&#x27;re wasting time.
+
+00:03:12.773 --> 00:03:17.289
+And any time you complicate the look of the code like this, you&#x27;re just going to
+
+00:03:17.289 --> 00:03:21.184
+increase the probability of mistakes and tactical mistakes or logical
+
+00:03:21.184 --> 00:03:22.313
+errors in your code.
+
+00:03:22.313 --> 00:03:26.955
+So if all the things we&#x27;ve done, this is the only one that I would argue, yes, it&#x27;s
+
+00:03:26.955 --> 00:03:28.913
+one line and it&#x27;s nice and compact.
+
+00:03:28.913 --> 00:03:30.383
+It&#x27;s just not readable enough.
+
+00:03:30.383 --> 00:03:34.632
+I would shy away from doing this, especially since two of those function calls are
+
+00:03:34.632 --> 00:03:36.083
+getting input from the user.
+
+00:03:36.083 --> 00:03:41.143
+But there too, reasonable people might disagree, but that&#x27;s the kind of visceral
+
+00:03:41.143 --> 00:03:45.698
+reaction you should have sometimes when code starts getting a little too
+
+00:03:45.698 --> 00:03:48.667
+complicated, a little too clever, perhaps, for its own good.
+
+00:03:48.667 --> 00:03:50.567
+One, and first and foremost, is correctness.
+
+00:03:50.567 --> 00:03:53.148
+If the code does not do what it&#x27;s supposed to do, what was the point
+
+00:03:53.148 --> 00:03:53.907
+of writing the code?
+
+00:03:53.907 --> 00:03:55.947
+So correctness sort of goes without saying.
+
+00:03:55.947 --> 00:03:57.777
+Design, again, is much more qualitative.
+
+00:03:57.777 --> 00:04:00.076
+It&#x27;s like getting feedback, again, on an English essay,
+
+00:04:00.076 --> 00:04:01.707
+where reasonable people might disagree.
+
+00:04:01.707 --> 00:04:03.327
+You can make your argument better.
+
+00:04:03.327 --> 00:04:05.067
+You can structure the paper better.
+
+00:04:05.067 --> 00:04:08.297
+You can structure the code better in the case of programming.
+
+00:04:08.297 --> 00:04:10.437
+And style is purely aesthetic.
+
+00:04:10.437 --> 00:04:11.367
+Does it look good?
+
+00:04:11.367 --> 00:04:13.107
+Is it pretty printed, so to speak?
+
+00:04:13.107 --> 00:04:16.374
+Can other people, colleagues future and classmates present,
+
+00:04:16.374 --> 00:04:18.147
+actually read and understand it?

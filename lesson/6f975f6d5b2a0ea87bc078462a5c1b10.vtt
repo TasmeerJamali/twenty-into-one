@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.200
+So they start off and they say, well, why is this relevant now, when it may not have
+
+00:00:07.200 --> 00:00:09.054
+been relevant before?
+
+00:00:09.054 --> 00:00:14.813
+And of course, the biggie is new capabilities to compile molecular data on patients
+
+00:00:14.813 --> 00:00:18.004
+on a scale that was unimaginable 20 years ago.
+
+00:00:18.004 --> 00:00:23.004
+So people estimated that getting the first human genome cost about $3 billion.
+
+00:00:25.704 --> 00:00:31.194
+Today, getting a human genome costs less than $1,000.
+
+00:00:31.194 --> 00:00:36.189
+I have some figures later in the talk showing some of the ads
+
+00:00:36.189 --> 00:00:38.154
+that people are running.
+
+00:00:38.154 --> 00:00:42.873
+Increasing success in utilizing molecular information to improve diagnosis and
+
+00:00:42.873 --> 00:00:45.414
+treatment, we&#x27;ll talk about some of those.
+
+00:00:45.414 --> 00:00:52.453
+Advances in IT so that we have bigger capabilities of dealing with so-called big
+
+00:00:52.453 --> 00:00:59.755
+data-- a perfect storm among stakeholders that has made them much more receptive to
+
+00:00:59.755 --> 00:01:01.954
+this kind of information.
+
+00:01:02.239 --> 00:01:08.771
+So this report goes on and says, you know, let&#x27;s think about how to integrate all
+
+00:01:08.771 --> 00:01:12.159
+kinds of different data about individuals.
+
+00:01:12.159 --> 00:01:16.795
+And they start off and they say, you know, one good example of this
+
+00:01:16.795 --> 00:01:18.249
+has been Google Maps.
+
+00:01:18.249 --> 00:01:24.055
+So Google Maps has a coordinate system, which is basically longitude and latitude,
+
+00:01:24.055 --> 00:01:26.109
+for every point on the Earth.
+
+00:01:26.109 --> 00:01:32.527
+And they can use that coordinate system in order to layer on top of each other
+
+00:01:32.527 --> 00:01:37.135
+information about postal codes, built structures, census
+
+00:01:37.135 --> 00:01:40.839
+tracts, land use, transportation, everything.
+
+00:01:40.839 --> 00:01:46.209
+And they said, wow, this is really cool, if only we could do this in health care.
+
+00:01:46.209 --> 00:01:52.430
+And so their vision is to try to do that in health care by saying, well, what
+
+00:01:52.430 --> 00:01:57.359
+corresponds to latitude and longitude is individual patients.
+
+00:01:57.359 --> 00:02:04.157
+And these individual patients have various kinds of data about them, including their
+
+00:02:04.157 --> 00:02:10.226
+microbiome, their epigenome, their genome, clinical signs and symptoms, the
+
+00:02:10.226 --> 00:02:13.059
+exposome, what are they exposed to.
+
+00:02:13.059 --> 00:02:19.800
+And so there&#x27;s been a real attempt to go out and create large collections of data
+
+00:02:19.800 --> 00:02:23.625
+that bring together all of this kind of information.
+
+00:02:23.625 --> 00:02:28.979
+And so, for example, starting about three years ago, if you walk into the
+
+00:02:28.979 --> 00:02:35.190
+Dana-Farber with a newly diagnosed cancer, a solid-tumor cancer, they will take a
+
+00:02:35.190 --> 00:02:41.632
+sample of that cancer, send it off to companies like this, or their own labs, and do
+
+00:02:41.632 --> 00:02:47.843
+sequencing and do analysis and try to figure out exactly which damaged genes that
+
+00:02:47.843 --> 00:02:54.131
+you have may be causing the cancer, and maybe more importantly, since it&#x27;s still a
+
+00:02:54.131 --> 00:03:00.343
+pretty empirical field, which unusual variants of your genes suggest that certain
+
+00:03:00.343 --> 00:03:06.401
+drugs are likely to be more effective in treating your cancer than other drugs.
+
+00:03:06.401 --> 00:03:13.311
+So this has become completely routine in cancer care and in a few other domains.
+
+00:03:14.701 --> 00:03:21.624
+So how do you treat this as a machine learning problem from the point of view of
+
+00:03:21.624 --> 00:03:26.211
+having lots of data about lots of different patients?
+
+00:03:26.211 --> 00:03:32.657
+And the challenges, of course, include things like, what&#x27;s your distance function in
+
+00:03:32.657 --> 00:03:36.801
+doing the kind of clustering that people typically do?
+
+00:03:36.801 --> 00:03:40.071
+How do you define what an outlier is?
+
+00:03:40.071 --> 00:03:46.341
+Because there&#x27;s always a continuum where it just gets more and more diffuse.
+
+00:03:46.341 --> 00:03:50.747
+What&#x27;s the best representation for time-varying data, which is
+
+00:03:50.747 --> 00:03:52.311
+critical in this case?
+
+00:03:52.311 --> 00:03:56.221
+What&#x27;s the optimal weighting or normalization of dimensions?
+
+00:03:56.221 --> 00:04:01.191
+So does every dimension in this very high-dimensional space count the same?
+
+00:04:01.191 --> 00:04:06.141
+Or are differences along certain dimensions more important than those among others?
+
+00:04:06.141 --> 00:04:10.051
+And does that, in fact, vary from problem to problem?
+
+00:04:10.051 --> 00:04:12.067
+The answer is probably yes.

@@ -1,0 +1,247 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.229
+Now, this is a common problem in programming, trying to combine pieces of text, so
+
+00:00:04.229 --> 00:00:06.976
+common that it actually has its own particular name.
+
+00:00:06.976 --> 00:00:13.019
+This is called string concatenation, where concatenation means combining together
+
+00:00:13.019 --> 00:00:16.526
+these various pieces of text, or these strings.
+
+00:00:16.526 --> 00:00:17.926
+So let&#x27;s break it down.
+
+00:00:17.926 --> 00:00:21.466
+And here, of course, we have the very first part of our greeting.
+
+00:00:21.466 --> 00:00:26.380
+This is some piece of text, or from here on out called a string, a string because
+
+00:00:26.380 --> 00:00:29.716
+it&#x27;s characters strung together into one piece of text.
+
+00:00:29.716 --> 00:00:32.816
+Strings begin and end with these double quotes here.
+
+00:00:32.816 --> 00:00:36.856
+So I have Hello comma space, and that is one particular string.
+
+00:00:36.856 --> 00:00:40.900
+But then the user comes in, and they type in their own string,
+
+00:00:40.900 --> 00:00:42.466
+let&#x27;s say, like, Carter.
+
+00:00:42.466 --> 00:00:47.393
+And now my task is to combine these together into a single string and print that
+
+00:00:47.393 --> 00:00:48.667
+back out to the user.
+
+00:00:48.667 --> 00:00:51.514
+But here&#x27;s how we might do this in Python instead.
+
+00:00:51.514 --> 00:00:54.674
+One, we can declare a variable called answer.
+
+00:00:54.674 --> 00:00:59.690
+We can then set it equal to the return value of get_string, which, for now, is in
+
+00:00:59.690 --> 00:01:01.424
+the CS50 library for Python.
+
+00:01:01.424 --> 00:01:03.284
+You don&#x27;t need it per se in the real world.
+
+00:01:03.284 --> 00:01:06.704
+But, for now, for parity with C, we&#x27;ve given you this get_string function.
+
+00:01:06.704 --> 00:01:10.424
+It, like in C, takes an argument like, quote, unquote, &quot;what&#x27;s your name?&quot;
+
+00:01:10.424 --> 00:01:13.724
+But no semicolon at the end of this line.
+
+00:01:13.724 --> 00:01:18.034
+Second line of code, notice that we&#x27;re again using print in Python, not printf.
+
+00:01:18.034 --> 00:01:21.014
+We&#x27;re saying, quote, unquote, &quot;hello comma space&quot;.
+
+00:01:21.014 --> 00:01:25.848
+And then a little weirdly, we&#x27;re using what looks like the addition operator to add,
+
+00:01:25.848 --> 00:01:28.784
+so to speak, the answer to that end of that phrase.
+
+00:01:28.784 --> 00:01:32.804
+But those familiar or not, what might the plus really represent here?
+
+00:01:32.804 --> 00:01:35.264
+It&#x27;s not addition in a mathematical sense.
+
+00:01:35.264 --> 00:01:35.854
+Yeah.
+
+00:01:35.854 --> 00:01:36.614
+Concatenation.
+
+00:01:36.614 --> 00:01:40.722
+So it&#x27;s what we would call concatenation, to take one string on the left, one string
+
+00:01:40.722 --> 00:01:44.831
+on the right, and join them, that is, concatenate them together, which is why I need
+
+00:01:44.831 --> 00:01:48.793
+not only the comma grammatically here but also a space so that we actually have a
+
+00:01:48.793 --> 00:01:50.554
+string that looks the way we intend.
+
+00:01:50.750 --> 00:01:53.137
+So we&#x27;re going to learn about two things that you can do on
+
+00:01:53.137 --> 00:01:54.620
+strings today, two operations.
+
+00:01:54.620 --> 00:01:56.510
+One is to concatenate them.
+
+00:01:56.510 --> 00:02:02.050
+And concatenation is really just a fancy word for using this plus operator, which
+
+00:02:02.050 --> 00:02:04.170
+means put the strings together.
+
+00:02:04.170 --> 00:02:10.280
+So I have this original variable named hi, and I create a new variable called name.
+
+00:02:10.280 --> 00:02:16.650
+And in it, I&#x27;m going to assign the string a-n-a to the variable name.
+
+00:02:16.650 --> 00:02:22.138
+And when I use the plus operator in between hi and name, those two variables, Python
+
+00:02:22.138 --> 00:02:26.188
+is going to look at the values of those two, and it&#x27;s going to
+
+00:02:26.188 --> 00:02:27.690
+just put them together.
+
+00:02:27.690 --> 00:02:29.170
+OK.
+
+00:02:29.170 --> 00:02:32.500
+I&#x27;m going to switch to Spider.
+
+00:02:32.500 --> 00:02:39.080
+And this is just that example from the slides.
+
+00:02:39.080 --> 00:02:40.160
+So let&#x27;s see what happens.
+
+00:02:40.160 --> 00:02:44.271
+So I have the variable hi, the variable name, and I&#x27;m just
+
+00:02:44.271 --> 00:02:46.610
+concatenating those two together.
+
+00:02:46.610 --> 00:02:48.840
+And then I&#x27;m going to print that out.
+
+00:02:48.840 --> 00:02:54.810
+So if I run the code, notice it prints out &quot;hello thereana.&quot;
+
+00:02:54.810 --> 00:02:55.950
+There&#x27;s no space.
+
+00:02:55.950 --> 00:03:00.504
+And there&#x27;s no space because the concatenation operator, the plus,
+
+00:03:00.504 --> 00:03:02.850
+doesn&#x27;t add any spaces implicitly.
+
+00:03:02.850 --> 00:03:07.200
+So again, another example of just computer just doing what it&#x27;s told.
+
+00:03:07.200 --> 00:03:11.730
+If we want to add a space, we&#x27;d have to actually insert the space manually.
+
+00:03:11.730 --> 00:03:14.700
+So that&#x27;s this line here, line 8.
+
+00:03:14.700 --> 00:03:20.800
+And in this line, we&#x27;re concatenating the value of the variable hi with a space.
+
+00:03:20.800 --> 00:03:23.160
+Notice we&#x27;re putting it in quotation marks.
+
+00:03:23.160 --> 00:03:24.210
+Just a space.
+
+00:03:24.210 --> 00:03:26.430
+And then with name.
+
+00:03:26.430 --> 00:03:32.102
+So if we&#x27;ll go ahead and print that value, notice this was
+
+00:03:32.102 --> 00:03:34.840
+that garbage greeting there.
+
+00:03:34.840 --> 00:03:36.970
+And now we have a proper greeting, right?
+
+00:03:42.210 --> 00:03:45.660
+So that&#x27;s the concatenation between strings.
+
+00:03:46.375 --> 00:03:51.645
+It turns out that Python, and some other languages, too, support this notion of
+
+00:03:51.645 --> 00:03:57.245
+operator overloading, whereby you can take very common symbols, like plus or minus
+
+00:03:57.245 --> 00:04:01.275
+or other such syntax on the keyboard, and you can implement
+
+00:04:01.275 --> 00:04:03.460
+your own interpretation thereof.
+
+00:04:03.460 --> 00:04:06.830
+Plus does not have to equal addition.
+
+00:04:06.830 --> 00:04:09.330
+And minus does not have to equal subtraction.
+
+00:04:09.330 --> 00:04:12.734
+And in fact, you and I have already seen another context in
+
+00:04:12.734 --> 00:04:14.580
+which plus means something else.
+
+00:04:14.580 --> 00:04:18.790
+Plus has not always, in Python, meant addition, per se.
+
+00:04:18.790 --> 00:04:22.500
+What else has Python used plus for?
+
+00:04:22.500 --> 00:04:23.500
+Concatenation?
+
+00:04:23.500 --> 00:04:24.920
+For concatenation.
+
+00:04:24.920 --> 00:04:28.920
+For joining two strings, for adding to a list can you use plus as well.
+
+00:04:28.920 --> 00:04:34.580
+So plus has actually been, funny enough, overloaded by the authors of Python for us.
+
+00:04:34.580 --> 00:04:38.364
+And so we can use the same symbol in much the same way as addition but with
+
+00:04:38.364 --> 00:04:41.290
+different data types to solve slightly different problems.

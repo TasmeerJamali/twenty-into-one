@@ -1,0 +1,277 @@
+WEBVTT
+
+00:00:00.206 --> 00:00:03.356
+So remember, the linear model looked like this.
+
+00:00:03.356 --> 00:00:11.486
+We said that y was equal to x transpose beta plus epsilon, right?
+
+00:00:11.486 --> 00:00:13.916
+That was our linear regression model.
+
+00:00:13.916 --> 00:00:19.357
+And it&#x27;s-- another way to say this is that if-- and let&#x27;s assume that those were,
+
+00:00:19.357 --> 00:00:23.186
+say, Gaussian with mean 0 and identity covariance matrix.
+
+00:00:23.186 --> 00:00:29.861
+Then another way to say this is that the conditional distribution of y given x is
+
+00:00:29.861 --> 00:00:36.537
+equal to-- sorry, I a Gaussian with mean x transpose beta and variance-- well, we
+
+00:00:36.537 --> 00:00:42.141
+had a sigma squared, which I will forget as usual-- x transpose beta
+
+00:00:42.141 --> 00:00:44.036
+and then sigma squared.
+
+00:00:44.036 --> 00:00:50.101
+OK, so here, we just assumed that-- so what is regression is just saying I&#x27;m trying
+
+00:00:50.101 --> 00:00:52.586
+to explain why as a function of x.
+
+00:00:52.586 --> 00:00:55.616
+Given x, I&#x27;m assuming a distribution for the y.
+
+00:00:55.616 --> 00:01:01.130
+And this x is just going to be here to help me model what the mean
+
+00:01:01.130 --> 00:01:03.386
+of this Gaussian is, right?
+
+00:01:03.386 --> 00:01:05.676
+I mean, I could have something crazy.
+
+00:01:05.676 --> 00:01:15.516
+I could have something that looks like y given x is n0 x transpose beta.
+
+00:01:15.516 --> 00:01:21.635
+And then this could be some other thing which looks like, I don&#x27;t know, some x
+
+00:01:21.635 --> 00:01:27.911
+transpose gamma squared times, I don&#x27;t know, x, x transpose plus identity-- some
+
+00:01:27.911 --> 00:01:31.206
+crazy thing that depends on x here, right?
+
+00:01:31.206 --> 00:01:36.373
+And we deliberately assumed that all the thing that depends on x shows
+
+00:01:36.373 --> 00:01:37.776
+up in the mean, OK?
+
+00:01:37.776 --> 00:01:45.124
+And so what I have here is that y given x is a Gaussian with a mean that depends on
+
+00:01:45.124 --> 00:01:47.480
+x and covariance matrix sigma square identity.
+
+00:01:47.500 --> 00:01:53.668
+So what we&#x27;re going to do in generalized linear models-- right, so when I talk about
+
+00:01:53.668 --> 00:01:58.365
+GLNs, the first thing I&#x27;m going to do with my x is turn it into
+
+00:01:58.365 --> 00:02:00.006
+some x transpose beta.
+
+00:02:00.006 --> 00:02:03.046
+And that&#x27;s just the l part, right?
+
+00:02:03.046 --> 00:02:04.506
+I&#x27;m not going to be able to change.
+
+00:02:04.506 --> 00:02:05.706
+That&#x27;s the way it works.
+
+00:02:05.706 --> 00:02:08.206
+I&#x27;m not going to do anything non-linear.
+
+00:02:08.206 --> 00:02:17.939
+But the two things I&#x27;m going to change is this random component, which is that y,
+
+00:02:17.939 --> 00:02:27.914
+which used to be some Gaussian with mean mu of x here in sigma squared-- so y given
+
+00:02:27.914 --> 00:02:36.446
+x, sorry-- this is going to become y given x follows some distribution.
+
+00:02:36.446 --> 00:02:38.366
+And I&#x27;m not going to allow any distribution.
+
+00:02:38.366 --> 00:02:41.576
+I want something that comes from the exponential family.
+
+00:02:42.664 --> 00:02:48.095
+All right, so we&#x27;ve done a pretty big parenthesis to try to characterize what the
+
+00:02:48.095 --> 00:02:50.374
+distribution of y was going to be.
+
+00:02:50.374 --> 00:02:54.234
+We wanted to extend from, say, Gaussian to something else.
+
+00:02:54.234 --> 00:02:59.043
+But when we&#x27;re doing regression, which means generalized linear models, we are not
+
+00:02:59.043 --> 00:03:02.679
+interested in the distribution of y but really the conditional
+
+00:03:02.679 --> 00:03:04.204
+distribution of y given x.
+
+00:03:04.204 --> 00:03:08.314
+So I need now to couple those back together.
+
+00:03:08.314 --> 00:03:18.369
+So what I know is that this same mu, in this case, which is the expectation-- what I
+
+00:03:18.369 --> 00:03:28.424
+want to say is that the conditional expectation of y given x-- this is some mu of x.
+
+00:03:28.424 --> 00:03:32.340
+When we did linear models, we said well, this thing was some x
+
+00:03:32.340 --> 00:03:34.424
+transpose beta for linear models.
+
+00:03:38.694 --> 00:03:43.151
+And the whole premise of this chapter is to say well, this might make no sense,
+
+00:03:43.151 --> 00:03:46.874
+because x transpose beta can take the entire range of real values.
+
+00:03:46.874 --> 00:03:49.424
+Whereas, this mu can take only a partial range.
+
+00:03:49.424 --> 00:03:54.193
+So even if you actually focus on the Poisson, for example, we know that the
+
+00:03:54.193 --> 00:03:59.217
+expectation of a Poisson has to be a non-negative number-- actually, a positive
+
+00:03:59.217 --> 00:04:02.524
+number as soon as you have a little bit of variance.
+
+00:04:02.524 --> 00:04:05.144
+It&#x27;s mu itself-- mu is a positive number.
+
+00:04:05.144 --> 00:04:09.563
+And so it&#x27;s not going to make any sense to assume that mu of x is equal to x
+
+00:04:09.563 --> 00:04:13.517
+transpose beta, because you might find some x&#x27;s for which this value
+
+00:04:13.517 --> 00:04:14.854
+ends up being negative.
+
+00:04:14.854 --> 00:04:19.662
+And so we&#x27;re going to need, what we call, the link function that relates, that
+
+00:04:19.662 --> 00:04:24.161
+transforms mu, maps onto the real line, so that you can now express it of
+
+00:04:24.161 --> 00:04:25.764
+the form x transpose beta.
+
+00:04:25.764 --> 00:04:32.871
+So we&#x27;re going to take not this, but we&#x27;re going to assume that g of mu of x is not
+
+00:04:32.871 --> 00:04:38.694
+equal to x transpose beta, and that&#x27;s the generalized linear models.
+
+00:04:39.174 --> 00:04:42.734
+So for linear models, we just said there&#x27;s no link function, which is the same as
+
+00:04:42.734 --> 00:04:45.282
+saying that the link function is identity, which certainly
+
+00:04:45.282 --> 00:04:46.644
+satisfies all these conditions.
+
+00:04:46.644 --> 00:04:47.464
+It&#x27;s invertible.
+
+00:04:47.464 --> 00:04:51.264
+It has all these nice properties, but might as well not talk about it.
+
+00:04:51.264 --> 00:04:56.843
+For Poisson data, when we assume that the conditional distribution of y given x is
+
+00:04:56.843 --> 00:05:00.924
+Poisson, the mu, as I just said, is required to be positive.
+
+00:05:00.924 --> 00:05:09.264
+So I need a g that goes from the interval 0 infinity to the entire real line.
+
+00:05:09.264 --> 00:05:14.688
+I need a function that starts from one end and just takes-- not only the positive
+
+00:05:14.688 --> 00:05:18.304
+values are split between positive and negative values.
+
+00:05:18.304 --> 00:05:20.544
+And here, for example, I could take the log link.
+
+00:05:20.544 --> 00:05:24.984
+So the log is defined on this entire interval.
+
+00:05:24.984 --> 00:05:28.957
+And as I range from 0 to plus infinity, the log is ranging from
+
+00:05:28.957 --> 00:05:31.164
+negative infinity to plus infinity.
+
+00:05:31.375 --> 00:05:33.836
+OK so let&#x27;s do the reverse engineering.
+
+00:05:33.836 --> 00:05:35.296
+I&#x27;m giving you data.
+
+00:05:35.296 --> 00:05:40.785
+From this data, hopefully, you should be able to get what the conditional-- if I
+
+00:05:40.785 --> 00:05:46.412
+give you an infinite amount of data, you would know exactly, of pairs xy, what the
+
+00:05:46.412 --> 00:05:49.226
+conditional distribution of y given x is.
+
+00:05:49.226 --> 00:05:53.414
+And in particular, you would know what the conditional expectation of y given x is,
+
+00:05:53.414 --> 00:05:57.451
+which means that you would know mu, which means that you would know theta, which
+
+00:05:57.451 --> 00:05:59.016
+means that you would know beta.
+
+00:05:59.016 --> 00:06:03.019
+Now, when I have a finite number of observations, I&#x27;m going to try to
+
+00:06:03.019 --> 00:06:04.006
+estimate mu of x.
+
+00:06:04.006 --> 00:06:06.346
+But really, I&#x27;m going to go the other way around.
+
+00:06:06.346 --> 00:06:11.288
+Because the fact that I assume, specifically, that mu of x is of the form g of mu of
+
+00:06:11.288 --> 00:06:16.231
+x is x transpose beta, then that means that I only have to estimate beta, which is a
+
+00:06:16.231 --> 00:06:19.526
+much simpler object than the entire regression function.
+
+00:06:19.526 --> 00:06:20.986
+So that&#x27;s what I&#x27;m going to go for.
+
+00:06:20.986 --> 00:06:26.230
+I&#x27;m going to try to represent the likelihood, the log likelihood, of my data as a
+
+00:06:26.230 --> 00:06:30.205
+function, not of theta, not of mu, but of beta-- and then, maximize that guy.

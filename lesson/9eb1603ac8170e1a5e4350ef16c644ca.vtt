@@ -1,0 +1,283 @@
+WEBVTT
+
+00:00:00.113 --> 00:00:07.373
+Well, the granddaddy of the standard just-so story approach to explanation of
+
+00:00:07.373 --> 00:00:14.633
+complex models today comes from this paper and a system called LIME-- Locally
+
+00:00:14.633 --> 00:00:18.593
+Interpretable Model-agnostic Explanations.
+
+00:00:18.593 --> 00:00:24.221
+And just to give you an illustration, you have some complicated model and it&#x27;s
+
+00:00:24.221 --> 00:00:30.210
+trying to explain why the doctor or the human being made a certain decision, or why
+
+00:00:30.210 --> 00:00:32.663
+the model made a certain decision.
+
+00:00:32.663 --> 00:00:36.633
+And so it says, well, here are the data we have about the patient.
+
+00:00:36.633 --> 00:00:39.833
+We know that the patient is sneezing.
+
+00:00:39.833 --> 00:00:44.833
+And we know their weight and their headache and their age and the fact that they
+
+00:00:44.833 --> 00:00:45.833
+have no fatigue.
+
+00:00:45.833 --> 00:00:52.853
+And so the explainer says, well, why did the model decide this patient has the flu?
+
+00:00:52.853 --> 00:00:56.423
+Well, positives are sneeze and headache.
+
+00:00:56.423 --> 00:01:00.193
+And a negative is no fatigue.
+
+00:01:00.193 --> 00:01:06.650
+So it goes into this complicated model and it says, well, I can&#x27;t explain all the
+
+00:01:06.650 --> 00:01:12.868
+numerology that happens in that neural network or Bayesian network or whatever
+
+00:01:12.868 --> 00:01:14.383
+network it&#x27;s using.
+
+00:01:14.383 --> 00:01:19.129
+But I can specify that it looks like these are the most
+
+00:01:19.129 --> 00:01:23.013
+important positive and negative contributors.
+
+00:01:23.083 --> 00:01:31.343
+So then they say, all right, the real model, the hairy, complicated full-bore model
+
+00:01:31.343 --> 00:01:32.456
+is f.
+
+00:01:32.456 --> 00:01:38.018
+And that maps the original data space into some probability.
+
+00:01:38.018 --> 00:01:42.618
+And for example, for classification, f is the probability that x
+
+00:01:42.618 --> 00:01:44.558
+belongs to a certain class.
+
+00:01:44.558 --> 00:01:47.138
+And then they also need a proximity measure.
+
+00:01:47.138 --> 00:01:53.355
+So they need to say, we have to have a way of comparing two cases and saying how
+
+00:01:53.355 --> 00:01:55.608
+close are they to each other?
+
+00:01:55.608 --> 00:02:00.182
+And the reason for that is because, remember, they&#x27;re going to give you an
+
+00:02:00.182 --> 00:02:05.187
+explanation of a particular case and the most relevant things that will help with
+
+00:02:05.187 --> 00:02:10.378
+that explanation are the ones that are near it in this high dimensional input space.
+
+00:02:13.778 --> 00:02:20.242
+So they then define their loss function based on the actual decision algorithm,
+
+00:02:20.242 --> 00:02:25.478
+based on the simplified one, and based on the proximity measure.
+
+00:02:25.478 --> 00:02:33.010
+And they say, well, the best explanation is that g which minimizes this loss
+
+00:02:33.010 --> 00:02:37.321
+function plus the complexity of g.
+
+00:02:37.321 --> 00:02:38.758
+Pretty straightforward.
+
+00:02:38.758 --> 00:02:42.048
+So that&#x27;s our best model.
+
+00:02:46.878 --> 00:02:54.304
+Now, the clever idea here is to say, instead of using all of the data that we
+
+00:02:54.304 --> 00:03:01.922
+started with, what we&#x27;re going to do is to sample the data so that we take more
+
+00:03:01.922 --> 00:03:06.792
+sample points near the point we&#x27;re interested in explaining.
+
+00:03:06.792 --> 00:03:10.472
+So here&#x27;s a nice, graphical explanation of what&#x27;s going on.
+
+00:03:10.472 --> 00:03:15.543
+Suppose that the actual model-- the decision boundary is between the
+
+00:03:15.543 --> 00:03:17.482
+blue and the pink regions.
+
+00:03:17.482 --> 00:03:17.982
+OK.
+
+00:03:17.982 --> 00:03:22.932
+So it&#x27;s this god awful, hairy, complicated decision model.
+
+00:03:22.932 --> 00:03:30.856
+And we&#x27;re trying to explain why this big, red plus wound up in the pink rather than
+
+00:03:30.856 --> 00:03:32.002
+in the blue.
+
+00:03:32.002 --> 00:03:38.119
+So the approach that they take is to say, well, let&#x27;s sample a bunch of points
+
+00:03:38.119 --> 00:03:40.472
+weighted by shortest distance.
+
+00:03:40.472 --> 00:03:44.532
+So we do sample a few points out here.
+
+00:03:44.532 --> 00:03:50.772
+But mostly we&#x27;re sampling points near the point that we&#x27;re interested in.
+
+00:03:50.772 --> 00:03:57.292
+We then learn a linear boundary between the positive and the negative cases.
+
+00:03:57.292 --> 00:04:03.954
+And that boundary is an approximation to the actual boundary in
+
+00:04:03.954 --> 00:04:07.762
+the more complicated decision model.
+
+00:04:07.762 --> 00:04:15.994
+So now we can give an explanation just like you saw before which says, well, this is
+
+00:04:15.994 --> 00:04:19.032
+some D prime dimensional space.
+
+00:04:19.032 --> 00:04:26.123
+And so which variables in that D prime dimensional space are the ones that influence
+
+00:04:26.123 --> 00:04:33.045
+where you are on one side or another of this newly computed decision boundary, and
+
+00:04:33.045 --> 00:04:34.312
+to what extent?
+
+00:04:34.312 --> 00:04:36.792
+And that becomes the explanation.
+
+00:04:36.792 --> 00:04:42.974
+OK, so in the case of text, you&#x27;ve seen this example already.
+
+00:04:42.974 --> 00:04:44.234
+It&#x27;s pretty simple.
+
+00:04:44.234 --> 00:04:47.754
+For their proximity function, they use cosine distance.
+
+00:04:47.754 --> 00:04:53.380
+So it&#x27;s a bag of words model and they just calculate cosine distance between
+
+00:04:53.380 --> 00:04:59.525
+different examples by how much overlap there is between the words that they use and
+
+00:04:59.525 --> 00:05:02.264
+the frequency of words that they use.
+
+00:05:02.264 --> 00:05:10.274
+And then they choose k-- the number of words to show just as a preference.
+
+00:05:10.274 --> 00:05:12.434
+So it&#x27;s sort of a hyperparameter.
+
+00:05:12.434 --> 00:05:18.876
+They say, you know, I&#x27;m interested in looking at the top five words or the top 10
+
+00:05:18.876 --> 00:05:25.557
+words that are either positively or negatively an influence on the decision, but not
+
+00:05:25.557 --> 00:05:29.042
+the top 10,000 words because I don&#x27;t know what to do with 10,000 words.
+
+00:05:29.695 --> 00:05:33.563
+Now, what&#x27;s interesting is you can also then apply the same
+
+00:05:33.563 --> 00:05:35.465
+idea to image interpretation.
+
+00:05:35.465 --> 00:05:41.215
+So here is a dog playing a guitar.
+
+00:05:41.215 --> 00:05:47.975
+And they say, how do we interpret this?
+
+00:05:47.975 --> 00:05:54.488
+And so this is one of these labeling tasks where you&#x27;d like to label this picture as
+
+00:05:54.488 --> 00:05:57.745
+a Labrador or maybe as an acoustic guitar.
+
+00:05:57.745 --> 00:06:03.235
+But some reason-- some labels also decide that it&#x27;s an electric guitar.
+
+00:06:03.235 --> 00:06:09.415
+And so they say, well, what counts in favor of or against each of these?
+
+00:06:09.415 --> 00:06:12.665
+And the approach they take is a relatively straightforward one.
+
+00:06:12.665 --> 00:06:21.938
+They say let&#x27;s define a super pixel as a region of pixels within an image that have
+
+00:06:21.938 --> 00:06:24.955
+roughly the same intensity.
+
+00:06:24.955 --> 00:06:31.781
+So if you&#x27;ve ever used Photoshop, the magic selection tool can be adjusted to say,
+
+00:06:31.781 --> 00:06:38.607
+find a region around this point where all the intensities are within some delta of
+
+00:06:38.607 --> 00:06:40.855
+the point that I&#x27;ve picked.
+
+00:06:40.855 --> 00:06:44.795
+And so it&#x27;ll outline some region of the picture.
+
+00:06:44.795 --> 00:06:49.855
+And what they do is they break up the entire image into these regions.
+
+00:06:49.855 --> 00:06:55.375
+And then they treat those as if they were the words in the words style explanation.
+
+00:06:57.915 --> 00:07:04.185
+So they say, well, this looks like an electric guitar to the algorithm.
+
+00:07:04.185 --> 00:07:07.825
+And this looks like an acoustic guitar.
+
+00:07:07.825 --> 00:07:10.095
+And this looks like a Labrador.
+
+00:07:10.095 --> 00:07:11.715
+So some of that makes sense.
+
+00:07:11.715 --> 00:07:16.605
+I mean, you know, that dog&#x27;s face does kind of look like a Lab.
+
+00:07:16.605 --> 00:07:22.975
+This does look kind of like part of the body and part of the fret work of a guitar.
+
+00:07:22.975 --> 00:07:29.055
+I have no idea what this stuff is or why this contributes to it being a dog.
+
+00:07:29.055 --> 00:07:32.958
+But such is-- such is the nature of these models.

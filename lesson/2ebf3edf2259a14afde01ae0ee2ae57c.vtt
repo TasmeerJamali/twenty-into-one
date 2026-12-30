@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.596
+We&#x27;ll take a look at how we can use these things called vectors to store information
+
+00:00:04.596 --> 00:00:07.922
+and also how to quickly build up vectors for use in R.
+
+00:00:07.922 --> 00:00:09.585
+Now, vectors are this way of
+
+00:00:09.585 --> 00:00:14.332
+storing data that has all the same type, or we might say in R, the same storage
+
+00:00:14.332 --> 00:00:17.758
+mode, for instance, all numbers or all character strings.
+
+00:00:17.758 --> 00:00:21.128
+And they&#x27;re really handy to build up all kinds of other structures.
+
+00:00:21.128 --> 00:00:26.415
+So we&#x27;ll focus on them today and see if we can actually quickly make a lot of them
+
+00:00:26.415 --> 00:00:27.951
+using functions built into R.
+
+00:00:27.951 --> 00:00:31.638
+So let&#x27;s say I want to have a vector here of words.
+
+00:00:31.638 --> 00:00:37.440
+And to make a new vector, I can actually use this function called c(), where c()
+
+00:00:37.440 --> 00:00:38.818
+stands for Combine.
+
+00:00:38.818 --> 00:00:41.248
+This is a pretty key idea with vectors.
+
+00:00:41.248 --> 00:00:46.228
+I&#x27;m combining different individual pieces of data into one vector.
+
+00:00:46.750 --> 00:00:52.572
+So here, I might have a vector of words, like &quot;It&#x27;s&quot;, &quot;a&quot;,
+
+00:00:52.572 --> 00:00:56.185
+&quot;beautiful&quot;, &quot;day&quot;, just like this.
+
+00:00:56.185 --> 00:01:01.105
+And I can store it, let&#x27;s say, inside of this object that I&#x27;ll call words.
+
+00:01:01.105 --> 00:01:02.845
+And I can run this on line 1.
+
+00:01:02.845 --> 00:01:06.605
+And we&#x27;ll see that it has been run down in my R console down below.
+
+00:01:06.605 --> 00:01:11.408
+So if I want to see what&#x27;s inside of this words vector, I can simply type &quot;words&quot;
+
+00:01:11.408 --> 00:01:12.475
+and run that line.
+
+00:01:12.475 --> 00:01:17.915
+And I&#x27;ll see that I have down below those four words-- &quot;It&#x27;s&quot; &quot;a&quot; &quot;beautiful&quot; &quot;day.&quot;
+
+00:01:17.915 --> 00:01:22.956
+And again, this works because this vector is created from individual pieces of data
+
+00:01:22.956 --> 00:01:27.025
+that are all of the same type, in this case, all character strings.
+
+00:01:27.025 --> 00:01:33.215
+So c()-- great function to get to know to build up vectors from scratch.
+
+00:01:33.552 --> 00:01:39.588
+And I&#x27;ll, just for simplicity, make this a vector of 1, 2, 3, 4, 5, 6, 7,
+
+00:01:39.588 --> 00:01:40.662
+8, 9, and 10.
+
+00:01:40.662 --> 00:01:43.642
+So this is my vector of numbers 1 through 10.
+
+00:01:43.642 --> 00:01:49.163
+If I run line 1 to assign this vector to the object numbers and type &quot;numbers&quot; down
+
+00:01:49.163 --> 00:01:52.622
+below, we&#x27;ll all see that vector down below as well.
+
+00:01:52.622 --> 00:01:56.833
+So c() again coming in handy when I want to make, in this case, a
+
+00:01:56.833 --> 00:01:58.322
+vector of some numbers.
+
+00:01:58.322 --> 00:02:03.282
+But you could imagine it&#x27;s getting pretty tiring pretty quickly if I were to enter
+
+00:02:03.282 --> 00:02:05.762
+in beyond just 10, like 100 or 200 or so.
+
+00:02:05.762 --> 00:02:09.492
+And I wanted 1, 2, 3, all the way up to some number.
+
+00:02:09.492 --> 00:02:15.923
+So thankfully, R comes with the ability to use what&#x27;s called this colon here, which
+
+00:02:15.923 --> 00:02:22.431
+will give me a vector of numbers, starting with the first one, inclusive, and ending
+
+00:02:22.431 --> 00:02:28.862
+with the last one, inclusive, and going up in ascending order one number at a time.
+
+00:02:28.862 --> 00:02:34.809
+So here, if I run line 1 and line 3, I&#x27;ll get the same result but with much fewer
+
+00:02:34.809 --> 00:02:37.892
+lines-- well, much less typing, let&#x27;s say.
+
+00:02:37.892 --> 00:02:39.032
+I could even do this.
+
+00:02:39.032 --> 00:02:41.332
+I believe I could do without the c().
+
+00:02:41.332 --> 00:02:45.272
+And I could do numbers 1 through 10, and same thing here.
+
+00:02:45.272 --> 00:02:48.842
+So 1:10 actually creates the vector for me.
+
+00:02:48.842 --> 00:02:51.958
+I don&#x27;t need c() to do that in this particular case.
+
+00:02:52.135 --> 00:02:56.605
+Let&#x27;s say I wanted to have this vector, &quot;It&#x27;s&quot;, &quot;a&quot;, &quot;beautiful&quot;, &quot;day&quot;.
+
+00:02:56.605 --> 00:03:00.529
+But I want to repeat these words, these four words, multiple times, like &quot;It&#x27;s&quot; &quot;a&quot;
+
+00:03:00.529 --> 00:03:04.215
+&quot;beautiful&quot; &quot;day&quot;, &quot;It&#x27;s&quot; &quot;a&quot; &quot;beautiful&quot; &quot;day&quot;, &quot;It&#x27;s&quot; &quot;a&quot; &quot;beautiful&quot; &quot;day.&quot;
+
+00:03:04.215 --> 00:03:08.633
+I can actually do that using a function, one called rep() where
+
+00:03:08.633 --> 00:03:10.315
+rep() stands for Repeat.
+
+00:03:10.315 --> 00:03:16.125
+And rep() can actually take as input a vector and very quickly make for me some new
+
+00:03:16.125 --> 00:03:18.365
+vector based on that old vector.
+
+00:03:18.365 --> 00:03:19.535
+Let&#x27;s try this out.
+
+00:03:19.535 --> 00:03:24.265
+The first argument to rep() is the vector to begin with, so in this case, words.
+
+00:03:24.265 --> 00:03:27.815
+Or it could even be a single value.
+
+00:03:27.815 --> 00:03:32.075
+And here, one of the arguments to rep() is one called times.
+
+00:03:32.075 --> 00:03:34.465
+So I can say, times = 2 here.
+
+00:03:34.465 --> 00:03:39.482
+And this will actually take my vector, &quot;It&#x27;s&quot;, &quot;a&quot;, &quot;beautiful&quot;, &quot;day&quot;, and give me
+
+00:03:39.482 --> 00:03:44.075
+a new vector with this, &quot;It&#x27;s&quot;, &quot;a&quot;, &quot;beautiful&quot;, &quot;day&quot;, repeated two times.
+
+00:03:44.075 --> 00:03:45.295
+I&#x27;ll try running this here.
+
+00:03:45.295 --> 00:03:48.646
+And we&#x27;ll see down below that I get &quot;It&#x27;s&quot; &quot;a&quot; &quot;beautiful&quot;
+
+00:03:48.646 --> 00:03:50.725
+&quot;day&quot;, &quot;It&#x27;s&quot; &quot;a&quot; &quot;beautiful&quot; &quot;day&quot;.
+
+00:03:50.725 --> 00:03:51.665
+Pretty good.
+
+00:03:51.665 --> 00:03:53.845
+I could even do times = 3.
+
+00:03:53.845 --> 00:03:58.525
+And now I&#x27;ll get that repeated three times down below as well.
+
+00:03:58.525 --> 00:04:02.335
+So rep() good for repeating things some number of times.

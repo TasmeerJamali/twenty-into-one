@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.591
+But perhaps one of the most useful data types inside of JavaScript
+
+00:00:04.591 --> 00:00:06.363
+is the JavaScript object.
+
+00:00:06.363 --> 00:00:09.113
+So I&#x27;ll go into the JavaScript console just to demonstrate this.
+
+00:00:09.113 --> 00:00:14.245
+What the JavaScript object is is it&#x27;s really the equivalent of, like, a Python
+
+00:00:14.245 --> 00:00:19.705
+dictionary-- some association of keys to values, where you can look up something by
+
+00:00:19.705 --> 00:00:23.653
+a key or by a property and see what its value happens to be.
+
+00:00:23.653 --> 00:00:30.313
+So if I had a variable like person, I could set person equal to a JavaScript object,
+
+00:00:30.313 --> 00:00:36.736
+whose first name is Harry and whose last name is Potter, again, using syntax very
+
+00:00:36.736 --> 00:00:42.603
+similar to what the dictionary syntax looks like inside of Python as well.
+
+00:00:42.603 --> 00:00:46.878
+And now that I have this variable person, which is first Harry, last Potter, I can
+
+00:00:46.878 --> 00:00:50.163
+access a particular property of the person in a number of ways.
+
+00:00:50.163 --> 00:00:54.229
+I can say something like person.first to say get me the first named
+
+00:00:54.229 --> 00:00:56.353
+property of this particular object.
+
+00:00:56.353 --> 00:00:58.023
+And I see that it&#x27;s equal to Harry.
+
+00:00:58.023 --> 00:01:01.263
+I could equivalently use square bracket notation the way Python does.
+
+00:01:01.263 --> 00:01:04.923
+Square bracket first, and that will also give me Harry.
+
+00:01:04.923 --> 00:01:09.010
+But this turns out to be quite powerful to be able to represent data in this
+
+00:01:09.010 --> 00:01:13.474
+structured way like this, where I have an association of keys or otherwise known as
+
+00:01:13.474 --> 00:01:15.303
+properties with particular values.
+
+00:01:15.303 --> 00:01:19.079
+And then I have the ability given a JavaScript object, to be able
+
+00:01:19.079 --> 00:01:20.763
+to access a particular value.
+
+00:01:21.000 --> 00:01:26.461
+Um, So anything, so anything here, is interpreted as a string.
+
+00:01:26.461 --> 00:01:34.561
+So say, we were to do, like this, That would be, basically, one as a string.
+
+00:01:34.561 --> 00:01:37.061
+So that, this value here will be cast as a string.
+
+00:01:37.061 --> 00:01:39.571
+And that&#x27;s what will be used as the key.
+
+00:01:39.571 --> 00:01:43.121
+So the question was, can we use numbers, or anything other than strings
+
+00:01:43.121 --> 00:01:44.071
+as keys in objects?
+
+00:01:44.071 --> 00:01:48.167
+And the answer is, kind of, because everything will just be cast to a string.
+
+00:01:48.868 --> 00:01:51.698
+So everything other than those primitive types are actually objects.
+
+00:01:51.698 --> 00:01:55.970
+So primitives are immutable, which means if you want to change them, you&#x27;re actually
+
+00:01:55.970 --> 00:01:59.937
+replacing them with a new value rather than actually changing them themselves,
+
+00:01:59.937 --> 00:02:01.158
+whereas objects are not.
+
+00:02:01.158 --> 00:02:03.078
+They&#x27;re actually mutable.
+
+00:02:03.078 --> 00:02:07.848
+So who knows what storing by reference means?
+
+00:02:07.848 --> 00:02:12.529
+So storing by reference means we actually store a reference to this object thing,
+
+00:02:12.529 --> 00:02:17.267
+and we can actually change what is held there without actually changing where that
+
+00:02:17.267 --> 00:02:18.828
+thing is located in memory.
+
+00:02:18.828 --> 00:02:22.888
+We&#x27;ll talk a little bit more about that in a second.
+
+00:02:22.888 --> 00:02:27.081
+But the opposite of that would be storing something by a value, which is what
+
+00:02:27.081 --> 00:02:28.878
+happens when you have primitives.
+
+00:02:28.878 --> 00:02:32.518
+So, like I said earlier, primitives are immutable, which means once you create a
+
+00:02:32.518 --> 00:02:34.338
+primitive, it can&#x27;t actually be changed.
+
+00:02:34.338 --> 00:02:38.742
+And when you want to change something, you actually create a new primitive and
+
+00:02:38.742 --> 00:02:43.315
+replace the old one, whereas mutable things are actually stored by reference, and
+
+00:02:43.315 --> 00:02:45.348
+you can actually change that object.
+
+00:02:45.895 --> 00:02:50.135
+So arrays are actually a special case of an object.
+
+00:02:50.135 --> 00:02:53.135
+And, actually, in JavaScript, everything is a special case of an object.
+
+00:02:53.135 --> 00:02:57.536
+X, any variable, var x equals 44-- that&#x27;s an object that just happens
+
+00:02:57.536 --> 00:02:58.875
+to have one property.
+
+00:02:58.875 --> 00:03:02.786
+Arrays are an object that happens to have a number of properties, and also some
+
+00:03:02.786 --> 00:03:04.965
+certain methods that can be applied to them.
+
+00:03:04.965 --> 00:03:09.445
+So we can call the size method, or pop, or push, or shift.
+
+00:03:09.445 --> 00:03:12.341
+And I&#x27;ll leave you to figure out, or to do some research into,
+
+00:03:12.341 --> 00:03:13.835
+what those different things are.
+
+00:03:13.835 --> 00:03:17.751
+But suffice it to say that they are functions that are basically so baked into what
+
+00:03:17.751 --> 00:03:21.620
+it means to be an array that we can just call them without having to write them in
+
+00:03:21.620 --> 00:03:22.000
+the first place.

@@ -1,0 +1,259 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.594
+Well, I have here an aerial view of San Francisco and the Bay area more generally.
+
+00:00:04.594 --> 00:00:08.749
+And an interesting thing about this area is that temperatures vary between the
+
+00:00:08.749 --> 00:00:10.614
+mountains and the city and the Bay.
+
+00:00:10.614 --> 00:00:15.486
+We could use matrices and arrays to model how those temperatures
+
+00:00:15.486 --> 00:00:17.694
+actually vary in given areas.
+
+00:00:17.694 --> 00:00:22.423
+Now, setting aside matrices and arrays for now, let&#x27;s just think through how we
+
+00:00:22.423 --> 00:00:26.074
+could kind of pictorialize temperatures across this map here.
+
+00:00:26.074 --> 00:00:30.219
+Well, one thing I suppose we could do is break it up into a grid a bit
+
+00:00:30.219 --> 00:00:31.344
+like this one here.
+
+00:00:31.344 --> 00:00:37.239
+Here we have a three-by-three grid with nine cells in total and three
+
+00:00:37.239 --> 00:00:39.204
+rows and three columns.
+
+00:00:39.204 --> 00:00:43.550
+Now, it turns out, I&#x27;ve said before, temperatures can vary between the city and the
+
+00:00:43.550 --> 00:00:47.635
+mountains and the Bay, so we could slot in temperatures to each of these cells
+
+00:00:47.635 --> 00:00:50.725
+representing the average temperature in the particular area
+
+00:00:50.725 --> 00:00:52.034
+that we&#x27;re talking about.
+
+00:00:52.034 --> 00:00:56.058
+So for instance, in the top left here, in San Francisco, we could
+
+00:00:56.058 --> 00:00:57.544
+add in this temperature.
+
+00:00:57.544 --> 00:01:02.554
+Maybe it&#x27;ll be 60 degrees Fahrenheit and keep going down this column.
+
+00:01:02.554 --> 00:01:07.201
+Maybe just south of that it&#x27;s about 55 degrees on average, Fahrenheit again, and
+
+00:01:07.201 --> 00:01:10.627
+just south of that, in the mountains now, it&#x27;s even colder,
+
+00:01:10.627 --> 00:01:12.544
+maybe 50 degrees Fahrenheit here.
+
+00:01:12.544 --> 00:01:15.824
+And we can keep filling things in now column by column.
+
+00:01:15.824 --> 00:01:19.784
+So maybe this column here has these temperatures, and this column
+
+00:01:19.784 --> 00:01:21.794
+here has these temperatures here.
+
+00:01:21.794 --> 00:01:27.527
+So each area has its own average temperature, depending, in this case, on where it&#x27;s
+
+00:01:27.527 --> 00:01:29.984
+located in the time of day, as well.
+
+00:01:29.984 --> 00:01:35.517
+So what we&#x27;ve created here is really a matrix, a two-dimensional grid of values all
+
+00:01:35.517 --> 00:01:38.384
+of the same type, all numeric in this case.
+
+00:01:38.384 --> 00:01:43.229
+It&#x27;s a 2D grid where we have, in this case, three rows and three columns, a
+
+00:01:43.229 --> 00:01:45.554
+three-by-three matrix, in this case.
+
+00:01:45.667 --> 00:01:52.306
+All right, so just as vectors are-- you can think of them as a collection of numbers
+
+00:01:52.306 --> 00:01:53.886
+that you write down.
+
+00:01:53.886 --> 00:02:00.439
+So let&#x27;s say that you are making a measurement of two different things-- let&#x27;s say
+
+00:02:00.439 --> 00:02:02.436
+temperature and humidity.
+
+00:02:02.436 --> 00:02:06.856
+So you can write down a vector that represents those two quantities.
+
+00:02:06.856 --> 00:02:10.246
+So matrices you can think of as collections of vectors.
+
+00:02:10.246 --> 00:02:14.134
+So let&#x27;s say we take those two measurements at different times,
+
+00:02:14.134 --> 00:02:15.676
+at three different times.
+
+00:02:15.676 --> 00:02:22.499
+So now we have a vector one, a vector two, and a vector three that measure those two
+
+00:02:22.499 --> 00:02:26.316
+quantities at three different times, all right?
+
+00:02:26.316 --> 00:02:33.186
+So we can now write all of those measurements down as a matrix, where we collect
+
+00:02:33.186 --> 00:02:38.596
+each one of those vectors as a column in our matrix, like that.
+
+00:02:38.596 --> 00:02:41.766
+Any questions about that?
+
+00:02:41.766 --> 00:02:47.092
+And there&#x27;s a bit of MATLAB code that calculates this matrix by writing three
+
+00:02:47.092 --> 00:02:51.726
+different column vectors and then concatenating them into a matrix.
+
+00:02:54.826 --> 00:03:00.563
+All right, and you can see that in this matrix, the columns are just the original
+
+00:03:00.563 --> 00:03:06.228
+vectors, and the rows are-- you can think of those as a time series of our first
+
+00:03:06.228 --> 00:03:08.706
+measurement, let&#x27;s say temperature.
+
+00:03:08.706 --> 00:03:11.306
+So that&#x27;s temperature as a function of time.
+
+00:03:11.306 --> 00:03:17.706
+This is temperature and humidity at one time.
+
+00:03:17.706 --> 00:03:18.576
+Does that make sense?
+
+00:03:19.042 --> 00:03:37.712
+So let me take a matrix, say, 2, 3, 5, 1, 1, 7, and 3, 4, 12.
+
+00:03:37.712 --> 00:03:43.992
+And I&#x27;ll always call matrices A.
+
+00:03:43.992 --> 00:03:49.272
+So first step is just A times x, A times a vector.
+
+00:03:49.272 --> 00:03:54.162
+So I multiply A by, let&#x27;s say, x1, x2, x3.
+
+00:03:54.162 --> 00:03:58.832
+And how do I look at that answer?
+
+00:03:58.832 --> 00:04:05.962
+So the choices-- think of the rows of the matrix or think of the columns.
+
+00:04:05.962 --> 00:04:12.879
+And if you think of the rows, which is the standard way to multiply, you would take
+
+00:04:12.879 --> 00:04:14.212
+the dot product.
+
+00:04:14.212 --> 00:04:24.802
+So the first way is dot products of row dotted with x.
+
+00:04:27.712 --> 00:04:30.722
+2x1 plus x2 plus 3x3.
+
+00:04:30.722 --> 00:04:35.852
+It gives you the answer a component at a time.
+
+00:04:35.852 --> 00:04:38.152
+That&#x27;s the low level way.
+
+00:04:38.152 --> 00:04:41.662
+The good way to see it is vector-wise.
+
+00:04:41.662 --> 00:04:53.303
+See this as x1 multiplies that first column, x2 times the second column, 1, 1, 7,
+
+00:04:53.303 --> 00:04:59.052
+and x3 times the third column, 3, 4, 12.
+
+00:05:03.512 --> 00:05:06.002
+Good.
+
+00:05:06.002 --> 00:05:12.262
+So it&#x27;s a combination of vectors, and of course, it produces a vector.
+
+00:05:12.262 --> 00:05:17.022
+And here, we have a 3 by 3 matrix on our vectors are in R3.
+
+00:05:19.172 --> 00:05:21.612
+All right, identity matrix.
+
+00:05:21.612 --> 00:05:27.013
+So when you&#x27;re multiplying numbers together, the number one has the special property
+
+00:05:27.013 --> 00:05:31.772
+that you can multiply any real number by one and get the same number back.
+
+00:05:36.382 --> 00:05:41.482
+You have the same kind of element in matrices.
+
+00:05:41.482 --> 00:05:44.982
+So is there a matrix that when multiplied by A gives you A?
+
+00:05:44.982 --> 00:05:45.982
+And the answer is yes.
+
+00:05:45.982 --> 00:05:48.092
+It&#x27;s called the identity matrix.
+
+00:05:48.092 --> 00:05:51.682
+So it&#x27;s given by the symbol I, usually.
+
+00:05:51.682 --> 00:05:53.682
+A times I equals A.
+
+00:05:53.682 --> 00:05:56.992
+What does that matrix look like?
+
+00:05:56.992 --> 00:05:59.402
+Again, the identity matrix looks like this.
+
+00:05:59.402 --> 00:06:05.422
+It&#x27;s a square matrix that has ones along the diagonal and zero everywhere else.
+
+00:06:08.032 --> 00:06:15.271
+So you can see here that if you take an arbitrary vector x, multiplied by the
+
+00:06:15.271 --> 00:06:22.793
+identity matrix, you can see that this product is x1, x2 dotted into 1, 0, which
+
+00:06:22.793 --> 00:06:27.682
+gives you x1. x1, x2 dotted into 0, 1, gives you x2.
+
+00:06:27.682 --> 00:06:32.012
+And so the answer looks like that, which is just x.
+
+00:06:32.012 --> 00:06:36.822
+So the identity matrix times an arbitrary vector x gives you x back.

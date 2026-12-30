@@ -1,0 +1,325 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.120
+So let&#x27;s now revisit, admittedly, a bit of a white lie that we&#x27;ve been telling for a
+
+00:00:05.120 --> 00:00:06.054
+few weeks now.
+
+00:00:06.054 --> 00:00:09.925
+And I kind of tripped over this in week one but then sort of waved my hand and
+
+00:00:09.925 --> 00:00:12.654
+solved it real quickly by introducing the CS50 library.
+
+00:00:12.654 --> 00:00:16.344
+But I&#x27;m going to propose that we revisit what a string actually is.
+
+00:00:16.344 --> 00:00:19.404
+Now, we use strings in week 1.
+
+00:00:19.404 --> 00:00:24.929
+We then began, in week 2, to talk about strings, thank you, as just being an array
+
+00:00:24.929 --> 00:00:27.894
+of characters, so that was the first reveal.
+
+00:00:27.894 --> 00:00:31.104
+But, even then, we kept using the word string.
+
+00:00:31.104 --> 00:00:36.384
+But it turns out that strings do not exist in C as a data type.
+
+00:00:36.384 --> 00:00:41.483
+Strings are not a CS50 thing per se, but there is literally no keyword
+
+00:00:41.483 --> 00:00:43.814
+in C called S-T-R-I-N-G, string.
+
+00:00:43.814 --> 00:00:47.781
+It&#x27;s a concept that exists in C, so nothing is that we&#x27;ve said over the past few
+
+00:00:47.781 --> 00:00:49.914
+weeks has anything to do with CS50, per se.
+
+00:00:49.914 --> 00:00:54.303
+Almost every programming language you&#x27;ll encounter in the real world supports
+
+00:00:54.303 --> 00:00:59.034
+strings in some way, but my claim today is that the keyword string is actually made
+
+00:00:59.034 --> 00:01:01.884
+up for us for convenience over the past few weeks.
+
+00:01:02.042 --> 00:01:03.658
+So what is a string?
+
+00:01:03.658 --> 00:01:08.428
+Well, we introduced a string last week as being a sequence of characters.
+
+00:01:08.428 --> 00:01:12.388
+But it turns out that we actually really know more so now what a string is.
+
+00:01:12.388 --> 00:01:17.215
+So for instance, here is an example of declaring a string called s and setting it
+
+00:01:17.215 --> 00:01:21.208
+equal to the value of &quot;Hi!&quot; let&#x27;s actually put this into some code.
+
+00:01:21.208 --> 00:01:26.281
+Let me go back over to VS Code in hi.c, and let me just tweak this code by really
+
+00:01:26.281 --> 00:01:28.348
+throwing away all of these lines.
+
+00:01:28.348 --> 00:01:34.498
+Let&#x27;s do string s equals, quote unquote, in double quotes now, &quot;Hi!&quot;
+
+00:01:34.498 --> 00:01:39.088
+And then print out %s backslash n and print out s itself.
+
+00:01:39.088 --> 00:01:44.288
+And just so I have access to it-- more on this another time, let me proactively
+
+00:01:44.288 --> 00:01:46.198
+include cs50.h at this stage.
+
+00:01:46.198 --> 00:01:49.738
+So all I&#x27;ve done is exactly this line-- string s equals &quot;Hi!&quot;
+
+00:01:49.738 --> 00:01:52.788
+And let&#x27;s just print it back out, just like hello world before it.
+
+00:01:52.788 --> 00:01:58.048
+Make Hi, ./hi, and indeed, I see H-I exclamation point.
+
+00:01:58.048 --> 00:02:00.818
+But what&#x27;s going on now inside of the computer&#x27;s memory.
+
+00:02:00.818 --> 00:02:05.288
+Well, just like the sequence of H-I exclamation point, what is a string?
+
+00:02:05.288 --> 00:02:09.658
+Well, a string is a sequence of characters-- yes, which means back to back to back
+
+00:02:09.658 --> 00:02:10.778
+contiguous in memory.
+
+00:02:10.778 --> 00:02:14.228
+So if this is the computer&#x27;s memory, and I have created a string called &quot;Hi!&quot;
+
+00:02:14.228 --> 00:02:16.514
+It is indeed going to be called s.
+
+00:02:16.514 --> 00:02:19.086
+And it&#x27;s going to have H-I exclamation point back
+
+00:02:19.086 --> 00:02:21.458
+to back to back in the computer&#x27;s memory.
+
+00:02:21.458 --> 00:02:27.505
+Well, what&#x27;s noteworthy here is that this looks awfully similar to stuff we&#x27;ve been
+
+00:02:27.505 --> 00:02:28.598
+doing thus far.
+
+00:02:28.598 --> 00:02:32.784
+Like, in fact, if a string is, yes, a sequence of characters, could we slap another
+
+00:02:32.784 --> 00:02:35.558
+name on what a string actually seems to be as of today?
+
+00:02:35.558 --> 00:02:37.108
+Array.
+
+00:02:37.108 --> 00:02:38.908
+An array of characters.
+
+00:02:38.908 --> 00:02:41.388
+It&#x27;s a sequence of values contiguous in memory.
+
+00:02:41.388 --> 00:02:44.348
+Well, that&#x27;s pretty much equivalent to what I&#x27;ve been calling a string.
+
+00:02:44.348 --> 00:02:51.213
+So I bet we could think about &quot;Hi!&quot; as really being three locations called s, where
+
+00:02:51.213 --> 00:02:55.598
+this is really s bracket 0, s bracket 1, s bracket 2.
+
+00:02:55.867 --> 00:03:00.351
+So with that said, let&#x27;s maybe begin to take off certain training wheels by
+
+00:03:00.351 --> 00:03:04.117
+revisiting what strings are, as we&#x27;ve been using them thus far.
+
+00:03:04.117 --> 00:03:09.092
+So here&#x27;s a line of code in C that we&#x27;ve been using since week one, really, where I
+
+00:03:09.092 --> 00:03:13.587
+declare a string variable called s, and set it equal to, quote unquote, hi.
+
+00:03:13.587 --> 00:03:18.327
+Now, technically &quot;hi&quot; is three letters, or two letters in a punctuation symbol.
+
+00:03:18.327 --> 00:03:23.217
+But how many bytes is that string taking up?
+
+00:03:23.217 --> 00:03:27.147
+Is it one, two, three, or was it-- I&#x27;m seeing it here.
+
+00:03:27.147 --> 00:03:27.597
+It&#x27;s four.
+
+00:03:27.597 --> 00:03:28.097
+Why?
+
+00:03:30.527 --> 00:03:34.741
+Yeah, there&#x27;s always a null character that, even though you don&#x27;t see it on the
+
+00:03:34.741 --> 00:03:38.527
+screen, that is what terminates every string, we claimed, a while back.
+
+00:03:38.527 --> 00:03:41.933
+So if I were to draw this maybe &quot;hi&quot; ends up in the computer&#x27;s memory down here,
+
+00:03:41.933 --> 00:03:42.997
+bottom right hand corner.
+
+00:03:42.997 --> 00:03:46.948
+But it is indeed four bytes, not just three because, secretly, there&#x27;s always been
+
+00:03:46.948 --> 00:03:50.176
+that null character, even though we as programmers don&#x27;t often have
+
+00:03:50.176 --> 00:03:51.717
+to type it explicitly ourselves.
+
+00:03:51.717 --> 00:03:53.587
+That&#x27;s what the double quotes do for us.
+
+00:03:53.587 --> 00:03:55.857
+It terminates the string with that null character.
+
+00:03:55.857 --> 00:04:00.343
+Now, recall from week two when we talked about arrays, we started playing around
+
+00:04:00.343 --> 00:04:03.427
+with strings as really just being arrays of characters.
+
+00:04:03.427 --> 00:04:07.807
+So we call them a string, but we could treat them as arrays of char, so to speak.
+
+00:04:07.807 --> 00:04:11.614
+So if the string was called s, s bracket zero would give us the first char, s
+
+00:04:11.614 --> 00:04:13.987
+bracket one the second, s bracket two the third.
+
+00:04:13.987 --> 00:04:18.370
+And if you&#x27;re really curious, s bracket three would give you the last hidden null
+
+00:04:18.370 --> 00:04:22.806
+character, which we saw on the screen as just a zero when we printed it out, while
+
+00:04:22.806 --> 00:04:24.537
+tinkering with some actual code.
+
+00:04:24.537 --> 00:04:29.157
+But technically, today, logically, it would seem that it&#x27;s also true that H-I
+
+00:04:29.157 --> 00:04:33.657
+exclamation point and the null character must clearly live at some address.
+
+00:04:33.657 --> 00:04:37.027
+They must clearly live in their own mailbox, so to speak.
+
+00:04:37.027 --> 00:04:41.697
+So maybe, for the sake of discussion, this H today is at OX123.
+
+00:04:41.697 --> 00:04:46.927
+But recall that arrays are characterized by contiguousness from left to right.
+
+00:04:46.927 --> 00:04:54.441
+So if H is at OX123, it must be the case that I is at OX124, I is at 125, and the
+
+00:04:54.441 --> 00:05:00.007
+null character is at OX126 because those are one byte apart.
+
+00:05:00.125 --> 00:05:02.461
+But this is such like commodity functionality.
+
+00:05:02.461 --> 00:05:07.198
+Like my God, like surely someone before us has written a function to get the length
+
+00:05:07.198 --> 00:05:10.051
+of a string before, and indeed, other people have.
+
+00:05:10.051 --> 00:05:14.603
+So it turns out that in C, just as you have the stdio library, you also have a
+
+00:05:14.603 --> 00:05:18.571
+string library whose header file is called, appropriately, string.h.
+
+00:05:18.571 --> 00:05:22.961
+In fact CS50 has documentation, therefore, in its own manual pages, so to speak,
+
+00:05:22.961 --> 00:05:24.991
+along with some sample usage thereof.
+
+00:05:24.991 --> 00:05:29.778
+But it turns out, in the string library, there is a very popular function analogous
+
+00:05:29.778 --> 00:05:34.622
+to the Python one that you asked about earlier called strlen where strlen, one word,
+
+00:05:34.622 --> 00:05:37.851
+no underscores, just figures out the length of a string.
+
+00:05:37.851 --> 00:05:42.450
+And honestly, I&#x27;ve never looked at its source code, but it probably uses a while
+
+00:05:42.450 --> 00:05:46.761
+loop, maybe it uses a for loop, but it certainly uses the same idea of just
+
+00:05:46.761 --> 00:05:51.475
+iterating-- that is, walking from left to right over a variable in order to figure
+
+00:05:51.475 --> 00:05:53.831
+out what the length of a given string is.
+
+00:05:53.831 --> 00:05:55.011
+So how do we use this?
+
+00:05:55.011 --> 00:06:00.608
+Well if I go back to VS Code here, I can throw away the entirety of my string length
+
+00:06:00.608 --> 00:06:05.805
+function, I can throw away the prototype, therefore, and I can include a third
+
+00:06:05.805 --> 00:06:11.202
+header file, string.h, inside of which I claim now is this function called strlen
+
+00:06:11.202 --> 00:06:16.465
+that I can just now use out of the box for free because someone else wrote this
+
+00:06:16.465 --> 00:06:17.531
+function for me.
+
+00:06:17.531 --> 00:06:20.841
+And string.h will teach the compiler that it exists.
+
+00:06:20.841 --> 00:06:27.746
+So if I now do make length and ./length, now I have a similarly working program that
+
+00:06:27.746 --> 00:06:31.691
+doesn&#x27;t bother having me write unnecessary code.
+
+00:06:31.691 --> 00:06:33.851
+So this is another example of a library.
+
+00:06:33.851 --> 00:06:39.668
+The string library is just going to make our lives easier by not having to-- for us
+
+00:06:39.668 --> 00:06:42.051
+not having to reinvent some wheel.

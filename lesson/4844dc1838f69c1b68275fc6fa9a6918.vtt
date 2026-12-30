@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.062 --> 00:00:05.014
+So scope is a characteristic of a variable that defines from which functions that
+
+00:00:05.014 --> 00:00:06.542
+variable can be accessed.
+
+00:00:06.542 --> 00:00:12.272
+There are two primary scopes in C, local variables and global variables.
+
+00:00:12.272 --> 00:00:15.450
+Now, local variables can only be accessed within the functions
+
+00:00:15.450 --> 00:00:16.732
+in which they&#x27;re created.
+
+00:00:16.732 --> 00:00:20.415
+They can&#x27;t be accessed by every other function that exists in your program, only the
+
+00:00:20.415 --> 00:00:21.862
+function in which it was created.
+
+00:00:21.862 --> 00:00:25.402
+Global variables, on the other hand, can be accessed by any function in the program.
+
+00:00:25.402 --> 00:00:27.981
+And the reason for that is because they&#x27;re not created inside
+
+00:00:27.981 --> 00:00:29.122
+of any particular function.
+
+00:00:29.122 --> 00:00:33.702
+We declare them outside of all of the functions, which means that every function
+
+00:00:33.702 --> 00:00:35.667
+knows where it is and can access and manipulate it.
+
+00:00:35.667 --> 00:00:38.655
+So far in the course you&#x27;ve pretty much been working
+
+00:00:38.655 --> 00:00:40.729
+exclusively with local variables.
+
+00:00:40.729 --> 00:00:45.514
+Here&#x27;s an example of a very, very simple main function and a very simple additional
+
+00:00:45.514 --> 00:00:47.129
+function that we&#x27;ve written.
+
+00:00:47.129 --> 00:00:52.692
+In this case, x, which I&#x27;ve colored green just to highlight the locality or the
+
+00:00:52.692 --> 00:00:57.904
+scope of that variable, is local to the function triple. main cannot refer
+
+00:00:57.904 --> 00:00:58.749
+to x at all.
+
+00:00:58.749 --> 00:01:00.709
+It doesn&#x27;t know what it is.
+
+00:01:00.709 --> 00:01:04.777
+No other function, in fact, if we had additional functions in here,
+
+00:01:04.777 --> 00:01:05.809
+could refer to x.
+
+00:01:05.809 --> 00:01:09.969
+Similarly, results which I&#x27;ve colored blue, is local only to main.
+
+00:01:09.969 --> 00:01:15.537
+Only main knows what the variable result is. triple cannot use it.
+
+00:01:15.542 --> 00:01:19.707
+If you declare that variable outside of any function, all of the functions in the
+
+00:01:19.707 --> 00:01:21.012
+program can refer to it.
+
+00:01:21.012 --> 00:01:26.732
+So in this case I&#x27;ve highlighted in green a global variable declaration.
+
+00:01:26.732 --> 00:01:30.698
+In this case, the variable being declared is called global, just to be extremely
+
+00:01:30.698 --> 00:01:31.442
+clear about it.
+
+00:01:31.442 --> 00:01:32.442
+It is of type float.
+
+00:01:32.442 --> 00:01:35.662
+And I assign it the value 0.5050.
+
+00:01:35.662 --> 00:01:40.802
+You&#x27;ll notice that in main and in triple, I am able to refer to global.
+
+00:01:40.802 --> 00:01:47.254
+And in fact, if I go through the program as indicated, main first calls triple,
+
+00:01:47.254 --> 00:01:53.543
+triple multiplies global by 3, which sets its value to 1.5-something, 1.51 or
+
+00:01:53.543 --> 00:01:59.342
+something like that, and then main also prints out the value of global.
+
+00:01:59.342 --> 00:02:07.142
+So main will not print out 0.5050, it will print out global times 3, 1.51.
+
+00:02:07.142 --> 00:02:10.062
+So you&#x27;ve got to be careful when you&#x27;re working with global variables.
+
+00:02:10.062 --> 00:02:15.417
+While they&#x27;re very flexible in being able to pass information around so that every
+
+00:02:15.417 --> 00:02:20.706
+function can use it, it also can have some dangerous consequences if one function
+
+00:02:20.706 --> 00:02:23.862
+changes the value of a variable before you expect it to be changed.
+
+00:02:23.875 --> 00:02:28.601
+For example, in this code foo is not changed at all.
+
+00:02:28.601 --> 00:02:34.484
+Int foo equals 4, call triple of foo, inside of triple, we would expect that foo
+
+00:02:34.484 --> 00:02:39.631
+would be multiplied by 3 and returned, but there&#x27;s actually no effect.
+
+00:02:39.631 --> 00:02:41.641
+Here though, a very subtle difference.
+
+00:02:41.641 --> 00:02:44.701
+This does have the effect we want.
+
+00:02:44.701 --> 00:02:45.911
+Do you see why?
+
+00:02:45.911 --> 00:02:49.681
+We&#x27;re overriding foo in main this time.
+
+00:02:49.681 --> 00:02:56.842
+So int foo equals 4, foo equals triple foo, when we make that call, triple gets its
+
+00:02:56.842 --> 00:02:59.861
+own copy of foo, its own copy of 4.
+
+00:02:59.861 --> 00:03:05.521
+It says return 4 times 3, or whatever variable gets passed in times 3.
+
+00:03:05.521 --> 00:03:10.291
+And then we assign the return value of triple to foo again.
+
+00:03:10.291 --> 00:03:11.831
+So this actually would overwrite foo.
+
+00:03:11.831 --> 00:03:14.001
+This is the only way to do this with local variable.
+
+00:03:14.001 --> 00:03:20.342
+So now if we add another line of code here at the end of main to print out the value
+
+00:03:20.342 --> 00:03:21.865
+of foo, it would in fact print out 12.

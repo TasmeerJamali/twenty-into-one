@@ -1,0 +1,448 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.647
+Well, we&#x27;ve seen a couple of times now, that when we want to take some data and take
+
+00:00:03.647 --> 00:00:07.578
+some input, put it in a way that the computer is going to be able to make sense of,
+
+00:00:07.578 --> 00:00:10.988
+it can be helpful to take that data and turn it into numbers ultimately.
+
+00:00:10.988 --> 00:00:15.797
+And so what we might want to try to do, is come up with some word representation,
+
+00:00:15.797 --> 00:00:19.538
+some way to take a word and translate its meaning into numbers.
+
+00:00:19.538 --> 00:00:23.702
+Because, for example, if we wanted to use a neural network to be able to process
+
+00:00:23.702 --> 00:00:28.075
+language, give our language to a neural network and have it make some predictions or
+
+00:00:28.075 --> 00:00:32.396
+perform some analysis there, a neural network takes as input and produces as output
+
+00:00:32.396 --> 00:00:34.478
+a vector of values, a vector of numbers.
+
+00:00:34.478 --> 00:00:39.751
+And so what we might want to do, is take our data and somehow take words and convert
+
+00:00:39.751 --> 00:00:42.638
+them into some kind of numeric representation.
+
+00:00:42.638 --> 00:00:43.958
+So, how might we do that?
+
+00:00:43.958 --> 00:00:47.558
+How might we take words and turn them into numbers?
+
+00:00:47.558 --> 00:00:49.308
+Let&#x27;s take a look at an example.
+
+00:00:49.308 --> 00:00:51.548
+Here&#x27;s a sentence, &quot;He wrote a book.&quot;
+
+00:00:51.548 --> 00:00:55.147
+And let&#x27;s say I wanted to take each of those words and turn it into
+
+00:00:55.147 --> 00:00:56.168
+a vector of values.
+
+00:00:56.168 --> 00:00:57.608
+Here&#x27;s one way I might do that.
+
+00:00:57.608 --> 00:01:02.225
+We&#x27;ll say he is going to be a vector that has a 1 in the first position, and the
+
+00:01:02.225 --> 00:01:03.668
+rest of the values are 0.
+
+00:01:03.668 --> 00:01:07.718
+Wrote will have a 1 in the second position, and the rest of the values are 0.
+
+00:01:07.718 --> 00:01:10.958
+A has a 1 in the third position with the rest of the value 0.
+
+00:01:10.958 --> 00:01:14.768
+And book has a 1 in the fourth position, with the rest of the value 0.
+
+00:01:14.768 --> 00:01:19.238
+So each of these words now has a distinct vector representation.
+
+00:01:19.238 --> 00:01:24.402
+And this is what we often call a one-hot representation, a representation of the
+
+00:01:24.402 --> 00:01:28.791
+meaning of a word as a vector with a single 1 and all of the rest of
+
+00:01:28.791 --> 00:01:29.888
+the values are 0.
+
+00:01:29.888 --> 00:01:34.561
+And so when doing this, we now have a numeric representation for every word, and we
+
+00:01:34.561 --> 00:01:39.065
+could pass in those vector representations into a neural network or other models
+
+00:01:39.065 --> 00:01:41.708
+that require some kind of numeric data as input.
+
+00:01:41.760 --> 00:01:46.784
+Another problem-- a subtler problem-- is that ideally, I&#x27;d like for these vectors to
+
+00:01:46.784 --> 00:01:51.628
+somehow represent meaning in a way that I can extract useful information out of--
+
+00:01:51.628 --> 00:01:56.651
+that if I have the sentence he wrote a book and he authored a novel, well, wrote and
+
+00:01:56.651 --> 00:01:59.940
+authored are going to be two totally different vectors.
+
+00:01:59.940 --> 00:02:04.457
+And book and novel are going to be two totally different vectors inside of my vector
+
+00:02:04.457 --> 00:02:06.930
+space that have nothing to do with each other.
+
+00:02:06.930 --> 00:02:10.320
+The one is just located in a different position.
+
+00:02:10.320 --> 00:02:14.730
+And really, what I would like to have happen is for wrote and authored to have
+
+00:02:14.730 --> 00:02:19.140
+vectors that are similar to one another, and for book and novel to have vector
+
+00:02:19.140 --> 00:02:22.815
+representations that are similar to one another, because they are
+
+00:02:22.815 --> 00:02:24.680
+words that have similar meanings.
+
+00:02:24.680 --> 00:02:29.281
+Because their meanings are similar, ideally, I&#x27;d like for-- when I put them in
+
+00:02:29.281 --> 00:02:34.118
+vector form and use a vector to represent meanings, I would like for those vectors
+
+00:02:34.118 --> 00:02:36.300
+to be similar to one another as well.
+
+00:02:36.300 --> 00:02:40.383
+So rather than this one-hot representation, where we represent a word&#x27;s meaning by
+
+00:02:40.383 --> 00:02:44.416
+just giving it a vector that is one in a particular location, what we&#x27;re going to
+
+00:02:44.416 --> 00:02:48.399
+do-- which is a bit of a strange thing the first time you see it-- is what we&#x27;re
+
+00:02:48.399 --> 00:02:50.540
+going to call a distributed representation.
+
+00:02:50.540 --> 00:02:54.713
+We are going to represent the meaning of a word as just a whole bunch of different
+
+00:02:54.713 --> 00:02:58.530
+values-- not just a single 1 and the rest 0&#x27;s, but a whole bunch of values.
+
+00:02:58.530 --> 00:03:03.140
+So for example, in he wrote a book, he might just be a big vector.
+
+00:03:03.140 --> 00:03:08.054
+Maybe it&#x27;s 50 dimensions, maybe it&#x27;s 100, dimensions but certainly less than like
+
+00:03:08.054 --> 00:03:13.090
+tens of thousands, where each value is just some number-- and same thing for wrote,
+
+00:03:13.090 --> 00:03:14.060
+and a, and book.
+
+00:03:14.060 --> 00:03:18.217
+And the idea now is that, using these vector representations, I&#x27;d hope that wrote
+
+00:03:18.217 --> 00:03:22.220
+and authored have vector representations that are pretty close to one another.
+
+00:03:22.220 --> 00:03:27.216
+Their distance is not too far apart-- and same with the vector representations for
+
+00:03:27.216 --> 00:03:28.130
+book and novel.
+
+00:03:28.130 --> 00:03:32.790
+So this is going to be the goal of a lot of what statistical machine learning
+
+00:03:32.790 --> 00:03:37.147
+approaches to natural language processing is about is using these vector
+
+00:03:37.147 --> 00:03:38.625
+representations of words.
+
+00:03:38.625 --> 00:03:40.600
+But how are we going to come up with those values?
+
+00:03:40.600 --> 00:03:42.070
+Where do those values come from?
+
+00:03:42.070 --> 00:03:47.170
+How can we define the meaning of a word in this distributed sequence of numbers?
+
+00:03:47.170 --> 00:03:51.796
+Well, to do that, we&#x27;re going to draw inspiration from a quote from British linguist
+
+00:03:51.796 --> 00:03:55.540
+JR Firth, who said, &quot;You shall know a word by the company it keeps.&quot;
+
+00:03:55.540 --> 00:04:00.057
+In other words, we&#x27;re going to define the meaning of a word based on the words that
+
+00:04:00.057 --> 00:04:02.560
+appear around it, the context words around it.
+
+00:04:02.560 --> 00:04:04.420
+Take for example, this context.
+
+00:04:04.420 --> 00:04:06.520
+For blank he ate.
+
+00:04:06.520 --> 00:04:10.090
+You might wonder, what words could reasonably fill in that blank.
+
+00:04:10.090 --> 00:04:13.480
+Well, it might be words like breakfast, or lunch, or dinner.
+
+00:04:13.480 --> 00:04:15.880
+All of those could reasonably fill in that blank.
+
+00:04:15.880 --> 00:04:20.406
+And so what we&#x27;re going to say, is because does the words breakfast and lunch and
+
+00:04:20.406 --> 00:04:24.540
+dinner appear in a similar context, that they must have a similar meaning.
+
+00:04:24.540 --> 00:04:27.840
+And that&#x27;s something our computer could understand and try to learn.
+
+00:04:27.840 --> 00:04:32.319
+A computer could look at a big corpus of text, look at what words tend to appear in
+
+00:04:32.319 --> 00:04:35.989
+similar contexts to each other, and use that to identify which words
+
+00:04:35.989 --> 00:04:37.230
+have a similar meaning.
+
+00:04:37.230 --> 00:04:41.375
+And should therefore, appear close to each other inside a vector space.
+
+00:04:41.375 --> 00:04:45.399
+And so one common model for doing this is known as the word2vec model.
+
+00:04:45.399 --> 00:04:50.164
+It&#x27;s a model for generating word vectors, a vector representation for every word by
+
+00:04:50.164 --> 00:04:54.009
+looking at data and looking at the context in which a word appears.
+
+00:04:54.009 --> 00:04:55.449
+The idea is going to be this.
+
+00:04:55.449 --> 00:05:00.069
+If you start out with all of the words just in some random position in space and
+
+00:05:00.069 --> 00:05:04.805
+train it on some training data, what the word2vec model will do, is start to learn
+
+00:05:04.805 --> 00:05:06.999
+what words appear in similar contexts.
+
+00:05:06.999 --> 00:05:11.782
+And it will move these vectors around in such a way that hopefully, words with
+
+00:05:11.782 --> 00:05:16.871
+similar meanings, breakfast, lunch, and dinner, book, memoir, novel, will hopefully
+
+00:05:16.871 --> 00:05:19.875
+appear to be near to each other as vectors, as well.
+
+00:05:19.875 --> 00:05:24.455
+So, let&#x27;s now take a look at what word2vec might look like in practice when
+
+00:05:24.455 --> 00:05:25.718
+implemented in code.
+
+00:05:25.718 --> 00:05:31.051
+What I have here inside of words.txt is a pre-trained model where each of these
+
+00:05:31.051 --> 00:05:34.898
+words has some vector representation trained by word2vec.
+
+00:05:34.898 --> 00:05:40.157
+Each of these words has some sequence of values representing its meaning, hopefully
+
+00:05:40.157 --> 00:05:44.528
+in such a way, that similar words are represented by similar vectors.
+
+00:05:44.528 --> 00:05:48.802
+I also have this file, vectors.py, which is going to open up the words and form them
+
+00:05:48.802 --> 00:05:49.718
+into a dictionary.
+
+00:05:49.718 --> 00:05:54.010
+And we also define some useful functions, like distance, to get the distance between
+
+00:05:54.010 --> 00:05:54.878
+two word vectors.
+
+00:05:54.878 --> 00:05:59.112
+And closest words define which words are nearby in terms of having
+
+00:05:59.112 --> 00:06:00.908
+close vectors to each other.
+
+00:06:00.908 --> 00:06:03.068
+And so let&#x27;s give this a try.
+
+00:06:03.068 --> 00:06:06.428
+We&#x27;ll go ahead and open a python interpreter.
+
+00:06:06.428 --> 00:06:10.928
+And I&#x27;m going to import these vectors.
+
+00:06:10.928 --> 00:06:16.388
+And we might say, all right, what is the vector representation of the word book.
+
+00:06:16.388 --> 00:06:20.477
+And we get this big long vector that represents the word book as
+
+00:06:20.477 --> 00:06:21.818
+a sequence of values.
+
+00:06:21.818 --> 00:06:25.088
+And this sequence of values by itself is not all that meaningful.
+
+00:06:25.088 --> 00:06:29.331
+But it is meaningful in the context of comparing it to other
+
+00:06:29.331 --> 00:06:31.028
+vectors for other words.
+
+00:06:31.028 --> 00:06:35.150
+So we could use this distance function, which is going to get us the distance
+
+00:06:35.150 --> 00:06:36.488
+between two word vectors.
+
+00:06:36.488 --> 00:06:41.392
+And we might say, what is the distance between the vector representation for the
+
+00:06:41.392 --> 00:06:45.008
+word book and the vector representation for the word novel.
+
+00:06:45.008 --> 00:06:47.258
+And we see that it&#x27;s 0.34.
+
+00:06:47.258 --> 00:06:50.637
+You can kind of interpret 0 as being really close together, and 1
+
+00:06:50.637 --> 00:06:51.728
+being very far apart.
+
+00:06:51.728 --> 00:06:56.558
+And so now, what is the distance between book and let&#x27;s say, breakfast?
+
+00:06:56.558 --> 00:07:00.637
+Well, book and breakfast are more different from each other than book and novel are,
+
+00:07:00.637 --> 00:07:03.308
+so I would hopefully, expect the distance to be larger.
+
+00:07:03.308 --> 00:07:04.478
+And in fact, it is.
+
+00:07:04.478 --> 00:07:06.458
+0.64 approximately.
+
+00:07:06.458 --> 00:07:09.068
+These two words are further away from each other.
+
+00:07:09.068 --> 00:07:14.378
+And what about now, the distance between let&#x27;s say, lunch and breakfast?
+
+00:07:14.378 --> 00:07:15.998
+Well, that&#x27;s about 0.2.
+
+00:07:15.998 --> 00:07:17.378
+Those are even closer together.
+
+00:07:17.378 --> 00:07:20.485
+They have a meaning that is closer to each other.
+
+00:07:20.500 --> 00:07:24.935
+One other interesting side effect of word2vec is that it&#x27;s also able to capture
+
+00:07:24.935 --> 00:07:28.305
+something about the relationships between words, as well.
+
+00:07:28.305 --> 00:07:29.835
+Let&#x27;s take a look at an example.
+
+00:07:29.835 --> 00:07:33.195
+Here, for instance, are two words, man and king.
+
+00:07:33.195 --> 00:07:36.805
+And these are each represented by word2vec as vectors.
+
+00:07:36.805 --> 00:07:41.874
+So what might happen if I subtracted one from the other, calculated
+
+00:07:41.874 --> 00:07:43.765
+the value king minus man?
+
+00:07:43.765 --> 00:07:48.632
+Well, that will be the vector that will take us from man to king, somehow represent
+
+00:07:48.632 --> 00:07:53.499
+this relationship between the vector representation of the word man, and the vector
+
+00:07:53.499 --> 00:07:55.375
+representation of the word king.
+
+00:07:55.375 --> 00:07:58.885
+And that&#x27;s what this value, king minus man, represents.
+
+00:07:58.885 --> 00:08:04.847
+So what would happen if I took the vector representation of the word woman and added
+
+00:08:04.847 --> 00:08:07.615
+that same value, king minus man, to it?
+
+00:08:07.615 --> 00:08:11.365
+What would we get as the closest word to that, for example?
+
+00:08:11.365 --> 00:08:12.295
+Well, we could try it.
+
+00:08:12.295 --> 00:08:16.345
+Let&#x27;s go ahead and go back to our python interpreter and give this a try.
+
+00:08:16.345 --> 00:08:22.026
+I could say, what is the closest word to the vector representation of the word king
+
+00:08:22.026 --> 00:08:27.775
+minus the representation of the word man, plus the representation of the word woman?
+
+00:08:27.775 --> 00:08:30.805
+And we see that the closest word is the word queen.
+
+00:08:30.805 --> 00:08:36.037
+We&#x27;ve somehow been able to capture the relationship between king and man, and then
+
+00:08:36.037 --> 00:08:40.150
+we apply it to the word woman, we get as the result, the word queen.

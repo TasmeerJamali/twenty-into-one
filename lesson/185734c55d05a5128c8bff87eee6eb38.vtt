@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.679
+So speaking of dropping indexes, one other way we can more efficiently use space is
+
+00:00:04.679 --> 00:00:06.779
+to do a bit of vacuuming so to speak.
+
+00:00:06.779 --> 00:00:10.349
+So let&#x27;s introduce this idea of vacuuming up our database.
+
+00:00:10.349 --> 00:00:12.509
+Let me show you a slide here.
+
+00:00:12.509 --> 00:00:19.889
+And this one involves this idea of trying to clean up unused space in our database.
+
+00:00:19.889 --> 00:00:26.627
+Often when we delete something, either a rows or an index, we don&#x27;t actually delete
+
+00:00:26.627 --> 00:00:31.499
+those bits that were being used by those rows or that index.
+
+00:00:31.499 --> 00:00:35.999
+We just mark them as being available for whatever we next insert.
+
+00:00:35.999 --> 00:00:38.709
+They can be overwritten, so to speak.
+
+00:00:38.709 --> 00:00:44.668
+But if I want to actually reduce the size of my database after I delete something, I
+
+00:00:44.668 --> 00:00:49.919
+should use something like vacuum in SQLite or optimize in some other DBMS.
+
+00:00:49.919 --> 00:00:53.259
+Vacuuming is a bit like taking those unused bits and just sucking them up.
+
+00:00:53.259 --> 00:00:57.809
+Taking them back in so we can give them back to the operating system.
+
+00:00:58.118 --> 00:01:00.998
+Well what can we do to clean this up?
+
+00:01:00.998 --> 00:01:03.008
+We could run vacuum.
+
+00:01:03.008 --> 00:01:08.127
+If you remember here when we delete an index-- we drop the index, we don&#x27;t actually
+
+00:01:08.127 --> 00:01:09.668
+shrink our database file.
+
+00:01:09.668 --> 00:01:14.948
+We just mark those bits that were part of the index as being available for re-use.
+
+00:01:14.948 --> 00:01:19.820
+So let&#x27;s now vacuum and compress our file to give back those bytes and those bits to
+
+00:01:19.820 --> 00:01:21.038
+the operating system.
+
+00:01:21.038 --> 00:01:26.769
+I&#x27;ll come back to my terminal here and type VACUUM; hit Enter, and I&#x27;ll wait for it
+
+00:01:26.769 --> 00:01:32.569
+to find those bits and bytes, wait for it to give them back, to de-allocate them, to
+
+00:01:32.569 --> 00:01:34.778
+go back to the operating system.

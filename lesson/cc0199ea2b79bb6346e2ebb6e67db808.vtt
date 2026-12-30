@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.535
+Where their cost is going to grow and by cost I mean time like here maybe it&#x27;s
+
+00:00:01.535 --> 00:00:04.831
+money, maybe it&#x27;s the amount of storage space that you need.
+
+00:00:04.841 --> 00:00:08.204
+Any limited resource is something that we can ultimately measure, and we&#x27;re not
+
+00:00:08.204 --> 00:00:09.481
+going to do it very precisely.
+
+00:00:09.521 --> 00:00:14.197
+Indeed, we&#x27;re going to use some broad strokes and some standard mechanisms for
+
+00:00:14.197 --> 00:00:19.232
+describing ultimately the running time, the amount of time it takes for an algorithm
+
+00:00:19.232 --> 00:00:21.151
+or in turn code to actually run.
+
+00:00:21.273 --> 00:00:28.188
+The nice thing about depth-first search is that it&#x27;s fairly memory efficient because
+
+00:00:28.188 --> 00:00:33.621
+with breadth-first search, you&#x27;re storing all the possible paths--
+
+00:00:33.621 --> 00:00:36.173
+all the possible partial paths.
+
+00:00:36.173 --> 00:00:42.433
+With depth-first search, you only have one path and memory at a given point, right?
+
+00:00:42.433 --> 00:00:48.429
+You have the path that you&#x27;ve already found from one of your children to the end
+
+00:00:48.429 --> 00:00:49.403
+node, plus 1.
+
+00:00:49.403 --> 00:00:53.086
+But with the breadth-first search, you&#x27;re going to have a list of all the partial
+
+00:00:53.086 --> 00:00:54.813
+paths that you have to search through.
+
+00:00:55.000 --> 00:00:58.942
+One thing you can do from this bottom-up perspective is you can save space.
+
+00:01:02.472 --> 00:01:04.732
+Storage space in the algorithm.
+
+00:01:04.732 --> 00:01:12.072
+We don&#x27;t usually worry about space in this class, but it matters in reality.
+
+00:01:12.072 --> 00:01:17.205
+So here we&#x27;re building a table size, n, but in fact we really only need to remember
+
+00:01:17.205 --> 00:01:18.442
+the last two values.
+
+00:01:18.442 --> 00:01:23.507
+So you could just store the last two values, and each time you make a new one delete
+
+00:01:23.507 --> 00:01:27.125
+the oldest. so by thinking a little bit here you realize you
+
+00:01:27.125 --> 00:01:28.632
+only need constant space.
+
+00:01:28.632 --> 00:01:31.952
+Still linear time, but constant space.
+
+00:01:31.952 --> 00:01:33.602
+And that&#x27;s often the case.
+
+00:01:33.602 --> 00:01:37.379
+From the bottom-up perspective you see what you really need to store, what you need
+
+00:01:37.379 --> 00:01:38.152
+to keep track of.

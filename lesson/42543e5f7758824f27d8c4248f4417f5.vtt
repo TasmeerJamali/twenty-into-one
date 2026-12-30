@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.902
+Exceptions in Python as well as in other programming languages refer
+
+00:00:03.902 --> 00:00:05.337
+to problems in your code.
+
+00:00:05.337 --> 00:00:09.373
+Indeed, when something is exceptional in your program, it actually doesn&#x27;t mean it&#x27;s
+
+00:00:09.373 --> 00:00:09.997
+a good thing.
+
+00:00:09.997 --> 00:00:13.567
+It means something has gone wrong that, ideally, you will somehow solve.
+
+00:00:13.567 --> 00:00:15.607
+So what are some of the things that can go wrong?
+
+00:00:15.607 --> 00:00:18.567
+So I&#x27;m going to go ahead and open up VS Code on my computer here.
+
+00:00:18.567 --> 00:00:22.687
+And in the terminal window, I&#x27;m going to go ahead and run code of hello.py.
+
+00:00:22.687 --> 00:00:26.673
+That&#x27;s going to, of course, open up a brand new tab for me, hello.py, in which I can
+
+00:00:26.673 --> 00:00:27.337
+write my code.
+
+00:00:27.746 --> 00:00:30.296
+So how can we handle this?
+
+00:00:30.296 --> 00:00:34.556
+How can we actually detect that something has gone wrong?
+
+00:00:34.556 --> 00:00:38.757
+Well, it turns out-- this is sort of encouraging-- you can try to do something
+
+00:00:38.757 --> 00:00:41.666
+instead in Python as opposed to just blindly doing it.
+
+00:00:41.666 --> 00:00:48.526
+So if I go back into VS Code here and I try to do that, let&#x27;s do the following.
+
+00:00:48.526 --> 00:00:52.092
+Ideally, I want the end result to look like this-- print integer
+
+00:00:52.092 --> 00:00:53.206
+if this thing works.
+
+00:00:53.206 --> 00:00:55.166
+And so, to be clear, let me run this once more.
+
+00:00:55.166 --> 00:01:02.066
+Python of integer.py, 1 is an integer, 2 is an integer, cat-- not an integer.
+
+00:01:02.066 --> 00:01:05.816
+But I&#x27;d like to see not integer, and not some crazy message on the screen.
+
+00:01:05.816 --> 00:01:07.136
+So how can I fix this?
+
+00:01:07.136 --> 00:01:08.426
+Well, let&#x27;s do this instead.
+
+00:01:08.426 --> 00:01:15.872
+Please try to do all of this, except if there&#x27;s a value error, as I know can happen
+
+00:01:15.872 --> 00:01:21.075
+because I just experienced it, then go ahead and print out
+
+00:01:21.075 --> 00:01:23.676
+&quot;not integer,&quot; quote unquote.
+
+00:01:23.676 --> 00:01:25.406
+So let me just keep my grammar the same.
+
+00:01:25.406 --> 00:01:28.796
+Python of integer.py, Enter-- 1 works.
+
+00:01:28.796 --> 00:01:33.832
+Python of integer.py-- 3 works Python of integer.py-- cat doesn&#x27;t work per se, but
+
+00:01:33.832 --> 00:01:37.946
+it doesn&#x27;t throw an error message anymore and that scary traceback.
+
+00:01:37.946 --> 00:01:42.696
+I&#x27;m somehow catching the exception or handling the exception, so to speak.
+
+00:01:42.833 --> 00:01:44.156
+A really good question.
+
+00:01:44.156 --> 00:01:48.868
+So I&#x27;m being very good about catching, so to speak, the very error
+
+00:01:48.868 --> 00:01:50.296
+that I might happen.
+
+00:01:50.296 --> 00:01:53.386
+I don&#x27;t know when it might happen because it&#x27;s going to depend on the user.
+
+00:01:53.386 --> 00:01:56.686
+But I know what kind of error will happen from the int function.
+
+00:01:56.686 --> 00:02:01.096
+There is a way in Python where you can say, except if anything goes wrong.
+
+00:02:01.096 --> 00:02:04.946
+And you can literally omit value error and just catch everything.
+
+00:02:04.946 --> 00:02:09.286
+The problem with that is that it sometimes hides other bugs in your code because you
+
+00:02:09.286 --> 00:02:11.456
+don&#x27;t necessarily know what&#x27;s going wrong.
+
+00:02:11.456 --> 00:02:14.464
+And if you don&#x27;t necessarily know what&#x27;s going wrong, how can you
+
+00:02:14.464 --> 00:02:15.806
+possibly handle it correctly?
+
+00:02:15.806 --> 00:02:16.996
+So bad practice.
+
+00:02:16.996 --> 00:02:20.825
+And it put another way, it&#x27;s lazy to do that, to just say, catch everything and I&#x27;ll
+
+00:02:20.825 --> 00:02:21.646
+deal with it here.
+
+00:02:21.646 --> 00:02:26.452
+So a much better practice would be to figure out what kind of errors could happen
+
+00:02:26.452 --> 00:02:29.716
+and include mention of them explicitly, as I have done.
+
+00:02:29.716 --> 00:02:34.449
+Now, with that said, if you read Python&#x27;s official documentation, as you&#x27;ll
+
+00:02:34.449 --> 00:02:39.624
+eventually invariably do, it is not great about telling you proactively what kinds
+
+00:02:39.624 --> 00:02:41.896
+of errors can be raised in this way.
+
+00:02:41.896 --> 00:02:44.776
+So it&#x27;s a bit of contradictory advice.
+
+00:02:44.776 --> 00:02:46.126
+You should do it this way.
+
+00:02:46.126 --> 00:02:48.976
+But it&#x27;s not always obvious what you should be checking for.
+
+00:02:48.976 --> 00:02:50.926
+But you get better at it with practice.
+
+00:02:51.010 --> 00:02:54.220
+The other thing we can do is we can signal an error condition.
+
+00:02:54.220 --> 00:03:03.970
+So this is how you create control flow in your programs with exceptions.
+
+00:03:03.970 --> 00:03:09.010
+So in Python, signaling an error condition means raising your own exception.
+
+00:03:09.010 --> 00:03:15.130
+So so far we&#x27;ve just seen the programs crashing, which means they raise an exception
+
+00:03:15.130 --> 00:03:17.170
+and then you deal with them.
+
+00:03:17.170 --> 00:03:20.660
+But in this last case, you&#x27;re raising your own exception.
+
+00:03:20.660 --> 00:03:26.050
+As a way to use that exception later on in the code.
+
+00:03:26.050 --> 00:03:29.648
+So in Python, you raise your own exception using this raise keyword
+
+00:03:29.648 --> 00:03:30.830
+and then an exception.
+
+00:03:30.830 --> 00:03:35.598
+And then some sort of description, like &quot;user entered a negative number&quot; or
+
+00:03:35.598 --> 00:03:36.870
+something like that.
+
+00:03:42.420 --> 00:03:46.900
+A lot of the time we&#x27;re going to raise a value error.
+
+00:03:46.900 --> 00:03:54.460
+So if the number is less than 0, then raise a value error, something is wrong.
+
+00:03:54.460 --> 00:03:57.780
+The key word, the name of the error, and then some sort of descriptive string.

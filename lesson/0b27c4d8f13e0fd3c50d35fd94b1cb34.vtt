@@ -1,0 +1,289 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.550
+So what does &quot;node consistency&quot; mean?
+
+00:00:01.550 --> 00:00:06.867
+Node consistency means that we have all of the vari-- values in a variable&#x27;s domain
+
+00:00:06.867 --> 00:00:09.750
+satisfying that variable&#x27;s unary constraints.
+
+00:00:09.750 --> 00:00:14.489
+So for each of the variables inside of our constraint satisfaction problem, if all
+
+00:00:14.489 --> 00:00:19.344
+of the values satisfy the unary constraints for that particular variable, we can say
+
+00:00:19.344 --> 00:00:23.967
+that the entire problem is node consistent, or we can even say that a particular
+
+00:00:23.967 --> 00:00:27.146
+variable is node consistent if we just want to make one
+
+00:00:27.146 --> 00:00:28.625
+node consistent within itself.
+
+00:00:28.708 --> 00:00:30.328
+So what does that actually look like?
+
+00:00:30.328 --> 00:00:34.231
+Let&#x27;s look at now a simplified example where instead of having a whole bunch of
+
+00:00:34.231 --> 00:00:38.282
+different classes, we just have two classes, A and B, each of which has an exam on
+
+00:00:38.282 --> 00:00:40.258
+either Monday, or Tuesday, or Wednesday.
+
+00:00:40.258 --> 00:00:42.288
+So this is the domain for the variable A.
+
+00:00:42.288 --> 00:00:44.830
+And this is the domain for the variable B.
+
+00:00:44.830 --> 00:00:46.807
+And now let&#x27;s imagine we have these
+
+00:00:46.807 --> 00:00:51.616
+constraints-- A not equal to Monday, B not equal to Tuesday, B not equal to Monday,
+
+00:00:51.616 --> 00:00:52.930
+A not equal to B.
+
+00:00:52.930 --> 00:00:55.034
+So those are the constraints that we have
+
+00:00:55.034 --> 00:00:56.598
+on this particular problem.
+
+00:00:56.598 --> 00:01:00.568
+And what we can now try to do is enforce node consistency.
+
+00:01:00.568 --> 00:01:05.891
+And node consistency just means we make sure that all of the values for any
+
+00:01:05.891 --> 00:01:09.298
+variable&#x27;s domain satisfy its unary constraints.
+
+00:01:09.298 --> 00:01:14.308
+And so we can start by trying to make node A node consistent, like is it consistent?
+
+00:01:14.308 --> 00:01:19.168
+And does every value inside of A&#x27;s domain satisfy it&#x27;s unary constraints?
+
+00:01:19.168 --> 00:01:23.848
+Well, initially, we&#x27;ll see that Monday does not satisfy A&#x27;s unary constraints.
+
+00:01:23.848 --> 00:01:28.678
+Because we have a constraint, a unary constraint here that A is not equal to Monday.
+
+00:01:28.678 --> 00:01:31.388
+But Monday is still in A&#x27;s domain.
+
+00:01:31.388 --> 00:01:35.810
+And so this is something that is not node consistent because we have Monday in the
+
+00:01:35.810 --> 00:01:39.208
+domain, but this is not a valid value for this particular node.
+
+00:01:39.208 --> 00:01:41.378
+And so how do we make this node consistent?
+
+00:01:41.378 --> 00:01:45.363
+Well, to make the node node-consistent, what we&#x27;ll do is we&#x27;ll just go ahead and
+
+00:01:45.363 --> 00:01:46.858
+remove Monday from A&#x27;s domain.
+
+00:01:46.858 --> 00:01:52.024
+Now A can only be on Tuesday or Wednesday because we had this constraint that said A
+
+00:01:52.024 --> 00:01:53.438
+is not equal to Monday.
+
+00:01:53.438 --> 00:01:56.548
+And at this point now, A is node consistent.
+
+00:01:56.548 --> 00:02:00.865
+For each of the values that A can take on, Tuesday and Wednesday, there is no
+
+00:02:00.865 --> 00:02:04.678
+constraint that is a unary constraint that conflicts with that idea.
+
+00:02:04.678 --> 00:02:07.158
+There is no constraint that says that A can&#x27;t be Tuesday.
+
+00:02:07.158 --> 00:02:11.042
+There is no unary constraint that says that A cannot be on Wednesday.
+
+00:02:11.042 --> 00:02:15.158
+And where things get a little bit more interesting is what we consider different
+
+00:02:15.158 --> 00:02:19.064
+types of consistency, something like arc consistency, for example.
+
+00:02:19.064 --> 00:02:24.476
+And arc consistency refers to when all of the values in a variable&#x27;s domain satisfy
+
+00:02:24.476 --> 00:02:26.694
+the variable&#x27;s binary constraints.
+
+00:02:26.694 --> 00:02:30.704
+So when we&#x27;re looking at trying to make A arc-consistent, we&#x27;re no longer just
+
+00:02:30.704 --> 00:02:33.224
+considering the unary constraints that involve A.
+
+00:02:33.224 --> 00:02:38.522
+We&#x27;re trying to consider all of the binary constraints that involve A as well, so
+
+00:02:38.522 --> 00:02:44.017
+any edge that connects A to another variable inside of that constraint graph that we
+
+00:02:44.017 --> 00:02:45.914
+were taking a look at before.
+
+00:02:45.914 --> 00:02:49.933
+Put a little bit more formally, arc consistency-- and &quot;arc&quot; really is just another
+
+00:02:49.933 --> 00:02:53.806
+word for like an edge that connects two of these nodes inside of our constraint
+
+00:02:53.806 --> 00:02:57.434
+graph-- we can define &quot;arc consistency&quot; a little more precisely like this.
+
+00:02:57.434 --> 00:03:04.222
+In order to make some variable x arc-consistent with respect to some other variable
+
+00:03:04.222 --> 00:03:11.010
+y, we need to remove any element from x&#x27;s domain to make sure that every choice for
+
+00:03:11.010 --> 00:03:15.754
+x, every choice in x&#x27;s domain has a possible choice for y.
+
+00:03:15.754 --> 00:03:20.760
+So put another way, if I have a variable x and I want to make x an arc-consistent,
+
+00:03:20.760 --> 00:03:25.645
+then I&#x27;m going to look at all of the possible values that x can take on and make
+
+00:03:25.645 --> 00:03:30.652
+sure that, for all of those possible values, there is still some choice that I can
+
+00:03:30.652 --> 00:03:35.659
+make for y, if there&#x27;s some arc between x and y to make sure that y has a possible
+
+00:03:35.659 --> 00:03:37.412
+option that I can choose as well.
+
+00:03:37.512 --> 00:03:40.982
+So let&#x27;s look at an example of that going back to this example from before.
+
+00:03:40.982 --> 00:03:44.984
+We enforced node consistency already by saying that A can only be on Tuesday or
+
+00:03:44.984 --> 00:03:47.822
+Wednesday because we knew that A could not be on Monday.
+
+00:03:47.822 --> 00:03:52.915
+And we also said that B&#x27;s only domain only consists of Wednesday because we know the
+
+00:03:52.915 --> 00:03:56.492
+B does not equal Tuesday, and also B does not equal Monday.
+
+00:03:56.492 --> 00:03:59.642
+So now let&#x27;s begin to consider arc consistency.
+
+00:03:59.642 --> 00:04:02.080
+Let&#x27;s try and make A arc-consistent with B.
+
+00:04:02.080 --> 00:04:04.519
+And what that means is to make A
+
+00:04:04.519 --> 00:04:09.716
+arc-consistent with respect to B means that for any choice we make in A&#x27;s domain,
+
+00:04:09.716 --> 00:04:14.722
+there is some choice we can make in B&#x27;s domain that is going to be consistent.
+
+00:04:14.722 --> 00:04:15.602
+And we can try that.
+
+00:04:15.602 --> 00:04:18.902
+For A, we can choose Tuesday as a possible value for A.
+
+00:04:18.902 --> 00:04:22.462
+If I choose Tuesday for A, is there a value for B that
+
+00:04:22.462 --> 00:04:24.572
+satisfies the binary constraint?
+
+00:04:24.572 --> 00:04:29.330
+Well, yes, B-- Wednesday would satisfy this constraint that A does not equal B
+
+00:04:29.330 --> 00:04:31.832
+because Tuesday does not equal Wednesday.
+
+00:04:31.832 --> 00:04:37.978
+However, if we chose Wednesday for A, well, then there is no choice in B&#x27;s domain
+
+00:04:37.978 --> 00:04:40.862
+that satisfies this binary constraint.
+
+00:04:40.862 --> 00:04:45.894
+There is no way I can choose something for B that satisfies A does not equal B
+
+00:04:45.894 --> 00:04:48.152
+because I know B must be Wednesday.
+
+00:04:48.152 --> 00:04:52.869
+And so if ever I run into a situation like this where I see that here is a possible
+
+00:04:52.869 --> 00:04:57.302
+value for A such that there is no choice of the value for B that satisfies the
+
+00:04:57.302 --> 00:05:00.542
+binary constraint, well, then this is not arc-consistent.
+
+00:05:00.542 --> 00:05:04.719
+And to make it arc-consistent, I would need to take Wednesday and remove
+
+00:05:04.719 --> 00:05:05.822
+it from A&#x27;s domain.
+
+00:05:05.822 --> 00:05:10.717
+Because Wednesday was not going to be a possible choice I can make for A because it
+
+00:05:10.717 --> 00:05:13.359
+wasn&#x27;t consistent with this binary constraint for B.
+
+00:05:13.359 --> 00:05:15.671
+There was no way I could choose
+
+00:05:15.671 --> 00:05:20.036
+Wednesday for A and still have an available solution by choosing something
+
+00:05:20.036 --> 00:05:20.862
+for B as well.
+
+00:05:20.862 --> 00:05:24.082
+So here now, I&#x27;ve been able to enforce arc consistency.
+
+00:05:24.082 --> 00:05:26.502
+And in doing so, I&#x27;ve actually solved this entire problem.
+
+00:05:26.502 --> 00:05:30.906
+They&#x27;ve given these constraints where A and B can have exams on either Monday, or
+
+00:05:30.906 --> 00:05:32.102
+Tuesday, or Wednesday.
+
+00:05:32.102 --> 00:05:37.013
+The only solution, as it would appear, is that A&#x27;s exam must be on Tuesday, and B&#x27;s
+
+00:05:37.013 --> 00:05:38.552
+exam must be on Wednesday.
+
+00:05:38.552 --> 00:05:41.237
+And that is the only option available to me.

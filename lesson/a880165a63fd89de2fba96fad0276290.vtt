@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:00.051 --> 00:00:02.931
+And one of the most famous problems in computer science is
+
+00:00:02.931 --> 00:00:04.471
+the traveling salesman problem.
+
+00:00:04.471 --> 00:00:07.471
+Traveling salesman problem generally is formulated like this.
+
+00:00:07.471 --> 00:00:10.591
+I have a whole bunch of cities here indicated by these dots.
+
+00:00:10.591 --> 00:00:15.289
+And what I&#x27;d like to do is find some route that takes me through all of the cities
+
+00:00:15.289 --> 00:00:19.988
+and ends up back where I started, so some route that starts here, goes through all
+
+00:00:19.988 --> 00:00:23.311
+these cities, and ends up back where I originally started.
+
+00:00:23.311 --> 00:00:27.915
+And what I might like to do is minimize the total distance that I have to travel in
+
+00:00:27.915 --> 00:00:31.021
+order to-- or the total cost of taking this entire path.
+
+00:00:31.021 --> 00:00:35.356
+And you can imagine this is a problem that&#x27;s very applicable in situations like when
+
+00:00:35.356 --> 00:00:38.349
+delivery companies are trying to deliver things to a whole
+
+00:00:38.349 --> 00:00:39.691
+bunch of different houses.
+
+00:00:39.691 --> 00:00:43.786
+They want to figure out, how do I get from the warehouse to all these various
+
+00:00:43.786 --> 00:00:48.041
+different houses and get back again all using as minimal time, and distance, and
+
+00:00:48.041 --> 00:00:49.051
+energy as possible?
+
+00:00:49.051 --> 00:00:52.151
+So you might want to try to solve these sorts of problems.
+
+00:00:52.151 --> 00:00:55.618
+But it turns out that solving this particular kind of problem is very
+
+00:00:55.618 --> 00:00:59.838
+computationally difficult and is a very computationally expensive task to be able to
+
+00:00:59.838 --> 00:01:00.541
+figure it out.
+
+00:01:00.541 --> 00:01:04.455
+And this falls under the category of what are known as &quot;NP-complete problems,&quot;
+
+00:01:04.455 --> 00:01:07.567
+problems that there is no known efficient way to try and solve
+
+00:01:07.567 --> 00:01:08.771
+these sorts of problems.
+
+00:01:08.771 --> 00:01:13.320
+And so what we ultimately have to do is come up with some approximation, some ways
+
+00:01:13.320 --> 00:01:17.925
+of trying to find a good solution even if we&#x27;re not going to find the globally best
+
+00:01:17.925 --> 00:01:21.254
+solution that we possibly can, at least not in a feasible or
+
+00:01:21.254 --> 00:01:22.458
+tractable amount of time.
+
+00:01:22.523 --> 00:01:26.821
+And so what we could do is take the traveling salesman problem, and try to formulate
+
+00:01:26.821 --> 00:01:30.966
+it using local search, and ask a question like, all right, I can pick some state,
+
+00:01:30.966 --> 00:01:33.933
+some configuration, some route between all of these nodes.
+
+00:01:33.933 --> 00:01:37.173
+And I can measure the cost of that state, figure out what the distance is.
+
+00:01:37.173 --> 00:01:41.063
+And I might now want to try to minimize that cost as much as possible.
+
+00:01:41.063 --> 00:01:43.996
+And then the only question now is, what does it mean to have a
+
+00:01:43.996 --> 00:01:45.083
+neighbor of this state?
+
+00:01:45.083 --> 00:01:48.683
+What does it mean to take this particular route and have some neighboring route that
+
+00:01:48.683 --> 00:01:51.426
+is close to it but slightly different in such that it might have
+
+00:01:51.426 --> 00:01:52.583
+a different total distance?
+
+00:01:52.583 --> 00:01:56.378
+And there are a number of different definitions for what a neighbor of a traveling
+
+00:01:56.378 --> 00:01:58.183
+salesman configuration might look like.
+
+00:01:58.183 --> 00:02:04.513
+But one way is just to say, a neighbor is what happens if we pick two of these edges
+
+00:02:04.513 --> 00:02:07.753
+between nodes and switch them, effectively.
+
+00:02:07.753 --> 00:02:11.276
+So for example, I might pick these two edges here, these two that just happen
+
+00:02:11.276 --> 00:02:12.603
+across-- this node goes here.
+
+00:02:12.603 --> 00:02:15.753
+This node goes there-- and go ahead and switch them.
+
+00:02:15.753 --> 00:02:20.331
+And what that process will generally look like is removing both of these edges from
+
+00:02:20.331 --> 00:02:24.853
+the graph, taking this node, and connecting it to the node it wasn&#x27;t connected to,
+
+00:02:24.853 --> 00:02:26.673
+so connecting it up here instead.
+
+00:02:26.673 --> 00:02:30.217
+We&#x27;ll need to take these arrows that were originally going this way and reverse
+
+00:02:30.217 --> 00:02:33.851
+them, so move them going the other way, and then just fill in that last remaining
+
+00:02:33.851 --> 00:02:36.363
+blank, add an arrow that goes in that direction instead.
+
+00:02:36.363 --> 00:02:41.145
+So by taking two edges and just switching them, I have been able to consider one
+
+00:02:41.145 --> 00:02:44.193
+possible neighbor of this particular configuration.
+
+00:02:44.193 --> 00:02:46.323
+And it looks like this neighbor is actually better.
+
+00:02:46.323 --> 00:02:50.376
+It looks like this probably travels a shorter distance in order to get through all
+
+00:02:50.376 --> 00:02:53.193
+the cities through this route than the current state did.
+
+00:02:53.193 --> 00:02:56.884
+And so you could imagine implementing this idea inside of a hill-climbing or
+
+00:02:56.884 --> 00:03:00.867
+simulated-annealing algorithm where we repeat this process to try and take a state
+
+00:03:00.867 --> 00:03:04.849
+of this traveling salesman problem, look at all of the neighbors, and then move to
+
+00:03:04.849 --> 00:03:08.685
+the neighbors if they&#x27;re better, or maybe even move to the neighbors if they&#x27;re
+
+00:03:08.685 --> 00:03:11.939
+worse until we eventually settle upon some best solution that we&#x27;ve
+
+00:03:11.939 --> 00:03:12.813
+been able to find.
+
+00:03:12.813 --> 00:03:17.264
+And it turns out that these types of approximation algorithms, even if they don&#x27;t
+
+00:03:17.264 --> 00:03:21.550
+always find the very best solution, can often do pretty well at trying to find
+
+00:03:21.550 --> 00:03:22.583
+solutions that are helpful too.

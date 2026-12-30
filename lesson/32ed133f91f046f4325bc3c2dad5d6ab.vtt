@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:04.953
+And then the output-- so a transaction format is pretty straightforward, in a sense.
+
+00:00:04.953 --> 00:00:11.628
+The input is a previous output and a digital signature, and then, to whom do you
+
+00:00:11.628 --> 00:00:12.963
+want to send it.
+
+00:00:12.963 --> 00:00:15.273
+And it&#x27;s sent to Bitcoin addresses.
+
+00:00:15.273 --> 00:00:20.193
+That&#x27;s why we spent just a moment-- we just glossed over what a Bitcoin address is.
+
+00:00:20.193 --> 00:00:26.673
+It&#x27;s sort of a translation to a public key, but it&#x27;s not identical to a public key.
+
+00:00:26.673 --> 00:00:28.713
+And of course, you need value.
+
+00:00:28.713 --> 00:00:33.565
+Value measured in bitcoins or satoshis, or if we&#x27;re on the Ethereum network, it
+
+00:00:33.565 --> 00:00:36.513
+would be an ether and gas, et cetera, et cetera.
+
+00:00:36.583 --> 00:00:40.263
+So you can also have multiple inputs and multiple outputs.
+
+00:00:40.263 --> 00:00:45.677
+And I&#x27;m going to use an example that I just created of, I want to send some bitcoins
+
+00:00:45.677 --> 00:00:47.223
+to two different people.
+
+00:00:47.223 --> 00:00:50.463
+And I need some bitcoins.
+
+00:00:50.463 --> 00:00:53.533
+So I might grab three former inputs.
+
+00:00:53.533 --> 00:00:57.793
+And these are just Transaction ID 6, Index 3.
+
+00:00:57.793 --> 00:00:59.463
+Of course, it wouldn&#x27;t be ID 6.
+
+00:00:59.463 --> 00:01:01.633
+It might be ID 300,000.
+
+00:01:01.633 --> 00:01:10.363
+But the point being is, grab 10 bitcoin, so I want to find three inputs.
+
+00:01:10.363 --> 00:01:15.873
+And I needed to send six bitcoins, let&#x27;s say, to Amanda.
+
+00:01:15.873 --> 00:01:16.783
+You like that.
+
+00:01:16.783 --> 00:01:20.443
+And just because you&#x27;re sitting up front, James, I&#x27;m just going to send three.
+
+00:01:20.443 --> 00:01:23.473
+But I&#x27;m not using Amanda&#x27;s name and James&#x27; name.
+
+00:01:23.473 --> 00:01:28.263
+I&#x27;m using your Bitcoin address-- Amanda&#x27;s Bitcoin address,
+
+00:01:28.263 --> 00:01:30.493
+and James&#x27; Bitcoin address.
+
+00:01:30.493 --> 00:01:37.011
+So rather than being account-based, like if you have an account at Bank of America,
+
+00:01:37.011 --> 00:01:43.293
+and you say, I want to send $10, I just check to make sure I have more than $10.
+
+00:01:43.293 --> 00:01:50.061
+In Bitcoin, I actually have to fine individual transaction outputs that add up to--
+
+00:01:50.061 --> 00:01:56.013
+in this case, I want to send nine bitcoin, six to Amanda, three to James.
+
+00:01:56.013 --> 00:01:59.223
+Not really, Amanda.
+
+00:01:59.223 --> 00:02:01.363
+So what&#x27;s 10 minus 9?
+
+00:02:01.363 --> 00:02:02.213
+1.
+
+00:02:02.213 --> 00:02:03.213
+Thank you.
+
+00:02:03.213 --> 00:02:04.833
+That was really hard.
+
+00:02:04.833 --> 00:02:07.023
+We are at MIT.
+
+00:02:07.023 --> 00:02:10.903
+But I might not send one back to me.
+
+00:02:10.903 --> 00:02:13.143
+I&#x27;m going to send 0.9 back to me.
+
+00:02:13.143 --> 00:02:16.403
+This is kind of my change.
+
+00:02:16.403 --> 00:02:23.273
+So a Bitcoin transaction can either be equal, the inputs equal the outputs.
+
+00:02:23.273 --> 00:02:25.973
+I could have sent one back to me.
+
+00:02:25.973 --> 00:02:33.133
+But I&#x27;ve decided to incentivize miners and leave a little extra, 0.1 bitcoin, which
+
+00:02:33.133 --> 00:02:35.893
+would be a lot of fee, actually.
+
+00:02:36.292 --> 00:02:40.844
+So it all rolls into a database called the unspent transaction output.
+
+00:02:40.844 --> 00:02:42.814
+These are the unspent transactions.
+
+00:02:42.814 --> 00:02:45.634
+If it&#x27;s been spent, it&#x27;s kind of burned.
+
+00:02:45.634 --> 00:02:52.534
+And bitcoin transactions that haven&#x27;t been spent fall into this.
+
+00:02:52.534 --> 00:02:54.904
+And you can use it.
+
+00:02:54.904 --> 00:02:57.634
+It&#x27;s created because it speeds up the whole system.
+
+00:02:57.634 --> 00:03:02.696
+Instead of going back and looking for all these things, there&#x27;s actually a database
+
+00:03:02.696 --> 00:03:04.612
+that has all the unspent transactions.

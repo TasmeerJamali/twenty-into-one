@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.601
+Now, thankfully, there are some tools we can use to visualize
+
+00:00:03.601 --> 00:00:05.341
+these kinds of relationships.
+
+00:00:05.341 --> 00:00:10.826
+We have at our disposal something called an Entity Relationship Diagram, something a
+
+00:00:10.826 --> 00:00:11.741
+bit like this.
+
+00:00:11.741 --> 00:00:15.181
+It&#x27;s also called an ER diagram for short.
+
+00:00:15.181 --> 00:00:21.001
+And let me propose, just for now, that this is the diagram for our database.
+
+00:00:21.001 --> 00:00:25.441
+We have authors, and publishers, and translators, books, and ratings.
+
+00:00:25.441 --> 00:00:32.011
+These are our entities in our database, the things we&#x27;re trying to represent.
+
+00:00:32.011 --> 00:00:37.161
+Now, you&#x27;ll notice, though, that there&#x27;s something more than just these boxes that
+
+00:00:37.161 --> 00:00:40.051
+have author, publisher, translator, and so on.
+
+00:00:40.051 --> 00:00:41.821
+There are all these lines among them.
+
+00:00:41.821 --> 00:00:45.781
+And they have verbs like wrote, and published, and translated.
+
+00:00:45.781 --> 00:00:47.621
+And maybe that makes sense to you.
+
+00:00:47.621 --> 00:00:52.237
+But at first glance, there&#x27;s one line here that has three lines coming off of it,
+
+00:00:52.237 --> 00:00:53.491
+one line going across.
+
+00:00:53.491 --> 00:00:54.751
+This one has a circle on it.
+
+00:00:54.751 --> 00:00:55.981
+What does all that mean?
+
+00:00:55.981 --> 00:00:59.101
+This is kind of confusing at first glance.
+
+00:00:59.101 --> 00:01:03.611
+Well, this actually has some order to it, some rules that we can use.
+
+00:01:03.611 --> 00:01:06.083
+And let me show you what those rules are.
+
+00:01:06.210 --> 00:01:12.170
+So here, we have what&#x27;s called a crow&#x27;s foot notation, a way of trying to represent
+
+00:01:12.170 --> 00:01:17.269
+one-to-one, one-to-many, or many-to-many relationships using just lines
+
+00:01:17.269 --> 00:01:19.280
+and, in some cases, circles.
+
+00:01:19.280 --> 00:01:23.960
+So here, if you ever see this line with a circle on it, you could think of zero.
+
+00:01:23.960 --> 00:01:26.780
+This doesn&#x27;t have to have anything related to it.
+
+00:01:26.780 --> 00:01:31.310
+You could think of this one with a bar going perpendicular as one.
+
+00:01:31.310 --> 00:01:35.289
+Something with this arrow has to have at least one thing that relates to
+
+00:01:35.289 --> 00:01:36.560
+it in some other table.
+
+00:01:36.560 --> 00:01:41.350
+And this one down below, the one that looks like a crow&#x27;s foot-- well, this one
+
+00:01:41.350 --> 00:01:45.833
+means that some entity has many that could be related to it in some other table.
+
+00:01:45.833 --> 00:01:49.022
+So let&#x27;s try this with an example.
+
+00:01:49.022 --> 00:01:52.502
+Here we have, again, our authors and our books.
+
+00:01:52.502 --> 00:01:56.492
+And here we can say that an author wrote one book.
+
+00:01:56.492 --> 00:01:58.892
+We read this left to right in this case.
+
+00:01:58.892 --> 00:02:02.652
+One author can have one book associated with them.
+
+00:02:02.652 --> 00:02:07.292
+We know it&#x27;s one because we see this bar over our line here.
+
+00:02:07.292 --> 00:02:12.302
+Now we know, too, that books, at least in our world, could be written by one author.
+
+00:02:12.302 --> 00:02:15.012
+They must be written by at least one author.
+
+00:02:15.012 --> 00:02:16.172
+So let&#x27;s try this.
+
+00:02:16.172 --> 00:02:19.112
+I&#x27;ll include that arrow on the other side too.
+
+00:02:19.112 --> 00:02:21.062
+And I&#x27;ll read this right to left.
+
+00:02:21.062 --> 00:02:26.142
+A book has to have at least one author.
+
+00:02:26.142 --> 00:02:29.922
+Now, I could add in more symbols too.
+
+00:02:29.922 --> 00:02:34.270
+We know that books could have more than one author and an author could write more
+
+00:02:34.270 --> 00:02:35.022
+than one book.
+
+00:02:35.022 --> 00:02:38.262
+So let&#x27;s try enhancing our diagram even further.
+
+00:02:38.262 --> 00:02:43.435
+I could say-- adding in these crow&#x27;s foot notation with the multiple lines here, now
+
+00:02:43.435 --> 00:02:48.546
+I could read it like this-- an author, going from left to right, can write at least
+
+00:02:48.546 --> 00:02:51.132
+one book, but they could write many books.
+
+00:02:51.132 --> 00:02:53.712
+They could write one or many books.
+
+00:02:53.712 --> 00:02:59.066
+And, similarly, a book could be written by at least one author
+
+00:02:59.066 --> 00:03:01.417
+but, certainly, also multiple too.

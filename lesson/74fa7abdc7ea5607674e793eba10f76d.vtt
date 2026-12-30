@@ -1,0 +1,280 @@
+WEBVTT
+
+00:00:00.488 --> 00:00:04.426
+Well, this is all well and good, but what if I wanted to add
+
+00:00:04.426 --> 00:00:06.198
+these two numbers together?
+
+00:00:06.198 --> 00:00:10.788
+Maybe I want to find the total area between my house and my yard.
+
+00:00:10.788 --> 00:00:14.058
+Well, currently, I actually can&#x27;t do that.
+
+00:00:14.058 --> 00:00:19.426
+And that&#x27;s because area doesn&#x27;t have what we would call a return value, at least one
+
+00:00:19.426 --> 00:00:21.918
+that I can use right now in my program.
+
+00:00:21.918 --> 00:00:27.087
+So here area really only has what we would call a side effect, something that
+
+00:00:27.087 --> 00:00:30.108
+changes as a result of this function running.
+
+00:00:30.108 --> 00:00:34.278
+In this case, we see down below some text being printed to the screen.
+
+00:00:34.278 --> 00:00:39.260
+And that makes sense because on line two we call the print function, whose side
+
+00:00:39.260 --> 00:00:42.728
+effect is to print something to my terminal down below.
+
+00:00:42.728 --> 00:00:49.575
+But if I look in this main function here, where I call area both times, I actually
+
+00:00:49.575 --> 00:00:52.998
+can&#x27;t really do anything with the output.
+
+00:00:52.998 --> 00:00:59.387
+I only see it down in my terminal, so how could I get a value from area that I could
+
+00:00:59.387 --> 00:01:00.908
+reuse in my program?
+
+00:01:01.125 --> 00:01:03.654
+Well, I should create, in this case, a return value.
+
+00:01:03.654 --> 00:01:08.967
+Let me clear my terminal down below and let me modify area to instead
+
+00:01:08.967 --> 00:01:10.814
+return to me some value.
+
+00:01:10.814 --> 00:01:15.659
+And return in this sense means that area, once it is finished running, will give
+
+00:01:15.659 --> 00:01:18.444
+back to me a value, I could use in my program.
+
+00:01:18.444 --> 00:01:20.964
+I could store it in a variable, for instance.
+
+00:01:20.964 --> 00:01:22.424
+Let&#x27;s type return here.
+
+00:01:22.424 --> 00:01:25.734
+Our keyword indicate we&#x27;re going to return some value.
+
+00:01:25.734 --> 00:01:32.414
+And let&#x27;s now type the value we&#x27;re going to return, in this case length times width.
+
+00:01:32.414 --> 00:01:38.238
+Now that I&#x27;ve done this, in my main function below, I can actually store this return
+
+00:01:38.238 --> 00:01:40.734
+value from area in its own variable.
+
+00:01:40.734 --> 00:01:47.874
+I could say house is a new variable, which is assigned the return value of area.
+
+00:01:47.874 --> 00:01:50.624
+So we&#x27;ll read this more so right to left.
+
+00:01:50.624 --> 00:01:52.224
+Area will run.
+
+00:01:52.224 --> 00:01:55.814
+It&#x27;ll be passed these two arguments, 50 and 20.
+
+00:01:55.814 --> 00:01:57.354
+Area will then run.
+
+00:01:57.354 --> 00:02:04.062
+It&#x27;ll run 50 times 20 and return to me that value, which I&#x27;ll then assign the
+
+00:02:04.062 --> 00:02:05.804
+variable house here.
+
+00:02:05.804 --> 00:02:09.044
+I&#x27;ll do the same thing down here for yard.
+
+00:02:09.044 --> 00:02:13.134
+Let me go ahead and actually-- let me actually use these values first.
+
+00:02:13.134 --> 00:02:18.217
+Now that I have these in two variables, I could find the total area by simply using
+
+00:02:18.217 --> 00:02:20.054
+the values in these variables.
+
+00:02:20.054 --> 00:02:26.023
+I could say, total, a new variable, is assigned the result of house plus yard, or
+
+00:02:26.023 --> 00:02:31.254
+the value in these two variables added together, that is my total area.
+
+00:02:31.254 --> 00:02:34.134
+I&#x27;ll then down below print something like this.
+
+00:02:34.134 --> 00:02:40.284
+Convert total to a string and concatenate it here, total square feet.
+
+00:02:40.284 --> 00:02:43.404
+Let me go ahead and run Python of area.py.
+
+00:02:43.404 --> 00:02:46.884
+And now I&#x27;ll see 3,500 square feet.
+
+00:02:46.884 --> 00:02:52.883
+So this return value here allowed me to take some value from my function area and
+
+00:02:52.883 --> 00:02:55.104
+use it later on in my program.
+
+00:02:55.104 --> 00:02:59.705
+It passed back to me a value that I could then use throughout my main function.
+
+00:02:59.708 --> 00:03:00.921
+Print is not RETURN.
+
+00:03:06.281 --> 00:03:11.661
+When you call print print_is_not_return, it&#x27;s going to call this function.
+
+00:03:11.661 --> 00:03:16.791
+It will print out this string, but it&#x27;s not returning the string.
+
+00:03:16.791 --> 00:03:21.091
+What it&#x27;s returning is none, because there&#x27;s no return statement.
+
+00:03:21.091 --> 00:03:22.921
+That&#x27;s where this none comes from.
+
+00:03:26.241 --> 00:03:29.151
+RETURN is not print.
+
+00:03:29.151 --> 00:03:34.561
+So, if I say print this return value, it will print this; it will return a string.
+
+00:03:34.561 --> 00:03:42.331
+But if I just call this, it&#x27;s not going to print it again.
+
+00:03:44.981 --> 00:03:46.231
+It&#x27;s going to print nothing.
+
+00:03:46.417 --> 00:03:51.738
+Now, a common misconception with these return values-- well, here on line two, I&#x27;m
+
+00:03:51.738 --> 00:03:54.014
+saying return length times width.
+
+00:03:54.014 --> 00:03:59.414
+But you might be inclined to also want to print the current area.
+
+00:03:59.414 --> 00:04:05.714
+Let&#x27;s say I wanted to do print the value of length times width, just like this.
+
+00:04:05.714 --> 00:04:10.604
+Maybe I could both return some value and print the result.
+
+00:04:10.604 --> 00:04:13.844
+Well, actually, it doesn&#x27;t quite work like this.
+
+00:04:13.844 --> 00:04:19.724
+When I say return on line two, this means this is the end of my function.
+
+00:04:19.724 --> 00:04:25.388
+Return indicates not just what value to hand back to whoever called the function,
+
+00:04:25.388 --> 00:04:29.234
+but also when my function should end and stop entirely.
+
+00:04:29.234 --> 00:04:34.644
+So you see down below here on line three, this line is actually kind of more faintly
+
+00:04:34.644 --> 00:04:38.444
+written, indicating my program will never get to this line.
+
+00:04:38.444 --> 00:04:44.554
+So if I want to do both this act of printing something out, having this side effect,
+
+00:04:44.554 --> 00:04:49.136
+and returning some value, I&#x27;ll need to actually move this print
+
+00:04:49.136 --> 00:04:51.754
+statement above my return statement.
+
+00:04:51.754 --> 00:04:54.784
+So here, I&#x27;ll print length times width.
+
+00:04:54.784 --> 00:04:58.974
+Let&#x27;s go ahead and concatenate that with our square feet as well.
+
+00:04:58.974 --> 00:05:03.272
+And then to make things more clear, why don&#x27;t we say, total square
+
+00:05:03.272 --> 00:05:04.444
+feet down in main.
+
+00:05:04.444 --> 00:05:07.134
+And now what I think will happen is this.
+
+00:05:07.134 --> 00:05:10.804
+We&#x27;ll call area the first time with 50 and 20.
+
+00:05:10.804 --> 00:05:16.785
+We&#x27;ll print out the area of my house and then return the value which will store in
+
+00:05:16.785 --> 00:05:18.244
+this variable house.
+
+00:05:18.244 --> 00:05:20.764
+We&#x27;ll then call area with 50 and 50.
+
+00:05:20.764 --> 00:05:23.224
+Do the same thing now with these two values.
+
+00:05:23.224 --> 00:05:25.644
+We&#x27;ll add the two results together to get total.
+
+00:05:25.644 --> 00:05:28.714
+And we&#x27;ll print one final time the total square feet.
+
+00:05:28.917 --> 00:05:31.475
+Suppose I don&#x27;t return anything.
+
+00:05:37.445 --> 00:05:40.555
+Anyone want to guess what it&#x27;s going to do now?
+
+00:05:40.555 --> 00:05:43.475
+I point this out, because this is a very common error.
+
+00:05:43.475 --> 00:05:49.024
+People write lots of code, calculate some wonderful value and then
+
+00:05:49.024 --> 00:05:50.705
+forget to return it.
+
+00:05:50.705 --> 00:05:53.475
+What&#x27;s it going to do now?
+
+00:05:53.475 --> 00:05:54.915
+Well let&#x27;s run it and see.
+
+00:05:54.915 --> 00:05:58.415
+That, by the way, is a good habit to get into.
+
+00:05:58.415 --> 00:06:01.375
+It&#x27;s going to return the special value none.
+
+00:06:01.375 --> 00:06:06.825
+Remember we looked at that earlier, meaning I don&#x27;t have a value.
+
+00:06:06.825 --> 00:06:14.801
+So if you see in your code some none popping up where you don&#x27;t expect it to, it&#x27;s
+
+00:06:14.801 --> 00:06:18.125
+probably because you forgot to return a value.

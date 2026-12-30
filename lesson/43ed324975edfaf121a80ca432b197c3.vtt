@@ -1,0 +1,208 @@
+WEBVTT
+
+00:00:00.327 --> 00:00:07.812
+So this is a big day mathematically speaking, because we come to this key idea,
+
+00:00:07.812 --> 00:00:11.507
+which is a little bit like eigenvalues.
+
+00:00:11.507 --> 00:00:18.881
+Well, a lot like eigenvalues, but different because the matrix A now
+
+00:00:18.881 --> 00:00:21.917
+is more usually rectangular.
+
+00:00:21.917 --> 00:00:28.790
+So for a rectangular matrix, the whole idea of eigenvalues is shot because if I
+
+00:00:28.790 --> 00:00:36.098
+multiply A times a vector x in n dimensions, out will come something in m dimensions
+
+00:00:36.098 --> 00:00:39.317
+and it&#x27;s not going to equal lambda x.
+
+00:00:39.317 --> 00:00:46.127
+So Ax equal lambda x is not even possible if A is rectangular.
+
+00:00:46.127 --> 00:00:51.638
+And even if A is square, what are the problems, just thinking for
+
+00:00:51.638 --> 00:00:53.927
+a minute about eigenvalues?
+
+00:00:53.927 --> 00:01:01.352
+The case I wrote up here is the great case where I have a symmetric matrix and then
+
+00:01:01.352 --> 00:01:06.273
+it&#x27;s got a full set of eigenvalues and eigenvectors and
+
+00:01:06.273 --> 00:01:08.867
+they&#x27;re orthogonal, all good.
+
+00:01:08.867 --> 00:01:16.580
+But for a general square matrix, either the eigenvectors are complex-- eigenvalues
+
+00:01:16.580 --> 00:01:21.377
+are complex or the eigenvectors are not orthogonal.
+
+00:01:24.287 --> 00:01:27.785
+So we can&#x27;t stay with eigenvalues forever.
+
+00:01:27.898 --> 00:01:37.078
+The point is it works for every matrix-- rectangular matrices.
+
+00:01:37.078 --> 00:01:42.058
+There&#x27;s no issue of, does it have enough eigenvectors or not?
+
+00:01:42.058 --> 00:01:44.158
+That&#x27;s an issue here.
+
+00:01:44.158 --> 00:01:45.748
+Well, it&#x27;s an issue here.
+
+00:01:45.748 --> 00:01:50.338
+Not every matrix has got enough eigenvectors to make that work.
+
+00:01:50.338 --> 00:01:59.734
+Every matrix that one works because instead of one set of vectors it&#x27;s got two
+
+00:01:59.734 --> 00:02:05.758
+matrices-- two different sets of singular vectors.
+
+00:02:05.875 --> 00:02:07.545
+So what are these pieces?
+
+00:02:07.545 --> 00:02:17.345
+So these are the left and these are the right singular vectors.
+
+00:02:17.345 --> 00:02:19.665
+So this is the new word is singular.
+
+00:02:25.805 --> 00:02:33.425
+And in between go the-- not the eigenvalues, but the singular values.
+
+00:02:33.425 --> 00:02:35.415
+So we&#x27;ve got the whole point now.
+
+00:02:35.415 --> 00:02:37.325
+You&#x27;ve got to pick up on this.
+
+00:02:37.325 --> 00:02:42.125
+There are two sets of singular vectors, not one.
+
+00:02:42.125 --> 00:02:48.175
+For eigenvectors, we just had one set, the Q&#x27;s.
+
+00:02:48.175 --> 00:02:55.468
+Now we have a rectangular matrix, we&#x27;ve got one set of left eigenvectors in m
+
+00:02:55.468 --> 00:03:02.665
+dimensions, and we&#x27;ve got another set of right eigenvectors in n dimensions.
+
+00:03:02.665 --> 00:03:09.335
+And numbers in between are not eigenvalues, but singular values.
+
+00:03:09.335 --> 00:03:14.785
+So these guys are-- let me write what that looks like.
+
+00:03:14.785 --> 00:03:23.105
+This is, again, a diagonal matrix sigma 2 to sigma r, let&#x27;s say.
+
+00:03:23.105 --> 00:03:26.885
+So it&#x27;s again, a diagonal matrix in the middle.
+
+00:03:26.885 --> 00:03:36.305
+But the numbers on the diagonal are all positive or 0.
+
+00:03:36.305 --> 00:03:38.745
+And they&#x27;re called singular values.
+
+00:03:39.042 --> 00:03:45.108
+I&#x27;m looking for one set of orthogonal vectors v in the input space, you could say,
+
+00:03:45.108 --> 00:03:49.426
+so that the Av&#x27;s in the output space are also orthogonal.
+
+00:03:52.936 --> 00:04:03.136
+In our picture of the fundamental-- the big picture of linear algebra, we have v&#x27;s
+
+00:04:03.136 --> 00:04:09.106
+in this space, and then stuff in the null space.
+
+00:04:09.106 --> 00:04:17.138
+And we have u&#x27;s over here in the columns space and some stuff in the
+
+00:04:17.138 --> 00:04:19.736
+null space over there.
+
+00:04:19.736 --> 00:04:24.416
+And the idea is that I have orthogonal v&#x27;s here.
+
+00:04:24.416 --> 00:04:33.551
+And when I multiply by A-- so multiply by A-- then I get orthogonal u&#x27;s over here,
+
+00:04:33.551 --> 00:04:36.336
+orthogonal to orthogonal.
+
+00:04:36.336 --> 00:04:41.836
+That&#x27;s what makes the V&#x27;s and they u&#x27;s special.
+
+00:04:41.836 --> 00:04:43.086
+Right?
+
+00:04:43.086 --> 00:04:44.946
+That&#x27;s the property.
+
+00:04:45.983 --> 00:04:53.163
+So the key is that A transpose A is a great matrix.
+
+00:04:53.163 --> 00:05:00.113
+So that&#x27;s the key to the math is A transpose A.
+
+00:05:00.113 --> 00:05:02.823
+So what are the properties of A transpose A?
+
+00:05:02.823 --> 00:05:05.143
+A is rectangular again.
+
+00:05:05.143 --> 00:05:10.883
+So maybe m by n A transpose.
+
+00:05:10.883 --> 00:05:12.883
+So this was m by n.
+
+00:05:12.883 --> 00:05:15.999
+And this was n by m.
+
+00:05:15.999 --> 00:05:20.673
+So we get a result that&#x27;s n by n.
+
+00:05:20.673 --> 00:05:24.803
+And what else can you tell me about A transpose A?
+
+00:05:24.803 --> 00:05:25.953
+It&#x27;s a metric.
+
+00:05:25.953 --> 00:05:27.783
+That&#x27;s a big deal.
+
+00:05:27.783 --> 00:05:29.403
+And it&#x27;s square.
+
+00:05:29.403 --> 00:05:36.584
+And well yeah, you can tell me more now, because we talked about something, a topic
+
+00:05:36.584 --> 00:05:40.563
+that&#x27;s a little more than symmetric last time.
+
+00:05:40.563 --> 00:05:45.243
+The matrix A transpose A will be positive, definite.
+
+00:05:45.243 --> 00:05:50.163
+It&#x27;s eigenvalues are greater or equal to 0.
+
+00:05:50.163 --> 00:05:54.363
+And that will mean that we can take their square roots.
+
+00:05:54.363 --> 00:05:55.893
+And that&#x27;s what we will do.

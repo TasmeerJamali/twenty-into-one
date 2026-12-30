@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.714
+Art or the like, but in Scratch, which is a graphical programming language designed
+
+00:00:03.714 --> 00:00:08.419
+about 20 years ago from our friends down the road at MIT&#x27;s Media Lab, it represents
+
+00:00:08.419 --> 00:00:13.067
+pretty much everything we&#x27;re going to be doing fundamentally over the next several
+
+00:00:13.067 --> 00:00:16.582
+weeks in more modern languages like C and Python, more textual
+
+00:00:16.582 --> 00:00:17.829
+languages if you will.
+
+00:00:18.039 --> 00:00:21.155
+I bet I could ask the group here what does this program do when you
+
+00:00:21.155 --> 00:00:22.039
+click a green flag.
+
+00:00:22.699 --> 00:00:27.564
+Well, it says hello world on the screen, because with Scratch, you have the ability
+
+00:00:27.564 --> 00:00:32.370
+to express yourself with functions and loops and conditionals and all of this, but
+
+00:00:32.370 --> 00:00:34.539
+by using drag and drop puzzle pieces.
+
+00:00:34.708 --> 00:00:38.012
+One, we have this palette of puzzle pieces at left.
+
+00:00:38.012 --> 00:00:42.562
+The blue ones relate to motion, the purple ones relate to looks, the pink ones
+
+00:00:42.562 --> 00:00:44.312
+relate to sound, and so forth.
+
+00:00:44.312 --> 00:00:47.723
+So the color of the blocks just roughly categorizes what that
+
+00:00:47.723 --> 00:00:49.232
+block&#x27;s purpose in life is.
+
+00:00:49.232 --> 00:00:53.132
+We&#x27;re going to be able to use those puzzle pieces by dragging and dropping them from
+
+00:00:53.132 --> 00:00:53.782
+left to right.
+
+00:00:53.782 --> 00:00:56.707
+In the right here, in the middle of the screen is where I&#x27;m going to
+
+00:00:56.707 --> 00:00:57.782
+write my actual programs.
+
+00:00:57.782 --> 00:01:01.617
+This is where I&#x27;ll drag and drop these puzzle pieces, lock them together, and
+
+00:01:01.617 --> 00:01:02.762
+actually write my code.
+
+00:01:03.031 --> 00:01:05.281
+Well, I&#x27;m going to be controlling one or more sprites.
+
+00:01:05.281 --> 00:01:08.771
+Much like in the world of games are familiar, a sprite is like a character that you
+
+00:01:08.771 --> 00:01:09.781
+might see on the screen.
+
+00:01:09.781 --> 00:01:12.988
+The default character in the world of Scratch is, in fact, a cat
+
+00:01:12.988 --> 00:01:14.041
+that looks like this.
+
+00:01:14.041 --> 00:01:18.664
+And if in this case, I have just one cat, I can then make that cat do things in his
+
+00:01:18.664 --> 00:01:23.344
+own little world at top right by making the cat move up, down, left, right, spinning
+
+00:01:23.344 --> 00:01:25.461
+around, or doing other things as well.
+
+00:01:25.461 --> 00:01:29.319
+But if you want to introduce a dog or a bird or any number of other custom
+
+00:01:29.319 --> 00:01:32.760
+characters, you just add more sprites and they get their own place
+
+00:01:32.760 --> 00:01:33.750
+in that same world.
+
+00:01:33.892 --> 00:01:38.249
+So there exists in the world of Scratch, not quite the same jargon that I&#x27;m using
+
+00:01:38.249 --> 00:01:42.392
+now functions and conditionals and loops that&#x27;s more of the programmer&#x27;s way.
+
+00:01:42.562 --> 00:01:46.562
+This is more of the child friendly way, but it&#x27;s really the same idea under events.
+
+00:01:46.752 --> 00:01:50.772
+You have puzzle pieces that represent things that can happen while
+
+00:01:50.772 --> 00:01:52.052
+the world is running.
+
+00:01:52.302 --> 00:01:55.395
+So for instance, the first one here is sort of the canonical when the
+
+00:01:55.395 --> 00:01:56.382
+green flag is clicked.
+
+00:01:56.502 --> 00:01:57.412
+Why is that relevant?
+
+00:01:57.582 --> 00:02:01.289
+Well, in the two dimensional world that Scratch lives in, there&#x27;s a stop sign which
+
+00:02:01.289 --> 00:02:03.612
+means stop, and there&#x27;s a green flag which means go.
+
+00:02:03.622 --> 00:02:08.190
+So I can therefore drag one of these puzzle pieces over here so that when I click
+
+00:02:08.190 --> 00:02:11.462
+that green flag, the cat will in fact do something for me.

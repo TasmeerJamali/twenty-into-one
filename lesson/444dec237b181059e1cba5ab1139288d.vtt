@@ -1,0 +1,364 @@
+WEBVTT
+
+00:00:00.486 --> 00:00:03.446
+So let&#x27;s see if we can&#x27;t make some mashups now.
+
+00:00:03.616 --> 00:00:08.267
+Take some arrays, take some link lists, literally mash them together into a sort of
+
+00:00:08.267 --> 00:00:12.973
+Frankenstein data structure and see if we can&#x27;t get some of the speed of arrays, but
+
+00:00:12.973 --> 00:00:14.486
+the dynamism of link lists.
+
+00:00:14.536 --> 00:00:15.776
+And so I give you trees.
+
+00:00:15.826 --> 00:00:19.323
+If you think about it in your mind&#x27;s eye what a family tree looks like, where you
+
+00:00:19.323 --> 00:00:22.778
+typically have some parents and then some children and some grandchildren and so
+
+00:00:22.778 --> 00:00:26.318
+forth, it&#x27;s this sort of tree-like structure, even though by convention it&#x27;s drawn
+
+00:00:26.318 --> 00:00:28.866
+top down instead of bottom up like trees in the real world.
+
+00:00:28.906 --> 00:00:32.776
+But the top of that family tree we&#x27;re going to call the root of the tree.
+
+00:00:32.866 --> 00:00:34.656
+It just so happens to indeed grow down.
+
+00:00:34.866 --> 00:00:39.092
+But a tree is a very common data structure and it&#x27;s interesting vis a vis arrays and
+
+00:00:39.092 --> 00:00:42.866
+linked lists in that it&#x27;s the first of our two dimensional data structures.
+
+00:00:42.946 --> 00:00:47.326
+An array is effectively just a Single dimension along from left to right.
+
+00:00:47.486 --> 00:00:50.642
+A link list is essentially the same, even though in reality it might be up, down,
+
+00:00:50.642 --> 00:00:51.616
+left and right in memory.
+
+00:00:51.656 --> 00:00:54.406
+It&#x27;s still just one thing stitched together in a single dimension.
+
+00:00:54.486 --> 00:00:59.100
+A tree adds now a second dimension and specifically useful for us is what we&#x27;re
+
+00:00:59.100 --> 00:01:03.656
+going to call binary search trees, which is spoiler, going to give us back the
+
+00:01:03.656 --> 00:01:08.154
+ability to use binary search, but we&#x27;re going to store the data a little more
+
+00:01:08.154 --> 00:01:09.906
+cleverly than in arrays alone.
+
+00:01:09.906 --> 00:01:13.824
+Instead of storing our data in one dimension in a binary search tree, we&#x27;re going to
+
+00:01:13.824 --> 00:01:17.696
+Store in effect in two different dimensions and that&#x27;s going to gain us some speed.
+
+00:01:17.864 --> 00:01:23.054
+Remember, in general, a binary search tree is a tree.
+
+00:01:23.054 --> 00:01:26.734
+It&#x27;s binary, and it has the search property.
+
+00:01:26.734 --> 00:01:27.994
+Those three things.
+
+00:01:27.994 --> 00:01:29.354
+This is a rooted binary tree.
+
+00:01:29.354 --> 00:01:30.504
+It has a root.
+
+00:01:30.504 --> 00:01:33.564
+It&#x27;s binary, so there&#x27;s a left child and a right child.
+
+00:01:33.564 --> 00:01:35.964
+Some nodes lack a right or left child.
+
+00:01:35.964 --> 00:01:38.734
+Some nodes lack both.
+
+00:01:38.734 --> 00:01:40.474
+Every node has a key.
+
+00:01:40.474 --> 00:01:41.804
+This is the search part.
+
+00:01:41.804 --> 00:01:46.114
+You store key in every node, and you have this BST property, or also called the
+
+00:01:46.114 --> 00:01:50.696
+search property, that every node-- if you have a node the stores key x, everybody in
+
+00:01:50.696 --> 00:01:55.278
+the left subtree stores a key that&#x27;s less than or equal to x, and everyone that&#x27;s in
+
+00:01:55.278 --> 00:01:58.824
+the right subtree stores a key that&#x27;s greater than or equal to x.
+
+00:01:58.824 --> 00:02:03.648
+So not just the left and right children, but every descendant way down there is
+
+00:02:03.648 --> 00:02:04.564
+smaller than x.
+
+00:02:04.564 --> 00:02:07.064
+Every descendent way down there is greater than x.
+
+00:02:07.500 --> 00:02:12.001
+So in short, a binary search tree you can kind of think of as an amalgam of, or
+
+00:02:12.001 --> 00:02:16.802
+rather a variant of a linked list, except that every node has as many as 2 pointers
+
+00:02:16.802 --> 00:02:20.851
+instead of one, which is what gives us now this this second dimension.
+
+00:02:20.971 --> 00:02:23.391
+And in fact this translates pretty nicely to code.
+
+00:02:23.431 --> 00:02:27.753
+In fact, if we consider how we implemented in a linked list, a node, recall that it
+
+00:02:27.753 --> 00:02:31.815
+looked like this where you got a number in each node and a pointer to the next
+
+00:02:31.815 --> 00:02:33.221
+element in the linked list.
+
+00:02:33.391 --> 00:02:33.641
+Well, I.
+
+00:02:33.761 --> 00:02:37.987
+Think for a binary search tree we can sort of borrow this as inspiration, make a
+
+00:02:37.987 --> 00:02:42.265
+little more room because we need two pointers instead of 1, and I&#x27;m just going to
+
+00:02:42.265 --> 00:02:46.649
+call the left child the left pointer and the right pointer, but here is the 3 times
+
+00:02:46.649 --> 00:02:50.927
+as much space, give or take, because I now have 3 elements associated 2 pieces of
+
+00:02:50.927 --> 00:02:54.361
+metadata and 1 piece of data that I actually care about to stitch
+
+00:02:54.361 --> 00:02:55.681
+this thing here together.
+
+00:02:56.270 --> 00:03:01.589
+And I dare say now that we have a two dimensional tree data structure, consider how
+
+00:03:01.589 --> 00:03:03.640
+you might find a number therein.
+
+00:03:03.810 --> 00:03:05.470
+Suppose I&#x27;m searching for the number 5.
+
+00:03:05.640 --> 00:03:08.968
+Well, I start at the root of the data structure and even though our human eyes
+
+00:03:08.968 --> 00:03:11.656
+obviously know where we&#x27;re going, notice what&#x27;s important about
+
+00:03:11.656 --> 00:03:12.680
+this binary search tree.
+
+00:03:12.850 --> 00:03:17.390
+If I go to the root of the note of the tree, I see the 44 is obviously less than 5.
+
+00:03:17.510 --> 00:03:18.390
+What does this mean?
+
+00:03:18.640 --> 00:03:21.720
+This means I can divide and. the problem right off the bat.
+
+00:03:21.890 --> 00:03:26.210
+I know that 5 is going to be to the right of this node, which means effectively if
+
+00:03:26.210 --> 00:03:30.636
+you think in your mind&#x27;s eye about snipping the branch there, I have just halved the
+
+00:03:30.636 --> 00:03:33.640
+problem essentially like dividing the phone book in half.
+
+00:03:33.770 --> 00:03:34.140
+Why?
+
+00:03:34.310 --> 00:03:38.441
+Because I don&#x27;t even waste time looking at this subtree, the left child
+
+00:03:38.441 --> 00:03:39.430
+of the 4 element.
+
+00:03:39.810 --> 00:03:44.347
+Meanwhile, if I go from the root to its right child here, I see the number 6.5, of
+
+00:03:44.347 --> 00:03:48.995
+course, is less than 6, so this is effectively like snipping off that child. because
+
+00:03:48.995 --> 00:03:53.587
+I don&#x27;t need to go further there because I know a smaller element is going to be in
+
+00:03:53.587 --> 00:03:57.350
+this direction, and that&#x27;s the key property of a binary search tree.
+
+00:03:57.390 --> 00:04:00.560
+It&#x27;s not just a family tree with numbers all over the place.
+
+00:04:00.720 --> 00:04:02.350
+They follow a certain pattern.
+
+00:04:02.600 --> 00:04:07.233
+Every element is going to be greater than its left child and less than its right
+
+00:04:07.233 --> 00:04:11.866
+child, assuming you don&#x27;t have identical values, and that property is actually a
+
+00:04:11.866 --> 00:04:16.384
+recursive one to borrow terminology from a couple of weeks back, recall that a
+
+00:04:16.384 --> 00:04:17.890
+recursive function is one.
+
+00:04:18.310 --> 00:04:22.961
+That calls itself a recursive data structure like the pyramid in Mario is a data
+
+00:04:22.961 --> 00:04:25.810
+structure that can be defined in terms of itself.
+
+00:04:25.970 --> 00:04:30.134
+Well, a binary search tree is a recursive property insofar as if it applies to this
+
+00:04:30.134 --> 00:04:31.890
+node, it also applies to this note.
+
+00:04:32.010 --> 00:04:35.770
+Case in 0.2 is greater than 1, but it&#x27;s also less than 3.
+
+00:04:35.890 --> 00:04:36.770
+It&#x27;s true over here.
+
+00:04:36.810 --> 00:04:39.890
+6 is greater than 5, but less than 7, and it&#x27;s technically.
+
+00:04:40.220 --> 00:04:44.534
+True of the leaf nodes because the definition is at least not violated there because
+
+00:04:44.534 --> 00:04:46.640
+they don&#x27;t even have children themselves.
+
+00:04:46.720 --> 00:04:49.157
+So this is a binary search tree because of that pattern.
+
+00:04:49.167 --> 00:04:51.983
+Well, we can pluck off the easy case first, the base case.
+
+00:04:52.023 --> 00:04:56.013
+If the tree itself is null, like if you hand me nothing, I&#x27;ll give you your answer
+
+00:04:56.013 --> 00:04:59.273
+right now, false, like there&#x27;s no number here if the tree is empty.
+
+00:04:59.313 --> 00:05:00.183
+So that&#x27;s easy.
+
+00:05:00.443 --> 00:05:04.103
+Otherwise, if the number you&#x27;re looking for is less than.
+
+00:05:04.233 --> 00:05:06.603
+The number in the current node.
+
+00:05:06.773 --> 00:05:09.353
+So tree is what&#x27;s passed in a pointer to the root.
+
+00:05:09.523 --> 00:05:13.483
+So if you follow the arrow, you can get inside of that value and see its number.
+
+00:05:13.773 --> 00:05:18.052
+If the number you&#x27;re looking for is less than that, OK, you want to what snip off
+
+00:05:18.052 --> 00:05:20.483
+the right tree and dive down the left subtree.
+
+00:05:20.523 --> 00:05:25.603
+So you search the tree&#x27;s left child for the same number.
+
+00:05:26.143 --> 00:05:29.983
+Else if the number you&#x27;re looking for is greater than that number, you search.
+
+00:05:30.443 --> 00:05:33.233
+For the trees, right, child, for that same number.
+
+00:05:33.523 --> 00:05:35.483
+And the 4th and final scenario is what?
+
+00:05:35.603 --> 00:05:40.900
+Well, if the number you&#x27;re looking for equals the number in the current node, you
+
+00:05:40.900 --> 00:05:42.143
+got it return true.
+
+00:05:42.375 --> 00:05:46.891
+So long story short, when it comes to binary search trees, by themselves they don&#x27;t
+
+00:05:46.891 --> 00:05:48.916
+necessarily guarantee any balance.
+
+00:05:48.916 --> 00:05:52.829
+So even though theoretically, yes, it&#x27;s big O of log n, which is fantastic, not if
+
+00:05:52.829 --> 00:05:56.646
+you get a perverse set of inputs that just happen to be, for instance, the worst
+
+00:05:56.646 --> 00:05:58.506
+possible scenario-- now, it is fixable.
+
+00:05:58.506 --> 00:06:02.675
+And, in fact, in higher level courses in computer science, specifically on
+
+00:06:02.675 --> 00:06:07.294
+algorithms and data structures, you&#x27;ll be introduced, if you go down that road, of
+
+00:06:07.294 --> 00:06:11.800
+how you can tweak the code for insertion and deletion in a binary search tree to
+
+00:06:11.800 --> 00:06:13.546
+make these fixes along the way.
+
+00:06:13.546 --> 00:06:16.482
+And it&#x27;s going to cost you a few more steps to fix things when they
+
+00:06:16.482 --> 00:06:17.226
+get out of whack.
+
+00:06:17.226 --> 00:06:21.101
+But if you do it every insertion or every deletion, at least you
+
+00:06:21.101 --> 00:06:22.856
+can maintain a balanced tree.
+
+00:06:22.856 --> 00:06:25.226
+And you&#x27;ll learn about different types of balanced trees.
+
+00:06:25.226 --> 00:06:30.263
+But for our purposes now, we don&#x27;t necessarily get that property even if we do want
+
+00:06:30.263 --> 00:06:33.025
+log n unless you keep it balanced along the way.

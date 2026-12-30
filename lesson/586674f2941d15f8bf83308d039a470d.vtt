@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.052 --> 00:00:07.132
+The first step that you do is you build max-heap from the unordered array.
+
+00:00:12.102 --> 00:00:18.092
+Then you find the maximum element AA .
+
+00:00:18.092 --> 00:00:21.532
+All of this I&#x27;ve said multiple times.
+
+00:00:21.532 --> 00:00:30.600
+Now the key step is, you could do extract max, but one nice way of handling this, is
+
+00:00:30.600 --> 00:00:34.162
+to swap the elements AA with AA .
+
+00:00:36.652 --> 00:00:40.842
+Let me write this out and explain exactly what that means.
+
+00:00:40.842 --> 00:00:47.322
+Now the maximum element is at the end of the array.
+
+00:00:52.032 --> 00:00:53.222
+When you do the swap.
+
+00:00:53.222 --> 00:00:57.822
+That&#x27;s the one step that I will have to spend another minute on.
+
+00:00:57.822 --> 00:01:10.212
+Now we discard node n from the heap, simply by decrementing heap size.
+
+00:01:10.212 --> 00:01:17.742
+So the heap becomes n minus 1 in size from n in the first iteration.
+
+00:01:17.742 --> 00:01:29.504
+Now the new root after the swap may violate max-heap, we&#x27;ll call it the max-heap
+
+00:01:29.504 --> 00:01:35.532
+property, but the children are max-heaps.
+
+00:01:38.862 --> 00:01:41.662
+So that&#x27;s the one node that can possibly violate it.
+
+00:01:41.662 --> 00:01:50.962
+So what that means, is we can run max-heapify to fix this.
+
+00:01:50.962 --> 00:01:52.282
+And that&#x27;s it .
+
+00:01:52.667 --> 00:02:00.053
+So this whole thing takes order n log n time, because even though build-max-heap is
+
+00:02:00.053 --> 00:02:07.541
+order n and max element is constant time, swapping the elements is constant time.
+
+00:02:07.541 --> 00:02:15.571
+But running max-heapify is order log n time, and you have n steps.
+
+00:02:15.571 --> 00:02:20.611
+So you have an order n log n algorithm.

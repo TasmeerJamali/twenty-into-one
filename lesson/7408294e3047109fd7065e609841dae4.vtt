@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.090 --> 00:00:03.874
+And what we&#x27;re going to take advantage of is a function built into more recent
+
+00:00:03.874 --> 00:00:07.173
+versions of JavaScript and supported by most major browsers now, and
+
+00:00:07.173 --> 00:00:08.580
+it&#x27;s a function called fetch.
+
+00:00:08.580 --> 00:00:11.880
+And what fetch is going to do is it is going to make a web request.
+
+00:00:11.880 --> 00:00:13.630
+It is going to query some website.
+
+00:00:13.630 --> 00:00:14.460
+It could be our own.
+
+00:00:14.460 --> 00:00:15.750
+It could be someone else&#x27;s.
+
+00:00:15.750 --> 00:00:20.300
+And it&#x27;s going to get back some HTTP response from that page.
+
+00:00:20.300 --> 00:00:21.260
+And I&#x27;m going to fetch.
+
+00:00:21.260 --> 00:00:24.196
+And the page I&#x27;m going to fetch
+
+00:00:24.196 --> 00:00:29.310
+is this URL-- api.exchangeratesapi.io/latest?base=USD.
+
+00:00:29.310 --> 00:00:33.445
+And the only reason I happen to know how this API works is because I&#x27;ve read the
+
+00:00:33.445 --> 00:00:37.321
+API&#x27;s documentation that describes how the URL parameters work and what the
+
+00:00:37.321 --> 00:00:39.440
+structure of the data that I get back is.
+
+00:00:39.440 --> 00:00:43.050
+And so I&#x27;m here going to say go ahead and fetch from this URL.
+
+00:00:43.050 --> 00:00:48.806
+Make a HTTP request asking for additional information from this URL and get back
+
+00:00:48.806 --> 00:00:51.180
+what the results are going to be.
+
+00:00:51.180 --> 00:00:55.740
+And what fetch gives back to us is something in JavaScript known as a promise.
+
+00:00:55.740 --> 00:01:00.212
+And a promise is going to be a way of representing the idea that something is going
+
+00:01:00.212 --> 00:01:02.960
+to come back, but it may not come back immediately.
+
+00:01:03.292 --> 00:01:08.021
+And so when I get back the response, what I want to do is convert the response into
+
+00:01:08.021 --> 00:01:11.967
+JSON-- treat it as JSON data-- a JavaScript object, as something that
+
+00:01:11.967 --> 00:01:13.225
+I can then manipulate.
+
+00:01:13.225 --> 00:01:18.861
+And so what I can do is just use this as a function to say go
+
+00:01:18.861 --> 00:01:21.725
+ahead and return response.json.
+
+00:01:21.725 --> 00:01:26.015
+And so what this is saying is go ahead and get me the latest exchange rates.
+
+00:01:26.015 --> 00:01:29.035
+And then after that&#x27;s done-- this is an asynchronous process.
+
+00:01:29.035 --> 00:01:30.345
+It might take some time.
+
+00:01:30.345 --> 00:01:33.725
+But once I get back those results, then run this function.
+
+00:01:33.725 --> 00:01:37.715
+Take the response and return the JSON version of the response.
+
+00:01:37.715 --> 00:01:42.715
+Convert that response into just the raw JSON data, such that I can use that data to
+
+00:01:42.715 --> 00:01:45.125
+then access the currency exchange rates.
+
+00:01:45.125 --> 00:01:49.535
+And it turns out that with arrow functions, if you ever have a very simple function
+
+00:01:49.535 --> 00:01:53.998
+that all it&#x27;s doing is taking something and returning something else, I can simplify
+
+00:01:53.998 --> 00:01:58.355
+this function even further and I can omit the curly braces, I can omit the return.
+
+00:01:58.355 --> 00:02:01.835
+I can just say response arrow response.json.
+
+00:02:01.835 --> 00:02:07.172
+And this is a shorthand way of saying a function that takes as input the response
+
+00:02:07.172 --> 00:02:09.362
+and returns as output response.json.
+
+00:02:09.482 --> 00:02:14.425
+Well, if you remember back to the slides, if we want to post some JSON on, which we
+
+00:02:14.425 --> 00:02:18.952
+do, we&#x27;re going to have to have content-type application JSON on the header.
+
+00:02:18.952 --> 00:02:21.562
+And we must include a body that is a JSON string.
+
+00:02:25.002 --> 00:02:25.972
+So let&#x27;s do that.
+
+00:02:29.692 --> 00:02:30.832
+So we have method post.
+
+00:02:30.832 --> 00:02:33.682
+We also want to include some headers.
+
+00:02:33.682 --> 00:02:37.753
+The only one we care about is this thing called content-type, and
+
+00:02:37.753 --> 00:02:39.632
+it should be application/JSON.
+
+00:02:43.082 --> 00:02:46.172
+And again, that&#x27;s just telling the server, hey, here comes some JSONs.
+
+00:02:46.172 --> 00:02:47.542
+And where&#x27;s the JSON going to be?
+
+00:02:47.542 --> 00:02:50.692
+Well, it&#x27;s going to be in the body.
+
+00:02:50.692 --> 00:02:55.192
+I only know these configuration keys because I read the documentation on fetch.
+
+00:02:55.192 --> 00:03:00.802
+And so in order to put something in the request body, we have some-- an object here.
+
+00:03:00.802 --> 00:03:01.822
+What do want in object?
+
+00:03:01.822 --> 00:03:04.372
+We want the username, and we want the password.
+
+00:03:06.732 --> 00:03:08.272
+What are the values for the username?
+
+00:03:08.272 --> 00:03:12.172
+Well, the username is gonna be this.state.username.
+
+00:03:12.172 --> 00:03:15.682
+And the password is going to be this.state.password.
+
+00:03:18.842 --> 00:03:20.242
+But this isn&#x27;t JSON string.
+
+00:03:20.242 --> 00:03:22.322
+This is just a JavaScript object.
+
+00:03:22.322 --> 00:03:28.802
+And so if we want to make this a JSON string, there is this handy function called
+
+00:03:28.802 --> 00:03:35.202
+JSON.stringify, which takes a JavaScript object and turns it into a JSON string.
+
+00:03:39.232 --> 00:03:40.962
+So let&#x27;s go ahead and send that fetch.

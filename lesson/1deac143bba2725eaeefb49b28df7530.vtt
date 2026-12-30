@@ -1,0 +1,130 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:04.450
+On Booleans, you can do some logic operators.
+
+00:00:04.450 --> 00:00:09.440
+And the simplest is just inverting.
+
+00:00:09.440 --> 00:00:16.280
+So if a is a variable that has a Boolean value, not a is just going to invert it.
+
+00:00:16.280 --> 00:00:21.450
+So if a is true, then not a is false, and vice versa.
+
+00:00:21.450 --> 00:00:24.770
+This is a table that sort of represents what I&#x27;ve said here.
+
+00:00:24.770 --> 00:00:28.580
+So you can do-- you can use and and or.
+
+00:00:28.580 --> 00:00:30.890
+These are key words in Python.
+
+00:00:30.890 --> 00:00:36.680
+You can use those two key words on variables, on Boolean variables.
+
+00:00:36.680 --> 00:00:43.550
+And you get the result a and b is only true if both a and b are true.
+
+00:00:43.550 --> 00:00:49.850
+And a or b is only false if a and b are false.
+
+00:00:49.850 --> 00:00:53.400
+And this is the complete table just in case you need to reference it.
+
+00:00:53.858 --> 00:00:57.618
+Logical AND is true, if and only if both operands are true.
+
+00:00:57.618 --> 00:00:58.918
+Otherwise false.
+
+00:00:58.918 --> 00:00:59.798
+Where does that mean?
+
+00:00:59.798 --> 00:01:05.458
+So, let&#x27;s say that I am at a point in my code where I have two variables, x and y.
+
+00:01:05.458 --> 00:01:11.368
+And I want to decide whether to do something in my code based on if x is
+
+00:01:11.368 --> 00:01:12.928
+true and y is true.
+
+00:01:12.928 --> 00:01:16.283
+I only want to do it if both of them are true, otherwise I don&#x27;t want to go down
+
+00:01:16.283 --> 00:01:18.128
+that path because it&#x27;s not going to help me.
+
+00:01:18.128 --> 00:01:24.568
+What I can say is if x &amp; &amp; y.
+
+00:01:24.568 --> 00:01:29.961
+That will be a logical Boolean expression comparing x and y and taking a certain
+
+00:01:29.961 --> 00:01:32.388
+path based on what their values are.
+
+00:01:32.388 --> 00:01:36.783
+So, if x is true and y is true based on this truth table here, only then will we go
+
+00:01:36.783 --> 00:01:37.578
+down that path.
+
+00:01:37.578 --> 00:01:40.088
+If x, &amp; &amp; y.
+
+00:01:40.088 --> 00:01:45.468
+It&#x27;s only true-- the and is only true if x is true and y is true.
+
+00:01:45.468 --> 00:01:49.518
+If either one is false, as we see the truth table, then both x and y are not true.
+
+00:01:49.518 --> 00:01:52.833
+And so, x &amp; &amp; y is false.
+
+00:01:52.833 --> 00:01:53.894
+And NOT&#x27;s pretty straightforward.
+
+00:01:53.894 --> 00:01:55.594
+It inverts the value of its operand.
+
+00:01:55.594 --> 00:01:58.844
+If x is true, then not x is false.
+
+00:01:58.844 --> 00:02:02.724
+If x is false, then not x is true.
+
+00:02:02.724 --> 00:02:07.994
+Sometimes you&#x27;ll hear this symbol pronounced as bang or exclamation or not.
+
+00:02:07.994 --> 00:02:09.494
+It&#x27;s pretty much all the same thing.
+
+00:02:09.494 --> 00:02:13.439
+In case you hear that spoken and you&#x27;re not sure what that means, it&#x27;s just the
+
+00:02:13.439 --> 00:02:16.375
+exclamation point, but sometimes it&#x27;s called a couple different things.
+
+00:02:16.375 --> 00:02:22.090
+Well, here, notice how I&#x27;m recommending poker if difficulty is &quot;Difficult&quot; and
+
+00:02:22.090 --> 00:02:24.083
+players is &quot;Multiplayer.&quot;
+
+00:02:24.083 --> 00:02:29.479
+Well, I could represent that same question I just asked in English-- is difficulty
+
+00:02:29.479 --> 00:02:34.546
+equal to &quot;Difficult&quot; and players equal to &quot;Multiplayer&quot;-- in a single logical
+
+00:02:34.546 --> 00:02:38.363
+expression using another Boolean operator, one called AND.
+
+00:02:38.363 --> 00:02:46.015
+So I&#x27;ll go ahead and say, if difficulty == &quot;Difficult&quot; and players == &quot;Multiplayer,&quot;
+
+00:02:46.015 --> 00:02:50.843
+in this case, in that case, we would recommend poker.

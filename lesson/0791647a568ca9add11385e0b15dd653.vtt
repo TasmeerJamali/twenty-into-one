@@ -1,0 +1,208 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.380
+So the Pillow library gives me access to something called an Image that I can use to
+
+00:00:05.380 --> 00:00:09.601
+represent and manipulate images that I might have on my own file
+
+00:00:09.601 --> 00:00:11.119
+system, on my computer.
+
+00:00:11.119 --> 00:00:17.571
+So using this Image class, I can actually go ahead and try to open up an image, and
+
+00:00:17.571 --> 00:00:22.469
+I can do so using a method of the Image class, one called open.
+
+00:00:22.469 --> 00:00:28.310
+I can access it using Image.Open, and I&#x27;ll give as input to open, in this case, the
+
+00:00:28.310 --> 00:00:31.829
+name of the file I&#x27;m hoping to open now in Python.
+
+00:00:31.829 --> 00:00:36.866
+Very similar in spirit to me clicking on this file on the left-hand side in .jpeg
+
+00:00:36.866 --> 00:00:42.028
+and seeing what&#x27;s inside of it, open goes ahead and opens that image for use within
+
+00:00:42.028 --> 00:00:43.459
+my Python program here.
+
+00:00:43.459 --> 00:00:48.179
+Now open, this method here, returns to me an image object.
+
+00:00:48.179 --> 00:00:53.851
+So I&#x27;ll go ahead and use this img variable to refer to my image that I have now
+
+00:00:53.851 --> 00:00:56.083
+opened using the Pillow library.
+
+00:00:56.655 --> 00:01:01.666
+Now while we&#x27;re here, we might have seen before that it&#x27;s maybe not best practice to
+
+00:01:01.666 --> 00:01:06.319
+get in the habit of defining explicitly when we&#x27;re going to open and close our
+
+00:01:06.319 --> 00:01:10.375
+images, in part because we&#x27;ll often forget to close things later on.
+
+00:01:10.375 --> 00:01:12.135
+So why don&#x27;t I do this instead?
+
+00:01:12.135 --> 00:01:18.345
+I&#x27;ll go ahead and use with, with image.open as img.
+
+00:01:18.345 --> 00:01:24.677
+And as long as I&#x27;m indented within this with block, I&#x27;m now able in this case to see
+
+00:01:24.677 --> 00:01:26.335
+my image being opened.
+
+00:01:26.335 --> 00:01:29.365
+And I can run all kinds of functions on it as well.
+
+00:01:29.365 --> 00:01:34.234
+So as long as we&#x27;re indented, we have access to this variable called img, which is,
+
+00:01:34.234 --> 00:01:37.225
+in this case, the image I&#x27;ve opened called in.jpeg.
+
+00:01:37.833 --> 00:01:42.209
+Well, one thing we could do is get a sense for the size and the format of this
+
+00:01:42.209 --> 00:01:45.583
+image, thanks to various attributes of this image object.
+
+00:01:45.583 --> 00:01:51.163
+So I could, for instance, try printing img.size.
+
+00:01:51.163 --> 00:01:55.693
+And this actually gives me access to the size of the image in pixels.
+
+00:01:55.693 --> 00:02:01.607
+I could also print-- I could also print img.format, and this, for me, will show me
+
+00:02:01.607 --> 00:02:07.233
+the format of the image, like what file type it is, if I&#x27;m not sure initially.
+
+00:02:07.233 --> 00:02:12.808
+So I&#x27;ll go ahead and run Python of image.py, and hopefully, fingers crossed, we&#x27;ll
+
+00:02:12.808 --> 00:02:14.983
+see some information down below.
+
+00:02:14.983 --> 00:02:22.533
+So it seems like this image in .jpeg, its size is 1,052 by 720.
+
+00:02:22.533 --> 00:02:28.873
+So maybe 1,052 pixels across and 720 pixels up, or vertical.
+
+00:02:28.873 --> 00:02:34.725
+And this image&#x27;s format seems to be a jpeg, which makes sense, because it has the
+
+00:02:34.725 --> 00:02:36.603
+.jpeg file extension here.
+
+00:02:36.625 --> 00:02:39.430
+One thing we could do is very simply rotate it.
+
+00:02:39.430 --> 00:02:45.060
+So here, if we look back at our image in .jpeg, we&#x27;ll see it is upside down.
+
+00:02:45.060 --> 00:02:51.210
+So we maybe want to rotate it another 180 degrees to put it right side up.
+
+00:02:51.210 --> 00:02:54.520
+Well in image.py, I can do just that.
+
+00:02:54.520 --> 00:03:00.940
+I could say something like img.rotate.
+
+00:03:00.940 --> 00:03:05.120
+And I&#x27;ll add in the degrees I want to rotate this image.
+
+00:03:05.120 --> 00:03:08.400
+In this case, 180 to put it back right side up.
+
+00:03:08.400 --> 00:03:13.080
+I&#x27;ll then store this updated image in the img variable.
+
+00:03:13.080 --> 00:03:19.657
+And now, if I want to, let&#x27;s say, save this updated image, I can do so by calling
+
+00:03:19.657 --> 00:03:25.910
+img.save and giving some particular file name, like out.jpeg, just like this.
+
+00:03:25.910 --> 00:03:31.350
+So to be clear, I&#x27;m opening in.jpeg, rotating it, thanks to Pillow with this rotate
+
+00:03:31.350 --> 00:03:36.200
+method, and then saving it, again thanks to Pillow, with this save method.
+
+00:03:36.200 --> 00:03:42.300
+I&#x27;ll go ahead and run Python of image.py and we&#x27;ll see nothing in the terminal.
+
+00:03:42.300 --> 00:03:46.590
+But you might have seen over here I now have a file, out.jpeg.
+
+00:03:46.590 --> 00:03:51.833
+I&#x27;ll open it up and we&#x27;ll see this is that image, but now right side up.
+
+00:03:51.874 --> 00:03:54.424
+One thing we could do is apply filters to images.
+
+00:03:54.424 --> 00:03:55.664
+Have a bit of fun here.
+
+00:03:55.664 --> 00:04:00.962
+We could rotate it certainly to fix the image, but along the way, maybe apply a fun
+
+00:04:00.962 --> 00:04:03.324
+filter to learn more about the image.
+
+00:04:03.324 --> 00:04:07.760
+Well, one filter we can apply is a blur filter to make it look a
+
+00:04:07.760 --> 00:04:09.354
+little bit more blurry.
+
+00:04:09.354 --> 00:04:14.184
+And to access image filters in the Pillow library, I can do this.
+
+00:04:14.184 --> 00:04:18.784
+From PIL, import imageFilter.
+
+00:04:18.784 --> 00:04:24.084
+So imageFilter here is a class that I can then use to apply various image filters.
+
+00:04:24.084 --> 00:04:28.744
+And I can actually apply them to my image by using a method, filter.
+
+00:04:28.744 --> 00:04:34.684
+So I can type img.filter, and then give as input the filter I want to apply.
+
+00:04:34.684 --> 00:04:40.019
+And by convention here, if I want to get the blur filter, I can type
+
+00:04:40.019 --> 00:04:42.294
+imageFilter.BLUR in all caps.
+
+00:04:42.294 --> 00:04:45.054
+I&#x27;ll now save this image.
+
+00:04:45.054 --> 00:04:50.987
+Well, I will update, let&#x27;s say, my image in the img variable and save that updated
+
+00:04:50.987 --> 00:04:53.664
+image using the Save method later on.
+
+00:04:53.664 --> 00:04:59.884
+I&#x27;ll type Python of image.py and let&#x27;s see the updated version of out.jpeg.
+
+00:04:59.884 --> 00:05:04.094
+Seems a little bit more blurry when compared to in.jpeg.
+
+00:05:04.094 --> 00:05:05.958
+So that filter has been applied here.

@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.969
+I&#x27;m going to introduce the idea of scope now.
+
+00:00:03.969 --> 00:00:10.309
+And scope just means-- is another word for environment.
+
+00:00:10.309 --> 00:00:16.041
+So if I told you that you could think of functions as little mini-programs, the
+
+00:00:16.041 --> 00:00:21.628
+scope of a function is going to be a completely separate environment than the
+
+00:00:21.628 --> 00:00:23.949
+environment of the main program.
+
+00:00:23.949 --> 00:00:29.329
+So as soon as you make a function call, behind the scenes what Python says is, OK
+
+00:00:29.329 --> 00:00:32.649
+I&#x27;m in the main program but I see a function call.
+
+00:00:32.649 --> 00:00:34.539
+I&#x27;m going to step out of this main program.
+
+00:00:34.539 --> 00:00:37.359
+I&#x27;m going to go off into this new environment.
+
+00:00:37.359 --> 00:00:41.615
+I&#x27;m going to create entirely new set of variables that just
+
+00:00:41.615 --> 00:00:43.779
+exist within this environment.
+
+00:00:43.779 --> 00:00:45.719
+I&#x27;m going to do some computations.
+
+00:00:45.719 --> 00:00:48.969
+When I see the return, I&#x27;m going to take this one return value.
+
+00:00:48.969 --> 00:00:53.605
+I&#x27;m going to exit that environment, and then I&#x27;m going to come back
+
+00:00:53.605 --> 00:00:54.989
+to the main program.
+
+00:00:54.989 --> 00:01:00.369
+So as you&#x27;re entering from one scope to another, you&#x27;re sort of passing these values
+
+00:01:00.369 --> 00:01:01.329
+back and forth.
+
+00:01:01.329 --> 00:01:06.939
+So when you&#x27;re entering a scope, you&#x27;re passing a variable back into the function.
+
+00:01:06.939 --> 00:01:11.917
+And when the function&#x27;s finished, you&#x27;re passing a value back to whoever called it.
+
+00:01:11.917 --> 00:01:19.031
+If an x exists, or any variable exists within a function body, when you leave
+
+00:01:19.031 --> 00:01:23.302
+that function, that variable is gone forever.
+
+00:01:23.302 --> 00:01:26.632
+These are just names.
+
+00:01:26.632 --> 00:01:29.212
+They have no intrinsic meaning.
+
+00:01:29.212 --> 00:01:35.629
+So one of the ways to think about it, and we&#x27;ll see this later when we get to
+
+00:01:35.629 --> 00:01:37.462
+classes-- a lot later.
+
+00:01:37.462 --> 00:01:45.210
+You could, if you wanted, think about this as really the name g.x, and you could
+
+00:01:45.210 --> 00:01:53.346
+really think of this as the name of f1.x, and you could think of this as the name of
+
+00:01:53.346 --> 00:01:58.382
+main.x, indicating that they&#x27;re really not the same.
+
+00:01:58.382 --> 00:02:02.722
+But it would be kind of a pain to write them all that way.
+
+00:02:02.722 --> 00:02:03.962
+OK?
+
+00:02:03.962 --> 00:02:08.332
+So different scopes have different names available to them.
+
+00:02:08.332 --> 00:02:12.992
+You can use the names in the scope, and you have to keep track of what they mean.
+
+00:02:13.792 --> 00:02:18.435
+When I run this program, Python of bank.py, I would hope based on my own intuition
+
+00:02:18.435 --> 00:02:22.110
+thus far that I&#x27;m going to see that my current balance is zero.
+
+00:02:22.110 --> 00:02:27.638
+That is to say, even though the balance variable is defined on line one, hopefully I
+
+00:02:27.638 --> 00:02:33.034
+can still print it online five inside of main, even though balance was not defined
+
+00:02:33.034 --> 00:02:34.350
+in my main function.
+
+00:02:34.350 --> 00:02:35.050
+Here we go.
+
+00:02:35.050 --> 00:02:35.730
+Hitting Enter.
+
+00:02:35.730 --> 00:02:37.770
+And voila, balance zero.
+
+00:02:37.770 --> 00:02:39.240
+So it does seem to work.
+
+00:02:39.240 --> 00:02:43.752
+Even if you declare a variable in Python outside of your functions, it appears that
+
+00:02:43.752 --> 00:02:44.730
+you can access it.
+
+00:02:44.730 --> 00:02:50.083
+You can read the value of that variable even inside of a function like main.
+
+00:02:50.083 --> 00:02:56.115
+Well, notice first here that emoticon, if you can see very slightly, is grayed out.
+
+00:02:56.115 --> 00:03:01.957
+And this is because Python, by default, wants us to specify that we&#x27;re trying to
+
+00:03:01.957 --> 00:03:07.215
+change some global variable inside of a function, this more local scope.
+
+00:03:07.215 --> 00:03:12.192
+So our side effect we want to have happen is to change this global variable, but
+
+00:03:12.192 --> 00:03:17.106
+because this isn&#x27;t always desirable, Python wants us to explicitly specify what
+
+00:03:17.106 --> 00:03:18.225
+we&#x27;re going to do.
+
+00:03:18.225 --> 00:03:23.435
+So to do this within the main function, what I can do is use this keyword called
+
+00:03:23.435 --> 00:03:28.905
+global, and I can specify after global the global variable I want to make accessible
+
+00:03:28.905 --> 00:03:31.965
+and modifiable within this particular function.
+
+00:03:31.965 --> 00:03:36.265
+And key thing there is it&#x27;s now modifiable, not just accessible.
+
+00:03:36.265 --> 00:03:40.941
+Notice how in say it was accessible to us, emoticon was, but in
+
+00:03:40.941 --> 00:03:42.945
+main, it wasn&#x27;t modifiable.
+
+00:03:42.945 --> 00:03:44.865
+I couldn&#x27;t update this variable.
+
+00:03:44.865 --> 00:03:50.405
+If I now say global emoticon, I&#x27;m able now to modify the actual value of that
+
+00:03:50.405 --> 00:03:55.369
+variable as a side effect-- not the return value here but just a side
+
+00:03:55.369 --> 00:03:57.413
+effect as this function runs.
+
+00:03:57.434 --> 00:04:01.814
+For a reasonably small script wherein you are simply trying to implement a script
+
+00:04:01.814 --> 00:04:06.085
+that has some global information, like an account balance that you then need to
+
+00:04:06.085 --> 00:04:09.924
+manipulate elsewhere, the global keyword is a solution to that problem.
+
+00:04:09.924 --> 00:04:14.913
+But generally speaking, in many languages, Python to some extent among them, using
+
+00:04:14.913 --> 00:04:20.024
+global variables tends to be frowned upon only because things can get messy quickly.
+
+00:04:20.024 --> 00:04:24.402
+And it can become less obvious quickly exactly where your information is stored, if
+
+00:04:24.402 --> 00:04:27.144
+some of it&#x27;s up here, some of it&#x27;s in your function.
+
+00:04:27.144 --> 00:04:32.174
+So generally, the rule of thumb is to use global variables sparingly.
+
+00:04:32.174 --> 00:04:36.634
+Though technically speaking, in Python these global variables are technically local
+
+00:04:36.634 --> 00:04:40.824
+to our module if we were indeed implementing a library and not just a program.
+
+00:04:40.824 --> 00:04:43.997
+So in short, try to use global variables sparingly.

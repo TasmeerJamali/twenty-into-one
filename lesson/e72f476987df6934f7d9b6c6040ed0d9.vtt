@@ -1,0 +1,262 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.140
+So two vectors are orthogonal, are perpendicular, if and only if
+
+00:00:04.140 --> 00:00:05.822
+their dot product is 0.
+
+00:00:05.822 --> 00:00:11.852
+So if we have two vectors x and y, they are orthogonal if the angle between them is
+
+00:00:11.852 --> 00:00:16.502
+90 degrees. x.y is just proportional to the cosine of the angle.
+
+00:00:16.502 --> 00:00:18.922
+Cosine of 90 degrees is zero.
+
+00:00:18.922 --> 00:00:24.172
+So if two vectors are orthogonal, then their dot product will be zero.
+
+00:00:24.172 --> 00:00:29.672
+If their dot product is zero, then they&#x27;re orthogonal with each other.
+
+00:00:29.672 --> 00:00:36.595
+And using the notation we just developed, the vector projection of y along x is the
+
+00:00:36.595 --> 00:00:40.250
+zero vector, if those two vectors are orthogonal.
+
+00:00:40.276 --> 00:00:43.616
+But when I have a matrix, if I look at x transpose x and I get something which is
+
+00:00:43.616 --> 00:00:45.266
+the identity, how do I call this matrix?
+
+00:00:49.676 --> 00:00:50.666
+Orthonormal?
+
+00:00:50.666 --> 00:00:52.166
+Orthogonal, yeah.
+
+00:00:52.166 --> 00:00:53.486
+Orthonormal or orthogonal.
+
+00:00:53.486 --> 00:00:55.616
+So you call this thing an orthogonal matrix.
+
+00:00:55.616 --> 00:01:00.694
+And when it&#x27;s an orthogonal matrix, what it means is that the-- so this matrix here,
+
+00:01:00.694 --> 00:01:05.530
+if you look at the matrix xx transpose, the entries of this matrix are the inner
+
+00:01:05.530 --> 00:01:07.586
+products between the columns of x.
+
+00:01:07.586 --> 00:01:08.936
+That&#x27;s what&#x27;s happening.
+
+00:01:08.936 --> 00:01:12.126
+You can write it, and you will see that the entries of this
+
+00:01:12.126 --> 00:01:13.586
+matrix are linear products.
+
+00:01:13.586 --> 00:01:19.021
+If it&#x27;s the identity, that means that you get some 1&#x27;s and a bunch of 0&#x27;s, it means
+
+00:01:19.021 --> 00:01:23.606
+that all the inner products between 2 different columns is actually 0.
+
+00:01:23.606 --> 00:01:27.686
+What it means is that this matrix x is an orthonormal basis for your space.
+
+00:01:27.686 --> 00:01:29.796
+The columns form an orthonormal basis.
+
+00:01:29.796 --> 00:01:32.750
+So they&#x27;re basically as far from each other as they can.
+
+00:01:32.750 --> 00:01:35.740
+They have orthonormal columns.
+
+00:01:35.740 --> 00:01:37.260
+So that&#x27;s what one looks like.
+
+00:01:37.260 --> 00:01:44.473
+And then the key fact, orthonormal columns translates directly into that simple fact
+
+00:01:44.473 --> 00:01:49.969
+that you just keep remembering every time you see Q transpose Q,
+
+00:01:49.969 --> 00:01:52.630
+you&#x27;ve got the identity matrix.
+
+00:01:52.630 --> 00:01:54.060
+Let&#x27;s just see why.
+
+00:01:54.060 --> 00:02:00.370
+So Q transpose would be-- I&#x27;ll take those columns and make them into rows.
+
+00:02:03.210 --> 00:02:05.490
+And then I multiply by Q with the columns.
+
+00:02:09.000 --> 00:02:11.070
+And what do I get?
+
+00:02:11.070 --> 00:02:13.290
+Well hopefully, I get the identity matrix.
+
+00:02:19.410 --> 00:02:20.070
+Why?
+
+00:02:20.070 --> 00:02:26.883
+Because-- oh yeah, the normal part tells me that the length of each vector-- that&#x27;s
+
+00:02:26.883 --> 00:02:31.890
+the length squared Q transpose Q-- the length squared is one.
+
+00:02:31.890 --> 00:02:37.140
+So that gives me the one in the identity matrix all along the diagonal.
+
+00:02:37.140 --> 00:02:41.280
+And then Q transpose times a different Q is zero.
+
+00:02:41.280 --> 00:02:43.290
+That&#x27;s the ortho part.
+
+00:02:43.290 --> 00:02:45.750
+So that gives me the zeros.
+
+00:02:45.750 --> 00:02:53.141
+So that&#x27;s a simple identity, but it translates from a lot of words
+
+00:02:53.141 --> 00:02:55.000
+into a simple expression.
+
+00:02:55.042 --> 00:03:06.842
+If the answer is yes, yes when Q is square, the answer is yes.
+
+00:03:06.842 --> 00:03:15.641
+If Q is a square m a square matrix-- this is saying that a square matrix Q has that
+
+00:03:15.641 --> 00:03:17.762
+inverse on its left.
+
+00:03:17.762 --> 00:03:23.812
+But for square matrices, a left inverse, Q transpose is also a right inverse.
+
+00:03:23.812 --> 00:03:28.479
+So for a square matrix, if you have an inverse that works on one side, it will work
+
+00:03:28.479 --> 00:03:29.492
+on the other side.
+
+00:03:29.492 --> 00:03:32.192
+So the answer is yes in that case.
+
+00:03:32.192 --> 00:03:38.640
+And then in that case, that&#x27;s the case when we call Q is-- well, we really-- I don&#x27;t
+
+00:03:38.640 --> 00:03:42.862
+know what the right name would be, but here is the name
+
+00:03:42.862 --> 00:03:45.702
+everybody uses, an orthogonal matrix.
+
+00:03:52.332 --> 00:03:55.912
+And that&#x27;s only in their square case, square.
+
+00:04:00.832 --> 00:04:02.940
+Q is an orthogonal matrix.
+
+00:04:02.958 --> 00:04:10.205
+Oh, that makes me remember a highly important, very important property of Q.
+
+00:04:10.205 --> 00:04:10.774
+It
+
+00:04:10.774 --> 00:04:12.989
+doesn&#x27;t change length.
+
+00:04:12.989 --> 00:04:17.879
+The length of any vector is the same after you rotate it.
+
+00:04:17.879 --> 00:04:21.887
+The length of any vector is the same after you multiply by Q.
+
+00:04:21.887 --> 00:04:23.429
+Can I just do that?
+
+00:04:23.429 --> 00:04:31.509
+I claim any x, any vector x, I want to look at the length of Qx.
+
+00:04:31.509 --> 00:04:35.249
+And I claim it has the same length as x.
+
+00:04:35.249 --> 00:04:41.721
+Actually, that&#x27;s the reason in computations that orthogonal matrix are so much
+
+00:04:41.721 --> 00:04:46.949
+loved, because no overflow can happen with orthogonal matrices.
+
+00:04:46.949 --> 00:04:48.749
+The lengths don&#x27;t change.
+
+00:04:48.749 --> 00:04:55.439
+I can multiply by any number of orthogonal matrices and the length don&#x27;t change.
+
+00:04:55.439 --> 00:04:59.579
+Can we just see why that&#x27;s true?
+
+00:04:59.579 --> 00:05:01.289
+So what do we have to go on?
+
+00:05:01.289 --> 00:05:06.359
+What we have to go on is Q transpose Q equal I.
+
+00:05:06.359 --> 00:05:10.673
+Whatever we&#x27;re going to prove, it&#x27;s got to come out of that, because
+
+00:05:10.673 --> 00:05:11.879
+that&#x27;s all we know.
+
+00:05:11.879 --> 00:05:16.469
+So how do I use that to get that one?
+
+00:05:16.469 --> 00:05:20.079
+Well, we haven&#x27;t said a whole lot about length, but you&#x27;ll see it all now.
+
+00:05:20.079 --> 00:05:23.739
+It&#x27;ll be easier to prove that the squares are the same.
+
+00:05:23.739 --> 00:05:28.029
+So what&#x27;s the what&#x27;s the matrix expression for the length squared?
+
+00:05:28.029 --> 00:05:31.539
+What&#x27;s the right hand side of that equation?
+
+00:05:31.539 --> 00:05:33.819
+X transpose x, right?
+
+00:05:33.819 --> 00:05:37.179
+X transpose x gives me the sum of the squares.
+
+00:05:37.179 --> 00:05:40.289
+Pythagoras says that&#x27;s the length squared.
+
+00:05:40.289 --> 00:05:43.649
+So that right hand side is x transpose x.
+
+00:05:43.649 --> 00:05:46.149
+What&#x27;s the left side?
+
+00:05:46.149 --> 00:05:48.429
+It&#x27;s the length squared of this, of Qx.
+
+00:05:48.429 --> 00:05:54.909
+So it must be the same as Qx transpose Qx.
+
+00:05:54.909 --> 00:05:58.458
+And the claim is that that equation holds.

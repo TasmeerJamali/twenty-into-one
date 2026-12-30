@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.115 --> 00:00:03.873
+So now, I&#x27;d like some JavaScript, such that when I submit this form,
+
+00:00:03.873 --> 00:00:05.255
+we actually do something.
+
+00:00:05.255 --> 00:00:06.805
+So I&#x27;ll add a script tag.
+
+00:00:06.805 --> 00:00:14.559
+I want this JavaScript to run after the DOM content is loaded, so we&#x27;ll go ahead and
+
+00:00:14.559 --> 00:00:18.805
+add the usual DOMContentLoaded event listener.
+
+00:00:18.805 --> 00:00:22.445
+And now, I want to run code when the form is submitted.
+
+00:00:22.445 --> 00:00:29.385
+So I can say document.querySelector form .onsubmit =, and then I want
+
+00:00:29.385 --> 00:00:31.195
+to run a function.
+
+00:00:31.195 --> 00:00:33.961
+And I could use the keyword function again, but I can just use an arrow function,
+
+00:00:33.961 --> 00:00:35.395
+which will be a little bit faster to type.
+
+00:00:35.395 --> 00:00:38.900
+Just say, all right, here&#x27;s the function that I want to run when
+
+00:00:38.900 --> 00:00:40.105
+the form is submitted.
+
+00:00:40.105 --> 00:00:41.665
+And what would I like to do?
+
+00:00:41.665 --> 00:00:45.445
+Well, I&#x27;d first like to figure out, all right, what did the user actually type in?
+
+00:00:45.445 --> 00:00:53.595
+And what the user typed in, well, that&#x27;ll be document.querySelector #task .value.
+
+00:00:53.595 --> 00:00:55.005
+Get me the element with ID #task.
+
+00:00:55.005 --> 00:00:56.355
+That&#x27;s the input field.
+
+00:00:56.355 --> 00:01:01.455
+.value gets the value of the input field, which is what the user actually typed in.
+
+00:01:01.455 --> 00:01:05.145
+And I can save that as, like, const task.
+
+00:01:05.145 --> 00:01:08.565
+That is what it is the user typed in.
+
+00:01:08.565 --> 00:01:12.673
+And if I&#x27;m curious as to what the user typed in, I can actually print it
+
+00:01:12.673 --> 00:01:14.385
+out to the JavaScript console.
+
+00:01:14.385 --> 00:01:18.445
+And the way to do that is using a special function called console.log.
+
+00:01:18.445 --> 00:01:21.725
+And that just logs something to the console-- the equivalent of printing something
+
+00:01:21.725 --> 00:01:24.165
+out in Python, where it just shows up in the Python terminal.
+
+00:01:24.165 --> 00:01:27.615
+Here, this is going to show up in the JavaScript console.
+
+00:01:27.615 --> 00:01:31.284
+And one other thing I&#x27;ll add is by default, forms will try and submit when you press
+
+00:01:31.284 --> 00:01:33.425
+the Submit button, like take you to another page.
+
+00:01:33.425 --> 00:01:37.247
+We&#x27;ve seen this before already in the context of Django that when you submit a form
+
+00:01:37.247 --> 00:01:39.135
+it tries and submits another web request.
+
+00:01:39.135 --> 00:01:44.469
+If I want to prevent that behavior, stop the form from submitting, so stop form from
+
+00:01:44.469 --> 00:01:49.486
+submitting, I can return false at the end of my forum submission handler to say
+
+00:01:49.486 --> 00:01:51.455
+don&#x27;t actually submit the form.
+
+00:01:51.455 --> 00:01:55.320
+We&#x27;re going to do everything client side, everything just inside of the browser.
+
+00:01:55.740 --> 00:01:57.920
+But what I want to do is not console.log it.
+
+00:01:57.920 --> 00:02:03.660
+What I want to do is really create a new element that I&#x27;m going to add into my body
+
+00:02:03.660 --> 00:02:04.490
+of the HTML.
+
+00:02:04.490 --> 00:02:05.820
+So how can I do that?
+
+00:02:05.820 --> 00:02:10.359
+Well, to create a new element for my document, I can run a function called
+
+00:02:10.359 --> 00:02:15.020
+document.createElement followed by what type of element do I want to create.
+
+00:02:15.020 --> 00:02:20.620
+Well, I have an unordered list-- a ul-- and every item inside of an unordered list
+
+00:02:20.620 --> 00:02:22.190
+is a list item-- an li.
+
+00:02:22.190 --> 00:02:26.870
+So I&#x27;ll go ahead and create an li element, a list item.
+
+00:02:26.870 --> 00:02:31.190
+And I&#x27;ll save that in a variable that I&#x27;ll call li.
+
+00:02:31.190 --> 00:02:33.290
+So I&#x27;ve created a new list item.
+
+00:02:33.290 --> 00:02:38.858
+And this list item&#x27;s innerHTML-- the HTML content inside of that list item-- well,
+
+00:02:38.858 --> 00:02:44.290
+that&#x27;s just going to be task-- this variable from up here, which is whatever the
+
+00:02:44.290 --> 00:02:45.240
+user typed in.
+
+00:02:45.240 --> 00:02:49.331
+So I&#x27;ve now created a new list item and said what HTML should go inside
+
+00:02:49.331 --> 00:02:50.310
+of the list item.
+
+00:02:50.310 --> 00:02:53.060
+It should be whatever task the user typed in.
+
+00:02:53.060 --> 00:02:58.520
+And now, I&#x27;m going to say document.querySelector #tasks.
+
+00:02:58.520 --> 00:03:02.901
+Get me the element whose ID is tasks, and that&#x27;s going to be this unordered list
+
+00:03:02.901 --> 00:03:05.310
+here-- the unordered list whose ID is tasks.
+
+00:03:05.310 --> 00:03:11.521
+And if I have an HTML element, I can add a new element inside of
+
+00:03:11.521 --> 00:03:13.850
+it by saying .append li.
+
+00:03:13.850 --> 00:03:17.735
+And what that now is going to do is it&#x27;s going to say get me the unordered list
+
+00:03:17.735 --> 00:03:18.620
+whose ID is tasks.
+
+00:03:18.620 --> 00:03:21.860
+Get me the element whose ID is tasks via querySelector here.
+
+00:03:21.860 --> 00:03:26.944
+Once I have that element, append to the end of what&#x27;s inside of that element, this
+
+00:03:26.944 --> 00:03:32.090
+value li, which happens to be this new element that I&#x27;ve created-- a new list item.
+
+00:03:32.090 --> 00:03:34.700
+So I&#x27;ve been able to add a new HTML element.
+
+00:03:34.700 --> 00:03:40.419
+And this line of code is going to say add it to the DOM-- add it to the unordered
+
+00:03:40.419 --> 00:03:42.960
+list that I&#x27;m here now constructing.
+
+00:03:42.960 --> 00:03:45.440
+So now, I rerun this.
+
+00:03:45.440 --> 00:03:46.100
+I see tasks.
+
+00:03:46.100 --> 00:03:47.570
+I type in something like foo.
+
+00:03:47.570 --> 00:03:48.820
+I press Submit.
+
+00:03:48.820 --> 00:03:50.150
+And all right, foo now shows up.
+
+00:03:50.150 --> 00:03:54.230
+I type in something like-- or I delete that, type in bar, bar now shows up.
+
+00:03:54.230 --> 00:03:55.230
+I type in baz.
+
+00:03:55.230 --> 00:03:56.390
+Baz now shows up.

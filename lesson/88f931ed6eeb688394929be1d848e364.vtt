@@ -1,0 +1,268 @@
+WEBVTT
+
+00:00:00.281 --> 00:00:04.841
+So let&#x27;s do an analogy with people.
+
+00:00:04.841 --> 00:00:06.521
+Let&#x27;s say we have a person.
+
+00:00:06.521 --> 00:00:12.251
+A person-- this case, Justin Bieber-- is going to be an object.
+
+00:00:12.251 --> 00:00:13.691
+I&#x27;m an object.
+
+00:00:13.691 --> 00:00:15.371
+I&#x27;m like the number three.
+
+00:00:15.371 --> 00:00:16.241
+Bieber&#x27;s an object.
+
+00:00:16.241 --> 00:00:17.591
+He&#x27;s like number five.
+
+00:00:17.591 --> 00:00:18.741
+Different objects.
+
+00:00:18.741 --> 00:00:21.931
+Were both of type people.
+
+00:00:21.931 --> 00:00:23.841
+OK.
+
+00:00:23.841 --> 00:00:27.021
+Let&#x27;s say a person has different attributes.
+
+00:00:27.021 --> 00:00:32.331
+Let&#x27;s say we can-- let&#x27;s say he gets two attributes to begin with.
+
+00:00:32.331 --> 00:00:33.551
+He&#x27;s a singer and he&#x27;s rich.
+
+00:00:37.431 --> 00:00:41.001
+I can refer to this person object by many different names.
+
+00:00:41.001 --> 00:00:46.128
+His full name, his stage name, all of the fan girls call him by these names, people
+
+00:00:46.128 --> 00:00:50.391
+who dislike him call him by other names that they didn&#x27;t put up here.
+
+00:00:50.391 --> 00:00:52.461
+But he&#x27;s known by all these different names.
+
+00:00:52.461 --> 00:00:57.671
+They&#x27;re all aliases or nicknames that point to this same person object.
+
+00:00:57.671 --> 00:00:58.581
+OK.
+
+00:00:58.581 --> 00:01:01.641
+So originally, let&#x27;s say I say Justin Bieber is a singer and rich.
+
+00:01:01.641 --> 00:01:05.061
+Those are the two attributes I&#x27;ve originally assigned to him.
+
+00:01:05.061 --> 00:01:09.929
+And then let&#x27;s say I want to assign a different attribute to him and say Justin
+
+00:01:09.929 --> 00:01:12.641
+Bieber&#x27;s a singer, rich, and a troublemaker.
+
+00:01:12.641 --> 00:01:14.831
+I&#x27;m being kind here.
+
+00:01:14.831 --> 00:01:15.941
+OK.
+
+00:01:15.941 --> 00:01:21.366
+So if I say Justin Bieber has these three attributes-- so it&#x27;s the same person I&#x27;m
+
+00:01:21.366 --> 00:01:25.469
+referring to-- then all of his nicknames are going to refer to
+
+00:01:25.469 --> 00:01:26.991
+this exact same person.
+
+00:01:26.991 --> 00:01:32.377
+So all of his nicknames or aliases will refer to the same person
+
+00:01:32.377 --> 00:01:35.491
+object with these changed attributes.
+
+00:01:35.491 --> 00:01:37.411
+Does that makes sense?
+
+00:01:37.411 --> 00:01:38.371
+OK.
+
+00:01:38.371 --> 00:01:42.451
+So that sort of idea arises in lists.
+
+00:01:42.451 --> 00:01:46.371
+So a list is like a person object whose value-- whose attributes
+
+00:01:46.371 --> 00:01:47.841
+can change, for example.
+
+00:01:47.841 --> 00:01:51.776
+And as they change, all of the different aliases for this object will
+
+00:01:51.776 --> 00:01:53.431
+point to this changed object.
+
+00:01:54.375 --> 00:01:55.615
+So lists are mutable.
+
+00:01:58.905 --> 00:02:06.514
+As you have variable names-- so for example, L is equal to some list-- that L is
+
+00:02:06.514 --> 00:02:10.605
+going to be pointing to the list in memory.
+
+00:02:10.605 --> 00:02:16.665
+And since it&#x27;s a mutable object, this list, you can have more than one variable that
+
+00:02:16.665 --> 00:02:19.695
+points to the exact same object in memory.
+
+00:02:19.695 --> 00:02:26.022
+And if you have more than one variable that points to the same object in memory, if
+
+00:02:26.022 --> 00:02:32.273
+that object in memory is changed, then when you access it through any one of these
+
+00:02:32.273 --> 00:02:37.305
+variables, they&#x27;re all going to give you the changed object value.
+
+00:02:37.305 --> 00:02:41.382
+So the key phrase to keep in mind when you&#x27;re dealing with lists is what side
+
+00:02:41.382 --> 00:02:42.495
+effects could happen?
+
+00:02:42.495 --> 00:02:48.976
+If you&#x27;re mutating a list, if you&#x27;re doing operations on lists, what side effects--
+
+00:02:48.976 --> 00:02:52.725
+what variables might be affected by this change?
+
+00:02:53.181 --> 00:02:54.791
+So let&#x27;s see a few examples.
+
+00:02:54.791 --> 00:03:01.032
+I apologize if this is a little small, but this I basically copied and pasted from
+
+00:03:01.032 --> 00:03:06.131
+the Python tutor, which is just from the code from today&#x27;s lecture.
+
+00:03:06.131 --> 00:03:08.921
+So I have these lines of code here.
+
+00:03:08.921 --> 00:03:11.777
+The first couple of lines really just show what happens when
+
+00:03:11.777 --> 00:03:13.681
+you&#x27;re dealing with non-mutable objects.
+
+00:03:13.681 --> 00:03:17.850
+So with non-mutable objects, you have two separate objects that get their own
+
+00:03:17.850 --> 00:03:19.041
+values, and that&#x27;s it.
+
+00:03:19.041 --> 00:03:20.801
+End of story.
+
+00:03:20.801 --> 00:03:25.761
+With lists, however, there&#x27;s something different that happens.
+
+00:03:25.761 --> 00:03:29.051
+So I have warm is a variable.
+
+00:03:29.051 --> 00:03:30.881
+And it&#x27;s going to be equal to this list.
+
+00:03:30.881 --> 00:03:34.031
+So warm is going to point to this list here.
+
+00:03:34.031 --> 00:03:34.941
+Red, yellow, orange.
+
+00:03:34.941 --> 00:03:38.351
+It contains three elements.
+
+00:03:38.351 --> 00:03:39.521
+Hot is equal to warm.
+
+00:03:39.521 --> 00:03:42.871
+It means I&#x27;m creating an alias for this list.
+
+00:03:42.871 --> 00:03:47.261
+And the alias is going to be with this variable hot.
+
+00:03:47.261 --> 00:03:52.671
+So notice warm and hot point to the exact same object.
+
+00:03:52.671 --> 00:03:58.574
+So on line 8 when I append this string pink to my object, since both of these two
+
+00:03:58.574 --> 00:04:04.184
+variables point to the exact same object, if I&#x27;m trying to access this object
+
+00:04:04.184 --> 00:04:09.431
+through either variable, they&#x27;re both going to print out the same thing.
+
+00:04:12.121 --> 00:04:13.431
+And that&#x27;s the side effect.
+
+00:04:13.431 --> 00:04:16.711
+That&#x27;s the side effect of lists mutable.
+
+00:04:17.208 --> 00:04:23.345
+If you want to create an entirely new copy of the list, then you can clone it, which
+
+00:04:23.345 --> 00:04:24.805
+sounds really cool.
+
+00:04:24.805 --> 00:04:27.686
+But really, it&#x27;s just making a copy of the list.
+
+00:04:27.686 --> 00:04:32.594
+And you clone it using this little notation here, which is open close square
+
+00:04:32.594 --> 00:04:34.015
+brackets with a colon.
+
+00:04:34.015 --> 00:04:35.765
+And we&#x27;ve sort of seen this notation here.
+
+00:04:35.765 --> 00:04:38.936
+And this tells Python this is 0-- sorry.
+
+00:04:38.936 --> 00:04:42.366
+This is 0 and this is length.
+
+00:04:42.366 --> 00:04:42.866
+Cool.
+
+00:04:45.616 --> 00:04:51.764
+But it basically says take every element, create a new list with those exact same
+
+00:04:51.764 --> 00:04:55.256
+elements, and assign it to the variable chill.
+
+00:04:55.256 --> 00:05:01.586
+So here, if I originally have cool is equal to blue, green, gray right here, when I
+
+00:05:01.586 --> 00:05:07.305
+clone it on line 2 with that funky notation, I&#x27;m creating a new copy of it.
+
+00:05:07.305 --> 00:05:14.214
+And then on the next line when I&#x27;m appending another element to the copy, notice I&#x27;m
+
+00:05:14.214 --> 00:05:16.106
+just altering the copy.
+
+00:05:16.106 --> 00:05:19.625
+The original stayed the same, because I&#x27;ve cloned it.

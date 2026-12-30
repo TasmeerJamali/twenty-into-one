@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.031
+This space over here, this is pigeonhole principle.
+
+00:00:02.031 --> 00:00:05.215
+The number of slots for your pigeons over here is way smaller than
+
+00:00:05.215 --> 00:00:06.711
+the number of possible pigeons.
+
+00:00:06.711 --> 00:00:13.461
+So there are going to be two keys that map to the same slot in the hash table.
+
+00:00:13.461 --> 00:00:14.841
+This is what we call a collision.
+
+00:00:17.661 --> 00:00:28.273
+Let&#x27;s call this, I don&#x27;t know, ki, kj. h of ki equals h of kj, but
+
+00:00:28.273 --> 00:00:31.971
+the keys are different.
+
+00:00:31.971 --> 00:00:37.643
+So ki does not equal kj, yet their hash functions are the same, hash
+
+00:00:37.643 --> 00:00:39.311
+values are the same.
+
+00:00:39.311 --> 00:00:41.131
+We call that a collision.
+
+00:00:41.131 --> 00:00:47.571
+And that&#x27;s guaranteed to happen a lot, yet somehow, we can still make this work.
+
+00:00:47.571 --> 00:00:48.281
+That&#x27;s the magic.
+
+00:00:48.583 --> 00:00:51.784
+What could go wrong with this model with 26 buckets like this?
+
+00:00:51.784 --> 00:00:54.514
+Yeah.
+
+00:00:54.514 --> 00:00:55.154
+Yeah.
+
+00:00:55.154 --> 00:00:58.617
+I mean, what&#x27;s going to happen as soon as I have two characters whose names start
+
+00:00:58.617 --> 00:01:00.584
+with the same letter in the Nintendo universe?
+
+00:01:00.584 --> 00:01:02.834
+This is eventually surely going to happen.
+
+00:01:02.834 --> 00:01:05.744
+So far, I&#x27;ve gotten lucky with all of these other characters.
+
+00:01:05.744 --> 00:01:10.021
+But I do think, indeed, before long, I&#x27;m going to have what we&#x27;re going to call
+
+00:01:10.021 --> 00:01:12.944
+collisions, whereby here, two L names somehow collide.
+
+00:01:12.944 --> 00:01:14.924
+And I need to deal with this in some way.
+
+00:01:14.924 --> 00:01:20.534
+Now, one way to deal with a collision in this sense was, OK, I want to put it here.
+
+00:01:20.534 --> 00:01:22.064
+OK, Mario&#x27;s space is taken up.
+
+00:01:22.064 --> 00:01:25.978
+I can put it where the n names would end up going, but that&#x27;s a little stupid
+
+00:01:25.978 --> 00:01:30.145
+because now I&#x27;m just going to make a mess of things eventually if I just resort to
+
+00:01:30.145 --> 00:01:31.924
+randomness or first available spot.
+
+00:01:31.924 --> 00:01:34.004
+And I&#x27;m definitely not going to get constant time.
+
+00:01:34.004 --> 00:01:37.349
+That&#x27;s going to quickly devolve into linear time because it might be all the way
+
+00:01:37.349 --> 00:01:39.314
+down here if that was the first available spot.
+
+00:01:39.314 --> 00:01:45.045
+But what I could do if I keep going-- link, for instance, just added in, no pun
+
+00:01:45.045 --> 00:01:50.921
+intended-- I could kind of link all of the similarly-named names together using a
+
+00:01:50.921 --> 00:01:52.154
+linked list here.
+
+00:01:52.154 --> 00:01:55.941
+And so this is why I say hash table is an array of linked lists
+
+00:01:55.941 --> 00:01:57.444
+because here&#x27;s the array.
+
+00:01:57.444 --> 00:02:00.750
+It&#x27;s kind of like your quick cheat sheet, your buckets for getting into
+
+00:02:00.750 --> 00:02:01.914
+some of the data quickly.
+
+00:02:01.914 --> 00:02:06.642
+But then if you do have collisions, OK, OK, let&#x27;s deal with it by just having any
+
+00:02:06.642 --> 00:02:11.370
+linked list that can dynamically grow and even shrink as you add or delete people
+
+00:02:11.370 --> 00:02:12.903
+from this address book here.
+
+00:02:12.955 --> 00:02:15.115
+Collisions are actually going to happen pretty commonly.
+
+00:02:15.115 --> 00:02:19.204
+And there&#x27;s actually this principle in statistics known as the birthday problem,
+
+00:02:19.204 --> 00:02:23.344
+whereby if we surveyed everyone&#x27;s birthday in this room, essentially with a small
+
+00:02:23.344 --> 00:02:27.535
+number of people in the room, we would have a very high probability of collisions.
+
+00:02:27.535 --> 00:02:31.740
+And so here, too, even if you don&#x27;t recognize some of these names, pretty quickly,
+
+00:02:31.740 --> 00:02:35.637
+do you end up having collisions in a world where you&#x27;re just looking at, for
+
+00:02:35.637 --> 00:02:37.945
+instance, the first letter in someone&#x27;s name.
+
+00:02:37.945 --> 00:02:39.895
+So unfortunately, this is not a great outcome.
+
+00:02:39.895 --> 00:02:40.395
+Why?
+
+00:02:40.395 --> 00:02:42.715
+Because imagine the perversion of this scenario.
+
+00:02:42.715 --> 00:02:46.726
+Suppose that we get really unlucky, and every darn name in this world starts with L.
+
+00:02:46.726 --> 00:02:50.689
+Well, it doesn&#x27;t matter that you have this array, and it doesn&#x27;t matter that you&#x27;re
+
+00:02:50.689 --> 00:02:51.835
+calling it a hash table.
+
+00:02:51.835 --> 00:02:57.896
+At the end of the day, this algorithm for a hash table could still reduce to big O
+
+00:02:57.896 --> 00:03:04.031
+of n, because in the most perverse case, all n names are in the same bucket and the
+
+00:03:04.031 --> 00:03:06.175
+linked list at that location.
+
+00:03:06.175 --> 00:03:08.815
+So who really cares that you&#x27;re calling it a hash table?
+
+00:03:08.815 --> 00:03:11.755
+You&#x27;re not using 25, for instance, of the locations.
+
+00:03:11.755 --> 00:03:14.605
+But that&#x27;s a theoretical risk.

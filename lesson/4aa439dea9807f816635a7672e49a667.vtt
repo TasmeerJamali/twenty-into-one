@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.834
+So the notion of a priority queue, I think, makes intuitive sense to all of you.
+
+00:00:04.834 --> 00:00:14.974
+It&#x27;s essentially a structure that implements a set S of elements.
+
+00:00:21.534 --> 00:00:27.374
+And each of these elements is associated with the key.
+
+00:00:37.084 --> 00:00:41.531
+And as you can imagine, a priority queue is something where you queue up for
+
+00:00:41.531 --> 00:00:45.334
+something, you want to buy something, you want to sell something.
+
+00:00:45.334 --> 00:00:51.022
+You have certain priorities assigned to you, and you want to pick the maximum
+
+00:00:51.022 --> 00:00:53.164
+priority or the min priority.
+
+00:00:53.164 --> 00:00:55.204
+You want to be able to delete it from the queue.
+
+00:00:55.204 --> 00:00:57.844
+You want to be able to insert things into this queue.
+
+00:00:57.844 --> 00:01:00.624
+You want to be able to change priorities in the queue.
+
+00:01:00.624 --> 00:01:08.203
+So all of these operations are interesting operations that should run fast, and for
+
+00:01:08.203 --> 00:01:10.394
+some definition of fast.
+
+00:01:10.394 --> 00:01:13.924
+Obviously we are interested in the asymptotic complexity definition of fast.
+
+00:01:13.924 --> 00:01:19.505
+In that case, we&#x27;ll be saying does this operation run an order n time, order log n
+
+00:01:19.505 --> 00:01:20.250
+time, et cetera.
+
+00:01:20.369 --> 00:01:27.659
+And what is the set of operations that we&#x27;d like to perform on a priority queue?
+
+00:01:27.659 --> 00:01:31.209
+So we can use that to motivate the development of the heap.
+
+00:01:31.209 --> 00:01:34.709
+And those are, insert s x.
+
+00:01:34.709 --> 00:01:47.545
+So you have a set of elements s, and you want to be able to insert element x into
+
+00:01:47.545 --> 00:01:48.831
+set s.
+
+00:01:48.831 --> 00:01:59.114
+You want to be able to do max of s, which is return the element of
+
+00:01:59.114 --> 00:02:02.759
+s with the largest key.
+
+00:02:06.369 --> 00:02:15.530
+And different from max of s is extract max of x, which not only returns the element
+
+00:02:15.530 --> 00:02:20.594
+with the largest key, but also removes it from s.
+
+00:02:20.594 --> 00:02:24.139
+So you have a queue, and the
+
+00:02:24.139 --> 00:02:33.410
+person in the queue was serviced, or the element in the queue was serviced, and then
+
+00:02:33.410 --> 00:02:35.949
+removed from the queue.
+
+00:02:35.949 --> 00:02:44.542
+And finally you can imagine changing the priority of a particular element x in the
+
+00:02:44.542 --> 00:02:45.590
+set s.
+
+00:02:45.590 --> 00:02:51.354
+And this priority, there&#x27;s an associated key as we have up
+
+00:02:51.354 --> 00:02:53.869
+there with each element.
+
+00:02:53.869 --> 00:02:56.529
+And that key is called a k.
+
+00:02:56.529 --> 00:03:14.789
+And increase key s x k would increase the value of x&#x27;s key to the new value k.
+
+00:03:15.250 --> 00:03:18.488
+Now I&#x27;m going to define what the max-heap property is.
+
+00:03:24.978 --> 00:03:39.398
+And the max-heap property says that the key of a node is greater than or equal to
+
+00:03:39.398 --> 00:03:43.848
+the keys of its children.
+
+00:03:49.588 --> 00:03:51.668
+OK, that&#x27;s it.
+
+00:03:51.668 --> 00:04:00.757
+It&#x27;s obviously recursive, in the sense that you have to have this true for every
+
+00:04:00.757 --> 00:04:02.688
+node in the tree.
+
+00:04:02.688 --> 00:04:08.028
+And when you get down to the leaves of the tree, they&#x27;re not children corresponding
+
+00:04:08.028 --> 00:04:10.858
+to the leaves, So that&#x27;s a trivial property.
+
+00:04:10.858 --> 00:04:16.490
+But at higher levels, you&#x27;re going to have children, and you have to check that.
+
+00:04:16.500 --> 00:04:25.132
+The parent of i is i over 2.
+
+00:04:25.132 --> 00:04:29.902
+The left child of i is 2i.
+
+00:04:29.902 --> 00:04:35.722
+And the right child of i is 2i plus 1.
+
+00:04:38.782 --> 00:04:42.532
+So that&#x27;s essentially what this mapping corresponds to.
+
+00:04:42.583 --> 00:04:47.010
+Binary tree means that each node has at most two children, and full means that every
+
+00:04:47.010 --> 00:04:49.998
+level except for the last level is completely populated.
+
+00:04:49.998 --> 00:04:56.831
+So every internal node has exactly two children, and in here, every node except for
+
+00:04:56.831 --> 00:05:01.278
+some nodes and then some nodes after it will not have.
+
+00:05:01.278 --> 00:05:05.027
+Everything to the left is fully populated, and then at some point,
+
+00:05:05.027 --> 00:05:06.448
+you stop having children.
+
+00:05:06.448 --> 00:05:11.238
+It turns out that this is easy to store in an array, but I will not go over that.
+
+00:05:11.238 --> 00:05:14.238
+Instead, I want to go over inserting.
+
+00:05:14.238 --> 00:05:18.558
+What&#x27;s the rep invariant for a heap?
+
+00:05:18.558 --> 00:05:20.538
+The max in the top, right?
+
+00:05:20.538 --> 00:05:25.038
+Well, for max heap, and then the two children are less than the next node.
+
+00:05:25.038 --> 00:05:25.908
+All right.
+
+00:05:25.908 --> 00:05:29.735
+So the guy here has to be bigger than these guys, then the guy here has to be bigger
+
+00:05:29.735 --> 00:05:31.558
+than these guys, and so on and so forth.
+
+00:05:31.558 --> 00:05:36.164
+And if you use induction, you can prove that if this is bigger than this, it has to
+
+00:05:36.164 --> 00:05:40.715
+be bigger than these guys, and bigger than these guys, and bigger than everything,
+
+00:05:40.715 --> 00:05:41.548
+and it&#x27;s a max.
+
+00:05:41.548 --> 00:05:44.638
+That&#x27;s the reason why we have that rep invariant.
+
+00:05:44.638 --> 00:05:49.120
+So the way we insert a node is we add it at the bottom, the only place where we
+
+00:05:49.120 --> 00:05:49.858
+could add it.
+
+00:05:49.858 --> 00:05:55.656
+And then if this guy is bigger than this guy, the rep invariant is violated, so we
+
+00:05:55.656 --> 00:05:57.848
+swap them in order to fix that.
+
+00:05:57.848 --> 00:05:58.848
+Now the guy is here.
+
+00:05:58.848 --> 00:06:01.468
+If this is bigger than this, we do another swap.
+
+00:06:01.468 --> 00:06:04.978
+If this is bigger than this, we do another swap.
+
+00:06:04.978 --> 00:06:09.797
+So you&#x27;re going to go from the bottom of the heap potentially all the way
+
+00:06:09.797 --> 00:06:10.788
+up to the root.
+
+00:06:10.788 --> 00:06:15.278
+So the running time of insert is order of the height of the heap.
+
+00:06:18.158 --> 00:06:21.388
+Now, the heap is a full binary tree.
+
+00:06:21.388 --> 00:06:22.018
+I said &quot;full.&quot;
+
+00:06:22.018 --> 00:06:22.898
+I keep saying &quot;full.&quot;
+
+00:06:22.898 --> 00:06:27.524
+The reason I care about full is that the full binary tree is guaranteed to have a
+
+00:06:27.524 --> 00:06:28.438
+height of log N.
+
+00:06:28.438 --> 00:06:30.928
+It&#x27;s always log N, where N is the number of nodes.
+
+00:06:34.698 --> 00:06:37.238
+So inserting in a heap takes log N.

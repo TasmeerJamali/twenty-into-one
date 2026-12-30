@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.574
+It turns out that, in the world of programming, there&#x27;s
+
+00:00:02.574 --> 00:00:04.729
+different paradigms of programming languages.
+
+00:00:04.729 --> 00:00:08.686
+There&#x27;s different ways of solving problems with code, and it&#x27;s a little hard to see
+
+00:00:08.686 --> 00:00:11.069
+this at first if you&#x27;ve only learned one language.
+
+00:00:11.069 --> 00:00:15.134
+But over time, if and when you learn other languages besides Python, you&#x27;ll start to
+
+00:00:15.134 --> 00:00:19.149
+notice certain patterns and certain capabilities of some languages but not another.
+
+00:00:19.149 --> 00:00:23.463
+Thus far, within the world of Python, you and I have largely been writing code
+
+00:00:23.463 --> 00:00:27.665
+that&#x27;s procedural in nature, whereby we&#x27;re writing procedures; we&#x27;re writing
+
+00:00:27.665 --> 00:00:30.319
+functions; and we&#x27;re doing things top to bottom.
+
+00:00:30.319 --> 00:00:33.109
+Everything is step by step by step, as you would expect in
+
+00:00:33.109 --> 00:00:34.359
+general from an algorithm.
+
+00:00:34.359 --> 00:00:38.920
+But along the way, we&#x27;ve actually dabbled in another paradigm known as functional
+
+00:00:38.920 --> 00:00:43.029
+programming with Python whereby we&#x27;ve been able to pass functions around.
+
+00:00:43.029 --> 00:00:45.819
+We even had an anonymous function some weeks ago.
+
+00:00:45.819 --> 00:00:49.829
+And that&#x27;s evidence of features of a functional programming language, even though
+
+00:00:49.829 --> 00:00:51.859
+we&#x27;ve just scratched the surface thereof.
+
+00:00:51.859 --> 00:00:54.644
+Today we focus on another paradigm, and this one in
+
+00:00:54.644 --> 00:00:57.319
+more detail-- namely object-oriented programming.
+
+00:00:57.319 --> 00:01:01.645
+And now, while some of you might have prior programming experience and have learned
+
+00:01:01.645 --> 00:01:05.814
+languages like Java, which are, by design, fundamentally object-oriented, Python
+
+00:01:05.814 --> 00:01:09.097
+indeed allows you a bit of flexibility when it comes to how you
+
+00:01:09.097 --> 00:01:10.399
+solve problems with code.
+
+00:01:10.399 --> 00:01:15.424
+But it turns out object-oriented programming is a pretty compelling solution to
+
+00:01:15.424 --> 00:01:19.685
+problems that you invariably encounter as your programs get longer,
+
+00:01:19.685 --> 00:01:21.529
+larger, and more complicated.
+
+00:01:21.529 --> 00:01:26.211
+So indeed, OOP, for our purposes, is going to be a solution to a problem that builds
+
+00:01:26.211 --> 00:01:27.939
+on so many of the lessons past.
+
+00:01:28.346 --> 00:01:34.176
+A class is like a blueprint for pieces of data objects.
+
+00:01:34.176 --> 00:01:38.226
+A class is a mold that you can define and give a name.
+
+00:01:38.226 --> 00:01:43.303
+And when you use that mold or you use that blueprint, you get types of data that are
+
+00:01:43.303 --> 00:01:45.056
+designed exactly as you want.
+
+00:01:45.056 --> 00:01:49.963
+So in short, classes allow you to invent your own data types in Python
+
+00:01:49.963 --> 00:01:51.436
+and give them a name.
+
+00:01:51.436 --> 00:01:56.351
+And this is a primary feature of object oriented programming, to be able to create
+
+00:01:56.351 --> 00:02:01.267
+your own objects in this way and, in the case of Python in classes, even give them
+
+00:02:01.267 --> 00:02:02.318
+some custom names.
+
+00:02:02.333 --> 00:02:07.519
+Let&#x27;s introduce one other bit of terminology here it turns out that I can create a
+
+00:02:07.519 --> 00:02:09.599
+class, using that class keyword.
+
+00:02:09.599 --> 00:02:13.979
+But any time you use a class, you&#x27;re creating what are called objects.
+
+00:02:13.979 --> 00:02:18.689
+And here is the word objects, as an object-oriented programming, or OOP.
+
+00:02:18.689 --> 00:02:20.269
+Let me go back to my code here.
+
+00:02:20.269 --> 00:02:24.430
+And even though I haven&#x27;t really implemented much of it at all-- I literally just
+
+00:02:24.430 --> 00:02:28.643
+left it with a dot, dot, dot-- that&#x27;s enough code, lines 1 and 2, to just invent a
+
+00:02:28.643 --> 00:02:32.598
+new data type called Student, capital S, that may or may not have some future
+
+00:02:32.598 --> 00:02:33.729
+functionality as well.
+
+00:02:33.729 --> 00:02:35.399
+That&#x27;s enough to create a class.
+
+00:02:35.399 --> 00:02:38.189
+What, though, am I doing on line 11?
+
+00:02:38.189 --> 00:02:44.099
+On line 11, what I&#x27;m technically doing is creating an object of that class.
+
+00:02:44.099 --> 00:02:46.019
+So this, too, is another term of art.
+
+00:02:46.019 --> 00:02:48.809
+You create objects from classes.
+
+00:02:48.809 --> 00:02:53.694
+So if we go back to that metaphor, that a class is like a blueprint for a house or a
+
+00:02:53.694 --> 00:02:58.464
+class is like a mold, an object is when you use that blueprint to build a specific
+
+00:02:58.464 --> 00:03:03.233
+house or something that comes out of-- in plaster, the mold, when you actually use
+
+00:03:03.233 --> 00:03:05.269
+that mold to create such an object.
+
+00:03:05.269 --> 00:03:08.939
+So a class is, again, the definition of a new data type.
+
+00:03:08.939 --> 00:03:14.139
+The object is the incarnation of, or technically instantiation of.
+
+00:03:14.139 --> 00:03:17.599
+And another term for objects would actually be an instance.
+
+00:03:17.599 --> 00:03:20.229
+You have instances of classes as well.
+
+00:03:20.375 --> 00:03:25.678
+So just find a motivation here before we start writing our own types of objects is
+
+00:03:25.678 --> 00:03:31.505
+the advantages of object oriented programming is really that you&#x27;re able to bundle
+
+00:03:31.505 --> 00:03:37.190
+this data, bundle some internal representation, and some ways to interact with a
+
+00:03:37.190 --> 00:03:39.180
+program into these packages.
+
+00:03:39.180 --> 00:03:43.738
+And with these packages, you can create objects and all of these objects are going
+
+00:03:43.738 --> 00:03:45.350
+to behave the exact same way.
+
+00:03:45.350 --> 00:03:49.697
+They&#x27;re going to have the same internal representation and the same way that you can
+
+00:03:49.697 --> 00:03:50.680
+interact with them.
+
+00:03:50.680 --> 00:03:56.460
+And ultimately, this is going to contribute to the decomposition and abstraction
+
+00:03:56.460 --> 00:04:00.650
+ideas that we talked about when we talked about functions.
+
+00:04:00.650 --> 00:04:05.827
+And that means that you&#x27;re going to be able to write code that&#x27;s a lot more reusable
+
+00:04:05.827 --> 00:04:07.945
+and a lot easier to read in the future.
+
+00:04:07.958 --> 00:04:12.913
+In the world of C, we would have done this-- tolower and pass in the value s.
+
+00:04:12.913 --> 00:04:13.501
+But in
+
+00:04:13.501 --> 00:04:19.018
+the world of Python, and, in general, object-oriented programming-- Java is another
+
+00:04:19.018 --> 00:04:24.335
+language that does this-- if s is a string, a.k.a. str, therefore, s is actually
+
+00:04:24.335 --> 00:04:26.728
+what&#x27;s known in Python as an object.
+
+00:04:26.728 --> 00:04:30.538
+An object can not only have values or attributes inside of them, but also
+
+00:04:30.538 --> 00:04:31.738
+functionality built in.
+
+00:04:31.738 --> 00:04:36.474
+And just like in C, with a struct, if you want to go inside of something, you use
+
+00:04:36.474 --> 00:04:37.468
+the dot operator.
+
+00:04:37.468 --> 00:04:43.768
+And inside of this string, I claim, is a function, a.k.a., method, called lower().
+
+00:04:43.768 --> 00:04:47.979
+Long story short, the only takeaway, if this is a bit abstract, is that instead of
+
+00:04:47.979 --> 00:04:51.676
+doing lower and then, in parentheses, s, in the world of object-oriented
+
+00:04:51.676 --> 00:04:55.784
+programming, you kind of flip that and you do s dot name of the method, and then
+
+00:04:55.784 --> 00:04:59.375
+open paren and close paren if you don&#x27;t need to pass in any arguments.

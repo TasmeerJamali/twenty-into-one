@@ -1,0 +1,358 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.379
+The Bayesian approach is a tool to one, include mathematically our prior.
+
+00:00:04.379 --> 00:00:07.949
+And our prior belief into statistical procedures.
+
+00:00:07.949 --> 00:00:09.399
+Maybe I have this prior knowledge.
+
+00:00:09.399 --> 00:00:13.600
+But if I&#x27;m a medical doctor, it&#x27;s not clear to me how I&#x27;m going to turn this into
+
+00:00:13.600 --> 00:00:15.779
+some principal way of building estimators.
+
+00:00:15.779 --> 00:00:20.990
+And the second goal is going to be to update this prior belief into a posterior
+
+00:00:20.990 --> 00:00:22.639
+belief by using the data.
+
+00:00:27.569 --> 00:00:29.289
+How do I do this?
+
+00:00:29.289 --> 00:00:33.979
+And at some point, I sort of suggested that there&#x27;s two layers.
+
+00:00:33.979 --> 00:00:37.029
+One is where you draw the parameter at random.
+
+00:00:37.029 --> 00:00:44.689
+And two, once you have the parameter, conditionless parameter, you draw your data.
+
+00:00:44.689 --> 00:00:49.080
+Nobody believed this actually is happening, that nature is just rolling dice for us
+
+00:00:49.080 --> 00:00:50.879
+and choosing parameters at random.
+
+00:00:50.879 --> 00:00:56.240
+But what&#x27;s happening is that, this idea that the parameter comes from some random
+
+00:00:56.240 --> 00:01:00.277
+distribution actually captures, very well, this idea that how
+
+00:01:00.277 --> 00:01:02.329
+you would encompass your prior.
+
+00:01:02.708 --> 00:01:06.019
+How did I get this posterior distribution, given the prior?
+
+00:01:06.019 --> 00:01:10.699
+How do I update This well this is called Bayesian statistics.
+
+00:01:10.699 --> 00:01:13.429
+And you&#x27;ve heard this word, Bayes before.
+
+00:01:13.429 --> 00:01:16.639
+And the way you&#x27;ve heard it is in the Bayes formula.
+
+00:01:16.639 --> 00:01:18.309
+What was the Bayes formula?
+
+00:01:18.309 --> 00:01:24.050
+The Bayes formula was telling you that the probability of A, given B was equal to
+
+00:01:24.050 --> 00:01:28.089
+something that depended on the probability of B, given A.
+
+00:01:28.089 --> 00:01:29.059
+That&#x27;s what it was.
+
+00:01:31.419 --> 00:01:34.879
+You can actually either remember the formula or you can remember the definition.
+
+00:01:34.879 --> 00:01:40.552
+And this is what p of A and B divided by p of B.
+
+00:01:40.552 --> 00:01:44.604
+So this is p of B, given A times p
+
+00:01:44.604 --> 00:01:48.412
+of A divided by p of B.
+
+00:01:48.412 --> 00:01:52.219
+That&#x27;s what Bayes formula is telling you.
+
+00:01:52.333 --> 00:01:57.534
+So the framework in Bayesian estimation is that there is some parameter which is not
+
+00:01:57.534 --> 00:02:00.396
+known, but we have a prior distribution on it.
+
+00:02:00.396 --> 00:02:06.244
+These are beliefs about what this variable might be, and then
+
+00:02:06.244 --> 00:02:09.216
+we&#x27;ll obtain some measurements.
+
+00:02:09.216 --> 00:02:14.406
+And the measurements are affected by the value of that parameter that we don&#x27;t know.
+
+00:02:14.406 --> 00:02:20.608
+And this effect, the fact that X is affected by Theta, is captured by introducing a
+
+00:02:20.608 --> 00:02:26.436
+conditional probability distribution-- the distribution of X depends on Theta.
+
+00:02:26.436 --> 00:02:29.116
+It&#x27;s a conditional probability distribution.
+
+00:02:29.116 --> 00:02:33.291
+So we have formulas for these two densities, the prior density
+
+00:02:33.291 --> 00:02:35.176
+and the conditional density.
+
+00:02:35.176 --> 00:02:39.978
+And given that we have these, if we multiply them we can also get the joint density
+
+00:02:39.978 --> 00:02:40.846
+of X and Theta.
+
+00:02:40.846 --> 00:02:44.296
+So we have everything that&#x27;s there is to know in this second.
+
+00:02:44.296 --> 00:02:47.236
+And now we observe the random variable X.
+
+00:02:47.236 --> 00:02:51.246
+Given this random variable what can we say about Theta?
+
+00:02:51.246 --> 00:02:57.243
+Well, what we can do is we can always calculate the conditional distribution of
+
+00:02:57.243 --> 00:02:58.306
+theta given X.
+
+00:02:58.306 --> 00:03:03.784
+And now that we have the specific value of X we can plot this as
+
+00:03:03.784 --> 00:03:05.496
+a function of Theta.
+
+00:03:05.496 --> 00:03:05.996
+OK.
+
+00:03:05.996 --> 00:03:09.836
+And this is the complete answer to a Bayesian Inference problem.
+
+00:03:09.836 --> 00:03:15.408
+This posterior distribution captures everything there is to say about Theta, that&#x27;s
+
+00:03:15.408 --> 00:03:17.086
+what we know about Theta.
+
+00:03:17.417 --> 00:03:20.629
+To understand this better, there&#x27;s nothing better than an example.
+
+00:03:20.629 --> 00:03:24.699
+So let&#x27;s talk about another stupid statistical question.
+
+00:03:24.699 --> 00:03:26.693
+Which is, let&#x27;s try to understand p.
+
+00:03:26.693 --> 00:03:29.257
+Of course, I&#x27;m not going to talk about politics
+
+00:03:29.257 --> 00:03:29.909
+from now on.
+
+00:03:29.909 --> 00:03:33.429
+So let&#x27;s talk about p, the proportion of women in the population.
+
+00:03:43.809 --> 00:03:50.737
+And so what I could do is to collect some data, X1, Xn and assume that they&#x27;re
+
+00:03:50.737 --> 00:03:54.379
+Bernoulli with some parameter, p unknown.
+
+00:03:54.379 --> 00:03:59.289
+So p is in 0, 1.
+
+00:03:59.289 --> 00:04:01.749
+OK, let&#x27;s assume that those guys are iid.
+
+00:04:01.749 --> 00:04:07.655
+So this is just an indicator for each of my collected data, whether the person I
+
+00:04:07.655 --> 00:04:10.609
+randomly sample is a woman, I get a one.
+
+00:04:10.609 --> 00:04:11.829
+If it&#x27;s a man, I get a zero.
+
+00:04:14.679 --> 00:04:17.949
+Now the question is, I sample these people randomly.
+
+00:04:17.949 --> 00:04:20.039
+I do you know their gender.
+
+00:04:20.039 --> 00:04:25.436
+And the frequentist approach was just saying, OK, let&#x27;s just estimate p
+
+00:04:25.436 --> 00:04:26.729
+hat being Xn bar.
+
+00:04:26.729 --> 00:04:29.589
+And then we could do some tests.
+
+00:04:29.589 --> 00:04:30.719
+So here, there&#x27;s a test.
+
+00:04:30.719 --> 00:04:33.809
+I want to test maybe if p is equal to 0.5 or not.
+
+00:04:33.809 --> 00:04:38.189
+That sounds like a pretty reasonable thing to test.
+
+00:04:38.189 --> 00:04:40.876
+But we want to also maybe estimate p.
+
+00:04:40.876 --> 00:04:43.900
+But here, this is a case where we definitely
+
+00:04:43.900 --> 00:04:46.199
+prior belief of what p should be.
+
+00:04:46.199 --> 00:04:50.519
+We are pretty confident that p is not going to be 0.7.
+
+00:04:50.519 --> 00:04:55.986
+We actually believe that we should be extremely close to one half,
+
+00:04:55.986 --> 00:04:57.809
+but maybe not exactly.
+
+00:04:57.809 --> 00:05:01.159
+Maybe this population is not the population in the world.
+
+00:05:01.159 --> 00:05:06.338
+But maybe this is the population of, say some college and we want to understand if
+
+00:05:06.338 --> 00:05:08.549
+this college has half women or not.
+
+00:05:08.549 --> 00:05:11.939
+Maybe we know it&#x27;s going to be close to one half, but maybe we&#x27;re not quite sure.
+
+00:05:15.319 --> 00:05:17.958
+We&#x27;re going to want to integrate that knowledge.
+
+00:05:17.958 --> 00:05:22.994
+I&#x27;m just weighing the likelihood, using my prior belief on theta.
+
+00:05:22.994 --> 00:05:29.118
+And so given this guy a natural estimator, if you follow the maximum likelihood
+
+00:05:29.118 --> 00:05:32.994
+principle, would be the maximum of this posterior.
+
+00:05:32.994 --> 00:05:34.464
+Agreed?
+
+00:05:34.464 --> 00:05:39.456
+That would basically be doing exactly what maximum likelihood
+
+00:05:39.456 --> 00:05:41.584
+estimation is telling you.
+
+00:05:41.584 --> 00:05:43.404
+So it turns out that you can.
+
+00:05:43.404 --> 00:05:49.214
+It&#x27;s called Maximum A Posteriori, and I won&#x27;t talk much about this, or MAP.
+
+00:05:49.214 --> 00:05:54.344
+That&#x27;s Maximum a Posteriori.
+
+00:05:54.344 --> 00:06:00.634
+So it&#x27;s just the theta hat is the arc max of pi theta, given X1, Xn.
+
+00:06:04.834 --> 00:06:06.034
+And it sounds like it&#x27;s OK.
+
+00:06:06.034 --> 00:06:09.510
+I&#x27;ll give you a density and you say, OK I have a density for all
+
+00:06:09.510 --> 00:06:10.814
+values of my parameters.
+
+00:06:10.814 --> 00:06:13.284
+You&#x27;re asking me to summarize it into one number.
+
+00:06:13.284 --> 00:06:15.938
+I&#x27;m just going to take the most likely number of those guys.
+
+00:06:16.057 --> 00:06:21.177
+Let&#x27;s write down, in full detail, what this posterior distribution of Theta is.
+
+00:06:21.177 --> 00:06:26.714
+By the Bayes rule, this conditional distribution is obtained from the prior, and the
+
+00:06:26.714 --> 00:06:29.747
+model of the measurement process that we have.
+
+00:06:29.747 --> 00:06:32.407
+And we get to this expression.
+
+00:06:32.407 --> 00:06:38.767
+So in Bayesian estimation, we want to find the most likely value of Theta.
+
+00:06:38.767 --> 00:06:42.437
+And we need to maximize this quantity over all possible Theta&#x27;s.
+
+00:06:42.437 --> 00:06:46.107
+First thing to notice is that the denominator is a constant.
+
+00:06:46.107 --> 00:06:48.117
+It does not involve Theta.
+
+00:06:48.117 --> 00:06:52.417
+So when you maximize this quantity, you don&#x27;t care about the denominator.
+
+00:06:52.417 --> 00:06:55.697
+You just want to maximize the numerator.
+
+00:06:55.697 --> 00:07:00.207
+Now, here, things start to look a little more similar.
+
+00:07:00.207 --> 00:07:06.458
+And they would be exactly of the same kind, if that term here was absent, it the
+
+00:07:06.458 --> 00:07:07.787
+prior was absent.
+
+00:07:07.787 --> 00:07:13.727
+The two are going to become the same if that prior was just a constant.
+
+00:07:13.727 --> 00:07:20.315
+So if that prior is a constant, then maximum likelihood estimation takes exactly the
+
+00:07:20.315 --> 00:07:25.257
+same form as Bayesian maximum posterior probability estimation.
+
+00:07:25.257 --> 00:07:30.577
+So you can give this particular interpretation of maximum likelihood estimation.
+
+00:07:30.577 --> 00:07:36.630
+Maximum likelihood estimation is essentially what you have done, if you were in a
+
+00:07:36.630 --> 00:07:42.759
+Bayesian world, and you had assumed a prior on the Theta&#x27;s that&#x27;s uniform, all the
+
+00:07:42.759 --> 00:07:44.927
+Theta&#x27;s being equally likely.

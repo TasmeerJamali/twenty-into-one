@@ -1,0 +1,358 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.077
+Today, we&#x27;re going to turn our attention to a tool that we can use as we begin to
+
+00:00:04.077 --> 00:00:08.276
+develop these web applications, and in particular, we&#x27;re going to be looking at a
+
+00:00:08.276 --> 00:00:12.476
+tool called Git; and what Git is is it is a version control tool, not specific to
+
+00:00:12.476 --> 00:00:16.779
+web programs necessarily, but that we&#x27;re going to use as we begin to develop bigger
+
+00:00:16.779 --> 00:00:20.357
+and more sophisticated web applications over the course of this term.
+
+00:00:20.357 --> 00:00:22.447
+So what is Git going to enable us to do?
+
+00:00:22.447 --> 00:00:24.407
+Well, it&#x27;s going to do a couple of things.
+
+00:00:24.407 --> 00:00:28.781
+First and foremost, what Git is; it is a command line tool that&#x27;s going to allow us
+
+00:00:28.781 --> 00:00:31.627
+to, first, keep track of changes that we make to code.
+
+00:00:31.627 --> 00:00:35.374
+So once upon a time, and the first time I was starting to develop web applications,
+
+00:00:35.374 --> 00:00:39.077
+I remember working on a file, and then when I wanted to make changes, I might have
+
+00:00:39.077 --> 00:00:42.689
+wanted to save the old version, so I would duplicate the file and then just make
+
+00:00:42.689 --> 00:00:45.127
+changes to the duplicate, but this quickly gets messy.
+
+00:00:45.127 --> 00:00:48.724
+Especially if you have lots of different versions of your code in various different
+
+00:00:48.724 --> 00:00:51.497
+stages, keeping track of them just starts to become a nightmare.
+
+00:00:51.497 --> 00:00:54.706
+So what Git is going to enable us to do is to keep track of changes that
+
+00:00:54.706 --> 00:00:55.597
+we make to our code.
+
+00:00:55.597 --> 00:01:00.167
+So we might create a file initially, save that version of it, but over time, as we
+
+00:01:00.167 --> 00:01:04.793
+make changes, add to it, remove things from it, we can save snapshots, so to speak,
+
+00:01:04.793 --> 00:01:09.474
+of various different parts of our code at different points in time, such that we can
+
+00:01:09.474 --> 00:01:13.500
+quickly and easily reference all of those changes that we&#x27;ve made to that code.
+
+00:01:13.722 --> 00:01:16.322
+Additionally, Git is going to make it easy for us to
+
+00:01:16.322 --> 00:01:18.422
+synchronize code between different people.
+
+00:01:18.422 --> 00:01:21.606
+In larger scale web applications, it&#x27;s rarely just one person who&#x27;s
+
+00:01:21.606 --> 00:01:23.222
+working on the entire application.
+
+00:01:23.222 --> 00:01:27.249
+Usually, you&#x27;re working with a co-worker or multiple co-workers, all in the same
+
+00:01:27.249 --> 00:01:29.162
+application, and all at the same time.
+
+00:01:29.162 --> 00:01:33.254
+And one definitely tricky part of this process is figuring out how to synchronize
+
+00:01:33.254 --> 00:01:35.022
+your work between different people.
+
+00:01:35.022 --> 00:01:38.717
+If I make a change on my part of the web application, I want to make sure that my
+
+00:01:38.717 --> 00:01:42.458
+colleagues are also able to see those changes and get access to the latest changes
+
+00:01:42.458 --> 00:01:43.142
+that I&#x27;ve made.
+
+00:01:43.142 --> 00:01:46.557
+And then I want to be able to get access to the latest changes that the people I&#x27;m
+
+00:01:46.557 --> 00:01:47.682
+working with have made too.
+
+00:01:47.682 --> 00:01:51.282
+So we need some way to keep everything in sync and Git is going to enable
+
+00:01:51.282 --> 00:01:51.972
+us to do that.
+
+00:01:51.972 --> 00:01:56.245
+What we&#x27;re going to effectively have is one version of the code stored in we&#x27;re
+
+00:01:56.245 --> 00:02:00.518
+going to call a repository somewhere online, and both I and someone I&#x27;m working
+
+00:02:00.518 --> 00:02:05.008
+with-- a partner, for example-- might both be able to get access to that exact same
+
+00:02:05.008 --> 00:02:07.442
+repository, the same files in the same state.
+
+00:02:07.442 --> 00:02:11.849
+And if ever I and the other person make changes to those files, we can each make
+
+00:02:11.849 --> 00:02:16.367
+changes to those files, and then synchronize them back up, pushing them back up to
+
+00:02:16.367 --> 00:02:20.499
+the server, so to speak, so that the server will have the most recent, most
+
+00:02:20.499 --> 00:02:22.262
+up-to-date version of this code.
+
+00:02:22.262 --> 00:02:26.408
+Then after that, after we&#x27;ve both pushed our changes up to the server, then we can
+
+00:02:26.408 --> 00:02:30.654
+both pull changes from the server, so to speak, in order to get access to the latest
+
+00:02:30.654 --> 00:02:34.699
+version of the code, so that no matter what, so long as I&#x27;ve been working on the
+
+00:02:34.699 --> 00:02:38.895
+same project that my partner has, we can use Git to synchronize our work, so that I
+
+00:02:38.895 --> 00:02:41.830
+have access to my colleague&#x27;s most recent changes, and vice versa.
+
+00:02:41.833 --> 00:02:45.843
+Well, in order to do that, we&#x27;re going to take a look at the very first Git command
+
+00:02:45.843 --> 00:02:49.968
+that&#x27;s going to be involved with Git, which is known as git clone. git clone is a
+
+00:02:49.968 --> 00:02:54.244
+command that we can run in order to take a repository from the internet and download
+
+00:02:54.244 --> 00:02:55.517
+it onto our own computer.
+
+00:02:55.517 --> 00:02:57.847
+So you&#x27;ll need to have Git installed onto your computer.
+
+00:02:57.847 --> 00:03:02.552
+You can install it on any Mac or PC or Linux machine, and once you do, what you&#x27;re
+
+00:03:02.552 --> 00:03:07.315
+going to do is, on your computer in the terminal, you&#x27;ll run it git clone, followed
+
+00:03:07.315 --> 00:03:10.987
+by the URL of the Git repository that you&#x27;re trying to download.
+
+00:03:10.987 --> 00:03:15.045
+So you might imagine that here&#x27;s your computer over here, and up here is some server
+
+00:03:15.045 --> 00:03:16.687
+where a Git repository is located.
+
+00:03:16.687 --> 00:03:19.987
+GitHub, for example, is one such server, but there are others as well.
+
+00:03:19.987 --> 00:03:24.285
+And up there is the repository that potentially has files or maybe other folders
+
+00:03:24.285 --> 00:03:27.777
+with other files that contain the contents of the repository that
+
+00:03:27.777 --> 00:03:29.227
+you care about downloading.
+
+00:03:29.227 --> 00:03:34.365
+So if I run git clone followed by the URL of the repository I want, the effect of
+
+00:03:34.365 --> 00:03:39.694
+that is that the repository and all of its contents get downloaded onto my computer,
+
+00:03:39.694 --> 00:03:44.958
+such that I on my computer now have a copy of everything that was originally inside
+
+00:03:44.958 --> 00:03:46.063
+of that Git repository.
+
+00:03:46.083 --> 00:03:49.591
+The repository is only useful if I&#x27;m keeping track of my code and keeping track of
+
+00:03:49.591 --> 00:03:51.242
+the changes that I make to that code.
+
+00:03:51.242 --> 00:03:55.962
+So I&#x27;ll go ahead and actually try now to add some code to the repository.
+
+00:03:55.962 --> 00:03:58.142
+The first thing I&#x27;ll do is create a new file.
+
+00:03:58.142 --> 00:04:01.862
+And we could create a new file just by opening up a text editor, but on the
+
+00:04:01.862 --> 00:04:05.532
+terminal, there&#x27;s actually a command for creating a new file called touch.
+
+00:04:05.532 --> 00:04:11.687
+So in the terminal, I can type touch hello.html, and what that&#x27;s going to do is
+
+00:04:11.687 --> 00:04:14.492
+create a new file called hello.html.
+
+00:04:14.492 --> 00:04:19.322
+And if I type ls, I can see that indeed I do have a file called hello.html.
+
+00:04:19.322 --> 00:04:25.067
+Now inside of my hello directory, let me now open up this directory in the
+
+00:04:25.067 --> 00:04:28.172
+hello.html file inside of a text editor.
+
+00:04:28.172 --> 00:04:30.052
+Again, I&#x27;m using VS Code.
+
+00:04:30.052 --> 00:04:33.632
+And let me now add just some text to hello.html.
+
+00:04:33.632 --> 00:04:38.566
+I&#x27;ll just add a simple HTML page, same thing we&#x27;ve seen before, where I give it a
+
+00:04:38.566 --> 00:04:42.342
+header, a title will be hello, and inside the body of the page
+
+00:04:42.342 --> 00:04:43.742
+will be &quot;Hello, world!&quot;
+
+00:04:43.742 --> 00:04:50.412
+Same HTML page we&#x27;ve seen a number of times now, just now inside of this repository.
+
+00:04:50.412 --> 00:04:53.892
+Of course, I haven&#x27;t yet made any saving to this repository.
+
+00:04:53.892 --> 00:04:56.772
+I haven&#x27;t said that I want to save these changes to the repository.
+
+00:04:56.772 --> 00:05:00.912
+And the repository isn&#x27;t keeping track of every single character I write.
+
+00:05:00.912 --> 00:05:05.230
+I need to tell Git that this is a state of my current files that I would like to
+
+00:05:05.230 --> 00:05:07.982
+keep track of, something that I would like to save.
+
+00:05:07.982 --> 00:05:11.472
+And in the world of Git we call those save points commits.
+
+00:05:11.472 --> 00:05:15.747
+When I say, I am making a commit, I mean I would like to save the current state of
+
+00:05:15.747 --> 00:05:19.969
+all of the files and folders and other assets that exist inside of the repository
+
+00:05:19.969 --> 00:05:24.295
+and basically take a snapshot of their current position, such that later I might be
+
+00:05:24.295 --> 00:05:25.625
+able to refer back to them.
+
+00:05:25.749 --> 00:05:30.271
+And so we can explore what might happen in a hypothetical situation where you begin
+
+00:05:30.271 --> 00:05:33.159
+making some changes to a Git repository, for example.
+
+00:05:33.159 --> 00:05:37.056
+So let&#x27;s imagine you make your first commit, you make some changes, you make some
+
+00:05:37.056 --> 00:05:41.097
+additional changes, and maybe you realize you want to start working on a new feature
+
+00:05:41.097 --> 00:05:43.599
+to this web application that you&#x27;ve been working on.
+
+00:05:43.599 --> 00:05:47.318
+So you start working on a new feature, then you continue working on that new
+
+00:05:47.318 --> 00:05:51.085
+feature, but then you realize suddenly, you know what, there was a bug in the
+
+00:05:51.085 --> 00:05:55.097
+original code that I made way back here, and you want to go back and fix that bug,
+
+00:05:55.097 --> 00:05:59.061
+but now we&#x27;re sort of in a tricky spot, that we want to fix the bug, but we&#x27;re in
+
+00:05:59.061 --> 00:06:00.969
+the middle of working on a new feature.
+
+00:06:00.969 --> 00:06:01.679
+So what do we do?
+
+00:06:01.679 --> 00:06:05.489
+We could go back to this and try and fix the bug, but then what happens
+
+00:06:05.489 --> 00:06:06.509
+to the new feature?
+
+00:06:06.509 --> 00:06:10.223
+The problem is that this structure-- just change after change after
+
+00:06:10.223 --> 00:06:11.719
+change-- it is very linear.
+
+00:06:11.719 --> 00:06:14.649
+It only goes one after another after another.
+
+00:06:14.649 --> 00:06:18.265
+And oftentimes, when you&#x27;re working on a project, it&#x27;s not going to operate in a
+
+00:06:18.265 --> 00:06:19.169
+very linear fashion.
+
+00:06:19.169 --> 00:06:23.009
+You&#x27;re not always working on one thing that immediately follows the thing before it.
+
+00:06:23.009 --> 00:06:27.429
+You might be fixing multiple bugs while working on multiple new features, and you
+
+00:06:27.429 --> 00:06:31.795
+want some way of being able to work on all of those things simultaneously and to
+
+00:06:31.795 --> 00:06:33.869
+easily be able to switch between them.
+
+00:06:33.869 --> 00:06:36.419
+And so that is where branching comes in handy.
+
+00:06:36.419 --> 00:06:41.053
+Branches are Git&#x27;s way of working on different parts of the repository
+
+00:06:41.053 --> 00:06:41.875
+at the same time.

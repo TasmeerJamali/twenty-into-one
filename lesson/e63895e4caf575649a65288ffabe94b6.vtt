@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.005 --> 00:00:05.276
+If I pick an overly complex model, I have the danger of overfitting to the training
+
+00:00:05.276 --> 00:00:10.292
+data, overfitting meaning that I&#x27;m not only fitting the underlying process, I&#x27;m
+
+00:00:10.292 --> 00:00:11.435
+fitting the noise.
+
+00:00:11.435 --> 00:00:15.730
+I get an order 16 model is the best fit when it&#x27;s in fact, in order 2
+
+00:00:15.730 --> 00:00:17.535
+model that was generating it.
+
+00:00:17.535 --> 00:00:21.374
+That increases the risk that it&#x27;s not going to do well with the data,
+
+00:00:21.374 --> 00:00:22.375
+not what I&#x27;d like.
+
+00:00:22.375 --> 00:00:26.605
+I want to be able to predict what&#x27;s going to go on well here.
+
+00:00:26.605 --> 00:00:27.545
+On the other hand.
+
+00:00:27.545 --> 00:00:31.405
+So that would say, boy, just stick with the simplest possible model.
+
+00:00:31.405 --> 00:00:33.285
+But there&#x27;s a trade off here.
+
+00:00:33.285 --> 00:00:36.036
+And we already saw that when I tried to fit a line to a data
+
+00:00:36.036 --> 00:00:37.365
+that was basically quadratic.
+
+00:00:37.365 --> 00:00:39.325
+I didn&#x27;t get a good fit.
+
+00:00:39.325 --> 00:00:41.445
+So I&#x27;d want to find the balance.
+
+00:00:41.445 --> 00:00:45.435
+An insufficiently complex model won&#x27;t explain the data well.
+
+00:00:45.435 --> 00:00:49.765
+An overly complex model will overfit the training data.
+
+00:00:49.765 --> 00:00:55.083
+So I&#x27;d like to find the place where the model is as simple as possible, but still
+
+00:00:55.083 --> 00:00:56.265
+explains the data.
+
+00:00:56.265 --> 00:01:01.106
+And I can&#x27;t resist the quote from Einstein that captures it pretty well, &quot;everything
+
+00:01:01.106 --> 00:01:03.780
+should be made as simple as possible, but not simpler.&quot;
+
+00:01:03.792 --> 00:01:07.090
+And what it&#x27;s fitting isn&#x27;t just the underlying process.
+
+00:01:07.090 --> 00:01:10.100
+It&#x27;s also fitting to the noise.
+
+00:01:10.100 --> 00:01:15.020
+The message I want you to take out of this part of the lecture is, if we only fit
+
+00:01:15.020 --> 00:01:20.122
+the model to training data, and we look at how well it does, we could get what looks
+
+00:01:20.122 --> 00:01:24.980
+like a great fit, but we may actually have come up with far too complex a model.
+
+00:01:24.980 --> 00:01:27.560
+Order 16 instead of order 2.
+
+00:01:27.560 --> 00:01:33.447
+And the only way you are likely to detect that is to train on one test set and test
+
+00:01:33.447 --> 00:01:34.510
+on a different.
+
+00:01:34.510 --> 00:01:38.986
+And if you do that, it&#x27;s likely to expose whether, in fact, I have done a good job
+
+00:01:38.986 --> 00:01:41.660
+of fitting or whether I have overfit to the data.
+
+00:01:41.660 --> 00:01:45.889
+There are lots of horror stories in the literature, especially from early days of
+
+00:01:45.889 --> 00:01:50.169
+machine learning of people overfitting to data and coming up with models that they
+
+00:01:50.169 --> 00:01:54.554
+thought wonderfully predicted an effect, and then when it ran on new data really hit
+
+00:01:54.554 --> 00:01:55.180
+the big one.
+
+00:01:55.180 --> 00:01:58.030
+All right, so this is something you want to try and stay away from.
+
+00:01:58.030 --> 00:02:02.090
+And the best way to do it is to do validation.
+
+00:02:02.090 --> 00:02:04.070
+You can see it here, right?
+
+00:02:04.070 --> 00:02:06.990
+The upper left is my training data, dataset one.
+
+00:02:06.990 --> 00:02:08.940
+There&#x27;s the set of models.
+
+00:02:08.940 --> 00:02:12.786
+This is now taking that and applying it to a different dataset
+
+00:02:12.786 --> 00:02:14.150
+from the same process.
+
+00:02:14.150 --> 00:02:19.295
+And notice for the degree to polynomial, the coefficient of
+
+00:02:19.295 --> 00:02:21.910
+determination, 0.86, now 0.87.
+
+00:02:21.910 --> 00:02:25.300
+The fact that it&#x27;s slightly higher is just accidental.
+
+00:02:25.300 --> 00:02:27.000
+But it&#x27;s really about the same level.
+
+00:02:27.000 --> 00:02:31.690
+It&#x27;s doing the same kind of drop on the training data and on the test data.
+
+00:02:31.690 --> 00:02:39.694
+On the other hand, degree 16, coefficient of determination is a wonderful 0.96 here
+
+00:02:39.694 --> 00:02:42.780
+and a pretty awful 9 down there.
+
+00:02:42.780 --> 00:02:48.376
+And that&#x27;s a sign that we&#x27;re not in good shape, when in fact our coefficient of
+
+00:02:48.376 --> 00:02:52.147
+determination drops significantly when we try and handle new data.
+
+00:02:52.167 --> 00:02:54.901
+In the case of where I started, it should be fit to a quadratic,
+
+00:02:54.901 --> 00:02:56.082
+because it&#x27;s the right fit.
+
+00:02:56.082 --> 00:03:03.319
+But don&#x27;t fit more than that, because it&#x27;s getting overly complex Now how might we
+
+00:03:03.319 --> 00:03:06.232
+go about finding the right model?
+
+00:03:06.232 --> 00:03:09.656
+We&#x27;re not going to dwell on this but here is a standard way in which
+
+00:03:09.656 --> 00:03:10.462
+you might do it.
+
+00:03:10.462 --> 00:03:12.092
+Start with a low order model.
+
+00:03:12.092 --> 00:03:13.012
+Again, take that data.
+
+00:03:13.012 --> 00:03:14.392
+Fit a linear model to it.
+
+00:03:14.392 --> 00:03:21.042
+Look at not only the r-squared value, but see how well it accounts for new data.
+
+00:03:21.042 --> 00:03:22.572
+Increase the order of the model.
+
+00:03:22.572 --> 00:03:24.342
+Repeat the process.
+
+00:03:24.342 --> 00:03:30.080
+And keep doing that until you find a point at which a model does a good job both on
+
+00:03:30.080 --> 00:03:33.192
+the training data and on predicting new data.
+
+00:03:33.192 --> 00:03:37.392
+An after it starts to fall off, that gives you a point where you might say there&#x27;s a
+
+00:03:37.392 --> 00:03:38.242
+good sized model.
+
+00:03:38.242 --> 00:03:42.013
+In the case of this data, whether I would have stopped at a quadratic or I might
+
+00:03:42.013 --> 00:03:44.512
+have used a cubic or a quartic depends on the values.
+
+00:03:44.512 --> 00:03:46.682
+But I certainly wouldn&#x27;t have gone much beyond that.
+
+00:03:46.682 --> 00:03:50.358
+And this is one way, if you don&#x27;t have a theory to drive you, to think about, how do
+
+00:03:50.358 --> 00:03:52.372
+I actually fit the model the way I would like.

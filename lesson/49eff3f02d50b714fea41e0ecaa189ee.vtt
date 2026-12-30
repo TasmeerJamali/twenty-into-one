@@ -1,0 +1,229 @@
+WEBVTT
+
+00:00:00.131 --> 00:00:02.601
+So what is risk stratification?
+
+00:00:02.601 --> 00:00:08.722
+At a high level, you think about risk stratification as a way of taking in the
+
+00:00:08.722 --> 00:00:14.216
+patient population and separating out all of your patients into one of
+
+00:00:14.216 --> 00:00:16.021
+two or more categories.
+
+00:00:16.021 --> 00:00:19.275
+Patients with high risk, patients with low risk, and maybe patients
+
+00:00:19.275 --> 00:00:20.441
+somewhere in the middle.
+
+00:00:23.061 --> 00:00:28.014
+Now the reason why we might want to do risk stratification is because we usually
+
+00:00:28.014 --> 00:00:30.491
+want to try to act on those predictions.
+
+00:00:30.491 --> 00:00:36.381
+So the goals are often one of coupling those predictions with known interventions.
+
+00:00:36.381 --> 00:00:41.981
+So for example, patients in the high risk pool-- we will attempt to do something for
+
+00:00:41.981 --> 00:00:45.240
+those patients to prevent whatever that outcome is of interest from occurring.
+
+00:00:47.480 --> 00:00:50.840
+Now risk stratification is quite different from diagnosis.
+
+00:00:50.840 --> 00:00:59.780
+Diagnosis often has very, very stringent criteria on performance.
+
+00:00:59.780 --> 00:01:06.263
+If you do a mis-diagnosis of something, that can have very severe consequences in
+
+00:01:06.263 --> 00:01:12.827
+terms of patients being treated for conditions that they didn&#x27;t need to be treated
+
+00:01:12.827 --> 00:01:17.950
+for, and patients dying because they were not diagnosed in time.
+
+00:01:17.950 --> 00:01:21.520
+Risk stratification you think of as a little bit more fuzzy in nature.
+
+00:01:21.520 --> 00:01:25.784
+We want to do our best job of trying to push patients into each of these
+
+00:01:25.784 --> 00:01:28.390
+categories-- high risk, low risk, and so on.
+
+00:01:28.390 --> 00:01:33.092
+And as I&#x27;ll show you throughout today&#x27;s lecture, the performance characteristics
+
+00:01:33.092 --> 00:01:36.620
+that we&#x27;ll often care about are going to be a bit different.
+
+00:01:36.620 --> 00:01:42.040
+We&#x27;re going to look a bit more at quantities such as positive predictive value.
+
+00:01:42.040 --> 00:01:46.580
+Of the patients we say are high risk, what fraction of them are actually high risk?
+
+00:01:46.580 --> 00:01:49.860
+And in that way, it differs a bit from diagnosis.
+
+00:01:50.000 --> 00:01:53.217
+In risk stratification, often we use data which is very diverse.
+
+00:01:55.897 --> 00:02:00.007
+So you might bring in multiple views of a patient.
+
+00:02:00.007 --> 00:02:04.837
+You might use auxiliary data such as patients&#x27; demographics, maybe even
+
+00:02:04.837 --> 00:02:10.483
+socioeconomic information about a patient, all of which very much affect their risk
+
+00:02:10.483 --> 00:02:15.177
+profiles but may not be used for a unbiased diagnosis of the patient.
+
+00:02:16.000 --> 00:02:23.360
+Another example, which I&#x27;m pulling from the readings for today&#x27;s lecture, has to do
+
+00:02:23.360 --> 00:02:30.489
+with-- for patients who come into the emergency department with a heart related
+
+00:02:30.489 --> 00:02:37.980
+condition, try to understand do they need to be admitted to the coronary care unit?
+
+00:02:37.980 --> 00:02:43.639
+Or is it safe enough to let that patient go home and be managed by their primary
+
+00:02:43.639 --> 00:02:48.520
+care physician or their cardiologist outside of the hospital setting?
+
+00:02:48.520 --> 00:02:52.380
+Now that paper, you might have all noticed, was from 1984.
+
+00:02:52.380 --> 00:02:54.870
+So this isn&#x27;t a new concept.
+
+00:02:54.870 --> 00:03:00.366
+Moreover, if you look at the amount of data that they used in that study, it was
+
+00:03:00.366 --> 00:03:01.740
+over 2,000 patients.
+
+00:03:01.740 --> 00:03:06.390
+They had a nontrivial number of variables, 50 something variables.
+
+00:03:06.390 --> 00:03:09.990
+And they used a non-trivial machine learning algorithm.
+
+00:03:09.990 --> 00:03:14.970
+They used logistic regression with a feature selection built in to prevent
+
+00:03:14.970 --> 00:03:17.730
+themselves from over fitting to the data.
+
+00:03:17.730 --> 00:03:22.980
+And the goal there was very much cost oriented.
+
+00:03:22.980 --> 00:03:28.894
+So the premise was that if one could quickly decide these patients who&#x27;ve just come
+
+00:03:28.894 --> 00:03:34.451
+to the ER are not high risk and we could send them home, then we&#x27;ll be able to
+
+00:03:34.451 --> 00:03:39.011
+reduce the large amount of cost associated with those admissions
+
+00:03:39.011 --> 00:03:39.667
+to coronary care units.
+
+00:03:39.667 --> 00:03:45.341
+But the times have been changing quite rapidly in the last 5 to 10 years.
+
+00:03:45.341 --> 00:03:51.661
+And now, what most of the industry is moving towards are machine learning based
+
+00:03:51.661 --> 00:03:58.061
+methods that can work with a much higher dimensional set of features and solve a
+
+00:03:58.061 --> 00:04:02.141
+number of key challenges of these early approaches.
+
+00:04:02.141 --> 00:04:07.514
+First-- and this is perhaps the most important aspect, they can fit
+
+00:04:07.514 --> 00:04:10.401
+more easily into clinical workflows.
+
+00:04:10.401 --> 00:04:14.481
+So the scores I showed you earlier are often done manually.
+
+00:04:14.481 --> 00:04:16.031
+So one has to think to do the score.
+
+00:04:16.031 --> 00:04:21.221
+One has to figure out what the corresponding inputs are.
+
+00:04:21.221 --> 00:04:28.031
+And as a result of that, often they&#x27;re not used as frequently as they should be.
+
+00:04:28.031 --> 00:04:34.105
+Second, the new machine learning approaches can get higher accuracy potentially, due
+
+00:04:34.105 --> 00:04:39.311
+to their ability to use many more features than the traditional pitches.
+
+00:04:39.311 --> 00:04:42.671
+And finally, they can be much quicker to drive.
+
+00:04:42.671 --> 00:04:49.568
+So all of the traditional scoring systems had a very long research and development
+
+00:04:49.568 --> 00:04:52.511
+process that led to their adoption.
+
+00:04:52.511 --> 00:04:54.291
+First, you gather the data.
+
+00:04:54.291 --> 00:04:55.691
+Then you build the models.
+
+00:04:55.691 --> 00:04:57.281
+Then you check the models.
+
+00:04:57.281 --> 00:04:59.111
+Then you do an evaluation in one hospital.
+
+00:04:59.111 --> 00:05:03.701
+Then you do a prospective evaluation in many hospitals.
+
+00:05:03.701 --> 00:05:07.181
+And each one of those steps takes a lot of time.
+
+00:05:07.181 --> 00:05:13.181
+Now with these machine learning based approaches, it raises the possibility of a
+
+00:05:13.181 --> 00:05:19.031
+research assistant sitting in a hospital, or in a computer science department,
+
+00:05:19.031 --> 00:05:25.031
+saying oh, I think it would be really useful to derive a score for this problem.
+
+00:05:25.031 --> 00:05:26.681
+You take data that&#x27;s available.
+
+00:05:26.681 --> 00:05:28.881
+You apply your machine learning algorithm.
+
+00:05:28.881 --> 00:05:34.511
+And even if it&#x27;s a condition or an outcome which occurs very infrequently, if you
+
+00:05:34.511 --> 00:05:40.349
+have access to a large enough data set you&#x27;ll be able to get enough samples in order
+
+00:05:40.349 --> 00:05:44.083
+to actually predict that somewhat very narrow outcome.

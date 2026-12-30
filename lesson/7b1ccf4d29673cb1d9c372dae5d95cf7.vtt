@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.005
+There&#x27;s a very simple geometrical interpretation of what the determinant is, OK?
+
+00:00:05.005 --> 00:00:06.385
+All right, sorry.
+
+00:00:06.385 --> 00:00:10.975
+So if f maps your data onto a subspace, then the mapping is not reversible.
+
+00:00:10.975 --> 00:00:15.595
+OK, so what does the determinant correspond to?
+
+00:00:15.595 --> 00:00:24.325
+Let&#x27;s say in two dimensions, if I have two orthogonal unit vectors, you can think of
+
+00:00:24.325 --> 00:00:30.145
+those vectors as kind of forming a square in this space.
+
+00:00:30.145 --> 00:00:35.479
+Or in three dimensions, if I have three orthogonal vectors, you can think of those
+
+00:00:35.479 --> 00:00:37.495
+vectors as defining a cube, OK?
+
+00:00:37.495 --> 00:00:42.675
+And if there unit vectors, then they define a cube of volume one.
+
+00:00:42.675 --> 00:00:47.695
+Here, you have the square of area one.
+
+00:00:47.695 --> 00:00:53.135
+So let&#x27;s think about this unit volume.
+
+00:00:53.135 --> 00:01:01.917
+If I transform those two vectors or those three vectors in 3D space by a matrix A,
+
+00:01:01.917 --> 00:01:06.415
+those vectors get rotated and transformed.
+
+00:01:06.415 --> 00:01:12.562
+They point in different directions, and they define-- it&#x27;s no longer a cube, but
+
+00:01:12.562 --> 00:01:15.405
+they define some sort of rhombus, OK?
+
+00:01:15.405 --> 00:01:20.265
+You can ask, what is the volume of that rhombus?
+
+00:01:20.265 --> 00:01:27.605
+The volume of that rhombus is just the determinant of that matrix A.
+
+00:01:27.605 --> 00:01:35.727
+So now what happens if I have a cube in three-dimensional space and I multiply it by
+
+00:01:35.727 --> 00:01:41.915
+a matrix that transforms it into a rhombus that has zero volume?
+
+00:01:41.915 --> 00:01:43.925
+So let&#x27;s say I have those three vectors.
+
+00:01:43.925 --> 00:01:48.125
+It transforms it into, let&#x27;s say, a square.
+
+00:01:48.125 --> 00:01:53.620
+The volume of that square in three dimensional space is zero.
+
+00:01:53.625 --> 00:01:56.025
+But for a two-by-two matrix, it&#x27;s actually pretty easy.
+
+00:01:56.025 --> 00:01:59.826
+You can almost just get the answer by looking at the matrix and
+
+00:01:59.826 --> 00:02:01.335
+writing down the inverse.
+
+00:02:01.335 --> 00:02:02.755
+It looks like this.
+
+00:02:02.755 --> 00:02:08.313
+The inverse of a two-by-two square matrix is just given by a slight reordering of
+
+00:02:08.313 --> 00:02:13.598
+the coefficients, of the entries of that matrix, divided by what&#x27;s called the
+
+00:02:13.598 --> 00:02:14.765
+determinant of A.
+
+00:02:14.765 --> 00:02:23.057
+So what you do is you flip-- in a two-by-two matrix, you flip the A and the D, and
+
+00:02:23.057 --> 00:02:28.215
+then you multiply the diagonal elements by minus 1.
+
+00:02:28.215 --> 00:02:29.865
+Now, what is this determinant?
+
+00:02:29.865 --> 00:02:36.285
+The determinant is given by a times d minus b times c.
+
+00:02:36.285 --> 00:02:42.834
+And you can prove that that actually is the inverse, because if we take this and
+
+00:02:42.834 --> 00:02:49.712
+multiply it by A, what you find when you multiply that out is that that&#x27;s just equal
+
+00:02:49.712 --> 00:02:51.595
+to the identity matrix.
+
+00:02:51.595 --> 00:02:58.585
+So a matrix has an inverse if and only if the determinant is not equal to zero.
+
+00:02:58.585 --> 00:03:04.125
+If the determinant is equal to zero, you can see that this thing blows up, and
+
+00:03:04.125 --> 00:03:04.958
+there&#x27;s no inverse.
+
+00:03:05.108 --> 00:03:09.700
+And how do you know if a set of vectors that you choose for your
+
+00:03:09.700 --> 00:03:11.708
+basis is linearly dependent?
+
+00:03:11.708 --> 00:03:16.788
+Well, again, you just find the determinant of that matrix.
+
+00:03:16.788 --> 00:03:22.258
+And if it&#x27;s zero, those vectors are linearly dependent.
+
+00:03:22.258 --> 00:03:29.076
+So what that corresponds to is you&#x27;re taking your data and when you transform it
+
+00:03:29.076 --> 00:03:35.808
+into a new basis, if the determinant of that matrix F is zero, then what you&#x27;re
+
+00:03:35.808 --> 00:03:40.921
+doing is you&#x27;re taking those data and transforming them to a
+
+00:03:40.921 --> 00:03:43.988
+space where they&#x27;re being collapsed.
+
+00:03:43.988 --> 00:03:51.027
+Let&#x27;s say if you&#x27;re in three dimensions, those data are being collapsed onto a plane
+
+00:03:51.027 --> 00:03:52.618
+or onto a line, OK?
+
+00:03:52.618 --> 00:03:56.738
+And that means you can&#x27;t undo that transformation, all right?
+
+00:03:56.738 --> 00:04:01.708
+And the way to tell whether you&#x27;ve got that problem is looking at the determinant.
+
+00:04:01.845 --> 00:04:09.250
+OK, notice that a rotation matrix, if I take this cube and I rotate it, has exactly
+
+00:04:09.250 --> 00:04:13.355
+the same volume as it did before I rotated it.
+
+00:04:13.355 --> 00:04:19.860
+And so you can always tell when you have a rotation matrix, because the determinant
+
+00:04:19.860 --> 00:04:22.055
+of a rotation matrix is one.
+
+00:04:22.055 --> 00:04:29.307
+So if you take a matrix A and you find the determinant and you find that the
+
+00:04:29.307 --> 00:04:35.605
+determinant is one, you know that you have a pure rotation matrix.
+
+00:04:35.605 --> 00:04:38.155
+What does it mean if the determinant is minus one?
+
+00:04:41.725 --> 00:04:47.716
+What it means is you have a rotation, but that one of the axes
+
+00:04:47.716 --> 00:04:50.035
+is inverted, is flipped.
+
+00:04:50.035 --> 00:04:51.145
+There&#x27;s a mirror in there.
+
+00:04:54.075 --> 00:04:59.913
+So you can tell if you have a pure rotation or if you have a rotation and one of the
+
+00:04:59.913 --> 00:05:01.025
+axes is flipped.
+
+00:05:01.025 --> 00:05:03.905
+Because in the pure rotation, the determinant is one.
+
+00:05:03.905 --> 00:05:11.275
+And in an impure rotation, you have a rotation and a mirror flip.

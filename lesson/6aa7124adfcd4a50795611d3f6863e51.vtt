@@ -1,0 +1,208 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.327
+How can we capture this relation between two random variables?
+
+00:00:03.327 --> 00:00:11.133
+The way we capture it is by defining this concept called the covariance, that looks
+
+00:00:11.133 --> 00:00:15.177
+at the relation of was X bigger than usual?
+
+00:00:15.177 --> 00:00:17.537
+That&#x27;s the question, whether this is positive.
+
+00:00:17.537 --> 00:00:24.177
+And how does this relate to the answer-- to the question, was Y bigger than usual?
+
+00:00:24.177 --> 00:00:30.946
+We&#x27;re asking-- by calculating this quantity, we&#x27;re sort of asking the question, is
+
+00:00:30.946 --> 00:00:36.807
+there a systematic relation between having a big X with having a big Y?
+
+00:00:36.807 --> 00:00:41.680
+OK , to understand more precisely what this does, let&#x27;s suppose that the random
+
+00:00:41.680 --> 00:00:46.307
+variable has 0 means, So that we get rid of this-- get rid of some clutter.
+
+00:00:46.307 --> 00:00:49.957
+So the covariance is defined just as this product.
+
+00:00:49.957 --> 00:00:51.777
+What does this do?
+
+00:00:51.777 --> 00:00:58.002
+If positive x&#x27;s tends to go together with positive y&#x27;s, and negative x&#x27;s tend to go
+
+00:00:58.002 --> 00:01:02.877
+together with negative y&#x27;s, this product will always be positive.
+
+00:01:02.877 --> 00:01:05.897
+And the covariance will end up being positive.
+
+00:01:05.897 --> 00:01:11.679
+In particular, if you sit down with a scattered diagram and you do the calculations,
+
+00:01:11.679 --> 00:01:16.979
+you&#x27;ll find that the covariance of X and Y in this diagram would be positive,
+
+00:01:16.979 --> 00:01:20.697
+because here, most of the time, X times Y is positive.
+
+00:01:20.697 --> 00:01:24.052
+There&#x27;s going to be a few negative terms, but there are fewer
+
+00:01:24.052 --> 00:01:25.317
+than the positive ones.
+
+00:01:25.317 --> 00:01:28.017
+So this is a case of a positive covariance.
+
+00:01:28.017 --> 00:01:31.467
+It indicates a positive relation between the two random variables.
+
+00:01:31.467 --> 00:01:35.717
+When one is big, the other also tends to be big.
+
+00:01:35.717 --> 00:01:37.337
+This is the opposite situation.
+
+00:01:37.337 --> 00:01:43.322
+Here, when one variable-- here, most of the action happens in this quadrant and that
+
+00:01:43.322 --> 00:01:48.167
+quadrant, which means that X times Y, most of the time, is negative.
+
+00:01:48.167 --> 00:01:51.447
+You get a few positive contributions, but there are few.
+
+00:01:51.447 --> 00:01:55.447
+When you add things up, the negative terms dominate.
+
+00:01:55.447 --> 00:02:00.125
+And in this case we have covariance of X and Y being negative.
+
+00:02:00.182 --> 00:02:04.752
+Something that&#x27;s not so convenient conceptually about covariances is that
+
+00:02:04.752 --> 00:02:06.192
+it has the wrong units.
+
+00:02:06.192 --> 00:02:10.272
+That&#x27;s the same comment that we had made regarding variances.
+
+00:02:10.272 --> 00:02:15.505
+And with variances we got out of that issue by considering the standard deviation,
+
+00:02:15.505 --> 00:02:17.292
+which has the correct units.
+
+00:02:17.292 --> 00:02:23.532
+So with the same reasoning, we want to have a concept that captures the relation
+
+00:02:23.532 --> 00:02:29.851
+between two random variables and, in some sense, that doesn&#x27;t have to do with the
+
+00:02:29.851 --> 00:02:31.802
+units that we&#x27;re dealing.
+
+00:02:31.802 --> 00:02:35.382
+We want to have a dimensionless quantity.
+
+00:02:35.382 --> 00:02:40.762
+That tells us how strongly two random variables are related to each other.
+
+00:02:40.762 --> 00:02:46.409
+So instead of considering the covariance of just X with Y, we take our random
+
+00:02:46.409 --> 00:02:51.984
+variables and standardize them by dividing them by their individual standard
+
+00:02:51.984 --> 00:02:55.212
+deviations and take the expectation of this.
+
+00:02:55.212 --> 00:03:01.261
+So what we end up doing is the covariance of X and Y, which has units that are the
+
+00:03:01.261 --> 00:03:03.622
+units of X times the units of Y.
+
+00:03:03.622 --> 00:03:07.402
+But divide with a standard deviation, so that we get a quantity
+
+00:03:07.402 --> 00:03:08.842
+that doesn&#x27;t have units.
+
+00:03:08.842 --> 00:03:12.642
+This quantity, we call it the correlation coefficient.
+
+00:03:12.642 --> 00:03:17.566
+And it&#x27;s a very useful quantity, a very useful measure of the strength of
+
+00:03:17.566 --> 00:03:20.332
+association between two random variables.
+
+00:03:20.458 --> 00:03:27.159
+It&#x27;s very informative, because it falls always between -1 and +1.
+
+00:03:27.159 --> 00:03:32.609
+This is an algebraic exercise that you&#x27;re going to see in recitation.
+
+00:03:32.609 --> 00:03:35.429
+And the way that you interpret it is as follows.
+
+00:03:35.429 --> 00:03:40.219
+If the two random variables are independent, the covariance is going to be 0.
+
+00:03:40.219 --> 00:03:42.999
+The correlation coefficient is going to be 0.
+
+00:03:42.999 --> 00:03:48.946
+So 0 correlation coefficient basically indicates a lack of a systematic relation
+
+00:03:48.946 --> 00:03:51.399
+between the two random variables.
+
+00:03:51.399 --> 00:03:57.462
+On the other hand, when rho is large, either close to 1 or close to -1, this is an
+
+00:03:57.462 --> 00:04:02.489
+indication of a strong association between the two random variables.
+
+00:04:02.489 --> 00:04:07.599
+And the extreme case is when rho takes an extreme value.
+
+00:04:07.599 --> 00:04:12.619
+When rho has a magnitude equal to 1, it&#x27;s as big as it can be.
+
+00:04:12.619 --> 00:04:18.459
+In that case, the two random variables are very strongly related.
+
+00:04:18.459 --> 00:04:19.479
+How strongly?
+
+00:04:19.479 --> 00:04:25.981
+Well, if you know one random variable, if you know the value of y, you can recover
+
+00:04:25.981 --> 00:04:28.359
+the value of x and conversely.
+
+00:04:28.359 --> 00:04:34.139
+So the case of a complete correlation is the case where one random variable is a
+
+00:04:34.139 --> 00:04:37.389
+linear function of the other random variable.
+
+00:04:37.389 --> 00:04:44.369
+In terms of a scatter plot, this would mean that there&#x27;s a certain line and that the
+
+00:04:44.369 --> 00:04:49.769
+only possible (x,y) pairs that can happen would lie on that line.
+
+00:04:49.769 --> 00:04:55.191
+So if all the possible (x,y) pairs lie on this line, then you have this relation,
+
+00:04:55.191 --> 00:04:58.269
+and the correlation coefficient is equal to 1.

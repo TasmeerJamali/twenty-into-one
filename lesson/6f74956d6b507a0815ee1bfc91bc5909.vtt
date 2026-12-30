@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.034 --> 00:00:01.794
+So what is a database?
+
+00:00:01.794 --> 00:00:07.956
+Well, a database is simply some way to organize your data such that you can actually
+
+00:00:07.956 --> 00:00:11.844
+create data, update data, read data, and delete data.
+
+00:00:11.844 --> 00:00:16.386
+And often these our for interactions that we&#x27;ll do with a database-- like adding
+
+00:00:16.386 --> 00:00:20.814
+some data, looking at data, deleting data, and even updating it along the way.
+
+00:00:20.814 --> 00:00:23.904
+But the database isn&#x27;t the only thing in our picture here.
+
+00:00:23.904 --> 00:00:30.444
+We also have a database management system, a way to interact with our database.
+
+00:00:30.444 --> 00:00:34.614
+So you might think of perhaps writing a program on your computer.
+
+00:00:34.614 --> 00:00:38.514
+You have some interface with to write that program, like VS Code for instance.
+
+00:00:38.514 --> 00:00:41.124
+Or you might think of your own desktop on your own computer.
+
+00:00:41.124 --> 00:00:44.604
+You have icons that you interact with the underlying operating system.
+
+00:00:44.604 --> 00:00:50.221
+In the same way, we can use this software called a database management system, or a
+
+00:00:50.221 --> 00:00:55.771
+DBMS for short, to interact with a database perhaps using a graphical interface or
+
+00:00:55.771 --> 00:00:57.500
+using a textual language too.
+
+00:00:57.500 --> 00:01:01.433
+And the data in databases are stored in what we&#x27;re going to call tables.
+
+00:01:01.433 --> 00:01:05.178
+And tables have rows and columns, which, wonderfully, is exactly the same mental
+
+00:01:05.178 --> 00:01:09.064
+model that we have in the world of spreadsheets, whether you saw them today in CS50
+
+00:01:09.064 --> 00:01:12.950
+for the first time or have been using spreadsheets for years, whether it&#x27;s Google&#x27;s
+
+00:01:12.950 --> 00:01:14.963
+or Microsoft&#x27;s or Apple&#x27;s or anything else.
+
+00:01:14.963 --> 00:01:18.173
+Spreadsheets, of course, also store data in rows and columns.
+
+00:01:18.173 --> 00:01:22.172
+And if you have multiple sets of data inside the same file in the world of
+
+00:01:22.172 --> 00:01:25.253
+spreadsheets, recall that you can create multiple sheets.
+
+00:01:25.253 --> 00:01:30.307
+Now, in the world of relational databases that are used for web applications, mobile
+
+00:01:30.307 --> 00:01:34.999
+applications, business applications, more generally, you can have an analog of
+
+00:01:34.999 --> 00:01:36.383
+exactly that same idea.
+
+00:01:36.383 --> 00:01:41.381
+In the world of relational databases, we call sets of data tables that have rows and
+
+00:01:41.381 --> 00:01:45.843
+columns, which is really the analog of sheets in the world of spreadsheets.
+
+00:01:45.875 --> 00:01:51.644
+And now that we&#x27;re working with not just one table but multiple, we&#x27;re actually
+
+00:01:51.644 --> 00:01:55.135
+moving into this idea of a relational database.
+
+00:01:55.135 --> 00:01:59.115
+So no longer do we have a database with only one table inside of it.
+
+00:01:59.115 --> 00:02:01.065
+We now have multiple.
+
+00:02:01.065 --> 00:02:05.295
+And these tables, presumably, have some kind of relationship among them.
+
+00:02:05.295 --> 00:02:10.192
+You could think, for instance, of an author writing a book, or a publisher
+
+00:02:10.192 --> 00:02:14.095
+publishing a book, or even a translator translating a book.
+
+00:02:14.095 --> 00:02:17.995
+So we&#x27;ll have these tables and these relationships among them.
+
+00:02:18.000 --> 00:02:20.597
+Now one of these is this idea of scale.
+
+00:02:20.597 --> 00:02:23.897
+So let&#x27;s say you are a Google or an Instagram.
+
+00:02:23.897 --> 00:02:28.181
+You&#x27;re trying to store not just tens of thousands of users or hundreds of thousands
+
+00:02:28.181 --> 00:02:30.917
+but literally millions of users or billions of users.
+
+00:02:30.917 --> 00:02:35.390
+And with that kind of scale may be better served by a database to
+
+00:02:35.390 --> 00:02:37.317
+store that much information.
+
+00:02:37.317 --> 00:02:42.476
+Another reason to move from spreadsheets to databases is the idea of being able to
+
+00:02:42.476 --> 00:02:44.237
+update data more frequently.
+
+00:02:44.237 --> 00:02:48.304
+Maybe you&#x27;re a Twitter of the world, and you&#x27;re trying to have others tweet multiple
+
+00:02:48.304 --> 00:02:49.127
+times per second.
+
+00:02:49.127 --> 00:02:53.105
+Well, a database can handle that kind of capacity much better
+
+00:02:53.105 --> 00:02:55.127
+than a spreadsheet could alone.
+
+00:02:55.127 --> 00:02:59.247
+And a third reason to move beyond this might be speed.
+
+00:02:59.247 --> 00:03:02.877
+Let&#x27;s say I&#x27;m trying to look up some piece of information in my database.
+
+00:03:02.877 --> 00:03:06.737
+Well, I could do that much faster with a database than I could with a spreadsheet.
+
+00:03:06.737 --> 00:03:10.255
+You could think of yourself using Command-F or Control-F to find a piece of
+
+00:03:10.255 --> 00:03:13.397
+information in your spreadsheet, going one by one through the rows.
+
+00:03:13.397 --> 00:03:18.013
+A database gives you access to more kinds of algorithms you could use to search this
+
+00:03:18.013 --> 00:03:19.607
+data much faster, ultimately.

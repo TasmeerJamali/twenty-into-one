@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.118
+So a queue, similar to a stack, is another kind of data structure that we can use to
+
+00:00:04.118 --> 00:00:06.100
+maintain data in an organized way.
+
+00:00:06.100 --> 00:00:10.690
+Similar to a stack, it can be implemented as an array or a linked list.
+
+00:00:10.690 --> 00:00:15.574
+Unlike a stack, the rules that we use to determine when things get added and removed
+
+00:00:15.574 --> 00:00:17.900
+from a queue are a little bit different.
+
+00:00:17.900 --> 00:00:25.695
+Unlike a stack, which is a LIFO structure, last in, first out, a queue is a FIFO
+
+00:00:25.695 --> 00:00:28.958
+structure, FIFO, first in, first out.
+
+00:00:29.155 --> 00:00:32.865
+Now queues, you probably have an analogy to queues.
+
+00:00:32.865 --> 00:00:37.944
+If you&#x27;ve ever been in line at an amusement park or at a bank, there&#x27;s sort of a
+
+00:00:37.944 --> 00:00:39.975
+fairness implementing structure.
+
+00:00:39.975 --> 00:00:43.321
+The first person in line at the bank is the first person who gets to
+
+00:00:43.321 --> 00:00:44.305
+speak to the teller.
+
+00:00:44.305 --> 00:00:47.896
+It would be sort of a race to the bottom if the only way you got to speak to the
+
+00:00:47.896 --> 00:00:50.275
+teller at the bank was to be the last person in line.
+
+00:00:50.275 --> 00:00:53.910
+Everybody would always want to be the last person in line, and the person who was
+
+00:00:53.910 --> 00:00:57.590
+there first who has been waiting for a while, could be there for hours, and hours,
+
+00:00:57.590 --> 00:01:01.135
+and hours before they have a chance to actually withdraw any money at the bank.
+
+00:01:01.135 --> 00:01:05.328
+And so queues are sort of the fairness implementing structure.
+
+00:01:05.507 --> 00:01:07.957
+The structure definition looks pretty similar.
+
+00:01:07.957 --> 00:01:13.577
+We have another array there of data type value, so it can hold arbitrary data types.
+
+00:01:13.577 --> 00:01:16.457
+We&#x27;re again going to use integers in this example.
+
+00:01:16.457 --> 00:01:21.940
+And just like with our array-based stack implementation, because we&#x27;re using an
+
+00:01:21.940 --> 00:01:27.630
+array, we necessarily have that limitation that C kind of enforces on us, which is
+
+00:01:27.630 --> 00:01:32.557
+we don&#x27;t have any dynamism in our ability to grow and shrink the array.
+
+00:01:32.557 --> 00:01:37.380
+We have to decide at the beginning what is the maximum number of things that we can
+
+00:01:37.380 --> 00:01:42.260
+put into this queue, and in this case, capacity would be some pound defined constant
+
+00:01:42.260 --> 00:01:42.957
+in our code.
+
+00:01:42.957 --> 00:01:46.317
+And for the purposes of this video, capacity is going to be 10.
+
+00:01:46.317 --> 00:01:51.210
+We need to keep track of the front of the queue so we know which element we want to
+
+00:01:51.210 --> 00:01:56.045
+dequeue, and we also need to keep track of something else-- the number of elements
+
+00:01:56.045 --> 00:01:57.577
+that we have in our queue.
+
+00:01:57.577 --> 00:02:02.037
+Notice we&#x27;re not keeping track of the end of the queue, just the size of the queue.
+
+00:02:02.037 --> 00:02:05.197
+And the reason for that will hopefully become a bit clearer in a moment.
+
+00:02:05.500 --> 00:02:09.858
+If we want to enqueue, we want to add a new element, well what do we need to do?
+
+00:02:09.858 --> 00:02:14.957
+Well, first of all, because we&#x27;re adding to the end and removing from the beginning,
+
+00:02:14.957 --> 00:02:19.025
+we probably want to maintain pointers to both the head and the tail
+
+00:02:19.025 --> 00:02:20.178
+of the linked list?
+
+00:02:20.178 --> 00:02:23.308
+Tail being another term for the end of the linked list, the last
+
+00:02:23.308 --> 00:02:24.628
+element in the linked list.
+
+00:02:24.628 --> 00:02:28.608
+And these will probably, again, be beneficial to us if they are global variables.
+
+00:02:28.608 --> 00:02:31.188
+But now if we want to add a new element what do we have to do?
+
+00:02:31.188 --> 00:02:35.388
+What we just or dynamically allocate our new node for ourselves.
+
+00:02:35.388 --> 00:02:39.686
+And then, just like when we add any element to a doubly linked list we, just have to
+
+00:02:39.686 --> 00:02:43.933
+sort of-- those last three steps here are just all about moving the pointers in the
+
+00:02:43.933 --> 00:02:48.129
+correct way so that the element gets added to the chain without breaking the chain
+
+00:02:48.129 --> 00:02:52.223
+or making some sort of mistake or having some sort of accident happen whereby we
+
+00:02:52.223 --> 00:02:54.628
+accidentally orphan some elements of our queue.
+
+00:02:54.628 --> 00:02:56.008
+Here&#x27;s what this might look like.
+
+00:02:56.008 --> 00:03:01.108
+We want to add the element 10 to the end of this queue.
+
+00:03:01.108 --> 00:03:03.508
+So the oldest element here is represented by head.
+
+00:03:03.508 --> 00:03:06.928
+That&#x27;s the first thing we put into this hypothetical queue here.
+
+00:03:06.928 --> 00:03:10.558
+And tail, 13, is the most recently added element.
+
+00:03:10.558 --> 00:03:17.158
+And so if we want to enqueue 10 into this queue, we want to put it after 13.
+
+00:03:17.158 --> 00:03:21.225
+And so we&#x27;re going to dynamically allocate space for a new node and check for null
+
+00:03:21.225 --> 00:03:23.408
+to make sure we don&#x27;t have a memory failure.
+
+00:03:23.408 --> 00:03:29.029
+Then we&#x27;re going to place 10 into that node, and now we need to be careful about how
+
+00:03:29.029 --> 00:03:32.308
+we organize pointers so we don&#x27;t break the chain.
+
+00:03:32.308 --> 00:03:38.176
+We can set 10&#x27;s previous field to point back to the old tail, and since &#x27;10 will be
+
+00:03:38.176 --> 00:03:44.045
+the new tail at some point by the time all of these chains are connected, nothing&#x27;s
+
+00:03:44.045 --> 00:03:46.378
+going to come after 10 right now.
+
+00:03:46.378 --> 00:03:51.523
+And so 10&#x27;s next pointer will point to null, and then after we do this, after we&#x27;ve
+
+00:03:51.523 --> 00:03:56.544
+connected 10 backwards to the chain, we can take the old head, or, excuse me, the
+
+00:03:56.544 --> 00:03:57.908
+old tail of the queue.
+
+00:03:57.908 --> 00:04:03.108
+The old end of the queue, 13, and make it point to 10.
+
+00:04:03.108 --> 00:04:08.320
+And now, at this point, we have enqueued the number 10 into this queue.

@@ -1,0 +1,241 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.450
+Every optimization problem we&#x27;ll look at is going to have two parts.
+
+00:00:08.360 --> 00:00:19.506
+There&#x27;s going to be (1) an objective function that will either
+
+00:00:19.506 --> 00:00:24.180
+be maximized or minimized.
+
+00:00:24.180 --> 00:00:29.330
+So for example, I might want to find the minimal air fare
+
+00:00:29.330 --> 00:00:31.860
+between Boston and Istanbul.
+
+00:00:31.860 --> 00:00:37.290
+Or more likely, the minimum bus fare between Boston and New York.
+
+00:00:37.290 --> 00:00:40.070
+So there&#x27;s an objective function.
+
+00:00:40.070 --> 00:00:41.750
+Sometimes, you find the least.
+
+00:00:41.750 --> 00:00:43.960
+Sometimes, you find the most.
+
+00:00:43.960 --> 00:00:48.660
+Maybe I want to maximize my income.
+
+00:00:48.660 --> 00:00:56.600
+And (2) a set of constraints that have to be satisfied.
+
+00:01:03.210 --> 00:01:10.037
+So maybe I want to find the minimum transportation, minimum cost transportation
+
+00:01:10.037 --> 00:01:16.951
+between Boston and New York subject to the constraint that it not take more than
+
+00:01:16.951 --> 00:01:19.630
+eight hours or some such thing.
+
+00:01:19.630 --> 00:01:26.946
+So the objective function that you&#x27;re minimizing or maximizing, and some set of
+
+00:01:26.946 --> 00:01:29.167
+constraints that must be obeyed.
+
+00:01:29.167 --> 00:01:31.649
+So what&#x27;s a linear program?
+
+00:01:31.649 --> 00:01:35.289
+It&#x27;s we&#x27;re optimizing a linear cost function.
+
+00:01:35.289 --> 00:01:40.259
+So we&#x27;re minimizing the cost c transpose x.
+
+00:01:40.259 --> 00:01:45.376
+So that vector x is the unknown that we&#x27;re looking for, and this vector
+
+00:01:45.376 --> 00:01:46.889
+c is the cost vector.
+
+00:01:46.889 --> 00:01:53.219
+So that is c1 x1 plus, plus cn xn.
+
+00:01:53.219 --> 00:01:56.129
+So you can see why it&#x27;s called linear programming.
+
+00:01:56.129 --> 00:01:57.809
+The cost is linear.
+
+00:01:57.809 --> 00:02:00.239
+The constraints are also linear.
+
+00:02:00.239 --> 00:02:13.499
+So the constraints on x are a set of linear equations.
+
+00:02:13.499 --> 00:02:17.749
+Of course, I&#x27;m not thinking of A as being a square invertible matrix.
+
+00:02:17.749 --> 00:02:18.779
+No way.
+
+00:02:18.779 --> 00:02:23.099
+If it were, that would tell us what x had to be and our problem would be over.
+
+00:02:27.029 --> 00:02:30.309
+We have n unknowns.
+
+00:02:30.309 --> 00:02:34.739
+This is m by n, of course. x is n by 1.
+
+00:02:34.739 --> 00:02:37.679
+That&#x27;s our unknown vector.
+
+00:02:37.679 --> 00:02:43.199
+And I&#x27;m thinking that m would be smaller than n.
+
+00:02:43.199 --> 00:02:50.225
+But we do have constraints, and now comes the thing that makes linear programming
+
+00:02:50.225 --> 00:02:51.959
+not actually linear.
+
+00:02:51.959 --> 00:02:57.089
+And that&#x27;s the constraint x greater or equal to 0.
+
+00:02:57.089 --> 00:03:07.128
+And I&#x27;ve written that as a vector but that means x1 greater or equal to 0, on to xn
+
+00:03:07.128 --> 00:03:09.789
+greater or equal to 0.
+
+00:03:09.789 --> 00:03:12.689
+So it&#x27;s a vector inequality.
+
+00:03:12.689 --> 00:03:20.681
+So we have minimizing a very simple function with pretty straightforward constraints
+
+00:03:20.681 --> 00:03:23.249
+but inequality constraints.
+
+00:03:23.249 --> 00:03:29.458
+So the set of-- these two together are the constraints.
+
+00:03:29.898 --> 00:03:37.241
+So suppose I want to minimize minus 2x1 plus 3x2, and I want to
+
+00:03:37.241 --> 00:03:40.738
+convert it to standard formal.
+
+00:03:40.738 --> 00:03:42.528
+All I have is a standard LP solver.
+
+00:03:42.528 --> 00:03:43.098
+What do I do?
+
+00:03:46.658 --> 00:03:49.298
+It should be easy.
+
+00:03:49.298 --> 00:03:54.345
+What do I do if I had a solver that was maximizing, but I want
+
+00:03:54.345 --> 00:03:56.218
+to minimize a quantity?
+
+00:03:56.218 --> 00:03:58.648
+Just switch the signs, right?
+
+00:03:58.648 --> 00:04:07.518
+So negate to 2x1 minus 3x2 and maximize.
+
+00:04:10.488 --> 00:04:11.792
+So that was easy.
+
+00:04:11.867 --> 00:04:15.217
+You have two commodities and a single capacity.
+
+00:04:15.217 --> 00:04:17.157
+So the road is a good example.
+
+00:04:17.157 --> 00:04:20.937
+Both the cars and the trucks share the same road.
+
+00:04:20.937 --> 00:04:22.277
+It has a certain capacity.
+
+00:04:22.277 --> 00:04:30.677
+And now, your capacity constraint is looking like f1 plus f2 over here.
+
+00:04:30.677 --> 00:04:36.727
+And that&#x27;s the flow through the particular edge uv.
+
+00:04:36.727 --> 00:04:42.303
+So you have something like f1 u, v plus f2 u, v is less than or equal to c u, v for
+
+00:04:42.303 --> 00:04:43.647
+this total capacity.
+
+00:04:46.477 --> 00:04:48.847
+And that&#x27;s pretty much it.
+
+00:04:48.847 --> 00:04:51.187
+So that is linear.
+
+00:04:51.187 --> 00:04:52.727
+The nice thing is that it&#x27;s linear.
+
+00:04:52.727 --> 00:04:54.637
+You could put weights on it.
+
+00:04:54.637 --> 00:05:02.667
+If you wanted to claim that a particular commodity 1 uses up-- because it&#x27;s a truck,
+
+00:05:02.667 --> 00:05:05.917
+it uses up more space on the road.
+
+00:05:05.917 --> 00:05:07.817
+And you can accommodate fewer of them.
+
+00:05:07.817 --> 00:05:09.407
+You could put a multiplier in there.
+
+00:05:09.407 --> 00:05:11.447
+Still say it&#x27;s linear.
+
+00:05:11.447 --> 00:05:16.027
+So that&#x27;s the power of by having an LP engine.
+
+00:05:16.027 --> 00:05:19.295
+You could translate problems that are not exactly max flow,
+
+00:05:19.295 --> 00:05:20.957
+that are multi-commodity flow.
+
+00:05:20.957 --> 00:05:25.764
+You may have additional linear constraints that you could add, and you could still
+
+00:05:25.764 --> 00:05:26.937
+use your LP package.
+
+00:05:26.937 --> 00:05:30.375
+So that&#x27;s the reason why this is interesting and powerful.
+
+00:05:30.375 --> 00:05:36.310
+It&#x27;s obvious that if we could enumerate all the corners, we would have a super fast
+
+00:05:36.310 --> 00:05:38.530
+way to get the answer.
+
+00:05:38.530 --> 00:05:45.354
+But the trouble is, of course, that for large values of m and n, there are
+
+00:05:45.354 --> 00:05:51.070
+exponentially many corners, and we don&#x27;t want to see them all.
+
+00:05:51.070 --> 00:06:00.440
+So that&#x27;s what makes linear programming take time and need ideas.

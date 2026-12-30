@@ -1,0 +1,283 @@
+WEBVTT
+
+00:00:00.058 --> 00:00:04.018
+So the last concurrency platform that we&#x27;ll be looking at today is Cilk.
+
+00:00:11.588 --> 00:00:13.378
+We&#x27;re going to look at Cilk Plus, actually.
+
+00:00:13.378 --> 00:00:19.068
+And the Cilk part of Cilk Plus is a small set of linguistic extensions to C and C++
+
+00:00:19.068 --> 00:00:21.468
+that support fork-join parallelism.
+
+00:00:21.468 --> 00:00:26.672
+So for example, the Fibonacci example uses fork-join parallelism, so you can use
+
+00:00:26.672 --> 00:00:28.168
+Cilk to implement that.
+
+00:00:28.168 --> 00:00:35.655
+And the Plus part of Cilk Plus supports vector parallelism, which you had experience
+
+00:00:35.655 --> 00:00:38.418
+working with in your homeworks.
+
+00:00:38.418 --> 00:00:45.998
+So Cilk Plus was initially developed by Cilk Arts, which was an MIT spin-off.
+
+00:00:45.998 --> 00:00:51.158
+And Cilk Arts was acquired by Intel in July 2009.
+
+00:00:51.158 --> 00:00:58.472
+And the Cilk Plus implementation was based on the award-winning Cilk multi-threaded
+
+00:00:58.472 --> 00:01:03.319
+language that was developed two decades ago here at MIT
+
+00:01:03.319 --> 00:01:06.668
+by Charles Leiserson&#x27;s research group.
+
+00:01:06.668 --> 00:01:10.538
+And it features a provably efficient work-stealing scheduler.
+
+00:01:10.538 --> 00:01:12.818
+So this scheduler is provably efficient.
+
+00:01:12.818 --> 00:01:15.708
+You can actually prove theoretical bounds on it.
+
+00:01:15.708 --> 00:01:19.624
+And this allows you to implement theoretically efficient algorithms, which we&#x27;ll
+
+00:01:19.624 --> 00:01:22.268
+talk more about in another lecture-- algorithm design.
+
+00:01:22.268 --> 00:01:26.780
+But it provides a provably efficient work-stealing scheduler.
+
+00:01:26.792 --> 00:01:31.985
+Well, Cilk is a parallel programming language that allows you to make your software
+
+00:01:31.985 --> 00:01:34.449
+run faster using parallel processors.
+
+00:01:34.449 --> 00:01:37.299
+And to use Cilk, it&#x27;s pretty straightforward.
+
+00:01:37.299 --> 00:01:42.548
+You may start with some serial code that runs in some running time-- we&#x27;ll denote
+
+00:01:42.548 --> 00:01:45.399
+that as Ts for certain parts of the lecture.
+
+00:01:45.399 --> 00:01:49.880
+If you wanted to run in parallel using Cilk, you just insert Cilk
+
+00:01:49.880 --> 00:01:51.879
+keywords in choice locations.
+
+00:01:51.879 --> 00:01:57.929
+For example, you can parallelize the outer loop in this matrix multiply kernel, and
+
+00:01:57.929 --> 00:02:01.939
+that will let your code run in time Tp on P processors.
+
+00:02:01.939 --> 00:02:06.069
+And ideally, Tp should be less than Ts.
+
+00:02:06.069 --> 00:02:11.637
+Now, just adding keywords is all you need to do to tell Cilk to execute the
+
+00:02:11.637 --> 00:02:13.419
+computation in parallel.
+
+00:02:13.419 --> 00:02:16.119
+What does Cilk do in light of those keywords?
+
+00:02:16.119 --> 00:02:22.141
+At a very high level, Cilk and specifically its runtime system takes care of the
+
+00:02:22.141 --> 00:02:28.464
+task of scheduling and load balancing the computation on the parallel processors and
+
+00:02:28.464 --> 00:02:31.099
+on the multicore system in general.
+
+00:02:31.099 --> 00:02:35.590
+So after you&#x27;ve denoted logical parallel in the program using spawn, Cilk spawn,
+
+00:02:35.590 --> 00:02:38.622
+Cilk sync, and Cilk four, the Cilk scheduler maps that
+
+00:02:38.622 --> 00:02:40.419
+computation onto the processors.
+
+00:02:40.419 --> 00:02:46.403
+And it does so dynamically at runtime, based on whatever processing resources happen
+
+00:02:46.403 --> 00:02:51.674
+to be available, and still uses a randomized work stealing scheduler which
+
+00:02:51.674 --> 00:02:56.202
+guarantees that that mapping is efficient and the execution runs efficiently.
+
+00:02:56.208 --> 00:03:00.707
+So let&#x27;s look at another example of Cilk.
+
+00:03:00.707 --> 00:03:03.627
+So let&#x27;s look at loop parallelism.
+
+00:03:03.627 --> 00:03:08.747
+So here we want to do a matrix transpose, and we want to do this in-place.
+
+00:03:08.747 --> 00:03:18.400
+So the idea here is we want to basically swap the elements below the diagonal to its
+
+00:03:18.400 --> 00:03:22.077
+mirror image above the diagonal.
+
+00:03:22.077 --> 00:03:24.617
+And here&#x27;s some code to do this.
+
+00:03:24.617 --> 00:03:26.687
+So we have a cilk_for.
+
+00:03:26.687 --> 00:03:30.257
+So this is basically a parallel for loop.
+
+00:03:30.257 --> 00:03:33.377
+It goes from i equals 1 to n minus 1.
+
+00:03:33.377 --> 00:03:39.257
+And then the inner for loop goes from j equals 0 up to i minus 1.
+
+00:03:39.257 --> 00:03:44.896
+And then we just swap a of i j with a of j i, using these three statements inside
+
+00:03:44.896 --> 00:03:46.637
+the body of the for loop.
+
+00:03:49.777 --> 00:03:55.549
+So to execute a for loop in parallel, you just have to add cilk
+
+00:03:55.549 --> 00:03:58.297
+underscore to the for keyword.
+
+00:03:58.297 --> 00:04:01.827
+And that&#x27;s as simple as it gets.
+
+00:04:01.827 --> 00:04:08.580
+So this code is actually going to run in parallel and get pretty good speed-up for
+
+00:04:08.580 --> 00:04:10.557
+this particular problem.
+
+00:04:10.557 --> 00:04:14.526
+And internally, Cilk for loops are transformed into nested
+
+00:04:14.526 --> 00:04:16.647
+cilk_spawn and cilk_sync calls.
+
+00:04:16.647 --> 00:04:21.326
+So the compiler is going to get rid of the cilk_for and change
+
+00:04:21.326 --> 00:04:23.817
+it into cilk_spawn and cilk_sync.
+
+00:04:23.817 --> 00:04:28.726
+So it&#x27;s going to recursively divide the iteration space into half, and then it&#x27;s
+
+00:04:28.726 --> 00:04:33.758
+going to spawn off one half and then execute the other half in parallel with that,
+
+00:04:33.758 --> 00:04:38.606
+and then recursively do that until the iteration range becomes small enough, at
+
+00:04:38.606 --> 00:04:43.453
+which point it doesn&#x27;t make sense to execute it in parallel anymore, so we just
+
+00:04:43.453 --> 00:04:45.417
+execute that range sequentially.
+
+00:04:46.183 --> 00:04:51.621
+So a famous theorem says that with sufficient parallelism, workers steal very
+
+00:04:51.621 --> 00:04:55.293
+infrequently, and this gives us near-linear speedup.
+
+00:04:55.293 --> 00:04:59.747
+So with sufficient parallelism, the first term in our running bound is going to
+
+00:04:59.747 --> 00:05:03.523
+dominate the T1 over P term, and that gives us near-linear speedup.
+
+00:05:08.523 --> 00:05:14.163
+Let me actually show you a pseudoproof of this theorem.
+
+00:05:14.163 --> 00:05:16.223
+And I&#x27;m allowed to do a pseudoproof.
+
+00:05:16.223 --> 00:05:18.303
+It&#x27;s not actually a real proof, but a pseudoproof.
+
+00:05:18.303 --> 00:05:21.633
+So I&#x27;m allowed to do this, because I&#x27;m not the author of an algorithms textbook.
+
+00:05:24.153 --> 00:05:25.843
+So here&#x27;s a pseudo proof.
+
+00:05:25.843 --> 00:05:26.593
+Yet.
+
+00:05:26.593 --> 00:05:27.303
+Yet.
+
+00:05:30.423 --> 00:05:35.263
+So a processor is either working or stealing at every time step.
+
+00:05:35.263 --> 00:05:41.139
+And the total time that all processors spend working is just T1, because that&#x27;s the
+
+00:05:41.139 --> 00:05:43.333
+total work that you have to do.
+
+00:05:43.333 --> 00:05:46.033
+And then when it&#x27;s not doing work, it&#x27;s stealing.
+
+00:05:46.033 --> 00:05:51.563
+And each steal has a 1 over P chance of reducing the span by 1, because one of the
+
+00:05:51.563 --> 00:05:56.283
+processors is contributing to the longest path in the compilation dag.
+
+00:05:56.283 --> 00:06:01.080
+And there&#x27;s a 1 over P chance that I&#x27;m going to pick that processor and steal some
+
+00:06:01.080 --> 00:06:05.643
+work from that processor and reduce the span of my remaining computation by 1.
+
+00:06:05.643 --> 00:06:11.364
+And therefore, the expected cost of all steals is going to be order P times T
+
+00:06:11.364 --> 00:06:17.085
+infinity, because I have to steal P things in expectation before I get to the
+
+00:06:17.085 --> 00:06:19.833
+processor that has the critical path.
+
+00:06:19.833 --> 00:06:25.708
+And therefore, my overall costs for stealing is order P times T infinity, because
+
+00:06:25.708 --> 00:06:28.463
+I&#x27;m going to do this T infinity times.
+
+00:06:28.463 --> 00:06:35.752
+And since there are P processors, I&#x27;m going to divide the expected time by P, so T1
+
+00:06:35.752 --> 00:06:42.953
+plus O of P times T infinity divided by P, and that&#x27;s going to give me the bound--
+
+00:06:42.953 --> 00:06:45.083
+T1 over P plus order T infinity.

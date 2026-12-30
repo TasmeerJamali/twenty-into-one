@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.182
+So what are some common inefficiencies in React Native apps?
+
+00:00:05.182 --> 00:00:07.782
+So one is just re-rendering way too often.
+
+00:00:07.782 --> 00:00:12.610
+Another one is unnecessarily changing props, and lastly, unnecessary
+
+00:00:12.610 --> 00:00:14.172
+logic in mount update.
+
+00:00:14.172 --> 00:00:17.452
+And so what does it mean to re-render too often?
+
+00:00:17.452 --> 00:00:21.612
+Well, components actually automatically re-render whenever they receive new props.
+
+00:00:21.612 --> 00:00:24.892
+We&#x27;ve been talking about this since nearly day one.
+
+00:00:24.892 --> 00:00:30.462
+But sometimes a prop that isn&#x27;t necessarily needed is passed.
+
+00:00:30.462 --> 00:00:34.812
+And then if that changed, it also requires the entire component to re-render.
+
+00:00:34.812 --> 00:00:38.083
+And sometimes that&#x27;s completely unnecessary.
+
+00:00:38.083 --> 00:00:42.428
+So since we&#x27;re so worried about performance right now, there&#x27;s actually one big
+
+00:00:42.428 --> 00:00:44.768
+performance issue that we have right now.
+
+00:00:44.768 --> 00:00:48.819
+So when we declare a renderItem, what we&#x27;re doing is we&#x27;re passing it a function
+
+00:00:48.819 --> 00:00:50.338
+that we&#x27;re creating right now.
+
+00:00:50.338 --> 00:00:54.888
+And so every single time this component rerenders, a new function is created.
+
+00:00:54.888 --> 00:01:00.448
+And so let&#x27;s actually move that into the class.
+
+00:01:04.508 --> 00:01:06.338
+That way we can just pass that reference.
+
+00:01:06.338 --> 00:01:14.268
+And so let&#x27;s say, renderItem is this.
+
+00:01:17.088 --> 00:01:19.268
+And here we can just pass this dot renderItem.

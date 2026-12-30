@@ -1,0 +1,277 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.860
+And so all of our React applications are going to be composed of components, where a
+
+00:00:04.860 --> 00:00:08.831
+component is just some part of my web application&#x27;s user interface.
+
+00:00:08.831 --> 00:00:12.561
+And to describe a component, I can write a JavaScript function.
+
+00:00:12.561 --> 00:00:15.992
+So I&#x27;ll create a function called App, which is going to
+
+00:00:15.992 --> 00:00:17.801
+represent this app component.
+
+00:00:17.801 --> 00:00:20.351
+And what&#x27;s going to go inside of this app component?
+
+00:00:20.351 --> 00:00:23.141
+Well, it&#x27;s a function, so it&#x27;s going to return something.
+
+00:00:23.141 --> 00:00:28.001
+And what it&#x27;s going to return is what should appear inside of that component.
+
+00:00:28.001 --> 00:00:32.330
+And this app component could really just be, for example, a div
+
+00:00:32.330 --> 00:00:34.391
+that says &quot;Hello!&quot;, let&#x27;s say.
+
+00:00:34.391 --> 00:00:39.927
+And this is where the power of JSX really starts to come in, that here I can write
+
+00:00:39.927 --> 00:00:44.383
+HTML-like syntax inside of my JavaScript code, and JSX is going to
+
+00:00:44.383 --> 00:00:46.071
+be able to understand it.
+
+00:00:46.071 --> 00:00:50.926
+So this function right here is a function called App that is representing a React
+
+00:00:50.926 --> 00:00:55.062
+component, and when this component is rendered onto my web page, it&#x27;s
+
+00:00:55.062 --> 00:00:56.292
+going to say &quot;Hello!&quot;
+
+00:00:56.292 --> 00:00:59.657
+But where React starts to get more powerful is when we can reuse components.
+
+00:00:59.657 --> 00:01:04.075
+The whole idea of a component is it represents some part of the user interface, and
+
+00:01:04.075 --> 00:01:08.387
+I could reuse that same component across multiple parts of the interface as well.
+
+00:01:08.387 --> 00:01:15.118
+Imagine, for example, that inside of my app component, I was going to render a div
+
+00:01:15.118 --> 00:01:19.387
+that had three headings, each of which said &quot;Hello!&quot;
+
+00:01:19.387 --> 00:01:24.258
+So there&#x27;s one heading, there&#x27;s another one, and we&#x27;ll add a third
+
+00:01:24.258 --> 00:01:25.587
+one there as well.
+
+00:01:25.587 --> 00:01:28.809
+So I have a div with three headings inside of it, and we can see
+
+00:01:28.809 --> 00:01:29.867
+what that looks like.
+
+00:01:29.867 --> 00:01:31.837
+Each one of them says &quot;Hello!&quot;
+
+00:01:31.837 --> 00:01:33.207
+But there&#x27;s some repetition here.
+
+00:01:33.207 --> 00:01:39.139
+I&#x27;m having to use this h1 tag three times, all to create exactly the same UI element
+
+00:01:39.139 --> 00:01:39.987
+on the page.
+
+00:01:39.987 --> 00:01:44.147
+This is a case where I can create a separate component and then just reuse that
+
+00:01:44.147 --> 00:01:47.307
+component, rather than have to repeat myself multiple times.
+
+00:01:47.307 --> 00:01:48.567
+So how could I do that?
+
+00:01:48.567 --> 00:01:51.973
+Well, remember that in JavaScript, we can write a function to
+
+00:01:51.973 --> 00:01:53.537
+represent a React component.
+
+00:01:53.537 --> 00:01:58.357
+So I&#x27;ll add another function here and I&#x27;ll call that function Hello, because it&#x27;s
+
+00:01:58.357 --> 00:02:00.737
+going to represent this hello component.
+
+00:02:00.737 --> 00:02:07.125
+And this Hello function is also going to return something, and what it&#x27;s going to
+
+00:02:07.125 --> 00:02:11.147
+return is a heading, an h1, that just says &quot;Hello!&quot;
+
+00:02:11.147 --> 00:02:17.353
+And so now inside of my app component, rather than render three separate h1s, I can
+
+00:02:17.353 --> 00:02:20.867
+simplify this a little bit to just say &quot;Hello.&quot;
+
+00:02:20.867 --> 00:02:26.199
+Here, I&#x27;m saying, go ahead and render a hello component here, render a second one
+
+00:02:26.199 --> 00:02:27.977
+and a third one after that.
+
+00:02:27.977 --> 00:02:33.169
+Each time I render a hello component, it&#x27;s going to display as this heading that
+
+00:02:33.169 --> 00:02:34.337
+just says &quot;Hello.&quot;
+
+00:02:34.337 --> 00:02:36.587
+So I refresh the page and nothing changes.
+
+00:02:36.587 --> 00:02:41.677
+I still see three headings, each of which says &quot;Hello!&quot; because inside of my app
+
+00:02:41.677 --> 00:02:46.958
+component, I&#x27;m rendering this hello component three times and each time, it&#x27;s going
+
+00:02:46.958 --> 00:02:47.862
+to display this h1.
+
+00:02:47.875 --> 00:02:51.593
+But where components start to get more powerful is when they&#x27;re not always
+
+00:02:51.593 --> 00:02:55.672
+displaying the same information every time, but when we can parameterize those
+
+00:02:55.672 --> 00:02:57.084
+components with properties.
+
+00:02:57.084 --> 00:03:00.964
+Or as React simplifies them, props, short for properties.
+
+00:03:00.964 --> 00:03:02.154
+So what would that mean?
+
+00:03:02.154 --> 00:03:05.004
+We see that HTML elements can take attributes.
+
+00:03:05.004 --> 00:03:09.693
+Likewise, React components can take properties, where maybe I don&#x27;t just want to say
+
+00:03:09.693 --> 00:03:13.265
+hello, but I want to say hello to someone-- hello to Harry or to
+
+00:03:13.265 --> 00:03:14.884
+Ron or Hermione, for example.
+
+00:03:14.884 --> 00:03:22.511
+So I could say Hello name=&quot;Harry&quot;, using syntax much like an HTML attribute, then
+
+00:03:22.511 --> 00:03:28.914
+here I say Hello name=&quot;Ron&quot;, and then finally Hello name=&quot;Hermione&quot;.
+
+00:03:28.914 --> 00:03:35.248
+And so now my hello component is accepting this prop, this property called name,
+
+00:03:35.248 --> 00:03:39.444
+which is different for all three of these components.
+
+00:03:39.444 --> 00:03:43.822
+And so inside this Hello function now, I would like the Hello function to take
+
+00:03:43.822 --> 00:03:46.404
+advantage of these properties, of these props.
+
+00:03:46.404 --> 00:03:49.134
+And so I&#x27;m going to add an argument to the Hello function.
+
+00:03:49.134 --> 00:03:52.404
+That argument is conventionally just called props.
+
+00:03:52.404 --> 00:03:56.454
+And now, instead of just saying Hello, I&#x27;m going to say Hello comma.
+
+00:03:56.454 --> 00:04:00.564
+And then remember, to plug in a JavaScript value, I use curly braces.
+
+00:04:00.564 --> 00:04:05.896
+And inside of those curly braces, I can say props dot and then whatever the name of
+
+00:04:05.896 --> 00:04:06.924
+the property is.
+
+00:04:06.924 --> 00:04:09.874
+In this case, the name of the property is just name.
+
+00:04:09.874 --> 00:04:15.791
+So I can say props.name to say whatever the name prop is, go ahead and plug that in
+
+00:04:15.791 --> 00:04:18.714
+right here inside of the hello component.
+
+00:04:18.714 --> 00:04:23.374
+So the hello component is going to say Hello comma, and then someone&#x27;s name.
+
+00:04:23.374 --> 00:04:26.044
+So I can save that, refresh the page.
+
+00:04:26.044 --> 00:04:30.045
+And now I see &quot;Hello, Harry!&quot;, &quot;Hello, Ron!&quot;, and &quot;Hello, Hermione!&quot;-- three
+
+00:04:30.045 --> 00:04:34.309
+different components, each of which is still just this hello component, but we&#x27;re
+
+00:04:34.309 --> 00:04:38.574
+rendering it with different props, one time with the name of Harry, one time with
+
+00:04:38.574 --> 00:04:41.364
+the name of Ron, and one time with the name Hermione.
+
+00:04:41.364 --> 00:04:44.364
+And so this is where components can start to get a little bit different.
+
+00:04:44.364 --> 00:04:48.903
+By passing in different props into those components, we can decide how that
+
+00:04:48.903 --> 00:04:51.208
+component is ultimately going to render.
+
+00:04:51.383 --> 00:04:56.806
+So just actually, like we saw earlier, how you can do dot, dot, dot the object,
+
+00:04:56.806 --> 00:05:02.571
+which will spread out all the key value pairs of object and pass it to a new object,
+
+00:05:02.571 --> 00:05:06.483
+you can actually also use that in line in React elements.
+
+00:05:06.483 --> 00:05:11.197
+And so rather than just being very explicit in declaring oh, let&#x27;s pass key, which
+
+00:05:11.197 --> 00:05:15.681
+is the contacts key, name, which is the contacts name, and phone, which is the
+
+00:05:15.681 --> 00:05:18.383
+contact phone, we can actually have a shortcut.
+
+00:05:18.383 --> 00:05:26.729
+We can actually say, for every single key value pair of the object called contact,
+
+00:05:26.729 --> 00:05:29.273
+pass closing those props.
+
+00:05:29.273 --> 00:05:34.246
+And so here again, you see that dot, dot, dot notation, which is a very convenient
+
+00:05:34.246 --> 00:05:39.218
+way of taking a bunch of key value pairs of an object and passing them either to a
+
+00:05:39.218 --> 00:05:43.463
+new object, as we saw earlier, or to a React component as we see here.

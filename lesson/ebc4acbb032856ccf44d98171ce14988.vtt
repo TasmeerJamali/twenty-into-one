@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.193 --> 00:00:05.797
+Now, it turns out that finding the maximum matching-- the maximum number of edges
+
+00:00:05.797 --> 00:00:11.331
+you can put together-- or finding the minimum weight perfect matching, those are
+
+00:00:11.331 --> 00:00:13.683
+both solvable, tractable problems.
+
+00:00:13.683 --> 00:00:17.483
+You don&#x27;t get a million dollar prize for solving that.
+
+00:00:17.483 --> 00:00:23.332
+The algorithm is run in quadratic to cubic time, so not terrible, but they&#x27;re not
+
+00:00:23.332 --> 00:00:26.293
+NP-complete, so people know how to do it.
+
+00:00:26.293 --> 00:00:30.883
+Now, they are pretty complicated, so we&#x27;re not going to cover them in 6042.
+
+00:00:30.883 --> 00:00:35.384
+What we&#x27;re going to do is look at a slightly different version of the problem that
+
+00:00:35.384 --> 00:00:39.610
+actually turns out to be more useful in practice, because there&#x27;s a very nice
+
+00:00:39.610 --> 00:00:40.083
+algorithm for it.
+
+00:00:40.170 --> 00:00:45.586
+Now, what would happen if we set up our marriages so that Brad is married to Jen,
+
+00:00:45.586 --> 00:00:48.060
+and Billy Bob is married to Angelina?
+
+00:00:51.030 --> 00:00:54.934
+What might happen if we made those as our pairings, and we put them on a desert
+
+00:00:54.934 --> 00:00:56.170
+island, all four of them?
+
+00:00:56.170 --> 00:00:59.220
+What&#x27;s likely to happen there?
+
+00:00:59.220 --> 00:01:01.760
+Brad and Angelina are going to cheat on each other.
+
+00:01:01.760 --> 00:01:03.970
+Yeah, we&#x27;re going to have a problem.
+
+00:01:03.970 --> 00:01:08.738
+Because Brad and Angelina have the hots for each other here, and they like each
+
+00:01:08.738 --> 00:01:10.610
+other better than their spouse.
+
+00:01:10.610 --> 00:01:14.506
+So before you know it, they&#x27;re going to be doing their 6042
+
+00:01:14.506 --> 00:01:16.620
+homework together late at night.
+
+00:01:16.620 --> 00:01:17.920
+All right?
+
+00:01:17.920 --> 00:01:21.080
+Now, when this happens, we have what&#x27;s called a rogue couple.
+
+00:01:28.130 --> 00:01:59.689
+Given a matching, x and y, a boy and a girl, say, form a rogue couple if they prefer
+
+00:01:59.689 --> 00:02:12.546
+each other over their mates in M.
+
+00:02:12.546 --> 00:02:16.220
+All right.
+
+00:02:16.220 --> 00:02:20.688
+So here, if we married Brad to Jennifer, and Billy Bob to Angelina, Brad and
+
+00:02:20.688 --> 00:02:25.628
+Angelina form a rogue couple, because they like each other better than who they were
+
+00:02:25.628 --> 00:02:26.510
+hooked up with.
+
+00:02:26.510 --> 00:02:27.800
+And that&#x27;s sort of a bad thing.
+
+00:02:27.800 --> 00:02:32.243
+It creates instability if you were to make the matchings that way.
+
+00:02:32.250 --> 00:02:37.646
+And now, one thing to make clear is that your preferences can&#x27;t change over time.
+
+00:02:37.646 --> 00:02:41.544
+So it&#x27;s not a situation where you get bored with your spouse, and you change your
+
+00:02:41.544 --> 00:02:44.046
+mind, and then you go off and create a rogue couple.
+
+00:02:44.046 --> 00:02:48.628
+You&#x27;re fixed in your preferences over all time, no playing the field, none of that
+
+00:02:48.628 --> 00:02:49.466
+stuff here, OK?
+
+00:02:49.466 --> 00:02:56.363
+So it&#x27;s fixed once and for all, and your goal, of course, is to create or find a
+
+00:02:56.363 --> 00:02:59.036
+perfect matching that&#x27;s stable.
+
+00:02:59.036 --> 00:02:59.726
+That&#x27;s the goal.
+
+00:03:03.376 --> 00:03:06.386
+So get everybody married up and make it stable.
+
+00:03:06.966 --> 00:03:09.896
+All right, is it doable in that example?
+
+00:03:09.896 --> 00:03:17.396
+If I put those four people on a desert island, could I make a stable matching?
+
+00:03:17.396 --> 00:03:19.576
+Yeah, who would I match Brad to?
+
+00:03:19.576 --> 00:03:20.476
+Angelina.
+
+00:03:20.476 --> 00:03:21.346
+All right.
+
+00:03:21.346 --> 00:03:23.796
+Good, and then Billy Bob gets Jennifer.
+
+00:03:23.796 --> 00:03:29.812
+Now, I&#x27;m not saying that you make everybody happy, because Billy Bob and Jennifer
+
+00:03:29.812 --> 00:03:31.966
+are probably not happy there.
+
+00:03:31.966 --> 00:03:33.906
+They each got their number two choice.
+
+00:03:33.906 --> 00:03:38.426
+But it&#x27;s stable, because Brad and Angelina aren&#x27;t going anywhere.
+
+00:03:38.426 --> 00:03:43.711
+They are going to stay together because they like each other best, and so there&#x27;s no
+
+00:03:43.711 --> 00:03:48.933
+chance that Jennifer is going to-- that Angelina is going to sneak off, sorry, with
+
+00:03:48.933 --> 00:03:52.646
+Billy Bob, or that Brad&#x27;s going to sneak off with Jennifer.
+
+00:03:52.646 --> 00:03:53.146
+All right?
+
+00:03:53.146 --> 00:03:54.186
+So it&#x27;s stable.
+
+00:03:54.186 --> 00:03:58.355
+Not everybody&#x27;s happy, but it&#x27;s a stable set of marriages.
+
+00:03:58.375 --> 00:04:02.317
+Well, in this example, there was a stable, perfect matching.
+
+00:04:02.317 --> 00:04:03.707
+But what about in general?
+
+00:04:03.707 --> 00:04:09.681
+If I have a lot more people, and they have arbitrary preferences, how many people
+
+00:04:09.681 --> 00:04:13.517
+think you can always find a stable perfect matching?
+
+00:04:13.517 --> 00:04:15.187
+There&#x27;s one optimistic person.
+
+00:04:15.187 --> 00:04:19.237
+How many people think there&#x27;s some cases where you&#x27;re just not going to
+
+00:04:19.237 --> 00:04:20.207
+be able to do it?
+
+00:04:20.207 --> 00:04:20.747
+Wow.
+
+00:04:20.747 --> 00:04:22.867
+OK, it&#x27;s a pessimistic view.
+
+00:04:22.867 --> 00:04:26.517
+Well, in some sense you&#x27;re both right.
+
+00:04:26.517 --> 00:04:33.579
+If you allow boys to prefer boys and girls to prefer girls, then it is not possible,
+
+00:04:33.579 --> 00:04:36.017
+and I&#x27;ll give you an example.
+
+00:04:36.017 --> 00:04:41.744
+You can find examples where there&#x27;s always a rogue couple, but if you require boys
+
+00:04:41.744 --> 00:04:47.262
+to only get matched to girls and vice versa, then it is possible to always find
+
+00:04:47.262 --> 00:04:49.707
+stable marriages, stable matchings.

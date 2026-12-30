@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.366
+So what is the method of moments?
+
+00:00:05.736 --> 00:00:08.016
+That&#x27;s just a good old trick.
+
+00:00:08.016 --> 00:00:11.316
+Replace the expectation by averages.
+
+00:00:11.316 --> 00:00:12.906
+That&#x27;s the beauty.
+
+00:00:12.906 --> 00:00:15.016
+The moments are expectations.
+
+00:00:15.016 --> 00:00:20.707
+So let&#x27;s just replace the expectations by averages and then do it with the average
+
+00:00:20.707 --> 00:00:23.136
+version, as if it was the true one.
+
+00:00:23.136 --> 00:00:28.446
+So for example, I&#x27;m going to talk about population moments, when I&#x27;m computing them
+
+00:00:28.446 --> 00:00:33.819
+with the true distribution, and I&#x27;m going to talk about them empirical moments, when
+
+00:00:33.819 --> 00:00:35.226
+I talk about averages.
+
+00:00:35.226 --> 00:00:37.626
+So those are the two quantities that I have.
+
+00:00:37.626 --> 00:00:41.366
+And now, what I hope is that there is.
+
+00:00:41.366 --> 00:00:45.076
+So this is basically-- everything is here.
+
+00:00:45.076 --> 00:00:46.686
+That&#x27;s where all the money is.
+
+00:00:46.686 --> 00:00:51.951
+I&#x27;m going to assume there&#x27;s a function psi that maps my parameters-- let&#x27;s say
+
+00:00:51.951 --> 00:00:55.326
+they&#x27;re in Rd-- to the set of the first d moments.
+
+00:00:58.426 --> 00:01:02.006
+Well, what I want to do is to come from this guy back to theta.
+
+00:01:02.006 --> 00:01:08.736
+So it better be that this function is-- invertible.
+
+00:01:08.736 --> 00:01:10.326
+I want this function to be invertible.
+
+00:01:10.326 --> 00:01:15.499
+In the Vandermonde case, this function with just a linear function-- multiply a
+
+00:01:15.499 --> 00:01:16.546
+matrix by theta.
+
+00:01:16.546 --> 00:01:19.546
+Then inverting a linear function is inverting the matrix.
+
+00:01:19.546 --> 00:01:21.076
+Then this is the same thing.
+
+00:01:21.076 --> 00:01:26.394
+So now what I&#x27;m going to assume-- and that&#x27;s key for this method to work-- is that
+
+00:01:26.394 --> 00:01:29.506
+this theta-- so this function psi is one to one.
+
+00:01:29.506 --> 00:01:37.296
+There&#x27;s only one theta that gets only one set of moments.
+
+00:01:37.296 --> 00:01:39.686
+And so if it&#x27;s one to one, I can talk about its inverse.
+
+00:01:39.686 --> 00:01:44.933
+And so now, I&#x27;m going to be able to define theta as the inverse of the moments-- the
+
+00:01:44.933 --> 00:01:46.556
+reciprocal of the moments.
+
+00:01:46.556 --> 00:01:51.786
+And so now, what I get is that the moment estimator is just the thing where rather
+
+00:01:51.786 --> 00:01:55.739
+than taking the true guys in there, I&#x27;m actually going to take
+
+00:01:55.739 --> 00:01:57.716
+the empirical moments in there.
+
+00:01:58.376 --> 00:02:05.558
+So just the conclusion-- the statistical conclusion-- is that moments contain
+
+00:02:05.558 --> 00:02:10.036
+important information about the PMF and the PDF.
+
+00:02:10.036 --> 00:02:15.208
+If we can estimate these moments accurately, we can solve for the parameters of the
+
+00:02:15.208 --> 00:02:17.826
+distribution and recover the distribution.
+
+00:02:17.826 --> 00:02:23.076
+And in a parametric setting, where knowing P theta amounts to knowing theta, which
+
+00:02:23.076 --> 00:02:28.199
+is identifiability-- this is not innocuous-- it is often the case that even less
+
+00:02:28.199 --> 00:02:29.416
+moments are needed.
+
+00:02:29.416 --> 00:02:32.502
+After all, if theta is a one dimensional parameter, I have
+
+00:02:32.502 --> 00:02:33.886
+one parameter to estimate.
+
+00:02:33.886 --> 00:02:38.026
+Why would I go and get 25 moments to get this one parameter.
+
+00:02:38.026 --> 00:02:42.883
+Typically, there is actually-- we will see that the method of moments just says if
+
+00:02:42.883 --> 00:02:45.855
+you have a d dimensional parameter, just compute d moments, and that&#x27;s it.
+
+00:02:45.875 --> 00:02:47.627
+And this is the method of moments.
+
+00:02:47.627 --> 00:02:53.697
+So the method of moments is actually maybe a bit older than maximum likelihood.
+
+00:02:53.697 --> 00:02:57.995
+And maximum likelihood is dated, say, early 20th century, I mean as a systematic
+
+00:02:57.995 --> 00:03:01.757
+thing, because as I said, many of those guys are going to be averages.
+
+00:03:01.757 --> 00:03:05.447
+So finding an average is probably a little older.
+
+00:03:05.447 --> 00:03:07.817
+The method of moments, there&#x27;s some really nice uses.
+
+00:03:07.817 --> 00:03:13.117
+There&#x27;s a paper by Pearson in 1904, I believe, or maybe 1894.
+
+00:03:13.117 --> 00:03:13.657
+I don&#x27;t know.
+
+00:03:16.367 --> 00:03:21.025
+And this paper, he was actually studying some species of crab in an island, and he
+
+00:03:21.025 --> 00:03:23.127
+was trying to make some measurements.
+
+00:03:23.127 --> 00:03:27.160
+That&#x27;s how he came up with this model of mixtures of Gaussians, because there was
+
+00:03:27.160 --> 00:03:30.297
+actually two different populations in this populations of crab.
+
+00:03:30.297 --> 00:03:35.732
+And the way he actually fitted the parameters was by doing the method of moments,
+
+00:03:35.732 --> 00:03:41.369
+except that since there were a lot of parameters, he actually had to basically solve
+
+00:03:41.369 --> 00:03:43.517
+six equations with six unknowns.
+
+00:03:43.517 --> 00:03:44.937
+And that was a complete nightmare.
+
+00:03:44.937 --> 00:03:46.417
+And the guy did it by hand.
+
+00:03:46.417 --> 00:03:49.577
+And we don&#x27;t know how he did it actually.
+
+00:03:49.577 --> 00:03:52.042
+But that is pretty impressive.

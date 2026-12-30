@@ -1,0 +1,259 @@
+WEBVTT
+
+00:00:00.340 --> 00:00:08.530
+The expected value also has other names.
+
+00:00:08.530 --> 00:00:20.890
+It&#x27;s also known as the average or the mean of a random variable.
+
+00:00:25.600 --> 00:00:40.730
+Random variable R over a probability space S is denoted by a lot of ways.
+
+00:00:40.730 --> 00:00:44.815
+We&#x27;re going to use Ex to denote it, Ex of R.
+
+00:00:44.815 --> 00:00:47.415
+And it&#x27;s the sum over all possible
+
+00:00:47.415 --> 00:00:54.184
+outcomes in the sample space of the value of the random variable on that outcome
+
+00:00:54.184 --> 00:00:57.400
+times the probability of that outcome.
+
+00:00:57.400 --> 00:01:04.068
+In other words, the expected value of a random variable is just a weighted average
+
+00:01:04.068 --> 00:01:09.355
+of all possible values of the random variable where the weight is
+
+00:01:09.355 --> 00:01:11.700
+the probability of that happening.
+
+00:01:11.708 --> 00:01:15.304
+It&#x27;s the concept of the expected value of a random variable.
+
+00:01:15.304 --> 00:01:20.741
+So the expected value is meant to be, let&#x27;s speak loosely, something like an
+
+00:01:20.741 --> 00:01:25.964
+average, where you interpret probabilities as something like frequencies.
+
+00:01:25.964 --> 00:01:34.558
+So you play a certain game and your rewards are going to be-- use my standard
+
+00:01:34.558 --> 00:01:42.484
+numbers-- your rewards are going to be one dollar with probability 1/6.
+
+00:01:42.484 --> 00:01:49.529
+It&#x27;s going to be 2 dollars with probability 1/2, and four
+
+00:01:49.529 --> 00:01:53.114
+dollars with probability 1/3.
+
+00:01:53.114 --> 00:01:56.364
+So this is a plot of the PMF of some random variable.
+
+00:01:56.364 --> 00:02:01.268
+If you play that game and you get so many dollars with this probability, and so on,
+
+00:02:01.268 --> 00:02:06.114
+how much do you expect to get on the average if you play the game a zillion times?
+
+00:02:06.114 --> 00:02:12.434
+Well, you can think as follows-- one sixth of the time I&#x27;m going to get one dollar.
+
+00:02:12.434 --> 00:02:17.209
+One half of the time that outcome is going to happen and I&#x27;m going
+
+00:02:17.209 --> 00:02:18.584
+to get two dollars.
+
+00:02:18.584 --> 00:02:23.610
+And one third of the time the other outcome happens, and I&#x27;m going
+
+00:02:23.610 --> 00:02:25.134
+to get four dollars.
+
+00:02:25.134 --> 00:02:29.674
+And you evaluate that number and it turns out to be 2.5.
+
+00:02:29.674 --> 00:02:29.934
+OK.
+
+00:02:29.934 --> 00:02:35.581
+So that&#x27;s a reasonable way of calculating the average payoff if you think of these
+
+00:02:35.581 --> 00:02:40.884
+probabilities as the frequencies with which you obtain the different payoffs.
+
+00:02:40.884 --> 00:02:46.653
+And loosely speaking, it doesn&#x27;t hurt to think of probabilities as frequencies when
+
+00:02:46.653 --> 00:02:49.434
+you try to make sense of various things.
+
+00:02:49.434 --> 00:02:50.924
+So what did we do here?
+
+00:02:50.924 --> 00:02:56.946
+We took the probabilities of the different outcomes, of the different numerical
+
+00:02:56.946 --> 00:03:02.054
+values, and multiplied them with the corresponding numerical value.
+
+00:03:02.054 --> 00:03:07.794
+Similarly here, we have a probability and the corresponding numerical value and we
+
+00:03:07.794 --> 00:03:09.334
+added up over all x&#x27;s.
+
+00:03:09.334 --> 00:03:10.874
+So that&#x27;s what we did.
+
+00:03:11.201 --> 00:03:22.731
+For example, suppose we roll a fair six sided die.
+
+00:03:26.151 --> 00:03:29.101
+So the numbers that come up are 1 to 6.
+
+00:03:29.101 --> 00:03:35.421
+And we let R be the random variable denoting the outcome, 1 through 6.
+
+00:03:38.621 --> 00:03:45.451
+So the expected value of the role, we can easily compute from the definition.
+
+00:03:45.451 --> 00:03:50.181
+Well, there&#x27;s a 1/6 chance that it comes out a 1.
+
+00:03:50.181 --> 00:03:51.491
+The next outcome would be a 2.
+
+00:03:51.491 --> 00:03:54.891
+That happens with 1/6 chance.
+
+00:03:54.891 --> 00:03:58.321
+3, 4, 5, and six all happen with a 1/6 chance.
+
+00:04:01.971 --> 00:04:10.635
+If I sum up 1, 2, 3, 4 up to 6, I get 6 times 7 over 2 times the 1/6 is just 7 over
+
+00:04:10.635 --> 00:04:12.201
+2 or 3 and 1/2.
+
+00:04:14.881 --> 00:04:20.611
+So expected value when I roll a die, a fair six sided die, is just 3 and 1/2.
+
+00:04:20.611 --> 00:04:25.916
+And as you can see from this example, the expected value doesn&#x27;t have to be
+
+00:04:25.916 --> 00:04:28.321
+attainable by one of the outcomes.
+
+00:04:28.321 --> 00:04:32.021
+You don&#x27;t get a 3 and 1/2 when you roll a die.
+
+00:04:32.021 --> 00:04:34.000
+But that&#x27;s the average value.
+
+00:04:34.000 --> 00:04:37.901
+How do we interpret the expected value?
+
+00:04:37.901 --> 00:04:42.491
+So the one interpretation is the one that I used in this example.
+
+00:04:42.491 --> 00:04:48.003
+You can think of it as the average that you get over a large number of repetitions
+
+00:04:48.003 --> 00:04:53.648
+of an experiment where you interpret the probabilities as the frequencies with which
+
+00:04:53.648 --> 00:04:56.471
+the different numerical values can happen.
+
+00:04:56.471 --> 00:05:01.069
+There&#x27;s another interpretation that&#x27;s a little more visual and that&#x27;s kind of
+
+00:05:01.069 --> 00:05:05.905
+insightful, if you remember your freshman physics, this kind of formula gives you
+
+00:05:05.905 --> 00:05:08.771
+the center of gravity of an object of this kind.
+
+00:05:08.771 --> 00:05:13.542
+If you take that picture literally and think of this as a mass of one sixth sitting
+
+00:05:13.542 --> 00:05:18.198
+here, and the mass of one half sitting here, and one third sitting there, and you
+
+00:05:18.198 --> 00:05:21.301
+ask me what&#x27;s the center of gravity of that structure.
+
+00:05:21.301 --> 00:05:23.701
+This is the formula that gives you the center of gravity.
+
+00:05:23.701 --> 00:05:25.281
+Now what&#x27;s the center of gravity?
+
+00:05:25.281 --> 00:05:30.418
+It&#x27;s the place where if you put your pen right underneath, that diagram will stay in
+
+00:05:30.418 --> 00:05:34.821
+place and will not fall on one side and will not fall on the other side.
+
+00:05:34.821 --> 00:05:40.398
+So in this thing, by picture, since the 4 is a little more to the right and a little
+
+00:05:40.398 --> 00:05:44.581
+heavier, the center of gravity should be somewhere around here.
+
+00:05:44.581 --> 00:05:46.671
+And that&#x27;s what for the math gave us.
+
+00:05:46.671 --> 00:05:48.780
+It turns out to be two and a half.
+
+00:05:49.090 --> 00:05:51.393
+So the questions that you would see, for example, in
+
+00:05:51.393 --> 00:05:52.810
+probabilities are the following.
+
+00:05:52.810 --> 00:05:54.130
+I roll one die.
+
+00:05:54.130 --> 00:05:57.790
+Alice gets $1 if the number of dots is less than three.
+
+00:05:57.790 --> 00:06:01.720
+Bob gets $2 if the number of dots is less than two.
+
+00:06:01.720 --> 00:06:07.450
+Do you want to be Alice or Bob given that your role is actually to make money.
+
+00:06:07.450 --> 00:06:10.400
+Yeah, you want to be Bob, right?
+
+00:06:10.400 --> 00:06:11.900
+So let&#x27;s see why.
+
+00:06:11.900 --> 00:06:14.990
+So if you look at the expectation of what Alice makes.
+
+00:06:14.990 --> 00:06:17.630
+So let&#x27;s call it a.
+
+00:06:17.630 --> 00:06:22.570
+This is $1, with probability 1/2.
+
+00:06:22.570 --> 00:06:26.120
+So 3/6, that&#x27;s 1/2.
+
+00:06:26.120 --> 00:06:37.860
+And the expectation of what Bob makes, this is $2 with probably 2/6 and that&#x27;s 2/3.
+
+00:06:37.860 --> 00:06:39.720
+Which is definitely larger than 1/2.
+
+00:06:39.720 --> 00:06:42.862
+So Bob&#x27;s expectations actually a bit higher.

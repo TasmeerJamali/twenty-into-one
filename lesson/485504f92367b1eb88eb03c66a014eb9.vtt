@@ -1,0 +1,265 @@
+WEBVTT
+
+00:00:00.050 --> 00:00:02.960
+Well, it seems that this time I want more than a side effect.
+
+00:00:02.960 --> 00:00:05.930
+I want to use the value that the human types in.
+
+00:00:05.930 --> 00:00:09.925
+And for this, we need another feature of functions, which is that not only can they
+
+00:00:09.925 --> 00:00:12.620
+sometimes have side effects, something visually happens.
+
+00:00:12.620 --> 00:00:19.004
+Some functions can hand you back a value, a so-called return value, that will allow
+
+00:00:19.004 --> 00:00:22.850
+you to actually reuse whatever the human typed in.
+
+00:00:22.850 --> 00:00:27.088
+So a return value is something that gets virtually handed back to you and you can
+
+00:00:27.088 --> 00:00:31.325
+store it in something called a variable, like x, y, and z in mathematics, and you
+
+00:00:31.325 --> 00:00:33.470
+can generally reuse it one or more times.
+
+00:00:33.470 --> 00:00:37.982
+So let me actually draw our attention then to, at left, not only the blue puzzle
+
+00:00:37.982 --> 00:00:42.720
+piece, ask what&#x27;s your name and wait, but notice that there&#x27;s a special puzzle piece
+
+00:00:42.720 --> 00:00:46.950
+below it, this blue oval called answer, and that represents what a computer
+
+00:00:46.950 --> 00:00:48.980
+scientist would call a return value.
+
+00:00:48.980 --> 00:00:53.534
+So MIT has kind of bundled it together side by side to make clear that one of those
+
+00:00:53.534 --> 00:00:55.070
+pieces relates to the other.
+
+00:00:55.083 --> 00:01:00.002
+So we&#x27;ve seen that functions are these things in programming languages that take
+
+00:01:00.002 --> 00:01:02.176
+inputs and produce outputs for us.
+
+00:01:02.176 --> 00:01:05.206
+Now, we&#x27;ve seen really that there are various kinds of outputs.
+
+00:01:05.206 --> 00:01:10.259
+One of them is called a return value, the value the function gives back to us after
+
+00:01:10.259 --> 00:01:11.476
+it finishes running.
+
+00:01:11.476 --> 00:01:16.621
+But it turns out there&#x27;s also a kind of output known as a side effect, which is not
+
+00:01:16.621 --> 00:01:21.766
+the return value but anything else that gets changed while our function is running.
+
+00:01:22.000 --> 00:01:24.529
+Well, I should create, in this case, a return value.
+
+00:01:24.529 --> 00:01:29.842
+Let me clear my terminal down below and let me modify area to instead
+
+00:01:29.842 --> 00:01:31.689
+return to me some value.
+
+00:01:31.689 --> 00:01:36.534
+And return in this sense means that area, once it is finished running, will give
+
+00:01:36.534 --> 00:01:39.319
+back to me a value, I could use in my program.
+
+00:01:39.319 --> 00:01:41.839
+I could store it in a variable, for instance.
+
+00:01:41.839 --> 00:01:43.299
+Let&#x27;s type return here.
+
+00:01:43.299 --> 00:01:46.609
+Our keyword indicate we&#x27;re going to return some value.
+
+00:01:46.609 --> 00:01:53.289
+And let&#x27;s now type the value we&#x27;re going to return, in this case length times width.
+
+00:01:53.289 --> 00:01:59.113
+Now that I&#x27;ve done this, in my main function below, I can actually store this return
+
+00:01:59.113 --> 00:02:01.609
+value from area in its own variable.
+
+00:02:01.609 --> 00:02:08.749
+I could say house is a new variable, which is assigned the return value of area.
+
+00:02:08.749 --> 00:02:11.499
+So we&#x27;ll read this more so right to left.
+
+00:02:11.499 --> 00:02:13.099
+Area will run.
+
+00:02:13.099 --> 00:02:16.689
+It&#x27;ll be passed these two arguments, 50 and 20.
+
+00:02:16.689 --> 00:02:18.229
+Area will then run.
+
+00:02:18.229 --> 00:02:24.937
+It&#x27;ll run 50 times 20 and return to me that value, which I&#x27;ll then assign the
+
+00:02:24.937 --> 00:02:26.679
+variable house here.
+
+00:02:26.679 --> 00:02:29.919
+I&#x27;ll do the same thing down here for yard.
+
+00:02:29.919 --> 00:02:34.009
+Let me go ahead and actually-- let me actually use these values first.
+
+00:02:34.009 --> 00:02:39.092
+Now that I have these in two variables, I could find the total area by simply using
+
+00:02:39.092 --> 00:02:40.929
+the values in these variables.
+
+00:02:40.929 --> 00:02:46.898
+I could say, total, a new variable, is assigned the result of house plus yard, or
+
+00:02:46.898 --> 00:02:52.129
+the value in these two variables added together, that is my total area.
+
+00:02:52.129 --> 00:02:55.009
+I&#x27;ll then down below print something like this.
+
+00:02:55.009 --> 00:03:01.159
+Convert total to a string and concatenate it here, total square feet.
+
+00:03:01.159 --> 00:03:04.279
+Let me go ahead and run Python of area.py.
+
+00:03:04.279 --> 00:03:07.759
+And now I&#x27;ll see 3,500 square feet.
+
+00:03:07.759 --> 00:03:13.758
+So this return value here allowed me to take some value from my function area and
+
+00:03:13.758 --> 00:03:15.979
+use it later on in my program.
+
+00:03:15.979 --> 00:03:20.580
+It passed back to me a value that I could then use throughout my main function.
+
+00:03:20.583 --> 00:03:21.796
+Print is not RETURN.
+
+00:03:27.156 --> 00:03:32.536
+When you call print print_is_not_return, it&#x27;s going to call this function.
+
+00:03:32.536 --> 00:03:37.666
+It will print out this string, but it&#x27;s not returning the string.
+
+00:03:37.666 --> 00:03:41.966
+What it&#x27;s returning is none, because there&#x27;s no return statement.
+
+00:03:41.966 --> 00:03:43.796
+That&#x27;s where this none comes from.
+
+00:03:47.116 --> 00:03:50.026
+RETURN is not print.
+
+00:03:50.026 --> 00:03:55.436
+So, if I say print this return value, it will print this; it will return a string.
+
+00:03:55.436 --> 00:04:03.206
+But if I just call this, it&#x27;s not going to print it again.
+
+00:04:05.856 --> 00:04:07.106
+It&#x27;s going to print nothing.
+
+00:04:07.292 --> 00:04:12.613
+Now, a common misconception with these return values-- well, here on line two, I&#x27;m
+
+00:04:12.613 --> 00:04:14.889
+saying return length times width.
+
+00:04:14.889 --> 00:04:20.289
+But you might be inclined to also want to print the current area.
+
+00:04:20.289 --> 00:04:26.589
+Let&#x27;s say I wanted to do print the value of length times width, just like this.
+
+00:04:26.589 --> 00:04:31.479
+Maybe I could both return some value and print the result.
+
+00:04:31.479 --> 00:04:34.719
+Well, actually, it doesn&#x27;t quite work like this.
+
+00:04:34.719 --> 00:04:40.599
+When I say return on line two, this means this is the end of my function.
+
+00:04:40.599 --> 00:04:46.263
+Return indicates not just what value to hand back to whoever called the function,
+
+00:04:46.263 --> 00:04:50.109
+but also when my function should end and stop entirely.
+
+00:04:50.109 --> 00:04:55.519
+So you see down below here on line three, this line is actually kind of more faintly
+
+00:04:55.519 --> 00:04:59.319
+written, indicating my program will never get to this line.
+
+00:04:59.319 --> 00:05:05.429
+So if I want to do both this act of printing something out, having this side effect,
+
+00:05:05.429 --> 00:05:10.011
+and returning some value, I&#x27;ll need to actually move this print
+
+00:05:10.011 --> 00:05:12.629
+statement above my return statement.
+
+00:05:12.629 --> 00:05:15.659
+So here, I&#x27;ll print length times width.
+
+00:05:15.659 --> 00:05:19.849
+Let&#x27;s go ahead and concatenate that with our square feet as well.
+
+00:05:19.849 --> 00:05:24.147
+And then to make things more clear, why don&#x27;t we say, total square
+
+00:05:24.147 --> 00:05:25.319
+feet down in main.
+
+00:05:25.319 --> 00:05:28.009
+And now what I think will happen is this.
+
+00:05:28.009 --> 00:05:31.679
+We&#x27;ll call area the first time with 50 and 20.
+
+00:05:31.679 --> 00:05:37.660
+We&#x27;ll print out the area of my house and then return the value which will store in
+
+00:05:37.660 --> 00:05:39.119
+this variable house.
+
+00:05:39.119 --> 00:05:41.639
+We&#x27;ll then call area with 50 and 50.
+
+00:05:41.639 --> 00:05:44.099
+Do the same thing now with these two values.
+
+00:05:44.099 --> 00:05:46.519
+We&#x27;ll add the two results together to get total.
+
+00:05:46.519 --> 00:05:49.589
+And we&#x27;ll print one final time the total square feet.

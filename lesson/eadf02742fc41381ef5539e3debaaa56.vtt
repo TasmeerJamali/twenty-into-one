@@ -1,0 +1,247 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.061
+So first class functions basically describes the way
+
+00:00:04.061 --> 00:00:06.617
+that language handles functions.
+
+00:00:06.617 --> 00:00:11.247
+And so in JavaScript, classes are first class citizens, people like to say.
+
+00:00:11.247 --> 00:00:14.877
+Or in other words, functions are treated the same way as any other value.
+
+00:00:14.877 --> 00:00:18.467
+And so as we learned last week that functions are really just objects.
+
+00:00:18.467 --> 00:00:20.687
+Everything that isn&#x27;t a primitive is just an object.
+
+00:00:20.687 --> 00:00:24.577
+So it really makes sense that functions can be treated as other values.
+
+00:00:24.577 --> 00:00:26.327
+So functions can be assigned to variables.
+
+00:00:26.327 --> 00:00:29.864
+We&#x27;ve seen that when we do something like const say hello
+
+00:00:29.864 --> 00:00:31.787
+equals some anonymous function.
+
+00:00:31.787 --> 00:00:36.390
+They can be signed into array values, which we saw with this previous example where
+
+00:00:36.390 --> 00:00:39.107
+we&#x27;re pushing onto the array anonymous functions.
+
+00:00:39.107 --> 00:00:43.943
+And they can be set as an object values, which we saw in our iife example when we
+
+00:00:43.943 --> 00:00:47.167
+returned an object that had an inc and a get function.
+
+00:00:50.177 --> 00:00:53.057
+They can also be passed as arguments to other functions.
+
+00:00:53.057 --> 00:00:57.627
+There&#x27;s nothing stopping us from declaring a function which expects a
+
+00:00:57.627 --> 00:00:59.217
+function as an argument.
+
+00:00:59.217 --> 00:01:03.715
+And what that does is it allows-- oh, they can also be returned from
+
+00:01:03.715 --> 00:01:05.567
+functions as we saw earlier.
+
+00:01:05.567 --> 00:01:10.347
+In the previous example, we saw a function that returned another function.
+
+00:01:10.347 --> 00:01:13.157
+And so it allows the creation of higher order functions.
+
+00:01:13.157 --> 00:01:18.482
+So higher order function is basically any function that takes one or more functions
+
+00:01:18.482 --> 00:01:20.727
+as arguments or returns a function.
+
+00:01:20.727 --> 00:01:24.500
+And so some big examples of those are map, filter, and reduce.
+
+00:01:24.500 --> 00:01:33.929
+What we see here is, whenever you do a sort, you&#x27;re sorting by some ordering metric.
+
+00:01:33.929 --> 00:01:35.499
+It could be less than.
+
+00:01:35.499 --> 00:01:36.829
+It could be greater than.
+
+00:01:36.829 --> 00:01:40.349
+It could be anything you want.
+
+00:01:40.349 --> 00:01:43.610
+If you&#x27;re sorting people, you could sort them by weight or you could
+
+00:01:43.610 --> 00:01:44.569
+sort them by height.
+
+00:01:44.569 --> 00:01:49.059
+You could sort them by, God forbid, GPA, whatever you want.
+
+00:01:52.389 --> 00:01:59.419
+So, I&#x27;ve written sort to take as an argument the ordering.
+
+00:01:59.419 --> 00:02:04.891
+I&#x27;ve used this funny thing called lambda, which you don&#x27;t actually
+
+00:02:04.891 --> 00:02:07.129
+have to be responsible for.
+
+00:02:07.129 --> 00:02:10.559
+You&#x27;re never going to, probably, need to use it in this course.
+
+00:02:10.559 --> 00:02:15.599
+But it&#x27;s a way to dynamically build a function on the fly.
+
+00:02:15.599 --> 00:02:26.729
+The function I&#x27;ve built is I&#x27;ve said the default value of LT is x less than y.
+
+00:02:26.729 --> 00:02:32.949
+Lambda x, lambda xy says x and y are the parameters to a function.
+
+00:02:32.949 --> 00:02:39.109
+And the body of the function is simply return the value x less than y.
+
+00:02:39.109 --> 00:02:40.599
+All right?
+
+00:02:40.599 --> 00:02:43.289
+Nothing very exciting there.
+
+00:02:43.289 --> 00:02:46.479
+What is exciting is having a function as an argument.
+
+00:02:46.479 --> 00:02:50.469
+And that is something that you&#x27;ll be doing in future problem sets.
+
+00:02:50.469 --> 00:02:53.934
+Because it&#x27;s one of the very powerful and most useful features in
+
+00:02:53.934 --> 00:02:55.959
+Python, is using functional arguments.
+
+00:02:57.000 --> 00:03:00.680
+One thing that will be coming up soon is the idea of decorators.
+
+00:03:00.680 --> 00:03:05.058
+And just as we can take a value in Python like a number and modify the value,
+
+00:03:05.058 --> 00:03:09.664
+decorators are a way in Python of taking a function, and modifying that function,
+
+00:03:09.664 --> 00:03:12.450
+adding some additional behavior to that function.
+
+00:03:12.450 --> 00:03:16.812
+So I&#x27;ll create a new file called decorators.py just to demonstrate what
+
+00:03:16.812 --> 00:03:18.410
+we can do with decorators.
+
+00:03:18.410 --> 00:03:23.611
+And the idea of a decorator is a decorator is going to be a function that takes a
+
+00:03:23.611 --> 00:03:28.490
+function of input and returns a modified version of that function as output.
+
+00:03:28.490 --> 00:03:32.420
+So unlike other programming languages where functions just exist on their own and
+
+00:03:32.420 --> 00:03:36.496
+they can&#x27;t be passed in as input or output to other functions, in Python, a function
+
+00:03:36.496 --> 00:03:38.000
+is just a value like any other.
+
+00:03:38.000 --> 00:03:40.190
+You can pass it as input to another function.
+
+00:03:40.190 --> 00:03:42.830
+You can get it as the output of another function.
+
+00:03:42.830 --> 00:03:46.562
+And this is known as a functional programming paradigm,
+
+00:03:46.562 --> 00:03:49.140
+where functions are themselves values.
+
+00:03:49.140 --> 00:03:53.848
+So let&#x27;s create a function that modifies another function by announcing that the
+
+00:03:53.848 --> 00:03:57.379
+function is about to run and that the function has completed
+
+00:03:57.379 --> 00:03:58.850
+run, just to demonstrate.
+
+00:03:58.850 --> 00:04:02.574
+So this Announce function will take, as input, a function f.
+
+00:04:02.574 --> 00:04:03.928
+And it&#x27;s going to
+
+00:04:03.928 --> 00:04:05.360
+return a new function.
+
+00:04:05.360 --> 00:04:10.102
+And usually, this function wraps up this function f with some additional behavior,
+
+00:04:10.102 --> 00:04:13.340
+and for that reason, is often called a wrapper function.
+
+00:04:13.340 --> 00:04:18.028
+So we may call this wrapper to say that, all right, what is my wrapper function
+
+00:04:18.028 --> 00:04:18.740
+going to do?
+
+00:04:18.740 --> 00:04:22.856
+It&#x27;s first going to print about to run the function just to announce that we&#x27;re
+
+00:04:22.856 --> 00:04:24.210
+about to run the function.
+
+00:04:24.210 --> 00:04:27.050
+That&#x27;s what I want my Announce decorator to do.
+
+00:04:27.050 --> 00:04:30.410
+Then let&#x27;s actually run the function f.
+
+00:04:30.410 --> 00:04:34.250
+And then let&#x27;s print done with the function.
+
+00:04:34.250 --> 00:04:38.663
+So what my Announce decorator is doing is it&#x27;s taking the function f and it&#x27;s
+
+00:04:38.663 --> 00:04:43.478
+creating a new function that just announces, via a print statement, before and after
+
+00:04:43.478 --> 00:04:45.140
+the function is done running.
+
+00:04:45.140 --> 00:04:50.490
+And then at the end, we&#x27;ll return this new function, which is the wrapper function.
+
+00:04:50.490 --> 00:04:54.805
+So this right here is what we might call a decorator, a function that takes a
+
+00:04:54.805 --> 00:04:59.399
+function, modifies it by adding some additional capabilities to it, and then gives
+
+00:04:59.399 --> 00:04:59.917
+us back some output.

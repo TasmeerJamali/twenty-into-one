@@ -1,0 +1,208 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.180
+So let&#x27;s first define what a minimum weight spanning tree is, just
+
+00:00:04.180 --> 00:00:05.618
+to be very precise.
+
+00:00:05.618 --> 00:00:08.048
+And then let&#x27;s have an algorithm.
+
+00:00:08.048 --> 00:00:13.228
+Maybe you have already ideas of how this could be done.
+
+00:00:13.228 --> 00:00:19.437
+It turns out actually that if you just start with a greedy approach, you just start
+
+00:00:19.437 --> 00:00:25.571
+to add sort of through the edges of minimum weight, that you can still add without
+
+00:00:25.571 --> 00:00:27.068
+creating any cycles.
+
+00:00:27.068 --> 00:00:31.468
+You will get an algorithm that is going to do the trick for you.
+
+00:00:31.468 --> 00:00:34.268
+So that&#x27;s kind of surprising.
+
+00:00:34.268 --> 00:00:36.988
+So let&#x27;s talk about the definition.
+
+00:00:40.998 --> 00:00:56.468
+So the minimum spanning tree of an edge weighted graph is defined as--
+
+00:01:02.848 --> 00:01:16.476
+It&#x27;s defined as the spanning tree of G such that it has the smallest
+
+00:01:16.476 --> 00:01:22.288
+possible sum of edge weights.
+
+00:01:23.876 --> 00:01:28.936
+It&#x27;s a relatively simple problem, but it&#x27;s not so easy to find an algorithm.
+
+00:01:28.936 --> 00:01:34.376
+You need to prove a lot to make sure that you really find the right tree.
+
+00:01:34.376 --> 00:01:41.667
+I guess the really naive algorithm here would be to try all spanning trees, compute
+
+00:01:41.667 --> 00:01:46.586
+the weight of each spanning tree and return the minimum.
+
+00:01:46.586 --> 00:01:47.656
+That sounds reasonable.
+
+00:01:47.656 --> 00:01:49.716
+That&#x27;s correct.
+
+00:01:49.716 --> 00:02:01.446
+But it&#x27;s bad, because-- n to the fourth, that would be nice.
+
+00:02:01.446 --> 00:02:02.396
+It&#x27;s larger than that.
+
+00:02:08.116 --> 00:02:12.676
+Maybe not so obvious, but it can be exponential.
+
+00:02:12.676 --> 00:02:15.546
+Here&#x27;s a graph where the number of spanning trees is exponential.
+
+00:02:19.806 --> 00:02:26.687
+This is a complete bipartite graph with two vertices on one side and n vertices on
+
+00:02:26.687 --> 00:02:33.736
+the other, and so you can-- let&#x27;s say we put these two edges into the spanning tree.
+
+00:02:33.736 --> 00:02:38.558
+And now, for each of these vertices, we can choose whether it connects to the left
+
+00:02:38.558 --> 00:02:40.146
+vertex or the right vertix.
+
+00:02:40.146 --> 00:02:42.686
+It can only do one, but it could do either one independently.
+
+00:02:42.686 --> 00:02:45.996
+So maybe this guy chooses the left one, this one chooses the right one.
+
+00:02:45.996 --> 00:02:47.706
+This one chooses the left one, and so on.
+
+00:02:47.706 --> 00:02:53.606
+If I have n vertices down here, I have 2 to the n different spanning trees.
+
+00:02:53.606 --> 00:02:57.456
+So there can be an exponential number.
+
+00:02:57.456 --> 00:02:59.306
+So that algorithm is not so good.
+
+00:02:59.803 --> 00:03:03.933
+In general, the idea-- we want to apply this greedy choice property.
+
+00:03:03.933 --> 00:03:08.293
+To apply the greedy choice property, you need to choose a cut.
+
+00:03:08.293 --> 00:03:13.213
+With Prim, we&#x27;re going to start out with an obvious cut, which is a single vertex.
+
+00:03:13.213 --> 00:03:19.146
+If we have a single vertex S, and we say that is our set capital S, then you know,
+
+00:03:19.146 --> 00:03:21.823
+there&#x27;s some images coming out of it.
+
+00:03:21.823 --> 00:03:25.623
+There&#x27;s basically S versus everyone else.
+
+00:03:25.623 --> 00:03:26.763
+That&#x27;s a cut.
+
+00:03:26.763 --> 00:03:32.219
+And so I could take the minimum weight edge coming out of that cut and put that in
+
+00:03:32.219 --> 00:03:33.883
+my minimum spanning tree.
+
+00:03:33.883 --> 00:03:39.930
+So when I do that, I put it in my minimum spanning tree because I know it&#x27;s in some
+
+00:03:39.930 --> 00:03:41.533
+minimum spanning tree.
+
+00:03:41.533 --> 00:03:46.764
+Now, I&#x27;m going to make capital S grow a little bit to include
+
+00:03:46.764 --> 00:03:48.823
+that vertex, and repeat.
+
+00:03:48.823 --> 00:03:51.033
+That&#x27;s actually also a very natural algorithm.
+
+00:03:51.033 --> 00:03:54.503
+Start with a tiny s and just keep growing it one by one.
+
+00:03:54.503 --> 00:04:00.149
+At each stage use this lemma to guarantee the edge I&#x27;m adding is still in the
+
+00:04:00.149 --> 00:04:01.763
+minimum spanning tree.
+
+00:04:01.763 --> 00:04:09.870
+So to make that work out, we&#x27;re always going to need to choose the minimum weight
+
+00:04:09.870 --> 00:04:12.688
+edge that&#x27;s coming out of the cut.
+
+00:04:13.044 --> 00:04:17.099
+I guess it depends what priority queue you use, but whatever priority queue you use,
+
+00:04:17.099 --> 00:04:18.354
+it&#x27;s the same as Dijkstra.
+
+00:04:27.644 --> 00:04:35.607
+And so in particular, if we use Fibonacci heaps, which, again, we&#x27;re not covering,
+
+00:04:35.607 --> 00:04:38.627
+we get V log V plus E.
+
+00:04:38.627 --> 00:04:43.374
+In general, for every edge, we have to do a decrease-key.
+
+00:04:43.374 --> 00:04:47.745
+Actually, for every edge we do two decrease-key operations, potentially, if you
+
+00:04:47.745 --> 00:04:48.574
+think about it.
+
+00:04:48.574 --> 00:04:55.644
+But this for loop over the adjacency, the cost of this stuff is constant.
+
+00:04:55.644 --> 00:05:00.607
+The cost of this is the degree of the vertex u.
+
+00:05:00.607 --> 00:05:03.764
+And so we&#x27;re basically doing the sum
+
+00:05:03.764 --> 00:05:10.434
+of the degrees of the vertices, which is the number of edges times 2.
+
+00:05:10.434 --> 00:05:11.934
+That&#x27;s the handshaking lemma.
+
+00:05:11.934 --> 00:05:16.526
+So for every edge, we&#x27;re potentially doing one decrease-key operation, and with
+
+00:05:16.526 --> 00:05:18.734
+Fibonacci heaps, that&#x27;s constant time.
+
+00:05:18.734 --> 00:05:23.235
+But we&#x27;re also doing V extract mins those cost log V time, cause the size of the
+
+00:05:23.235 --> 00:05:27.004
+queue is at most V, and so that is actually the right running time.
+
+00:05:27.004 --> 00:05:29.554
+Just like Dijkstra, so easy formula to remember.

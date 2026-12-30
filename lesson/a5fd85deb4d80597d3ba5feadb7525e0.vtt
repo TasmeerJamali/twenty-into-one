@@ -1,0 +1,307 @@
+WEBVTT
+
+00:00:00.007 --> 00:00:04.527
+It turns out in Python, and in other languages, too, there&#x27;s a keyword called while.
+
+00:00:04.527 --> 00:00:09.411
+And while is one way that we can express what&#x27;s called a loop, a block of code
+
+00:00:09.411 --> 00:00:14.545
+that&#x27;s going to do something again and again and again-- 0 times, 1 time, 2 times,
+
+00:00:14.545 --> 00:00:16.737
+50 times, as many times as we want.
+
+00:00:16.737 --> 00:00:23.154
+But while rather leaves to us the particulars of how we express ourselves to do
+
+00:00:23.154 --> 00:00:25.267
+something again and again.
+
+00:00:25.267 --> 00:00:29.517
+So let me go back over to VS Code here and let me propose that I do this.
+
+00:00:29.517 --> 00:00:35.017
+While is a construct that allows me to ask a question again and again.
+
+00:00:35.017 --> 00:00:39.630
+And any time we&#x27;ve seen a question, it&#x27;s been in the form of a Boolean expression, a
+
+00:00:39.630 --> 00:00:42.157
+question to which the answer is true or false.
+
+00:00:42.458 --> 00:00:44.864
+This loop is called a while loop.
+
+00:00:44.864 --> 00:00:50.904
+A while loop lets us repeat some set of code while some condition is true.
+
+00:00:50.904 --> 00:00:54.222
+So let&#x27;s see what that looks like now in R.
+
+00:00:54.222 --> 00:00:56.876
+I will remove what I currently have and,
+
+00:00:56.876 --> 00:00:59.364
+instead, implement this while loop.
+
+00:00:59.364 --> 00:01:06.210
+So if I want to make a while loop, I can use while, just like this, and I&#x27;ll make a
+
+00:01:06.210 --> 00:01:08.354
+condition to repeat under.
+
+00:01:08.354 --> 00:01:12.337
+As long as this condition is true, I will repeat the code inside
+
+00:01:12.337 --> 00:01:14.204
+this while loops curly braces.
+
+00:01:14.204 --> 00:01:19.869
+So I could say, maybe, while i is not equal to 0, I want to repeat whatever code is
+
+00:01:19.869 --> 00:01:21.644
+inside of this while loop.
+
+00:01:21.644 --> 00:01:26.721
+Well, I want to quack, so I&#x27;ll say quack just like before, backslash n, make a new
+
+00:01:26.721 --> 00:01:30.932
+line, and then why don&#x27;t I go ahead and add back this kind of helper
+
+00:01:30.932 --> 00:01:32.294
+object I had called i?
+
+00:01:32.294 --> 00:01:34.364
+I is assigned the value 3.
+
+00:01:34.364 --> 00:01:39.024
+And after I quack, well, I&#x27;ll subtract one from i just like this.
+
+00:01:39.024 --> 00:01:41.864
+I is now assigned the value i minus 1.
+
+00:01:41.864 --> 00:01:46.133
+So a bit shorter than our repeat loop, but I&#x27;d argue they do the
+
+00:01:46.133 --> 00:01:47.534
+same exact thing now.
+
+00:01:47.534 --> 00:01:50.774
+So let&#x27;s visualize what&#x27;s happening in this program.
+
+00:01:50.774 --> 00:01:55.464
+Well, the first thing we do is we set i equal to 3, just like this.
+
+00:01:55.464 --> 00:02:01.132
+And then we ask the question-- before we do anything else, we ask the question, is i
+
+00:02:01.132 --> 00:02:02.144
+not equal to 0?
+
+00:02:02.144 --> 00:02:06.918
+If it&#x27;s not equal to 0, if that is true, we&#x27;re going to squeeze our duck and
+
+00:02:06.918 --> 00:02:08.174
+subtract one from i.
+
+00:02:08.174 --> 00:02:12.734
+And then we&#x27;ll ask the question again, is i not equal to 0?
+
+00:02:12.734 --> 00:02:18.290
+And if ever in our loop that question is false, that is, this condition is no longer
+
+00:02:18.290 --> 00:02:21.083
+true, we will stop, exit our loop entirely.
+
+00:02:21.083 --> 00:02:24.288
+So so far, we&#x27;ve used while loops to ask for user input.
+
+00:02:24.288 --> 00:02:28.809
+And that&#x27;s actually somewhere where it makes sense to use while loops, because you
+
+00:02:28.809 --> 00:02:32.888
+don&#x27;t actually know how many times the user is going to type in something.
+
+00:02:32.888 --> 00:02:39.235
+You can use while loops to keep sort of a counter and to write
+
+00:02:39.235 --> 00:02:41.998
+code that counts something.
+
+00:02:41.998 --> 00:02:45.868
+If you do that, though, there&#x27;s two things you need to take care of.
+
+00:02:45.868 --> 00:02:51.759
+The first is the first line here, which is sort of an initialization
+
+00:02:51.759 --> 00:02:53.578
+of this loop counter.
+
+00:02:56.388 --> 00:03:01.348
+And the second is this line here, which is incrementing your loop counter.
+
+00:03:05.158 --> 00:03:09.028
+The reason why the second one is important is because-- let&#x27;s look
+
+00:03:09.028 --> 00:03:10.318
+at our condition here.
+
+00:03:10.318 --> 00:03:13.768
+So while n is less than five.
+
+00:03:13.768 --> 00:03:18.778
+If you didn&#x27;t have this line here, you would never increment n.
+
+00:03:18.778 --> 00:03:22.558
+So every time through the loop, you just keep printing zeros.
+
+00:03:22.558 --> 00:03:24.358
+And you would have an infinite loop.
+
+00:03:24.997 --> 00:03:28.437
+All right, how about a couple final versions of cats then.
+
+00:03:28.517 --> 00:03:32.588
+So recall that if we wanted to do something in scratch forever, we had a forever
+
+00:03:32.588 --> 00:03:34.217
+block, which literally did that.
+
+00:03:34.357 --> 00:03:37.597
+Well, in C we couldn&#x27;t quite translate that literally.
+
+00:03:37.717 --> 00:03:41.647
+So the closest approximation was probably this while true, whereby you have a
+
+00:03:41.647 --> 00:03:45.884
+boolean expression that by definition is always true, so the loop is never going to
+
+00:03:45.884 --> 00:03:48.437
+stop, thereby infinite if you wanted to print out.
+
+00:03:48.587 --> 00:03:50.727
+Meow meow meow on the screen ad nauseam.
+
+00:03:50.937 --> 00:03:54.976
+In Python you can do it almost the same, but the curly braces are about to go, the F
+
+00:03:54.976 --> 00:03:58.247
+is about to go, the backslash N, the semicolon, and the parentheses.
+
+00:03:58.467 --> 00:04:02.817
+But for whatever reason in C we lowercase true and false.
+
+00:04:02.897 --> 00:04:05.577
+In Python we capitalize true and false.
+
+00:04:05.617 --> 00:04:08.191
+So a minor subtlety, but it&#x27;s now indeed capital T.
+
+00:04:08.191 --> 00:04:09.736
+But the indentation has to be
+
+00:04:09.736 --> 00:04:12.127
+the same and the colon has to be there as well.
+
+00:04:12.507 --> 00:04:18.487
+So with that we can of course induce intentionally or otherwise some infinite loops.
+
+00:04:18.527 --> 00:04:22.194
+As with C you can break out of them if need be with control C
+
+00:04:22.194 --> 00:04:23.697
+to interrupt the process.
+
+00:04:23.749 --> 00:04:26.119
+And then let me deliberately induce an infinite loop.
+
+00:04:26.119 --> 00:04:30.641
+Sometimes it is useful to induce an infinite loop so long as you eventually break
+
+00:04:30.641 --> 00:04:34.159
+out of it somehow if you don&#x27;t want the program to run forever.
+
+00:04:34.159 --> 00:04:38.049
+I&#x27;m going to ask the user a question asking them for a char c using get_char.
+
+00:04:38.049 --> 00:04:42.609
+And I&#x27;m going to ask them, quote, unquote, &quot;Here&#x27;s percent i.&quot;
+
+00:04:42.609 --> 00:04:43.569
+Period.
+
+00:04:43.569 --> 00:04:47.689
+&quot;Double it and give it to the next person?&quot;
+
+00:04:47.689 --> 00:04:48.859
+Question mark.
+
+00:04:48.859 --> 00:04:50.029
+This is ringing a bell.
+
+00:04:50.029 --> 00:04:54.019
+And then we can pass in to get_char the dollars value there.
+
+00:04:54.019 --> 00:04:56.059
+So actually, this looks a little cryptic already.
+
+00:04:56.059 --> 00:04:58.441
+I&#x27;m going to put a dollar sign in front of it as though we&#x27;re
+
+00:04:58.441 --> 00:04:59.769
+actually dealing with US currency.
+
+00:04:59.769 --> 00:05:00.889
+And what do we want to do?
+
+00:05:00.889 --> 00:05:06.580
+How about if the user says y for yes-- double it and give it to the next person--
+
+00:05:06.580 --> 00:05:09.039
+then let&#x27;s go ahead and do dollars.
+
+00:05:09.039 --> 00:05:10.509
+And let&#x27;s double &quot;dollar.&quot;
+
+00:05:10.509 --> 00:05:13.189
+So I can do dollars equals dollars times 2.
+
+00:05:13.189 --> 00:05:16.099
+Or recall the trick for plus and minus.
+
+00:05:16.099 --> 00:05:21.259
+I can also do times equals 2, which just doubles it in one line as well.
+
+00:05:21.259 --> 00:05:25.161
+Just a little syntactic sugar, as programmers call it, that just tighten up your
+
+00:05:25.161 --> 00:05:27.259
+code even though it&#x27;s the exact same thing.
+
+00:05:27.259 --> 00:05:30.639
+But what if the user does not type y and they want to keep the money?
+
+00:05:30.639 --> 00:05:32.289
+Well, we have an else condition.
+
+00:05:32.289 --> 00:05:36.369
+At that point, you don&#x27;t want to keep asking, asking, asking them with get_char.
+
+00:05:36.369 --> 00:05:39.349
+Let&#x27;s just break out of this loop instead.
+
+00:05:39.349 --> 00:05:44.075
+So break is another keyword that if you&#x27;re inside of a for loop, a while loop, a
+
+00:05:44.075 --> 00:05:49.039
+do-while loop, you can forcibly break out of the loop early if and when you want to.
+
+00:05:49.039 --> 00:05:52.802
+And so this satisfies the goal of making sure that this doesn&#x27;t run forever, but it
+
+00:05:52.802 --> 00:05:55.930
+is going to run again and again and again while we keep prompting the
+
+00:05:55.930 --> 00:05:57.019
+user with this question.

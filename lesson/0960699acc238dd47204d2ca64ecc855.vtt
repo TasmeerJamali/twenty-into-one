@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.938
+The canonical syntax for insertion is indeed this whereby I can
+
+00:00:03.938 --> 00:00:05.663
+INSERT INTO the table name.
+
+00:00:05.663 --> 00:00:10.293
+And then, in parentheses, I specify one or more columns for which I have values.
+
+00:00:10.293 --> 00:00:15.522
+Then I literally say values, and then, in another set of parentheses, I specify one
+
+00:00:15.522 --> 00:00:19.806
+or more values that I want to INSERT respectively into those columns
+
+00:00:19.806 --> 00:00:21.003
+from left to right.
+
+00:00:21.003 --> 00:00:24.753
+So the syntax here is a bit more verbose, but let&#x27;s go ahead and try this out.
+
+00:00:24.958 --> 00:00:28.546
+But now I could say something like INSERT into Flights.
+
+00:00:28.546 --> 00:00:30.966
+Then I&#x27;ll provide in parentheses the names of the columns.
+
+00:00:30.966 --> 00:00:33.586
+And on the slide a moment ago I showed this on multiple lines.
+
+00:00:33.586 --> 00:00:34.876
+That was just for visuals sake.
+
+00:00:34.876 --> 00:00:37.856
+These commands can be entirely on one line if we would like it to.
+
+00:00:37.856 --> 00:00:42.726
+So I can say origin, destination, and duration and then provide values.
+
+00:00:42.726 --> 00:00:49.536
+I can say let&#x27;s add New York to London, and I&#x27;d like for this flight to be duration
+
+00:00:49.536 --> 00:00:50.766
+of 415 minutes.
+
+00:00:50.766 --> 00:00:52.796
+So I type in the command, press Return.
+
+00:00:52.796 --> 00:00:55.826
+That adds a new row to my flights table.
+
+00:00:55.826 --> 00:01:00.446
+I can verify this by running SELECT * from flights.
+
+00:01:00.446 --> 00:01:06.212
+And I see that now I have this table whose id is one-- that&#x27;s the id column from New
+
+00:01:06.212 --> 00:01:09.506
+York to London-- with a duration of 415 minutes.
+
+00:01:09.708 --> 00:01:11.549
+Can we insert many rows at the same time?
+
+00:01:11.549 --> 00:01:12.539
+You absolutely can.
+
+00:01:12.539 --> 00:01:18.421
+So to insert many rows-- let me go back to my slides --you would simply at the end
+
+00:01:18.421 --> 00:01:24.303
+of this statement here, you would not have a semicolon, you would have a comma and
+
+00:01:24.303 --> 00:01:27.029
+you keep adding parentheses of values.
+
+00:01:27.029 --> 00:01:32.171
+So it&#x27;s like values, then you can imagine values 0 comma value one end parentheses
+
+00:01:32.171 --> 00:01:33.739
+comma, maybe a next line.
+
+00:01:33.739 --> 00:01:37.129
+And then another parentheses values 0 comma value one parentheses.
+
+00:01:37.129 --> 00:01:39.988
+And keep going and going and going as you would like to.

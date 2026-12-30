@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.017 --> 00:00:05.918
+Well, it turns out if I go into app.py, by default, when you create a route using
+
+00:00:05.918 --> 00:00:11.747
+Flask as in line 6 or in line 11, by default, only get is going to be supported.
+
+00:00:11.747 --> 00:00:16.263
+But if you read the documentation or follow along here, you can tell Flask what
+
+00:00:16.263 --> 00:00:19.007
+additional methods, if any, to actually support.
+
+00:00:19.007 --> 00:00:24.242
+So in fact, if I want this greet method to actually support not get, but instead
+
+00:00:24.242 --> 00:00:29.740
+post, what I can do is pass in a second argument, a named parameter, and say methods
+
+00:00:29.740 --> 00:00:34.517
+equals, and then pass in a Python list of methods that I want to support.
+
+00:00:34.517 --> 00:00:38.237
+If I only want to support post, I can literally just do quote, unquote post.
+
+00:00:38.237 --> 00:00:43.269
+If I want to support get and post, I can do both as a comma separated list inside of
+
+00:00:43.269 --> 00:00:44.287
+this Python list.
+
+00:00:44.287 --> 00:00:48.480
+Because again, from week six, recall that square brackets imply that this is indeed
+
+00:00:48.480 --> 00:00:49.187
+a Python list.
+
+00:00:49.187 --> 00:00:52.177
+But for now, I&#x27;m fine with just supporting post.
+
+00:00:52.177 --> 00:00:58.148
+And so I just pass in, as the value of methods, a list with one value quote, unquote
+
+00:00:58.148 --> 00:00:59.280
+POST in all caps.
+
+00:00:59.292 --> 00:01:01.499
+Let&#x27;s now go back to my browser tab.
+
+00:01:01.499 --> 00:01:03.599
+Let&#x27;s go back to the form.
+
+00:01:03.599 --> 00:01:07.229
+Let me type in my name again, crossing my fingers, and greet.
+
+00:01:07.229 --> 00:01:09.479
+And now, ugh, so close.
+
+00:01:09.479 --> 00:01:12.599
+The error is gone, but it&#x27;s not greeting me.
+
+00:01:12.599 --> 00:01:15.649
+It&#x27;s using that default value, hello comma world.
+
+00:01:15.649 --> 00:01:19.704
+Now, this makes sense at a glance because clearly there&#x27;s no parameter being passed
+
+00:01:19.704 --> 00:01:20.339
+into the URL.
+
+00:01:20.339 --> 00:01:26.697
+But my code, it turns out, was assuming that if there were a parameter it would come
+
+00:01:26.697 --> 00:01:28.589
+in via get, not via post.
+
+00:01:28.589 --> 00:01:31.409
+And this is among the weirder design decisions in Flask.
+
+00:01:31.409 --> 00:01:37.721
+But whereas get parameters are stored in request.args, as we saw, a dictionary that
+
+00:01:37.721 --> 00:01:44.033
+gives you all of those key value pairs from the URL, post requests&#x27; key value pairs
+
+00:01:44.033 --> 00:01:46.999
+are stored in Flask using request.form.
+
+00:01:46.999 --> 00:01:51.818
+So it makes sense that they come from the form, but it&#x27;s a little ambiguous at least
+
+00:01:51.818 --> 00:01:54.169
+to me why we say args here and form here.
+
+00:01:54.169 --> 00:01:56.299
+You just kind of have to memorize it or look it up.
+
+00:01:56.299 --> 00:01:58.069
+Request.args is for get.
+
+00:01:58.069 --> 00:01:59.899
+Request.form is for post.
+
+00:02:00.200 --> 00:02:04.190
+The implication then is if I go back to VS Code here, it&#x27;s a pretty simple change.
+
+00:02:04.190 --> 00:02:09.605
+I just have to change request.args to request.form so I look in the right place for
+
+00:02:09.605 --> 00:02:10.910
+that key value pair.
+
+00:02:10.910 --> 00:02:13.970
+Let me go back to my other browser tab, click reload.
+
+00:02:13.970 --> 00:02:18.686
+Noticing that, the browser is now going to caution me, are you sure you want to
+
+00:02:18.686 --> 00:02:19.820
+resubmit this form?
+
+00:02:19.820 --> 00:02:23.612
+And that&#x27;s useful because you don&#x27;t want to accidentally pay for something twice on
+
+00:02:23.612 --> 00:02:25.760
+a website by submitting your credit card twice.
+
+00:02:25.760 --> 00:02:28.730
+You don&#x27;t want to type in your password maybe more times than needed.
+
+00:02:28.730 --> 00:02:31.310
+And so in this-- or send your password more times than needed.
+
+00:02:31.310 --> 00:02:35.651
+So the browser is cautioning me, because I&#x27;m using post underneath the hood, do I
+
+00:02:35.651 --> 00:02:37.580
+actually want to resubmit this form?
+
+00:02:37.580 --> 00:02:39.060
+So yes, in this case.
+
+00:02:39.060 --> 00:02:40.400
+So I&#x27;m going to click Continue.
+
+00:02:40.400 --> 00:02:45.686
+And now I do see hello comma David, because it&#x27;s been passed in underneath the hood,
+
+00:02:45.686 --> 00:02:48.580
+if you will, inside more deeply that envelope.

@@ -1,0 +1,238 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.272
+But oftentimes, we want to be able to make a decision based on either
+
+00:00:04.272 --> 00:00:05.700
+answer to the question.
+
+00:00:05.700 --> 00:00:09.185
+So far, with our if blocks, we&#x27;ve been asking a question, is the
+
+00:00:09.185 --> 00:00:10.710
+answer to this question yes?
+
+00:00:10.710 --> 00:00:11.570
+Is it true?
+
+00:00:11.570 --> 00:00:14.450
+And if so, then we&#x27;re going to run some code.
+
+00:00:14.450 --> 00:00:18.973
+There&#x27;s one block of code that we&#x27;re running, if it&#x27;s the case that the answer to
+
+00:00:18.973 --> 00:00:20.090
+the question is yes.
+
+00:00:20.090 --> 00:00:22.310
+But sometimes we want to handle both situations.
+
+00:00:22.310 --> 00:00:27.146
+If the answer to a question is yes, we want to do one thing, and if the answer to a
+
+00:00:27.146 --> 00:00:30.060
+question is no, then we want to do something else.
+
+00:00:30.060 --> 00:00:32.370
+And so let&#x27;s give that a try.
+
+00:00:32.370 --> 00:00:38.172
+Turns out there&#x27;s another block that we can use-- not just the if then block, but
+
+00:00:38.172 --> 00:00:41.610
+another block under Control called if then else.
+
+00:00:41.610 --> 00:00:45.801
+And the if then else block is structured differently than the other blocks we&#x27;ve
+
+00:00:45.801 --> 00:00:46.430
+seen so far.
+
+00:00:46.430 --> 00:00:50.240
+The top part looks very much like the if block we were working with before.
+
+00:00:50.240 --> 00:00:55.526
+There&#x27;s a hexagon-shaped space for a question, and then an area beneath it where we
+
+00:00:55.526 --> 00:00:59.793
+could add a stack of blocks for what should happen if the answer to
+
+00:00:59.793 --> 00:01:01.130
+that question is yes.
+
+00:01:01.130 --> 00:01:06.649
+But this block now has another section called else, which has what appears to be an
+
+00:01:06.649 --> 00:01:09.110
+area for yet another stack of blocks.
+
+00:01:09.110 --> 00:01:13.943
+So inside of this block can be two separate stacks of blocks-- one stack of blocks
+
+00:01:13.943 --> 00:01:18.834
+that run if the answer to the question is yes, and another stack of blocks that run
+
+00:01:18.834 --> 00:01:21.221
+if the answer to the question is no.
+
+00:01:21.221 --> 00:01:23.608
+So regardless of the answer to the question,
+
+00:01:23.608 --> 00:01:28.264
+we&#x27;re going to make a decision about which of these two blocks we&#x27;re ultimately
+
+00:01:28.264 --> 00:01:29.030
+going to run.
+
+00:01:29.219 --> 00:01:34.748
+I can say something like-- well, I could say something like else print
+
+00:01:34.748 --> 00:01:36.169
+n is not positive.
+
+00:01:36.169 --> 00:01:38.249
+But I can be a little bit more specific than that.
+
+00:01:38.249 --> 00:01:39.809
+Here is a sort of two branches.
+
+00:01:39.809 --> 00:01:43.672
+One if n is greater than 0, and one else case to handle all of
+
+00:01:43.672 --> 00:01:45.479
+the other possible scenarios.
+
+00:01:45.479 --> 00:01:48.629
+But really, what I&#x27;d like to do is perform a second check.
+
+00:01:48.629 --> 00:01:50.999
+In other languages, this might be called an else-if.
+
+00:01:50.999 --> 00:01:55.229
+Like, if this condition is not true but this other condition is true.
+
+00:01:55.229 --> 00:02:01.089
+Python abbreviated this to just elif-- E-L-I-F, just short for else-if.
+
+00:02:01.089 --> 00:02:07.188
+So I can say elif n is less than zero, then let&#x27;s go ahead and print out n is
+
+00:02:07.188 --> 00:02:13.524
+negative, and else print n is zero, So the idea here now is that if n is greater
+
+00:02:13.524 --> 00:02:19.781
+than zero, we perform some task elif-- in other words, if it&#x27;s not greater than
+
+00:02:19.781 --> 00:02:23.899
+zero-- then we check to see if it is less than zero.
+
+00:02:23.899 --> 00:02:26.359
+In which case, we print out that n as negative.
+
+00:02:26.359 --> 00:02:30.265
+Else, if neither of those two conditions are true, it&#x27;s not positive and it&#x27;s not
+
+00:02:30.265 --> 00:02:33.109
+negative, the only remaining possibility is that n is zero.
+
+00:02:33.109 --> 00:02:35.443
+So we can print out that n zero.
+
+00:02:35.458 --> 00:02:39.237
+And in house.py, I think what we&#x27;re going to do is try to implement a program that
+
+00:02:39.237 --> 00:02:43.094
+prompts the user for their name, and then just outputs what house they&#x27;re known to
+
+00:02:43.094 --> 00:02:44.740
+be in in the world of Harry Potter.
+
+00:02:44.740 --> 00:02:46.670
+So for instance, let me go ahead and do this.
+
+00:02:46.670 --> 00:02:50.099
+Let me give myself a variable called name, set it equal to the return
+
+00:02:50.099 --> 00:02:51.490
+value of the input function.
+
+00:02:51.490 --> 00:02:54.520
+And I&#x27;ll say something like, what&#x27;s your name, question mark.
+
+00:02:54.520 --> 00:02:59.644
+And then after that, I&#x27;m just going to use a traditional if, elif, else construct to
+
+00:02:59.644 --> 00:03:01.840
+decide what house this person is in.
+
+00:03:01.840 --> 00:03:07.183
+So let me say if name equals equals, say Harry, as in Harry Potter, well, let&#x27;s go
+
+00:03:07.183 --> 00:03:12.656
+ahead and print out Harry&#x27;s house, which is Gryffindor in the world of Harry Potter.
+
+00:03:12.656 --> 00:03:18.129
+elif the name is, instead, Hermione, then go ahead and print out also quote, unquote
+
+00:03:18.129 --> 00:03:23.471
+Gryffindor, as she&#x27;s in the same house, too. elif name equals equals Ron, let&#x27;s go
+
+00:03:23.471 --> 00:03:27.120
+ahead and similarly print out Gryffindor quote, unquote.
+
+00:03:27.120 --> 00:03:31.923
+And let&#x27;s make this a little more interesting now. elif name equals quote, unquote
+
+00:03:31.923 --> 00:03:32.860
+how about Draco?
+
+00:03:32.860 --> 00:03:37.390
+Draco Malfoy, in the books-- let&#x27;s go ahead and print out quote, unquote Slytherin.
+
+00:03:37.390 --> 00:03:41.911
+And just in case someone else&#x27;s name gets inputted, for now, let&#x27;s just suppose that
+
+00:03:41.911 --> 00:03:46.217
+we don&#x27;t recognize them, and say, by default, else print out quote, unquote who,
+
+00:03:46.217 --> 00:03:50.630
+question mark, just to convey that we don&#x27;t actually have a hard-coded response to
+
+00:03:50.630 --> 00:03:51.760
+that particular name.
+
+00:03:51.760 --> 00:03:56.270
+Let me go ahead, now, and run this as Python of house.py, Enter.
+
+00:03:56.270 --> 00:03:58.390
+And I&#x27;ll go ahead and type in something like Harry.
+
+00:03:58.390 --> 00:04:00.880
+And voila, we see that Harry is, indeed, in Gryffindor.
+
+00:04:00.880 --> 00:04:03.670
+Let&#x27;s run it one more time, Python of house.py.
+
+00:04:03.670 --> 00:04:05.320
+Let&#x27;s type in Draco this time.
+
+00:04:05.320 --> 00:04:06.130
+Slytherin.
+
+00:04:06.130 --> 00:04:08.770
+And now, let&#x27;s type in an unrecognized name.
+
+00:04:08.770 --> 00:04:11.170
+Let&#x27;s go ahead and rerun Python of house.py.
+
+00:04:11.170 --> 00:04:13.630
+And let&#x27;s go ahead and type in Padma, Enter.
+
+00:04:13.630 --> 00:04:14.200
+And who?
+
+00:04:14.200 --> 00:04:19.087
+Because we haven&#x27;t actually hard-coded with an elif condition in this case, what
+
+00:04:19.087 --> 00:04:20.625
+house Padma is meant to be in.

@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.163 --> 00:00:05.386
+And it turns out there is a way in R to make it much easier for myself to work with
+
+00:00:05.386 --> 00:00:07.273
+data that&#x27;s exactly like this.
+
+00:00:07.273 --> 00:00:11.391
+This data has some set number of categories of responses, as we
+
+00:00:11.391 --> 00:00:12.763
+saw with unique here.
+
+00:00:12.763 --> 00:00:17.233
+The categories are, in this case, 1, 2, 3, or negative 1.
+
+00:00:17.233 --> 00:00:21.043
+Those are the only possible values that could be stored in this vector.
+
+00:00:21.043 --> 00:00:27.231
+And we also know that 1, 2, and 3 correspond to some real-life, actual phrase that
+
+00:00:27.231 --> 00:00:30.853
+participants actually responded to in this poll.
+
+00:00:30.853 --> 00:00:37.175
+So to help us represent this kind of data, we can use something that R calls a
+
+00:00:37.175 --> 00:00:38.553
+factor, a factor.
+
+00:00:38.553 --> 00:00:42.223
+Now, I can create a factor using the factor function.
+
+00:00:42.223 --> 00:00:47.435
+And a factor function takes a vector, like the one I just have, the one I just had
+
+00:00:47.435 --> 00:00:49.723
+here, and converts it into a factor.
+
+00:00:49.723 --> 00:00:50.643
+So let&#x27;s try that.
+
+00:00:50.643 --> 00:00:55.053
+I&#x27;ll say factor(voters$Q21), just like this.
+
+00:00:55.053 --> 00:00:57.173
+And I&#x27;ll hit Enter again, Command-Enter.
+
+00:00:57.173 --> 00:00:59.183
+And I&#x27;ll see a very similar thing.
+
+00:00:59.183 --> 00:01:00.983
+If I scroll up, I have all the same data.
+
+00:01:00.983 --> 00:01:06.653
+Everything is just as it was, but now down below, I see levels, levels.
+
+00:01:06.653 --> 00:01:08.243
+And what does that look like to you?
+
+00:01:08.243 --> 00:01:13.560
+Well, we just saw before, we have several unique categories of data inside this
+
+00:01:13.560 --> 00:01:15.713
+vector, negative 1, 1, 2, and 3.
+
+00:01:15.713 --> 00:01:21.254
+And it seems like this factor took those unique values and made it this factors
+
+00:01:21.254 --> 00:01:26.583
+level, so the unique possible categories of data inside of this factor here.
+
+00:01:26.583 --> 00:01:32.195
+So factors are great for representing this categorical data, data that can actually
+
+00:01:32.195 --> 00:01:33.958
+be in one category or another.
+
+00:01:33.958 --> 00:01:36.290
+So we&#x27;ve just seen here this function called factor.
+
+00:01:36.290 --> 00:01:41.633
+But there is a function called as.factor, similar to what we saw before,
+
+00:01:41.633 --> 00:01:44.750
+as.character, or as.integer, or as.double.
+
+00:01:44.750 --> 00:01:48.080
+We could use, I think, either one to get the same result.
+
+00:01:48.080 --> 00:01:50.690
+In general, though-- let me look at the documentation.
+
+00:01:50.690 --> 00:01:51.980
+Let me go back to RStudio here.
+
+00:01:51.980 --> 00:01:55.520
+Let me pull up the documentation for factor.
+
+00:01:55.520 --> 00:01:57.200
+Let me clear my console.
+
+00:01:57.200 --> 00:01:59.030
+Let me do ?factor.
+
+00:01:59.030 --> 00:02:03.470
+So this is, here, how we&#x27;re supposed to use that factor function.
+
+00:02:03.470 --> 00:02:09.973
+We can see here some of the arguments, the actual parameters I gave, like the labels
+
+00:02:09.973 --> 00:02:10.980
+here as well.
+
+00:02:10.980 --> 00:02:15.860
+Let&#x27;s now try to find the documentation for as.factor, as.factor.
+
+00:02:15.860 --> 00:02:19.280
+Let me go back over here, type as.factor.
+
+00:02:19.280 --> 00:02:23.390
+And now I&#x27;ll actually see-- I&#x27;ll see the same documentation page.
+
+00:02:23.390 --> 00:02:26.990
+And so, to me, this is symbolizing that these are very closely related.
+
+00:02:26.990 --> 00:02:31.458
+If I were to scroll down here, I could see, I think I see it here, is.factor,
+
+00:02:31.458 --> 00:02:35.520
+as.factor are the membership and coercion functions for these classes.
+
+00:02:35.520 --> 00:02:39.592
+So essentially, if you want to make a new factor from a vector,
+
+00:02:39.592 --> 00:02:40.950
+you would use factor.
+
+00:02:40.950 --> 00:02:44.976
+If you have something that you want to convert to a factor that is already something
+
+00:02:44.976 --> 00:02:48.810
+else entirely, like maybe not even a vector, you might be able to use as.factor.
+
+00:02:48.810 --> 00:02:54.401
+So I hope that at least gives you some idea of the difference between as.factor and
+
+00:02:54.401 --> 00:02:55.000
+factor, as the function itself.

@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.111
+But I&#x27;m kind of lying to you here.
+
+00:00:03.111 --> 00:00:04.611
+Yes, this is a binary search tree.
+
+00:00:04.611 --> 00:00:06.441
+But it&#x27;s not always as pretty as this.
+
+00:00:06.441 --> 00:00:08.151
+It&#x27;s certainly not always seven elements.
+
+00:00:08.151 --> 00:00:12.111
+But it doesn&#x27;t actually have to be as well-balanced as this one here is.
+
+00:00:12.111 --> 00:00:15.868
+In fact, suppose that we insert the following numbers into an
+
+00:00:15.868 --> 00:00:17.531
+empty list starting with 2.
+
+00:00:17.531 --> 00:00:18.741
+I can plop the 2 right there.
+
+00:00:18.741 --> 00:00:20.721
+That&#x27;s the current root of this tree.
+
+00:00:20.721 --> 00:00:24.621
+Suppose, though, that I insert next the number-- how about 1?
+
+00:00:24.621 --> 00:00:27.241
+Well, it stands to reason that it should go now to the left.
+
+00:00:27.241 --> 00:00:29.961
+And so now this is the tree of size 2.
+
+00:00:29.961 --> 00:00:32.541
+Now, I insert the number, say, 3.
+
+00:00:32.541 --> 00:00:34.141
+It, of course, can go there.
+
+00:00:34.141 --> 00:00:35.311
+So that makes perfect sense.
+
+00:00:35.311 --> 00:00:36.501
+And I just got lucky.
+
+00:00:36.501 --> 00:00:42.468
+Because I inserted these numbers as 2 then one then 3, I very cleanly got a balanced
+
+00:00:42.468 --> 00:00:45.381
+tree that waited properly left and right.
+
+00:00:45.381 --> 00:00:48.831
+But what if you have a more perverse set of inputs so to speak.
+
+00:00:48.831 --> 00:00:49.761
+You&#x27;re not lucky.
+
+00:00:49.761 --> 00:00:53.866
+And the worst possible situation happens in terms of the order in which the human is
+
+00:00:53.866 --> 00:00:55.821
+inputting data into this data structure.
+
+00:00:55.821 --> 00:00:57.411
+What if the human inserts 1 first?
+
+00:00:57.411 --> 00:00:59.421
+OK, well, it goes as the root of the tree.
+
+00:00:59.421 --> 00:01:01.881
+But here&#x27;s where things start to devolve.
+
+00:01:01.881 --> 00:01:03.891
+What if the human then inserts 2?
+
+00:01:03.891 --> 00:01:04.971
+OK, it goes there.
+
+00:01:04.971 --> 00:01:06.531
+What if the human then inserts 3?
+
+00:01:06.531 --> 00:01:09.141
+Well, according to our definition, it goes there.
+
+00:01:09.141 --> 00:01:12.351
+It looks like part of a tree because of how I&#x27;ve drawn it.
+
+00:01:12.351 --> 00:01:16.708
+But what is it really if you tilt your head, right?
+
+00:01:16.708 --> 00:01:21.224
+So long story short, when it comes to binary search trees, by themselves they don&#x27;t
+
+00:01:21.224 --> 00:01:23.250
+necessarily guarantee any balance.
+
+00:01:23.250 --> 00:01:27.162
+So even though theoretically, yes, it&#x27;s big O of log n, which is fantastic, not if
+
+00:01:27.162 --> 00:01:30.979
+you get a perverse set of inputs that just happen to be, for instance, the worst
+
+00:01:30.979 --> 00:01:32.840
+possible scenario-- now, it is fixable.
+
+00:01:32.840 --> 00:01:37.008
+And, in fact, in higher level courses in computer science, specifically on
+
+00:01:37.008 --> 00:01:41.627
+algorithms and data structures, you&#x27;ll be introduced, if you go down that road, of
+
+00:01:41.627 --> 00:01:46.133
+how you can tweak the code for insertion and deletion in a binary search tree to
+
+00:01:46.133 --> 00:01:47.880
+make these fixes along the way.
+
+00:01:47.880 --> 00:01:50.815
+And it&#x27;s going to cost you a few more steps to fix things when they
+
+00:01:50.815 --> 00:01:51.560
+get out of whack.
+
+00:01:51.560 --> 00:01:55.434
+But if you do it every insertion or every deletion, at least you
+
+00:01:55.434 --> 00:01:57.190
+can maintain a balanced tree.
+
+00:01:57.190 --> 00:01:59.560
+And you&#x27;ll learn about different types of balanced trees.
+
+00:01:59.560 --> 00:02:04.597
+But for our purposes now, we don&#x27;t necessarily get that property even if we do want
+
+00:02:04.597 --> 00:02:07.358
+log n unless you keep it balanced along the way.
+
+00:02:07.375 --> 00:02:18.241
+The core property is that for every node, the left height and the right height
+
+00:02:18.241 --> 00:02:21.061
+differ by at most 1.
+
+00:02:21.061 --> 00:02:22.511
+What else?
+
+00:02:22.511 --> 00:02:26.351
+If we want to be completely rigorous, what else do we have to say?
+
+00:02:29.001 --> 00:02:29.741
+It&#x27;s a BST.
+
+00:02:34.381 --> 00:02:39.758
+So an AVL is a special kind of BST, and that&#x27;s why when we write the AVL code, we
+
+00:02:39.758 --> 00:02:43.741
+inherit from the BST and we use some of its methods heavily.
+
+00:02:44.327 --> 00:02:48.897
+So what we know what performance is we have this guarantee.
+
+00:02:48.897 --> 00:02:52.447
+It&#x27;s at worst a constant times log n.
+
+00:02:52.447 --> 00:02:54.047
+This is constant times log n.
+
+00:02:54.047 --> 00:02:56.337
+The constant happens to be 1.
+
+00:02:56.337 --> 00:02:58.697
+This is a constant times log n.
+
+00:02:58.697 --> 00:03:02.317
+The constant happens to be something bigger than 1.
+
+00:03:02.317 --> 00:03:04.497
+I think it&#x27;s somewhere between 2 and 3.
+
+00:03:04.497 --> 00:03:06.757
+That just varies by the constant.
+
+00:03:06.757 --> 00:03:07.667
+Yeah.
+
+00:03:07.667 --> 00:03:11.577
+And since we only care about asymptotics in this class, we&#x27;re happy.

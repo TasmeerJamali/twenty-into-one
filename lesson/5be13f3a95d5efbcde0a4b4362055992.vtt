@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.400
+Well, it turns out, when you&#x27;re using integers in a program, you are vulnerable to
+
+00:00:04.400 --> 00:00:05.830
+what&#x27;s called truncation.
+
+00:00:05.830 --> 00:00:08.530
+An integer plus an integer gives you an integer.
+
+00:00:08.530 --> 00:00:12.940
+An integer divided by an integer, funny enough, gives you an integer.
+
+00:00:12.940 --> 00:00:18.971
+So even if the answer is supposed to be 0.333 or 1.5, everything in the world of
+
+00:00:18.971 --> 00:00:22.440
+integers throws away the decimal point onward.
+
+00:00:22.440 --> 00:00:25.480
+And you only get the integer part of the value.
+
+00:00:25.480 --> 00:00:26.680
+So it&#x27;s not even rounding.
+
+00:00:26.680 --> 00:00:29.380
+It&#x27;s truncating everything after the decimal.
+
+00:00:29.500 --> 00:00:30.958
+So let&#x27;s walk through this step by step.
+
+00:00:30.958 --> 00:00:33.028
+We have calls first being 4.
+
+00:00:33.028 --> 00:00:40.012
+We&#x27;ll add one, which makes it 5, subtract 2, which makes it 3, multiply that by 3,
+
+00:00:40.012 --> 00:00:45.208
+which is now 9 because 3 times 3 is 9, and divide 9 now by 2.
+
+00:00:45.208 --> 00:00:51.471
+And technically, if you were doing it on your own head, you might think, well, 9
+
+00:00:51.471 --> 00:00:53.428
+divided by 2, that&#x27;s 4.5.
+
+00:00:53.428 --> 00:00:56.188
+But actually, it&#x27;ll be 4 in the end.
+
+00:00:56.188 --> 00:00:59.948
+And I&#x27;m curious, why do you think it will be four?
+
+00:00:59.948 --> 00:01:03.658
+I&#x27;m seeing somebody saying that it&#x27;s 4 because we&#x27;re storing an integer.
+
+00:01:03.658 --> 00:01:04.448
+And you&#x27;re correct.
+
+00:01:04.448 --> 00:01:08.288
+So calls here-- up front, we said calls is going to be an integer.
+
+00:01:08.288 --> 00:01:09.948
+That is a whole number.
+
+00:01:09.948 --> 00:01:16.817
+And if we take 9 and divide it by 2, we get this decimal number, 4.5, also called a
+
+00:01:16.817 --> 00:01:18.638
+floating point number.
+
+00:01:18.638 --> 00:01:23.738
+But because calls is strictly an integer, it can&#x27;t store 4.5.
+
+00:01:23.738 --> 00:01:25.358
+So what will happen instead?
+
+00:01:25.358 --> 00:01:29.528
+In C, it will simply do what we call truncating that value.
+
+00:01:29.528 --> 00:01:32.228
+We&#x27;ll say, we have 4.5.
+
+00:01:32.228 --> 00:01:35.658
+There is some decimal value after that decimal point.
+
+00:01:35.658 --> 00:01:40.583
+But we&#x27;re going to simply get rid of it, not care about it, and take whatever whole
+
+00:01:40.583 --> 00:01:41.948
+number we see up front.
+
+00:01:41.948 --> 00:01:45.878
+So if our calculations yielded 4.1, what would we get?
+
+00:01:45.878 --> 00:01:47.168
+Well, just four.
+
+00:01:47.168 --> 00:01:50.888
+If we even had 4.8, we&#x27;d get simply 4.
+
+00:01:50.888 --> 00:01:57.001
+So to be clear, it&#x27;s not rounding, but it is truncating, taking off that last bit of
+
+00:01:57.001 --> 00:01:57.917
+the decimal place there.
+
+00:01:57.968 --> 00:01:59.838
+But there is a solution.
+
+00:01:59.838 --> 00:02:05.198
+We can actually convert, or cast, integers to floating point values.
+
+00:02:05.198 --> 00:02:08.108
+So we can tell C, I know this is an integer now.
+
+00:02:08.108 --> 00:02:12.585
+But go ahead and treat it as though it has a decimal point, even if it&#x27;s .0 At the
+
+00:02:12.585 --> 00:02:13.568
+end of the number.
+
+00:02:13.568 --> 00:02:17.696
+So I can go into this, and I can use parentheses and literally
+
+00:02:17.696 --> 00:02:19.628
+write &quot;float&quot; in parentheses.
+
+00:02:19.628 --> 00:02:24.578
+And over here for y, I can literally use parentheses and convert y to a float.
+
+00:02:24.578 --> 00:02:27.008
+The term of art here is type casting.
+
+00:02:27.008 --> 00:02:31.714
+You&#x27;re converting one type to another effectively, or technically treating one type
+
+00:02:31.714 --> 00:02:36.308
+as though it&#x27;s another even if it doesn&#x27;t necessarily have a mathematical impact.
+
+00:02:36.308 --> 00:02:43.098
+But what it means now is that z will be defined by dividing one float by another.
+
+00:02:43.098 --> 00:02:45.578
+So truncation will not now happen.
+
+00:02:45.578 --> 00:02:48.458
+So let me do make calculator, ./calculator.
+
+00:02:48.458 --> 00:02:50.978
+And now 1 divided by 3, there it is.
+
+00:02:50.978 --> 00:02:53.358
+Now the math is actually correct.

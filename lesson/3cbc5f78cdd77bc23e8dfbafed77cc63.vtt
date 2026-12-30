@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.443 --> 00:00:01.413
+But what is a stack?
+
+00:00:01.413 --> 00:00:04.545
+So it&#x27;s pretty much just a special kind of structure that maintains
+
+00:00:04.545 --> 00:00:05.713
+data in an organized way.
+
+00:00:05.713 --> 00:00:11.297
+And there&#x27;s two very common ways to implement stacks using two data structures that
+
+00:00:11.297 --> 00:00:14.863
+we&#x27;re already familiar with, arrays and linked lists.
+
+00:00:14.863 --> 00:00:19.760
+What makes a stack special is the way in which we put information into the stack,
+
+00:00:19.760 --> 00:00:22.723
+and the way we remove information from the stack.
+
+00:00:22.723 --> 00:00:28.381
+In particular with stacks the rule is only the most recently added
+
+00:00:28.381 --> 00:00:30.353
+element can be removed.
+
+00:00:30.353 --> 00:00:32.183
+So think about it as if it&#x27;s a stack.
+
+00:00:32.183 --> 00:00:37.791
+We&#x27;re piling information on top of itself, and only the thing at the top of the pile
+
+00:00:37.791 --> 00:00:38.793
+can be removed.
+
+00:00:38.793 --> 00:00:41.574
+We can&#x27;t remove the thing underneath because everything else would
+
+00:00:41.574 --> 00:00:42.543
+collapse and fall over.
+
+00:00:42.543 --> 00:00:47.103
+So we really are building a stack that we then have to remove piece by piece.
+
+00:00:47.103 --> 00:00:52.024
+Because of this we commonly refer to a stack as a LIFO structure,
+
+00:00:52.024 --> 00:00:53.463
+last in, first out.
+
+00:00:53.463 --> 00:00:56.450
+LIFO, last in, first out.
+
+00:00:56.942 --> 00:01:01.132
+But now what if I wanted to add another element to our list?
+
+00:01:01.132 --> 00:01:01.522
+Right?
+
+00:01:01.532 --> 00:01:03.352
+What if I wanted to add something else?
+
+00:01:03.362 --> 00:01:07.192
+We&#x27;ll recall that and see if we wanted to make our race bigger.
+
+00:01:07.282 --> 00:01:12.224
+We had to go through a whole process of various tedious things from allocating the
+
+00:01:12.224 --> 00:01:13.972
+memory in the very beginning.
+
+00:01:14.192 --> 00:01:18.743
+Reallocating the memory to resize the arrays, make them bigger, accounting for how
+
+00:01:18.743 --> 00:01:23.239
+much bigger we want them error checking along the way to make sure we&#x27;re actually
+
+00:01:23.239 --> 00:01:25.292
+getting back the memory that we want.
+
+00:01:25.392 --> 00:01:29.832
+But in Python now all it takes to add another element to the list is
+
+00:01:29.832 --> 00:01:30.942
+one line of code.
+
+00:01:31.072 --> 00:01:38.886
+So now if I simply write my list dot append and inside of the parentheses, I put the
+
+00:01:38.886 --> 00:01:46.420
+value or the element, I would like to add to the list that is all it takes and it
+
+00:01:46.420 --> 00:01:49.582
+gets added to the end of our list.
+
+00:01:49.583 --> 00:01:55.703
+What I instead want to do is something called popping the last item off of my list.
+
+00:01:55.703 --> 00:02:00.773
+So let&#x27;s make sure that we only append if we haven&#x27;t typed &quot;undo.&quot;
+
+00:02:00.773 --> 00:02:03.083
+We&#x27;ll make these two mutually exclusive.
+
+00:02:03.083 --> 00:02:07.553
+But now when I type &quot;undo,&quot; I don&#x27;t want to add this action again.
+
+00:02:07.553 --> 00:02:10.273
+I want to actually just remove the last one.
+
+00:02:10.273 --> 00:02:14.743
+And turns out there actually is a method for this called pop.
+
+00:02:14.743 --> 00:02:21.397
+So if I type this, &quot;history,&quot; the name of my list, &quot;dot pop,&quot; this will remove the
+
+00:02:21.397 --> 00:02:23.263
+last item from my list.
+
+00:02:23.263 --> 00:02:27.083
+And I can actually get it back as the return value of pop.
+
+00:02:27.083 --> 00:02:29.033
+I could say &quot;undone&quot; here.
+
+00:02:29.033 --> 00:02:30.693
+This is the action I have undone.
+
+00:02:30.693 --> 00:02:32.363
+And then I could do something like this.
+
+00:02:32.363 --> 00:02:37.783
+I could say &quot;print,&quot; let&#x27;s print, in this case, what we have undone.
+
+00:02:37.783 --> 00:02:41.543
+In this case, we have undone, this very last action.
+
+00:02:41.543 --> 00:02:47.582
+And now if I print-- actually, if I don&#x27;t print, if I run my program, python of
+
+00:02:47.582 --> 00:02:51.863
+sokoban.py, I&#x27;ll type &quot;up,&quot; &quot;down,&quot; &quot;left,&quot; and &quot;right.&quot;
+
+00:02:51.863 --> 00:02:57.983
+And now if I type &quot;undo,&quot; well, I see &quot;undone right.&quot;
+
+00:02:57.983 --> 00:03:00.713
+I took off this last element of my list.
+
+00:03:00.713 --> 00:03:03.413
+I can keep doing that if I do undo again.
+
+00:03:03.413 --> 00:03:05.143
+I&#x27;ve now taken off left.
+
+00:03:05.143 --> 00:03:06.563
+Undo again.
+
+00:03:06.563 --> 00:03:07.703
+Undo again.
+
+00:03:07.703 --> 00:03:10.463
+I&#x27;m back now at my empty list.
+
+00:03:10.463 --> 00:03:17.167
+So pop is a list method that allows you to take off the last element of your list.

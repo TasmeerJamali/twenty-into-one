@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.003 --> 00:00:05.873
+So before we start, let me just recall what a projection matrix is.
+
+00:00:05.873 --> 00:00:11.693
+So you&#x27;ve seen this sketch here a million times already.
+
+00:00:11.693 --> 00:00:19.472
+A projection matrix takes any vector in three-space-- well, just in this case, we
+
+00:00:19.472 --> 00:00:26.290
+are dealing with a three-space-- and projects it down onto the plane, a
+
+00:00:26.290 --> 00:00:29.363
+two-dimensional subspace of R^3.
+
+00:00:30.754 --> 00:00:35.784
+So what are the conditions that a projection matrix should be satisfying?
+
+00:00:35.784 --> 00:00:37.174
+Squares through itself.
+
+00:00:37.174 --> 00:00:38.384
+Squares through itself, right.
+
+00:00:38.384 --> 00:00:40.454
+If I project twice, I&#x27;m not moving.
+
+00:00:40.454 --> 00:00:43.988
+If I keep on iterating projection, once I&#x27;m in the space I&#x27;m
+
+00:00:43.988 --> 00:00:45.874
+projecting onto, I&#x27;m not moving.
+
+00:00:45.874 --> 00:00:46.834
+What else?
+
+00:00:53.994 --> 00:00:57.134
+Do they have to be symmetric, maybe?
+
+00:00:57.134 --> 00:00:58.984
+If it&#x27;s an orthogonal projection.
+
+00:00:58.984 --> 00:01:01.524
+Yeah, so this is an orthogonal projection.
+
+00:01:01.524 --> 00:01:03.734
+It has to be symmetric.
+
+00:01:03.875 --> 00:01:05.938
+And I&#x27;ll just recall, how do you know that?
+
+00:01:05.938 --> 00:01:11.844
+Well if x is an eigenvector of P, then it satisfies the
+
+00:01:11.844 --> 00:01:14.958
+equation P*x equals lambda*x.
+
+00:01:14.958 --> 00:01:20.457
+But for a projection matrix, P squared is equal to P.
+
+00:01:20.457 --> 00:01:23.956
+So if P is a projection, we
+
+00:01:23.956 --> 00:01:26.990
+have P squared equals P.
+
+00:01:26.990 --> 00:01:31.843
+And specifically, what this means is P squared
+
+00:01:31.843 --> 00:01:34.398
+x is equal to lambda*x.
+
+00:01:38.148 --> 00:01:45.718
+So we have P acting on P of x is equal to lambda*x.
+
+00:01:45.718 --> 00:01:49.968
+And on the left-hand side, P* is going to give me a lambda*x.
+
+00:01:49.968 --> 00:01:52.078
+P* again will give me a lambda x.
+
+00:01:52.078 --> 00:01:57.908
+So we get lambda squared x equals lambda*x.
+
+00:01:57.908 --> 00:02:04.505
+And if I bring everything to the left-hand side, I get lambda times lambda
+
+00:02:04.505 --> 00:02:06.198
+minus 1 x equals 0.
+
+00:02:06.198 --> 00:02:10.959
+And because x is not a zero vector, what that means is lambda has to be
+
+00:02:10.959 --> 00:02:11.898
+either 0 or 1.
+
+00:02:11.898 --> 00:02:16.712
+So this is just a quick proof that the eigenvalue of a projection matrix
+
+00:02:16.712 --> 00:02:17.848
+is either 0 or 1.
+
+00:02:18.351 --> 00:02:24.639
+And let&#x27;s make the following observation, that any vector is a
+
+00:02:24.639 --> 00:02:26.871
+sum of two components.
+
+00:02:26.871 --> 00:02:32.441
+The first component is its projection onto the plane.
+
+00:02:32.441 --> 00:02:37.528
+And the other component is its projection onto the orthogonal complement of the
+
+00:02:37.528 --> 00:02:41.521
+plane, in this case, onto the normal vector through the plane.
+
+00:02:41.521 --> 00:02:49.712
+So in the language of linear algebra, this is just b equals to its projection onto
+
+00:02:49.712 --> 00:02:57.204
+the plane plus its projection-- I&#x27;m gonna call it P_N-- onto the orthogonal
+
+00:02:57.204 --> 00:02:59.601
+complement of the plane.
+
+00:03:02.551 --> 00:03:09.196
+I&#x27;m gonna suggestively write here the identity matrix so that you can immediately
+
+00:03:09.196 --> 00:03:11.411
+read off a matrix equality.
+
+00:03:11.411 --> 00:03:20.671
+Associated with this equality here, it&#x27;s the identity equals P plus P_N.
+
+00:03:20.671 --> 00:03:27.705
+And therefore, the projection matrix is just the identity minus the projection
+
+00:03:27.705 --> 00:03:29.708
+matrix onto the normal vector.

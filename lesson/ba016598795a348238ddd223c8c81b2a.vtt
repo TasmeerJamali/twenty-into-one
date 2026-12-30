@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.896
+That is what we call in SQLite, this idea of an aggregate function.
+
+00:00:03.896 --> 00:00:07.216
+So an aggregate function takes in something.
+
+00:00:07.216 --> 00:00:09.166
+Let me try to find this slide here.
+
+00:00:09.166 --> 00:00:16.126
+An aggregate function takes in lots of data and spits out one particular number.
+
+00:00:16.126 --> 00:00:21.926
+So you can take a whole column of data and give you one summary number, if you will.
+
+00:00:21.926 --> 00:00:23.326
+Now there are a few of these.
+
+00:00:23.326 --> 00:00:25.406
+And you could use them like this.
+
+00:00:25.406 --> 00:00:29.979
+Where you often have a query, it looks a bit like select column from name or some
+
+00:00:29.979 --> 00:00:33.706
+condition is true, you could say select count of the values there.
+
+00:00:33.706 --> 00:00:36.436
+How many values do we have that are not null?
+
+00:00:36.436 --> 00:00:41.294
+You could select the average of those numbers, like what is the average number
+
+00:00:41.294 --> 00:00:43.786
+across all these in a particular column?
+
+00:00:43.786 --> 00:00:47.276
+You could select the minimum, the maximum, and so on.
+
+00:00:47.276 --> 00:00:52.816
+So we&#x27;ll actually use these for queries, five through seven in the songs problem.
+
+00:00:52.816 --> 00:00:58.240
+But often you simply use them by taking your column name and sticking it inside some
+
+00:00:58.240 --> 00:01:01.856
+parentheses after your aggregate function in particular.
+
+00:01:01.856 --> 00:01:04.485
+So like average count min or so on.
+
+00:01:04.500 --> 00:01:07.209
+And so the way I can use that in SQL is like this.
+
+00:01:07.209 --> 00:01:13.119
+Select count of star-- so pass star in as an argument to the count function.
+
+00:01:13.119 --> 00:01:15.789
+You don&#x27;t care what columns you&#x27;re counting just count them all.
+
+00:01:15.789 --> 00:01:18.449
+From favorites semicolon.
+
+00:01:18.449 --> 00:01:23.374
+And now, you&#x27;re actually going to get back like a little baby table that has just
+
+00:01:23.374 --> 00:01:28.419
+one row, one column inside of which-- one cell of which has the total actual count.
+
+00:01:28.419 --> 00:01:34.489
+And it&#x27;s 398 because 399, recall, included the actual header row from the file.
+
+00:01:34.489 --> 00:01:34.989
+All right.
+
+00:01:34.989 --> 00:01:40.099
+So suppose you want to-- actually, note that this is the exact same thing as
+
+00:01:40.099 --> 00:01:45.679
+counting a specific column because every row has the same number of columns, three.
+
+00:01:45.679 --> 00:01:52.729
+We could just say select the count of languages, or select the count of problems.
+
+00:01:52.729 --> 00:01:55.029
+All of those are going to give me back the same answer.
+
+00:01:55.029 --> 00:01:58.403
+It is, therefore, conventional in SQL if you&#x27;re just trying to count the number of
+
+00:01:58.403 --> 00:02:00.419
+rows, don&#x27;t even worry about what they&#x27;re called.
+
+00:02:00.419 --> 00:02:03.729
+Just do count star to get back everything more simply.
+
+00:02:04.093 --> 00:02:11.253
+I will try, in this case first trying to find the average rating from my longlist.
+
+00:02:11.253 --> 00:02:17.332
+Well, I just from experience, and as you now know too, I can try to find the average
+
+00:02:17.332 --> 00:02:21.023
+of some column by using the AVG aggregate function.
+
+00:02:21.023 --> 00:02:27.377
+So I&#x27;ll say SELECT not just rating in this case but select the
+
+00:02:27.377 --> 00:02:30.553
+average rating FROM &quot;longlist.&quot;
+
+00:02:30.553 --> 00:02:36.304
+Notice how in this case, I&#x27;m using this kind of syntax, where I take rating, my
+
+00:02:36.304 --> 00:02:40.963
+column I want to aggregate or to sum up or to average like this.
+
+00:02:40.963 --> 00:02:45.245
+And I apply the function by saying its name followed by some
+
+00:02:45.245 --> 00:02:47.813
+parentheses around that column name.
+
+00:02:47.813 --> 00:02:53.422
+So this will return to me not all of the rating rows but the average of the rating
+
+00:02:53.422 --> 00:02:55.063
+rows in one single cell.
+
+00:02:55.063 --> 00:02:56.713
+Let me try this.
+
+00:02:56.713 --> 00:02:59.623
+I&#x27;ll come back, and I will then hit Enter.
+
+00:02:59.623 --> 00:03:03.073
+And I&#x27;ll see this is the average rating.
+
+00:03:03.073 --> 00:03:11.250
+We have 3.7537179471795 is our average rating for all of these books.
+
+00:03:11.250 --> 00:03:16.691
+So I&#x27;m curious then, how many total votes do I have in my data set?
+
+00:03:16.691 --> 00:03:19.591
+Well, for that, I could use the SUM aggregate function.
+
+00:03:19.591 --> 00:03:25.541
+Try to count up each one of these rows and/or turn it back to me in a single cell.
+
+00:03:25.541 --> 00:03:26.971
+So I&#x27;ll use SUM here.
+
+00:03:26.971 --> 00:03:32.221
+I&#x27;ll come back and I&#x27;ll say I want to find the sum of my votes column.
+
+00:03:32.221 --> 00:03:41.501
+I&#x27;ll say SELECT, let&#x27;s say, the SUM of my &quot;votes&quot; column FROM my &quot;longlist&quot; table.
+
+00:03:41.501 --> 00:03:43.951
+And then I&#x27;ll just Enter-- Semicolon Enter.
+
+00:03:43.951 --> 00:03:50.720
+And I&#x27;ll see over 600,000 people offer to vote for each of these books that were
+
+00:03:50.720 --> 00:03:53.958
+longlisted for the International Booker Prize.

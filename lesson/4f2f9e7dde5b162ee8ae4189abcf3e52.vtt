@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.930
+Today I want to tell you a little about why there so many matrices that are low rank
+
+00:00:06.930 --> 00:00:08.062
+in the world.
+
+00:00:08.062 --> 00:00:12.931
+So as computational mathematicians-- Gil and myself-- we come across low-rank
+
+00:00:12.931 --> 00:00:14.322
+matrices all the time.
+
+00:00:14.322 --> 00:00:20.272
+And we started wondering, as a community, why?
+
+00:00:20.272 --> 00:00:24.912
+What is it about the problems that we are looking at?
+
+00:00:24.912 --> 00:00:27.942
+What makes low-rank matrices appear?
+
+00:00:27.942 --> 00:00:32.405
+And today I want to give you that story-- or at least an overview of that story.
+
+00:00:32.596 --> 00:00:40.686
+So for this class, x is going to be n by n real matrix.
+
+00:00:40.686 --> 00:00:42.766
+So nice and square.
+
+00:00:42.766 --> 00:00:48.586
+And you already know, or are very comfortable with, the singular values of a matrix.
+
+00:00:48.586 --> 00:00:57.083
+So the singular values of a matrix, as you know, are a sequence of numbers that are
+
+00:00:57.083 --> 00:01:05.376
+monotonically non-increasing that tell us all kinds of things about the matrix x.
+
+00:01:09.336 --> 00:01:16.926
+For example, the number of nonzero singular values tell us the rank of the matrix x.
+
+00:01:16.926 --> 00:01:24.140
+And they also, you probably know, tell us how well a matrix x can be approximated by
+
+00:01:24.140 --> 00:01:25.686
+a low-rank matrix.
+
+00:01:25.686 --> 00:01:30.826
+So let me just write two facts down that you already are familiar with.
+
+00:01:30.826 --> 00:01:38.599
+So here&#x27;s a fact-- that, if I look at the number of non-zero singular values in x--
+
+00:01:38.599 --> 00:01:44.686
+so I&#x27;m imagining there&#x27;s going to be k non-zero singular values--
+
+00:01:49.686 --> 00:01:52.566
+then we can say a few things about x.
+
+00:01:52.566 --> 00:01:59.607
+For example, the rank of x, as we know, is k-- the number
+
+00:01:59.607 --> 00:02:03.066
+of non-zero singular values.
+
+00:02:03.066 --> 00:02:11.521
+But we also know from the SVD that we can decompose x into a sum of rank 1
+
+00:02:11.521 --> 00:02:16.206
+matrices-- in fact, the sum of k of them.
+
+00:02:16.206 --> 00:02:27.137
+So because x is rank k, we can write down a low-rank representation for x, and it
+
+00:02:27.137 --> 00:02:30.916
+involves k terms, like this.
+
+00:02:30.916 --> 00:02:35.250
+Each one of these vectors here is a column vector.
+
+00:02:35.250 --> 00:02:49.691
+So we know from the Eckart and Young that the singular values tell us how well we
+
+00:02:49.691 --> 00:02:56.720
+can approximate x by a low-rank matrix.
+
+00:02:56.720 --> 00:03:06.243
+In particular, we know that the k plus 1 singular value of x tells us how well x can
+
+00:03:06.243 --> 00:03:10.210
+be approximated by a rank k matrix.
+
+00:03:10.210 --> 00:03:11.390
+OK?
+
+00:03:11.390 --> 00:03:18.431
+For example, when the rank was exactly k, the sigma k plus 1 was 0, and then this
+
+00:03:18.431 --> 00:03:24.080
+came out to be 0 and we found that x was exactly a rank k matrix.
+
+00:03:24.080 --> 00:03:28.138
+Here, because we have the wiggle room, the epsilon, we get an
+
+00:03:28.138 --> 00:03:30.000
+approximation, not an exact.
+
+00:03:30.000 --> 00:03:38.150
+So this is telling us how well we can approximate x by a rank k matrix.
+
+00:03:40.850 --> 00:03:42.110
+OK?
+
+00:03:42.110 --> 00:03:44.990
+That&#x27;s what the singular values are telling us.
+
+00:03:44.990 --> 00:03:51.845
+And so this allows us to try our best to compress matrices but use low-rank
+
+00:03:51.845 --> 00:03:56.140
+approximation rather than doing things exactly.
+
+00:03:58.750 --> 00:04:05.766
+And of course, on a computer, when we&#x27;re using floating point arithmetic, or on a
+
+00:04:05.766 --> 00:04:12.955
+computer because we always round numbers to the nearest 16-digit number, if epsilon
+
+00:04:12.955 --> 00:04:20.144
+was 16 digits, your computer wouldn&#x27;t be able to tell the difference between x or x
+
+00:04:20.144 --> 00:04:25.860
+the rank k approximation if this number satisfied this expression.
+
+00:04:25.860 --> 00:04:33.000
+Your computer would think of x and xk as the same matrix because it would inevitably
+
+00:04:33.000 --> 00:04:36.070
+round both to epsilon, within epsilon.
+
+00:04:36.821 --> 00:04:43.538
+Now most matrices that we come up with in computational math are
+
+00:04:43.538 --> 00:04:46.371
+not exactly of finite rank.
+
+00:04:46.371 --> 00:04:50.631
+They are of numerical rank.
+
+00:04:50.631 --> 00:04:53.161
+And so I&#x27;ll just define that.
+
+00:04:53.161 --> 00:05:00.689
+So the numerical rank of a matrix is very similar to the rank, except we allow
+
+00:05:00.689 --> 00:05:08.217
+ourselves a little bit of wiggle room when we define it, and so that amount of
+
+00:05:08.217 --> 00:05:13.911
+wiggle room will be of parameter called tol called epsilon.
+
+00:05:13.911 --> 00:05:14.781
+That&#x27;s a tolerance.
+
+00:05:14.781 --> 00:05:18.211
+I&#x27;m thinking of epsilon as a tolerance.
+
+00:05:18.211 --> 00:05:22.881
+That&#x27;s the amount of wiggle room I&#x27;m going to give myself.
+
+00:05:22.881 --> 00:05:23.911
+OK.
+
+00:05:23.911 --> 00:05:32.249
+And we say that the numerical rank-- I&#x27;ll put an epsilon there to denote numerical
+
+00:05:32.249 --> 00:05:37.841
+rank-- is k. k is the first singular value, or the last
+
+00:05:37.841 --> 00:05:40.891
+singular value, above epsilon.
+
+00:05:40.891 --> 00:05:44.827
+In the following sense, I&#x27;m copying the definition above but
+
+00:05:44.827 --> 00:05:46.861
+with epsilons instead of zeros.
+
+00:05:46.861 --> 00:05:55.661
+If this singular value is less than epsilon, relatively, and the kth
+
+00:05:55.661 --> 00:05:57.991
+one was not below.
+
+00:05:57.991 --> 00:06:04.901
+So k plus 1 is the first singular value below epsilon in this relative sense.
+
+00:06:04.901 --> 00:06:15.251
+So of course the rank of 0x, if that was defined, is the same as the rank of x.
+
+00:06:15.251 --> 00:06:16.061
+OK?
+
+00:06:16.061 --> 00:06:19.311
+So this is just allowing ourselves some wiggle room.
+
+00:06:19.311 --> 00:06:22.641
+But this is actually what we&#x27;re interested more in practice.

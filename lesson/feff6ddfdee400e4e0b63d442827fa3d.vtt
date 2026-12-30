@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:05.620
+I want to decide if a sentence is a palindrome.
+
+00:00:05.620 --> 00:00:07.080
+Remember what a palindrome is?
+
+00:00:07.080 --> 00:00:09.340
+It is not an ex-governor from Alaska.
+
+00:00:09.340 --> 00:00:14.456
+It is a string of characters-- I guess an airport in Alaska-- it&#x27;s a string of
+
+00:00:14.456 --> 00:00:19.180
+characters that have the property that they read the same front to back.
+
+00:00:19.180 --> 00:00:23.273
+The most famous one in English-- which is, of course, amusing because it&#x27;s
+
+00:00:23.273 --> 00:00:27.145
+attributed to a Frenchman-- is Napoleon supposedly saying, &quot;Able was I
+
+00:00:27.145 --> 00:00:28.030
+ere I saw Elba.&quot;
+
+00:00:28.030 --> 00:00:30.160
+Same thing back to front.
+
+00:00:30.160 --> 00:00:35.080
+How would I write a piece of code to decide if something is a palindrome?
+
+00:00:35.080 --> 00:00:35.880
+I&#x27;m going to do it in a second.
+
+00:00:35.880 --> 00:00:36.760
+You&#x27;ve got it on the handout.
+
+00:00:36.760 --> 00:00:39.500
+But let&#x27;s think about it for a second.
+
+00:00:39.500 --> 00:00:42.980
+What would the base cases be-- or base case?
+
+00:00:42.980 --> 00:00:43.530
+Somebody help me out.
+
+00:00:43.530 --> 00:00:44.890
+What&#x27;s a good base case here?
+
+00:00:48.140 --> 00:00:52.200
+What&#x27;s the shortest possible sentence I could have?
+
+00:00:52.200 --> 00:00:53.410
+I?
+
+00:00:53.410 --> 00:00:53.870
+A?
+
+00:00:53.870 --> 00:00:54.330
+A?
+
+00:00:54.330 --> 00:00:55.940
+Don&#x27;t worry about whether it&#x27;s a legal sense of not.
+
+00:00:55.940 --> 00:00:57.320
+It might need a verb in there.
+
+00:00:57.320 --> 00:01:03.020
+Base case is presumably, if I&#x27;ve got a string one character long, it&#x27;s a palindrome.
+
+00:01:03.020 --> 00:01:09.440
+If I&#x27;ve got a string zero characters long, it&#x27;s probably a palindrome as well.
+
+00:01:09.440 --> 00:01:13.755
+How would I take a longer string and break it down into a simpler version of the
+
+00:01:13.755 --> 00:01:16.560
+same problem to decide if something is a palindrome?
+
+00:01:18.610 --> 00:01:19.860
+Anybody want to help me out?
+
+00:01:22.910 --> 00:01:25.820
+Is that a hand up there, or are you just scratching your head?
+
+00:01:27.850 --> 00:01:28.830
+Well-- yeah?
+
+00:01:28.830 --> 00:01:32.750
+Maybe take the first and the last element, see if they&#x27;re equal.
+
+00:01:32.750 --> 00:01:35.200
+If they are, then cut them off, and--
+
+00:01:35.200 --> 00:01:35.690
+Yeah.
+
+00:01:35.690 --> 00:01:37.160
+What&#x27;s a palindrome?
+
+00:01:37.160 --> 00:01:40.230
+The easy way to start it is take the things at the end, first and last character.
+
+00:01:40.230 --> 00:01:42.520
+If they&#x27;re not the same, it doesn&#x27;t matter what&#x27;s happening in the middle.
+
+00:01:42.520 --> 00:01:43.780
+This thing can&#x27;t be a palindrome.
+
+00:01:43.780 --> 00:01:45.530
+So let&#x27;s check those.
+
+00:01:45.530 --> 00:01:50.900
+And oh, yeah, if those are the same character, and I pull them off, what do I have?
+
+00:01:50.900 --> 00:01:54.180
+I have a smaller version of the same problem.
+
+00:01:54.180 --> 00:01:57.040
+I have a new sentence that&#x27;s now two characters less.
+
+00:01:57.040 --> 00:01:57.920
+Do the same thing.
+
+00:01:57.920 --> 00:02:00.190
+Say, is that a palindrome?
+
+00:02:00.190 --> 00:02:02.760
+So if these characters match, and that&#x27;s a palindrome, I&#x27;m done.
+
+00:02:03.127 --> 00:02:06.622
+First thing I&#x27;m going to do is I&#x27;m going to do this outside of the recursive call is
+
+00:02:06.622 --> 00:02:09.660
+I need to convert a string that&#x27;s put in to make sure that, in fact, it&#x27;s
+
+00:02:09.660 --> 00:02:10.367
+in a form I want.
+
+00:02:10.367 --> 00:02:12.897
+So I don&#x27;t care about the spaces.
+
+00:02:12.897 --> 00:02:14.447
+Able was I ere I saw Elba.
+
+00:02:14.447 --> 00:02:15.887
+The spaces aren&#x27;t in the same place.
+
+00:02:15.887 --> 00:02:15.997
+That&#x27;s OK.
+
+00:02:15.997 --> 00:02:17.947
+It&#x27;s really the characters.
+
+00:02:17.947 --> 00:02:19.997
+And I don&#x27;t really care about capitalization.
+
+00:02:19.997 --> 00:02:24.402
+So this little procedure basically says, given a string, convert it all into
+
+00:02:24.402 --> 00:02:29.097
+lowercase-- and if you haven&#x27;t seen that, I&#x27;m just importing from a module called
+
+00:02:29.097 --> 00:02:33.212
+string some built-in procedures-- and this one simply takes the string,
+
+00:02:33.212 --> 00:02:34.777
+and makes it all lowercase.
+
+00:02:34.777 --> 00:02:35.747
+And then what do I do?
+
+00:02:35.747 --> 00:02:40.896
+Well, just like we did before, I&#x27;m just going to walk down that string, gathering
+
+00:02:40.896 --> 00:02:42.867
+together all of the characters.
+
+00:02:42.867 --> 00:02:47.127
+So this little loop just says, let&#x27;s initialize ans to be an empty string.
+
+00:02:47.127 --> 00:02:51.274
+And then for each character in s, if it is a lowercase character-- and that little
+
+00:02:51.274 --> 00:02:52.387
+test simply does that.
+
+00:02:52.387 --> 00:02:57.647
+It says, if it&#x27;s in the set of lowercase characters I&#x27;m going to add it to the end.
+
+00:02:57.647 --> 00:03:00.087
+And when I&#x27;m done, I&#x27;m just going to return ans.
+
+00:03:00.087 --> 00:03:01.742
+Going to return the answer.

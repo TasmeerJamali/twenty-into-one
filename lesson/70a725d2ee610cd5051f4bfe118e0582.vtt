@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.334 --> 00:00:08.474
+But I&#x27;m dividing by the Pj, and how do you find the best Pj?
+
+00:00:08.474 --> 00:00:15.424
+Do you know about that optimization question?
+
+00:00:15.424 --> 00:00:18.044
+They have to add to 1.
+
+00:00:18.044 --> 00:00:21.154
+And the Lagrange had the great idea.
+
+00:00:21.154 --> 00:00:25.494
+So this is maybe the first time we&#x27;ve used his idea.
+
+00:00:25.494 --> 00:00:29.234
+So do you remember what his idea is?
+
+00:00:29.234 --> 00:00:34.814
+He takes this constraint, and he builds it into the function.
+
+00:00:34.814 --> 00:00:41.812
+He multiplies it by some unknown mysterious number, often called lambda, but nothing
+
+00:00:41.812 --> 00:00:47.894
+to do with eigenvalues, of the constraints that the Pi&#x27;s should add to 1.
+
+00:00:47.894 --> 00:00:50.504
+So he had 0.
+
+00:00:50.504 --> 00:00:55.524
+He had 0, but with a variable lambda.
+
+00:00:55.524 --> 00:00:57.674
+This is Lagrange&#x27;s idea.
+
+00:00:57.674 --> 00:01:02.804
+So it&#x27;s pretty neat that this problem-- I&#x27;ve left randomized sampling.
+
+00:01:02.804 --> 00:01:09.579
+I&#x27;ve arrived at this final sub problem, optimizing the probabilities under the
+
+00:01:09.579 --> 00:01:15.138
+condition that they add to 1, and Lagrange&#x27;s idea was build that
+
+00:01:15.138 --> 00:01:17.484
+equation into the function.
+
+00:01:17.484 --> 00:01:24.064
+Then you can take derivatives, but you also take derivatives with respect to lambda,
+
+00:01:24.064 --> 00:01:26.414
+because that&#x27;s now an unknown.
+
+00:01:26.414 --> 00:01:30.314
+And you solve-- you set the derivatives to 0, and you get the answer.
+
+00:01:30.890 --> 00:01:35.960
+And then I&#x27;m going to follow the rules and introduce m, Lagrange multipliers.
+
+00:01:39.850 --> 00:01:41.580
+That&#x27;s an m.
+
+00:01:41.580 --> 00:01:47.350
+And then the neat part of the Legra-- and what?
+
+00:01:47.350 --> 00:01:48.630
+What is this?
+
+00:01:48.630 --> 00:01:56.755
+Well, it&#x27;s-- I take the function, and then I introduce-- remember, lambda&#x27;s a vector
+
+00:01:56.755 --> 00:01:58.980
+now, not just a number.
+
+00:01:58.980 --> 00:02:02.820
+We had some application where it was just-- there was just one constraint.
+
+00:02:02.820 --> 00:02:04.930
+But now I have m constraints.
+
+00:02:04.930 --> 00:02:06.030
+So I take a lambda.
+
+00:02:06.030 --> 00:02:10.227
+So lambda transposed times Ax minus b.
+
+00:02:10.227 --> 00:02:14.423
+And the plus or the minus sign
+
+00:02:14.423 --> 00:02:17.100
+here is not important.
+
+00:02:17.100 --> 00:02:21.320
+I mean, you can choose it because that will determine the sign of lambda.
+
+00:02:21.320 --> 00:02:25.140
+But either way, it&#x27;s correct.
+
+00:02:25.140 --> 00:02:26.190
+OK.
+
+00:02:26.190 --> 00:02:35.820
+So we&#x27;ve introduced a function that now depends on x and also on lambda.
+
+00:02:35.820 --> 00:02:40.890
+And there is a l-- and they multiply each other in there.
+
+00:02:40.890 --> 00:02:47.708
+And my point is that Lagrange says, take the derivatives with respect
+
+00:02:47.708 --> 00:02:49.290
+to x and lambda.
+
+00:02:49.290 --> 00:02:52.080
+So that&#x27;s the cool thing that he&#x27;s contributed.
+
+00:02:52.080 --> 00:02:56.802
+He says if you only create my function, now you can take x
+
+00:02:56.802 --> 00:02:59.490
+derivative and lambda derivative.
+
+00:02:59.490 --> 00:03:05.302
+That will give you n equation for the x-- from this one, from the x derivative and
+
+00:03:05.302 --> 00:03:08.280
+the m equation from the lambda derivative.
+
+00:03:08.280 --> 00:03:10.200
+It will be n plus m.
+
+00:03:10.200 --> 00:03:13.080
+It will determine the good x and the lambda.

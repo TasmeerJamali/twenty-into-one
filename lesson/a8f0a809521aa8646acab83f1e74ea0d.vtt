@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.978
+Now, a good visualization can help you see trends you wouldn&#x27;t have seen otherwise,
+
+00:00:03.978 --> 00:00:08.028
+help you compare groups in your data, and help you share your findings with others.
+
+00:00:08.028 --> 00:00:12.362
+So we&#x27;re going to do all of that and more today with the help of R and with this
+
+00:00:12.362 --> 00:00:13.608
+package called ggplot2.
+
+00:00:13.608 --> 00:00:15.648
+It is part of the tidyverse.
+
+00:00:15.648 --> 00:00:18.298
+Now, this name, ggplot, is a bit weird.
+
+00:00:18.298 --> 00:00:19.908
+But there is a reasoning behind it.
+
+00:00:19.908 --> 00:00:24.310
+The &quot;plot&quot; in ggplot means we&#x27;re going to plot our data, which is another word for
+
+00:00:24.310 --> 00:00:27.746
+visualizing it, translating it from a table into some picture to
+
+00:00:27.746 --> 00:00:29.088
+represent that same data.
+
+00:00:29.088 --> 00:00:33.785
+And the &quot;gg&quot; in ggplot stands for this grammar of graphics, which, put simply, is a
+
+00:00:33.785 --> 00:00:36.048
+way of expressing ourselves graphically.
+
+00:00:36.048 --> 00:00:41.384
+And in particular, this grammar of graphics gives us some individual components we
+
+00:00:41.384 --> 00:00:45.288
+can combine to create plots or visualizations from our data.
+
+00:00:45.500 --> 00:00:50.387
+But now one kind of fun thing I could do is change the color that I
+
+00:00:50.387 --> 00:00:51.876
+see on these points.
+
+00:00:51.876 --> 00:00:57.606
+And it turns out that there is an aesthetic that I can apply to my points here with
+
+00:00:57.606 --> 00:00:59.676
+geom_jitter, one called color.
+
+00:00:59.676 --> 00:01:04.506
+Now, one color I kind of like is this one called dark orchid.
+
+00:01:04.506 --> 00:01:09.756
+And in R, you actually have access to certain colors that are known by given names.
+
+00:01:09.756 --> 00:01:14.993
+So there&#x27;s one called dark orchid, and we&#x27;ll see here that RStudio has automatically
+
+00:01:14.993 --> 00:01:20.230
+shown me what color dark orchid is, but you also have more primary colors, like blue
+
+00:01:20.230 --> 00:01:22.536
+or like red or like green, and so on.
+
+00:01:22.536 --> 00:01:27.378
+And it turns out that this color aesthetic, when applied to this point here, will
+
+00:01:27.378 --> 00:01:30.666
+actually change the color of these points we&#x27;re seeing.
+
+00:01:30.666 --> 00:01:34.857
+So I&#x27;ll try to make these points this color, dark orchid, which kind of evokes some
+
+00:01:34.857 --> 00:01:35.766
+candy here for us.
+
+00:01:35.766 --> 00:01:37.416
+Let me go ahead and see what that does.
+
+00:01:37.416 --> 00:01:38.786
+I&#x27;ll go ahead and run this.
+
+00:01:38.786 --> 00:01:43.786
+And now I&#x27;ll see that my points have changed to this color, dark orchid.
+
+00:01:43.786 --> 00:01:48.106
+Now, notice here that we&#x27;re not specifying an aesthetic mapping.
+
+00:01:48.106 --> 00:01:53.697
+An aesthetic mapping tells ggplot to map some column in our data to some given
+
+00:01:53.697 --> 00:01:57.496
+aesthetic, like x or y or even color if we wanted to.
+
+00:01:57.496 --> 00:02:01.748
+What I&#x27;m doing here instead is saying all points should actually
+
+00:02:01.748 --> 00:02:03.076
+get this same color.
+
+00:02:03.076 --> 00:02:07.862
+If I want to apply any aesthetic to have only one value, I don&#x27;t need to use the aes
+
+00:02:07.862 --> 00:02:12.534
+function, I can simply say the aesthetic name and then the value I want it to have
+
+00:02:12.534 --> 00:02:14.926
+inside the geometry I want to apply it to.
+
+00:02:15.296 --> 00:02:19.196
+Now, one other step we could change to is one called size.
+
+00:02:19.196 --> 00:02:22.835
+Well, these points have a certain size, a certain radius, a certain size on this
+
+00:02:22.835 --> 00:02:25.746
+page here, that I could change using this aesthetic called size.
+
+00:02:25.746 --> 00:02:27.206
+So let me go back and do just that.
+
+00:02:27.206 --> 00:02:28.496
+I&#x27;ll come back to RStudio.
+
+00:02:28.496 --> 00:02:33.136
+And let&#x27;s try changing the size of these points to be maybe a little bit bigger.
+
+00:02:33.136 --> 00:02:37.935
+I could set size, which is by default somewhere between 1 and 2, let&#x27;s say 1.5 or
+
+00:02:37.935 --> 00:02:42.556
+so-- I could change this perhaps to maybe 2, make it just a little bit bigger.
+
+00:02:42.556 --> 00:02:44.056
+I&#x27;ll go ahead and visualize this.
+
+00:02:44.056 --> 00:02:46.936
+And I&#x27;ll see my points are now just a little bit bigger.
+
+00:02:46.936 --> 00:02:48.106
+I can make them even bigger.
+
+00:02:48.106 --> 00:02:51.356
+I can make them maybe size 4 or so, just like this.
+
+00:02:51.356 --> 00:02:55.122
+And now we&#x27;re better able to see our points because they&#x27;re bigger, but there&#x27;s
+
+00:02:55.122 --> 00:02:56.456
+still a lot of overlap here.
+
+00:02:56.456 --> 00:03:00.256
+So one thing you could do is maybe make them smaller to reduce that overlap.
+
+00:03:00.256 --> 00:03:05.165
+I&#x27;ll come back over and say let&#x27;s change this from 4 to maybe like a
+
+00:03:05.165 --> 00:03:07.186
+0.5, make them pretty small.
+
+00:03:07.186 --> 00:03:11.116
+And now I&#x27;ll be better able to see these individual points.
+
+00:03:11.116 --> 00:03:14.540
+I think I&#x27;ll leave it somewhere around 2 or so to make this
+
+00:03:14.540 --> 00:03:16.396
+chart more visually interesting.
+
+00:03:16.396 --> 00:03:21.512
+But you can have access to this aesthetic called size to change what your plot looks
+
+00:03:21.512 --> 00:03:24.125
+like in terms of how big these dots actually are.
+
+00:03:24.274 --> 00:03:29.230
+But I&#x27;d argue we&#x27;re running into the same issue we just saw with this physical plot
+
+00:03:29.230 --> 00:03:34.067
+here, which is if any two candies have the same price and sugar percentile, well,
+
+00:03:34.067 --> 00:03:36.634
+they&#x27;re going to be overlapping each other.
+
+00:03:36.634 --> 00:03:39.634
+And in fact, I can show you a few points that do just that.
+
+00:03:39.634 --> 00:03:44.494
+If I come back now to my table and show you in the candy data frame-- let me sort
+
+00:03:44.494 --> 00:03:48.034
+this by price percentile and scroll down a little bit more.
+
+00:03:48.034 --> 00:03:53.010
+Here I&#x27;ll see that between Hershey&#x27;s Krackel, Milk Chocolate, Special Dark, these
+
+00:03:53.010 --> 00:03:55.774
+all have the same price and sugar percentile.
+
+00:03:55.774 --> 00:04:01.194
+So these would appear as only one point on my plot when I ideally want to separate
+
+00:04:01.194 --> 00:04:03.044
+them even just a little bit.
+
+00:04:03.044 --> 00:04:08.109
+So to do just that, I can use a geometry not called geom_point
+
+00:04:08.109 --> 00:04:10.314
+but one called geom_jitter.
+
+00:04:10.314 --> 00:04:13.876
+Like we said, we&#x27;re going to jitter our points, meaning kind of move them around a
+
+00:04:13.876 --> 00:04:17.395
+little bit randomly but still so they&#x27;re still in the roughly the same place that
+
+00:04:17.395 --> 00:04:18.394
+they&#x27;re supposed to be.
+
+00:04:18.394 --> 00:04:19.894
+So I&#x27;ll use geom_jitter here.
+
+00:04:19.894 --> 00:04:21.914
+And I&#x27;ll run this top to bottom.
+
+00:04:21.914 --> 00:04:25.484
+And I&#x27;ll see ever so slightly my points have changed.
+
+00:04:25.484 --> 00:04:28.444
+And I now am more able to see individual points.
+
+00:04:28.444 --> 00:04:31.924
+Particularly around these, you might see just a bit of separation.
+
+00:04:31.924 --> 00:04:34.384
+Around these, you might see a bit more separation here too.
+
+00:04:34.384 --> 00:04:41.164
+You can tell ggplot how much to widen or to change the height of these points here.
+
+00:04:41.164 --> 00:04:43.294
+But for now, we&#x27;ll leave it as the default.
+
+00:04:43.294 --> 00:04:47.014
+We can now see a little bit more of these individual points.

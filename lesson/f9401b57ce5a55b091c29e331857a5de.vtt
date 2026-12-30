@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.268
+So what is the Bernoulli process?
+
+00:00:03.268 --> 00:00:09.813
+The Bernoulli process is nothing but a sequence of independent Bernoulli trials that
+
+00:00:09.813 --> 00:00:12.228
+you can think of as coin flips.
+
+00:00:12.228 --> 00:00:16.458
+So you can think the result of each trial being heads or tails.
+
+00:00:16.458 --> 00:00:21.827
+It&#x27;s a little more convenient maybe to talk about successes and failures instead of
+
+00:00:21.827 --> 00:00:22.798
+heads or tails.
+
+00:00:22.798 --> 00:00:28.438
+Or if you wish numerical values, to use a 1 for a success and 0 for a failure.
+
+00:00:28.438 --> 00:00:34.824
+So the model is that each one of these trials has the same probability of success,
+
+00:00:34.824 --> 00:00:35.228
+p.
+
+00:00:35.228 --> 00:00:38.873
+And the other assumption is that these trials are
+
+00:00:38.873 --> 00:00:41.065
+statistically independent of each other.
+
+00:00:41.083 --> 00:00:46.493
+So again, the best way to think in terms of models that correspond to the Bernoulli
+
+00:00:46.493 --> 00:00:50.111
+process is in terms of arrivals of jobs to a facility.
+
+00:00:50.111 --> 00:00:52.471
+And there&#x27;s two types of questions that you can ask.
+
+00:00:52.471 --> 00:00:56.231
+In a given amount of time, how many jobs arrived?
+
+00:00:56.231 --> 00:01:01.492
+Or conversely, for a given number of jobs, how much time did it take
+
+00:01:01.492 --> 00:01:02.961
+for them to arrive?
+
+00:01:02.961 --> 00:01:06.691
+So we&#x27;re going to deal with these two questions, starting with the first.
+
+00:01:06.691 --> 00:01:12.837
+For a given amount of time-- that is, for a given number of time periods-- how many
+
+00:01:12.837 --> 00:01:14.391
+arrivals have we had?
+
+00:01:14.391 --> 00:01:18.421
+How many of those Xi&#x27;s happen to be 1&#x27;s?
+
+00:01:18.421 --> 00:01:23.786
+We fix the number of time slots-- let&#x27;s say n time slots-- and you measure the
+
+00:01:23.786 --> 00:01:25.161
+number of successes.
+
+00:01:25.161 --> 00:01:28.561
+Well this is a very familiar random variable.
+
+00:01:28.561 --> 00:01:35.400
+The number of successes in n independent coin flips-- or in n independent trials--
+
+00:01:35.400 --> 00:01:37.901
+is a binomial random variable.
+
+00:01:37.901 --> 00:01:47.606
+So we know its distribution is given by the binomial PMF, and it&#x27;s just this, for k
+
+00:01:47.606 --> 00:01:50.061
+going from 0 up to n.
+
+00:01:50.061 --> 00:01:53.181
+And we know everything by now about this random variable.
+
+00:01:53.181 --> 00:01:57.089
+We know its expected value is n times p.
+
+00:01:57.089 --> 00:02:00.997
+And we know the variance, which is n times
+
+00:02:00.997 --> 00:02:01.453
+p, times 1-p.
+
+00:02:01.458 --> 00:02:08.275
+So in the situation here of splitting a Bernoulli process is where you have arrivals
+
+00:02:08.275 --> 00:02:10.093
+that come to a server.
+
+00:02:10.093 --> 00:02:12.733
+And that&#x27;s a picture of which slots get arrivals.
+
+00:02:12.733 --> 00:02:15.263
+But actually maybe you have two servers.
+
+00:02:15.263 --> 00:02:20.188
+And whenever an arrival comes to the system, you flip a coin and with some
+
+00:02:20.188 --> 00:02:22.983
+probability, q, you send it to one server.
+
+00:02:22.983 --> 00:02:26.753
+And with probability 1-q, you send it to another server.
+
+00:02:26.753 --> 00:02:31.403
+So there is a single arrival stream, but two possible servers.
+
+00:02:31.403 --> 00:02:35.633
+And whenever there&#x27;s an arrival, you either send it here or you send it there.
+
+00:02:35.633 --> 00:02:42.891
+And each time you decide where you send it by flipping an independent coin that has
+
+00:02:42.891 --> 00:02:44.466
+its own bias q.
+
+00:02:44.466 --> 00:02:49.975
+The coin flips that decide where do you send it are assumed to be
+
+00:02:49.975 --> 00:02:53.823
+independent from the arrival process itself.
+
+00:02:53.823 --> 00:02:56.843
+So there&#x27;s two coin flips that are happening.
+
+00:02:56.843 --> 00:03:02.116
+At each time slot, there&#x27;s a coin flip that decides whether you have an arrival in
+
+00:03:02.116 --> 00:03:05.829
+this process here, and that coin flip is with parameter p.
+
+00:03:05.829 --> 00:03:07.517
+And if you have something
+
+00:03:07.517 --> 00:03:12.596
+that arrives, you flip another coin with probabilities q, and 1-q, that decides
+
+00:03:12.596 --> 00:03:16.133
+whether you send it up there or you send it down there.
+
+00:03:16.133 --> 00:03:21.823
+So what kind of arrival process does this server see?
+
+00:03:21.823 --> 00:03:27.843
+At any given time slot, there&#x27;s probability p that there&#x27;s an arrival here.
+
+00:03:27.843 --> 00:03:33.683
+And there&#x27;s a further probability q that this arrival gets sent up there.
+
+00:03:33.683 --> 00:03:40.294
+So the probability that this server sees an arrival at any given time is p times q.
+
+00:03:40.294 --> 00:03:46.426
+So this process here is going to be a Bernoulli process, but with a different
+
+00:03:46.426 --> 00:03:48.001
+parameter, p times q.
+
+00:03:48.001 --> 00:03:53.117
+And this one down here, with the same argument, is going to be
+
+00:03:53.117 --> 00:03:56.223
+Bernoulli with parameter p times (1-q).
+
+00:03:56.223 --> 00:04:03.012
+So by taking a Bernoulli stream of arrivals and splitting it into two, you get two
+
+00:04:03.012 --> 00:04:05.413
+separate Bernoulli processes.

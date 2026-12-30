@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.001 --> 00:00:04.171
+So when you run a query, you get back some results.
+
+00:00:04.171 --> 00:00:08.978
+And those results are often called a result set, some set of values that you&#x27;ve
+
+00:00:08.978 --> 00:00:10.681
+gotten back from your table.
+
+00:00:10.681 --> 00:00:15.592
+So let&#x27;s take a look at what sets are and how we could use them to refine our
+
+00:00:15.592 --> 00:00:19.865
+queries and to find relationships among different groups of people,
+
+00:00:19.865 --> 00:00:21.331
+places, or even things.
+
+00:00:21.331 --> 00:00:23.711
+So let me ask a question of you.
+
+00:00:23.711 --> 00:00:28.094
+Maybe in this world, we have authors and we have translators, at least in the
+
+00:00:28.094 --> 00:00:29.631
+publishing industry, right?
+
+00:00:29.631 --> 00:00:33.411
+If you&#x27;re in this set, you are an author.
+
+00:00:33.411 --> 00:00:37.440
+If you are in this set, then you are a translator.
+
+00:00:37.458 --> 00:00:40.898
+So this means you are both an author and a translator.
+
+00:00:40.898 --> 00:00:44.618
+You&#x27;re in the middle of these two overlapping circles.
+
+00:00:44.618 --> 00:00:49.944
+In SQL, we could represent this kind of relationship using our INTERSECT operator,
+
+00:00:49.944 --> 00:00:52.088
+which we&#x27;ll see in just a moment.
+
+00:00:52.088 --> 00:00:57.210
+We&#x27;ll take authors, perhaps, and INTERSECT them with those who are our translators
+
+00:00:57.210 --> 00:01:00.458
+and find those who are both authors and translators.
+
+00:01:00.458 --> 00:01:01.750
+Let&#x27;s do another one then.
+
+00:01:01.750 --> 00:01:04.473
+So here, only authors are included.
+
+00:01:04.473 --> 00:01:07.893
+We see that those who are also translators aren&#x27;t included.
+
+00:01:07.893 --> 00:01:13.673
+In fact, if you are an author and only an author, then you are in this set.
+
+00:01:13.673 --> 00:01:18.593
+And to get this kind of result, we would use our SQL keyword called EXCEPT.
+
+00:01:18.593 --> 00:01:23.885
+I&#x27;ll take my set of authors but subtract, or remove, or EXCEPT
+
+00:01:23.885 --> 00:01:25.763
+my set of translators.
+
+00:01:25.763 --> 00:01:31.089
+Similarly, I could say, take my set of translators and EXCEPT the set of authors--
+
+00:01:31.089 --> 00:01:32.843
+subtract them, remove them.
+
+00:01:32.843 --> 00:01:36.743
+And I could do that with translators EXCEPT authors.
+
+00:01:36.792 --> 00:01:42.262
+But what if we wanted to find only those who are authors and translators, kind of a
+
+00:01:42.262 --> 00:01:44.169
+unique niche group of folks.
+
+00:01:44.169 --> 00:01:46.549
+But who is part of this set?
+
+00:01:46.549 --> 00:01:48.289
+Well, let&#x27;s try to find out.
+
+00:01:48.289 --> 00:01:54.239
+I could SELECT &quot;names&quot; FROM the &quot;authors&quot; table, as I did before.
+
+00:01:54.239 --> 00:01:59.279
+Now, instead of UNION, let me INTERSECT these names with those that will
+
+00:01:59.279 --> 00:02:01.309
+be in the translators column.
+
+00:02:01.309 --> 00:02:09.169
+I&#x27;ll say INTERSECT and SELECT &quot;name&quot; FROM &quot;translators&quot;.
+
+00:02:09.169 --> 00:02:12.559
+And now I&#x27;ll hit semicolon, Enter.
+
+00:02:12.559 --> 00:02:13.419
+And I&#x27;ll see one.
+
+00:02:13.419 --> 00:02:17.659
+His name is Ngugi, who is both an author and a translator.
+
+00:02:17.659 --> 00:02:22.327
+They translated their own book into English for the International Booker Prize.
+
+00:02:22.333 --> 00:02:27.285
+I&#x27;ll say SELECT &quot;name&quot; FROM &quot;authors&quot;, hit Enter.
+
+00:02:27.285 --> 00:02:31.335
+And now I want to EXCLUDE those who are also translators.
+
+00:02:31.335 --> 00:02:40.525
+I&#x27;ll say EXCEPT, in this case, SELECT &quot;name&quot; FROM &quot;translators&quot;, hit semicolon.
+
+00:02:40.525 --> 00:02:45.635
+And now I should see-- if I pay close enough attention-- that Ngugi is
+
+00:02:45.635 --> 00:02:46.875
+not in this list.
+
+00:02:46.875 --> 00:02:51.435
+They are an author, and they were in the author set of names.
+
+00:02:51.435 --> 00:02:58.045
+But because they&#x27;re also a translator, they&#x27;re not inside this set of list.
+
+00:02:58.045 --> 00:03:02.336
+So this is finding-- good for finding who is in one list, who is in some other list,
+
+00:03:02.336 --> 00:03:03.715
+and who is in-between them.

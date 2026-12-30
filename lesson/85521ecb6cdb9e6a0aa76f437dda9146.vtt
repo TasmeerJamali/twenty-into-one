@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.390 --> 00:00:06.782
+The simpler algorithm, which we&#x27;ll look at first, is called Dijkstra, after Edsger
+
+00:00:06.782 --> 00:00:13.330
+Dijkstra, who did some similar work in concurrent programming, won the Turing Award.
+
+00:00:13.330 --> 00:00:20.478
+But on the side invented this cool algorithm-- or at least gets credit for it--
+
+00:00:20.478 --> 00:00:26.540
+called Dijkstra&#x27;s algorithm that assumes non-negative weight edges.
+
+00:00:26.540 --> 00:00:28.040
+So I should really say non-negative.
+
+00:00:28.040 --> 00:00:30.700
+So read that as non-negative.
+
+00:00:30.700 --> 00:00:40.643
+And that has a complexity of order V log V plus E.
+
+00:00:40.643 --> 00:00:42.300
+All right.
+
+00:00:42.300 --> 00:00:48.250
+So this is practically linear time.
+
+00:00:48.250 --> 00:00:55.191
+But the important notion is that we&#x27;re going to relax edge u, v.
+
+00:00:55.191 --> 00:00:57.444
+And what the notion
+
+00:00:57.444 --> 00:01:03.371
+of relaxation is is that you&#x27;re going to look at it.
+
+00:01:03.371 --> 00:01:14.173
+And you&#x27;ll say, well, if d of v is greater than d of u plus w u, v, then I&#x27;ve
+
+00:01:14.173 --> 00:01:22.871
+discovered a better way of getting to v then I currently know.
+
+00:01:22.871 --> 00:01:27.724
+So d of v would currently be infinity, which means I haven&#x27;t found a way of getting
+
+00:01:27.724 --> 00:01:28.251
+to v yet.
+
+00:01:28.251 --> 00:01:32.341
+But I know that d of u, for example, is a finite number.
+
+00:01:32.341 --> 00:01:40.368
+And I do know that this edge exists from u to v, which means that I can update the
+
+00:01:40.368 --> 00:01:42.455
+value of d of v.
+
+00:01:42.455 --> 00:01:47.046
+And that&#x27;s what we call relaxation of the edge u, v.
+
+00:01:47.046 --> 00:01:48.298
+And so what
+
+00:01:48.298 --> 00:01:55.696
+you do here is if the if is true, then you set d, v to be d, u plus w u, v.
+
+00:01:55.696 --> 00:01:56.033
+And
+
+00:01:56.033 --> 00:02:03.180
+you&#x27;ll also update the predecessor relationship, because the current best
+
+00:02:03.180 --> 00:02:07.152
+predecessor for v is going to be u.
+
+00:02:07.152 --> 00:02:10.131
+So that&#x27;s the notion of relaxation.
+
+00:02:10.323 --> 00:02:13.283
+So, g is your graph. w are the weights.
+
+00:02:13.283 --> 00:02:16.993
+Small s is the starting vertex.
+
+00:02:16.993 --> 00:02:28.563
+We&#x27;re going to initialize g and s, which means we just mark s a starting vertex.
+
+00:02:28.563 --> 00:02:34.851
+And we&#x27;re going to also have this capital S, that I&#x27;ll use these little bars to
+
+00:02:34.851 --> 00:02:36.443
+differentiate from small s.
+
+00:02:36.443 --> 00:02:38.433
+So this is a set.
+
+00:02:38.433 --> 00:02:41.113
+Capital S is a set.
+
+00:02:41.113 --> 00:02:43.823
+And we&#x27;re going to initialize that to null.
+
+00:02:43.823 --> 00:02:48.768
+And there&#x27;s another set called Q, which is initialized to the
+
+00:02:48.768 --> 00:02:50.633
+entire set of vertices.
+
+00:02:50.633 --> 00:02:54.653
+And all this means is that, initially, we haven&#x27;t done any processing.
+
+00:02:54.653 --> 00:03:01.152
+And we don&#x27;t know the shortest paths to any vertex because this set
+
+00:03:01.152 --> 00:03:03.093
+of vertices is null.
+
+00:03:03.093 --> 00:03:06.543
+And Q is the set of vertices that need to be processed.
+
+00:03:06.543 --> 00:03:12.434
+And, as we start processing vertices from Q, we&#x27;re going to move them to capital S.
+
+00:03:12.434 --> 00:03:17.047
+And they&#x27;re going to contain the set of vertices that we know the
+
+00:03:17.047 --> 00:03:18.893
+shortest paths to already.
+
+00:03:18.893 --> 00:03:22.832
+And that&#x27;s the invariant in this algorithm. s is going to contain the set of
+
+00:03:22.832 --> 00:03:25.113
+vertices that we know the shortest paths to.
+
+00:03:25.625 --> 00:03:31.350
+So, at this very first step, it makes sense that extract-min Q is going to pull the
+
+00:03:31.350 --> 00:03:33.466
+starting vertex, small s, out.
+
+00:03:33.466 --> 00:03:37.456
+And is going to assign it to this u value.
+
+00:03:37.456 --> 00:03:46.241
+And we&#x27;re going to set s to be-- capital S-- to be capital S union u.
+
+00:03:46.241 --> 00:03:47.889
+And then, all
+
+00:03:47.889 --> 00:03:56.436
+we have to do is relax the edges from the vertex that we just added.
+
+00:03:56.436 --> 00:04:09.874
+So, for each vertex, v belonging to adjacent s, so that you can reach from u.
+
+00:04:09.874 --> 00:04:10.714
+We
+
+00:04:10.714 --> 00:04:13.688
+relax u, v, w.
+
+00:04:13.688 --> 00:04:15.176
+All right?
+
+00:04:15.176 --> 00:04:15.856
+That&#x27;s it.
+
+00:04:15.856 --> 00:04:16.716
+That&#x27;s Dijkstra.
+
+00:04:20.686 --> 00:04:23.256
+It&#x27;s a greedy algorithm.
+
+00:04:23.256 --> 00:04:24.726
+It&#x27;s iterative.
+
+00:04:24.726 --> 00:04:27.486
+And the reason it&#x27;s greedy is because of this step here.
+
+00:04:27.486 --> 00:04:34.564
+It&#x27;s just picking the min priority from the un-processed vertices, Q.
+
+00:04:34.564 --> 00:04:35.208
+And,
+
+00:04:35.208 --> 00:04:43.973
+essentially, claiming that this min value is something that you already computed the
+
+00:04:43.973 --> 00:04:45.956
+shortest paths for.
+
+00:04:45.956 --> 00:04:50.906
+So, when you&#x27;re putting something into S, you&#x27;re saying, I&#x27;m done.
+
+00:04:50.906 --> 00:04:54.016
+I know the shortest path to this particular vertex.
+
+00:04:54.016 --> 00:04:59.353
+And I need to now process it, in the sense that I have to relax the edges that are
+
+00:04:59.353 --> 00:05:01.046
+coming out of this vertex.
+
+00:05:01.046 --> 00:05:07.702
+And update the priority values because relax is going to go change the d values, as
+
+00:05:07.702 --> 00:05:10.837
+we know, corresponding to the vertex, v.
+
+00:05:10.837 --> 00:05:13.076
+It might change the value.
+
+00:05:13.076 --> 00:05:14.106
+It might not.
+
+00:05:14.106 --> 00:05:16.746
+But there&#x27;s a possibility that it would.
+
+00:05:17.181 --> 00:05:21.321
+So, initially, d of s-- small s-- is 0.
+
+00:05:21.321 --> 00:05:23.741
+And all of the other ones are infinity.
+
+00:05:23.741 --> 00:05:27.979
+So it&#x27;s clear that, the very first time, you&#x27;re going to set u to be small s, which
+
+00:05:27.979 --> 00:05:29.051
+is a starting vertex.
+
+00:05:29.051 --> 00:05:33.709
+And then you relax the edges coming out of s, potentially change some of these other
+
+00:05:33.709 --> 00:05:38.311
+infinity values of the vertices that you can reach from s to be less than infinity.
+
+00:05:38.311 --> 00:05:45.041
+And you&#x27;re going to, essentially, change the values of the priority queue.
+
+00:05:45.041 --> 00:05:45.651
+And go around.
+
+00:05:45.651 --> 00:05:47.481
+And then select the min value the next time.
+
+00:05:47.481 --> 00:05:48.691
+And so on and so forth.

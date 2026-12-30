@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.083 --> 00:00:02.963
+So a vector is just a collection of numbers.
+
+00:00:02.963 --> 00:00:06.003
+The number of numbers is called the dimensionality of the vector.
+
+00:00:09.173 --> 00:00:16.473
+If a vector has only two numbers, then we can just plot that vector in a plane.
+
+00:00:19.043 --> 00:00:26.015
+So for a 2D vector, if that vector has two components, x1 and x2, then we can plot
+
+00:00:26.015 --> 00:00:31.373
+that vector in that space of x1 and x2, put the origin at zero.
+
+00:00:31.373 --> 00:00:36.863
+In this case, the vector has two vector components or elements, x1 and x2.
+
+00:00:36.863 --> 00:00:43.079
+And in two dimensions we describe that as spaces, as R2, the space
+
+00:00:43.079 --> 00:00:44.963
+of two real numbers.
+
+00:00:44.963 --> 00:00:50.663
+We can write down that vector as a row in row vector notation.
+
+00:00:50.663 --> 00:00:55.053
+So x is x1, x2.
+
+00:00:55.053 --> 00:01:00.248
+We can write it as a column vector, x1, x2, organized on top of
+
+00:01:00.248 --> 00:01:02.063
+each other, like this.
+
+00:01:02.063 --> 00:01:05.673
+Vector sums are very simple.
+
+00:01:05.673 --> 00:01:12.763
+So if you have two vectors, x and y, you can write down the sum of x and y
+
+00:01:12.763 --> 00:01:13.913
+is x plus y.
+
+00:01:13.913 --> 00:01:15.503
+That&#x27;s called the resultant.
+
+00:01:15.503 --> 00:01:20.353
+X plus y it can be written like this in column vector notation.
+
+00:01:20.353 --> 00:01:27.035
+You can see that the sum of x and y is just an element by element sum
+
+00:01:27.035 --> 00:01:29.263
+of the vector elements.
+
+00:01:29.263 --> 00:01:32.093
+It&#x27;s called element by element addition.
+
+00:01:32.311 --> 00:01:36.611
+All right, so we can think of vectors in abstract directions.
+
+00:01:36.611 --> 00:01:42.601
+So if I hold my arm out here and tell you this is a vector-- there&#x27;s the origin.
+
+00:01:42.601 --> 00:01:44.771
+The vectors pointing in that direction.
+
+00:01:44.771 --> 00:01:50.921
+You don&#x27;t need a coordinate system to know which way I&#x27;m pointing.
+
+00:01:50.921 --> 00:01:56.441
+I don&#x27;t need to tell you my arm is pointing 80 centimeters in that direction and 40
+
+00:01:56.441 --> 00:02:01.361
+centimeters in that direction and 10 centimeters in that direction, right?
+
+00:02:01.361 --> 00:02:08.311
+You don&#x27;t need a coordinate system to know which way I&#x27;m pointing, right?
+
+00:02:08.311 --> 00:02:15.212
+But if I want to quantify that vector so that-- if you want to quantify that vector
+
+00:02:15.212 --> 00:02:22.195
+so that you can maybe tell somebody else precisely which direction I&#x27;m pointing, you
+
+00:02:22.195 --> 00:02:25.271
+need to write down those numbers, OK?
+
+00:02:25.271 --> 00:02:31.421
+So you can think of vectors in abstract directions, but if you want to actually
+
+00:02:31.421 --> 00:02:36.791
+quantify it or write it down, you need to choose a coordinate system.
+
+00:02:36.791 --> 00:02:43.271
+And so to do this, you choose a set of vectors, special vectors, called a basis set.
+
+00:02:43.271 --> 00:02:45.971
+And now we just say, here&#x27;s a vector.
+
+00:02:45.971 --> 00:02:52.271
+How much is it pointing in that direction, that direction, and that direction?
+
+00:02:52.271 --> 00:02:54.251
+And that&#x27;s called a basis set.
+
+00:02:54.251 --> 00:03:01.630
+So we can write down our vector now as a set of three numbers that simply tell us
+
+00:03:01.630 --> 00:03:09.191
+how far that vector is overlapped with three other vectors that form the basis set.
+
+00:03:09.191 --> 00:03:15.306
+So the standard way of doing this is to describe a vector as a component in the x
+
+00:03:15.306 --> 00:03:21.571
+direction, which is a vector 1, 1, 0, sort of in the standard notation; a component
+
+00:03:21.571 --> 00:03:27.761
+in the y direction, which is 0, 1, 0; and a component in the z direction, 0, 0, 1.
+
+00:03:27.761 --> 00:03:34.301
+So we can write those vectors as standard basis vectors.
+
+00:03:36.715 --> 00:03:40.735
+Think about now the key idea of independent columns.
+
+00:03:40.735 --> 00:03:44.405
+How many independent columns have I got here?
+
+00:03:44.405 --> 00:03:44.985
+Two.
+
+00:03:44.985 --> 00:03:46.365
+Two, correct.
+
+00:03:46.365 --> 00:03:47.595
+Two.
+
+00:03:47.595 --> 00:03:52.339
+The third column, if I want to especially pick on that one-- I&#x27;ll often
+
+00:03:52.339 --> 00:03:53.475
+go left to right.
+
+00:03:53.475 --> 00:03:59.586
+So I&#x27;ll say the first guy is good, second guy is good, the third guy is not
+
+00:03:59.586 --> 00:04:01.705
+independent of the others.
+
+00:04:01.705 --> 00:04:04.915
+So I just have two independent columns.
+
+00:04:04.915 --> 00:04:11.705
+And those two columns would be a basis for the column space.
+
+00:04:11.705 --> 00:04:14.905
+So that&#x27;s the critical idea of linear algebra.
+
+00:04:14.905 --> 00:04:20.908
+That&#x27;s what you compute when you find a basis, and everything in the column space is
+
+00:04:20.908 --> 00:04:25.411
+a combination of these, including that is also-- that&#x27;s already
+
+00:04:25.411 --> 00:04:27.055
+a combination of those.
+
+00:04:27.055 --> 00:04:32.635
+But everything else in the column space is a combination of those two.
+
+00:04:32.635 --> 00:04:34.225
+So they&#x27;re a basis for it.
+
+00:04:34.792 --> 00:04:40.229
+The standard basis has the property that any one of those vectors
+
+00:04:40.229 --> 00:04:42.444
+dotted into itself is one.
+
+00:04:42.444 --> 00:04:44.034
+That&#x27;s because they&#x27;re unit vectors.
+
+00:04:44.034 --> 00:04:45.414
+They have length one.
+
+00:04:45.414 --> 00:04:50.934
+So i dot ei is the length squared of the i-th vector.
+
+00:04:50.934 --> 00:04:54.314
+And if the length is one, then the length squared is one.
+
+00:04:54.314 --> 00:04:58.184
+Each vector is orthogonal to all the other vectors.
+
+00:04:58.184 --> 00:05:04.394
+That means that each e1 dot e2 is zero, and e1 dot e3 is zero, and e2
+
+00:05:04.394 --> 00:05:05.744
+dot e3 is zero.
+
+00:05:05.744 --> 00:05:13.052
+You can write down as e sub i dot e sub j equals zero for i not equal to j.
+
+00:05:13.052 --> 00:05:13.783
+You can
+
+00:05:13.783 --> 00:05:21.434
+write all of those properties down in one equation-- e sub i dot e sub j equals
+
+00:05:21.434 --> 00:05:22.932
+delta i j.
+
+00:05:22.932 --> 00:05:27.924
+Delta i j is what&#x27;s called the Kronecker delta function.
+
+00:05:27.924 --> 00:05:33.807
+The Kronecker delta function is a one if i equals j and a zero if i is
+
+00:05:33.807 --> 00:05:34.772
+not equal to j, OK?

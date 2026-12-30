@@ -1,0 +1,238 @@
+WEBVTT
+
+00:00:00.082 --> 00:00:03.352
+So why is efficiency so important?
+
+00:00:03.352 --> 00:00:08.815
+Earlier in the term, I started to spend some time talking about how really fast
+
+00:00:08.815 --> 00:00:13.518
+computers are and showing you that we can use brute force algorithms
+
+00:00:13.518 --> 00:00:15.662
+to solve fairly large problems.
+
+00:00:18.582 --> 00:00:25.148
+The difficulty is that some of the computational problems we&#x27;re confronted with are
+
+00:00:25.148 --> 00:00:27.522
+not fairly large but enormous.
+
+00:00:27.522 --> 00:00:33.643
+So for example, in my research group where we work at the intersection of computer
+
+00:00:33.643 --> 00:00:38.494
+science and medicine, we have a big database of roughly a billion
+
+00:00:38.494 --> 00:00:40.062
+and half heart beats.
+
+00:00:40.062 --> 00:00:45.622
+And we routinely run computations that run for two weeks on that data.
+
+00:00:45.622 --> 00:00:51.160
+And the only reason they complete it in two weeks and not two years is we were
+
+00:00:51.160 --> 00:00:53.432
+really careful about efficiency.
+
+00:00:53.432 --> 00:00:55.642
+So it really can matter.
+
+00:00:55.642 --> 00:01:02.542
+And increasingly, it matters is we see the scale of problems growing.
+
+00:01:02.542 --> 00:01:08.990
+The thing I want you to take home to remember is that efficiency
+
+00:01:08.990 --> 00:01:12.012
+is rarely about clever coding.
+
+00:01:12.012 --> 00:01:16.783
+It&#x27;s not about some little trick that saves one instruction here
+
+00:01:16.783 --> 00:01:18.722
+or two instructions there.
+
+00:01:18.722 --> 00:01:22.032
+It&#x27;s really about choosing the right algorithm.
+
+00:01:27.182 --> 00:01:37.997
+So the take home message is that efficiency is about algorithms,
+
+00:01:37.997 --> 00:01:42.222
+not about coding details.
+
+00:01:44.006 --> 00:01:54.248
+This is typically done using a notation we call big O notation written
+
+00:01:54.248 --> 00:01:56.296
+as a single O.
+
+00:01:56.296 --> 00:02:06.369
+So if I write order n, O(n), what this says is this algorithm, the complexity, the
+
+00:02:06.369 --> 00:02:09.686
+time grows linearly with n.
+
+00:02:12.266 --> 00:02:14.916
+Doesn&#x27;t say whether it&#x27;s 3 times n or 2 times n.
+
+00:02:14.916 --> 00:02:18.296
+It&#x27;s linear in n is what this says.
+
+00:02:18.296 --> 00:02:20.646
+Well, why do we call it big O?
+
+00:02:20.646 --> 00:02:25.666
+Well, some people think it&#x27;s because, oh my God, this program will never end.
+
+00:02:25.666 --> 00:02:27.643
+But in fact, no.
+
+00:02:27.643 --> 00:02:32.586
+This notion was introduced to computer science by Donald Knuth.
+
+00:02:32.586 --> 00:02:37.536
+And he chose the Greek letter omicron because it was used in the 19th century by
+
+00:02:37.536 --> 00:02:39.206
+people developing calculus.
+
+00:02:42.286 --> 00:02:45.506
+We don&#x27;t typically write omicron because it&#x27;s harder to types.
+
+00:02:45.506 --> 00:02:52.346
+So we usually use the capital Latin letter O, hence, life gets simple.
+
+00:02:52.346 --> 00:03:02.492
+What this does is it gives us an upper bound for the asymptotic
+
+00:03:02.492 --> 00:03:06.196
+growth of the function.
+
+00:03:06.196 --> 00:03:18.632
+So formerly, we would write something like f of x, where f is some function of the
+
+00:03:18.632 --> 00:03:24.546
+input x, is order, let&#x27;s say x squared.
+
+00:03:24.546 --> 00:03:26.936
+That would say it&#x27;s quadratic in the size of x.
+
+00:03:27.750 --> 00:03:32.578
+So this capital O is generally called big O notation-- not particularly technical,
+
+00:03:32.578 --> 00:03:34.642
+but that&#x27;s indeed what it&#x27;s called.
+
+00:03:34.642 --> 00:03:38.122
+And here, for instance, is a little chart of very common runtimes.
+
+00:03:38.122 --> 00:03:42.708
+You can use any mathematical expression, but almost always, in the context of
+
+00:03:42.708 --> 00:03:47.710
+computing, at least introductory-type algorithms, this is the list of possibilities,
+
+00:03:47.710 --> 00:03:50.152
+even though there&#x27;s infinitely many more.
+
+00:03:50.152 --> 00:03:53.953
+So among the algorithms we&#x27;ve considered thus far, what is the
+
+00:03:53.953 --> 00:03:55.792
+running time of linear search?
+
+00:03:55.792 --> 00:04:00.274
+Well, it&#x27;s on the order of n because if there&#x27;s n doors, like those behind me, in
+
+00:04:00.274 --> 00:04:04.092
+the worst case, consider how many steps might it take me or take you?
+
+00:04:04.092 --> 00:04:08.692
+It will take n steps, specifically 7, but n in the general case.
+
+00:04:08.692 --> 00:04:12.701
+And so big O is very commonly used when you do want to think about the worst case
+
+00:04:12.701 --> 00:04:16.759
+because, honestly, who really cares if you got lucky and the first door you opened
+
+00:04:16.759 --> 00:04:18.442
+had the number you&#x27;re looking for?
+
+00:04:18.442 --> 00:04:19.832
+That doesn&#x27;t really generalize.
+
+00:04:19.832 --> 00:04:23.489
+And that&#x27;s not a good argument within Google-- well, hey, once in a while, someone
+
+00:04:23.489 --> 00:04:26.522
+will get lucky and we&#x27;ll really return them a search result quickly.
+
+00:04:26.522 --> 00:04:28.622
+You want the general case to be fast.
+
+00:04:28.622 --> 00:04:33.155
+And so linear search, really in the worst case-- like, which customer is going to be
+
+00:04:33.155 --> 00:04:35.152
+the least happy with our Google code?
+
+00:04:35.152 --> 00:04:39.177
+Linear search describes that-- an upper bound, so to speak, on how
+
+00:04:39.177 --> 00:04:40.660
+many steps it might take.
+
+00:04:40.667 --> 00:04:43.248
+The order n is linear time.
+
+00:04:43.248 --> 00:04:48.428
+Order n log n is the fastest time bound we have for sort.
+
+00:04:48.428 --> 00:04:51.678
+We&#x27;ll be talking about sort in a couple of weeks.
+
+00:04:51.678 --> 00:04:54.538
+And order n-squared is quadratic time.
+
+00:04:54.538 --> 00:05:03.223
+Anything that is order n to some variable, so order n-squared, order n-cubed, order
+
+00:05:03.223 --> 00:05:11.698
+n-fourth, all of that is going to be less than order something to the power of n.
+
+00:05:11.698 --> 00:05:17.918
+So if we have something that&#x27;s order 2 to the n, that&#x27;s ridiculous.
+
+00:05:17.918 --> 00:05:20.038
+That&#x27;s a computationally very intensive algorithm.
+
+00:05:20.946 --> 00:05:23.696
+Does order 100 n-squared equal order n-squared.
+
+00:05:26.576 --> 00:05:28.436
+Who says yes?
+
+00:05:28.436 --> 00:05:28.936
+All right.
+
+00:05:28.936 --> 00:05:29.396
+Very good.
+
+00:05:29.396 --> 00:05:33.056
+How about does order one quarter n-cubed equals order n-cubed?
+
+00:05:35.596 --> 00:05:40.806
+Does order n plus order n equals order n?
+
+00:05:40.806 --> 00:05:43.096
+The answer is yes to all of those.
+
+00:05:43.096 --> 00:05:48.107
+In the intuitive sense behind this is that big O notation deals with the limiting
+
+00:05:48.107 --> 00:05:48.955
+behavior of function.

@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.663
+So there are a couple of different types of database engines that we can
+
+00:00:03.663 --> 00:00:04.717
+use in our programs.
+
+00:00:04.717 --> 00:00:08.613
+We&#x27;re going to talk about SQL, S-Q-L, which stands for
+
+00:00:08.613 --> 00:00:10.777
+the Structured Query Language.
+
+00:00:10.777 --> 00:00:15.495
+The Structure Query Language is a programming language whose sole purpose in life is
+
+00:00:15.495 --> 00:00:18.977
+to query or ask questions of or retrieve data from a database.
+
+00:00:18.977 --> 00:00:22.217
+And there are many different implementations of SQL.
+
+00:00:22.217 --> 00:00:25.769
+Two of the most popular are as follows-- we have MySQL which
+
+00:00:25.769 --> 00:00:27.367
+is an open-source platform.
+
+00:00:27.367 --> 00:00:30.087
+It is very commonly used to establish relational databases.
+
+00:00:30.087 --> 00:00:32.974
+We&#x27;re not going to get into a lot of detail in this video about what a relational
+
+00:00:32.974 --> 00:00:34.507
+database is versus other types of database.
+
+00:00:34.507 --> 00:00:38.725
+But just know that there are more than one type, and we cover relational databases
+
+00:00:38.725 --> 00:00:39.497
+in this course.
+
+00:00:39.497 --> 00:00:45.327
+Another type, which we actually have used in CS50 since 2016, is SQLite, which has a
+
+00:00:45.327 --> 00:00:47.687
+very similar feature set to MySQL.
+
+00:00:47.687 --> 00:00:49.357
+But it&#x27;s just a little more lightweight.
+
+00:00:49.357 --> 00:00:51.877
+It&#x27;s a little easier to use on CS50 IDE.
+
+00:00:51.877 --> 00:00:54.997
+And so that&#x27;s why we&#x27;re actually going to be using that one in the class.
+
+00:00:55.125 --> 00:00:59.035
+OK, let me come back to my computer here and open up our very first
+
+00:00:59.035 --> 00:01:00.756
+instance of a MySQL server.
+
+00:01:00.756 --> 00:01:06.396
+So to connect to this server here, I can run some command that begins with mysql.
+
+00:01:06.396 --> 00:01:11.346
+This is a command line program I can run to connect to the server over the internet.
+
+00:01:11.346 --> 00:01:17.023
+Now, unlike SQLite, MySQL actually has individual user accounts to
+
+00:01:17.023 --> 00:01:18.916
+log into the database.
+
+00:01:18.916 --> 00:01:24.736
+And here, I want to log in as the root user or the admin for this database.
+
+00:01:24.736 --> 00:01:30.222
+Now, to say the user I want to log in as, I can type dash u, where u is in lowercase
+
+00:01:30.222 --> 00:01:35.316
+here, followed by the name of the user I&#x27;m logging in as-- in this case, root.
+
+00:01:35.316 --> 00:01:40.896
+And again, root to just some synonym for the admin of some database.
+
+00:01:40.896 --> 00:01:43.566
+Now, I connect to this database over the internet.
+
+00:01:43.566 --> 00:01:48.530
+And I might often include the IP address of the computer, the unique identifier of
+
+00:01:48.530 --> 00:01:50.346
+that computer on the internet.
+
+00:01:50.346 --> 00:01:54.466
+For my sake, though, this database is on my very own computer here.
+
+00:01:54.466 --> 00:02:01.443
+So for the host-- or I type dash h, where h is in lowercase-- I can say 127.0.0.1,
+
+00:02:01.443 --> 00:02:07.399
+which, if you&#x27;re familiar, is the IP address for my own home computer,
+
+00:02:07.399 --> 00:02:09.526
+also known as local host.
+
+00:02:09.526 --> 00:02:15.346
+Now, I can keep going, and I could tell MySQL what the port I&#x27;m connecting to is.
+
+00:02:15.346 --> 00:02:20.745
+In this case, I&#x27;ll type dash p, where p is an uppercase, and then the port number--
+
+00:02:20.745 --> 00:02:21.786
+3306 by default.
+
+00:02:21.786 --> 00:02:26.996
+And then I want to be prompted for the root password.
+
+00:02:26.996 --> 00:02:29.956
+So I&#x27;ll type dash p, where p is lowercase.
+
+00:02:29.956 --> 00:02:32.606
+And finally, I&#x27;ll hit Enter to connect.
+
+00:02:32.606 --> 00:02:39.485
+I&#x27;ll type in my password, and I should see that I&#x27;m connected to my MySQL server.
+
+00:02:39.500 --> 00:02:42.272
+Now, this is a full database server.
+
+00:02:42.272 --> 00:02:46.152
+And as such, it could have multiple databases inside of it.
+
+00:02:46.152 --> 00:02:48.902
+In fact, there are a few here already.
+
+00:02:48.902 --> 00:02:54.541
+If I type SHOW DATABASES, just like this, you should see, by default, on your own
+
+00:02:54.541 --> 00:03:00.111
+MySQL installation on your own server, a few default databases, like information
+
+00:03:00.111 --> 00:03:03.662
+schema, or MySQL, or performance schema, or system.
+
+00:03:03.662 --> 00:03:08.815
+And these are tables or databases that have some meta information on the server,
+
+00:03:08.815 --> 00:03:14.032
+like the user accounts, how performance is configured, and other details that you
+
+00:03:14.032 --> 00:03:16.458
+might care about if you&#x27;re a system administrator.
+
+00:03:16.788 --> 00:03:19.758
+So let me try creating some new database.
+
+00:03:19.758 --> 00:03:23.218
+I&#x27;ll say CREATE DATABASE, like this.
+
+00:03:23.218 --> 00:03:24.918
+And now I&#x27;ll give it some name.
+
+00:03:24.918 --> 00:03:28.128
+And in MySQL, I don&#x27;t use double quotes, like I did in SQLite.
+
+00:03:28.128 --> 00:03:31.158
+I use back ticks, like this.
+
+00:03:31.158 --> 00:03:36.888
+CREATE DATABASE, back tick, mbta for title, back tick again to close that all out.
+
+00:03:36.888 --> 00:03:39.198
+Now I&#x27;ll hit Enter.
+
+00:03:39.198 --> 00:03:42.378
+And I&#x27;ll see the query goes, OK, one row affected.
+
+00:03:42.378 --> 00:03:51.212
+If I now type SHOW DATABASES-- SHOW DATABASES-- I should see that MBTA is now part
+
+00:03:51.212 --> 00:03:52.828
+of this server.
+
+00:03:52.828 --> 00:03:57.805
+And if I want to run my future queries on this database, I could use another
+
+00:03:57.805 --> 00:04:00.228
+command, another statement here, USE.
+
+00:04:00.228 --> 00:04:03.858
+I&#x27;ll say USE mbta, semicolon, hit Enter.
+
+00:04:03.858 --> 00:04:05.938
+And I see Database changed.
+
+00:04:05.938 --> 00:04:13.148
+So now all my future queries will be run on this MBTA database that I just made.

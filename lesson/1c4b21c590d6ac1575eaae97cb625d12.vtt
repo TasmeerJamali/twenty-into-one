@@ -1,0 +1,322 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.727
+So here, too, in the spirit of programming a little more defensively, allow me to
+
+00:00:05.727 --> 00:00:10.327
+introduce another feature of Python as well-- namely properties.
+
+00:00:10.327 --> 00:00:15.764
+So a property is really just an attribute that has even more defense mechanisms put
+
+00:00:15.764 --> 00:00:21.135
+into place, a little more functionality implemented by you to prevent programmers,
+
+00:00:21.135 --> 00:00:25.197
+like me and you, from messing things up like these attributes.
+
+00:00:25.197 --> 00:00:28.658
+So again, a property is going to be an attribute that you and I
+
+00:00:28.658 --> 00:00:30.197
+just have more control over.
+
+00:00:30.197 --> 00:00:30.867
+How?
+
+00:00:30.867 --> 00:00:33.907
+We just write a little more code, using some Python conventions.
+
+00:00:33.907 --> 00:00:38.618
+And how we&#x27;re going to do that is going to use, in just a moment, a feature-- a
+
+00:00:38.618 --> 00:00:42.197
+keyword known as @property, which is technically a function.
+
+00:00:42.197 --> 00:00:44.037
+Property is a function in Python.
+
+00:00:44.037 --> 00:00:48.907
+But we&#x27;re about to see some new @ syntax that allows you to decorate functions.
+
+00:00:48.907 --> 00:00:50.237
+And this, too, is a term of art.
+
+00:00:50.237 --> 00:00:54.919
+In the world of Python, you can have decorators, which are functions that modify the
+
+00:00:54.919 --> 00:00:59.489
+behavior of other functions, if you will, and we&#x27;ll leave it at that without going
+
+00:00:59.489 --> 00:01:00.827
+too much into the weeds.
+
+00:01:00.827 --> 00:01:03.910
+And we&#x27;ll see, by, example how you can use these decorators,
+
+00:01:03.910 --> 00:01:05.615
+specifically to define properties.
+
+00:01:05.625 --> 00:01:10.028
+The reason that I&#x27;m going through the trouble of defining this getter or setter is
+
+00:01:10.028 --> 00:01:14.451
+because I want to make sure that programmers cannot do things like this.
+
+00:01:14.451 --> 00:01:18.791
+If I&#x27;m going through the trouble of validating the attributes for these student
+
+00:01:18.791 --> 00:01:23.241
+objects, I don&#x27;t want you to be able to go in there and just change them at will.
+
+00:01:23.241 --> 00:01:27.306
+I want to have some control over that object so that you can just trust that it&#x27;s
+
+00:01:27.306 --> 00:01:28.911
+going to be correct as designed.
+
+00:01:28.911 --> 00:01:34.220
+So using a getter and setter really just enables Python to automatically detect when
+
+00:01:34.220 --> 00:01:36.621
+you&#x27;re trying to manually set a value.
+
+00:01:36.621 --> 00:01:40.503
+The equal sign and the dot, as I&#x27;ve highlighted here, is enough of a clue to Python
+
+00:01:40.503 --> 00:01:43.121
+to realize, wait a minute, you&#x27;re trying to set a value.
+
+00:01:43.121 --> 00:01:45.951
+Let me see if this class has a setter defined.
+
+00:01:45.951 --> 00:01:50.030
+And if so, I&#x27;m going to call that, and I&#x27;m not just going to blindly assign the
+
+00:01:50.030 --> 00:01:51.321
+value from right to left.
+
+00:01:51.321 --> 00:01:53.741
+So it&#x27;s just giving me more control.
+
+00:01:53.741 --> 00:01:56.241
+Other questions on properties.
+
+00:01:56.241 --> 00:02:00.661
+When we use getters, we just have just one argument.
+
+00:02:00.661 --> 00:02:04.491
+And if we use setters, it&#x27;s always going to be two arguments?
+
+00:02:04.491 --> 00:02:05.491
+Is that normal?
+
+00:02:05.491 --> 00:02:06.491
+Correct.
+
+00:02:06.491 --> 00:02:11.699
+It&#x27;s always going to be one argument-- self for the getter, two arguments for the
+
+00:02:11.699 --> 00:02:13.821
+setter-- self and something else.
+
+00:02:13.821 --> 00:02:17.587
+And the intuition for that is, if you&#x27;re getting a value, you don&#x27;t need to pass
+
+00:02:17.587 --> 00:02:20.081
+anything else in because you already know the object.
+
+00:02:20.081 --> 00:02:21.491
+It&#x27;s called student in this case.
+
+00:02:21.491 --> 00:02:23.991
+So you&#x27;re just going to get the value of that property.
+
+00:02:23.991 --> 00:02:27.263
+But if you want to set the property to something else, you&#x27;ve got to
+
+00:02:27.263 --> 00:02:28.321
+pass in that argument.
+
+00:02:28.321 --> 00:02:30.821
+You&#x27;ve got to pass in the value to which you want to set it.
+
+00:02:30.821 --> 00:02:32.491
+So it&#x27;s always 0 or 1.
+
+00:02:32.491 --> 00:02:38.613
+However, you see it as 1 or 2 because, again, any function inside of a class, a.k.a.
+
+00:02:38.613 --> 00:02:44.589
+a method, is going to be automatically passed self so that you have access to that
+
+00:02:44.589 --> 00:02:46.083
+current object in memory.
+
+00:02:46.520 --> 00:02:49.020
+How about one other question on properties?
+
+00:02:49.020 --> 00:02:53.100
+Why didn&#x27;t we use the same underscore house init method?
+
+00:02:53.100 --> 00:02:54.430
+A good question.
+
+00:02:54.430 --> 00:02:59.448
+So even though I&#x27;m using the underscore house here, in my setter, and the underscore
+
+00:02:59.448 --> 00:03:03.270
+house here, in my getter, I deliberately did not use it up here.
+
+00:03:03.270 --> 00:03:08.659
+The reason for that is that, by using self.house and this equal sign, that&#x27;s the
+
+00:03:08.659 --> 00:03:11.690
+same pattern that I want Python to recognize.
+
+00:03:11.690 --> 00:03:16.843
+I want Python to automatically call the setter, even when I&#x27;m passing in the house
+
+00:03:16.843 --> 00:03:18.100
+via the init method.
+
+00:03:18.100 --> 00:03:23.332
+If I were to change this to do this, that would circumvent the setter, and now
+
+00:03:23.332 --> 00:03:26.350
+there&#x27;s no error checking in init whatsoever.
+
+00:03:26.350 --> 00:03:27.640
+So it&#x27;s such a fine line.
+
+00:03:27.640 --> 00:03:31.974
+The only thing standing between us and error checking or no error checking is the
+
+00:03:31.974 --> 00:03:34.060
+presence or absence of this underscore.
+
+00:03:34.060 --> 00:03:35.930
+But that&#x27;s typically the convention.
+
+00:03:35.930 --> 00:03:40.108
+By not using the underscore there, make sure that even that assignment goes through
+
+00:03:40.108 --> 00:03:43.431
+the setter so that, honestly, I, don&#x27;t have to copy paste the same
+
+00:03:43.431 --> 00:03:44.890
+error checking in two places.
+
+00:03:44.890 --> 00:03:46.690
+I can put it just in the setter.
+
+00:03:46.690 --> 00:03:51.300
+So it&#x27;s a better design, and that&#x27;s why I manually retyped it at first, but then I
+
+00:03:51.300 --> 00:03:52.375
+deleted it from init.
+
+00:03:52.510 --> 00:03:55.960
+Well, allow me to propose that we make one other change to this file.
+
+00:03:55.960 --> 00:04:00.050
+Might as well go ahead and define a property for name as well.
+
+00:04:00.050 --> 00:04:04.204
+And let me go ahead and do this-- maybe above the house property just to keep things
+
+00:04:04.204 --> 00:04:06.380
+in the same order as I defined them earlier.
+
+00:04:06.380 --> 00:04:08.720
+Let me give myself another property.
+
+00:04:08.720 --> 00:04:10.460
+This one is going to be called name.
+
+00:04:10.460 --> 00:04:12.920
+It&#x27;s going to take one argument called self, as always.
+
+00:04:12.920 --> 00:04:16.960
+And this one, very similarly, is just going to return self._name.
+
+00:04:16.960 --> 00:04:21.081
+So I&#x27;m going to anticipate that I&#x27;m going to have to rename name also so that I
+
+00:04:21.081 --> 00:04:23.220
+don&#x27;t have that same collision as before.
+
+00:04:23.220 --> 00:04:28.090
+But now let me go ahead and define another setter-- this one for name.
+
+00:04:28.090 --> 00:04:30.760
+So the convention is @name.setter.
+
+00:04:30.760 --> 00:04:31.720
+Why name?
+
+00:04:31.720 --> 00:04:35.260
+Because the property I just created is called name.
+
+00:04:35.260 --> 00:04:40.170
+So the getter and setter work in conjunction in this way, if you will.
+
+00:04:40.170 --> 00:04:44.720
+Let me go down under that name setter and define another function, also called name.
+
+00:04:44.720 --> 00:04:47.130
+But the key thing here is that it&#x27;s not identical.
+
+00:04:47.130 --> 00:04:51.340
+It&#x27;s not the exact same function name and the exact same number of arguments.
+
+00:04:51.340 --> 00:04:53.840
+The setter, again, takes a second argument.
+
+00:04:53.840 --> 00:04:57.132
+And I can call it anything I want, but I&#x27;m going to call it name because that&#x27;s
+
+00:04:57.132 --> 00:04:58.090
+what&#x27;s being passed in.
+
+00:04:58.090 --> 00:05:00.380
+And I&#x27;m going to put my error checking here.
+
+00:05:00.380 --> 00:05:05.623
+If not name, just like we used to do, let&#x27;s go ahead and raise a value error, and
+
+00:05:05.623 --> 00:05:10.090
+let&#x27;s put an explanatory message like &quot;Missing name,&quot; quote, unquote.
+
+00:05:10.090 --> 00:05:16.590
+Otherwise, let&#x27;s go ahead and update self._name to equal name.
+
+00:05:16.590 --> 00:05:22.397
+And I don&#x27;t have to change init except to get rid of this duplicate error checking
+
+00:05:22.397 --> 00:05:28.205
+now because, again, if I use self.name equals here and self.house equals here with
+
+00:05:28.205 --> 00:05:32.737
+no underscore, both of those assignments are going to go through
+
+00:05:32.737 --> 00:05:34.720
+my two setter functions now.
+
+00:05:34.720 --> 00:05:38.462
+Before we run this, let me go ahead and remove this adversarial code, which we know
+
+00:05:38.462 --> 00:05:40.130
+won&#x27;t work because we&#x27;re catching it.
+
+00:05:40.130 --> 00:05:44.260
+Let me go back down to my terminal window and run Python of student.py, Enter.
+
+00:05:44.260 --> 00:05:45.300
+Let&#x27;s type in Harry.
+
+00:05:45.300 --> 00:05:46.460
+Let&#x27;s type in Gryffindor.
+
+00:05:46.460 --> 00:05:48.000
+And that seems to work.

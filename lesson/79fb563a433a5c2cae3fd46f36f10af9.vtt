@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.849
+Well, in Scratch we might have had something like this to repeat three times.
+
+00:00:02.849 --> 00:00:05.969
+In JavaScript, it similarly is going to be very similar to C.
+
+00:00:05.969 --> 00:00:10.887
+But instead of saying something like int for integer in C, we indeed say let in
+
+00:00:10.887 --> 00:00:15.929
+JavaScript to create a variable like i do this say three times while incrementing
+
+00:00:15.929 --> 00:00:17.859
+with plus plus i along the way.
+
+00:00:17.859 --> 00:00:19.419
+What else might we now do?
+
+00:00:19.419 --> 00:00:22.006
+Well, we might have a forever block here in Scratch that does
+
+00:00:22.006 --> 00:00:23.279
+something, of course, forever.
+
+00:00:23.279 --> 00:00:28.014
+In JavaScript, you can also say &quot;while true,&quot; where true is back
+
+00:00:28.014 --> 00:00:29.789
+to being lowercase here.
+
+00:00:29.789 --> 00:00:33.010
+And that will ensure that whatever is between those curly braces
+
+00:00:33.010 --> 00:00:34.419
+will happen again and again.
+
+00:00:34.500 --> 00:00:37.624
+Here&#x27;s an example of an array where we&#x27;re going to use these two
+
+00:00:37.624 --> 00:00:38.835
+different types of loop.
+
+00:00:38.835 --> 00:00:42.428
+So we have here a week array that has 7 elements in it-- Monday, Tuesday, Wednesday,
+
+00:00:42.428 --> 00:00:43.925
+Thursday, Friday, Saturday, Sunday.
+
+00:00:43.925 --> 00:00:48.145
+And I want to use a four var day in week array.
+
+00:00:48.145 --> 00:00:51.895
+So I want to use a for in loop, and I want to console dog log.
+
+00:00:51.895 --> 00:00:54.833
+Console dot log is the JavaScript equivalent of print f.
+
+00:00:54.833 --> 00:00:56.302
+You can access it using
+
+00:00:56.302 --> 00:00:58.505
+developer tools in most modern browsers.
+
+00:00:58.505 --> 00:01:00.505
+What&#x27;s going to happen when they print this out?
+
+00:01:00.505 --> 00:01:02.675
+It&#x27;s going to print out a list of all of the keys.
+
+00:01:02.675 --> 00:01:05.715
+Well, in this array, there&#x27;s really no keys-- there&#x27;s a bunch of indices.
+
+00:01:05.715 --> 00:01:10.308
+So this will print out 0, 1, 2, 3, 4, 5, 6, because there are seven elements of my
+
+00:01:10.308 --> 00:01:13.445
+array, and I am logging which element I&#x27;m talking about.
+
+00:01:13.445 --> 00:01:17.917
+If I wanted to print out the days instead, I would use a for of loop, and I would
+
+00:01:17.917 --> 00:01:22.555
+get the following printed out to the console-- Monday, Tuesday, Wednesday, Thursday,
+
+00:01:22.555 --> 00:01:23.540
+Friday, Saturday, Sunday.

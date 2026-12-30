@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.355
+So if you&#x27;ll agree that there&#x27;s a way now to implement motion up, down, left, right,
+
+00:00:04.355 --> 00:00:08.069
+let&#x27;s go ahead and implement this idea by adding a rival into the mix,
+
+00:00:08.069 --> 00:00:09.077
+like a Yale sprite.
+
+00:00:09.077 --> 00:00:12.797
+And what the Yale sprite is going to do, if I click the green flag, is this.
+
+00:00:12.797 --> 00:00:15.949
+So Harvard at the moment is still going to be movable with the arrow
+
+00:00:15.949 --> 00:00:17.247
+keys, up, down, left, right.
+
+00:00:17.247 --> 00:00:21.001
+But Yale, for better or for worse, is just going to mindlessly bounce back and forth
+
+00:00:21.001 --> 00:00:22.877
+from left to right forever, it would seem.
+
+00:00:22.877 --> 00:00:24.247
+The operative word being forever.
+
+00:00:24.247 --> 00:00:25.247
+So how is that working?
+
+00:00:25.247 --> 00:00:25.997
+Well, let&#x27;s look.
+
+00:00:25.997 --> 00:00:27.997
+Here&#x27;s the Yale sprite at the bottom.
+
+00:00:27.997 --> 00:00:30.827
+Let&#x27;s zoom in on its actual code here.
+
+00:00:30.827 --> 00:00:33.137
+The Yale sprite starts at 0, 0.
+
+00:00:33.137 --> 00:00:36.857
+It points in direction 90 degrees, which means left, right, essentially.
+
+00:00:36.857 --> 00:00:38.467
+And then it forever does this.
+
+00:00:38.467 --> 00:00:43.847
+If touching the left wall or touching the right wall, turn around 180 degrees.
+
+00:00:43.847 --> 00:00:47.555
+So I don&#x27;t want the Yale sprite to just stop by moving it one pixel
+
+00:00:47.555 --> 00:00:48.827
+to bounce off slightly.
+
+00:00:48.827 --> 00:00:52.967
+I want it to wrap around and just keep going and going and going forever.
+
+00:00:52.967 --> 00:00:53.807
+And that&#x27;s it.
+
+00:00:54.072 --> 00:00:59.764
+Let&#x27;s add a more formidable adversary, like MIT here, whereby if I zoom in and hit
+
+00:00:59.764 --> 00:01:04.832
+play, notice that if I move the Harvard sprite, MIT comes chasing me now.
+
+00:01:04.832 --> 00:01:06.522
+Now, how is this actually working?
+
+00:01:06.522 --> 00:01:09.102
+Yale is just kind of doing its thing, bouncing back and forth.
+
+00:01:09.102 --> 00:01:13.932
+Now MIT has really latched on to me and it&#x27;s following me up, down, left, right.
+
+00:01:13.932 --> 00:01:15.522
+So how is that logic now working?
+
+00:01:15.522 --> 00:01:18.686
+Well, again, it&#x27;s probably doing something forever, because that&#x27;s why it&#x27;s
+
+00:01:18.686 --> 00:01:19.572
+continually doing it.
+
+00:01:19.572 --> 00:01:20.882
+Let&#x27;s click on MIT.
+
+00:01:20.882 --> 00:01:24.312
+This too is pretty simple, even though it&#x27;s a pretty fancy idea.
+
+00:01:24.312 --> 00:01:28.622
+Initially the MIT sprite goes to a random position, but thereafter, it forever
+
+00:01:28.622 --> 00:01:32.877
+points toward the Harvard logo outline, which is just the long name that your
+
+00:01:32.877 --> 00:01:36.192
+predecessor or former student gave the name for that sprite.
+
+00:01:36.192 --> 00:01:39.282
+And then it moves one step, one step, one step.
+
+00:01:39.282 --> 00:01:43.134
+So suppose this were an actual game, and in games things get harder and harder, the
+
+00:01:43.134 --> 00:01:44.712
+adversary moves faster and faster.
+
+00:01:44.712 --> 00:01:49.342
+How could we make MIT even faster by changing just one thing here?
+
+00:01:51.912 --> 00:01:54.372
+Like, how do we level up?
+
+00:01:54.372 --> 00:01:58.042
+Change the one to two pixels at a time, two steps at a time.
+
+00:01:58.042 --> 00:01:58.792
+So let&#x27;s see that.
+
+00:01:58.792 --> 00:01:59.962
+Let&#x27;s go ahead and zoom out.
+
+00:01:59.962 --> 00:02:00.742
+Let&#x27;s hit play.
+
+00:02:00.742 --> 00:02:04.682
+And now notice that MIT is coming in much faster this time.
+
+00:02:04.682 --> 00:02:05.182
+All right.
+
+00:02:05.182 --> 00:02:07.362
+So it wasn&#x27;t noticeably faster.
+
+00:02:07.362 --> 00:02:07.942
+Let&#x27;s do this.
+
+00:02:07.942 --> 00:02:09.472
+Let&#x27;s move 10 steps at a time.
+
+00:02:09.472 --> 00:02:11.502
+So 10 steps faster than originally.
+
+00:02:11.502 --> 00:02:15.832
+I mean, now-- and now notice it&#x27;s kind of twitching back and forth in this way.
+
+00:02:15.832 --> 00:02:16.332
+Why?
+
+00:02:16.332 --> 00:02:19.997
+Well, probably, if we worked out the math, probably the MIT sprite is touching the
+
+00:02:19.997 --> 00:02:23.572
+sprite and it&#x27;s bouncing off of it, but then it&#x27;s realizing, oh, I went too far.
+
+00:02:23.572 --> 00:02:24.292
+Let me move back.
+
+00:02:24.292 --> 00:02:24.712
+Wait a minute.
+
+00:02:24.712 --> 00:02:25.432
+I&#x27;m still touching it.
+
+00:02:25.432 --> 00:02:26.242
+Let me move down.
+
+00:02:26.242 --> 00:02:29.866
+So you can get into these perverse situations where there is actually a bug, be it
+
+00:02:29.866 --> 00:02:30.882
+logical or aesthetical.
+
+00:02:30.882 --> 00:02:32.842
+But in this case, we probably want to fix that.
+
+00:02:32.842 --> 00:02:36.072
+So 10 is probably too fast for this to work particularly well.

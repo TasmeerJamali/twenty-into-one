@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.235 --> 00:00:05.188
+It turns out that, when you double-click a program on your Mac or PC or tap an icon
+
+00:00:05.188 --> 00:00:09.903
+on your phone or run ./something on your code space, the computer automatically
+
+00:00:09.903 --> 00:00:14.617
+loads the program&#x27;s machine code, the 0&#x27;s and 1&#x27;s that someone else compiled or
+
+00:00:14.617 --> 00:00:18.855
+maybe you compiled into the top of your computer&#x27;s memory, so to speak.
+
+00:00:18.855 --> 00:00:22.577
+It&#x27;s not literally the top because who knows how the thing is oriented but, just for
+
+00:00:22.577 --> 00:00:23.995
+the sake of discussion, up here.
+
+00:00:23.995 --> 00:00:26.605
+What else gets loaded into the computer&#x27;s memory?
+
+00:00:26.605 --> 00:00:31.284
+If your program has any global variables defined outside of main, by convention,
+
+00:00:31.284 --> 00:00:34.735
+they go below the machine code that was loaded into memory.
+
+00:00:34.735 --> 00:00:35.825
+What else?
+
+00:00:35.825 --> 00:00:41.307
+If you end up using malloc in your code, that memory comes from this location here,
+
+00:00:41.307 --> 00:00:43.355
+which we didn&#x27;t do until today.
+
+00:00:43.355 --> 00:00:47.600
+But, actually, it turns out that get_string has been using malloc all this time
+
+00:00:47.600 --> 00:00:51.846
+since week 1 because that&#x27;s how we&#x27;re getting an arbitrary amount of memory for
+
+00:00:51.846 --> 00:00:54.265
+everything you might type in at the keyboard.
+
+00:00:54.265 --> 00:00:56.225
+The heap, though, so to speak, grows downwards.
+
+00:00:56.225 --> 00:00:59.932
+So the more and the more and the more and the more you call malloc, the more stuff
+
+00:00:59.932 --> 00:01:02.465
+that gets filled up top to bottom in the so-called heap.
+
+00:01:02.465 --> 00:01:06.698
+But there&#x27;s one last region of memory, generally, called the stack, much like a
+
+00:01:06.698 --> 00:01:11.200
+stack of trays in the cafeteria or dining hall, that sort of works its way up as you
+
+00:01:11.200 --> 00:01:15.005
+continue putting stacks of tray and tray and tray on top of each other.
+
+00:01:15.005 --> 00:01:17.333
+The stack, so to speak, grows upward.
+
+00:01:17.333 --> 00:01:21.649
+Well, here&#x27;s a picture of a stick of memory, a dim, so to speak, whereby on this
+
+00:01:21.649 --> 00:01:26.025
+stick of memory, which is slid into your computer, your laptop, your desktop, or
+
+00:01:26.025 --> 00:01:30.402
+some other device, there&#x27;s all these little black chips that essentially contain
+
+00:01:30.402 --> 00:01:32.152
+lots of room for zeros and ones.
+
+00:01:32.182 --> 00:01:36.807
+It&#x27;s somehow electronic, but inside of there are all of the zeros and ones that we
+
+00:01:36.807 --> 00:01:37.822
+can store data in.
+
+00:01:37.992 --> 00:01:40.272
+So if we kind of zoom in on this, it stands to reason.
+
+00:01:40.792 --> 00:01:45.495
+That for the sake of discussion, if this one chip represents like 1 gigabyte, 1
+
+00:01:45.495 --> 00:01:50.437
+billion bytes, it stands to reason that we could slap some addresses on these bytes
+
+00:01:50.437 --> 00:01:55.080
+whereby we could say this is the first byte and this is the last bite, or more
+
+00:01:55.080 --> 00:01:59.783
+precisely this is by 0123 by 1 billion, and it doesn&#x27;t matter if it&#x27;s top down,
+
+00:01:59.783 --> 00:02:03.415
+left, right, or any other order we&#x27;re just talking about this
+
+00:02:03.415 --> 00:02:05.022
+conceptually at the moment.
+
+00:02:05.152 --> 00:02:08.306
+So in fact, let&#x27;s go ahead and draw this really as a grid of memory, a sort of
+
+00:02:08.306 --> 00:02:08.912
+canvas that we.
+
+00:02:09.032 --> 00:02:12.920
+Just use to store types of data like bows and ins and jars and
+
+00:02:12.920 --> 00:02:14.612
+floats and everything else.
+
+00:02:14.822 --> 00:02:19.937
+If we are going to use 1 bye to store like a char, well, you might use just these 8
+
+00:02:19.937 --> 00:02:21.662
+bits up here, 1 bye up here.
+
+00:02:21.742 --> 00:02:25.136
+If you want to store an in, well, that&#x27;s 4, you might use all 4
+
+00:02:25.136 --> 00:02:27.182
+of these bytes necessarily contiguous.
+
+00:02:27.262 --> 00:02:31.115
+You can&#x27;t just choose random bits all over the place when you have a 4 byte value
+
+00:02:31.115 --> 00:02:34.301
+like an in, they&#x27;re all going to be contiguous back to back to back
+
+00:02:34.301 --> 00:02:35.252
+in memory like this.
+
+00:02:35.342 --> 00:02:37.302
+But if you&#x27;ve got a long or a double, you might.
+
+00:02:37.422 --> 00:02:39.012
+Use 8 bytes instead.
+
+00:02:39.252 --> 00:02:43.627
+So truly when you store a value in memory, whether it&#x27;s a little number or a big
+
+00:02:43.627 --> 00:02:47.892
+number, all you&#x27;re doing is using some of the zeros and ones physically in the
+
+00:02:47.892 --> 00:02:52.376
+computer&#x27;s hardware somewhere and letting it permute them, turn them on and off to
+
+00:02:52.376 --> 00:02:54.782
+represent that value you&#x27;re trying to store.

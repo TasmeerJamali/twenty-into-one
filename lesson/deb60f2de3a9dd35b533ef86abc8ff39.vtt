@@ -1,0 +1,286 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.725
+The idea that a lot of intelligence is based on knowledge, especially if we think
+
+00:00:03.725 --> 00:00:04.914
+about human intelligence.
+
+00:00:04.914 --> 00:00:06.534
+People know information.
+
+00:00:06.534 --> 00:00:08.304
+We know facts about the world.
+
+00:00:08.304 --> 00:00:12.495
+And using that information that we know, we&#x27;re able to draw conclusions-- reason
+
+00:00:12.495 --> 00:00:16.687
+about the information that we know in order to figure out how to do something or
+
+00:00:16.687 --> 00:00:21.087
+figure out some other piece of information that we conclude based on the information
+
+00:00:21.087 --> 00:00:22.764
+we already have available to us.
+
+00:00:22.764 --> 00:00:27.124
+What we&#x27;d like to focus on now is the ability to take this idea of knowledge and
+
+00:00:27.124 --> 00:00:30.176
+being able to reason based on knowledge, and apply those
+
+00:00:30.176 --> 00:00:31.974
+ideas to artificial intelligence.
+
+00:00:31.974 --> 00:00:36.384
+In particular, we&#x27;re going to be building what are known as knowledge-based agents.
+
+00:00:36.384 --> 00:00:40.744
+Agents that are able to reason and act by representing knowledge internally.
+
+00:00:40.744 --> 00:00:44.330
+Somehow inside of our AI, they have some understanding of what it
+
+00:00:44.330 --> 00:00:45.654
+means to know something.
+
+00:00:45.654 --> 00:00:49.834
+And ideally, they have some algorithms, or some techniques they can use based on
+
+00:00:49.834 --> 00:00:54.119
+that knowledge that they know in order to figure out the solution to a problem, or
+
+00:00:54.119 --> 00:00:58.404
+figure out some additional piece of information that can be helpful in some sense.
+
+00:00:58.842 --> 00:01:02.291
+And ultimately, it&#x27;s this idea of entailment that we&#x27;re going to try
+
+00:01:02.291 --> 00:01:03.762
+and encode into our computer.
+
+00:01:03.762 --> 00:01:08.562
+We want our AI agent to be able to figure out what the possible entailments are.
+
+00:01:08.562 --> 00:01:13.012
+We want our AI to be able to take these three sentences, sentences like, if it
+
+00:01:13.012 --> 00:01:14.952
+didn&#x27;t rain, Harry visited Hagrid.
+
+00:01:14.952 --> 00:01:17.952
+That Harry visited Hagrid or Dumbledore but not both.
+
+00:01:17.952 --> 00:01:19.662
+And that Harry visited Dumbledore.
+
+00:01:19.662 --> 00:01:24.683
+And just using that information, we&#x27;d like our AI to be able to infer, or figure
+
+00:01:24.683 --> 00:01:28.950
+out, that using these three sentences inside of a knowledge base, we
+
+00:01:28.950 --> 00:01:30.582
+can draw some conclusions.
+
+00:01:30.582 --> 00:01:34.624
+In particular, we can draw the conclusions here that one, Harry did
+
+00:01:34.624 --> 00:01:36.012
+not visit Hagrid today.
+
+00:01:36.012 --> 00:01:40.342
+And we can draw the entailment two, that it did, in fact, rain today.
+
+00:01:40.342 --> 00:01:42.332
+And this process is known as inference.
+
+00:01:42.332 --> 00:01:47.038
+And that&#x27;s what we&#x27;re going to be focusing on today, this process of deriving new
+
+00:01:47.038 --> 00:01:48.432
+sentences from old ones.
+
+00:01:48.432 --> 00:01:53.308
+That I give you these three sentences, you put them in the knowledge base in, say,
+
+00:01:53.308 --> 00:01:58.065
+the AI, and the AI is able to use some sort of inference algorithm to figure out
+
+00:01:58.065 --> 00:02:00.622
+that these two sentences must also be true.
+
+00:02:00.622 --> 00:02:02.910
+And that is how we define inference.
+
+00:02:03.114 --> 00:02:07.034
+So for example, let&#x27;s imagine that I have access to two pieces of information.
+
+00:02:07.034 --> 00:02:12.334
+I know, for example, that if it is raining, then Harry is inside, for example.
+
+00:02:12.334 --> 00:02:15.164
+And let&#x27;s say I also know it is raining.
+
+00:02:15.164 --> 00:02:20.189
+Then most of us could reasonably then look at this information and conclude that,
+
+00:02:20.189 --> 00:02:22.174
+all right, Harry must be inside.
+
+00:02:22.174 --> 00:02:27.296
+This inference rule is known as modus ponens, and it&#x27;s phrased more formally in
+
+00:02:27.296 --> 00:02:28.204
+logic as this.
+
+00:02:28.204 --> 00:02:34.109
+If we know that alpha implies beta, in other words, if alpha, then beta, and we also
+
+00:02:34.109 --> 00:02:39.944
+know that alpha is true, then we should be able to conclude that beta is also true.
+
+00:02:39.944 --> 00:02:44.107
+We can apply this inference rule to take these two pieces of information and
+
+00:02:44.107 --> 00:02:46.244
+generate this new piece of information.
+
+00:02:46.244 --> 00:02:50.164
+Notice that this is a totally different approach from the model checking approach,
+
+00:02:50.164 --> 00:02:53.990
+where the approach was look at all of the possible worlds and see what&#x27;s true in
+
+00:02:53.990 --> 00:02:54.994
+each of these worlds.
+
+00:02:54.994 --> 00:02:57.514
+Here, we&#x27;re not dealing with any specific world.
+
+00:02:57.514 --> 00:03:01.170
+We&#x27;re just dealing with the knowledge that we know and what conclusions we can
+
+00:03:01.170 --> 00:03:02.764
+arrive at based on that knowledge.
+
+00:03:02.764 --> 00:03:07.586
+That I know that A implies B, and I know A, and the conclusion is B.
+
+00:03:07.586 --> 00:03:08.490
+And this should
+
+00:03:08.490 --> 00:03:10.944
+seem like a relatively obvious rule.
+
+00:03:10.944 --> 00:03:15.655
+But of course, if alpha than beta, and we know alpha, then we should be able to
+
+00:03:15.655 --> 00:03:17.564
+conclude that beta is also true.
+
+00:03:17.585 --> 00:03:20.885
+Well, let&#x27;s look at a simple example drawn from the world of Harry Potter.
+
+00:03:20.885 --> 00:03:24.515
+We take one sentence that we know to be true.
+
+00:03:24.515 --> 00:03:27.995
+If it didn&#x27;t rain, then Harry visited Hagrid today.
+
+00:03:27.995 --> 00:03:30.775
+So one fact that we might know about the world.
+
+00:03:30.775 --> 00:03:32.105
+And then we take another fact.
+
+00:03:32.105 --> 00:03:35.705
+Harry visited Hagrid or Dumbledore today, but not both.
+
+00:03:35.705 --> 00:03:37.415
+So it tells us something about the world.
+
+00:03:37.415 --> 00:03:40.703
+That Harry either visited Hagrid but not Dumbledore, or Harry
+
+00:03:40.703 --> 00:03:42.535
+visited Dumbledore but not Hagrid.
+
+00:03:42.535 --> 00:03:45.729
+And now we have a third piece of information about the world
+
+00:03:45.729 --> 00:03:47.645
+that Harry visited Dumbledore today.
+
+00:03:47.645 --> 00:03:49.865
+So we now have three pieces of information now.
+
+00:03:49.865 --> 00:03:54.495
+Three facts inside of a knowledge base, so to speak-- information that we know.
+
+00:03:54.495 --> 00:03:58.762
+And now we, as humans, can try and reason about this, and figure out based on this
+
+00:03:58.762 --> 00:04:02.195
+information, what additional information can we begin to conclude?
+
+00:04:02.195 --> 00:04:06.488
+And well, looking at these last two statements, Harry either visited Hagrid or
+
+00:04:06.488 --> 00:04:10.505
+Dumbledore but not both, and we know that Harry visited Dumbledore today.
+
+00:04:10.505 --> 00:04:14.472
+Well, then it&#x27;s pretty reasonable that we could draw the conclusion that, you know
+
+00:04:14.472 --> 00:04:16.745
+what, Harry must not have visited Hagrid today.
+
+00:04:16.745 --> 00:04:21.018
+Because based on a combination of these two statements, we can draw this inference,
+
+00:04:21.018 --> 00:04:21.635
+so to speak.
+
+00:04:21.635 --> 00:04:24.905
+A conclusion that Harry did not visit Hagrid today.
+
+00:04:24.905 --> 00:04:28.437
+But it turns out we can even do a little bit better than that-- get some more
+
+00:04:28.437 --> 00:04:32.105
+information-- by taking a look at this first statement and reasoning about that.
+
+00:04:32.105 --> 00:04:36.845
+This first statement says, if it didn&#x27;t rain, then Harry visited Hagrid today.
+
+00:04:36.845 --> 00:04:37.805
+So what does that mean?
+
+00:04:37.805 --> 00:04:41.975
+In all cases where it didn&#x27;t rain, then we know that Harry visited Hagrid.
+
+00:04:41.975 --> 00:04:46.555
+But if we also know now that Harry did not visit Hagrid, then it tells us something
+
+00:04:46.555 --> 00:04:49.535
+about our initial premise that we were thinking about.
+
+00:04:49.535 --> 00:04:52.955
+In particular, it tells us that it did rain today.
+
+00:04:52.955 --> 00:04:57.185
+Because we can reason if it didn&#x27;t rain, that Harry would have visited Hagrid.
+
+00:04:57.185 --> 00:05:01.775
+But we know for a fact that Harry did not visit Hagrid today.
+
+00:05:01.775 --> 00:05:06.042
+So it&#x27;s this kind of reasoning, the sort of logical reasoning where we use logic
+
+00:05:06.042 --> 00:05:08.922
+based on the information that we know in order to take
+
+00:05:08.922 --> 00:05:10.735
+information and reach conclusions.

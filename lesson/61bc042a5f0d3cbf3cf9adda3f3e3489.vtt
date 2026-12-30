@@ -1,0 +1,229 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.168
+And so let&#x27;s dive right in into convex hull, which is my favorite problem when it
+
+00:00:10.168 --> 00:00:14.544
+comes to using divide and conquer.
+
+00:00:14.544 --> 00:00:21.317
+So convex hull, I got a little prop here which will save me from writing on the
+
+00:00:21.317 --> 00:00:25.004
+board and hopefully be more understandable.
+
+00:00:25.004 --> 00:00:32.353
+But the idea here is that in this case, we have a two dimensional problem with a
+
+00:00:32.353 --> 00:00:36.304
+bunch of points in a two dimensional plane.
+
+00:00:36.304 --> 00:00:42.544
+You can certainly do convex hull for three dimensions, many dimensions.
+
+00:00:42.544 --> 00:00:48.204
+And convexity is something that is a fundamental notion in optimization.
+
+00:00:48.204 --> 00:00:52.434
+And maybe we&#x27;ll get to that in 6046 in advanced topics, maybe not.
+
+00:00:52.434 --> 00:00:58.628
+But in the context of today&#x27;s lecture, what we&#x27;re interested in doing is essentially
+
+00:00:58.628 --> 00:01:03.642
+finding an envelope or a hull associated with a collection of points
+
+00:01:03.642 --> 00:01:05.634
+on a two dimensional plane.
+
+00:01:05.634 --> 00:01:14.227
+And this hull obviously is going to be something, as you can guess, that encloses
+
+00:01:14.227 --> 00:01:16.774
+all of these points, OK?
+
+00:01:16.774 --> 00:01:25.497
+So what I have here, if I make this string taut enough-- this is not working so
+
+00:01:25.497 --> 00:01:29.694
+well, but I think you get the picture.
+
+00:01:29.694 --> 00:01:35.164
+All right, so that&#x27;s not a convex hull.
+
+00:01:35.164 --> 00:01:40.190
+This is not a convex hull for the reason that I have a bunch of
+
+00:01:40.190 --> 00:01:42.344
+points outside of the hull.
+
+00:01:42.344 --> 00:01:49.464
+All right, so let me just-- that is a convex hull.
+
+00:01:49.464 --> 00:01:58.374
+And now if I start stretching like that or like this or like that, that&#x27;s still a
+
+00:01:58.374 --> 00:02:00.134
+convex hull, OK?
+
+00:02:00.134 --> 00:02:01.417
+So that&#x27;s the game.
+
+00:02:01.417 --> 00:02:06.232
+You&#x27;re going to sort the points by x-coordinates.
+
+00:02:06.232 --> 00:02:11.632
+And we&#x27;re going to do this once and for all.
+
+00:02:11.632 --> 00:02:14.750
+We don&#x27;t have to keep sorting here because we&#x27;re just going to
+
+00:02:14.750 --> 00:02:16.712
+be partitioning based on x-coordinates.
+
+00:02:16.712 --> 00:02:20.313
+And we can keep splitting based on x-coordinates because we want
+
+00:02:20.313 --> 00:02:22.452
+to generate these half-lengths, right?
+
+00:02:22.452 --> 00:02:37.383
+So if we can do those once and for all-- and for the input set S, we&#x27;re going to
+
+00:02:37.383 --> 00:02:49.702
+divide into the left half A and right half B by the x-coordinates.
+
+00:02:49.702 --> 00:03:02.482
+And then we&#x27;re going to compute CH of A and CH of B recursively.
+
+00:03:02.482 --> 00:03:04.622
+And then we&#x27;re going to combine.
+
+00:03:04.622 --> 00:03:08.675
+So the only difference here from what we had before is the
+
+00:03:08.675 --> 00:03:10.772
+specification of the division.
+
+00:03:10.772 --> 00:03:12.692
+It looked pretty generic.
+
+00:03:12.692 --> 00:03:15.552
+It&#x27;s similar to the paradigm that I wrote before.
+
+00:03:15.552 --> 00:03:19.042
+But I&#x27;ve specified exactly how I&#x27;m going to break this up.
+
+00:03:19.042 --> 00:03:26.329
+And so generally, the divide and conquer, as I mentioned before, in most cases, the
+
+00:03:26.329 --> 00:03:29.408
+division is pretty straightforward.
+
+00:03:29.408 --> 00:03:31.908
+And that&#x27;s the case here as well.
+
+00:03:31.908 --> 00:03:35.278
+All the fun is going to be in the merge step.
+
+00:03:35.278 --> 00:03:38.601
+Right, so what we&#x27;re going to do, as you can imagine, is we&#x27;re going
+
+00:03:38.601 --> 00:03:39.628
+to take these points.
+
+00:03:39.628 --> 00:03:41.608
+And we&#x27;re going to break them up.
+
+00:03:41.608 --> 00:03:46.428
+And the way we&#x27;re going to break them up is by dividing them into half lengths.
+
+00:03:46.428 --> 00:03:48.578
+We&#x27;re going to just draw a line.
+
+00:03:48.578 --> 00:03:53.424
+And we&#x27;re going to say everything to the left of the line is one sub problem,
+
+00:03:53.424 --> 00:03:58.397
+everything to the right of the line is another sub problem, go off and find the
+
+00:03:58.397 --> 00:04:00.978
+convex hull for each of the sub problems.
+
+00:04:00.978 --> 00:04:04.618
+If you have two points, you&#x27;re done, obviously.
+
+00:04:04.618 --> 00:04:05.678
+It&#x27;s trivial.
+
+00:04:05.678 --> 00:04:09.188
+And at some point, you can say I&#x27;m just going to deal with brute force.
+
+00:04:09.188 --> 00:04:14.388
+If we can go down to order n cubed, if n is small, I can just apply that algorithm.
+
+00:04:14.388 --> 00:04:18.958
+So it doesn&#x27;t even have to be the base case of n equals 1 or n equals 2.
+
+00:04:18.958 --> 00:04:21.228
+That&#x27;s a perfectly fine thing to do.
+
+00:04:21.228 --> 00:04:24.836
+But you could certainly go with n equals 10, as I mentioned before, and run this
+
+00:04:24.836 --> 00:04:25.828
+brute force algorithm.
+
+00:04:25.828 --> 00:04:30.712
+And so at that point, you know that you can get down to small enough size sub
+
+00:04:30.712 --> 00:04:34.518
+problems for which you can find the convex hull efficiently.
+
+00:04:34.518 --> 00:04:40.665
+And then you&#x27;ve got these two convex hulls which are clearly on two different half
+
+00:04:40.665 --> 00:04:44.188
+planes because that&#x27;s the way you defined them.
+
+00:04:44.188 --> 00:04:45.542
+And now you&#x27;ve got to merge them.
+
+00:04:45.542 --> 00:04:56.480
+But the way you&#x27;re going to specify that is simply by representing it as a sequence
+
+00:04:56.480 --> 00:05:05.223
+of points that are on the boundary on the hull in clockwise order.
+
+00:05:05.223 --> 00:05:12.805
+And you can think of this as being a doubly linked list in terms of the data
+
+00:05:12.805 --> 00:05:17.393
+structure that you&#x27;d use if you coded this up.
+
+00:05:17.393 --> 00:05:25.132
+So in this case, it would be p to q to r to s.
+
+00:05:25.132 --> 00:05:27.896
+You&#x27;re going to start with
+
+00:05:27.896 --> 00:05:30.053
+t in this case.
+
+00:05:30.053 --> 00:05:32.253
+It&#x27;s a doubly linked list.
+
+00:05:32.253 --> 00:05:36.453
+So you could conceivably start with anything.
+
+00:05:36.453 --> 00:05:41.603
+But that&#x27;s the representation of the convex hull.
+
+00:05:41.603 --> 00:05:47.733
+And we&#x27;re going to use clockwise just because we want to be clear on as to what
+
+00:05:47.733 --> 00:05:50.603
+order we&#x27;re enumerating these points.
+
+00:05:50.603 --> 00:05:54.417
+It&#x27;s going to become important when we do the divide and conquer algorithm.

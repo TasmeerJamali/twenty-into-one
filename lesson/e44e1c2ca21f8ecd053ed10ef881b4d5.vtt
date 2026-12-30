@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.138 --> 00:00:04.666
+All right, so indeed, the picture was the one that we said, so visually, this is
+
+00:00:04.666 --> 00:00:05.628
+what we&#x27;re doing.
+
+00:00:05.628 --> 00:00:08.028
+We&#x27;re looking among all the lines.
+
+00:00:08.028 --> 00:00:11.068
+For each line, we compute this distance.
+
+00:00:11.068 --> 00:00:14.008
+So if I give you another line there would be another set of arrows.
+
+00:00:14.008 --> 00:00:15.048
+You look at their length.
+
+00:00:15.048 --> 00:00:15.858
+You square it.
+
+00:00:15.858 --> 00:00:20.392
+And then you sum it all, and you find the line that has the minimum sum of squared
+
+00:00:20.392 --> 00:00:21.608
+lengths of the arrows.
+
+00:00:21.608 --> 00:00:24.028
+All right, and those are the arrows that we&#x27;re looking at.
+
+00:00:24.028 --> 00:00:28.361
+But again, you could actually think of other distances, and you would actually get
+
+00:00:28.361 --> 00:00:31.638
+different-- you could actually get different solutions, right.
+
+00:00:31.638 --> 00:00:37.997
+So there&#x27;s something called, mean absolute deviation, which rather than minimizing
+
+00:00:37.997 --> 00:00:44.512
+this thing, is actually minimizing the sum from i to co 1 to n of the absolute value
+
+00:00:44.512 --> 00:00:46.218
+of y minus a plus bXi.
+
+00:00:46.218 --> 00:00:50.324
+And that&#x27;s not something for which you&#x27;re going to have a closed form,
+
+00:00:50.324 --> 00:00:50.940
+as you can imagine.
+
+00:00:51.095 --> 00:00:56.522
+Let&#x27;s assume that I have some hypothesized line that I think fits this data, y
+
+00:00:56.522 --> 00:00:57.774
+equals ax plus b.
+
+00:00:57.774 --> 00:00:59.966
+I know the a and the b.
+
+00:00:59.966 --> 00:01:00.905
+I&#x27;ve hypothesized it.
+
+00:01:00.905 --> 00:01:07.536
+Then predicted will basically say given the x value, the line predicts here&#x27;s what
+
+00:01:07.536 --> 00:01:09.315
+the y value should be.
+
+00:01:09.315 --> 00:01:14.325
+And so I&#x27;m going to take the difference between those two and square them.
+
+00:01:14.325 --> 00:01:15.575
+So the difference makes sense.
+
+00:01:15.575 --> 00:01:19.071
+It tells me how far away is the observed value from what the line
+
+00:01:19.071 --> 00:01:20.255
+predicts it should be.
+
+00:01:20.255 --> 00:01:21.165
+Why am I squaring it?
+
+00:01:21.165 --> 00:01:22.335
+Well, there are two reasons.
+
+00:01:22.335 --> 00:01:25.985
+The first one is that squaring is going to get rid of the sign.
+
+00:01:25.985 --> 00:01:30.513
+It shouldn&#x27;t matter if my observed value is some amount above the predicted value or
+
+00:01:30.513 --> 00:01:33.855
+some amount below-- the same amount below the predicted value.
+
+00:01:33.855 --> 00:01:36.335
+The displacement in direction shouldn&#x27;t matter.
+
+00:01:36.335 --> 00:01:38.285
+It&#x27;s how far away is it.
+
+00:01:38.285 --> 00:01:41.835
+Now, you could say, well, why not just use absolute value?
+
+00:01:41.835 --> 00:01:46.719
+And the answer is you could, but we&#x27;re going to see in a couple of slides that by
+
+00:01:46.719 --> 00:01:50.638
+using the square we get a really nice property that helps us find
+
+00:01:50.638 --> 00:01:51.965
+the best fitting line.
+
+00:01:51.965 --> 00:01:56.554
+So my objective function here basically says, given a bunch of observed values, use
+
+00:01:56.554 --> 00:02:01.198
+the hypothesized line to predict what the value should be, measure the difference in
+
+00:02:01.198 --> 00:02:05.456
+the y direction-- which is what I&#x27;m doing because I&#x27;m measuring predicted and
+
+00:02:05.456 --> 00:02:08.165
+observed y values-- square them, sum them all up.
+
+00:02:08.357 --> 00:02:17.313
+We measure the goodness of the fit as R-squared equals 1 minus the estimated error
+
+00:02:17.313 --> 00:02:20.917
+divided by the measured variance.
+
+00:02:24.597 --> 00:02:31.017
+As I observed, R-squared always lies between 0 and 1.
+
+00:02:31.017 --> 00:02:38.203
+If R-squared equals 1, that means that the model that we constructed, the predicted
+
+00:02:38.203 --> 00:02:45.302
+values if you will, explains all of the variability in the data so that any change
+
+00:02:45.302 --> 00:02:49.457
+in the data is explained perfectly by the model.
+
+00:02:49.457 --> 00:02:51.337
+We don&#x27;t usually get 1.
+
+00:02:51.337 --> 00:02:54.357
+In fact, if I ever got 1, I would think somebody cheated me.
+
+00:02:57.187 --> 00:03:03.163
+R-squared equals 0, or conversely, it means there&#x27;s no linear relationship at all
+
+00:03:03.163 --> 00:03:07.737
+between the values predicted by the model and the actual data.
+
+00:03:07.737 --> 00:03:10.097
+That is to say, the model is totally worthless.
+
+00:03:10.333 --> 00:03:14.018
+So what does r squared actually tell us?
+
+00:03:14.018 --> 00:03:18.926
+What we&#x27;re doing is we&#x27;re trying to compare the estimation errors, the top part,
+
+00:03:18.926 --> 00:03:22.668
+with the variability in the original values, the bottom part.
+
+00:03:22.668 --> 00:03:28.244
+So r squared, as you&#x27;re going to see there, it&#x27;s intended to capture what portion of
+
+00:03:28.244 --> 00:03:32.028
+the variability in the data is accounted for by my model.
+
+00:03:32.028 --> 00:03:33.408
+My model&#x27;s a really good fit.
+
+00:03:33.408 --> 00:03:37.638
+It should account for almost all of that data.
+
+00:03:37.638 --> 00:03:43.519
+So what we see then is if we do a fit with a linear regression, r squared is always
+
+00:03:43.519 --> 00:03:45.858
+going to be between zero and one.
+
+00:03:45.858 --> 00:03:48.638
+And I want to just show you some examples.
+
+00:03:48.638 --> 00:03:51.108
+If r squared is equal to one, this is great.
+
+00:03:51.108 --> 00:03:55.068
+It says the model explains all of the variability in the data.
+
+00:03:55.068 --> 00:03:57.818
+And you can see it if we go back here.
+
+00:03:57.818 --> 00:03:59.398
+How do we make r squared equal to one?
+
+00:03:59.398 --> 00:04:05.650
+We need this to be zero, which says that the variability in the data is perfectly
+
+00:04:05.650 --> 00:04:07.348
+predicted by my model.
+
+00:04:07.348 --> 00:04:09.188
+Every point lies exactly along the curve.
+
+00:04:09.188 --> 00:04:09.728
+That&#x27;s great.
+
+00:04:13.768 --> 00:04:18.589
+Second option at the other extreme is if r squared is equal to zero, you basically
+
+00:04:18.589 --> 00:04:23.352
+got bupkis, which is a well-known technical term, meaning there&#x27;s no relationship
+
+00:04:23.352 --> 00:04:26.998
+between the values predicted by the model and the actual data.
+
+00:04:26.998 --> 00:04:31.768
+That basically says that all of the variability here is exactly the same as all the
+
+00:04:31.768 --> 00:04:33.148
+variability in the data.
+
+00:04:33.148 --> 00:04:38.016
+The model doesn&#x27;t capture anything, and it&#x27;s making this one, which is making the
+
+00:04:38.016 --> 00:04:39.038
+whole thing zero.
+
+00:04:39.038 --> 00:04:41.580
+And then in between an r squared of about a half says you&#x27;re
+
+00:04:41.580 --> 00:04:43.148
+capturing about half the variability.
+
+00:04:43.148 --> 00:04:48.180
+So what you would like is a system in which your fit is as close to an r squared
+
+00:04:48.180 --> 00:04:53.338
+value of one as possible because it says my model is capturing all the variability
+
+00:04:53.338 --> 00:04:54.848
+in the data really well.

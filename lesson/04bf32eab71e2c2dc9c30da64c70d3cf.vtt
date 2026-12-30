@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.417 --> 00:00:10.540
+Well, the answer was we start by generalizing from a feature being a single number
+
+00:00:10.540 --> 00:00:20.785
+to the notion of a feature vector, where the features used to describe the city are
+
+00:00:20.785 --> 00:00:26.957
+now represented by a vector, typically of numbers.
+
+00:00:31.387 --> 00:00:39.813
+If the vectors are all in the same physical units, we could easily imagine how we
+
+00:00:39.813 --> 00:00:42.517
+might compare two vectors.
+
+00:00:42.517 --> 00:00:50.104
+So we might, for example, we look at the Euclidean distance between the two just by,
+
+00:00:50.104 --> 00:00:53.987
+say, subtracting one vector from the other.
+
+00:00:53.987 --> 00:01:01.753
+However, if we think about that, it can be pretty misleading because, for example,
+
+00:01:01.753 --> 00:01:09.519
+when we look at a city, one element of the vector represents the distance in miles
+
+00:01:09.519 --> 00:01:16.717
+from another city, or in fact this case, the distance in miles to each city.
+
+00:01:16.717 --> 00:01:21.047
+And another represents temperatures.
+
+00:01:21.047 --> 00:01:26.571
+Well, it&#x27;s kind of funny to compare distance, which might be thousands of miles,
+
+00:01:26.571 --> 00:01:29.747
+with the temperature which might be 5 degrees.
+
+00:01:29.747 --> 00:01:33.487
+A 5 degree difference in average temperature could be significant.
+
+00:01:33.487 --> 00:01:39.841
+Certainly a 20 degree difference in temperature is very significant, but a 20 mile
+
+00:01:39.841 --> 00:01:43.947
+difference in location might not be very significant.
+
+00:01:43.947 --> 00:01:50.801
+And so to equally weight a 20 degree temperature difference and at 20 miles distance
+
+00:01:50.801 --> 00:01:54.717
+difference might give us a very peculiar answer.
+
+00:01:54.717 --> 00:02:00.942
+And so we have to think about the question of, how are we going to scale the
+
+00:02:00.942 --> 00:02:02.907
+elements of the vectors?
+
+00:02:03.843 --> 00:02:13.682
+Once we&#x27;ve converted things to numbers, we then have to go back to our old friend of
+
+00:02:13.682 --> 00:02:18.953
+scaling, which is often called normalization.
+
+00:02:24.803 --> 00:02:31.779
+Very often we try and contrive to have every feature range between 0 and 1, for
+
+00:02:31.779 --> 00:02:38.137
+example, so that everything is normalized to the same dynamic range, and
+
+00:02:38.137 --> 00:02:39.903
+then we can compare.
+
+00:02:39.903 --> 00:02:42.153
+Is that the right thing to do?
+
+00:02:42.153 --> 00:02:47.234
+Not necessarily, because you might consider some features more important than others
+
+00:02:47.234 --> 00:02:49.235
+and want to give them a greater weight.

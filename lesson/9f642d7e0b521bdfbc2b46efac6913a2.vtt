@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.940
+And so there&#x27;s also a feature of Docker known as Docker Compose.
+
+00:00:02.940 --> 00:00:07.129
+And what Docker Compose lets us do is allow us to compose multiple different
+
+00:00:07.129 --> 00:00:11.758
+services together, that I would like to run my web application in one container, and
+
+00:00:11.758 --> 00:00:15.120
+I would like to run a Postgres database in another container.
+
+00:00:15.120 --> 00:00:19.256
+But I would like for those containers to be able to talk to each other, to be able
+
+00:00:19.256 --> 00:00:21.930
+to work together whenever I start up the application.
+
+00:00:21.930 --> 00:00:26.884
+So if I&#x27;d like to do that, in order to run this application on my computer and have
+
+00:00:26.884 --> 00:00:31.837
+both the web application and Postgres installed, I can create a Docker Compose file
+
+00:00:31.837 --> 00:00:33.150
+which looks like this.
+
+00:00:33.150 --> 00:00:36.480
+Here I&#x27;m specifying using version 3 of Docker Compose.
+
+00:00:36.480 --> 00:00:39.150
+Here I specify, again, using a YAML file.
+
+00:00:39.150 --> 00:00:43.943
+Much as in my GitHub workflows were formatted in YAML just as a configuration file,
+
+00:00:43.943 --> 00:00:48.389
+docker-compose.yml is a YAML file that describes all of the various different
+
+00:00:48.389 --> 00:00:53.239
+services that I want to be part of my application, where each service is going to be
+
+00:00:53.239 --> 00:00:56.667
+its own container that could be based on a different Docker image.
+
+00:00:56.786 --> 00:01:02.155
+Here I&#x27;m saying that I have two services, one called db for database, one called web
+
+00:01:02.155 --> 00:01:03.626
+for my web application.
+
+00:01:03.626 --> 00:01:07.504
+The database is going to be based on the Postgres Docker image, image that Postgres
+
+00:01:07.504 --> 00:01:09.326
+wrote that I don&#x27;t have to worry about.
+
+00:01:09.326 --> 00:01:13.856
+Someone else has written the Docker file for how to start up a Postgres container.
+
+00:01:13.856 --> 00:01:17.855
+Here, though, for the web application, that&#x27;s going to be built based on the Docker
+
+00:01:17.855 --> 00:01:21.036
+file in my current directory, the Docker file that I have written.
+
+00:01:21.036 --> 00:01:24.988
+And then down below, I&#x27;ve just specified that my current directory should correspond
+
+00:01:24.988 --> 00:01:25.976
+to the app directory.
+
+00:01:25.976 --> 00:01:30.791
+And then I&#x27;ve specified when I&#x27;m running this on my own computer, I would like port
+
+00:01:30.791 --> 00:01:35.548
+8000 on the container to correspond to port 8000 on my own computer just so that I
+
+00:01:35.548 --> 00:01:40.016
+can access port 8000 in my browser and access port 8000 inside the container.
+
+00:01:40.016 --> 00:01:44.528
+It just lets my computer actually talk to the container so I can open up the web
+
+00:01:44.528 --> 00:01:48.590
+application in my web browser, for example, and actually see the results
+
+00:01:48.590 --> 00:01:49.436
+of all of this.
+
+00:01:49.436 --> 00:01:53.516
+So here, then, I&#x27;ve created two services, a database and web.
+
+00:01:53.764 --> 00:01:56.614
+So now let&#x27;s actually try starting up these containers.
+
+00:01:56.614 --> 00:01:59.554
+I&#x27;m going to first go into my airline1 directory.
+
+00:01:59.554 --> 00:02:04.734
+And I&#x27;m going to say docker-compose up to mean go ahead and start up these services.
+
+00:02:04.734 --> 00:02:05.484
+I&#x27;ll press Return.
+
+00:02:05.484 --> 00:02:08.404
+And what you&#x27;ll see is we&#x27;re going ahead and starting up two services.
+
+00:02:08.404 --> 00:02:10.564
+I&#x27;m starting up the database service.
+
+00:02:10.564 --> 00:02:13.064
+And I&#x27;m starting up the web service.
+
+00:02:13.064 --> 00:02:16.814
+And now as a result of all of this, I&#x27;ve started up the application.
+
+00:02:16.814 --> 00:02:18.744
+And I started it on port 8000.
+
+00:02:18.744 --> 00:02:25.921
+So if I go to 0.0.0.0 slash 8000 or colon 8000 slash flights, that&#x27;s going to take
+
+00:02:25.921 --> 00:02:27.934
+me to the Flights page.
+
+00:02:27.934 --> 00:02:31.394
+And now this is running, not just on my own computer, but inside
+
+00:02:31.394 --> 00:02:32.584
+of a Docker container.
+
+00:02:32.584 --> 00:02:36.111
+Now, of course, right now, there are no flights inside of this page because I
+
+00:02:36.111 --> 00:02:38.494
+haven&#x27;t actually added anything to the database yet.

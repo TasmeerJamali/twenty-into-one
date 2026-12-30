@@ -1,0 +1,280 @@
+WEBVTT
+
+00:00:00.266 --> 00:00:04.098
+Unfortunately, or fortunately, depending on your perspective, C
+
+00:00:04.098 --> 00:00:05.376
+is very lenient here.
+
+00:00:05.376 --> 00:00:08.686
+It will not prevent you from going out of bounds of your array.
+
+00:00:08.686 --> 00:00:13.834
+You could access the minus 3 element of your array or the 59th element of your
+
+00:00:13.834 --> 00:00:16.606
+array, if your array only has 50 elements.
+
+00:00:16.606 --> 00:00:21.247
+It won&#x27;t stop your program from compiling, but at run time, you might encounter a
+
+00:00:21.247 --> 00:00:26.002
+dreaded segmentation fault if you start to access memory that is outside the bounds
+
+00:00:26.002 --> 00:00:28.466
+of what you asked your program to give you.
+
+00:00:28.466 --> 00:00:29.780
+So do be careful.
+
+00:00:29.792 --> 00:00:33.506
+What do you think happens if we try and dereference a pointer whose value is null?
+
+00:00:33.506 --> 00:00:36.716
+Recall that the null pointer points to nothing.
+
+00:00:36.716 --> 00:00:43.144
+So if you try and dereference nothing or go to an address nothing, what
+
+00:00:43.144 --> 00:00:45.046
+do you think happens?
+
+00:00:45.046 --> 00:00:47.876
+Well if you guessed segmentation fault, you&#x27;d be right.
+
+00:00:47.876 --> 00:00:50.976
+If you try and dereference a null pointer, you suffer a segmentation fault.
+
+00:00:50.976 --> 00:00:55.815
+But wait, didn&#x27;t I tell you, that if you&#x27;re not going to set your value of your
+
+00:00:55.815 --> 00:00:59.246
+pointer to something meaningful, you should set to null?
+
+00:00:59.246 --> 00:01:03.536
+I did and actually the segmentation fault is kind of a good behavior.
+
+00:01:03.536 --> 00:01:06.926
+Have you ever declared a variable and not assigned its value immediately?
+
+00:01:06.926 --> 00:01:11.465
+So you just say int x; you don&#x27;t actually assign it to anything and then later on in
+
+00:01:11.465 --> 00:01:15.896
+your code, you print out the value of x, having still not assigned it to anything.
+
+00:01:15.896 --> 00:01:21.200
+Frequently you&#x27;ll get zero, but sometimes you might get some random number, and you
+
+00:01:21.200 --> 00:01:23.246
+have no idea where it came from.
+
+00:01:23.246 --> 00:01:24.996
+Similarly can things happen with pointers.
+
+00:01:24.996 --> 00:01:29.930
+When you declare a pointer int*pk for example, and you don&#x27;t assign it to a value,
+
+00:01:29.930 --> 00:01:31.736
+you get four bytes for memory.
+
+00:01:31.736 --> 00:01:37.216
+Whatever four bytes of memory the system can find that have some meaningful value.
+
+00:01:37.216 --> 00:01:41.139
+And there might have been something already there that is no longer needed by
+
+00:01:41.139 --> 00:01:44.146
+another function, so you just have whatever data was there.
+
+00:01:44.146 --> 00:01:48.535
+What if you tried to do dereference some address that you don&#x27;t- there were already
+
+00:01:48.535 --> 00:01:51.656
+bytes and information in there, that&#x27;s now in your pointer.
+
+00:01:51.656 --> 00:01:55.758
+If you try and dereference that pointer, you might be messing with some memory that
+
+00:01:55.758 --> 00:01:57.636
+you didn&#x27;t intend to mess with it all.
+
+00:01:57.636 --> 00:02:01.929
+And in fact you could do something really devastating, like break another program,
+
+00:02:01.929 --> 00:02:05.855
+or break another function, or do something malicious that you didn&#x27;t intend
+
+00:02:05.855 --> 00:02:06.536
+to do at all.
+
+00:02:06.536 --> 00:02:10.379
+And so that&#x27;s why it&#x27;s actually a good idea to set your pointers to null if you
+
+00:02:10.379 --> 00:02:12.276
+don&#x27;t set them to something meaningful.
+
+00:02:12.276 --> 00:02:17.002
+It&#x27;s probably better at the end of the day for your program to crash then for it to
+
+00:02:17.002 --> 00:02:20.646
+do something that screws up another program or another function.
+
+00:02:20.646 --> 00:02:23.456
+That behavior is probably even less ideal than just crashing.
+
+00:02:24.042 --> 00:02:27.453
+And, at the top couple of lines here, I&#x27;m doing this-- I&#x27;m creating a variable
+
+00:02:27.453 --> 00:02:29.783
+called x that&#x27;s going to store the address of an int.
+
+00:02:29.783 --> 00:02:32.753
+I&#x27;m creating a variable y that&#x27;s going to store the address of an int.
+
+00:02:32.753 --> 00:02:34.133
+So far, so good.
+
+00:02:34.133 --> 00:02:35.813
+I haven&#x27;t assigned them any values yet.
+
+00:02:35.813 --> 00:02:37.773
+But that, in and of itself, is not problematic.
+
+00:02:37.773 --> 00:02:40.363
+I can always assign them values later, like any variable.
+
+00:02:40.363 --> 00:02:44.173
+I&#x27;m now going to allocate enough bytes for the size of an int.
+
+00:02:44.173 --> 00:02:48.339
+You and I know it&#x27;s probably going to be 4, but I&#x27;m doing it dynamically asking for
+
+00:02:48.339 --> 00:02:49.493
+the size of an integer.
+
+00:02:49.493 --> 00:02:52.703
+And I&#x27;m storing the address of the first byte in x.
+
+00:02:52.703 --> 00:02:55.913
+But, notice, what I&#x27;m not doing is storing anything yet in y.
+
+00:02:55.913 --> 00:03:03.554
+The next line of code here, I&#x27;m using the sentinel value 42 and storing that at the
+
+00:03:03.554 --> 00:03:04.843
+location in x.
+
+00:03:04.843 --> 00:03:09.657
+So the dereference operator says whatever address you got from malloc, go there, and
+
+00:03:09.657 --> 00:03:11.033
+put the number 42 there.
+
+00:03:11.033 --> 00:03:16.253
+This next line says go to the address in y, and put the number 13 there.
+
+00:03:16.253 --> 00:03:17.863
+But I&#x27;ve highlighted in red this time.
+
+00:03:17.863 --> 00:03:18.733
+Why?
+
+00:03:18.733 --> 00:03:21.773
+This line will probably crash.
+
+00:03:21.773 --> 00:03:23.313
+Why, intuitively?
+
+00:03:23.313 --> 00:03:24.523
+We haven&#x27;t got one.
+
+00:03:24.523 --> 00:03:26.573
+We haven&#x27;t given y a value.
+
+00:03:26.573 --> 00:03:28.043
+I didn&#x27;t copy s&#x27;s value.
+
+00:03:28.043 --> 00:03:29.503
+I didn&#x27;t malloc anything for y.
+
+00:03:29.503 --> 00:03:31.393
+It contains a garbage value.
+
+00:03:31.393 --> 00:03:33.023
+Maybe it&#x27;s 0 like we saw on the screen.
+
+00:03:33.023 --> 00:03:34.133
+Maybe it&#x27;s a really big number.
+
+00:03:34.133 --> 00:03:35.513
+Maybe it&#x27;s a big negative number.
+
+00:03:35.513 --> 00:03:36.053
+Who knows?
+
+00:03:36.053 --> 00:03:40.070
+But that&#x27;s like saying go there, and put the number 13 in
+
+00:03:40.070 --> 00:03:42.113
+some random unlucky location.
+
+00:03:42.113 --> 00:03:45.233
+And, again, program&#x27;s probably going to crash, freeze, or something else.
+
+00:03:45.233 --> 00:03:46.643
+The other lines here are OK.
+
+00:03:46.643 --> 00:03:52.351
+Eventually, I get around to copying x into y, giving it a valid value and then going
+
+00:03:52.351 --> 00:03:55.273
+to y&#x27;s value and assigning it to number 13.
+
+00:03:55.273 --> 00:03:59.423
+So that one line of code was the problematic one, ultimately.
+
+00:03:59.662 --> 00:04:01.262
+What&#x27;s in argv three?
+
+00:04:01.262 --> 00:04:03.282
+Well again, we don&#x27;t really know, right?
+
+00:04:03.282 --> 00:04:07.863
+We have an array of size three, that&#x27;s how many elements the user typed at the
+
+00:04:07.863 --> 00:04:11.798
+command-line, so if we go to argv three, we&#x27;re now overstepping the
+
+00:04:11.798 --> 00:04:12.972
+bounds of our array.
+
+00:04:12.972 --> 00:04:17.875
+The compiler will let us do this, there&#x27;s no intuitive problem with it, but in terms
+
+00:04:17.875 --> 00:04:21.202
+of actually what&#x27;s going to happen, we don&#x27;t really know.
+
+00:04:21.202 --> 00:04:25.264
+It depends on what is located at the memory where argv three would
+
+00:04:25.264 --> 00:04:26.372
+be expected to be.
+
+00:04:26.372 --> 00:04:29.032
+And so we could end up getting away scot free.
+
+00:04:29.032 --> 00:04:32.669
+More likely than not, particularly when you&#x27;re working with argv as opposed to any
+
+00:04:32.669 --> 00:04:35.241
+other array that&#x27;s in our program, we&#x27;re probably going to
+
+00:04:35.241 --> 00:04:36.482
+suffer a segmentation fault.
+
+00:04:36.482 --> 00:04:41.869
+So again, be sure not to overstep the bounds of your arrays, particularly argv,
+
+00:04:41.869 --> 00:04:44.875
+given its high degree of importance in your programs.

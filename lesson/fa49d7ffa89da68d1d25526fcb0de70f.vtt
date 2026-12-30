@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.779
+Now, if you&#x27;re new, you might be asking, how do I know that these are functions?
+
+00:00:03.779 --> 00:00:07.386
+Well, it just so happens that functions have these identifiers you can use to
+
+00:00:07.386 --> 00:00:09.869
+determine when you&#x27;re actually looking at a function.
+
+00:00:09.869 --> 00:00:12.749
+Now, one of these identifiers are these parentheses here.
+
+00:00:12.749 --> 00:00:16.139
+Notice how I called the name of the function, print.
+
+00:00:16.139 --> 00:00:19.829
+And I followed it with parentheses, open and closed here.
+
+00:00:19.829 --> 00:00:24.997
+So when you use, or call, functions, you&#x27;re often going to type the name of the
+
+00:00:24.997 --> 00:00:28.529
+function followed by parentheses, and then some input.
+
+00:00:30.512 --> 00:00:42.592
+As an example if this working, let&#x27;s look at this line of code.
+
+00:00:42.592 --> 00:00:47.722
+What it&#x27;s doing is-- we&#x27;ve seen the print statement, so we know what it does.
+
+00:00:47.722 --> 00:00:53.642
+It&#x27;s going to name cube and it&#x27;s going to call it.
+
+00:00:53.642 --> 00:00:57.277
+Python knows it&#x27;s calling it because it&#x27;s got the name of the
+
+00:00:57.277 --> 00:00:59.362
+function with the input parameters.
+
+00:00:59.362 --> 00:01:09.672
+So, 3 is being passed to cube to be, well, cubed.
+
+00:01:09.672 --> 00:01:16.747
+What&#x27;s going on here is that Python is breaking out of its normal flow of execution,
+
+00:01:16.747 --> 00:01:22.222
+sending 3, calling it number in the function, and then raising it
+
+00:01:22.222 --> 00:01:23.822
+to the third power.
+
+00:01:23.822 --> 00:01:26.672
+If we run this, we see 27.
+
+00:01:31.692 --> 00:01:36.705
+We can pass it any number that we want.
+
+00:01:37.095 --> 00:01:41.388
+When you call a new function, a new frame is what&#x27;s called pushed onto
+
+00:01:41.388 --> 00:01:42.675
+the top of the stack.
+
+00:01:42.675 --> 00:01:46.313
+So if you call a new function, that function immediately gets space and memory, and
+
+00:01:46.313 --> 00:01:47.715
+is put on top of the call stack.
+
+00:01:47.715 --> 00:01:49.545
+And it becomes the active frame.
+
+00:01:49.545 --> 00:01:53.085
+And whatever was the active frame, if there was one, is on pause.
+
+00:01:53.085 --> 00:01:54.385
+It&#x27;s just sitting there.
+
+00:01:54.385 --> 00:01:57.988
+It&#x27;s a holding pattern, waiting to become the active frame again.

@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.155 --> 00:00:01.965
+So here&#x27;s how it works.
+
+00:00:01.965 --> 00:00:07.987
+This is from a game show called, I think, Let&#x27;s Make a Deal, with the host, Monty
+
+00:00:07.987 --> 00:00:09.845
+Hall, who did it forever.
+
+00:00:09.845 --> 00:00:13.565
+So the way it works is you start with three doors.
+
+00:00:13.565 --> 00:00:19.205
+Behind one of the doors is a great prize-- for example, an automobile.
+
+00:00:19.205 --> 00:00:25.405
+Behind each of the other doors is a booby prize, typically a goat.
+
+00:00:25.405 --> 00:00:29.815
+I don&#x27;t know why people don&#x27;t like goats, but apparently they don&#x27;t.
+
+00:00:29.815 --> 00:00:36.189
+So the way it works is Monty invites someone from the audience, chosen on the basis
+
+00:00:36.189 --> 00:00:38.415
+of their outlandish costumes.
+
+00:00:38.415 --> 00:00:43.865
+And they come down and they&#x27;re told what wonderful prize is behind one of the doors.
+
+00:00:43.865 --> 00:00:47.955
+And then they&#x27;re asked to choose a door.
+
+00:00:47.955 --> 00:00:52.285
+So the person might choose a door and say, I&#x27;ll choose door number one.
+
+00:00:54.515 --> 00:00:58.325
+Monty then opens one of the other two doors.
+
+00:00:58.325 --> 00:01:02.145
+He knows which doors have the goats and which door has the car.
+
+00:01:02.145 --> 00:01:05.135
+He opens a door with the goat.
+
+00:01:05.135 --> 00:01:08.635
+So now there are two doors left.
+
+00:01:08.635 --> 00:01:12.245
+And he asks the contestant, do you want to switch.
+
+00:01:12.245 --> 00:01:16.965
+Do you want to stick with door one or would you like to switch to door two?
+
+00:01:16.965 --> 00:01:21.917
+And the Monty Hall problem is, what should she do?
+
+00:01:22.331 --> 00:01:24.291
+So the player makes a choice.
+
+00:01:24.291 --> 00:01:28.141
+And this is some interesting ways to think about probability.
+
+00:01:28.141 --> 00:01:35.161
+And with the probability of 1/3, the player has chosen the correct door.
+
+00:01:38.191 --> 00:01:40.311
+All right?
+
+00:01:40.311 --> 00:01:51.491
+Now that means that with a probability of 2 out of 3, the car lies behind one of the
+
+00:01:51.491 --> 00:01:53.621
+other two doors.
+
+00:01:53.621 --> 00:01:55.821
+Now here&#x27;s the key step.
+
+00:01:55.821 --> 00:02:02.991
+Monty opens a door that he knows does not contain the prize.
+
+00:02:02.991 --> 00:02:17.190
+The key thing to notice here is the choice of doors is not independent of the choice
+
+00:02:17.190 --> 00:02:27.332
+of the player, because Monty will never choose the door that
+
+00:02:27.332 --> 00:02:32.741
+the player has initially picked.
+
+00:02:38.211 --> 00:02:49.166
+Now since the probability of the prize being behind the two remaining doors is 2 out
+
+00:02:49.166 --> 00:02:59.599
+of 3, the probability of the prize being behind one of the doors that he did not
+
+00:02:59.599 --> 00:03:06.511
+open is 2 out of 3 -- in fact, behind the other door.
+
+00:03:06.511 --> 00:03:13.401
+In fact, you were extraordinarily lucky to win the dollar, because switching doubles
+
+00:03:13.401 --> 00:03:15.041
+the odds of winning.
+
+00:03:19.001 --> 00:03:23.853
+Because remember, your odds of winning were 1 out of 3 when you
+
+00:03:23.853 --> 00:03:25.471
+first chose the door.
+
+00:03:25.500 --> 00:03:30.494
+Another explanation that was good was if you had a million doors, and you had
+
+00:03:30.494 --> 00:03:36.035
+999,999 goats, and you had one prize, you have a one in a million chance of choosing
+
+00:03:36.035 --> 00:03:37.024
+the right door.
+
+00:03:37.024 --> 00:03:43.669
+So now imagine Monty walking down and open opening up 999,998 doors, each with a
+
+00:03:43.669 --> 00:03:44.914
+goat behind it.
+
+00:03:44.914 --> 00:03:50.369
+Well, now you have your door that&#x27;s still closed, and the door
+
+00:03:50.369 --> 00:03:52.744
+that&#x27;s mystery also closed.
+
+00:03:52.744 --> 00:03:56.824
+The probability that you chose the correct door is still one in a million.
+
+00:03:56.824 --> 00:04:02.172
+So if you see 999,998 goats, and one closed door, and you know that your door only
+
+00:04:02.172 --> 00:04:07.454
+has a one in a million chance, you want to switch to the other door, because that
+
+00:04:07.454 --> 00:04:07.542
+probably has the prize.

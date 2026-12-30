@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.162
+And in fact, there&#x27;s a term of art here that&#x27;s worth noting.
+
+00:00:02.162 --> 00:00:06.710
+When you&#x27;re using zeros and ones, which, of course, are a total of two digits, you
+
+00:00:06.710 --> 00:00:10.814
+have binary digits, so to speak-- bi implying two, which means there&#x27;s two
+
+00:00:10.814 --> 00:00:12.312
+possibilities, zero or one.
+
+00:00:12.312 --> 00:00:16.178
+If we actually get rid of some of these letters and then join these two phrases,
+
+00:00:16.178 --> 00:00:18.352
+here you have a technical term that is a bit.
+
+00:00:18.352 --> 00:00:23.202
+A bit is just a binary digit, which is to say it&#x27;s a zero or one.
+
+00:00:23.202 --> 00:00:27.042
+And this is in contrast, of course, with the system you and I know
+
+00:00:27.042 --> 00:00:28.322
+as the decimal system.
+
+00:00:28.322 --> 00:00:33.008
+Dec implying 10, because in the real world you and I daily use zero through nine,
+
+00:00:33.008 --> 00:00:34.512
+which is 10 possibilities.
+
+00:00:34.625 --> 00:00:40.360
+So the first one we&#x27;ll look at is setting the kth bit in a word x to 1.
+
+00:00:40.360 --> 00:00:45.190
+So the idea here is to use a shift followed by an OR.
+
+00:00:45.190 --> 00:00:52.390
+So we&#x27;re going to compute 1 left-shift it by k if we want to set the kth bit to a 1.
+
+00:00:52.390 --> 00:00:57.177
+And this gives us a mask with a 1 in exactly the kth position,
+
+00:00:57.177 --> 00:00:59.030
+and 0&#x27;s everywhere else.
+
+00:00:59.030 --> 00:01:04.190
+And then now when we OR that in to x, that&#x27;s going to change the bit from a 0 to a 1
+
+00:01:04.190 --> 00:01:05.050
+if it was a 0.
+
+00:01:05.050 --> 00:01:08.240
+And if that bit was already set to 1, then this doesn&#x27;t do anything.
+
+00:01:08.240 --> 00:01:14.332
+And then for all of the other positions, since we&#x27;re doing an OR with 0, we&#x27;re just
+
+00:01:14.332 --> 00:01:16.460
+copying over the bits from x.
+
+00:01:16.460 --> 00:01:18.917
+So that&#x27;s setting the kth bit.
+
+00:01:19.543 --> 00:01:21.163
+We can also clear the kth bit.
+
+00:01:21.163 --> 00:01:25.773
+And the idea here is to use a shift, a complement, and then an AND.
+
+00:01:25.773 --> 00:01:30.503
+So again we&#x27;re going to generate this mask, 1 left-shifted by k.
+
+00:01:30.503 --> 00:01:32.633
+But now we&#x27;re going to take the complement of this.
+
+00:01:32.633 --> 00:01:39.633
+So now we have a 0 in exactly the kth position and 1&#x27;s everywhere else.
+
+00:01:39.633 --> 00:01:44.594
+And now when we AND this mask with x, in the kth position it&#x27;s going to clear that
+
+00:01:44.594 --> 00:01:46.833
+bit because we&#x27;re ANDing it with a 0.
+
+00:01:46.833 --> 00:01:50.733
+So the result is going to be 0 no matter what was there before.
+
+00:01:50.733 --> 00:01:54.956
+And then for all the remaining bits, since we&#x27;re ANDing with 1, we&#x27;re just copying
+
+00:01:54.956 --> 00:01:56.553
+it over from the original word.
+
+00:01:56.917 --> 00:02:01.442
+So here we&#x27;re trying to extract a bit field from a word x.
+
+00:02:01.442 --> 00:02:06.032
+And this is important if you&#x27;re working with encoded data.
+
+00:02:06.032 --> 00:02:09.662
+And the idea here is to do a mask and a shift.
+
+00:02:09.662 --> 00:02:16.644
+So we&#x27;re going to generate a mask with 1&#x27;s in exactly the positions that we want to
+
+00:02:16.644 --> 00:02:21.272
+extract out of this word, and then 0&#x27;s everywhere else.
+
+00:02:21.272 --> 00:02:25.465
+And then we&#x27;re going to AND the x with the mask, and that&#x27;s going to give us the
+
+00:02:25.465 --> 00:02:29.711
+bits in the four positions that we wanted to extract in this example, and then we
+
+00:02:29.711 --> 00:02:31.022
+have 0&#x27;s everywhere else.
+
+00:02:33.892 --> 00:02:40.202
+And then now we&#x27;re going to right-shift this value that we extracted so that it
+
+00:02:40.202 --> 00:02:46.672
+appears in the least significant digits so that we can use it in our computation.
+
+00:02:46.672 --> 00:02:51.015
+So this is a very useful bit trick to know if you&#x27;re working
+
+00:02:51.015 --> 00:02:53.332
+with compressed or encoded data.
+
+00:02:53.333 --> 00:02:58.111
+So let&#x27;s first look at an example of how to run this code before we go
+
+00:02:58.111 --> 00:03:00.015
+into why it actually works.
+
+00:03:00.015 --> 00:03:05.405
+So we&#x27;re going to start with these two words in x and y.
+
+00:03:05.405 --> 00:03:09.545
+We&#x27;re first going to do x equal x XOR y.
+
+00:03:09.545 --> 00:03:11.855
+And now we store the result in x.
+
+00:03:11.855 --> 00:03:15.965
+And this is the result when you do the XOR of these two words.
+
+00:03:15.965 --> 00:03:19.455
+And then now we do y equal to x XOR y.
+
+00:03:19.455 --> 00:03:22.985
+And notice how the value of x here has already changed.
+
+00:03:22.985 --> 00:03:28.325
+So we&#x27;re doing the XOR of these two words and setting that to y.
+
+00:03:28.325 --> 00:03:31.535
+And here this value is actually the same as x.
+
+00:03:31.535 --> 00:03:35.375
+So we&#x27;ve already placed x in y.
+
+00:03:35.375 --> 00:03:37.505
+And, finally, we do another XOR.
+
+00:03:37.505 --> 00:03:41.795
+We set x equal to x XOR y.
+
+00:03:41.795 --> 00:03:44.765
+And then this gives us this value, which is y.
+
+00:03:44.765 --> 00:03:49.515
+So at the end, we&#x27;ve just swapped x and y without using any temporary variable.

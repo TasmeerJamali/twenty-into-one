@@ -1,0 +1,199 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.428
+Today, we&#x27;re going to turn to the world of learning in particular the idea of
+
+00:00:03.428 --> 00:00:07.333
+machine learning which generally refers to the idea where we are not going to give
+
+00:00:07.333 --> 00:00:11.144
+the computer explicit instructions for how to perform a task, but rather, we are
+
+00:00:11.144 --> 00:00:14.954
+going to give the computer access to information in the form of data or patterns
+
+00:00:14.954 --> 00:00:18.908
+that it can learn from, and let the computer try and figure out what those patterns
+
+00:00:18.908 --> 00:00:22.480
+are-- try and understand that data to be able to perform a task on its own.
+
+00:00:22.480 --> 00:00:25.411
+Now machine learning comes in a number of different forms and it&#x27;s
+
+00:00:25.411 --> 00:00:26.210
+a very wide field.
+
+00:00:26.210 --> 00:00:30.336
+So today, we&#x27;ll explore some of the foundational algorithms and ideas that are
+
+00:00:30.336 --> 00:00:33.510
+behind a lot of the different areas within machine learning.
+
+00:00:33.510 --> 00:00:36.846
+And one of the most popular is the idea of supervised machine
+
+00:00:36.846 --> 00:00:38.870
+learning or just supervised learning.
+
+00:00:38.870 --> 00:00:41.570
+And supervised learning is a particular type of task.
+
+00:00:41.570 --> 00:00:46.778
+It refers to the task where we give the computer access to a data set, where that
+
+00:00:46.778 --> 00:00:49.350
+data set consists of input-output pairs.
+
+00:00:49.350 --> 00:00:54.144
+And what we would like the computer to do is we would like our AI to be able to
+
+00:00:54.144 --> 00:00:57.360
+figure out some function that maps inputs to outputs.
+
+00:00:57.360 --> 00:01:00.859
+So we have a whole bunch of data that generally consists of some kind of input--
+
+00:01:00.859 --> 00:01:03.920
+some evidence, some information that the computer will have access to.
+
+00:01:03.920 --> 00:01:08.563
+And we would like the computer, based on that input information, to predict what
+
+00:01:08.563 --> 00:01:10.130
+some output is going to be.
+
+00:01:10.130 --> 00:01:14.191
+And we&#x27;ll give it some data so that the computer can train its model on to begin to
+
+00:01:14.191 --> 00:01:18.251
+understand how it is that this information works, and how it is that the inputs and
+
+00:01:18.251 --> 00:01:19.670
+outputs relate to each other.
+
+00:01:19.670 --> 00:01:23.939
+But ultimately, we hope that our computer will be able to figure out some function
+
+00:01:23.939 --> 00:01:26.750
+that given those inputs, is able to get those outputs.
+
+00:01:27.221 --> 00:01:32.605
+Now another way of making sure we don&#x27;t overfit is to run some experiments and to
+
+00:01:32.605 --> 00:01:38.055
+see whether or not we are able to generalize our model that we&#x27;ve created to other
+
+00:01:38.055 --> 00:01:39.251
+data sets as well.
+
+00:01:39.251 --> 00:01:42.918
+And it&#x27;s for that reason that oftentimes, when you&#x27;re doing a machine learning
+
+00:01:42.918 --> 00:01:46.631
+experiment, when you&#x27;ve got some data and you want to try and come up with some
+
+00:01:46.631 --> 00:01:50.486
+function that predicts given some input, what the output is going to be, you don&#x27;t
+
+00:01:50.486 --> 00:01:54.341
+necessarily want to do your training on all of the data you have available to you.
+
+00:01:54.341 --> 00:01:58.411
+That you could employ a method known as holdout cross-validation.
+
+00:01:58.411 --> 00:02:01.481
+Where in holdout cross-validation, we split up our data.
+
+00:02:01.481 --> 00:02:06.371
+We split up our data into a training set and a testing set.
+
+00:02:06.371 --> 00:02:09.308
+The training set is the set of data that we&#x27;re going to use to
+
+00:02:09.308 --> 00:02:10.871
+train our machine learning model.
+
+00:02:10.871 --> 00:02:16.009
+And the testing set is the set of data that we are going to use in order to test to
+
+00:02:16.009 --> 00:02:19.661
+see how well our machine learning model actually performed.
+
+00:02:19.661 --> 00:02:21.761
+So the learning happens on the training set.
+
+00:02:21.761 --> 00:02:25.661
+We figure out what the parameters should be, we figure out what the right model is.
+
+00:02:25.661 --> 00:02:30.120
+And that we see, all right, now that we&#x27;ve trained the model, see how well it does
+
+00:02:30.120 --> 00:02:33.818
+at predicting things and inside of the testing set, some set of data
+
+00:02:33.818 --> 00:02:35.341
+that we haven&#x27;t seen before.
+
+00:02:35.341 --> 00:02:39.660
+And the hope then is that we&#x27;re going to be able to predict the testing set pretty
+
+00:02:39.660 --> 00:02:44.031
+well if we&#x27;re able to generalize based on the training data that&#x27;s available to us.
+
+00:02:44.031 --> 00:02:47.995
+If we&#x27;ve overfit the training data, though, and we&#x27;re not able to generalize, then
+
+00:02:47.995 --> 00:02:51.862
+when we look at the testing set, it&#x27;s likely going to be the case that we&#x27;re not
+
+00:02:51.862 --> 00:02:55.101
+going to predict things from the testing set nearly as effectively.
+
+00:02:55.101 --> 00:02:59.312
+So this is one method of cross-validation-- validating to make sure that the work we
+
+00:02:59.312 --> 00:03:02.771
+have done is actually going to generalize to other data sets as well.
+
+00:03:03.083 --> 00:03:07.840
+But if we take a look at banknotes1, we take advantage of some other features that
+
+00:03:07.840 --> 00:03:12.343
+exist in scikit-learn, learn where we can really simplify a lot of our logic.
+
+00:03:12.343 --> 00:03:16.649
+That there is a function built into scikit-learn called train_test_split, which will
+
+00:03:16.649 --> 00:03:20.083
+automatically split data into a training group and a testing group.
+
+00:03:20.083 --> 00:03:24.545
+I just have to say what proportion should be in the testing group, something like
+
+00:03:24.545 --> 00:03:27.023
+0.5, half the data, inside the testing group.
+
+00:03:27.023 --> 00:03:31.307
+Then I can fit the model and the training data, make the predictions on the testing
+
+00:03:31.307 --> 00:03:32.803
+data, and then just count up.
+
+00:03:32.803 --> 00:03:37.049
+And scikit-learn has some nice methods for just counting up how many times our
+
+00:03:37.049 --> 00:03:40.533
+testing data matched the predictions, how many times our testing
+
+00:03:40.533 --> 00:03:42.383
+data didn&#x27;t match the predictions.
+
+00:03:42.383 --> 00:03:46.235
+So very quickly, you can write programs with not all that many lines of code-- it&#x27;s
+
+00:03:46.235 --> 00:03:49.483
+maybe, like, 40 lines of code to get through all of these predictions.
+
+00:03:49.483 --> 00:03:52.363
+And then as a result, see how well we&#x27;re able to do.

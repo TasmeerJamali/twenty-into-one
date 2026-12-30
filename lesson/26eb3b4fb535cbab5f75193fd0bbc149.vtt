@@ -1,0 +1,241 @@
+WEBVTT
+
+00:00:00.222 --> 00:00:02.942
+Before we talk about images, we need to talk about hyperlinks.
+
+00:00:02.942 --> 00:00:06.739
+If we want our web page to be interactive and move us around, it would be nice be
+
+00:00:06.739 --> 00:00:09.832
+able to click on one of those what has typically been a blue link.
+
+00:00:09.832 --> 00:00:14.082
+This is actually how we build a hyperlink in our web page.
+
+00:00:14.082 --> 00:00:17.646
+And interestingly enough there&#x27;s another HTML tag called link, which
+
+00:00:17.646 --> 00:00:18.642
+is not a hyperlink.
+
+00:00:18.642 --> 00:00:23.772
+A here stands for anchor, and that&#x27;s how we indicate a hyperlink.
+
+00:00:23.772 --> 00:00:27.422
+A href equals x means go to web page X.
+
+00:00:27.422 --> 00:00:32.808
+And everything between the open A tag and the close A tag is what&#x27;s going to be that
+
+00:00:32.808 --> 00:00:37.232
+underlined blue text that looks like a link that we&#x27;re familiar with.
+
+00:00:37.250 --> 00:00:41.510
+In order to create a link, I&#x27;m going to use a tag called the a tag,
+
+00:00:41.510 --> 00:00:43.154
+short for the anchor tag.
+
+00:00:43.154 --> 00:00:48.611
+And the a tag takes one important attribute, which is called href, for hyperlink
+
+00:00:48.611 --> 00:00:53.454
+reference, which is going to specify what page I would like to link to.
+
+00:00:53.454 --> 00:01:00.101
+So if, for example, I wanted when a user clicks on this link to go to google.com,
+
+00:01:00.101 --> 00:01:04.122
+then I&#x27;d set the href attribute of this tag equal
+
+00:01:04.122 --> 00:01:06.994
+to HTTPS://google.com, for example.
+
+00:01:06.994 --> 00:01:11.824
+Then inside of the a tag, I would specify what text I want to display.
+
+00:01:11.824 --> 00:01:16.078
+What text should the user see such that when the user clicks on that text they&#x27;re
+
+00:01:16.078 --> 00:01:17.234
+taken to the web page?
+
+00:01:17.234 --> 00:01:22.884
+In this case, I&#x27;m just going to say something like, Click here, for instance.
+
+00:01:22.884 --> 00:01:28.344
+Now, if I open up a link.html, this is what the user sees.
+
+00:01:28.344 --> 00:01:30.624
+They see a blue link that says Click here.
+
+00:01:30.624 --> 00:01:37.924
+And when the user does click on that link, they&#x27;re taken to HTTPS://google.com.
+
+00:01:37.924 --> 00:01:42.564
+And it turns out that we can use this href attribute not only to link to different
+
+00:01:42.564 --> 00:01:46.864
+websites altogether, but we can link to different pages on the same website.
+
+00:01:46.864 --> 00:01:52.764
+So, for example, if I wanted to link to that cat page that I designed a moment ago,
+
+00:01:52.764 --> 00:01:58.024
+instead of linking to google.com, I could instead just link to image.html.
+
+00:01:58.024 --> 00:02:03.655
+And now, if I save that and refresh, or if I open up link.html again, now I see a
+
+00:02:03.655 --> 00:02:09.077
+click here link, where when I click on Click here, now I&#x27;m taken to that page,
+
+00:02:09.077 --> 00:02:13.804
+image.html, that happened to have that picture of a cat from before.
+
+00:02:13.804 --> 00:02:17.098
+So using these anchor tags and href attributes, we&#x27;re able to
+
+00:02:17.098 --> 00:02:18.664
+link together multiple pages.
+
+00:02:18.664 --> 00:02:23.251
+So that if we have a website that has many different web pages, we can connect them
+
+00:02:23.251 --> 00:02:26.583
+all together by using a combination of these various different links.
+
+00:02:26.583 --> 00:02:30.298
+In addition to lists, one thing you might imagine is that one of the important
+
+00:02:30.298 --> 00:02:34.196
+things on the web is not just displaying text, but also displaying other types of
+
+00:02:34.196 --> 00:02:35.735
+media, like images, for example.
+
+00:02:35.735 --> 00:02:38.265
+So how might we go about doing that?
+
+00:02:38.265 --> 00:02:42.725
+Well, I can, for example-- let&#x27;s go back into my text editor.
+
+00:02:42.725 --> 00:02:47.440
+Let me create a new file that I&#x27;m going to call image.html, which is going to
+
+00:02:47.440 --> 00:02:50.195
+contain some code for displaying some images.
+
+00:02:50.195 --> 00:02:55.366
+I&#x27;ll go ahead and go into hello.html and copy this text into the page, again, change
+
+00:02:55.366 --> 00:02:56.535
+the title to Image.
+
+00:02:56.535 --> 00:03:01.825
+And now, inside of the body, I&#x27;m going to add a new tag called image.
+
+00:03:01.825 --> 00:03:04.795
+And the image tag has a couple of required attributes.
+
+00:03:04.795 --> 00:03:09.722
+Remember that attributes are what we saw before things, like adding a lang equals en
+
+00:03:09.722 --> 00:03:13.418
+to the top of my page to indicate that this web page is written
+
+00:03:13.418 --> 00:03:14.825
+in English, for example.
+
+00:03:14.825 --> 00:03:19.415
+And the image tag has a couple of required attributes that I need to add.
+
+00:03:19.415 --> 00:03:24.225
+In particular, when I display an image on the page, I need to specify what image I
+
+00:03:24.225 --> 00:03:26.395
+actually want displayed, for example.
+
+00:03:26.395 --> 00:03:32.955
+So I might specify image src, short for source, is going to be equal to what image
+
+00:03:32.955 --> 00:03:36.395
+do I actually want to display on this page.
+
+00:03:36.395 --> 00:03:41.781
+And it just so happens that inside of my folder where I have image.html, I have an
+
+00:03:41.781 --> 00:03:43.225
+image called cat.jpeg.
+
+00:03:43.225 --> 00:03:48.265
+So I&#x27;m just going to specify cat.jpeg as the file name of the image that
+
+00:03:48.265 --> 00:03:49.525
+I want to display.
+
+00:03:49.525 --> 00:03:53.465
+And it turns out that images also have a second required attribute.
+
+00:03:53.465 --> 00:03:58.043
+In addition to the file name or the link to whatever image I want to display, I also
+
+00:03:58.043 --> 00:04:02.457
+need to provide some alternative text, a text-based representation of what you&#x27;re
+
+00:04:02.457 --> 00:04:06.980
+going to see on the image because in some cases, some web browser might not be able
+
+00:04:06.980 --> 00:04:08.615
+to render the image correctly.
+
+00:04:08.615 --> 00:04:12.046
+You might imagine if there&#x27;s some error rendering the image, or if someone&#x27;s on a
+
+00:04:12.046 --> 00:04:15.561
+slow internet connection, or if someone&#x27;s using a screen reader and therefore can&#x27;t
+
+00:04:15.561 --> 00:04:16.535
+actually see the image.
+
+00:04:16.535 --> 00:04:20.475
+We want some text-based representation of that image as well.
+
+00:04:20.475 --> 00:04:24.393
+And so I&#x27;ll provide some Alt text, some alternative text, that can be used to
+
+00:04:24.393 --> 00:04:28.055
+substitute the image in case for some reason we can&#x27;t display the image.
+
+00:04:28.125 --> 00:04:31.950
+Now, notice in particular there&#x27;s something a little bit different about this image
+
+00:04:31.950 --> 00:04:35.963
+tag compared to other tags that we&#x27;ve seen before in the sense that it doesn&#x27;t have
+
+00:04:35.963 --> 00:04:39.928
+a closing tag in the sense that the body had a beginning of the body and an end to
+
+00:04:39.928 --> 00:04:43.845
+the body, our ordered list had a beginning of the ordered list and the end of the
+
+00:04:43.845 --> 00:04:45.876
+unordered list with list items in between.
+
+00:04:45.876 --> 00:04:50.638
+It doesn&#x27;t really make sense for an image, for example, to have the beginning of the
+
+00:04:50.638 --> 00:04:55.174
+image and the end of the image and some content in between, because the image is
+
+00:04:55.174 --> 00:04:59.256
+just a single HTML element that can&#x27;t really have anything inside of it.
+
+00:04:59.256 --> 00:05:02.466
+So in that sense, we don&#x27;t actually need a closing image tag.
+
+00:05:02.466 --> 00:05:04.396
+The image tag is self-closing.
+
+00:05:04.396 --> 00:05:06.276
+It is its own beginning and end.

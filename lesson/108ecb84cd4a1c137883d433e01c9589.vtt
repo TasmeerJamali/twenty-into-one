@@ -1,0 +1,208 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.736
+Just so you&#x27;ve heard the vocabulary, what we&#x27;ve implemented is a paradigm known MVC,
+
+00:00:04.736 --> 00:00:09.508
+Model View Controller, where the view is everything the human sees, the templates,
+
+00:00:09.508 --> 00:00:11.487
+the HTML, the CSS, the JavaScript.
+
+00:00:11.487 --> 00:00:14.621
+The controller is everything that&#x27;s in app.py, the logic that
+
+00:00:14.621 --> 00:00:16.317
+we&#x27;ve actually been implementing.
+
+00:00:16.317 --> 00:00:20.528
+But, as soon as you introduce a database especially or even a global dictionary,
+
+00:00:20.528 --> 00:00:24.687
+then you have the M in MVC, a model, which is where all of your data is stored.
+
+00:00:24.687 --> 00:00:26.277
+Now, you don&#x27;t have to think about it this way.
+
+00:00:26.277 --> 00:00:29.509
+But humans, over time, realized that, wow, most of our web apps
+
+00:00:29.509 --> 00:00:30.997
+follow this similar paradigm.
+
+00:00:30.997 --> 00:00:35.219
+So they started thinking about different components of the application as having
+
+00:00:35.219 --> 00:00:36.697
+these different identifiers.
+
+00:00:36.708 --> 00:00:40.987
+And you can think of each view as something the user might want to see.
+
+00:00:40.987 --> 00:00:43.187
+So let&#x27;s go ahead and just create a default view.
+
+00:00:43.187 --> 00:00:47.137
+In order to create a view in Django, we&#x27;re going to define a function.
+
+00:00:47.137 --> 00:00:49.517
+So this function I&#x27;ll just call index.
+
+00:00:49.517 --> 00:00:53.987
+This function, by convention, takes as argument a request argument.
+
+00:00:53.987 --> 00:00:58.587
+And this is going to be an argument that&#x27;s going to represent the HTTP request that
+
+00:00:58.587 --> 00:01:01.247
+the user made in order to access our web server.
+
+00:01:01.247 --> 00:01:04.863
+So if we want information about that request, we can look inside of this requested
+
+00:01:04.863 --> 00:01:06.627
+object to get access to some other data.
+
+00:01:06.627 --> 00:01:09.537
+And we&#x27;ll take a look at that momentarily too.
+
+00:01:09.537 --> 00:01:11.887
+But now, what would I like for this request to do?
+
+00:01:11.887 --> 00:01:18.402
+Well, what I want to do for now is, let&#x27;s just do something simple and return an
+
+00:01:18.402 --> 00:01:22.147
+HttpResponse of, &quot;Hello, world!,&quot; for example.
+
+00:01:22.147 --> 00:01:25.927
+Now, HttpResponse is a special class created by Django.
+
+00:01:25.927 --> 00:01:28.867
+And so if I want to use it, I&#x27;ll generally need to import it.
+
+00:01:28.867 --> 00:01:32.317
+And so Django is going to give us a lot of features that we might want to use in our
+
+00:01:32.317 --> 00:01:34.905
+web applications, but if we want to use them, we generally have
+
+00:01:34.905 --> 00:01:35.767
+to import them first.
+
+00:01:35.767 --> 00:01:41.203
+And it just so happens-- and I only know this from reading Django&#x27;s documentation--
+
+00:01:41.203 --> 00:01:46.639
+that I can include a line like this, from django.http import HttpResponse, to say I
+
+00:01:46.639 --> 00:01:50.437
+would like to import the ability to give an HTTP response.
+
+00:01:50.437 --> 00:01:53.737
+And now what I have is a function representing my view.
+
+00:01:53.737 --> 00:01:55.457
+This function is called index.
+
+00:01:55.457 --> 00:02:00.110
+And what the index function does is it just returns an HTTP
+
+00:02:00.110 --> 00:02:01.778
+response of, &quot;Hello, world!&quot;
+
+00:02:01.792 --> 00:02:04.740
+So what was happening there is that I typed in a URL.
+
+00:02:04.740 --> 00:02:06.540
+That URL went to Django.
+
+00:02:06.540 --> 00:02:10.603
+And Django looked at that URL and looked at my urls.py file and said, you know,
+
+00:02:10.603 --> 00:02:14.100
+anytime something starts with /hello, that belongs to the hello app.
+
+00:02:14.100 --> 00:02:18.867
+And inside of our hello configuration, we said that when we go to the default route,
+
+00:02:18.867 --> 00:02:20.740
+we should run the index function.
+
+00:02:20.740 --> 00:02:25.270
+And the index function returns this &quot;Hello, world!&quot; response.
+
+00:02:25.270 --> 00:02:27.180
+And now we can begin to change that response.
+
+00:02:27.180 --> 00:02:31.800
+We can begin to adjust what it is that views.py is actually doing.
+
+00:02:31.800 --> 00:02:33.390
+Right now it says &quot;Hello, world.&quot;
+
+00:02:33.390 --> 00:02:37.051
+But if I want to change it to just say, like, hello, for example, I
+
+00:02:37.051 --> 00:02:37.980
+can just edit it.
+
+00:02:38.083 --> 00:02:41.837
+And the reason why all this is happening, the way we&#x27;re getting to that final
+
+00:02:41.837 --> 00:02:46.221
+position is because you urls says that when I have a URL that just is a string like
+
+00:02:46.221 --> 00:02:48.650
+someone&#x27;s name, we&#x27;ll call the greet function.
+
+00:02:48.650 --> 00:02:53.940
+The greet function inside of views.py is taking the name as an argument, rendering
+
+00:02:53.940 --> 00:02:59.166
+the greet.html template, and passing in that name as part of the context, part of
+
+00:02:59.166 --> 00:03:01.230
+what the template has access to.
+
+00:03:01.230 --> 00:03:05.810
+And inside of greet.html, here is the actual HTML file.
+
+00:03:05.810 --> 00:03:09.870
+Here is where we then plug in the value of name.
+
+00:03:09.870 --> 00:03:13.000
+So it&#x27;s a lot happening across a lot of different files.
+
+00:03:13.000 --> 00:03:16.982
+But the reason for all of these various different files is to help keep things
+
+00:03:16.982 --> 00:03:21.271
+separate, to have one file that is just responsible for URLs and directing people to
+
+00:03:21.271 --> 00:03:23.670
+what should happen when those URLs are clicked.
+
+00:03:23.670 --> 00:03:28.044
+Then we have one file, views.py, that is entirely responsible for deciding, , on
+
+00:03:28.044 --> 00:03:32.473
+this particular view what template should be rendered, what information should be
+
+00:03:32.473 --> 00:03:33.730
+passed in this context.
+
+00:03:33.730 --> 00:03:38.562
+And then I separately have a file for each of my HTML templates that are saying what
+
+00:03:38.562 --> 00:03:40.460
+does the page actually look like.
+
+00:03:40.460 --> 00:03:45.458
+And so if you start to begin to think about the separation of components inside of a
+
+00:03:45.458 --> 00:03:49.147
+web application, it can help to make the structure of a Django
+
+00:03:49.147 --> 00:03:50.243
+application a little bit clearer.

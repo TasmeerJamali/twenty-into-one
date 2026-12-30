@@ -1,0 +1,199 @@
+WEBVTT
+
+00:00:00.466 --> 00:00:04.156
+We also define T of infinity to be the span.
+
+00:00:04.156 --> 00:00:08.799
+The span is also called the critical path length, or the computational
+
+00:00:08.799 --> 00:00:10.126
+depth, of the graph.
+
+00:00:10.126 --> 00:00:17.856
+And this is equal to the longest directed path you can find in this graph.
+
+00:00:17.856 --> 00:00:20.706
+So in this example, the longest path is 9.
+
+00:00:20.706 --> 00:00:26.370
+So one of the students answered 9 earlier, and this is actually the
+
+00:00:26.370 --> 00:00:27.976
+span of this graph.
+
+00:00:27.976 --> 00:00:31.996
+So there are 9 nodes along this path here, and that&#x27;s the longest one you can find.
+
+00:00:37.896 --> 00:00:43.968
+And we call this T of infinity because that&#x27;s actually the execution time of this
+
+00:00:43.968 --> 00:00:46.830
+program if you had an infinite number of processors.
+
+00:00:47.535 --> 00:00:51.095
+So there are two laws that are going to relate these quantities.
+
+00:00:51.095 --> 00:00:57.242
+So the work law says that T sub P is greater than or equal to T sub 1 divided by P.
+
+00:00:57.242 --> 00:01:03.463
+So this says that the execution time on P processors has to be greater than or equal
+
+00:01:03.463 --> 00:01:08.795
+to the work of the program divided by the number of processors you have.
+
+00:01:08.795 --> 00:01:11.865
+Does anyone see why the work law is true?
+
+00:01:11.865 --> 00:01:17.802
+So the answer is that if you have P processors, on each time stub, you can do, at
+
+00:01:17.802 --> 00:01:18.755
+most, P work.
+
+00:01:18.755 --> 00:01:24.588
+So if you multiply both sides by P, you get P times T sub P is greater
+
+00:01:24.588 --> 00:01:26.255
+than or equal to T1.
+
+00:01:26.255 --> 00:01:30.840
+If P times T sub P was less than T1, then that means you&#x27;re not done with the
+
+00:01:30.840 --> 00:01:34.115
+computation, because you haven&#x27;t done all the work yet.
+
+00:01:34.115 --> 00:01:40.229
+So the work law says that T sub P has to be greater than or equal to T1 over P.
+
+00:01:40.229 --> 00:01:40.534
+Any
+
+00:01:40.534 --> 00:01:42.545
+questions on the work law?
+
+00:01:45.675 --> 00:01:47.385
+So let&#x27;s look at another law.
+
+00:01:47.385 --> 00:01:49.125
+This is called the span law.
+
+00:01:49.125 --> 00:01:54.225
+It says that T sub P has to be greater than or equal to T sub infinity.
+
+00:01:54.225 --> 00:01:59.601
+So the execution time on P processors has to be at least execution time on an
+
+00:01:59.601 --> 00:02:01.695
+infinite number of processors.
+
+00:02:01.695 --> 00:02:05.555
+Anyone know why the span law has to be true?
+
+00:02:05.555 --> 00:02:10.179
+So another way to see this is that if you had an infinite number of processors, you
+
+00:02:10.179 --> 00:02:12.575
+can actually simulate a P processor system.
+
+00:02:12.575 --> 00:02:17.405
+You just use P of the processors and leave all the remaining processors idle.
+
+00:02:17.405 --> 00:02:19.775
+And that can&#x27;t slow down your program.
+
+00:02:19.775 --> 00:02:24.457
+So therefore, you have that T sub P has to be greater than or equal
+
+00:02:24.457 --> 00:02:25.715
+to T sub infinity.
+
+00:02:25.715 --> 00:02:29.435
+If you add more processors to it, the running time can&#x27;t go up.
+
+00:02:29.875 --> 00:02:34.942
+So because the span law says that TP has to be at least T infinity, the maximum
+
+00:02:34.942 --> 00:02:41.442
+possible speedup is just going to be T1 divided by T infinity, and that&#x27;s the
+
+00:02:41.442 --> 00:02:44.143
+parallelism of your computation.
+
+00:02:44.143 --> 00:02:46.663
+This is a maximum possible speedup you can get.
+
+00:02:46.663 --> 00:02:53.160
+Another way to view this is that it&#x27;s equal to the average amount of work that you
+
+00:02:53.160 --> 00:02:55.205
+have to do per step along the span.
+
+00:02:55.208 --> 00:02:58.802
+So here&#x27;s the typical way of parallelizing matrix multiplication.
+
+00:02:58.802 --> 00:03:03.632
+I take the two outer loops and I parallelize them.
+
+00:03:03.632 --> 00:03:09.664
+I can&#x27;t easily parallelize the inner loop, because if I do, I get a race condition,
+
+00:03:09.664 --> 00:03:14.729
+because I&#x27;ll have two iterations that are both trying to update C of i, j.
+
+00:03:14.729 --> 00:03:15.404
+So I
+
+00:03:15.404 --> 00:03:20.128
+can&#x27;t just parallelize k, so I&#x27;m just going to parallelize i and j.
+
+00:03:20.128 --> 00:03:21.218
+The work for
+
+00:03:21.218 --> 00:03:22.162
+this is what?
+
+00:03:24.822 --> 00:03:25.992
+Triply-nested loop.
+
+00:03:30.302 --> 00:03:30.812
+n cubed.
+
+00:03:30.812 --> 00:03:37.164
+Everybody knows-- matrix multiplication, unless you do something clever like
+
+00:03:37.164 --> 00:03:44.100
+Strassen, or one of the more recent-- Virgie Williams algorithm-- you know that the
+
+00:03:44.100 --> 00:03:48.362
+running time for the standard algorithm is n cubed.
+
+00:03:48.362 --> 00:03:50.742
+The span for this is what?
+
+00:03:50.742 --> 00:03:51.242
+Yeah.
+
+00:03:51.242 --> 00:03:57.909
+That inner loop is linear size, and then you&#x27;ve got two log n&#x27;s-- log n plus log n
+
+00:03:57.909 --> 00:03:59.942
+plus n-- so it&#x27;s order n.
+
+00:03:59.942 --> 00:04:04.472
+So the parallelism is around n squared.
+
+00:04:04.472 --> 00:04:11.910
+If I ignore constants, and I said I was working on matrices of, say, 1,000 by 1,000
+
+00:04:11.910 --> 00:04:19.257
+or so, the parallelism is something like n squared, which is about-- 1,000 squared
+
+00:04:19.257 --> 00:04:20.422
+is a million.
+
+00:04:20.422 --> 00:04:21.802
+Wow.
+
+00:04:21.802 --> 00:04:23.572
+That&#x27;s a lot of parallelism.

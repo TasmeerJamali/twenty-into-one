@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00:00.162 --> 00:00:03.212
+So the first thing that I&#x27;m going to do is define a constant.
+
+00:00:03.212 --> 00:00:07.532
+So I mentioned gravity before.
+
+00:00:07.532 --> 00:00:12.572
+Gravity is going to be a constant value just like it is in real life.
+
+00:00:12.572 --> 00:00:13.812
+I&#x27;m going to define it to 20.
+
+00:00:13.812 --> 00:00:15.102
+It&#x27;s just some arbitrary value.
+
+00:00:15.102 --> 00:00:19.052
+This is a value that I decided felt right, but you can tune this however you want.
+
+00:00:19.052 --> 00:00:20.832
+There&#x27;s no right or wrong way to do it.
+
+00:00:20.832 --> 00:00:24.814
+The less the gravity is, the slower it&#x27;ll fall, and the more you&#x27;ll feel like you&#x27;re
+
+00:00:24.814 --> 00:00:27.232
+sort of in outer space, or on the moon, or whatnot.
+
+00:00:30.002 --> 00:00:37.099
+We&#x27;re going to also go ahead, and define-- recall that we need some way to keep
+
+00:00:37.099 --> 00:00:40.782
+track of how our how our bird is falling.
+
+00:00:40.782 --> 00:00:42.572
+We want a velocity, a y velocity.
+
+00:00:42.572 --> 00:00:45.615
+This is going to update our position each frame, and it&#x27;s going to make
+
+00:00:45.615 --> 00:00:46.772
+it feel like we&#x27;re falling.
+
+00:00:46.772 --> 00:00:48.772
+So we&#x27;re going to set our initial velocity to 0.
+
+00:00:48.772 --> 00:00:50.522
+The bird&#x27;s just going to be in the middle.
+
+00:00:50.522 --> 00:00:51.580
+It&#x27;s not going be falling yet.
+
+00:00:52.023 --> 00:00:56.269
+So remember, in our main file we assumed that we had an update function, but we
+
+00:00:56.269 --> 00:00:58.203
+haven&#x27;t actually implemented it yet.
+
+00:00:58.203 --> 00:00:59.703
+So we&#x27;re going to do that right now.
+
+00:00:59.703 --> 00:01:03.213
+We&#x27;re going to say birdupdate dt.
+
+00:01:03.213 --> 00:01:10.945
+We&#x27;re going to pass it in the same dt that we use in our main file, and we&#x27;re going
+
+00:01:10.945 --> 00:01:18.770
+to go ahead, and just say our velocity is equal to our current velocity plus gravity
+
+00:01:18.770 --> 00:01:20.353
+times delta time.
+
+00:01:20.353 --> 00:01:22.443
+We&#x27;re just going to scale gravity by delta time.
+
+00:01:22.443 --> 00:01:26.941
+So it will move the same amount no matter whether we&#x27;re running at 10 frames per
+
+00:01:26.941 --> 00:01:28.683
+second or 60 frames per second.
+
+00:01:28.683 --> 00:01:32.115
+And then we&#x27;re going to go ahead-- we have a velocity, but it&#x27;s not actually
+
+00:01:32.115 --> 00:01:33.063
+changing our y value.
+
+00:01:33.063 --> 00:01:35.313
+The y value is what ultimately moves us on the screen.
+
+00:01:35.313 --> 00:01:38.853
+So we need to apply our new delta y to our y.
+
+00:01:38.853 --> 00:01:41.913
+So we&#x27;re going to go ahead, and just do that.
+
+00:01:41.913 --> 00:01:47.033
+Self.y gets self.y way plus self dot delta y, dy.
+
+00:01:47.033 --> 00:01:52.957
+And so if I go back into bird3, assuming I saved everything, we should just fall
+
+00:01:52.957 --> 00:01:55.623
+straight to the screen, which we do.
+
+00:01:55.623 --> 00:02:01.027
+Not terribly useful, but notice it&#x27;s slightly hard to tell, maybe, but it does move
+
+00:02:01.027 --> 00:02:06.496
+faster, and faster, frame by frame because that delta y is increasing as well as our
+
+00:02:06.496 --> 00:02:10.663
+y, and that delta y is getting applied to our y, frame by frame.
+
+00:02:10.663 --> 00:02:11.703
+I&#x27;ll do it one more time.
+
+00:02:11.703 --> 00:02:12.873
+It&#x27;s just funny to look at.
+
+00:02:12.873 --> 00:02:15.933
+All right, so we have basic gravity.
+
+00:02:15.933 --> 00:02:17.343
+Super basic computation.
+
+00:02:17.343 --> 00:02:23.758
+Just keep track of some gravity constant, delta y, increase that, and apply that to
+
+00:02:23.758 --> 00:02:25.703
+your y, and that gives you gravity.

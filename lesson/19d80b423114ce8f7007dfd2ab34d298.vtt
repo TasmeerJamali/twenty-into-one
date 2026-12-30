@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.028 --> 00:00:03.758
+So let&#x27;s start talking about features.
+
+00:00:03.758 --> 00:00:06.638
+I&#x27;ve got a set of examples, labeled or not.
+
+00:00:06.638 --> 00:00:12.144
+I need to decide what is it about those examples that&#x27;s useful to use when I want to
+
+00:00:12.144 --> 00:00:15.028
+decide what&#x27;s close to another thing or not.
+
+00:00:15.028 --> 00:00:19.278
+And one of the problems is, if it was really easy, it would be really easy.
+
+00:00:19.278 --> 00:00:22.188
+Features don&#x27;t always capture what you want.
+
+00:00:22.188 --> 00:00:25.728
+I&#x27;m going to belabor that football analogy, but why did I pick height and weight.
+
+00:00:25.728 --> 00:00:27.988
+Because it was easy to find.
+
+00:00:27.988 --> 00:00:30.990
+You know, if you work for the New England Patriots, what is the thing that you
+
+00:00:30.990 --> 00:00:33.338
+really look for when you&#x27;re asking, what&#x27;s the right feature?
+
+00:00:33.338 --> 00:00:35.338
+It&#x27;s probably some other combination of things.
+
+00:00:35.338 --> 00:00:39.628
+So you, as a designer, have to say what are the features I want to use.
+
+00:00:39.628 --> 00:00:43.771
+That quote, by the way, is from one of the great statisticians of the 20th century,
+
+00:00:43.771 --> 00:00:45.318
+which I think captures it well.
+
+00:00:45.318 --> 00:00:50.628
+So feature engineering, as you, as a programmer, comes down to deciding both what
+
+00:00:50.628 --> 00:00:55.937
+are the features I want to measure in that vector that I&#x27;m going to put together,
+
+00:00:55.937 --> 00:00:57.917
+and how do I decide relative ways to weight it?
+
+00:00:58.278 --> 00:01:01.038
+Another important lesson is that features matter.
+
+00:01:05.228 --> 00:01:08.698
+Which features matter?
+
+00:01:08.698 --> 00:01:10.168
+It matters whether they&#x27;re normalized.
+
+00:01:15.618 --> 00:01:22.037
+And in some cases you can even weight them if you want to make some features more
+
+00:01:22.037 --> 00:01:24.098
+important than the others.
+
+00:01:24.098 --> 00:01:34.238
+Features need to be relevant to the kind of knowledge that you hope to acquire.
+
+00:01:34.238 --> 00:01:40.140
+For example, when I was trying to look at the eating habits of mammals, I chose
+
+00:01:40.140 --> 00:01:46.267
+features based upon teeth, not features based upon how much hair they had or their
+
+00:01:46.267 --> 00:01:48.808
+color of the lengths of the tails.
+
+00:01:48.808 --> 00:01:53.943
+I chose something that I had domain knowledge which would suggest that it was
+
+00:01:53.943 --> 00:01:56.678
+probably relevant to the problem at hand.
+
+00:01:56.678 --> 00:01:57.928
+Question at hand.
+
+00:02:00.558 --> 00:02:02.928
+And then we discovered it was.
+
+00:02:02.928 --> 00:02:07.738
+Just as here, I said, well, maybe education has something to do with income.
+
+00:02:07.738 --> 00:02:11.938
+We ran it and we discovered, thank goodness, that it does.
+
+00:02:14.868 --> 00:02:15.268
+OK.
+
+00:02:15.268 --> 00:02:18.608
+So I probably told you ten times that features matter.
+
+00:02:18.608 --> 00:02:22.768
+If not, I should have because they do.
+
+00:02:22.768 --> 00:02:27.147
+And it&#x27;s probably the most important thing to get right in doing machine learning.
+
+00:02:27.260 --> 00:02:40.879
+Whenever you&#x27;re doing any kind of learning, including clustering, feature,
+
+00:02:40.879 --> 00:02:47.320
+selection, and scaling is critical.
+
+00:02:51.360 --> 00:02:57.040
+It is where most of the thinking ends up going.
+
+00:02:57.040 --> 00:02:59.900
+And then the rest gets to be fairly mechanical.
+
+00:03:03.150 --> 00:03:08.070
+How do we decide what features to use and how to scale them?
+
+00:03:08.070 --> 00:03:11.250
+We do that using domain knowledge.
+
+00:03:14.420 --> 00:03:21.749
+So we actually have to think about the objects that we&#x27;re trying to learn about and
+
+00:03:21.749 --> 00:03:25.810
+what the objective of the learning process is.
+
+00:03:28.820 --> 00:03:34.657
+So continuing, how do we do the scaling?
+
+00:03:35.224 --> 00:03:42.911
+So for example, I&#x27;m a banker, and I&#x27;m trying to predict some score-- let&#x27;s call it
+
+00:03:42.911 --> 00:03:44.974
+y-- without the noise.
+
+00:03:44.974 --> 00:03:48.914
+So I&#x27;m trying to predict what is going to be your score.
+
+00:03:48.914 --> 00:03:54.285
+And that&#x27;s something that should be telling me how likely you are to reimburse your
+
+00:03:54.285 --> 00:03:57.004
+loan on time or do you have late payments.
+
+00:03:57.004 --> 00:04:02.109
+Or actually, maybe these days bankers are actually looking at how much late fees
+
+00:04:02.109 --> 00:04:04.024
+will I be collecting from you.
+
+00:04:04.024 --> 00:04:06.692
+Maybe that&#x27;s what they are more after rather than making sure
+
+00:04:06.692 --> 00:04:08.004
+that you reimburse everything.
+
+00:04:08.004 --> 00:04:10.324
+So they&#x27;re trying to maximize this number of late fees.
+
+00:04:10.324 --> 00:04:15.822
+And they collect a bunch of things about you-- definitely your credit score, but
+
+00:04:15.822 --> 00:04:20.427
+maybe your zip code, profession, years of education, family status,
+
+00:04:20.427 --> 00:04:21.664
+a bunch of things.
+
+00:04:21.664 --> 00:04:24.074
+One might be your shoe size.
+
+00:04:24.074 --> 00:04:28.939
+And they want to know-- maybe shoe is actually a good explanation for how much fees
+
+00:04:28.939 --> 00:04:31.284
+they&#x27;re going to be collecting from you.
+
+00:04:31.284 --> 00:04:34.412
+But as you can imagine, this would be a controversial thing to bring, and people
+
+00:04:34.412 --> 00:04:36.524
+might want to test for their shoe size is a good idea.
+
+00:04:36.524 --> 00:04:41.859
+And so they would just look at the j corresponding to shoe size and test whether
+
+00:04:41.859 --> 00:04:44.994
+shoe size should appear or not in this formula.
+
+00:04:44.994 --> 00:04:47.924
+And that&#x27;s essentially the kind of thing that people are going to do.
+
+00:04:47.924 --> 00:04:54.047
+Now, if I do genomics and I&#x27;m trying to predict the size, the girth, of a pumpkin
+
+00:04:54.047 --> 00:05:00.398
+for a competition based on some available genomic data, then I can test whether gene
+
+00:05:00.398 --> 00:05:06.295
+j, which is called-- I don&#x27;t know-- pea snap 24-- they always have these crazy
+
+00:05:06.295 --> 00:05:09.244
+names-- appears or not in this formula.
+
+00:05:09.244 --> 00:05:13.287
+Is the gene pea snap 24 going to be important or not for the size
+
+00:05:13.287 --> 00:05:14.594
+of the final pumpkin?
+
+00:05:14.594 --> 00:05:16.934
+So those are definitely the important things.
+
+00:05:16.934 --> 00:05:22.412
+And definitely, we want to put beta j not equal to 0 as the alternative because
+
+00:05:22.412 --> 00:05:24.817
+that&#x27;s where scientific discovery shows up.

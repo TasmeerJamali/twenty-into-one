@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.099 --> 00:00:01.909
+What if I want to do something in two dimensions?
+
+00:00:01.969 --> 00:00:06.130
+We&#x27;ll recall that we moved to the underground of Mario Brothers here and we had like
+
+00:00:06.130 --> 00:00:07.319
+a 3 by 3 grid of bricks.
+
+00:00:07.529 --> 00:00:08.169
+How can we do that?
+
+00:00:08.319 --> 00:00:12.099
+Well, see, we had nested 4 loops using I and J back in the day.
+
+00:00:12.579 --> 00:00:14.399
+And I can do the same thing in Python.
+
+00:00:14.569 --> 00:00:19.959
+Let me go back into VS code here and let me do one outer loop for I in range of 3.
+
+00:00:20.289 --> 00:00:24.119
+Then let me do an inner loop for J in range of 3.
+
+00:00:24.369 --> 00:00:29.449
+Then let me go ahead and print out a hash, but let me learn from my past mistakes.
+
+00:00:29.649 --> 00:00:34.279
+I don&#x27;t want to print out a new line every time, so let&#x27;s override that default.
+
+00:00:34.449 --> 00:00:40.139
+But after each row, let&#x27;s print a new line so that down here I can go and Mario.ie,
+
+00:00:40.139 --> 00:00:43.019
+run it, and I&#x27;ve got my 3 by 3. of bricks.
+
+00:00:43.139 --> 00:00:48.490
+I could change this a little bit and call this row and column, even though here too,
+
+00:00:48.490 --> 00:00:53.331
+even more so I&#x27;m not literally using row and column anywhere explicitly, but
+
+00:00:53.331 --> 00:00:58.172
+semantically it kind of explains maybe a little clearer to the reader what&#x27;s
+
+00:00:58.172 --> 00:00:59.319
+actually going on.
+
+00:00:59.539 --> 00:01:03.822
+So that might help, but we can tighten this up too, right, if I just want to print a
+
+00:01:03.822 --> 00:01:04.179
+3 by 3.
+
+00:01:04.449 --> 00:01:08.757
+Well, I know that the top thing here will iterate 3 times, and I know how to very
+
+00:01:08.757 --> 00:01:13.171
+elegantly print things out with a one liner, so I could just print out a hash times
+
+00:01:13.171 --> 00:01:13.969
+3 in this case.
+
+00:01:14.219 --> 00:01:18.739
+And then down here I can go to Pythonomaiodai and voila, I&#x27;m back in business too.
+
+00:01:19.042 --> 00:01:23.258
+Second one I&#x27;m going to use is called the law of multiplication.
+
+00:01:23.258 --> 00:01:29.755
+And this says when I have nested statements or nested loops, I need
+
+00:01:29.755 --> 00:01:31.888
+to reason about those.
+
+00:01:31.888 --> 00:01:36.570
+And in that case, what I want to argue-- or not argue-- state is that the order of
+
+00:01:36.570 --> 00:01:38.398
+growth here is a multiplication.
+
+00:01:38.398 --> 00:01:42.834
+That is, when I have nested things, I figure out what&#x27;s the order of growth of the
+
+00:01:42.834 --> 00:01:47.271
+inner part, what&#x27;s the order growth of the outer part, and I&#x27;m going to multiply--
+
+00:01:47.271 --> 00:01:51.599
+bleh, try again-- I&#x27;m going to multiply together those orders of growth, get the
+
+00:01:51.599 --> 00:01:52.898
+overall order of growth.
+
+00:01:52.898 --> 00:01:54.868
+If you think about it, it makes sense.
+
+00:01:54.868 --> 00:01:56.458
+Look at my little example here.
+
+00:01:56.458 --> 00:01:57.708
+It&#x27;s a trivial little example.
+
+00:01:57.708 --> 00:02:01.858
+But I&#x27;m looping for i from 0 up to n.
+
+00:02:01.858 --> 00:02:05.218
+For every value of i, I&#x27;m looping for j from 0 up to n.
+
+00:02:05.218 --> 00:02:07.088
+And then I&#x27;m printing out A.
+
+00:02:07.088 --> 00:02:07.998
+I&#x27;m the Fonz.
+
+00:02:07.998 --> 00:02:10.618
+I&#x27;m saying heyyy a lot.
+
+00:02:10.618 --> 00:02:11.118
+Oh, come on.
+
+00:02:11.118 --> 00:02:13.328
+At least throw something, I mean, when it&#x27;s that bad.
+
+00:02:13.328 --> 00:02:13.928
+Right?
+
+00:02:13.928 --> 00:02:15.468
+Want to make sure you&#x27;re still awake.
+
+00:02:15.468 --> 00:02:15.678
+OK.
+
+00:02:15.678 --> 00:02:16.398
+You get the idea.
+
+00:02:16.398 --> 00:02:21.108
+But what I want to show you here is notice the order of growth.
+
+00:02:21.108 --> 00:02:23.148
+That&#x27;s order n.
+
+00:02:23.148 --> 00:02:23.988
+Right?
+
+00:02:23.988 --> 00:02:26.088
+I&#x27;m doing that n times.
+
+00:02:26.088 --> 00:02:28.398
+But I&#x27;m doing that for each value of i.
+
+00:02:28.398 --> 00:02:31.848
+The outer piece here loops also n times.
+
+00:02:31.848 --> 00:02:34.178
+For each value of i, I&#x27;m doing order n things.
+
+00:02:34.178 --> 00:02:39.518
+So I&#x27;m doing order of n times order of n steps.
+
+00:02:39.518 --> 00:02:44.848
+And by that law, that is the same order of n times n or n squared.
+
+00:02:44.848 --> 00:02:48.598
+So this is a quadratic expression.
+
+00:02:48.598 --> 00:02:49.888
+You&#x27;re going to see that a lot.
+
+00:02:49.888 --> 00:02:54.338
+Nested loops typically have that kind of behavior.

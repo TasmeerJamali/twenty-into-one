@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.792
+There is a kind of a movement or a philosophy called test-driven development, which
+
+00:00:04.792 --> 00:00:08.499
+argues you should write tests before you even write your code.
+
+00:00:08.499 --> 00:00:11.823
+And by writing your tests, you kind of get your mind around what you
+
+00:00:11.823 --> 00:00:12.849
+want your code to do.
+
+00:00:12.849 --> 00:00:15.399
+And then you write code to pass those tests.
+
+00:00:15.399 --> 00:00:18.891
+On the other hand, folks might say, well, I just want to get something done, I&#x27;ll
+
+00:00:18.891 --> 00:00:20.529
+write the code, and then I&#x27;ll test it.
+
+00:00:20.529 --> 00:00:22.869
+There&#x27;s arguments on both sides to be made.
+
+00:00:22.869 --> 00:00:26.261
+It&#x27;s going up to you and your team to decide when you want to test and
+
+00:00:26.261 --> 00:00:27.279
+how you want to test.
+
+00:00:27.542 --> 00:00:29.742
+Now, what is test-driven development?
+
+00:00:29.742 --> 00:00:34.032
+Well, it is an answer to when and how we should write our tests.
+
+00:00:34.032 --> 00:00:37.076
+And central to this philosophy is that tests should be at the
+
+00:00:37.076 --> 00:00:38.772
+heart of your development process.
+
+00:00:38.772 --> 00:00:43.283
+In fact, it even argues you should probably be writing tests before
+
+00:00:43.283 --> 00:00:44.562
+you write the code.
+
+00:00:44.562 --> 00:00:49.724
+Now, let&#x27;s consider here, I want to write a function that says hello to a user, one
+
+00:00:49.724 --> 00:00:50.532
+like a greet.
+
+00:00:50.532 --> 00:00:55.421
+Well, to make that happen, I should probably first write the tests for that code and
+
+00:00:55.421 --> 00:00:56.992
+then write the code itself.
+
+00:00:56.992 --> 00:01:00.402
+So let&#x27;s do just that now over in RStudio.
+
+00:01:00.402 --> 00:01:05.878
+Come back over here, and create a file that will test this function called greet
+
+00:01:05.878 --> 00:01:07.452
+that doesn&#x27;t yet exist.
+
+00:01:07.452 --> 00:01:09.702
+I&#x27;ll do file.create.
+
+00:01:09.702 --> 00:01:14.532
+And then I&#x27;ll say I want to create this file called test-greet.R.
+
+00:01:14.532 --> 00:01:19.154
+And I&#x27;ll say-- it was created here-- I&#x27;ll go ahead and go to my File Explorer and
+
+00:01:19.154 --> 00:01:20.352
+open up test-greet.R.
+
+00:01:20.352 --> 00:01:25.031
+And now I could start defining some tests to test this code that
+
+00:01:25.031 --> 00:01:26.712
+doesn&#x27;t even exist yet.
+
+00:01:26.712 --> 00:01:28.732
+But why would I do that?
+
+00:01:28.732 --> 00:01:34.747
+Well, by writing tests, I make it much clearer to me and to others what it is I want
+
+00:01:34.747 --> 00:01:35.892
+this code to do.
+
+00:01:35.892 --> 00:01:40.611
+And once I have in mind what I want the code to do, I&#x27;m better able
+
+00:01:40.611 --> 00:01:42.442
+to write that code itself.
+
+00:01:42.442 --> 00:01:48.139
+So the very first thing I probably want to test here is what that test-- the greet
+
+00:01:48.139 --> 00:01:52.932
+function that it can say, let&#x27;s say, hello to a user, just like this.
+
+00:01:52.932 --> 00:01:57.986
+That&#x27;s the core part of this greet function I&#x27;m going to write, that it says hello
+
+00:01:57.986 --> 00:01:58.602
+to a user.
+
+00:01:58.602 --> 00:02:02.262
+And now, I could define some test cases to make sure that this is the reality.
+
+00:02:02.262 --> 00:02:04.302
+Why don&#x27;t I go ahead and define at least one?
+
+00:02:04.302 --> 00:02:10.713
+And I&#x27;ll say I&#x27;m going to expect that if I were to run greet and give it as input,
+
+00:02:10.713 --> 00:02:16.732
+Carter, I would get back as the return value now hello, comma, space, Carter.
+
+00:02:16.732 --> 00:02:21.638
+So here is my very first test and test case for this function greet
+
+00:02:21.638 --> 00:02:23.322
+that doesn&#x27;t yet exist.
+
+00:02:23.931 --> 00:02:27.580
+So one way we can imagine testing our code is just by including a number of these
+
+00:02:27.580 --> 00:02:28.841
+different assert statements.
+
+00:02:28.841 --> 00:02:31.550
+If I want to verify that my code is correct, I can write
+
+00:02:31.550 --> 00:02:33.291
+various different assert statements.
+
+00:02:33.291 --> 00:02:36.885
+And for a function that&#x27;s fairly simple, like the square function, probably not too
+
+00:02:36.885 --> 00:02:38.531
+many tests that I would need to write.
+
+00:02:38.531 --> 00:02:42.318
+But you can imagine for more complex functions that have multiple different
+
+00:02:42.318 --> 00:02:46.457
+conditional branches, being able to assert that no matter which conditional branch
+
+00:02:46.457 --> 00:02:50.345
+the program chooses to follow that the code will actually be correct can be a
+
+00:02:50.345 --> 00:02:52.011
+valuable thing to be able to say.
+
+00:02:52.011 --> 00:02:56.415
+And this can be helpful too when in working on a larger project, you want to deal
+
+00:02:56.415 --> 00:02:59.841
+with the problem of bugs that might appear inside of a project.
+
+00:02:59.841 --> 00:03:03.679
+And this gets at the idea of test-driven development, developing while keeping this
+
+00:03:03.679 --> 00:03:04.881
+notion of testing in mind.
+
+00:03:04.881 --> 00:03:08.930
+And one of the best practices would be if ever you&#x27;re working on a program of your
+
+00:03:08.930 --> 00:03:12.881
+own and you encounter some bug in the program, you&#x27;ll first want to fix the bug.
+
+00:03:12.881 --> 00:03:16.548
+But then you&#x27;ll want to write a test that verifies that the new
+
+00:03:16.548 --> 00:03:18.411
+behavior is working as expected.
+
+00:03:18.411 --> 00:03:21.821
+And once you&#x27;ve written these tests, these tests can start to grow over time.
+
+00:03:21.821 --> 00:03:25.743
+And as you continue working on your project, you can always run those existing set
+
+00:03:25.743 --> 00:03:29.570
+of tests to make sure that nothing-- no new changes that you make to the program
+
+00:03:29.570 --> 00:03:33.588
+down the line, no future features that you add or changes you might make-- are going
+
+00:03:33.588 --> 00:03:35.501
+to break anything that was there before.
+
+00:03:35.501 --> 00:03:39.232
+And this is especially valuable, as programs start to get more complex and testing
+
+00:03:39.232 --> 00:03:43.009
+everything by hand would start to become a very tedious process, to be able to just
+
+00:03:43.009 --> 00:03:46.786
+automate the process of just run a whole bunch of tests on all of the things that I
+
+00:03:46.786 --> 00:03:50.381
+know that I would like the program to do and making sure they work as expected.
+
+00:03:50.381 --> 00:03:52.200
+That can be quite helpful.

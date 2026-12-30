@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.214 --> 00:00:08.085
+So lecture three of four in the shortest path module and today we&#x27;ll finally
+
+00:00:08.085 --> 00:00:15.024
+confront our nemesis, which are negative cycles and negative edges.
+
+00:00:15.024 --> 00:00:21.274
+And we will describe an algorithm that is due to two different people.
+
+00:00:21.274 --> 00:00:24.164
+They didn&#x27;t collaborate to produce this algorithm.
+
+00:00:24.164 --> 00:00:27.374
+Bellman and Ford.
+
+00:00:27.374 --> 00:00:33.524
+This computes shortest paths in a graph with negative edges.
+
+00:00:33.524 --> 00:00:39.281
+And not only that, even in the graph has negative cycles in it, the algorithm will
+
+00:00:39.281 --> 00:00:45.039
+be correct in the sense that it will report the existence of a negative cycle and,
+
+00:00:45.039 --> 00:00:50.094
+essentially, abort the computation of shortest paths that are undefined.
+
+00:00:50.094 --> 00:00:56.369
+And for the few vertices that do not have negative cycles in between them and the
+
+00:00:56.369 --> 00:01:00.784
+source, the algorithm will report correct shortest paths.
+
+00:01:00.784 --> 00:01:04.064
+So it is a polynomial time algorithm.
+
+00:01:04.064 --> 00:01:05.704
+It&#x27;s fairly easy to describe.
+
+00:01:05.704 --> 00:01:11.948
+And what we&#x27;ll do is describe it, analyze its complexity and, for once, we&#x27;ll do a
+
+00:01:11.948 --> 00:01:18.116
+formal proof of its correctness to show that it reports the existence of negative
+
+00:01:18.116 --> 00:01:19.944
+cycles if they do exist.
+
+00:01:19.944 --> 00:01:24.074
+And if they don&#x27;t exist, it correctly computes shortest path weights.
+
+00:01:25.546 --> 00:01:32.856
+So we need to fix problem number two today using this algorithm called Bellman-Ford.
+
+00:01:32.856 --> 00:01:39.326
+And as it turns out, this algorithm is incredibly straightforward.
+
+00:01:39.326 --> 00:01:41.666
+I mean, its complexity we&#x27;ll have to look at.
+
+00:01:41.666 --> 00:01:46.466
+But from a description standpoint, it&#x27;s four lines of code.
+
+00:01:46.466 --> 00:01:50.696
+And let me put that up.
+
+00:01:50.696 --> 00:01:57.419
+So Bellman-Ford takes a graph, weights, and a source s.
+
+00:01:57.419 --> 00:02:00.781
+And you can assume an
+
+00:02:00.781 --> 00:02:10.866
+adjacency list specification of the graph or the representation of the graph.
+
+00:02:10.866 --> 00:02:13.076
+And we do some initialization.
+
+00:02:13.076 --> 00:02:18.159
+It&#x27;s exactly the same as in the generic case except the d values will still be
+
+00:02:18.159 --> 00:02:22.526
+looking at the d values and talking about the relaxation operation.
+
+00:02:22.526 --> 00:02:24.736
+So we do an initialization.
+
+00:02:24.736 --> 00:02:34.146
+And then, this algorithm has multiple passes because for I equals 1 to v minus 1.
+
+00:02:34.146 --> 00:02:39.171
+So it does v minus 1 passes roughly order v passes where v is
+
+00:02:39.171 --> 00:02:41.066
+the number of vertices.
+
+00:02:41.066 --> 00:02:50.726
+And in each of these passes for each edge u v belonging to e relaxes every edge.
+
+00:02:51.042 --> 00:02:57.243
+And basically, the argument is going to go as follows.
+
+00:02:57.243 --> 00:03:04.703
+Remember that I&#x27;m going to be relaxing every edge in each pass of the algorithm.
+
+00:03:04.703 --> 00:03:05.513
+OK?
+
+00:03:05.513 --> 00:03:08.843
+There&#x27;s no choices here.
+
+00:03:08.843 --> 00:03:11.883
+I&#x27;m going be relaxing every edge in each pass of the algorithm.
+
+00:03:11.883 --> 00:03:15.073
+And essentially, the proof goes as follows.
+
+00:03:15.073 --> 00:03:24.888
+I&#x27;m going to be moving closer and closer to vk and constructing this shortest path
+
+00:03:24.888 --> 00:03:26.563
+at every pass.
+
+00:03:26.563 --> 00:03:34.013
+So at some point in the first pass, I&#x27;m going to relax this edge v0, v1.
+
+00:03:34.013 --> 00:03:34.993
+OK?
+
+00:03:34.993 --> 00:03:41.263
+And at that point, thanks to the optimal substructure property, given that this is
+
+00:03:41.263 --> 00:03:45.773
+the shortest path, this has to be a shortest path, as well.
+
+00:03:45.773 --> 00:03:49.273
+Any subset of the shortest path has to be a shortest path.
+
+00:03:49.273 --> 00:03:57.493
+I&#x27;m going to relax this edge and I&#x27;m going to get the value of delta from s to v1.
+
+00:03:57.493 --> 00:04:01.253
+And it&#x27;s going to be this relaxation that&#x27;s going to get me that value.
+
+00:04:01.253 --> 00:04:03.753
+And after the first pass, I&#x27;m going to be able to get to v1.
+
+00:04:03.753 --> 00:04:05.813
+After the second pass, I can get to v2.
+
+00:04:05.813 --> 00:04:08.613
+And after k passes, I&#x27;m going to be able to get to vk.
+
+00:04:08.613 --> 00:04:13.493
+So I&#x27;m just growing this frontier one node every pass.
+
+00:04:13.493 --> 00:04:15.773
+And that&#x27;s your induction.

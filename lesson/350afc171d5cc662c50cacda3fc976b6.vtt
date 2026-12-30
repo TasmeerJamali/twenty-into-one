@@ -1,0 +1,265 @@
+WEBVTT
+
+00:00:00.001 --> 00:00:05.954
+So I did a little thinking, and I figured that there&#x27;s actually about five different
+
+00:00:05.954 --> 00:00:09.781
+ways I know of measuring the performance of a program.
+
+00:00:12.751 --> 00:00:15.991
+So one is you can measure the program externally.
+
+00:00:15.991 --> 00:00:17.431
+You can run the time command.
+
+00:00:17.431 --> 00:00:23.273
+If you say time and then give a shell command, it will run the shell command and
+
+00:00:23.273 --> 00:00:26.341
+then tell you at the end how long it took.
+
+00:00:26.341 --> 00:00:31.831
+You can instrument the program.
+
+00:00:31.831 --> 00:00:35.881
+That means to actually put timing calls into the program.
+
+00:00:35.881 --> 00:00:39.211
+So you can use things like clock_gettime, which I recommend.
+
+00:00:39.211 --> 00:00:43.951
+And we&#x27;ll talk a little bit about these other two, gettimeofday and rdtsc.
+
+00:00:46.831 --> 00:00:51.680
+And you can either do this by hand where you say, I&#x27;m going to time something
+
+00:00:51.680 --> 00:00:55.018
+myself, or it turns out you can have compiler support
+
+00:00:55.018 --> 00:00:56.971
+for taking timing measurements.
+
+00:00:56.971 --> 00:01:01.089
+But what that involves is changing the program in order to put
+
+00:01:01.089 --> 00:01:02.551
+these timing calls in.
+
+00:01:02.551 --> 00:01:07.420
+And of course, you have the effect that, if you&#x27;re perturbing the-- if you&#x27;re
+
+00:01:07.420 --> 00:01:11.341
+putting these timing calls in, you can be changing the timing.
+
+00:01:11.341 --> 00:01:13.531
+So you&#x27;ve got that problem to worry about, as well.
+
+00:01:16.051 --> 00:01:18.091
+One of the ones is you can interrupt the program.
+
+00:01:18.091 --> 00:01:23.041
+One of the cheapest ways you can do it&#x27;s just basically take gdb.
+
+00:01:23.041 --> 00:01:26.091
+So you start running your program.
+
+00:01:26.091 --> 00:01:31.061
+You run it under gdb, and then you type Control-C.
+
+00:01:31.061 --> 00:01:32.651
+And then you look.
+
+00:01:32.651 --> 00:01:35.481
+Where is the program?
+
+00:01:35.481 --> 00:01:39.932
+And you do that a few times, and you say, hey, the same routine is always where the
+
+00:01:39.932 --> 00:01:40.791
+code is running.
+
+00:01:40.791 --> 00:01:44.001
+Oh, that must be where it&#x27;s spending all its time.
+
+00:01:44.001 --> 00:01:49.389
+That&#x27;s actually been put into a thing called poor man&#x27;s profiler, and then you can
+
+00:01:49.389 --> 00:01:53.201
+actually-- this is essentially the method that gprof uses.
+
+00:01:53.625 --> 00:01:57.808
+Now, in our computer systems, there are lots of sources of variability, and some
+
+00:01:57.808 --> 00:01:59.847
+people came up with some of them here.
+
+00:01:59.847 --> 00:02:04.497
+Let me mention just a few of them here.
+
+00:02:04.497 --> 00:02:09.658
+So there are things like daemons and background jobs, things that are running on
+
+00:02:09.658 --> 00:02:13.917
+your system that are helping the system to do whatever it&#x27;s doing.
+
+00:02:13.917 --> 00:02:20.419
+Many of them are unnecessary, and those can be running-- so for example, maybe you
+
+00:02:20.419 --> 00:02:27.000
+set up a chron job to do something for you every night, and that happens to be just
+
+00:02:27.000 --> 00:02:30.727
+when you happen to be making some measurements.
+
+00:02:30.727 --> 00:02:35.817
+Well, that&#x27;s not really good, because you&#x27;re now sharing the resource.
+
+00:02:35.817 --> 00:02:38.457
+Interrupts-- something comes in.
+
+00:02:38.457 --> 00:02:45.673
+I had one time where we were measuring stuff on the connection machine CM5, which in
+
+00:02:45.673 --> 00:02:49.797
+its day, was the world&#x27;s most powerful computer.
+
+00:02:49.797 --> 00:02:53.397
+1993, it was the top of the list of the supercomputers.
+
+00:02:53.397 --> 00:02:59.217
+And now this computer is more powerful.
+
+00:02:59.217 --> 00:03:01.907
+Cost $43 million or something.
+
+00:03:05.067 --> 00:03:08.727
+Moore&#x27;s law has really made a difference.
+
+00:03:08.727 --> 00:03:13.654
+And we were measuring the performance of something, and we
+
+00:03:13.654 --> 00:03:16.797
+kept getting these anomalous results.
+
+00:03:16.797 --> 00:03:18.507
+And eventually, we tracked it down.
+
+00:03:18.507 --> 00:03:21.537
+It took us a lot of work, but we tracked it down.
+
+00:03:21.537 --> 00:03:25.702
+The graduate student who was running it, while he was running it, he
+
+00:03:25.702 --> 00:03:27.417
+was moving the mouse around.
+
+00:03:27.417 --> 00:03:32.352
+And when you moved the mouse, it was interrupting 200 times a second to deal with
+
+00:03:32.352 --> 00:03:35.887
+the interrupts that was interfering with our measurements.
+
+00:03:35.887 --> 00:03:36.967
+True story.
+
+00:03:37.634 --> 00:03:40.724
+OK, so here&#x27;s a puzzle.
+
+00:03:40.724 --> 00:03:46.010
+Suppose you measure the performance of a deterministic program 100 times on a
+
+00:03:46.010 --> 00:03:49.304
+computer with some interfering background noise.
+
+00:03:49.304 --> 00:03:55.954
+What statistic best represents the raw performance of the software?
+
+00:03:55.954 --> 00:04:00.764
+Is it the mean of the-- the arithmetic mean of those runs?
+
+00:04:00.764 --> 00:04:04.104
+Is it the geometric mean of those runs?
+
+00:04:04.104 --> 00:04:06.534
+Is it the median of the runs?
+
+00:04:06.534 --> 00:04:08.484
+Is it the maximum of the runs?
+
+00:04:08.484 --> 00:04:11.854
+Is that the minimum of the runs?
+
+00:04:11.854 --> 00:04:17.584
+This is where it&#x27;s helpful, if we had those clickers or whatever they have.
+
+00:04:17.584 --> 00:04:21.664
+But we don&#x27;t, so I ask people to vote.
+
+00:04:21.664 --> 00:04:23.014
+Now, I want everybody to vote.
+
+00:04:23.014 --> 00:04:25.744
+And once again, it doesn&#x27;t matter if you&#x27;re right or wrong.
+
+00:04:25.744 --> 00:04:28.024
+You can be right for the wrong reasons.
+
+00:04:28.024 --> 00:04:32.254
+You can be wrong, but have the idea right.
+
+00:04:32.254 --> 00:04:37.228
+But it&#x27;s fun when everybody participates-- certainly more fun for me when I see
+
+00:04:37.228 --> 00:04:41.194
+hands go up than when I see people sitting there looking bored.
+
+00:04:41.194 --> 00:04:45.960
+OK, how many people think arithmetic mean would be a good way of
+
+00:04:45.960 --> 00:04:48.194
+measuring the raw performance?
+
+00:04:48.194 --> 00:04:49.114
+Arithmetic mean.
+
+00:04:49.114 --> 00:04:52.664
+That&#x27;s the most common statistic that we ever gather.
+
+00:04:52.664 --> 00:04:56.254
+OK, what about geometric mean?
+
+00:04:56.254 --> 00:04:57.754
+OK.
+
+00:04:57.754 --> 00:04:58.524
+What about median?
+
+00:05:01.394 --> 00:05:02.494
+OK, good.
+
+00:05:02.494 --> 00:05:05.604
+What about maximum?
+
+00:05:05.604 --> 00:05:06.414
+One for maximum.
+
+00:05:06.414 --> 00:05:09.404
+What about minimum?
+
+00:05:09.404 --> 00:05:10.634
+OK.
+
+00:05:10.634 --> 00:05:14.992
+So turns out that actually, these are all good measures to take, and it depends upon
+
+00:05:14.992 --> 00:05:16.444
+what you&#x27;re doing with them.
+
+00:05:16.444 --> 00:05:25.634
+But turns out minimum is-- does the best it noise rejection.
+
+00:05:25.634 --> 00:05:30.777
+And that&#x27;s because you expect any measurements higher than the minimum, if it&#x27;s a
+
+00:05:30.777 --> 00:05:34.792
+deterministic program and so forth, that&#x27;s going to be due to noise.

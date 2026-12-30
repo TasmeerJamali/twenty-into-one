@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.663
+So parallax scrolling is an important concept in 2D and also 3D,
+
+00:00:04.663 --> 00:00:06.501
+but 2D game development.
+
+00:00:06.501 --> 00:00:12.620
+It refers to the illusion of movement given two frames of reference that are moving
+
+00:00:12.620 --> 00:00:14.021
+at different rates.
+
+00:00:14.021 --> 00:00:17.753
+So if you&#x27;re driving on the highway, and you see a fence next to you, and you see
+
+00:00:17.753 --> 00:00:21.530
+mountains in the distance, you&#x27;re observing parallax scroll by seeing how fast the
+
+00:00:21.530 --> 00:00:23.281
+fence moves relative to the mountains.
+
+00:00:23.281 --> 00:00:27.511
+The mountains are going to move a lot more slowly than the fences right next to you.
+
+00:00:27.511 --> 00:00:32.220
+And we accomplish the same exact illusion in our game by using
+
+00:00:32.220 --> 00:00:34.160
+this sort of graphical illusion.
+
+00:00:34.167 --> 00:00:37.772
+This is going to happen over time, but since they need to occur at different rates,
+
+00:00:37.772 --> 00:00:41.676
+the background needs to go at a slower rate than the foreground so that we do get
+
+00:00:41.676 --> 00:00:44.472
+this parallax effect, we need to separate speed variables.
+
+00:00:44.472 --> 00:00:49.090
+Generally, the norm for something that is not going to change is to write
+
+00:00:49.090 --> 00:00:50.862
+it in caps with underscores.
+
+00:00:50.862 --> 00:00:52.072
+This is constant notation.
+
+00:00:52.072 --> 00:00:54.522
+This is frequently seen in most programming languages.
+
+00:00:54.522 --> 00:00:55.272
+We&#x27;ll use it here.
+
+00:00:55.272 --> 00:00:59.516
+I&#x27;m going to set a variable called BACKGROUND_SCROLL_SPEED, and I&#x27;m just going to
+
+00:00:59.516 --> 00:01:00.302
+set that to 30.
+
+00:01:00.302 --> 00:01:04.752
+I&#x27;m going to do the same thing, GROUND_SCROLL_SPEED.
+
+00:01:04.752 --> 00:01:10.692
+Does this need to be higher or lower than the BACKGROUND_SCROLL_SPEED?
+
+00:01:10.692 --> 00:01:14.374
+The ground is going to move-- so the background needs to move slower
+
+00:01:14.374 --> 00:01:15.512
+than the ground does.
+
+00:01:15.512 --> 00:01:16.762
+So this is going to be higher.
+
+00:01:16.762 --> 00:01:18.102
+So we&#x27;re just going to set it to 60.
+
+00:01:18.102 --> 00:01:20.897
+You can set it to whatever you want to get the effect that you want, but this will
+
+00:01:20.897 --> 00:01:21.852
+already be quite noticeable.
+
+00:01:21.852 --> 00:01:24.902
+The ground is going to move twice as fast as the background.
+
+00:01:25.214 --> 00:01:31.767
+And so what we&#x27;re going to do also is if we just-- so what&#x27;s going to happen if we
+
+00:01:31.767 --> 00:01:34.724
+just let our image scroll infinitely?
+
+00:01:34.724 --> 00:01:36.694
+What&#x27;s going to happen at a certain point?
+
+00:01:36.694 --> 00:01:38.004
+Run out of image?
+
+00:01:38.004 --> 00:01:39.714
+It&#x27;s going run at an image.
+
+00:01:39.714 --> 00:01:42.164
+So how do we fix this problem?
+
+00:01:42.164 --> 00:01:42.914
+Loop it.
+
+00:01:42.914 --> 00:01:44.434
+Loop it, exactly.
+
+00:01:44.434 --> 00:01:46.604
+So we&#x27;re going to go ahead, and set a looping point.
+
+00:01:46.604 --> 00:01:51.764
+So another constant background looping point, and we&#x27;re going to set this to 413,
+
+00:01:51.764 --> 00:01:56.924
+which you kind of have to look at your image, and determine-- you sort of have to
+
+00:01:56.924 --> 00:02:01.383
+set your images up, if you want to achieve this effect, by having them
+
+00:02:01.383 --> 00:02:02.594
+be a looping image.
+
+00:02:02.594 --> 00:02:06.730
+So have either two copies of the exact same thing that&#x27;s your screen width, or just
+
+00:02:06.730 --> 00:02:08.774
+copy the same chunk over, and over again.
+
+00:02:08.774 --> 00:02:09.894
+There&#x27;s many ways to do it.
+
+00:02:09.894 --> 00:02:14.527
+In this case, the looping point of the image of our background is 413 on the x-axis.
+
+00:02:14.542 --> 00:02:19.712
+So in our update function, which is where this is going to happen, I&#x27;m going to go
+
+00:02:19.712 --> 00:02:25.174
+ahead, and define love.update, which recall, Love2D will call for you, but you must
+
+00:02:25.174 --> 00:02:26.425
+define it yourself.
+
+00:02:26.425 --> 00:02:29.515
+I&#x27;m going to go ahead, and set backgroundScroll too.
+
+00:02:39.555 --> 00:02:44.735
+So what this is going to do, backgroundScroll gets backgroundScroll to itself plus
+
+00:02:44.735 --> 00:02:47.325
+the speed we set before times delta time.
+
+00:02:47.325 --> 00:02:49.225
+So it stays frame rate independent.
+
+00:02:52.205 --> 00:02:56.605
+That will have the effect of adding the speed to our image, but we need to reset it.
+
+00:02:56.605 --> 00:02:58.255
+We need to actually perform the reset.
+
+00:02:58.255 --> 00:03:05.156
+And to do that, we&#x27;ll just be using Modulus, which recall from languages like C,
+
+00:03:05.156 --> 00:03:11.885
+simply divides-- basically, sets that value to the remainder of that division.
+
+00:03:11.885 --> 00:03:20.011
+So in this case-- so 10 modulo 5 would be 0, but 10 modulo 9 would be 1,
+
+00:03:20.011 --> 00:03:27.235
+effectively, because we have 0 left over once we divide 10 by 5.
+
+00:03:27.235 --> 00:03:29.875
+We have 1 left over once we divide 10 by 9.
+
+00:03:33.425 --> 00:03:38.135
+So I apologize if that concept is not new.
+
+00:03:38.135 --> 00:03:48.983
+But we&#x27;re going to do the same exact thing for our ground, only we&#x27;re going to
+
+00:03:48.983 --> 00:03:54.685
+modulo by our virtual width in this case.
+
+00:03:54.685 --> 00:03:56.065
+I did not set a looping point.
+
+00:03:56.065 --> 00:04:00.671
+I do in later examples, but our ground image is very-- it&#x27;s consistent enough such
+
+00:04:00.671 --> 00:04:05.165
+that you don&#x27;t even notice it when it loops without just using the virtual with.
+
+00:04:05.165 --> 00:04:07.585
+So we&#x27;re just going to use the virtual width in that case.
+
+00:04:07.585 --> 00:04:12.445
+It&#x27;s very patterned, and very small.
+
+00:04:12.445 --> 00:04:17.341
+And aside from that, we already have the background scrolls here
+
+00:04:17.341 --> 00:04:19.025
+in our draw functions.

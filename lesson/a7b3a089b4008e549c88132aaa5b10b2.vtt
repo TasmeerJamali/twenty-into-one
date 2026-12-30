@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.747
+Here, I&#x27;m thinking of F as just one function, and x as just one variable, but now I
+
+00:00:09.747 --> 00:00:14.121
+really want to go to more variables.
+
+00:00:14.121 --> 00:00:22.731
+So what do I have to change if F is a function of more variables?
+
+00:00:22.731 --> 00:00:28.671
+So now, I&#x27;m thinking of x as-- well, now let me see.
+
+00:00:33.611 --> 00:00:41.111
+Yeah, I want n variables here. x is x1 up to xn.
+
+00:00:44.771 --> 00:00:54.416
+So just to get the words straight so we can begin on optimization, so what will be
+
+00:00:54.416 --> 00:01:02.531
+the similar step so the function F at x-- remember, x is n variables.
+
+00:01:02.531 --> 00:01:03.271
+OK?
+
+00:01:03.271 --> 00:01:04.291
+Now, what do I have?
+
+00:01:04.291 --> 00:01:09.111
+Delta x, so what&#x27;s the point about delta x now?
+
+00:01:09.111 --> 00:01:16.131
+It&#x27;s a vector, delta x1 to delta xn, and what about the derivative of F?
+
+00:01:16.131 --> 00:01:23.409
+It&#x27;s a vector too, the derivative of F with respect to x1, the derivative of F with
+
+00:01:23.409 --> 00:01:25.601
+respect to x2, and so on.
+
+00:01:25.601 --> 00:01:28.361
+What do I have to change about that?
+
+00:01:28.361 --> 00:01:32.251
+I know those guys are vectors, so it&#x27;s their dot product.
+
+00:01:32.251 --> 00:01:40.301
+So it&#x27;s delta x transpose at vector times this dF/dx.
+
+00:01:44.281 --> 00:01:53.360
+So now I&#x27;m replacing this by all the derivatives, and it&#x27;s the gradient.
+
+00:01:53.375 --> 00:01:55.747
+So what does the gradient tell us?
+
+00:01:55.747 --> 00:01:58.197
+So let me just take an example of the gradient.
+
+00:02:01.307 --> 00:02:07.427
+Let me take a linear function, f of xy equals say, 2x plus 5y.
+
+00:02:10.007 --> 00:02:14.987
+I just think we ought to get totally familiar with these.
+
+00:02:14.987 --> 00:02:17.357
+We&#x27;re doing something.
+
+00:02:17.357 --> 00:02:22.247
+We&#x27;re jumping into an important topic.
+
+00:02:22.247 --> 00:02:27.227
+When I ask you what&#x27;s the gradient, that&#x27;s a freshman question.
+
+00:02:27.227 --> 00:02:34.004
+But let&#x27;s just be sure we know how to interpret the gradient, how to compute it,
+
+00:02:34.004 --> 00:02:37.647
+what it means, how to see it geometrically.
+
+00:02:37.647 --> 00:02:40.097
+So what&#x27;s the gradient of that function?
+
+00:02:40.097 --> 00:02:41.827
+It&#x27;s a function of two variables.
+
+00:02:41.827 --> 00:02:45.557
+So the gradient is a vector with two components.
+
+00:02:45.557 --> 00:02:46.427
+And they are?
+
+00:02:50.987 --> 00:02:56.068
+The derivative of this factor x, which is 2 and the derivative of this factor y,
+
+00:02:56.068 --> 00:02:56.767
+which is 5.
+
+00:02:56.767 --> 00:03:00.547
+So in this case, the gradient is constant.
+
+00:03:00.750 --> 00:03:04.317
+So how do I interpret the gradient at that particular point x, y?
+
+00:03:07.707 --> 00:03:10.317
+What does 2x plus 5y tell me?
+
+00:03:10.317 --> 00:03:22.587
+Or rather what does grad F tell me about movement from that point x, y?
+
+00:03:22.587 --> 00:03:24.107
+Of course, the gradient is constant.
+
+00:03:24.107 --> 00:03:27.207
+So it really didn&#x27;t matter what point I&#x27;m moving from.
+
+00:03:27.207 --> 00:03:29.757
+But taking a point here.
+
+00:03:29.757 --> 00:03:32.367
+So what&#x27;s the deal if I move?
+
+00:03:32.367 --> 00:03:36.087
+What&#x27;s the fastest way to go up the surface?
+
+00:03:36.087 --> 00:03:42.429
+If I took the plane that went through that point x, y, what&#x27;s the fastest way to
+
+00:03:42.429 --> 00:03:43.697
+climb the plane?
+
+00:03:43.697 --> 00:03:46.707
+What direction goes up fastest?
+
+00:03:46.707 --> 00:03:48.307
+The gradient direction, right?
+
+00:03:48.307 --> 00:03:51.157
+The gradient direction is the way up.
+
+00:03:51.157 --> 00:03:54.777
+How am I going to put it in this picture?
+
+00:03:54.777 --> 00:03:59.607
+I guess I&#x27;m thinking of this plane as-- so what plane?
+
+00:03:59.607 --> 00:04:02.307
+You could well ask what plane have I drawn?
+
+00:04:02.307 --> 00:04:11.427
+Suppose I&#x27;ve drawn the plane 2x plus 5y equals 0 even?
+
+00:04:11.427 --> 00:04:13.637
+So I&#x27;ll make it go through the arc.
+
+00:04:13.637 --> 00:04:16.617
+And I&#x27;ve taken a typical point on that plane.
+
+00:04:16.617 --> 00:04:24.777
+Now if I want to increase that function, I go perpendicular to the plane.
+
+00:04:24.777 --> 00:04:29.486
+If I want to stay level with the function, if I wanted to stay at 0, I
+
+00:04:29.486 --> 00:04:30.697
+stay in the plane.
+
+00:04:30.697 --> 00:04:32.727
+So there are two key directions.
+
+00:04:32.727 --> 00:04:33.957
+Everybody knows this.
+
+00:04:33.957 --> 00:04:35.277
+I&#x27;m just repeating.
+
+00:04:35.277 --> 00:04:42.327
+This is the direction of the gradient of F out of the plane, steepest upwards.
+
+00:04:42.327 --> 00:04:47.288
+This is the downwards direction minus gradient of F, perpendicular
+
+00:04:47.288 --> 00:04:49.017
+to the plane downwards.
+
+00:04:49.017 --> 00:04:53.877
+And that line is in the plane.
+
+00:04:53.877 --> 00:04:55.737
+That&#x27;s part of the level set.
+
+00:04:55.737 --> 00:04:59.375
+2x plus 5y equals 0 would be a level set.

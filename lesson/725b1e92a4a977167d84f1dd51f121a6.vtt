@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.162
+And in fact, there&#x27;s a term of art here that&#x27;s worth noting.
+
+00:00:02.162 --> 00:00:06.710
+When you&#x27;re using zeros and ones, which, of course, are a total of two digits, you
+
+00:00:06.710 --> 00:00:10.814
+have binary digits, so to speak-- bi implying two, which means there&#x27;s two
+
+00:00:10.814 --> 00:00:12.312
+possibilities, zero or one.
+
+00:00:12.312 --> 00:00:16.178
+If we actually get rid of some of these letters and then join these two phrases,
+
+00:00:16.178 --> 00:00:18.352
+here you have a technical term that is a bit.
+
+00:00:18.352 --> 00:00:23.202
+A bit is just a binary digit, which is to say it&#x27;s a zero or one.
+
+00:00:23.202 --> 00:00:27.042
+And this is in contrast, of course, with the system you and I know
+
+00:00:27.042 --> 00:00:28.322
+as the decimal system.
+
+00:00:28.322 --> 00:00:33.008
+Dec implying 10, because in the real world you and I daily use zero through nine,
+
+00:00:33.008 --> 00:00:34.512
+which is 10 possibilities.
+
+00:00:34.715 --> 00:00:39.766
+These aren&#x27;t very big numbers, so it tends to be more common to actually use units
+
+00:00:39.766 --> 00:00:41.675
+of measure of 8 bits at a time.
+
+00:00:42.335 --> 00:00:43.655
+A byte is just that.
+
+00:00:43.945 --> 00:00:45.505
+1 byte is 8 bits.
+
+00:00:45.585 --> 00:00:50.764
+So if you&#x27;ve ever used the vernacular of kilobytes, megabytes, gigabytes, that&#x27;s
+
+00:00:50.764 --> 00:00:54.713
+just referring to some number of bits, but 8 of them together
+
+00:00:54.713 --> 00:00:56.525
+compose one individual byte.
+
+00:00:56.705 --> 00:01:01.135
+So here for instance is a byte worth of bits, 8 of them total.
+
+00:01:01.265 --> 00:01:05.293
+I&#x27;ve added all the additional placeholders, and what number does this represent in
+
+00:01:05.293 --> 00:01:07.945
+decimal even though you&#x27;re looking at 8 binary digits.
+
+00:01:09.065 --> 00:01:12.255
+It&#x27;s just 0, because like literally every column is a 0.
+
+00:01:12.385 --> 00:01:15.957
+Now this is a bit more of mental math, but unless you know it already, what if I
+
+00:01:15.957 --> 00:01:17.385
+change all of the zeros to ones?
+
+00:01:17.395 --> 00:01:19.695
+I turn all 8 light bulbs on, what number is this?
+
+00:01:20.925 --> 00:01:22.595
+Yeah, so 255.
+
+00:01:22.675 --> 00:01:25.555
+Now some of those of you who didn&#x27;t get that instantly, that&#x27;s fine.
+
+00:01:25.635 --> 00:01:27.075
+You could certainly do the math manually.
+
+00:01:27.115 --> 00:01:32.198
+I dare say some of you have some prior knowledge of how to do this sort of system,
+
+00:01:32.198 --> 00:01:37.095
+but 255 means that if you start counting at 0 and you go all the way up to 255.
+
+00:01:37.155 --> 00:01:40.775
+OK, that&#x27;s 256 total possibilities.
+
+00:01:40.855 --> 00:01:45.420
+Once you include 0 in the total number of patterns of zeros and ones, and this is
+
+00:01:45.420 --> 00:01:49.365
+just going to be one of these common numbers in computer science, 256.
+
+00:01:49.375 --> 00:01:49.725
+Why?
+
+00:01:49.905 --> 00:01:53.255
+Because it&#x27;s referring to 8 of something, 2 to 8.
+
+00:01:53.785 --> 00:01:57.625
+Gives you 256 and so you&#x27;re going to commonly see certain values like that.
+
+00:01:57.917 --> 00:02:01.399
+Now, thankfully, we typically don&#x27;t store things based on number of digits but
+
+00:02:01.399 --> 00:02:02.164
+number of bits.
+
+00:02:02.164 --> 00:02:03.844
+And a bit is just a 0 or 1.
+
+00:02:03.844 --> 00:02:08.554
+And recall from last week that a common unit of measure is minimally eight bits, or
+
+00:02:08.554 --> 00:02:10.654
+a byte, but even more commonly is 32.
+
+00:02:10.654 --> 00:02:13.834
+So for instance, here are 32 bits, all zeros.
+
+00:02:13.834 --> 00:02:17.144
+And if you do out the math, this is the number you and I know in
+
+00:02:17.144 --> 00:02:18.334
+decimal is of course 0.
+
+00:02:18.334 --> 00:02:22.984
+But if I change all 32 zeros to ones, this is a really big number now.
+
+00:02:22.984 --> 00:02:28.865
+If we&#x27;re only using positive numbers, not negatives, what number roughly
+
+00:02:28.865 --> 00:02:30.254
+is this, 32 ones?
+
+00:02:30.254 --> 00:02:35.094
+It&#x27;s roughly 4 billion in total-- roughly 4 billion in total.
+
+00:02:35.094 --> 00:02:35.594
+Why?
+
+00:02:35.594 --> 00:02:40.996
+Well, if you&#x27;ve got 32 bits, each can be two possible values, 0 or 1, that&#x27;s 2 to
+
+00:02:40.996 --> 00:02:46.064
+the 32nd power, which is roughly-- I&#x27;ll stipulate-- roughly 4 billion total.
+
+00:02:46.064 --> 00:02:49.454
+The problem is, what if you want to count to 4,000,000,001?
+
+00:02:49.454 --> 00:02:50.624
+That&#x27;s a bit of a white lie.
+
+00:02:50.624 --> 00:02:51.864
+It&#x27;s not precisely that.
+
+00:02:51.864 --> 00:02:54.034
+But what if you want to count just higher than that?
+
+00:02:54.034 --> 00:02:59.022
+You&#x27;d need a 33rd bit because all of the others are going to go to 0 at that point,
+
+00:02:59.022 --> 00:03:03.770
+and you might count from 1 to 2 to 3 to 4 billion back to 0, or worse if you&#x27;re
+
+00:03:03.770 --> 00:03:05.874
+dealing with negative numbers, too.
+
+00:03:05.874 --> 00:03:11.114
+So the fact that there are finitely many bits used in computers is a problem.
+
+00:03:11.114 --> 00:03:17.664
+And negative numbers do add a complexity because this is specifically the 4 billion
+
+00:03:17.664 --> 00:03:19.874
+in question-- 4,294,968,295.
+
+00:03:19.874 --> 00:03:24.604
+That is as high as you can count with 32 bits if you don&#x27;t bother with negatives.
+
+00:03:24.604 --> 00:03:28.353
+But if you want negative numbers, you&#x27;ve got to half that because you&#x27;ve got to save
+
+00:03:28.353 --> 00:03:31.344
+half of them for negative, half of them for positive, give or take.
+
+00:03:31.344 --> 00:03:35.733
+And so if you&#x27;re supporting negative numbers, as you probably should for a
+
+00:03:35.733 --> 00:03:40.655
+calculator, for Microsoft Excel, Google Spreadsheets, you can only count as high up
+
+00:03:40.655 --> 00:03:44.214
+as 2 billion roughly, or negative 2 billion roughly instead.

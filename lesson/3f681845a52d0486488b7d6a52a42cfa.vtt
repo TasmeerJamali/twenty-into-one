@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.697
+And so to do so, we&#x27;re going to start by introducing the notion of formal grammar.
+
+00:00:03.697 --> 00:00:08.365
+And what formal grammar is all about its formal grammar is a system of rules that
+
+00:00:08.365 --> 00:00:10.267
+generate sentences in a language.
+
+00:00:10.267 --> 00:00:14.549
+I would like to know what are the valid English sentences-- not in terms of what
+
+00:00:14.549 --> 00:00:18.457
+they mean-- just in terms of their structure-- their syntactic structure.
+
+00:00:18.457 --> 00:00:21.607
+What structures of English are valid, correct sentences?
+
+00:00:21.607 --> 00:00:23.647
+What structures of English are not valid?
+
+00:00:23.647 --> 00:00:27.586
+And this is going to apply in a very similar way to other natural languages as well,
+
+00:00:27.586 --> 00:00:29.977
+where language follows certain types of structures.
+
+00:00:29.977 --> 00:00:34.421
+And we intuitively know what these structures mean, but it&#x27;s going to be helpful to
+
+00:00:34.421 --> 00:00:37.458
+try and really formally define what the structures mean as well.
+
+00:00:37.630 --> 00:00:43.796
+So the syntax tells us which sequences of characters and
+
+00:00:43.796 --> 00:00:48.200
+symbols constitute a well-formed string.
+
+00:00:53.710 --> 00:01:05.370
+So it would tell us, maybe, that we could write something like x equals 3 plus 4.
+
+00:01:08.060 --> 00:01:10.560
+And that&#x27;s syntactically correct.
+
+00:01:10.560 --> 00:01:12.340
+It&#x27;s well-formed.
+
+00:01:12.340 --> 00:01:20.190
+It might also tell us that x equals 3 blank 4 is not syntactically correct.
+
+00:01:20.190 --> 00:01:21.660
+It&#x27;s not a legal string.
+
+00:01:24.240 --> 00:01:29.749
+So by analogy with English, the syntax describes which strings
+
+00:01:29.749 --> 00:01:33.480
+of words constitute well-formed sentences.
+
+00:01:37.720 --> 00:01:39.500
+Well-formed.
+
+00:01:39.500 --> 00:01:42.760
+Not necessarily meaningful.
+
+00:01:42.760 --> 00:01:49.085
+So it would tell you that some sentence like Susan is
+
+00:01:49.085 --> 00:01:53.620
+building is syntactically well-formed.
+
+00:01:53.620 --> 00:01:54.930
+It may not be very sensible.
+
+00:01:55.375 --> 00:01:59.439
+So one part of language that we&#x27;ll need to consider is the syntax of language.
+
+00:01:59.439 --> 00:02:01.809
+Syntax is all about the structure of language.
+
+00:02:01.809 --> 00:02:06.268
+Language is composed of individual words, and those words are composed together in
+
+00:02:06.268 --> 00:02:07.899
+some kind of structured whole.
+
+00:02:07.899 --> 00:02:11.792
+And if our computer is going to be able to understand language, it&#x27;s going to need
+
+00:02:11.792 --> 00:02:13.929
+to understand something about that structure.
+
+00:02:13.929 --> 00:02:15.759
+So let&#x27;s take a couple of examples.
+
+00:02:15.759 --> 00:02:17.529
+Here, for instance, is a sentence.
+
+00:02:17.529 --> 00:02:21.309
+&quot;Just before nine o&#x27;clock Sherlock Holmes stepped briskly into the room.&quot;
+
+00:02:21.309 --> 00:02:26.319
+That sentence is made up of words, and those words together form a structured whole.
+
+00:02:26.319 --> 00:02:29.019
+This is syntactically valid as a sentence.
+
+00:02:29.019 --> 00:02:33.738
+But we could take some of those same words, rearrange them, and come up with a
+
+00:02:33.738 --> 00:02:36.219
+sentence that is not syntactically valid.
+
+00:02:36.219 --> 00:02:40.843
+Here, for example, &quot;Just before Sherlock Holmes nine o&#x27;clock stepped briskly the
+
+00:02:40.843 --> 00:02:44.427
+room&quot; is still composed of valid words, but they&#x27;re not in any
+
+00:02:44.427 --> 00:02:45.699
+kind of logical whole.
+
+00:02:45.699 --> 00:02:49.389
+This is not a syntactically well-formed sentence.
+
+00:02:49.389 --> 00:02:52.976
+Another interesting challenge, is that some sentences will
+
+00:02:52.976 --> 00:02:55.449
+have multiple possible valid structures.
+
+00:02:55.449 --> 00:02:57.099
+Here&#x27;s a sentence, for example.
+
+00:02:57.099 --> 00:03:00.039
+&quot;I saw the man on the mountain with a telescope.&quot;
+
+00:03:00.039 --> 00:03:04.248
+And here, this is a valid sentence, but it actually has two different possible
+
+00:03:04.248 --> 00:03:07.702
+structures that lend themselves to two different interpretations
+
+00:03:07.702 --> 00:03:09.159
+and two different meanings.
+
+00:03:09.159 --> 00:03:13.406
+Maybe I, the one doing the seeing and the one with the telescope, or maybe the man
+
+00:03:13.406 --> 00:03:15.789
+on the mountain is the one with the telescope.
+
+00:03:15.789 --> 00:03:18.099
+And so natural language is ambiguous.
+
+00:03:18.099 --> 00:03:21.399
+Sometimes the same sentence can be interpreted in multiple ways.
+
+00:03:21.399 --> 00:03:24.009
+And that&#x27;s something that we&#x27;ll need to think about, as well.
+
+00:03:24.325 --> 00:03:29.755
+Let&#x27;s say, she saw the dog with the binoculars.
+
+00:03:29.755 --> 00:03:31.645
+And we&#x27;ll try that sentence.
+
+00:03:31.645 --> 00:03:34.915
+And here, we get one possible syntax tree.
+
+00:03:34.915 --> 00:03:36.865
+She saw the dog with the binoculars.
+
+00:03:36.865 --> 00:03:40.186
+But notice that this sentence is actually a little bit ambiguous in
+
+00:03:40.186 --> 00:03:41.425
+our own natural language.
+
+00:03:41.425 --> 00:03:42.595
+Who has the binoculars?
+
+00:03:42.595 --> 00:03:46.255
+Is it she who has the binoculars, or the dog who has the binoculars?
+
+00:03:46.255 --> 00:03:50.935
+And NLTK is able to identify both possible structures for the sentence.
+
+00:03:50.935 --> 00:03:55.645
+In this case, the dog with the binoculars is an entire noun phrase.
+
+00:03:55.645 --> 00:04:00.295
+It&#x27;s all underneath this NP here, so it&#x27;s the dog that has the binoculars.
+
+00:04:00.295 --> 00:04:07.465
+But we also got an alternative parse tree, where the dog is just the noun phrase.
+
+00:04:07.465 --> 00:04:12.115
+And with the binoculars, is a prepositional phrase modifying saw.
+
+00:04:12.115 --> 00:04:18.055
+So she saw the dog, and she used the binoculars in order to see the dog, as well.

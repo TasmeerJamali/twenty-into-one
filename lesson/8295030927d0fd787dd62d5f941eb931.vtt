@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.177
+On line 15, I&#x27;m asking the computer for memory, and it&#x27;s going to hand me those 4
+
+00:00:04.177 --> 00:00:06.680
+bytes, but technically I&#x27;m never giving them back.
+
+00:00:06.800 --> 00:00:10.296
+And so even though this program is so short that it&#x27;s going to quit pretty soon and
+
+00:00:10.296 --> 00:00:13.665
+it&#x27;s not a big deal, the computer will automatically reclaim that memory in long
+
+00:00:13.665 --> 00:00:16.950
+running programs that like servers or things that are running for a long time.
+
+00:00:17.340 --> 00:00:19.760
+If you use Malock and ask for memory but never give.
+
+00:00:19.840 --> 00:00:22.630
+Back to the computer, never free it, so to speak.
+
+00:00:22.800 --> 00:00:26.910
+Your computer might get slower and slower and slower and slower, essentially because
+
+00:00:26.910 --> 00:00:30.921
+it&#x27;s running out of memory, not physically, but the computer thinks it&#x27;s using all
+
+00:00:30.921 --> 00:00:33.220
+of its memory even if it&#x27;s not actively in use.
+
+00:00:33.360 --> 00:00:38.516
+You, as the human know best and so at the end of this program, when I am completely
+
+00:00:38.516 --> 00:00:41.661
+done with T, you should similarly call free of T.
+
+00:00:41.661 --> 00:00:43.548
+Passing in the address that you
+
+00:00:43.548 --> 00:00:48.020
+allocated previously so that the operating system gets that memory back.
+
+00:00:48.090 --> 00:00:49.990
+If you don&#x27;t do that, it&#x27;s what&#x27;s called a memory leak.
+
+00:00:50.110 --> 00:00:55.207
+If you&#x27;ve ever used a Mac program, a Windows program, iPhone or Android program that
+
+00:00:55.207 --> 00:01:00.304
+some of how it&#x27;s just getting slower and slower and slower and slower, that is often
+
+00:01:00.304 --> 00:01:04.915
+a symptom of a human having messed up and not freeing memory that they don&#x27;t
+
+00:01:04.915 --> 00:01:06.250
+actually need anymore.
+
+00:01:06.717 --> 00:01:08.577
+Here&#x27;s how I could do it wrong.
+
+00:01:08.577 --> 00:01:13.124
+If I proceed now and update, rather, after one more line setting this equal to
+
+00:01:13.124 --> 00:01:17.730
+null-- sorry, let&#x27;s at least get rid of that garbage value-- here&#x27;s how I could
+
+00:01:17.730 --> 00:01:19.537
+proceed to maybe do this wrong.
+
+00:01:19.537 --> 00:01:24.357
+Let me go ahead and update, for instance, list equals n.
+
+00:01:24.357 --> 00:01:31.797
+So if I update list equaling n, that&#x27;s going to point the list at this new node.
+
+00:01:31.797 --> 00:01:34.927
+But what has just happened?
+
+00:01:34.927 --> 00:01:35.817
+What did I do wrong?
+
+00:01:35.817 --> 00:01:36.077
+Yeah?
+
+00:01:36.077 --> 00:01:37.257
+Nothing&#x27;s pointing to 1.
+
+00:01:37.257 --> 00:01:38.997
+So nothing&#x27;s pointing to 1.
+
+00:01:38.997 --> 00:01:42.230
+And even though you and I obviously have this bird&#x27;s eye view of everything in the
+
+00:01:42.230 --> 00:01:43.807
+computer&#x27;s memory, the computer doesn&#x27;t.
+
+00:01:43.807 --> 00:01:47.533
+If you have no variable remembering the location of that node, for all intents and
+
+00:01:47.533 --> 00:01:48.487
+purposes, it is gone.
+
+00:01:48.487 --> 00:01:50.067
+So what I&#x27;ve essentially done is this.
+
+00:01:50.067 --> 00:01:53.876
+When I update that pointer to point at the number 2, it&#x27;s as though-- this was a
+
+00:01:53.876 --> 00:01:56.257
+much nicer idea in theory when we talked about it.
+
+00:01:56.257 --> 00:01:57.427
+But it&#x27;s not really working.
+
+00:01:57.427 --> 00:02:01.286
+But this is effectively what we&#x27;ve tried to achieve, which is I&#x27;ve orphaned, so to
+
+00:02:01.286 --> 00:02:02.227
+speak, the number 1.
+
+00:02:02.227 --> 00:02:04.647
+And that too is a technical term in the context of memory.
+
+00:02:04.647 --> 00:02:09.323
+If no one is pointing at it if no string is connected to it, I have indeed orphaned
+
+00:02:09.323 --> 00:02:11.577
+a chunk of memory, a.k.a. a memory leak.
+
+00:02:11.577 --> 00:02:13.767
+And Valgrind would not, in fact like this.
+
+00:02:13.767 --> 00:02:16.333
+And Valgrind would, in fact, notice this.
+
+00:02:16.333 --> 00:02:19.346
+But a tool like valgrind can actually help you find these things.
+
+00:02:19.346 --> 00:02:21.476
+So let me increase the size of my terminal window.
+
+00:02:21.476 --> 00:02:24.586
+Let me run this command valgrind on my program.
+
+00:02:24.586 --> 00:02:27.196
+So dot slash memory is how I ran it a moment ago.
+
+00:02:27.196 --> 00:02:30.376
+Just like debug50, you type before the name of your program.
+
+00:02:30.376 --> 00:02:32.506
+Valgrind, you type before the name of your program.
+
+00:02:32.506 --> 00:02:36.916
+And the output is going to look crazy, but this is useful.
+
+00:02:36.916 --> 00:02:37.666
+Why?
+
+00:02:37.666 --> 00:02:42.124
+So notice at the very top of this, we&#x27;re just seeing what version of valgrind we&#x27;re
+
+00:02:42.124 --> 00:02:43.736
+using and what command we ran.
+
+00:02:43.736 --> 00:02:46.616
+But this starts to get juicy, and I&#x27;ll highlight this here.
+
+00:02:46.616 --> 00:02:50.736
+Invalid write of size four invalid write.
+
+00:02:50.736 --> 00:02:54.596
+So writing means changing information, like setting a value or assigning it a.
+
+00:02:54.596 --> 00:02:56.586
+Value and this is useful here.
+
+00:02:56.586 --> 00:02:59.636
+The problem is in memory.c at line nine.
+
+00:02:59.636 --> 00:03:02.546
+So colon nine means line nine.
+
+00:03:02.546 --> 00:03:07.616
+All right, so let me go back to my code, look at line nine, and oh, interesting.
+
+00:03:07.616 --> 00:03:10.616
+So invalid write of size four.
+
+00:03:10.616 --> 00:03:13.956
+So it&#x27;s cryptic, but size four I know is the size of an integer.
+
+00:03:13.956 --> 00:03:18.326
+So I&#x27;m probably doing something stupid on line nine involving changing an integer.
+
+00:03:18.326 --> 00:03:22.713
+And sure enough, even though it&#x27;s not super obvious, X bracket three, oh, obviously,
+
+00:03:22.713 --> 00:03:23.706
+this doesn&#x27;t exist.
+
+00:03:23.706 --> 00:03:25.226
+So I have to change the problem.
+
+00:03:25.226 --> 00:03:28.496
+One and two were OK, even though it&#x27;s logically the wrong thing.
+
+00:03:28.496 --> 00:03:30.726
+Now I think this will get rid of this error.
+
+00:03:30.726 --> 00:03:34.266
+So let me actually clear my terminal window and make it bigger again.
+
+00:03:34.266 --> 00:03:37.736
+Let me recompile my code because I made a change.
+
+00:03:37.736 --> 00:03:41.636
+Let me rerun valgrind of dot slash memory.
+
+00:03:41.636 --> 00:03:45.146
+And now, that error went away.
+
+00:03:45.146 --> 00:03:47.726
+There&#x27;s a mess of output here, but that error went away.
+
+00:03:47.726 --> 00:03:50.096
+But this is interesting here now.
+
+00:03:50.096 --> 00:03:55.166
+12 bytes in one blocks are definitely lost in loss record one of one.
+
+00:03:55.166 --> 00:04:00.359
+So unnecessarily verbose, but the hint here is that I somehow lost some bytes,
+
+00:04:00.359 --> 00:04:02.556
+otherwise known as a memory leak.
+
+00:04:02.556 --> 00:04:06.256
+So earlier, when I described an imaginary bad programmer who kept calling malloc,
+
+00:04:06.256 --> 00:04:10.048
+malloc, malloc, and never freeing, that&#x27;s what&#x27;s called a memory leak, where you&#x27;re
+
+00:04:10.048 --> 00:04:12.926
+sort of losing track of your memory and never freeing it again.
+
+00:04:12.926 --> 00:04:17.500
+So I&#x27;ve definitely lost 12 bytes in one block, whatever a block is, in this case.

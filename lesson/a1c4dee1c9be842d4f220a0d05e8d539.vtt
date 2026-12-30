@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.225 --> 00:00:02.105
+I&#x27;ll come back to RStudio.
+
+00:00:02.105 --> 00:00:08.494
+And maybe before we decide to show the user their selected subset, what if I were to
+
+00:00:08.494 --> 00:00:10.395
+handle this invalid case?
+
+00:00:10.395 --> 00:00:11.685
+I might do something like this.
+
+00:00:11.685 --> 00:00:14.795
+I could say Handle maybe invalid input.
+
+00:00:14.795 --> 00:00:17.945
+And why don&#x27;t I use this if keyword.
+
+00:00:17.945 --> 00:00:19.085
+I&#x27;ll say if.
+
+00:00:19.085 --> 00:00:24.151
+And then in parentheses, I&#x27;ll supply some logical expression, some condition that if
+
+00:00:24.151 --> 00:00:28.975
+it is true, I&#x27;ll do some code that will indent and put inside these curly braces
+
+00:00:28.975 --> 00:00:31.085
+here this body of our if statement.
+
+00:00:31.085 --> 00:00:31.865
+Hm.
+
+00:00:31.865 --> 00:00:34.265
+So what should my condition be?
+
+00:00:34.265 --> 00:00:40.825
+Maybe if the feed choice is less than 1, so it&#x27;s 0, negative 1, negative 2, or so
+
+00:00:40.825 --> 00:00:47.628
+on, or let&#x27;s say, or the feed choice is greater than 6, just like this, I think that
+
+00:00:47.628 --> 00:00:49.895
+should handle things for us.
+
+00:00:49.895 --> 00:00:55.087
+And notice here, we&#x27;re actually seeing now this double bar for the or because we&#x27;re
+
+00:00:55.087 --> 00:00:59.715
+comparing now to single true or false values, not a vector of values here.
+
+00:00:59.715 --> 00:01:02.255
+So what do I want to do if this condition is true?
+
+00:01:02.255 --> 00:01:07.295
+I want to tell the user that they entered an invalid choice, just like this.
+
+00:01:07.295 --> 00:01:08.415
+Let&#x27;s try it.
+
+00:01:08.415 --> 00:01:09.995
+I&#x27;ll go ahead and click Source now.
+
+00:01:09.995 --> 00:01:15.802
+And notice how if I do enter a valid choice, like 1, I don&#x27;t see that line of code
+
+00:01:15.802 --> 00:01:20.405
+that says cat invalid choice because this condition was not true.
+
+00:01:20.405 --> 00:01:24.635
+If it&#x27;s not true, I won&#x27;t do the code that is inside of these braces here.
+
+00:01:24.635 --> 00:01:26.765
+But what if this condition is true?
+
+00:01:26.765 --> 00:01:28.535
+I enter some number like 0.
+
+00:01:28.535 --> 00:01:29.325
+Let me try this.
+
+00:01:29.325 --> 00:01:30.155
+I&#x27;ll click Source.
+
+00:01:30.155 --> 00:01:31.715
+And now I&#x27;ll type 0.
+
+00:01:31.715 --> 00:01:34.865
+And I&#x27;ll see-- well, I&#x27;ll see invalid choice.
+
+00:01:34.865 --> 00:01:38.265
+But I still see that output I didn&#x27;t want to see.
+
+00:01:39.799 --> 00:01:45.119
+There&#x27;s one more improvement I see here, which is that this block from line three to
+
+00:01:45.119 --> 00:01:49.552
+line seven-- this if else-- could be simplified, could be converted to
+
+00:01:49.552 --> 00:01:50.629
+one line of code.
+
+00:01:50.629 --> 00:01:55.694
+And, in fact, if you have an if else statement where inside the if and inside the
+
+00:01:55.694 --> 00:02:00.947
+else you&#x27;re simply returning one value or another, well, you could simplify this and
+
+00:02:00.947 --> 00:02:06.074
+use a function called if else, just like this, where the first argument to if else
+
+00:02:06.074 --> 00:02:10.889
+is the logical expression to test, in this case, is votes NA, just like this.
+
+00:02:10.889 --> 00:02:15.697
+And if that expression is true-- if votes is NA, well, the second argument will be
+
+00:02:15.697 --> 00:02:20.622
+the thing we return, the value we get back from if else, and then the third argument
+
+00:02:20.622 --> 00:02:24.199
+will be what we get back if this logical expression is false.
+
+00:02:24.199 --> 00:02:26.009
+It&#x27;s the else in if else.
+
+00:02:26.009 --> 00:02:28.289
+So I&#x27;ll say votes here instead.
+
+00:02:28.289 --> 00:02:33.057
+So now, to be clear, line three is doing exactly the same work as lines 5 through 9
+
+00:02:33.057 --> 00:02:37.882
+but is much shorter, I would argue, more readable, and so I can now get rid of lines
+
+00:02:37.882 --> 00:02:40.639
+5 through 9 and shorten this function even more.
+
+00:02:40.639 --> 00:02:45.404
+And because R will return to me the last computed value, if else, whatever it
+
+00:02:45.404 --> 00:02:48.869
+returns, will be the return value of my function itself.
+
+00:02:48.869 --> 00:02:54.418
+So if votes is Na, if else will return 0, but so will my function, and same with
+
+00:02:54.418 --> 00:02:55.327
+votes as well.

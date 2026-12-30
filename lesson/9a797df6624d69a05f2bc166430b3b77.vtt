@@ -1,0 +1,265 @@
+WEBVTT
+
+00:00:00.221 --> 00:00:04.919
+Using curly brackets, two of them, on the left and right, I&#x27;m going to go ahead and
+
+00:00:04.919 --> 00:00:06.561
+plug in a variable like name.
+
+00:00:06.561 --> 00:00:11.852
+So here&#x27;s now where I&#x27;m treating index.html not as literally an HTML page anymore,
+
+00:00:11.852 --> 00:00:14.691
+but more as a template in the literal sense.
+
+00:00:14.691 --> 00:00:18.810
+So a template is kind of like a blueprint whereby you can construct most of what you
+
+00:00:18.810 --> 00:00:22.881
+want the human to see but then leave little placeholders in, a la a blueprint where
+
+00:00:22.881 --> 00:00:24.401
+you can fill in certain blanks.
+
+00:00:24.401 --> 00:00:29.037
+The double curly quotes here is actually a feature of technically another language--
+
+00:00:29.037 --> 00:00:31.631
+it&#x27;s not a programming language-- called Jinja.
+
+00:00:31.631 --> 00:00:35.802
+But Jinja is simply a language that a bunch of other humans came up with that
+
+00:00:35.802 --> 00:00:39.214
+standardizes what syntax you can use for these placeholders and
+
+00:00:39.214 --> 00:00:40.731
+some other features as well.
+
+00:00:40.731 --> 00:00:45.111
+So this is going to happen more and more as you progress more in programming and CS.
+
+00:00:45.111 --> 00:00:48.281
+It&#x27;s not going to be as simple as, oh, I&#x27;m implementing something in Python.
+
+00:00:48.281 --> 00:00:50.121
+Or, oh, I&#x27;m implementing something in C.
+
+00:00:50.121 --> 00:00:55.640
+It&#x27;s generally going to be, oh, I&#x27;m implementing something with this full stack of
+
+00:00:55.640 --> 00:01:00.621
+software, including HTML, CSS, Python, some SQL, some Jinja, and so forth.
+
+00:01:00.621 --> 00:01:04.667
+So into your vocabulary is now going to generally come a list of technologies that
+
+00:01:04.667 --> 00:01:08.171
+you&#x27;re using when solving some problem, no longer individual languages.
+
+00:01:08.171 --> 00:01:09.881
+So, by this, I just mean this.
+
+00:01:09.881 --> 00:01:14.564
+The Flask framework took a look around the internet and saw, OK, the humans at the
+
+00:01:14.564 --> 00:01:18.791
+Jinja group came up with a nice simple syntax for putting placeholders in.
+
+00:01:18.791 --> 00:01:21.761
+Let&#x27;s support that syntax in Flask.
+
+00:01:21.761 --> 00:01:24.681
+So it&#x27;s sort of one framework collaborating with another.
+
+00:01:24.885 --> 00:01:29.547
+I&#x27;m going to go ahead and create a third HTML file now by going back to my terminal
+
+00:01:29.547 --> 00:01:34.210
+window. inside still my templates directory and by convention this file is going to
+
+00:01:34.210 --> 00:01:35.165
+be called layout.
+
+00:01:35.315 --> 00:01:35.915
+HTML.
+
+00:01:35.995 --> 00:01:36.535
+Why this?
+
+00:01:36.675 --> 00:01:38.825
+That&#x27;s what the flask documentation tells you to do.
+
+00:01:39.115 --> 00:01:39.825
+So in layout.
+
+00:01:39.955 --> 00:01:43.696
+HTML, I can put all of my boilerplate HTML, the stuff that is
+
+00:01:43.696 --> 00:01:45.475
+invariant and doesn&#x27;t change.
+
+00:01:45.555 --> 00:01:51.248
+So here we go, doc type HTML, uh, HTML tag lang equals EN, close bracket, uh, open
+
+00:01:51.248 --> 00:01:56.802
+bracket head, open bracket title, we&#x27;ll call it hello for all of the pages, open
+
+00:01:56.802 --> 00:02:00.135
+bracket body, and here&#x27;s where it gets interest.
+
+00:02:00.295 --> 00:02:05.005
+The body is the only thing that has been changing in these two examples.
+
+00:02:05.125 --> 00:02:05.925
+In Index.
+
+00:02:06.125 --> 00:02:08.155
+HTML, it was a web form.
+
+00:02:08.445 --> 00:02:08.855
+In Greek.
+
+00:02:09.125 --> 00:02:12.395
+HTML, it was just a simple string of hello so and so.
+
+00:02:12.765 --> 00:02:17.898
+So what I want to tell Flask is that everything in the body will just be a dynamic
+
+00:02:17.898 --> 00:02:23.157
+block of code and the syntax for that, which takes a little bit getting used to, but
+
+00:02:23.157 --> 00:02:28.040
+it&#x27;s also sort of copy pasteable, block body using percent signs this time and
+
+00:02:28.040 --> 00:02:29.605
+because I don&#x27;t want any.
+
+00:02:30.055 --> 00:02:31.335
+Such body in the template.
+
+00:02:31.415 --> 00:02:34.695
+I&#x27;m going to literally close this block as follows.
+
+00:02:34.815 --> 00:02:39.724
+And here you see another example of sort of HTML like syntax, but instead of using
+
+00:02:39.724 --> 00:02:44.693
+angled brackets, Gina, the templating library that Flask uses, uses curly brace and
+
+00:02:44.693 --> 00:02:48.525
+percent sign to open the tag, and then the opposite to close it.
+
+00:02:48.655 --> 00:02:52.365
+So what you really have here are two ginja tags, as we&#x27;ll call them.
+
+00:02:52.575 --> 00:02:55.015
+This one is called Block, and I&#x27;m defining an arbitrary name here.
+
+00:02:55.055 --> 00:02:58.293
+I could have called it Foo bar or baz, but because I want this block
+
+00:02:58.293 --> 00:02:59.055
+to refer to the.
+
+00:02:59.195 --> 00:03:03.724
+Body of the page by convention I&#x27;m going to call it body and then this weird syntax,
+
+00:03:03.724 --> 00:03:07.282
+which is used in some other languages too, just means end whatever
+
+00:03:07.282 --> 00:03:08.415
+block you just began.
+
+00:03:08.545 --> 00:03:10.865
+And so again you just see reasonable people disagreeing.
+
+00:03:10.925 --> 00:03:15.225
+The people who invented HTML used nice angled brackets and words like these.
+
+00:03:15.265 --> 00:03:18.825
+The people who came up with ginja used curly braces and percent signs.
+
+00:03:18.980 --> 00:03:24.119
+This is now a, this is essentially a blueprint that doesn&#x27;t have just a placeholder
+
+00:03:24.119 --> 00:03:26.410
+for a single word or value like name.
+
+00:03:26.620 --> 00:03:29.530
+I can put a whole chunk of code here now instead.
+
+00:03:29.700 --> 00:03:30.820
+And how do I do that?
+
+00:03:30.900 --> 00:03:34.816
+Well, let me go into index.html with the moment, which at the moment is a little
+
+00:03:34.816 --> 00:03:37.410
+duplicative in that it&#x27;s got all of this boilerplate.
+
+00:03:37.620 --> 00:03:37.960
+So you know what?
+
+00:03:37.970 --> 00:03:43.236
+I&#x27;m going to go ahead and delete everything that is already in my layout, both above
+
+00:03:43.236 --> 00:03:44.740
+and below that web form.
+
+00:03:45.230 --> 00:03:48.010
+And now I&#x27;m going to use a bit more gina syntax.
+
+00:03:48.060 --> 00:03:52.060
+This tube takes a little while to memorize or copy paste, but if I want index.
+
+00:03:52.220 --> 00:03:55.320
+HTML to use the layout.
+
+00:03:55.460 --> 00:04:00.330
+HTML blueprint, I can simply say extends layout.
+
+00:04:00.740 --> 00:04:05.330
+HTML and then close tag using percent sign close bracket here.
+
+00:04:05.620 --> 00:04:12.398
+And then if what I want to plug into that layout is the following code, I can say as
+
+00:04:12.398 --> 00:04:13.850
+before block body.
+
+00:04:14.410 --> 00:04:17.180
+And then down here, I can say.
+
+00:04:18.510 --> 00:04:20.580
+End block and that&#x27;s it.
+
+00:04:20.590 --> 00:04:24.788
+And just to be a little nitpicky, I&#x27;m gonna deinent that slightly and now even
+
+00:04:24.788 --> 00:04:29.308
+though it looks like web pages suddenly look a lot uglier, well they do because like
+
+00:04:29.308 --> 00:04:32.590
+this is weird looking syntax, but I have now distilled index.
+
+00:04:32.790 --> 00:04:34.390
+HTML into its essence.
+
+00:04:34.430 --> 00:04:39.768
+This is the only thing that changes vis a vis the greeting page and so I&#x27;ve put my
+
+00:04:39.768 --> 00:04:41.590
+HTML here that I care about.
+
+00:04:41.750 --> 00:04:44.990
+I&#x27;ve said to Flask, this is what index.
+
+00:04:45.150 --> 00:04:45.630
+HTML.
+
+00:04:45.950 --> 00:04:51.640
+Body block shall be where to put it, well, put it into that particular layout.
+
+00:04:51.750 --> 00:04:52.860
+HTML file.

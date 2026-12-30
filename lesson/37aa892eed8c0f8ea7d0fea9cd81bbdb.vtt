@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.613
+I&#x27;m going to go ahead and type Python again of Hello.py and this time when I hit
+
+00:00:04.613 --> 00:00:09.385
+Enter, I&#x27;m hoping I&#x27;m going to see hello, world, but here we have an error on the
+
+00:00:09.385 --> 00:00:13.274
+screen, a so-called syntax error, which refers to my having made a
+
+00:00:13.274 --> 00:00:14.629
+mistake at my keyboard.
+
+00:00:14.629 --> 00:00:17.519
+And this one, fortunately, is pretty straightforward.
+
+00:00:17.519 --> 00:00:21.899
+It indeed says that this open parenthesis was never closed.
+
+00:00:21.899 --> 00:00:24.439
+And so that&#x27;s probably pretty intuitive.
+
+00:00:24.990 --> 00:00:26.930
+Notice where it says syntax error.
+
+00:00:26.930 --> 00:00:31.040
+A syntax error is a problem with the code that you have typed, your syntax.
+
+00:00:31.040 --> 00:00:34.936
+Just like English and other human languages have syntax associated with them, so
+
+00:00:34.936 --> 00:00:35.570
+does my code.
+
+00:00:35.570 --> 00:00:37.070
+And it&#x27;s not quite correct.
+
+00:00:37.070 --> 00:00:38.270
+Something is awry.
+
+00:00:38.270 --> 00:00:40.280
+I didn&#x27;t follow the instructions properly.
+
+00:00:40.280 --> 00:00:44.030
+And it does elaborate for me, unterminated string literal.
+
+00:00:44.030 --> 00:00:45.260
+Now, that&#x27;s a bit arcane.
+
+00:00:45.260 --> 00:00:47.270
+That is a bit of a confusing error message.
+
+00:00:47.270 --> 00:00:51.860
+But unterminated would generally mean that I started something but didn&#x27;t stop it.
+
+00:00:51.860 --> 00:00:52.970
+I didn&#x27;t terminate it.
+
+00:00:52.970 --> 00:00:56.703
+String, of course, is a sequence of text, like we&#x27;ve discussed before--
+
+00:00:56.703 --> 00:00:57.650
+or stir in Python.
+
+00:00:57.650 --> 00:01:00.920
+And literal generally refers to something that you literally typed.
+
+00:01:00.920 --> 00:01:02.000
+It&#x27;s not a variable.
+
+00:01:02.000 --> 00:01:06.020
+It&#x27;s something like quote unquote-- or just &quot;hello world.
+
+00:01:06.020 --> 00:01:11.060
+So the fix here, of course, is going to be to go ahead and terminate that string and
+
+00:01:11.060 --> 00:01:12.560
+actually close the quote.
+
+00:01:12.560 --> 00:01:17.856
+And if I now go back down into my terminal window and rerun Python of hello.py, now
+
+00:01:17.856 --> 00:01:19.770
+I&#x27;m saying hello to the world.
+
+00:01:19.770 --> 00:01:24.413
+So the catch with syntax errors here is that syntax errors are entirely
+
+00:01:24.413 --> 00:01:25.460
+on you to solve.
+
+00:01:25.460 --> 00:01:28.576
+A syntax error is a problem that you&#x27;ve got to go back into your code
+
+00:01:28.576 --> 00:01:29.660
+and fix from the get-go.
+
+00:01:29.660 --> 00:01:34.020
+You can&#x27;t just kind of hope that it&#x27;s going to resolve itself or expect that other
+
+00:01:34.020 --> 00:01:36.200
+parts of your code will catch it for you.
+
+00:01:36.200 --> 00:01:38.510
+Syntax errors just must be fixed.
+
+00:01:38.838 --> 00:01:45.004
+So the syntax tells us which sequences of characters and
+
+00:01:45.004 --> 00:01:49.408
+symbols constitute a well-formed string.
+
+00:01:54.918 --> 00:02:06.578
+So it would tell us, maybe, that we could write something like x equals 3 plus 4.
+
+00:02:09.268 --> 00:02:11.768
+And that&#x27;s syntactically correct.
+
+00:02:11.768 --> 00:02:13.548
+It&#x27;s well-formed.
+
+00:02:13.548 --> 00:02:21.398
+It might also tell us that x equals 3 blank 4 is not syntactically correct.
+
+00:02:21.398 --> 00:02:22.868
+It&#x27;s not a legal string.
+
+00:02:25.448 --> 00:02:30.957
+So by analogy with English, the syntax describes which strings
+
+00:02:30.957 --> 00:02:34.688
+of words constitute well-formed sentences.
+
+00:02:38.928 --> 00:02:40.708
+Well-formed.
+
+00:02:40.708 --> 00:02:43.968
+Not necessarily meaningful.
+
+00:02:43.968 --> 00:02:50.293
+So it would tell you that some sentence like Susan is
+
+00:02:50.293 --> 00:02:54.828
+building is syntactically well-formed.
+
+00:02:54.828 --> 00:02:56.138
+It may not be very sensible.

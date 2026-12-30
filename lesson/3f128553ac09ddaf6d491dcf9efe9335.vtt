@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.978
+But ultimately, our web pages should be web pages that don&#x27;t just display
+
+00:00:03.978 --> 00:00:08.370
+information, but that also let users interact with that information in some way.
+
+00:00:08.370 --> 00:00:11.315
+For example, you might imagine that on Google&#x27;s home page, for
+
+00:00:11.315 --> 00:00:12.930
+example, it&#x27;s not just unchanging.
+
+00:00:12.930 --> 00:00:15.320
+There&#x27;s a field where I can type something in.
+
+00:00:15.320 --> 00:00:20.576
+And anytime users can provide input to a web page, we generally call that a form, or
+
+00:00:20.576 --> 00:00:24.518
+some place where a user can fill out a form in order to provide
+
+00:00:24.518 --> 00:00:26.270
+information to the web page.
+
+00:00:26.393 --> 00:00:29.323
+Let&#x27;s talk about the concept of an HTML form.
+
+00:00:29.323 --> 00:00:32.153
+So you may have seen this in the context of logging into a web page.
+
+00:00:32.153 --> 00:00:33.803
+Usually you type in your user name.
+
+00:00:33.803 --> 00:00:36.213
+You type in your password, and you&#x27;re good to go.
+
+00:00:36.213 --> 00:00:38.873
+That would be the beginning of a form.
+
+00:00:38.873 --> 00:00:40.123
+Skipping over div a second.
+
+00:00:40.123 --> 00:00:42.693
+We also have inputs which kind of fit inside of forms.
+
+00:00:42.693 --> 00:00:46.597
+These are the elements that you&#x27;re actually typing into, or the radio buttons you&#x27;re
+
+00:00:46.597 --> 00:00:49.013
+ticking, or the check boxes that you&#x27;re ticking off.
+
+00:00:49.013 --> 00:00:50.473
+So these go inside of forms.
+
+00:00:50.473 --> 00:00:54.593
+And they comprise basically each row of the form if your form is formatted well.
+
+00:00:55.083 --> 00:00:58.633
+One last comment before we move on to some other tags are to take a look at this
+
+00:00:58.633 --> 00:00:59.713
+input tag one more time.
+
+00:00:59.713 --> 00:01:03.433
+Notice that I&#x27;ve highlighted the ends of the tag in red.
+
+00:01:03.433 --> 00:01:07.950
+Every other tag we&#x27;ve seen so far has had a beginning and an end, an opening tag and
+
+00:01:07.950 --> 00:01:08.703
+a closing tag.
+
+00:01:08.703 --> 00:01:10.193
+But an input tag doesn&#x27;t.
+
+00:01:10.193 --> 00:01:14.533
+There&#x27;s no text that goes in between input tags.
+
+00:01:14.533 --> 00:01:18.868
+All of the information we&#x27;re intending to convey is bound up as part of the
+
+00:01:18.868 --> 00:01:20.313
+attributes of that input.
+
+00:01:20.313 --> 00:01:22.363
+Notice we have input name equals x.
+
+00:01:22.363 --> 00:01:23.253
+Type equals y.
+
+00:01:23.253 --> 00:01:25.333
+That&#x27;s really all the information we need.
+
+00:01:25.333 --> 00:01:27.143
+This is called a self closing tag.
+
+00:01:27.143 --> 00:01:30.610
+It doesn&#x27;t require an opening and a close because all of the information is
+
+00:01:30.610 --> 00:01:32.643
+contained inside the tag and its attributes.
+
+00:01:32.643 --> 00:01:34.063
+So sometimes you&#x27;ll see this, too.
+
+00:01:34.063 --> 00:01:38.865
+So just be aware that if you have a tag that is entirely self-contained, it opens
+
+00:01:38.865 --> 00:01:43.429
+and closes itself with the open angle bracket on the left and the slash angle
+
+00:01:43.429 --> 00:01:44.673
+bracket on the right.

@@ -1,0 +1,235 @@
+WEBVTT
+
+00:00:00.271 --> 00:00:04.854
+So security, in general, is all about achieving some goal when there
+
+00:00:04.854 --> 00:00:06.471
+is an adversary present.
+
+00:00:09.131 --> 00:00:12.935
+So think of it as there&#x27;s some bad guy out there that wants to make
+
+00:00:12.935 --> 00:00:14.241
+sure you don&#x27;t succeed.
+
+00:00:14.241 --> 00:00:15.491
+They want to steal your files.
+
+00:00:15.491 --> 00:00:18.171
+They want to delete your entire hard drive contents.
+
+00:00:18.171 --> 00:00:21.583
+They want to make sure nothing works and your phone doesn&#x27;t
+
+00:00:21.583 --> 00:00:23.491
+connect, all these things, right?
+
+00:00:23.491 --> 00:00:27.628
+And a secure system is one that can actually do something, regardless of what the
+
+00:00:27.628 --> 00:00:29.211
+bad guy is trying to do to you.
+
+00:00:29.211 --> 00:00:33.660
+So it&#x27;s kind of cool that we can actually potentially build systems that are
+
+00:00:33.660 --> 00:00:37.874
+resilient to a whole range of bad guys, adversaries, attackers, whatever
+
+00:00:37.874 --> 00:00:39.161
+you want to call them.
+
+00:00:39.161 --> 00:00:42.958
+And we can still build computer systems that allow us to get our work done.
+
+00:00:42.999 --> 00:00:47.006
+And that&#x27;s why security really is going to be this multipronged approach, especially
+
+00:00:47.006 --> 00:00:48.389
+when it comes to our systems.
+
+00:00:48.389 --> 00:00:50.729
+It&#x27;s not enough to just use antivirus software.
+
+00:00:50.729 --> 00:00:52.769
+It&#x27;s not enough just to have a good password.
+
+00:00:52.769 --> 00:00:57.123
+It really is a layered defense so that you create this gauntlet of defenses
+
+00:00:57.123 --> 00:00:59.909
+ultimately that adversaries have to get through.
+
+00:00:59.909 --> 00:01:02.039
+And if they get through one, hopefully you&#x27;re fine.
+
+00:01:02.039 --> 00:01:04.109
+If they get through two, hopefully you&#x27;re still fine.
+
+00:01:04.109 --> 00:01:06.779
+If they get through three, maybe then you should start worrying.
+
+00:01:06.779 --> 00:01:09.029
+But security really isn&#x27;t this absolute.
+
+00:01:09.029 --> 00:01:13.834
+Recall from where we began, we really just want to raise the bar, raise the cost,
+
+00:01:13.834 --> 00:01:18.579
+raise the risk to the adversary so that, again, they hopefully, lose interest in
+
+00:01:18.579 --> 00:01:19.409
+little old me.
+
+00:01:19.458 --> 00:01:21.104
+So where is the actual danger?
+
+00:01:21.104 --> 00:01:22.784
+Well, hopefully, there is none.
+
+00:01:22.784 --> 00:01:27.294
+And hopefully, when you open this kind of HTML in the context of a larger file with
+
+00:01:27.294 --> 00:01:31.695
+even more tags than just this anchor tag, you&#x27;d see a browser window that looks a
+
+00:01:31.695 --> 00:01:35.934
+little something like this, you&#x27;d see a link typically underlined, though, not
+
+00:01:35.934 --> 00:01:37.184
+necessarily to Harvard.
+
+00:01:37.184 --> 00:01:42.190
+And then, and only then, if you hover over that link, can you see where you will go,
+
+00:01:42.190 --> 00:01:44.694
+even if you don&#x27;t actually click the link.
+
+00:01:44.694 --> 00:01:47.605
+So suffice it to say if you just click the link, you&#x27;re going to end
+
+00:01:47.605 --> 00:01:48.804
+up on Harvard&#x27;s own website.
+
+00:01:48.804 --> 00:01:53.278
+But if you a little more cautiously with a bit more paranoia, a bit more
+
+00:01:53.278 --> 00:01:58.436
+consciousness now of cybersecurity hover over that link and focus on your browser&#x27;s
+
+00:01:58.436 --> 00:02:03.656
+bottom left-hand corner typically, at least, on a laptop or desktop, you&#x27;ll actually
+
+00:02:03.656 --> 00:02:08.814
+see the URL to which you will actually be whisked away when you click on that link.
+
+00:02:08.814 --> 00:02:10.244
+So this actually looks OK.
+
+00:02:10.244 --> 00:02:11.834
+The word here is Harvard.
+
+00:02:11.834 --> 00:02:17.084
+The URL it&#x27;s going to link me to is https://harvard.edu.
+
+00:02:17.084 --> 00:02:19.764
+So I think all is well in the world.
+
+00:02:19.764 --> 00:02:24.178
+And indeed, you can do this on most any web page on your laptop and desktop if you
+
+00:02:24.178 --> 00:02:28.376
+want to proactively preemptively see where it is you&#x27;re going to go before you
+
+00:02:28.376 --> 00:02:29.884
+actually click on that link.
+
+00:02:29.958 --> 00:02:34.586
+Well, ultimately, much of the internet is based around this idea of a client
+
+00:02:34.586 --> 00:02:39.764
+communicating with a server or, more generally, any one computer communicating with
+
+00:02:39.764 --> 00:02:44.006
+another computer using HTTP and, in particular, HTTPS, a more secure
+
+00:02:44.006 --> 00:02:45.815
+version of the HTTP protocol.
+
+00:02:45.815 --> 00:02:49.632
+And so you imagine that what these protocols are really about is how information
+
+00:02:49.632 --> 00:02:53.305
+gets from one person to another and what we&#x27;re storing with that information.
+
+00:02:53.305 --> 00:02:56.875
+We have one computer trying to communicate with some other computer.
+
+00:02:56.875 --> 00:03:02.215
+And in order to do so, information is generally going to flow through these routers.
+
+00:03:02.215 --> 00:03:06.993
+You might imagine information going back and forth between one computer and another
+
+00:03:06.993 --> 00:03:10.735
+computer, going through these intermediate routers along the way.
+
+00:03:10.735 --> 00:03:14.816
+And as a result, one thing to be cautious about is, how do you know that this
+
+00:03:14.816 --> 00:03:18.313
+information that&#x27;s getting passed back and forth is getting passed
+
+00:03:18.313 --> 00:03:19.585
+back and forth securely?
+
+00:03:19.585 --> 00:03:23.902
+Ideally, when I send a message to another computer-- I&#x27;m sending an email to someone
+
+00:03:23.902 --> 00:03:28.064
+else, I&#x27;m sending a message, I&#x27;m making a request to a website that might contain
+
+00:03:28.064 --> 00:03:32.277
+sensitive information, like my bank account, for example-- I don&#x27;t want it so that
+
+00:03:32.277 --> 00:03:36.388
+any intercepting router that is taking my request and passing it along-- I don&#x27;t
+
+00:03:36.388 --> 00:03:40.499
+want those routers to be able to look at that request and see the contents of my
+
+00:03:40.499 --> 00:03:44.815
+email or the contents of what password I happen to be sending across the web or not.
+
+00:03:44.815 --> 00:03:48.205
+Ideally, I&#x27;d like for this information to be encrypted.
+
+00:03:48.205 --> 00:03:52.636
+And so here, we&#x27;ll talk a little bit about cryptography-- this process of trying to
+
+00:03:52.636 --> 00:03:56.639
+make sure that I am able to communicate with some other person without some
+
+00:03:56.639 --> 00:04:00.055
+eavesdropper in the middle being able to intercept that message.
+
+00:04:00.055 --> 00:04:04.190
+Obviously, if I just take a plain text version of the message I&#x27;m trying to send and
+
+00:04:04.190 --> 00:04:08.276
+just literally take the text of the message I&#x27;m trying to send and effectively pass
+
+00:04:08.276 --> 00:04:12.312
+it along across the internet, well, then anyone who is able to see that message is
+
+00:04:12.312 --> 00:04:14.625
+going to know what the text of that message is.
+
+00:04:14.625 --> 00:04:18.949
+And so I want to do some kind of encryption, some way of encrypting that message so
+
+00:04:18.949 --> 00:04:23.168
+that someone along the way won&#x27;t be able to do that decryption if a router in the
+
+00:04:23.168 --> 00:04:26.605
+middle or someone in the middle is able to intercept that message.

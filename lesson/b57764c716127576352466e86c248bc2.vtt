@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.317
+We&#x27;re going to start with a very famous recurrent problem known as
+
+00:00:03.317 --> 00:00:04.916
+the Towers of Hanoi problem.
+
+00:00:04.916 --> 00:00:09.786
+And I&#x27;m guessing that many of you have seen this problem in one form or another.
+
+00:00:09.786 --> 00:00:16.404
+In the Tower of Hanoi problem, you&#x27;ve got three pegs and n disks,
+
+00:00:16.404 --> 00:00:18.746
+these little guys here.
+
+00:00:18.746 --> 00:00:20.526
+All different sizes.
+
+00:00:20.526 --> 00:00:28.418
+And the object is to start with a stack like this and move the disks around so they
+
+00:00:28.418 --> 00:00:32.126
+wind up with the stack on another disk.
+
+00:00:32.126 --> 00:00:37.236
+Now, the rules are you can only move one disk at a time.
+
+00:00:37.236 --> 00:00:40.756
+And you can never put a big disk over a little disk.
+
+00:00:40.756 --> 00:00:43.206
+So that you can&#x27;t do.
+
+00:00:43.206 --> 00:00:45.386
+So that would have to go there.
+
+00:00:45.386 --> 00:00:47.686
+Then you could do this.
+
+00:00:47.686 --> 00:00:52.706
+And now I&#x27;ve gotten the top two moved over to here.
+
+00:00:52.706 --> 00:00:59.148
+And the goal is to take the minimum number of moves to get the whole stack moved
+
+00:00:59.148 --> 00:01:02.958
+over to here, and to even figure out if that&#x27;s doable.
+
+00:01:02.994 --> 00:01:05.074
+And let&#x27;s draw it for n.
+
+00:01:05.074 --> 00:01:11.570
+So the first phase that you described is I start, here are my three pegs, and I
+
+00:01:11.570 --> 00:01:17.244
+start with this, 1, 2, 3 down to end here, and nothing on these pegs.
+
+00:01:17.244 --> 00:01:23.584
+And I&#x27;m going to use recursion to take the top and minus 1 and move them out here.
+
+00:01:23.584 --> 00:01:25.204
+So I leave the nth guy there.
+
+00:01:25.204 --> 00:01:26.754
+Nothing here.
+
+00:01:26.754 --> 00:01:31.944
+And I go 1, 2, to n minus 1.
+
+00:01:31.944 --> 00:01:39.724
+How many steps does that move take, that series of moves take, that phase?
+
+00:01:39.724 --> 00:01:46.139
+In terms of t. t of n minus 1, because I&#x27;m taking an n minus 1 disk
+
+00:01:46.139 --> 00:01:48.054
+stack and moving it.
+
+00:01:48.054 --> 00:01:51.104
+So that is tn minus 1 steps.
+
+00:01:55.304 --> 00:02:00.594
+All right, now my next move is to take this guy and stick him here.
+
+00:02:03.194 --> 00:02:05.534
+So we&#x27;ll draw that over here.
+
+00:02:05.534 --> 00:02:08.574
+So the nth guy moves there and I leave all these guys here.
+
+00:02:11.104 --> 00:02:12.534
+That&#x27;s going to be phase two.
+
+00:02:16.914 --> 00:02:18.444
+I move the largest disk.
+
+00:02:23.194 --> 00:02:26.664
+And how many steps did that take?
+
+00:02:26.664 --> 00:02:27.574
+One step.
+
+00:02:27.574 --> 00:02:28.664
+Just move one disk.
+
+00:02:32.504 --> 00:02:33.444
+One step for that.
+
+00:02:33.444 --> 00:02:38.784
+And then my last phase is to take all these and move them onto here.
+
+00:02:49.314 --> 00:02:56.004
+And so then it looks like the final result, 1, 2, over n minus 1 over n.
+
+00:02:56.004 --> 00:03:02.964
+And how many steps this phase three take? tn minus 1.
+
+00:03:02.964 --> 00:03:03.417
+Good.
+
+00:03:04.030 --> 00:03:11.389
+All right, to see why this is optimal, think about the step where
+
+00:03:11.389 --> 00:03:13.540
+the nth disk moves.
+
+00:03:13.540 --> 00:03:20.130
+At some point in our procedure, the biggest disk has to move.
+
+00:03:20.130 --> 00:03:23.230
+Now, it could move to this peg or that peg, doesn&#x27;t really matter.
+
+00:03:23.230 --> 00:03:28.780
+But when it moves, what do I know had to have happened before that guy moved?
+
+00:03:33.680 --> 00:03:38.890
+Everything on top of it had to move to the other peg.
+
+00:03:38.890 --> 00:03:41.370
+I started with 1 through n minus 1 here.
+
+00:03:41.370 --> 00:03:42.940
+None of them can be here.
+
+00:03:42.940 --> 00:03:46.210
+They all have to be here.
+
+00:03:46.210 --> 00:03:47.500
+OK?
+
+00:03:47.500 --> 00:03:53.860
+So that means that I have to have had tn minus 1 steps.
+
+00:03:53.860 --> 00:04:04.320
+So at least tn minus 1 steps before the big disk moves.
+
+00:04:09.050 --> 00:04:10.090
+All right?
+
+00:04:10.090 --> 00:04:15.380
+Then there is the step when the big guy moves.
+
+00:04:15.380 --> 00:04:17.100
+One step for the big guy to move.
+
+00:04:24.480 --> 00:04:26.110
+Because it&#x27;s got to move at least once.
+
+00:04:30.020 --> 00:04:37.684
+And then after it moves, I got to get everything else, one way or another,
+
+00:04:37.684 --> 00:04:39.030
+on top of it.
+
+00:04:39.030 --> 00:04:44.443
+At some point after the last time the big guy moves, everything else has
+
+00:04:44.443 --> 00:04:45.420
+to go on top.
+
+00:04:45.420 --> 00:04:47.750
+And that&#x27;s another tn minus 1 steps.
+
+00:04:51.880 --> 00:05:02.520
+So after the last time the big guy moves, you&#x27;ve got to take tn minus 1 steps.

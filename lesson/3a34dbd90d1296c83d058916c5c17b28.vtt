@@ -1,0 +1,280 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.464
+So how do you go about implementing then or representing something like an image?
+
+00:00:03.464 --> 00:00:07.264
+Well, there&#x27;s bunches of different file formats out there for images.
+
+00:00:07.264 --> 00:00:10.844
+There&#x27;s GIF, there&#x27;s JPEGs, there&#x27;s PNGs, and there&#x27;s others as well.
+
+00:00:10.844 --> 00:00:15.288
+But the simplest of them, like a bitmap image, is literally just a map of bits
+
+00:00:15.288 --> 00:00:17.624
+horizontally and vertically conceptually.
+
+00:00:17.624 --> 00:00:22.154
+So, for instance, here is a grid of bits 0&#x27;s and 1&#x27;s.
+
+00:00:22.154 --> 00:00:29.414
+And suppose, for instance, that maybe 0 represents black and 1 represents white.
+
+00:00:29.414 --> 00:00:35.652
+Can anyone with their human eyes see what this is a picture of even though it&#x27;s just
+
+00:00:35.652 --> 00:00:36.544
+0&#x27;s and 1&#x27;s?
+
+00:00:36.544 --> 00:00:37.454
+Can you see it?
+
+00:00:37.454 --> 00:00:38.284
+Yeah.
+
+00:00:38.284 --> 00:00:42.589
+So it is actually a smiley face because if the 0&#x27;s are black and the 1&#x27;s are white,
+
+00:00:42.589 --> 00:00:44.924
+this is what&#x27;s actually latent in that image.
+
+00:00:44.924 --> 00:00:46.634
+It&#x27;s hard to see at this size, of course.
+
+00:00:46.634 --> 00:00:50.149
+But if we were to shrink that down and actually use square pixels black and white,
+
+00:00:50.149 --> 00:00:52.164
+it would probably pop out all the more clearly.
+
+00:00:52.164 --> 00:00:56.447
+Of course, it&#x27;s not that useful to store things with single pixels because you can
+
+00:00:56.447 --> 00:00:59.634
+only represent two states like 0 and 1, like black and white.
+
+00:00:59.634 --> 00:01:04.090
+And so here might be that same image actually zoomed in such that you can see all of
+
+00:01:04.090 --> 00:01:05.364
+those individual pixels.
+
+00:01:05.364 --> 00:01:09.578
+But, when it comes to color, we, of course, need more than a single 0 or a single 1
+
+00:01:09.578 --> 00:01:11.304
+to represent each of those pixels.
+
+00:01:11.304 --> 00:01:15.657
+We probably need like 24, maybe 3 bytes&#x27; worth for some red, some
+
+00:01:15.657 --> 00:01:17.064
+green, and some blue.
+
+00:01:17.064 --> 00:01:21.634
+And recall that that&#x27;s, in fact, one of the ideas we implement-- we talked about in
+
+00:01:21.634 --> 00:01:25.083
+week 0-- how do you go about representing images, for instance?
+
+00:01:25.083 --> 00:01:27.969
+In fact, we&#x27;ve had this bowl of stress balls for some time here on the lectern, and
+
+00:01:27.969 --> 00:01:30.964
+if we take a beautiful photo of it, they look a little something like this.
+
+00:01:31.094 --> 00:01:34.024
+Of course, this too is a finite resolution.
+
+00:01:34.144 --> 00:01:37.991
+And by resolution I just mean how many dots go horizontally and how many dots go
+
+00:01:37.991 --> 00:01:41.935
+vertically, multiply those two together and you get some number of bytes, maybe in
+
+00:01:41.935 --> 00:01:45.156
+kilobytes, megabytes, or heck, if it&#x27;s a massive image, it could be
+
+00:01:45.156 --> 00:01:46.214
+even bigger than that.
+
+00:01:46.494 --> 00:01:47.934
+But it is in fact finite.
+
+00:01:48.044 --> 00:01:51.644
+And if we zoom in on this image, you start to see a little more detail.
+
+00:01:51.734 --> 00:01:55.307
+But at the same time, if you keep zooming in, you start to see indeed that there&#x27;s
+
+00:01:55.307 --> 00:01:56.134
+only finite detail.
+
+00:01:56.194 --> 00:02:00.351
+And when we go really zoomed in, you start to see actual dots or
+
+00:02:00.351 --> 00:02:01.974
+pixels as they&#x27;re called.
+
+00:02:02.014 --> 00:02:03.814
+In fact, on almost any screen, any.
+
+00:02:03.964 --> 00:02:08.296
+The image you look at, if you look close enough by pulling your phone up to your
+
+00:02:08.296 --> 00:02:12.736
+eyes or walking really close to a TV, you may very well see the same thing because
+
+00:02:12.736 --> 00:02:17.176
+any image on a screen like this is represented by hundreds, thousands, millions of
+
+00:02:17.176 --> 00:02:21.617
+tiny little dots called pixels, and each of those pixels has a color that gives it
+
+00:02:21.617 --> 00:02:25.894
+collectively the appearance of stress balls in this case, or cats in this case.
+
+00:02:26.125 --> 00:02:29.915
+Well, by convention, they typically use a system that, by an acronym, is called RGB.
+
+00:02:29.915 --> 00:02:31.845
+Red, green, blue.
+
+00:02:31.845 --> 00:02:36.927
+And this is to say that a computer, to represent a single dot on the screen-- maybe
+
+00:02:36.927 --> 00:02:41.947
+this one, this one, this one-- will allocate some number of bits or some number of
+
+00:02:41.947 --> 00:02:46.905
+bytes to represent the color of just that, their dot, otherwise known as a pixel.
+
+00:02:46.905 --> 00:02:49.985
+You can actually see pixels on your phone or even on your TV or monitor.
+
+00:02:49.985 --> 00:02:53.520
+If you go really close, especially if it&#x27;s an older monitor, you can
+
+00:02:53.520 --> 00:02:54.975
+see the tiny little squares.
+
+00:02:54.975 --> 00:02:59.805
+Each of those has some number of bits telling the device what color to use.
+
+00:02:59.805 --> 00:03:05.455
+In particular, these devices typically use three numbers in total, three bytes.
+
+00:03:05.455 --> 00:03:08.845
+So that is to say 24 bits per pixel.
+
+00:03:08.845 --> 00:03:09.855
+And they do this.
+
+00:03:09.855 --> 00:03:14.988
+If you were to represent a single dot on the screen using these three numbers, just
+
+00:03:14.988 --> 00:03:19.811
+by intent here, this is 72, 73, 33, which in the context of a text message, an
+
+00:03:19.811 --> 00:03:23.335
+email, a Google Doc represents, of course, hi, textually.
+
+00:03:23.335 --> 00:03:27.856
+What if a computer uses that same pattern of zeros and ones, that is the same
+
+00:03:27.856 --> 00:03:31.495
+pattern of decimal digits, to represent the color on a screen?
+
+00:03:31.495 --> 00:03:34.795
+Which is germane if you&#x27;re opening an image using Photoshop.
+
+00:03:34.795 --> 00:03:38.204
+So using a different piece of software that knows about colors and
+
+00:03:38.204 --> 00:03:39.495
+images and not just text.
+
+00:03:39.495 --> 00:03:44.236
+Well, this would imply that you want that dot on the screen to have a medium amount
+
+00:03:44.236 --> 00:03:47.605
+of red, a medium amount of green, and a little bit of blue.
+
+00:03:47.605 --> 00:03:49.285
+Why do I say medium and little?
+
+00:03:49.285 --> 00:03:55.060
+Well, again, if each of these numbers is using 8 bits or 1 byte, the highest we can
+
+00:03:55.060 --> 00:03:57.355
+count, as we discovered, was 255.
+
+00:03:57.355 --> 00:03:58.945
+So I&#x27;m kind of averaging here.
+
+00:03:58.945 --> 00:04:02.745
+So 72 at a 255 feels to me like a medium amount of red.
+
+00:04:02.745 --> 00:04:05.385
+33 feels relatively little blue.
+
+00:04:05.385 --> 00:04:09.934
+But if now the computer combines those wavelengths of light, so to speak, a medium
+
+00:04:09.934 --> 00:04:14.372
+amount of red, medium amount of green, a little bit of blue, what you get is the
+
+00:04:14.372 --> 00:04:15.925
+color code for a single dot.
+
+00:04:16.000 --> 00:04:20.223
+So now if you&#x27;ve taken digital photos on your phone or a camera, you&#x27;re probably
+
+00:04:20.223 --> 00:04:24.758
+generally familiar from the internet and hardware today that a photograph is, what,
+
+00:04:24.758 --> 00:04:27.982
+1 megabyte, 10 megabytes depending on the resolution of it?
+
+00:04:27.982 --> 00:04:30.412
+Well, megabyte means millions of bytes.
+
+00:04:30.412 --> 00:04:34.542
+Where are all of these bytes inside of these photographs or these images you&#x27;re
+
+00:04:34.542 --> 00:04:35.692
+taking or downloading?
+
+00:04:35.692 --> 00:04:40.552
+They correspond to every one of the single pixels on the screen.
+
+00:04:40.552 --> 00:04:45.982
+There&#x27;s at least three bytes being used to represent every one of those dots.
+
+00:04:45.982 --> 00:04:50.395
+As an aside, bit of a white lie because nowadays there&#x27;s fancy compression software
+
+00:04:50.395 --> 00:04:52.522
+that can use fewer than that many bytes.
+
+00:04:52.522 --> 00:04:56.565
+But in general, that&#x27;s where all of those bytes, those millions of
+
+00:04:56.565 --> 00:04:57.912
+bytes are coming from.
+
+00:04:58.266 --> 00:05:04.108
+So BMP is bitmap file, and it essentially implements images exactly as we began
+
+00:05:04.108 --> 00:05:09.728
+today, as just a map of bits, a grid, xy coordinates of grids, each of which
+
+00:05:09.728 --> 00:05:11.946
+represents a pixel coordinate.
+
+00:05:11.946 --> 00:05:17.063
+A bitmap is a type of file with a dot BMP file extension on a computer that stores
+
+00:05:17.063 --> 00:05:18.436
+images just like that.

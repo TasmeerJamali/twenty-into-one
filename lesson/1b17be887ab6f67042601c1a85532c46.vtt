@@ -1,0 +1,283 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.732
+And we now focus on HTML-- hypertext markup language, which is the language in which
+
+00:00:04.732 --> 00:00:06.002
+web pages are written.
+
+00:00:06.002 --> 00:00:07.472
+It is not a programming language.
+
+00:00:07.472 --> 00:00:11.592
+And as such, we won&#x27;t need to spend all that much time on it, because the basics of
+
+00:00:11.592 --> 00:00:15.564
+HTML are fairly straightforward, even though it has a decently large vocabulary,
+
+00:00:15.564 --> 00:00:18.542
+different features that you&#x27;ll pick up invariably over time.
+
+00:00:18.542 --> 00:00:22.362
+What HTML does have fundamentally are what are called tags and attributes.
+
+00:00:22.362 --> 00:00:24.532
+These are the basic building blocks of the language.
+
+00:00:24.532 --> 00:00:27.032
+And what the language looks like is this.
+
+00:00:27.032 --> 00:00:31.438
+So here is perhaps the simplest web page that I could come up with, a &quot;hello, world&quot;
+
+00:00:31.438 --> 00:00:32.592
+web page, if you will.
+
+00:00:32.592 --> 00:00:33.982
+And it&#x27;s just text.
+
+00:00:33.982 --> 00:00:38.912
+It is text that&#x27;s typically stored in a file like index.html for short.
+
+00:00:38.912 --> 00:00:42.312
+And in that file would just be these lines of code.
+
+00:00:42.312 --> 00:00:47.389
+And these lines here are going to indicate to the browser what it should do upon
+
+00:00:47.389 --> 00:00:50.372
+receipt of an envelope containing this message.
+
+00:00:51.016 --> 00:00:57.274
+After that our HTML page is structured as a series of nested HTML elements, where an
+
+00:00:57.274 --> 00:01:00.626
+HTML element describes something on the page.
+
+00:01:00.626 --> 00:01:04.336
+And we might have elements that are inside of other elements.
+
+00:01:04.336 --> 00:01:08.674
+Each of those elements is indicated by what we&#x27;re going to call an HTML tag,
+
+00:01:08.674 --> 00:01:10.786
+enclosed using those angled brackets.
+
+00:01:10.786 --> 00:01:15.972
+And right here, we&#x27;ll see the beginning of the HTML tag, which means that this is
+
+00:01:15.972 --> 00:01:18.916
+the beginning of the HTML content of our page.
+
+00:01:18.916 --> 00:01:23.803
+Down below this slash HTML means that this is the end of the HTML
+
+00:01:23.803 --> 00:01:25.306
+content of the page.
+
+00:01:25.306 --> 00:01:29.698
+And in between is the actual HTML content of the page, which
+
+00:01:29.698 --> 00:01:32.186
+might include other HTML elements.
+
+00:01:32.186 --> 00:01:37.057
+You might also notice that in this HTML tag we&#x27;ve specified what we&#x27;re going to call
+
+00:01:37.057 --> 00:01:41.696
+an HTML attribute, some additional information that we&#x27;re giving about this tag.
+
+00:01:41.696 --> 00:01:47.010
+In particular, we&#x27;re giving it a lang, or language, attribute, which is
+
+00:01:47.010 --> 00:01:48.806
+equal to en, or English.
+
+00:01:48.806 --> 00:01:53.054
+This just tells the web browser or anyone looking at the HTML of this page that this
+
+00:01:53.054 --> 00:01:56.846
+page is written in a language, and the language it&#x27;s written in is English.
+
+00:01:56.958 --> 00:01:59.509
+And perhaps it&#x27;s best to explain this by way of an illustration.
+
+00:01:59.509 --> 00:02:05.589
+Here&#x27;s a very simple HTML page, not an HTML program, again, an HTML page.
+
+00:02:05.589 --> 00:02:10.619
+And we know it&#x27;s an HTML page because we&#x27;ve bounded everything with HTML tags.
+
+00:02:10.619 --> 00:02:12.989
+So this is what an HTML tag looks like.
+
+00:02:12.989 --> 00:02:15.009
+It&#x27;s between angle brackets.
+
+00:02:15.009 --> 00:02:19.743
+And notice at the top we have HTML and at the very bottom, after we&#x27;ve done what is
+
+00:02:19.743 --> 00:02:23.449
+apparently a lot of other HTML, we have angle bracket slash HTML.
+
+00:02:23.449 --> 00:02:28.399
+So that sort of is the boundary between what is HTML and what is not.
+
+00:02:28.399 --> 00:02:33.097
+And of course, conventionally, just as you wrote all of your C programs with dot C
+
+00:02:33.097 --> 00:02:37.049
+extensions, all of your HTML files will end with dot HTML extensions.
+
+00:02:37.049 --> 00:02:38.339
+But there&#x27;s more going on here.
+
+00:02:38.339 --> 00:02:39.799
+We don&#x27;t just have these HTML tags.
+
+00:02:39.799 --> 00:02:43.149
+We apparently have this thing called a head tag.
+
+00:02:43.149 --> 00:02:45.149
+Well, OK, what&#x27;s that?
+
+00:02:45.149 --> 00:02:48.535
+Well maybe it&#x27;s best to distinguish by way of a body, body being the
+
+00:02:48.535 --> 00:02:49.729
+content of the web page.
+
+00:02:49.729 --> 00:02:54.885
+So maybe the head tag defines stuff that isn&#x27;t in the browser window proper, but is
+
+00:02:54.885 --> 00:02:58.549
+somehow important to our web page being rendered correctly.
+
+00:02:58.549 --> 00:03:01.629
+For example, inside of the head tag we have title tags.
+
+00:03:01.629 --> 00:03:05.753
+So title being hello world, that&#x27;s actually going to be what shows up in the tab in
+
+00:03:05.753 --> 00:03:09.827
+Chrome or in safari or Firefox-- whatever browser you prefer-- that&#x27;s what&#x27;s going
+
+00:03:09.827 --> 00:03:11.019
+to show up in the title.
+
+00:03:11.019 --> 00:03:16.158
+And before tabs it would show up in your entire browser window and you can only have
+
+00:03:16.158 --> 00:03:18.849
+one page open in a browser window at a time.
+
+00:03:18.849 --> 00:03:22.092
+So that&#x27;s going to be the title of my page up in the tab or the
+
+00:03:22.092 --> 00:03:23.739
+browser window bar, hello world.
+
+00:03:23.739 --> 00:03:27.749
+And then the content of my web page will be world, hello.
+
+00:03:28.083 --> 00:03:35.365
+So what&#x27;s going on in this HTML is enough detail that the server can display the
+
+00:03:35.365 --> 00:03:37.111
+information for it.
+
+00:03:37.111 --> 00:03:40.111
+So in fact, let me go ahead and reveal this as follows.
+
+00:03:40.111 --> 00:03:43.851
+I&#x27;m going to go over to VS Code here.
+
+00:03:43.851 --> 00:03:49.720
+I&#x27;m going to create a new file here called, for instance-- let&#x27;s
+
+00:03:49.720 --> 00:03:51.921
+just call it hello.html.
+
+00:03:51.921 --> 00:03:54.951
+And I&#x27;m going to really quickly whip up that same web page from memory.
+
+00:03:54.951 --> 00:04:00.681
+So DOCTYPE html html lang equals quote, unquote &quot;en&quot; close bracket.
+
+00:04:00.681 --> 00:04:06.291
+Open head, open title, hello comma title.
+
+00:04:06.291 --> 00:04:07.851
+And then down here, open body.
+
+00:04:07.851 --> 00:04:10.941
+And you&#x27;ll notice I&#x27;m actually not quite as fast as I might seem to be.
+
+00:04:10.941 --> 00:04:15.031
+VS Code is configured to automatically finish half of my thought for me.
+
+00:04:15.031 --> 00:04:19.153
+So when I open one of these things that we&#x27;re about to call tags, VS Code is doing
+
+00:04:19.153 --> 00:04:20.811
+some of the heavy lifting for me.
+
+00:04:20.811 --> 00:04:23.511
+And in here, I&#x27;m going to do hello comma body.
+
+00:04:23.511 --> 00:04:27.480
+But I think this is the entirety of the file that I just proposed
+
+00:04:27.480 --> 00:04:28.988
+in the slide version thereof.
+
+00:04:29.070 --> 00:04:32.358
+Now I&#x27;ve indented my HTML to be really nice and organized, but I
+
+00:04:32.358 --> 00:04:33.540
+don&#x27;t actually have to.
+
+00:04:33.540 --> 00:04:35.660
+I could make it look pretty ugly.
+
+00:04:35.660 --> 00:04:37.170
+And this would still work.
+
+00:04:37.170 --> 00:04:38.750
+This would be the exact same web page.
+
+00:04:38.750 --> 00:04:40.800
+I&#x27;ve just gotten rid of all of the white space.
+
+00:04:40.800 --> 00:04:42.520
+As it turns out, white space is data.
+
+00:04:42.520 --> 00:04:46.646
+And so when we&#x27;re sending data from sender to receiver, from server
+
+00:04:46.646 --> 00:04:48.370
+to client, data costs money.
+
+00:04:48.370 --> 00:04:53.146
+And so getting rid of whitespace is actually a good idea if you&#x27;re somebody who
+
+00:04:53.146 --> 00:04:55.020
+serves up a lot of web content.
+
+00:04:55.020 --> 00:04:58.063
+It&#x27;s a bad idea if you&#x27;re somebody who&#x27;s learning this stuff and you want
+
+00:04:58.063 --> 00:04:59.230
+to have it nicely organized.
+
+00:04:59.230 --> 00:05:01.510
+This is a lot easier to parse than this.
+
+00:05:01.510 --> 00:05:03.240
+But it&#x27;s functionally identical.
+
+00:05:03.240 --> 00:05:06.420
+The indentation and stuff like that doesn&#x27;t actually matter in HTML.
+
+00:05:06.420 --> 00:05:11.330
+All that matters is opening tags and closing tags in the correct order.

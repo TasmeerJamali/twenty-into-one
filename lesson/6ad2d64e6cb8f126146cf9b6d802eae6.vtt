@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00:00.130 --> 00:00:02.980
+In CS50, we&#x27;re going to use a light version of SQL.
+
+00:00:02.980 --> 00:00:07.016
+Literally, a language called-- an implementation of SQL called SQLite, which has
+
+00:00:07.016 --> 00:00:11.205
+really all of the core functionality that you would see in the real world, and with
+
+00:00:11.205 --> 00:00:14.787
+larger, more scalable systems, but it&#x27;s going to allow us to focus on a
+
+00:00:14.787 --> 00:00:16.150
+lot of the building blocks.
+
+00:00:16.150 --> 00:00:20.000
+And SQLite&#x27;s actually really popular on Macs, PCs, and phones, nowadays.
+
+00:00:20.000 --> 00:00:24.516
+A lot of the data that games and other applications on your phone might store,
+
+00:00:24.516 --> 00:00:28.164
+actually have a file, a binary file with zeros and ones, that&#x27;s
+
+00:00:28.164 --> 00:00:29.380
+in the SQLite format.
+
+00:00:29.667 --> 00:00:34.370
+So let me go ahead and talk about then SQL in this case.
+
+00:00:34.370 --> 00:00:39.664
+You might notice that in each of these, MySQL and PostgreSQL and SQLite, each of
+
+00:00:39.664 --> 00:00:41.980
+them have this idea of SQL in them.
+
+00:00:41.980 --> 00:00:45.940
+And SQL is that language that we&#x27;ll use to interact with our database.
+
+00:00:45.940 --> 00:00:50.320
+Now, let me ask, what does SQL stand for, perhaps?
+
+00:00:50.320 --> 00:00:56.450
+We talk about S-Q-L or SQL, but what might SQL stand for?
+
+00:00:56.450 --> 00:01:00.152
+So I&#x27;m saying it stands for Structured Query Language, which is good if you already
+
+00:01:00.152 --> 00:01:01.980
+know this, but not to worry if you don&#x27;t.
+
+00:01:01.980 --> 00:01:05.390
+So SQL does stand for Structured Query Language.
+
+00:01:05.390 --> 00:01:07.980
+As we&#x27;ll see in this course, it is structured.
+
+00:01:07.980 --> 00:01:10.910
+It does have some keywords you can use to interact with the database.
+
+00:01:10.910 --> 00:01:16.324
+And it is a query language-- it can be used to ask questions of
+
+00:01:16.324 --> 00:01:18.300
+data inside a database.
+
+00:01:18.300 --> 00:01:24.932
+We&#x27;ll see that this is the language we can use to create data, to read data, to
+
+00:01:24.932 --> 00:01:29.550
+update data, and delete data all with SQL in this case.
+
+00:01:29.731 --> 00:01:35.491
+OK, so how do we go about getting data from this database?
+
+00:01:35.571 --> 00:01:39.411
+Well, the first of our commands that we&#x27;ll explore is that one called Select.
+
+00:01:39.451 --> 00:01:43.499
+So select data means to read data from the database, and in this sense it&#x27;s going to
+
+00:01:43.499 --> 00:01:47.305
+be a declarative language because I&#x27;m just going to declare what data I want to
+
+00:01:47.305 --> 00:01:50.485
+select from the database, and I&#x27;m not going to worry about opening
+
+00:01:50.485 --> 00:01:51.931
+the file anymore or iterating.
+
+00:01:52.101 --> 00:01:57.431
+It with a 4 loop or a while loop or defining variables of the like, I&#x27;m just going
+
+00:01:57.431 --> 00:01:59.771
+to select syntactically what I want.
+
+00:01:59.833 --> 00:02:05.469
+Recall that the first command-- recall that the command for reading data from a
+
+00:02:05.469 --> 00:02:07.380
+database is this, SELECT.
+
+00:02:07.380 --> 00:02:09.090
+So it kind of has the right semantics.
+
+00:02:09.090 --> 00:02:13.217
+When you want to select data from a database, read data from a database, you
+
+00:02:13.217 --> 00:02:17.616
+literally write SELECT, and then you specify one or more columns that you want to
+
+00:02:17.616 --> 00:02:18.540
+select data from.
+
+00:02:18.540 --> 00:02:22.290
+And you specify from what table you want those columns to come from.
+
+00:02:22.290 --> 00:02:28.453
+So what you see here on the screen is the canonical simplest form of the SELECT
+
+00:02:28.453 --> 00:02:29.780
+statement in SQL.
+
+00:02:29.780 --> 00:02:31.320
+So let&#x27;s put this to the task.
+
+00:02:31.320 --> 00:02:35.160
+Let me go back to VS Code here where I have my full-screen terminal window.
+
+00:02:35.160 --> 00:02:38.700
+And let&#x27;s SELECT everything from this favorites table.
+
+00:02:38.700 --> 00:02:43.888
+Let me go ahead and type literally SELECT *, where * in this case is a wild card
+
+00:02:43.888 --> 00:02:47.650
+representing every column that happens to be in the table.
+
+00:02:47.650 --> 00:02:48.880
+FROM what table?
+
+00:02:48.880 --> 00:02:51.530
+Well, the favorites table, semicolon.
+
+00:02:51.530 --> 00:02:56.658
+So you do need to unfortunately end your SQL thoughts with semicolons, just like in
+
+00:02:56.658 --> 00:02:58.080
+C but unlike in Python.
+
+00:02:58.080 --> 00:03:00.200
+Now this is a quick and dirty command, so to speak.
+
+00:03:00.200 --> 00:03:03.450
+And it&#x27;s really just going to dump out all of the data onto the screen for me.
+
+00:03:03.450 --> 00:03:07.162
+But, when you&#x27;re opening a database for the very first time, it&#x27;s kind of a nice,
+
+00:03:07.162 --> 00:03:10.875
+simple way to get started if you just want to wrap your mind around, what is it I
+
+00:03:10.875 --> 00:03:13.580
+just opened? kind of like glancing at a file on the screen.
+
+00:03:13.667 --> 00:03:18.161
+So the capitalization, so stylistically in SQL, I would argue, and this is a
+
+00:03:18.161 --> 00:03:23.132
+stylistic convention in SQL, certainly for CS 50 and also for a lot of companies and
+
+00:03:23.132 --> 00:03:28.044
+communities in the world to uppercase your SQL keywords just to make them stand out
+
+00:03:28.044 --> 00:03:29.583
+from words that you and I.
+
+00:03:29.673 --> 00:03:32.903
+Chose is like the name of the table or the name of the columns they&#x27;re in.
+
+00:03:33.113 --> 00:03:34.033
+This is just a convention.
+
+00:03:34.113 --> 00:03:38.031
+I would propose like always to be consistent, but for CS 50 and for Style 50&#x27;s sake,
+
+00:03:38.031 --> 00:03:41.809
+I would propose that you indeed capitalize like this and frankly it just makes it
+
+00:03:41.809 --> 00:03:45.540
+easier to read to my eye because the SQL stuff jumps out and then the lower case
+
+00:03:45.540 --> 00:03:47.173
+stuff is specific to your data set.

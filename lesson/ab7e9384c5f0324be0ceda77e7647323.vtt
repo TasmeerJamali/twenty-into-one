@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.045
+OK so let&#x27;s revisit this hash table for a second.
+
+00:00:03.045 --> 00:00:09.625
+This is where we left off after we inserted John and Paul into this hash table.
+
+00:00:09.625 --> 00:00:11.505
+Do you see a problem here?
+
+00:00:11.505 --> 00:00:14.735
+You might see two.
+
+00:00:14.735 --> 00:00:18.565
+But in particular, do you see this possible problem?
+
+00:00:18.565 --> 00:00:25.870
+What if I hash Ringo, and it turns out that after processing that data through the
+
+00:00:25.870 --> 00:00:30.325
+hash function Ringo also generated the hashcode 6.
+
+00:00:30.325 --> 00:00:33.135
+I&#x27;ve already got data at hashcode-- array location 6.
+
+00:00:33.135 --> 00:00:38.325
+So it&#x27;s probably going to be a bit of a problem for me now, right?
+
+00:00:38.325 --> 00:00:39.385
+We call this a collision.
+
+00:00:39.385 --> 00:00:44.148
+And the collision occurs when two pieces of data run through the same hash function
+
+00:00:44.148 --> 00:00:45.525
+yield the same hashcode.
+
+00:00:45.525 --> 00:00:49.449
+Presumably we still want to get both pieces of data into the hash table, otherwise
+
+00:00:49.449 --> 00:00:52.655
+we wouldn&#x27;t be running Ringo arbitrarily through the hash function.
+
+00:00:52.655 --> 00:00:57.195
+We presumably want to get Ringo into that array.
+
+00:00:57.195 --> 00:01:02.395
+How do we do it though, if he and Paul both yield hashcode 6?
+
+00:01:02.395 --> 00:01:05.845
+We don&#x27;t want to overwrite Paul, we want Paul to be there too.
+
+00:01:05.845 --> 00:01:10.630
+So we need to find a way to get elements into the hash table that still preserves
+
+00:01:10.630 --> 00:01:12.875
+our quick insertion and quick look up.
+
+00:01:14.219 --> 00:01:23.104
+So you will get-- So hashing takes a lot of possible inputs and maps them to a
+
+00:01:23.104 --> 00:01:26.749
+relatively small set of outputs.
+
+00:01:26.749 --> 00:01:30.189
+Inputs hash output.
+
+00:01:30.189 --> 00:01:34.126
+And we argued last time that we&#x27;re going to have collisions no matter what, because
+
+00:01:34.126 --> 00:01:36.499
+we have a ton of inputs and not that many outputs.
+
+00:01:36.499 --> 00:01:42.957
+For example, if we&#x27;re hashing strings that are a million characters then this is
+
+00:01:42.957 --> 00:01:47.559
+going to be 2 to the 8 to the 1 million possible strings.
+
+00:01:47.559 --> 00:01:52.950
+And then the number of possible values is, if we&#x27;re using the word size,
+
+00:01:52.950 --> 00:01:53.849
+2 to the 32.
+
+00:01:53.849 --> 00:01:58.001
+There is no way we can design a function that will take this many inputs, map them
+
+00:01:58.001 --> 00:02:00.042
+to this many outputs, and not do collisions.
+
+00:02:00.310 --> 00:02:06.096
+What if instead of storing just the data itself in the array, every element of the
+
+00:02:06.096 --> 00:02:08.990
+array could hold multiple pieces of data?
+
+00:02:08.990 --> 00:02:10.490
+Well that doesn&#x27;t make sense, right?
+
+00:02:10.490 --> 00:02:15.461
+We know that an array can only hold-- each element of an array can only hold one
+
+00:02:15.461 --> 00:02:17.450
+piece of data of that data type.
+
+00:02:17.450 --> 00:02:21.270
+But what if that data type is a linked list, right?
+
+00:02:21.270 --> 00:02:27.310
+So what if every element of the array was a pointer to the head of a linked list?
+
+00:02:27.310 --> 00:02:32.285
+And then we could build those linked lists and grow them arbitrarily, because linked
+
+00:02:32.285 --> 00:02:36.610
+lists allow us to grow and shrink a lot more flexibly than an array does.
+
+00:02:36.610 --> 00:02:38.730
+So what if we now use, we leverage this, right?
+
+00:02:38.730 --> 00:02:42.280
+We start to grow these chains out of these array locations.
+
+00:02:42.280 --> 00:02:47.437
+Now we can fit an infinite amount of data, or not infinite, an arbitrary amount of
+
+00:02:47.437 --> 00:02:52.280
+data, into our hash table without ever running into the problem of collision.
+
+00:02:52.280 --> 00:02:55.260
+We&#x27;ve also eliminated clustering by doing this.
+
+00:02:55.260 --> 00:02:58.978
+And well we know that when we insert into a linked list, if you recall from our
+
+00:02:58.978 --> 00:03:02.131
+video on linked lists, singly linked lists and doubly linked lists,
+
+00:03:02.131 --> 00:03:03.590
+it&#x27;s a constant time operation.
+
+00:03:03.590 --> 00:03:05.230
+We&#x27;re just adding to the front.
+
+00:03:05.230 --> 00:03:09.121
+And for look up, well we do know that look up in a linked list can
+
+00:03:09.121 --> 00:03:10.300
+be a problem, right?
+
+00:03:10.300 --> 00:03:12.430
+We have to search through it from beginning to end.
+
+00:03:12.430 --> 00:03:14.980
+There&#x27;s no random access in a linked list.
+
+00:03:14.980 --> 00:03:21.319
+But if instead of having one linked list where a lookup would be O of n, we now have
+
+00:03:21.319 --> 00:03:27.357
+10 linked lists, or 1,000 linked lists, now it&#x27;s O of n divided by 10, or O of n
+
+00:03:27.357 --> 00:03:28.640
+divided by 1,000.
+
+00:03:28.640 --> 00:03:32.629
+And while we were talking theoretically about complexity we disregard constants, in
+
+00:03:32.629 --> 00:03:35.080
+the real world these things actually matter, right?
+
+00:03:35.080 --> 00:03:40.654
+We actually will notice that this happens to run 10 times faster, or 1,000 times
+
+00:03:40.654 --> 00:03:46.090
+faster, because we&#x27;re distributing one long chain across 1,000 smaller chains.
+
+00:03:46.090 --> 00:03:51.397
+And so each time we have to search through one of those chains we can ignore the 999
+
+00:03:51.397 --> 00:03:54.810
+chains we don&#x27;t care about , and just search that one.
+
+00:03:54.810 --> 00:03:57.740
+Which is on average to be 1,000 times shorter.

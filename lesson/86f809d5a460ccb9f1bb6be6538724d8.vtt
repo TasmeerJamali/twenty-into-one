@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.346
+Now what do we mean by public key cryptography, or more
+
+00:00:03.346 --> 00:00:05.565
+specifically, public key encryption?
+
+00:00:05.565 --> 00:00:11.324
+Well, in the world of public key encryption, or asymmetric key encryption, the
+
+00:00:11.324 --> 00:00:17.378
+asymmetry is implying that you actually don&#x27;t use one key between the two people A
+
+00:00:17.378 --> 00:00:18.075
+and B.
+
+00:00:18.075 --> 00:00:19.815
+You actually use two keys.
+
+00:00:19.815 --> 00:00:25.202
+In the world of public key encryption, everyone in the world has both a public key
+
+00:00:25.202 --> 00:00:26.385
+and a private key.
+
+00:00:26.385 --> 00:00:28.715
+And these two are just really big numbers.
+
+00:00:28.715 --> 00:00:33.024
+There is a mathematical relationship between these numbers, the public key and the
+
+00:00:33.024 --> 00:00:37.070
+private key, but that&#x27;s a relationship that your phone or your laptop or your
+
+00:00:37.070 --> 00:00:40.065
+desktop figures out when generating these values for you.
+
+00:00:40.065 --> 00:00:45.259
+So unlike our previous discussion of passwords, which you and I as humans do choose
+
+00:00:45.259 --> 00:00:50.265
+and memorize or store in our password managers, when it comes to keys, these are
+
+00:00:50.265 --> 00:00:54.645
+generally, in the world of public key cryptography, generated for you.
+
+00:00:54.645 --> 00:00:59.706
+And as the name suggests, the whole purpose of these keys is to tell the whole world
+
+00:00:59.706 --> 00:01:01.875
+if you want what your public key is.
+
+00:01:01.875 --> 00:01:03.615
+It is not in any way secret.
+
+00:01:03.615 --> 00:01:08.148
+You can literally email it out, you can put it in the signature of every email, you
+
+00:01:08.148 --> 00:01:10.605
+can post it on your website, on social media.
+
+00:01:10.605 --> 00:01:14.655
+The whole point of the public key is to make it, indeed, public.
+
+00:01:14.655 --> 00:01:20.894
+But, suffice it to say, the private key should be kept secret by you, private by you
+
+00:01:20.894 --> 00:01:22.305
+on your own device.
+
+00:01:22.305 --> 00:01:24.585
+That should never be shared with anyone else.
+
+00:01:24.585 --> 00:01:29.971
+But the cool thing about public key cryptography and the mathematics underlying it
+
+00:01:29.971 --> 00:01:35.489
+is that if you share your public key with someone else on the internet, they can use
+
+00:01:35.489 --> 00:01:40.876
+that public key to encrypt a message and then send it to you over email or chat or
+
+00:01:40.876 --> 00:01:42.255
+any other technology.
+
+00:01:42.255 --> 00:01:48.048
+And if you had to guess, what is the only key in the world that can decrypt a
+
+00:01:48.048 --> 00:01:52.035
+message that has been encrypted with your public key?
+
+00:01:52.035 --> 00:01:57.947
+The only key in the world that can decrypt a message that has been encrypted with
+
+00:01:57.947 --> 00:02:00.575
+your public key is your private key.
+
+00:02:00.575 --> 00:02:03.965
+That&#x27;s what the mathematical relationship ultimately does for you.
+
+00:02:04.517 --> 00:02:07.867
+So you have, now, two things.
+
+00:02:07.867 --> 00:02:09.397
+Let&#x27;s go back to Bitcoin.
+
+00:02:09.397 --> 00:02:13.097
+In Bitcoin transactions, you have a public key.
+
+00:02:13.097 --> 00:02:16.517
+And then somebody signs a transaction.
+
+00:02:16.517 --> 00:02:23.388
+And the math behind it, the cryptography behind it, is a signature and a public key
+
+00:02:23.388 --> 00:02:26.367
+that come from the same private key.
+
+00:02:26.367 --> 00:02:32.017
+There&#x27;s a way to do a function to check that they came from the same private key.
+
+00:02:32.017 --> 00:02:37.385
+And the heart and soul of what was invented in the 1970s was not just that there&#x27;s a
+
+00:02:37.385 --> 00:02:41.857
+public key and a private key, but also that you can digitally sign it.
+
+00:02:41.857 --> 00:02:49.078
+And then when the digital signature is compared to the public key, it&#x27;s unique if
+
+00:02:49.078 --> 00:02:52.287
+they came from the same private key.
+
+00:02:52.287 --> 00:02:57.535
+So going back to the New York Times, the New York Times you have both their public
+
+00:02:57.535 --> 00:03:02.400
+key and then each headline, each piece of information has a digital signature.
+
+00:03:02.542 --> 00:03:06.382
+And I found a fancy little chart to define it.
+
+00:03:06.382 --> 00:03:14.452
+A private key leads to a public key through some form.
+
+00:03:14.452 --> 00:03:18.762
+And in Bitcoin, it&#x27;s called elliptic curve multiplication.
+
+00:03:18.762 --> 00:03:23.022
+But there are other forms of public and private keys.
+
+00:03:23.022 --> 00:03:25.432
+The public key, then it gets hashed.
+
+00:03:25.432 --> 00:03:32.592
+And then it goes through a code that makes it shorter, which is the Bitcoin address.
+
+00:03:32.592 --> 00:03:36.521
+Part of the reason it was hashed, and part of the reason it goes through that extra
+
+00:03:36.521 --> 00:03:38.272
+code, is to make it even more secure.
+
+00:03:40.872 --> 00:03:41.952
+It&#x27;s not the only reason.
+
+00:03:41.952 --> 00:03:44.322
+It also compresses it a bit more.

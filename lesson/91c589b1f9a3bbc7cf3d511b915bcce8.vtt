@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.099 --> 00:00:04.249
+And so we&#x27;ve been doing this thing a lot in this lecture and previous ones called
+
+00:00:04.249 --> 00:00:05.479
+importing and exporting.
+
+00:00:05.479 --> 00:00:08.129
+And we haven&#x27;t actually talked about what is.
+
+00:00:08.129 --> 00:00:13.599
+And so we have talked a lot about components and how we should break up components.
+
+00:00:13.599 --> 00:00:17.200
+And it&#x27;s actually also highly encouraged that you break up the
+
+00:00:17.200 --> 00:00:19.059
+components into their own files.
+
+00:00:19.059 --> 00:00:22.629
+And so we&#x27;ve seen that components are great for simplifying your code and we can
+
+00:00:22.629 --> 00:00:24.459
+actually split them into their own files.
+
+00:00:24.459 --> 00:00:29.649
+And then what this allows us to do is help organize the project even more.
+
+00:00:29.649 --> 00:00:34.481
+Rather than having everything all in one big super long file, which might get very
+
+00:00:34.481 --> 00:00:39.136
+unwieldy, we can actually organize things into their own separate files or even
+
+00:00:39.136 --> 00:00:43.319
+separate folders so it&#x27;s easy to find whatever code you need to update.
+
+00:00:43.319 --> 00:00:48.704
+Then what we do is from the file that we create we actually export the component
+
+00:00:48.704 --> 00:00:49.579
+that we want.
+
+00:00:49.579 --> 00:00:54.399
+And then we can then import it in to another file if we want to use it.
+
+00:00:56.509 --> 00:00:58.969
+And there are a couple different ways to import and export.
+
+00:00:58.969 --> 00:01:03.060
+There&#x27;s this thing called a default export, and there&#x27;s this thing called a named
+
+00:01:03.060 --> 00:01:03.969
+import and export.
+
+00:01:03.969 --> 00:01:09.865
+And so what I was typing a lot earlier is you see me type this thing called export
+
+00:01:09.865 --> 00:01:11.159
+default class app.
+
+00:01:11.159 --> 00:01:16.149
+And that&#x27;s me saying, hey from this file here I actually want to export this app.
+
+00:01:16.149 --> 00:01:18.290
+And it should be the default export.
+
+00:01:18.318 --> 00:01:21.728
+We see a big number 0 there.
+
+00:01:21.728 --> 00:01:23.858
+And so that is called a named export.
+
+00:01:23.858 --> 00:01:28.418
+We exported a named variable called Count.
+
+00:01:28.418 --> 00:01:36.695
+And then in here in brackets we say import all of the variables named Count that we
+
+00:01:36.695 --> 00:01:39.188
+exported from ./Count.js.
+
+00:01:39.188 --> 00:01:41.078
+And so that is an example of a named export.
+
+00:01:41.078 --> 00:01:52.031
+And say we wanted to export another named variable we can do export const-- let&#x27;s
+
+00:01:52.031 --> 00:01:59.198
+just call it num, and let&#x27;s have it be the number 50.
+
+00:01:59.198 --> 00:02:05.108
+And we can, over here, do import Count and also num count.js.
+
+00:02:05.108 --> 00:02:09.688
+And then rather than passing in 0 we can just pass in num.
+
+00:02:09.688 --> 00:02:13.818
+And as we see over here now it&#x27;s the number 50.
+
+00:02:13.818 --> 00:02:14.508
+Why is that?
+
+00:02:14.508 --> 00:02:19.508
+Well in Count.js we exported two variables.
+
+00:02:19.508 --> 00:02:23.258
+One we called Count, so capital Count here.
+
+00:02:23.258 --> 00:02:25.908
+We have a const called Count and we&#x27;re exporting that.
+
+00:02:25.908 --> 00:02:28.998
+And so it&#x27;s a named variable that&#x27;s getting exported.
+
+00:02:28.998 --> 00:02:33.210
+Over here we have a constant called num, and we&#x27;re exporting that, so there&#x27;s also a
+
+00:02:33.210 --> 00:02:35.718
+named variable called num that&#x27;s getting exported.
+
+00:02:35.718 --> 00:02:39.460
+Then over here in our app file we actually import to this thing
+
+00:02:39.460 --> 00:02:40.708
+called Count and num.
+
+00:02:40.708 --> 00:02:45.378
+And so the names do matter because it needs to know exactly what we&#x27;re importing in.
+
+00:02:45.378 --> 00:02:48.048
+And then we go ahead and use those and they show up as expected.
+
+00:02:48.667 --> 00:02:55.070
+And so the difference between named and default exports are that named, 1, you can
+
+00:02:55.070 --> 00:03:00.272
+export multiple of named exports and also import to multiple named
+
+00:03:00.272 --> 00:03:02.637
+exports from a different file.
+
+00:03:02.637 --> 00:03:08.317
+And they do have to be named exactly as they are in the other files.
+
+00:03:08.317 --> 00:03:11.362
+But when you export something default you&#x27;re limited to only
+
+00:03:11.362 --> 00:03:12.987
+exporting one which makes sense.
+
+00:03:12.987 --> 00:03:17.307
+If you exported multiple defaults you wouldn&#x27;t know which one to import.
+
+00:03:17.307 --> 00:03:22.437
+And then over here, you can call it whatever you want because it doesn&#x27;t matter,
+
+00:03:22.437 --> 00:03:23.857
+it&#x27;s just the default export.

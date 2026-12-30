@@ -1,0 +1,265 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.244
+It involves real phenomena out there.
+
+00:00:03.244 --> 00:00:06.824
+So we have real stuff that happens.
+
+00:00:06.824 --> 00:00:13.654
+So it might be an arrival process to a bank that we&#x27;re trying to model.
+
+00:00:13.654 --> 00:00:17.524
+This is a reality, but this is what we have been doing so far.
+
+00:00:17.524 --> 00:00:21.634
+We have been playing with models of probabilistic phenomena.
+
+00:00:21.634 --> 00:00:24.594
+And somehow we need to tie the two together.
+
+00:00:24.594 --> 00:00:31.394
+The way these are tied is that we observe the real world and this gives us data.
+
+00:00:31.394 --> 00:00:37.408
+And then based on these data, we try to come up with a model of
+
+00:00:37.408 --> 00:00:39.794
+what exactly is going on.
+
+00:00:39.794 --> 00:00:44.803
+For example, for an arrival process, you might ask the model in question, is my
+
+00:00:44.803 --> 00:00:48.164
+arrival process Poisson or is it something different?
+
+00:00:48.164 --> 00:00:52.494
+If it is Poisson, what is the rate of the arrival process?
+
+00:00:52.494 --> 00:00:58.668
+Once you come up with your model and you come up with the parameters of the model,
+
+00:00:58.668 --> 00:01:04.540
+then you can use it to make predictions about reality or to figure out certain
+
+00:01:04.540 --> 00:01:10.789
+hidden things, certain hidden aspects of reality, that you do not observe directly,
+
+00:01:10.789 --> 00:01:13.424
+but you try to infer what they are.
+
+00:01:13.424 --> 00:01:16.450
+So that&#x27;s where the usefulness of the model comes in.
+
+00:01:17.264 --> 00:01:24.914
+Monte Carlo simulations are an example of what&#x27;s called &quot;inferential statistics&quot;.
+
+00:01:36.114 --> 00:01:42.365
+In brief, and I&#x27;m going to be brief because this is not a statistics, course,
+
+00:01:42.365 --> 00:01:47.154
+inferential statistics is based upon one guiding principle.
+
+00:01:47.154 --> 00:02:08.549
+And that principle is that a random sample tends to exhibit the same properties as
+
+00:02:08.549 --> 00:02:18.464
+the population from which it is drawn.
+
+00:02:26.264 --> 00:02:32.092
+So if I try and sample people, say, for predicting an election, the notion is if I
+
+00:02:32.092 --> 00:02:37.920
+go and I asked a 1,000 people at random in Massachusetts who they&#x27;re going to vote
+
+00:02:37.920 --> 00:02:43.534
+for, the average will be about the same as if I looked at the whole population.
+
+00:02:45.264 --> 00:02:51.545
+So whenever we use a statistical method like this, so for example, we assumed here,
+
+00:02:51.545 --> 00:02:57.749
+is those 100,000 times I threw the pair of dice, that that would be representative
+
+00:02:57.749 --> 00:03:03.424
+of all possible throws of the dice, the infinite number of possible throws.
+
+00:03:06.604 --> 00:03:12.270
+One always has to ask the question whether this is true, or whether one has a
+
+00:03:12.270 --> 00:03:16.708
+sampling technique that is, for example, giving you a biased sample.
+
+00:03:16.810 --> 00:03:21.439
+Let&#x27;s think about it now in terms of coins, a little simpler than dice, where you
+
+00:03:21.439 --> 00:03:24.410
+can flip a coin and you get either a head or a tail.
+
+00:03:26.820 --> 00:03:31.940
+Suppose Harvey Dent, for example, flipped a coin and it came up heads.
+
+00:03:34.070 --> 00:03:38.324
+Would you feel good inferring from that that the next time he flipped a coin it
+
+00:03:38.324 --> 00:03:39.670
+would also come up heads?
+
+00:03:43.080 --> 00:03:44.880
+I wouldn&#x27;t.
+
+00:03:44.880 --> 00:03:49.490
+Suppose he flipped it heads and it came up heads twice, in a row.
+
+00:03:49.490 --> 00:03:53.980
+Would you feel comfortable with the third flip would be a head?
+
+00:03:53.980 --> 00:03:56.110
+Probably not.
+
+00:03:56.110 --> 00:04:01.610
+But suppose he flipped it a 100 times in a row, and it was a head each time.
+
+00:04:01.610 --> 00:04:04.160
+What would you infer?
+
+00:04:04.160 --> 00:04:09.462
+I would infer that the coin two-headed And, in fact, every time it was going to come
+
+00:04:09.462 --> 00:04:14.323
+up heads, because it is so improbable that if it was a fair coin-- what&#x27;s the
+
+00:04:14.323 --> 00:04:18.110
+probability of having a 100 heads in a row with a fair coin?
+
+00:04:20.740 --> 00:04:23.100
+1 over what?
+
+00:04:23.100 --> 00:04:27.590
+1 over 100-- 1 over 2 to the 100th.
+
+00:04:27.590 --> 00:04:28.540
+Right?
+
+00:04:28.540 --> 00:04:32.400
+A half the first time times a half times a half.
+
+00:04:32.400 --> 00:04:36.120
+A huge number, a very small number rather, right?
+
+00:04:36.120 --> 00:04:43.321
+So the probability and a fair coin of getting hundred heads in a row is so low with
+
+00:04:43.321 --> 00:04:49.480
+just 100 flips, that I would begin to think that the coin was not fair.
+
+00:04:49.480 --> 00:04:51.510
+All right.
+
+00:04:51.510 --> 00:05:00.500
+Suppose, however, I flipped it 100 times and I got 52 heads and 48 tails.
+
+00:05:04.330 --> 00:05:07.270
+Well, I wouldn&#x27;t assume anything from that.
+
+00:05:07.270 --> 00:05:13.670
+Would I assume that the next time I flipped it a 100 times I&#x27;d get the same
+
+00:05:13.670 --> 00:05:14.950
+52 to 48 ratio?
+
+00:05:14.950 --> 00:05:16.240
+Probably not, right?
+
+00:05:16.240 --> 00:05:20.458
+Your common sense tells you you wouldn&#x27;t.
+
+00:05:20.458 --> 00:05:25.732
+But how is this related conceptually with what we have been doing so far?
+
+00:05:25.732 --> 00:05:31.508
+What&#x27;s the relation between the field of inference and the field of probability as
+
+00:05:31.508 --> 00:05:33.902
+we have been practicing until now?
+
+00:05:33.902 --> 00:05:40.852
+Well, mathematically speaking, what&#x27;s going to happen in the next few lectures could
+
+00:05:40.852 --> 00:05:46.726
+be just exercises or homework problems in the class in based on what we
+
+00:05:46.726 --> 00:05:48.132
+have done so far.
+
+00:05:48.132 --> 00:05:53.452
+That means you&#x27;re not going to get any new facts about probability theory.
+
+00:05:53.452 --> 00:05:58.464
+Everything we&#x27;re going to do will be simple applications of things
+
+00:05:58.464 --> 00:06:00.362
+that you already do know.
+
+00:06:00.362 --> 00:06:03.898
+So in some sense, statistics and inference is just an
+
+00:06:03.898 --> 00:06:06.032
+applied exercise in probability.
+
+00:06:06.032 --> 00:06:12.802
+But actually, things are not that simple in the following sense.
+
+00:06:12.802 --> 00:06:17.292
+If you get a probability problem, there&#x27;s a correct answer.
+
+00:06:17.292 --> 00:06:18.702
+There&#x27;s a correct solution.
+
+00:06:18.702 --> 00:06:21.422
+And that correct solution is unique.
+
+00:06:21.422 --> 00:06:23.802
+There&#x27;s no ambiguity.
+
+00:06:23.802 --> 00:06:26.632
+The theory of probability has clearly defined rules.
+
+00:06:26.632 --> 00:06:27.822
+These are the axioms.
+
+00:06:27.822 --> 00:06:31.532
+You&#x27;re given some information about probability distributions.
+
+00:06:31.532 --> 00:06:34.252
+You&#x27;re asked to calculate certain other things.
+
+00:06:34.252 --> 00:06:35.442
+There&#x27;s no ambiguity.
+
+00:06:35.442 --> 00:06:37.482
+Answers are always unique.
+
+00:06:37.482 --> 00:06:43.019
+In statistical questions, it&#x27;s no longer the case that the question
+
+00:06:43.019 --> 00:06:44.672
+has a unique answer.
+
+00:06:44.672 --> 00:06:51.220
+If I give you data and I ask you what&#x27;s the best way of estimating the motion of
+
+00:06:51.220 --> 00:06:56.622
+that planet, reasonable people can come up with different methods.
+
+00:06:56.622 --> 00:07:01.178
+And reasonable people will try to argue that&#x27;s my method has these desirable
+
+00:07:01.178 --> 00:07:04.714
+properties but somebody else may say, here&#x27;s another method
+
+00:07:04.714 --> 00:07:06.992
+that has certain desirable properties.
+
+00:07:06.992 --> 00:07:11.472
+And it&#x27;s not clear what the best method is.

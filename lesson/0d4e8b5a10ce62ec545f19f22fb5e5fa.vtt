@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.836
+For instance, among Python&#x27;s various data types, there&#x27;s this other one that we
+
+00:00:03.836 --> 00:00:06.219
+haven&#x27;t had occasion to yet use, namely, a set.
+
+00:00:06.219 --> 00:00:09.645
+In mathematics, a set is typically a collection of values wherein
+
+00:00:09.645 --> 00:00:10.909
+there are no duplicates.
+
+00:00:10.909 --> 00:00:12.259
+So it&#x27;s not quite a list.
+
+00:00:12.259 --> 00:00:15.805
+It&#x27;s a bit more special than that in that somehow any duplicates
+
+00:00:15.805 --> 00:00:17.079
+are eliminated for you.
+
+00:00:17.079 --> 00:00:21.810
+Well, it turns out within Python, this is an actual data type that you yourself can
+
+00:00:21.810 --> 00:00:22.779
+use in your code.
+
+00:00:22.779 --> 00:00:26.918
+And via the documentation here, might you be able to glean that it&#x27;s a useful
+
+00:00:26.918 --> 00:00:30.519
+problem if you want to somehow automatically filter out duplicates.
+
+00:00:30.833 --> 00:00:34.690
+If you don&#x27;t care about the order of the elements though, and if you know that all
+
+00:00:34.690 --> 00:00:38.736
+the elements are going to be unique, then you can use a set, which is another Python
+
+00:00:38.736 --> 00:00:40.759
+data structure that works in similar ways.
+
+00:00:40.759 --> 00:00:43.619
+The syntax is slightly different.
+
+00:00:43.619 --> 00:00:45.349
+So let&#x27;s do an example with those.
+
+00:00:45.349 --> 00:00:48.739
+I&#x27;ll create a new file, call it sets.py.
+
+00:00:48.739 --> 00:00:51.289
+And let me first create an empty set.
+
+00:00:51.289 --> 00:00:55.550
+And we can do that by just saying s equals-- s is going to be the variable that will
+
+00:00:55.550 --> 00:00:56.209
+store my set.
+
+00:00:56.209 --> 00:00:58.789
+And I&#x27;ll say set and then parentheses.
+
+00:00:58.789 --> 00:01:04.592
+That will just create an empty set that just so happens to have nothing inside of it
+
+00:01:04.592 --> 00:01:08.599
+now we&#x27;ll add some elements to the set so I can say s.add.
+
+00:01:08.599 --> 00:01:10.699
+Let&#x27;s add the number one to the set.
+
+00:01:10.699 --> 00:01:12.499
+Let&#x27;s add the number two.
+
+00:01:12.499 --> 00:01:13.699
+Let&#x27;s add that number three.
+
+00:01:13.699 --> 00:01:16.229
+And let&#x27;s add the number four.
+
+00:01:16.229 --> 00:01:20.881
+And then we can print out the set to see what happens to be inside
+
+00:01:20.881 --> 00:01:22.149
+the set right now.
+
+00:01:22.149 --> 00:01:28.360
+Now when I run this program, Python sets.py, we see that inside the set are four
+
+00:01:28.360 --> 00:01:30.999
+values, one, two, three, and four.
+
+00:01:30.999 --> 00:01:32.129
+They happen to be in order.
+
+00:01:32.129 --> 00:01:33.779
+But sets are not naturally ordered.
+
+00:01:33.779 --> 00:01:36.779
+They&#x27;re not going to always keep track of what the order is going to be.
+
+00:01:36.779 --> 00:01:41.873
+But I can add-- for example, if I add three again to the set, now I&#x27;ve added three
+
+00:01:41.873 --> 00:01:42.929
+to the set twice.
+
+00:01:42.929 --> 00:01:46.859
+I added one, two, three, four, and then three again.
+
+00:01:46.859 --> 00:01:51.282
+When I print out the contents of the set, it still just contains the elements one,
+
+00:01:51.282 --> 00:01:52.199
+two, three, four.
+
+00:01:52.199 --> 00:01:57.523
+No element ever appears twice in the set, following with the mathematical definition
+
+00:01:57.523 --> 00:02:01.959
+of a set where no element ever appears more than once inside of a set.
+
+00:02:01.959 --> 00:02:04.159
+You can also remove elements from sets as well.
+
+00:02:04.159 --> 00:02:09.459
+So if I wanted to remove the number two from the set for example, I could say
+
+00:02:09.459 --> 00:02:14.965
+s.remove2 and then print out s to say print out whatever happens to be inside of
+
+00:02:14.965 --> 00:02:15.859
+that set now.
+
+00:02:15.859 --> 00:02:21.706
+And now when I rerun this program, I only get one, three, and four because I removed
+
+00:02:21.706 --> 00:02:22.889
+two from the set.
+
+00:02:22.889 --> 00:02:25.469
+So sets allow you to add to them, remove from them.
+
+00:02:25.890 --> 00:02:30.726
+But it turns out we could use more that&#x27;s built into the language Python to solve
+
+00:02:30.726 --> 00:02:31.980
+this problem ourself.
+
+00:02:31.980 --> 00:02:36.647
+Here I&#x27;m rather reinventing a wheel, really the notion of a set wherein duplicates
+
+00:02:36.647 --> 00:02:37.900
+are eliminated for me.
+
+00:02:37.900 --> 00:02:41.776
+So let me go ahead and clear my terminal window and perhaps change the type of
+
+00:02:41.776 --> 00:02:42.870
+object I&#x27;m using here.
+
+00:02:42.870 --> 00:02:47.058
+Instead of a list, which could also be written like this to create an empty list,
+
+00:02:47.058 --> 00:02:51.401
+let me go ahead and create an empty set, whereby I call a function called set that&#x27;s
+
+00:02:51.401 --> 00:02:55.538
+going to return to me some object in Python that represents this notion of a set
+
+00:02:55.538 --> 00:02:58.020
+wherein duplicates are automatically eliminated.
+
+00:02:58.020 --> 00:02:59.940
+And now, I can tighten up my code.
+
+00:02:59.940 --> 00:03:02.660
+Because I don&#x27;t have to use this if condition myself.
+
+00:03:02.660 --> 00:03:04.880
+I think I can just do something like this.
+
+00:03:04.880 --> 00:03:07.940
+Inside of my loop, let me do houses.add.
+
+00:03:07.940 --> 00:03:11.090
+So it&#x27;s not append for a set, it&#x27;s append for a list.
+
+00:03:11.090 --> 00:03:14.510
+But it&#x27;s add to a set per the documentation.
+
+00:03:14.510 --> 00:03:17.780
+Then let me go ahead and add this current student&#x27;s house.
+
+00:03:17.780 --> 00:03:20.400
+And now, I think the rest of my code can be the same.
+
+00:03:20.400 --> 00:03:24.620
+I&#x27;m just now trusting per the documentation for set in Python that it&#x27;s going to
+
+00:03:24.620 --> 00:03:26.150
+filter out duplicates for me.
+
+00:03:26.150 --> 00:03:30.889
+And I can just blindly add, add, add, add all of these houses to the set and any
+
+00:03:30.889 --> 00:03:33.140
+duplicates already there will be gone.
+
+00:03:33.140 --> 00:03:35.840
+Python of houses.py and Enter.
+
+00:03:35.840 --> 00:03:39.770
+And voila, we&#x27;re back in business with just those three there as well.

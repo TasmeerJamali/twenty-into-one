@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:00.470 --> 00:00:06.296
+Now, a different way that I could make an ordered list-- instead of picking the
+
+00:00:06.296 --> 00:00:12.268
+people one at a time, I could first choose my k people who are going to be in the
+
+00:00:12.268 --> 00:00:15.070
+committee, and then put them in order.
+
+00:00:15.070 --> 00:00:19.759
+And tell them out of these k, you are the first, you are the second,
+
+00:00:19.759 --> 00:00:21.000
+you are the third.
+
+00:00:21.000 --> 00:00:26.570
+Starting with this k people, in how many ways can I order them?
+
+00:00:26.570 --> 00:00:29.140
+That&#x27;s the number of permutations.
+
+00:00:31.810 --> 00:00:37.602
+Starting with a set with k objects, in how many ways can I put them
+
+00:00:37.602 --> 00:00:39.330
+in a specific order?
+
+00:00:39.330 --> 00:00:42.130
+How many specific orders are there?
+
+00:00:42.130 --> 00:00:43.380
+That&#x27;s basically the question.
+
+00:00:43.380 --> 00:00:47.280
+In how many ways can I permute these k people and arrange them.
+
+00:00:47.280 --> 00:00:53.650
+So the number of ways that you can do this step is k factorial.
+
+00:00:53.650 --> 00:01:01.986
+So in how many ways can I start with a set with n elements, go through this process,
+
+00:01:01.986 --> 00:01:06.550
+and end up with a sorted list with k elements?
+
+00:01:06.550 --> 00:01:12.785
+By the rule that-- when we have stages, the total number of stages is how many
+
+00:01:12.785 --> 00:01:17.902
+choices we had in the first stage, times how many choices we had
+
+00:01:17.902 --> 00:01:19.500
+in the second stage.
+
+00:01:19.500 --> 00:01:25.880
+The number of ways that this process can happen is this times that.
+
+00:01:25.880 --> 00:01:29.330
+This is a different way that that process could happen.
+
+00:01:29.330 --> 00:01:33.630
+And the number of possible of ways is this number.
+
+00:01:33.630 --> 00:01:42.068
+No matter which way we carry out that process, in the end we have the possible ways
+
+00:01:42.068 --> 00:01:47.760
+of arranging k people out of the n that we started with.
+
+00:01:47.760 --> 00:01:53.583
+So the final answer that we get when we count should be either this,
+
+00:01:53.583 --> 00:01:55.210
+or this times that.
+
+00:01:55.210 --> 00:02:00.040
+Both are equally valid ways of counting, so both should give us the same answer.
+
+00:02:00.040 --> 00:02:03.250
+So we get this equality here.
+
+00:02:03.630 --> 00:02:06.750
+So we&#x27;re going to look at hands.
+
+00:02:06.750 --> 00:02:15.020
+And a hand is actually a collection-- a set of five cards.
+
+00:02:15.020 --> 00:02:21.860
+So it&#x27;s a subset of the deck of five cards.
+
+00:02:21.860 --> 00:02:28.590
+And we do not worry about the order of the cards in your hand.
+
+00:02:28.590 --> 00:02:30.510
+They can be permuted, if you want.
+
+00:02:30.510 --> 00:02:32.780
+So the order&#x27;s not important.
+
+00:02:32.780 --> 00:02:37.050
+So it&#x27;s a subset of five cards.
+
+00:02:37.050 --> 00:02:38.760
+So how many hands do I have?
+
+00:02:41.430 --> 00:02:47.570
+Well, how many ways are there to choose a subset of five cards out of a
+
+00:02:47.570 --> 00:02:49.040
+deck of 52 cards?
+
+00:02:49.040 --> 00:02:54.970
+Well, we can use a subset through and we get the binomial 52 choose 5.
+
+00:02:58.450 --> 00:03:02.200
+Which is, by the way, a lot so let me write it out as well.
+
+00:03:02.200 --> 00:03:05.010
+It&#x27;s about 2 and 1/2 million.
+
+00:03:05.667 --> 00:03:10.447
+So here&#x27;s a typical example.
+
+00:03:10.447 --> 00:03:14.407
+What is the sum of those binomial coefficients?
+
+00:03:14.407 --> 00:03:19.087
+I fix n, and sum over all possible cases.
+
+00:03:19.087 --> 00:03:26.233
+So if you&#x27;re an algebra genius, you&#x27;re going to take this expression here, plug it
+
+00:03:26.233 --> 00:03:30.417
+in here, and then start doing algebra furiously.
+
+00:03:30.417 --> 00:03:33.927
+And half an hour later, you may get the right answer.
+
+00:03:33.927 --> 00:03:35.377
+But now let&#x27;s try to be clever.
+
+00:03:38.427 --> 00:03:40.337
+What does this really do?
+
+00:03:40.337 --> 00:03:43.157
+What does that formula count?
+
+00:03:43.157 --> 00:03:46.237
+We&#x27;re considering k element subsets.
+
+00:03:46.237 --> 00:03:47.997
+That&#x27;s this number.
+
+00:03:47.997 --> 00:03:53.797
+And we&#x27;re considering the number of k element subsets for different choices of k.
+
+00:03:53.797 --> 00:03:59.407
+The first term in this sum counts how many 0-element subsets we have.
+
+00:03:59.407 --> 00:04:03.617
+The next term in this sum counts how many 1-element subsets we have.
+
+00:04:03.617 --> 00:04:08.967
+The next term counts how many 2-element subsets we have.
+
+00:04:08.967 --> 00:04:12.087
+So in the end, what have we counted?
+
+00:04:12.087 --> 00:04:15.617
+We&#x27;ve counted the total number of subsets.
+
+00:04:15.617 --> 00:04:17.387
+We&#x27;ve considered all possible cardinalities.
+
+00:04:22.377 --> 00:04:25.807
+We&#x27;ve counted the number of subsets of size k.
+
+00:04:25.807 --> 00:04:28.697
+We&#x27;ve considered all possible sizes k.
+
+00:04:28.697 --> 00:04:33.317
+The overall count is going to be the total number of subsets.
+
+00:04:36.837 --> 00:04:39.757
+And we know what this is.
+
+00:04:39.757 --> 00:04:44.437
+A couple of slides ago, we discussed that this number is equal to 2 to the n.

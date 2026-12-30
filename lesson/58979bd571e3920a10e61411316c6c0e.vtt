@@ -1,0 +1,286 @@
+WEBVTT
+
+00:00:00.050 --> 00:00:05.245
+So structures allow us to unify variables of different types into a single, new
+
+00:00:05.245 --> 00:00:08.730
+variable type, which we can assign its own type name.
+
+00:00:08.730 --> 00:00:14.002
+This is a really strong thing to be able to do, because we can now group elements of
+
+00:00:14.002 --> 00:00:17.830
+different data types together that have a logical connection.
+
+00:00:17.830 --> 00:00:20.360
+We&#x27;ve been able to do this with arrays sort of, right?
+
+00:00:20.360 --> 00:00:25.764
+We can group variables of the same data type together in a large unit
+
+00:00:25.764 --> 00:00:27.330
+of memory, an array.
+
+00:00:27.330 --> 00:00:30.580
+But we haven&#x27;t been able to mix up different data types together.
+
+00:00:30.580 --> 00:00:37.063
+We can&#x27;t, say, pair an integer, and a character, and a double all in the same thing
+
+00:00:37.063 --> 00:00:39.250
+and call that a single unit.
+
+00:00:39.250 --> 00:00:43.500
+But with structures, or frequently referred to as structs, we actually can.
+
+00:00:43.500 --> 00:00:46.290
+So a structure is sort of like a super variable.
+
+00:00:46.290 --> 00:00:50.417
+It&#x27;s a variable that contains other variables inside of it.
+
+00:00:50.496 --> 00:00:53.616
+So here&#x27;s an example of a very simple structure.
+
+00:00:53.616 --> 00:00:57.346
+This is what the syntax would look like to create a structure for a car.
+
+00:00:57.346 --> 00:00:59.216
+Now, let&#x27;s go through the syntax here.
+
+00:00:59.216 --> 00:01:04.236
+Struct, that&#x27;s the keyword that indicates that I&#x27;m creating a new data type here.
+
+00:01:04.236 --> 00:01:07.826
+In particular, the data type&#x27;s name is going to be struct car, as we&#x27;ll see.
+
+00:01:07.826 --> 00:01:13.457
+But this is the sort of tip off to the compiler that this as a group of variables
+
+00:01:13.457 --> 00:01:17.976
+that is going to be considered part of the same type in a minute.
+
+00:01:17.976 --> 00:01:20.306
+Cars, just the name of the structure.
+
+00:01:20.306 --> 00:01:24.556
+Again, the data type here is going to be struct car, not just car.
+
+00:01:24.556 --> 00:01:28.648
+But if you have different-- if you create multiple structs in the same program, you
+
+00:01:28.648 --> 00:01:30.916
+need to distinguish between struct and struct.
+
+00:01:30.916 --> 00:01:35.756
+So struct car, I might also have struct student, for example, in the same program.
+
+00:01:35.756 --> 00:01:40.146
+Inside of the curly braces are all of the so-called fields, or
+
+00:01:40.146 --> 00:01:41.916
+members of the structure.
+
+00:01:41.916 --> 00:01:44.336
+So what are some of the things that are inherent in a car?
+
+00:01:44.336 --> 00:01:49.325
+Well, it usually has a year, has a model name, and a license plate, an odometer that
+
+00:01:49.325 --> 00:01:53.186
+usually has some number of miles on it, and maybe an engine size.
+
+00:01:53.186 --> 00:01:57.536
+And as you can see, I&#x27;m mixing up integers and characters and doubles.
+
+00:01:57.536 --> 00:02:00.386
+They&#x27;re all going to be part of this new data type.
+
+00:02:00.386 --> 00:02:04.256
+Lastly, the final thing I need to do, don&#x27;t forget this little semicolon at the end.
+
+00:02:04.256 --> 00:02:08.346
+After we finish defining the structure, we need to put a semicolon at the end.
+
+00:02:08.346 --> 00:02:11.890
+It&#x27;s a very common syntactical mistake, because with a function, for example, you
+
+00:02:11.890 --> 00:02:14.166
+would just have open curly brace, close curly brace.
+
+00:02:14.166 --> 00:02:16.916
+You don&#x27;t put a semicolon at the end of a function definition.
+
+00:02:16.916 --> 00:02:21.426
+This looks like a function definition, but it&#x27;s not, and so the semicolon there is
+
+00:02:21.426 --> 00:02:25.936
+just a reminder that you need to put it there, because the compiler will otherwise
+
+00:02:25.936 --> 00:02:27.476
+not know what to do with it.
+
+00:02:27.476 --> 00:02:32.042
+It&#x27;s a very common error to accidentally make when you&#x27;re first defining structures.
+
+00:02:32.291 --> 00:02:34.891
+So we have structures, but now we need to get inside of them.
+
+00:02:34.891 --> 00:02:39.142
+How do we get inside of a structure to access those sub-variables, those variables
+
+00:02:39.142 --> 00:02:40.801
+that exist inside the structure?
+
+00:02:40.801 --> 00:02:46.505
+Well, we have something called the dot operator, which allows us to access the
+
+00:02:46.505 --> 00:02:48.261
+fields of the structure.
+
+00:02:48.261 --> 00:02:52.704
+So for example, let&#x27;s say I&#x27;ve declared my structure data type somewhere at the top
+
+00:02:52.704 --> 00:02:56.291
+of my program, or perhaps in a dot h file that I&#x27;ve pound included.
+
+00:02:56.291 --> 00:03:01.337
+If I then want to create a new variable of that data type, I can say,
+
+00:03:01.337 --> 00:03:03.531
+struct car, my car, semicolon.
+
+00:03:03.531 --> 00:03:08.851
+Just like I could say int x, or string name semicolon.
+
+00:03:08.851 --> 00:03:15.962
+The data type here is struct car, the name of the variable is my car, and then I can
+
+00:03:15.962 --> 00:03:21.041
+use the dot operator to access the various fields of my car.
+
+00:03:21.041 --> 00:03:24.761
+So I can say my car dot year equals 2011.
+
+00:03:24.761 --> 00:03:25.681
+That&#x27;s perfectly fine.
+
+00:03:25.681 --> 00:03:30.850
+Year, if you recall, was defined as an integer field inside of this
+
+00:03:30.850 --> 00:03:32.471
+struct car data type.
+
+00:03:32.471 --> 00:03:37.691
+So any variable of the struct car data type, such as my car, I can say my car dot
+
+00:03:37.691 --> 00:03:41.301
+year equals and then assign it some integer value, 2011.
+
+00:03:41.301 --> 00:03:44.561
+My car dot plate equals CS50.
+
+00:03:44.561 --> 00:03:48.451
+My card dot odometer equals 50505 semicolon.
+
+00:03:48.451 --> 00:03:53.179
+All of those are perfectly fine and that&#x27;s how we access the
+
+00:03:53.179 --> 00:03:53.875
+fields of the structure.
+
+00:03:54.019 --> 00:03:59.358
+If we only have a pointer to the structure, we can&#x27;t just say pointer dot field name
+
+00:03:59.358 --> 00:04:01.329
+and get what we&#x27;re looking for.
+
+00:04:01.329 --> 00:04:03.469
+There&#x27;s the extra step of dereferencing.
+
+00:04:03.469 --> 00:04:09.320
+So let&#x27;s say that instead of the previous-- just like the previous example, instead
+
+00:04:09.320 --> 00:04:15.242
+of declaring it on the stack, struct car, my car, semicolon, I say struct car, star,
+
+00:04:15.242 --> 00:04:20.459
+a pointer to a struct car called my car, equals malloc size of struct car.
+
+00:04:20.459 --> 00:04:24.159
+Size of we&#x27;ll figure out how many bytes your new data type takes up.
+
+00:04:24.159 --> 00:04:27.986
+You don&#x27;t necessarily only need to use size of, width, int, or char, or any of the
+
+00:04:27.986 --> 00:04:28.919
+built-in data types.
+
+00:04:28.919 --> 00:04:32.312
+The compiler is smart enough to figure out how many bytes are required
+
+00:04:32.312 --> 00:04:33.379
+by your new structure.
+
+00:04:33.379 --> 00:04:39.453
+So I malloc myself a unit of memory big enough to hold a struct car, and I get a
+
+00:04:39.453 --> 00:04:45.299
+pointer back to that block of memory, and that pointer is assigned to my car.
+
+00:04:45.299 --> 00:04:50.626
+Now, if I want to access the fields of my car, I first dereference my car using the
+
+00:04:50.626 --> 00:04:55.953
+dereference operator, star that we&#x27;ve seen from the pointers videos, and then after
+
+00:04:55.953 --> 00:05:00.318
+I dereference, then I can use the dot operator to access the various
+
+00:05:00.318 --> 00:05:01.409
+fields of my car.
+
+00:05:01.409 --> 00:05:04.699
+Star my car dot year equals 2011.
+
+00:05:04.699 --> 00:05:08.681
+That would have the effect we want in this case, because
+
+00:05:08.681 --> 00:05:11.169
+we&#x27;ve dynamically allocated my car.
+
+00:05:11.169 --> 00:05:12.819
+That&#x27;s kind of annoying, though, right?
+
+00:05:12.819 --> 00:05:14.029
+There&#x27;s a 2-step process now.
+
+00:05:14.029 --> 00:05:18.119
+Now we have to dereference-- we have a star operator, and we have a dot operator.
+
+00:05:18.119 --> 00:05:21.742
+And as you might expect, because C programmers love shorter ways to do things, there
+
+00:05:21.742 --> 00:05:22.949
+is a shorter way to do this.
+
+00:05:22.949 --> 00:05:26.999
+There is another operator called arrow, which makes this process a lot easier.
+
+00:05:26.999 --> 00:05:32.115
+The way arrow works is it first dereferences the pointer on the left side of the
+
+00:05:32.115 --> 00:05:37.358
+operator, and then, after having dereferenced the pointer on the left, it accesses
+
+00:05:37.358 --> 00:05:38.829
+the field on the right.
+
+00:05:38.829 --> 00:05:43.837
+And so previously we had this sort of star my car dot all this stuff, like there was
+
+00:05:43.837 --> 00:05:45.089
+a lot going on there.
+
+00:05:45.089 --> 00:05:51.249
+But what we can instead do is this-- my car arrow year equals 2011.

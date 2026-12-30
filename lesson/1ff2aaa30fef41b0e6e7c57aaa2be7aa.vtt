@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.263 --> 00:00:07.339
+Imaging data-- so I&#x27;m not going to talk about that much today, but there are X-rays,
+
+00:00:07.339 --> 00:00:14.248
+ultrasound, CT, MRI, PET scans, retinal scans, endoscopy, photographs of your skin
+
+00:00:14.248 --> 00:00:15.933
+and stuff like that.
+
+00:00:15.933 --> 00:00:20.768
+So this is all imaging data, and there&#x27;s been a tremendous amount of progress
+
+00:00:20.768 --> 00:00:25.037
+recently in applying machine learning techniques to try to interpret
+
+00:00:25.037 --> 00:00:26.667
+the contents of these data.
+
+00:00:26.767 --> 00:00:30.437
+So other examples, now a bit more on the diagnosis style, are reducing
+
+00:00:30.437 --> 00:00:32.167
+the need for specialist consults.
+
+00:00:32.167 --> 00:00:37.590
+So you might have a patient come in, and it might be really quick to get the patient
+
+00:00:37.590 --> 00:00:43.013
+in front of an X-ray to do a chest X-ray, but then finding the radiologist to review
+
+00:00:43.013 --> 00:00:45.337
+that X-ray could take a lot of time.
+
+00:00:45.337 --> 00:00:51.582
+And in some places, radiologist consults could take days, depending on the urgency
+
+00:00:51.582 --> 00:00:52.877
+of the condition.
+
+00:00:52.877 --> 00:00:55.837
+So this is an area where data is quite standardized.
+
+00:00:55.837 --> 00:01:02.185
+In fact, MIT just released last week a data set of 300,000 chest x-rays with
+
+00:01:02.185 --> 00:01:04.357
+associated labels on them.
+
+00:01:04.357 --> 00:01:08.102
+And one could try to ask the question of could we build machine learning algorithms
+
+00:01:08.102 --> 00:01:11.757
+using the convolutional neural network type techniques that we&#x27;ve seen play a big
+
+00:01:11.757 --> 00:01:15.457
+role in object recognition to try to understand what&#x27;s going on with this patient.
+
+00:01:15.457 --> 00:01:18.812
+For example, in this case, the prediction is the patient has
+
+00:01:18.812 --> 00:01:20.657
+pneumonia, from this chest X-ray.
+
+00:01:20.657 --> 00:01:25.981
+And using those systems, it could help both reduce the load of radiology consults,
+
+00:01:25.981 --> 00:01:31.306
+and it could allow us to really translate these algorithms to settings which might
+
+00:01:31.306 --> 00:01:34.208
+be much more resource poor, for example, in developing nations.
+
+00:01:34.321 --> 00:01:40.875
+So if you look, there are in fact about 10 devices, quote-unquote-- these are all
+
+00:01:40.875 --> 00:01:44.841
+software-- that have been approved so far by FDA.
+
+00:01:44.841 --> 00:01:48.831
+And almost all of them are imaging devices.
+
+00:01:48.831 --> 00:01:55.201
+They&#x27;re things that do convolutional networks over one thing or another.
+
+00:01:55.201 --> 00:01:58.221
+And so here are just a few examples.
+
+00:01:58.221 --> 00:02:04.908
+Imagen has OsteoDetect, which analyzes two-dimensional X-ray images for signs of
+
+00:02:04.908 --> 00:02:06.831
+distal radius fracture.
+
+00:02:06.831 --> 00:02:13.957
+So if you break your wrist, then this system will look at the X-ray and decide
+
+00:02:13.957 --> 00:02:16.881
+whether or not you&#x27;ve done that.
+
+00:02:16.881 --> 00:02:24.506
+Here&#x27;s one from IDx, which looks at the photographs of your retina and decides
+
+00:02:24.506 --> 00:02:28.221
+whether you have diabetic retinopathy.
+
+00:02:28.221 --> 00:02:32.863
+And actually, they&#x27;ve published a lot of papers that show that they can also
+
+00:02:32.863 --> 00:02:36.710
+identify heart disease and stroke risk and various other things
+
+00:02:36.710 --> 00:02:38.421
+from those same photographs.
+
+00:02:38.421 --> 00:02:43.651
+So FDA has granted them approval to market this thing.
+
+00:02:43.651 --> 00:02:51.881
+Another one is Viz, which automatically analyzes CT scans for ER patients and is
+
+00:02:51.881 --> 00:02:57.231
+looking for blockages and major brain blood vessels.
+
+00:02:57.231 --> 00:02:59.871
+So this can obviously lead to a stroke.
+
+00:02:59.871 --> 00:03:03.771
+And this is an automated technique that does that.
+
+00:03:03.771 --> 00:03:06.071
+Here&#x27;s another one.
+
+00:03:06.071 --> 00:03:12.791
+Arterys measures and tracks tumors or potential cancers in radiology images.
+
+00:03:15.381 --> 00:03:20.368
+So these are the ones that have been approved.
+
+00:03:20.628 --> 00:03:25.850
+So you can imagine the wave of excitement around image classification was really
+
+00:03:25.850 --> 00:03:30.158
+post-image net, so maybe about three years, four years, or so ago.
+
+00:03:30.158 --> 00:03:34.308
+We&#x27;re always a little slow in medicine, so a little bit behind other fields.
+
+00:03:34.308 --> 00:03:37.657
+And the places that they went were the places where there are huge data sets
+
+00:03:37.657 --> 00:03:39.948
+already, and where there&#x27;s simple recognition tests.
+
+00:03:39.948 --> 00:03:44.025
+So chest X-rays and mammograms are both places that had a lot of attention, and
+
+00:03:44.025 --> 00:03:47.638
+other places have been slowed down by just how hard it is to get data.
+
+00:03:47.638 --> 00:03:50.552
+So if you can&#x27;t get a big enough data set, then you&#x27;re not going to be
+
+00:03:50.552 --> 00:03:50.955
+able to do much.
+
+00:03:51.269 --> 00:03:55.395
+So for example, if it takes a radiologist a minute to two minutes to read something,
+
+00:03:55.395 --> 00:03:57.999
+how much benefit are you going to get to automate it?
+
+00:03:57.999 --> 00:04:01.499
+And the real problem is you can&#x27;t take that radiologist away.
+
+00:04:01.499 --> 00:04:04.379
+They&#x27;re still there, because they&#x27;re the ones who are on the hook.
+
+00:04:04.379 --> 00:04:08.099
+And they&#x27;re going to get sued, and it&#x27;s among the most sued profession in medicine.
+
+00:04:08.099 --> 00:04:11.639
+So there&#x27;s lots of people who can read an X-ray.
+
+00:04:11.639 --> 00:04:13.779
+You don&#x27;t need to have all that training.
+
+00:04:13.779 --> 00:04:17.351
+But if you&#x27;re the one who&#x27;s going to be sued, it ends up being that there really
+
+00:04:17.351 --> 00:04:18.959
+isn&#x27;t any task shifting in medicine.
+
+00:04:18.959 --> 00:04:23.541
+There isn&#x27;t that kind of, oh, I&#x27;m going to let such and such take on 99%, and just
+
+00:04:23.541 --> 00:04:25.329
+tell me when there is a problem.
+
+00:04:25.329 --> 00:04:27.973
+It just doesn&#x27;t happen, because they ultimately don&#x27;t feel
+
+00:04:27.973 --> 00:04:29.249
+comfortable passing that on.
+
+00:04:29.249 --> 00:04:31.179
+So that&#x27;s something to think about.
+
+00:04:31.179 --> 00:04:35.340
+So you have a task that&#x27;s relatively easy for a very, very expensive and skilled
+
+00:04:35.340 --> 00:04:37.208
+person to do, and they refuse to give it up.

@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.244 --> 00:00:04.918
+The big question that you would ask and you should ask yourself when you see this,
+
+00:00:04.918 --> 00:00:05.945
+you say, OK great.
+
+00:00:05.945 --> 00:00:09.284
+I can build symmetric key encryption algorithms.
+
+00:00:09.284 --> 00:00:14.630
+They&#x27;re actually, I would say, somewhat easier to do than to build hash functions,
+
+00:00:14.630 --> 00:00:20.040
+which have a whole lot of more interesting properties and hard to obtain properties
+
+00:00:20.040 --> 00:00:21.734
+like collusion resistance.
+
+00:00:21.734 --> 00:00:29.425
+But the question really is how do Alice and Bob share the secret key, k?
+
+00:00:29.425 --> 00:00:30.514
+So you need that.
+
+00:00:30.514 --> 00:00:36.863
+You need this 128-bit number in order for there to be a channel, a secure channel,
+
+00:00:36.863 --> 00:00:41.045
+that Alice can communicate to Bob with and vice verse.
+
+00:00:41.045 --> 00:00:43.795
+And so now you could say Alice sends Bob a letter.
+
+00:00:43.795 --> 00:00:47.474
+But you know, mal could intercept that letter.
+
+00:00:47.474 --> 00:00:54.190
+And even worse, what wants to do is look at the letter, actually deliver the letter,
+
+00:00:54.190 --> 00:00:59.466
+which is the best thing for him, and Alice and Bob think that they
+
+00:00:59.466 --> 00:01:01.224
+have a secure channel.
+
+00:01:01.224 --> 00:01:03.834
+That&#x27;s sort of best case scenario for mal, right?
+
+00:01:03.834 --> 00:01:07.795
+So you could have mal in the middle here.
+
+00:01:07.795 --> 00:01:11.119
+And you&#x27;ve got to worry about stuff like that.
+
+00:01:11.308 --> 00:01:15.879
+Now how might a company, a university, or even a home implement this kind of
+
+00:01:15.879 --> 00:01:19.308
+firewalling, or more deeply, this deep packet inspection?
+
+00:01:19.308 --> 00:01:23.328
+Well we&#x27;re essentially describing a technology that you would call a proxy.
+
+00:01:23.328 --> 00:01:25.988
+And a proxy is very often a server.
+
+00:01:25.988 --> 00:01:28.278
+Though it doesn&#x27;t have to be an actual physical server.
+
+00:01:28.278 --> 00:01:30.798
+It can be a piece of software running in your network.
+
+00:01:30.798 --> 00:01:35.663
+A proxy is a device that essentially implements a potential machine
+
+00:01:35.663 --> 00:01:37.188
+in the middle attack.
+
+00:01:37.188 --> 00:01:40.008
+But it&#x27;s not quite an attack in this way, it&#x27;s by design.
+
+00:01:40.008 --> 00:01:44.525
+A proxy is a device, a server, or a piece of software that sits
+
+00:01:44.525 --> 00:01:46.318
+between two other points.
+
+00:01:46.318 --> 00:01:49.488
+So in this case, Alice might be someone on the inside of a network.
+
+00:01:49.488 --> 00:01:51.798
+Bob might be someone on the outside of a network.
+
+00:01:51.798 --> 00:01:56.695
+And Eve, in this case, is eavesdropping, literally, because her role in this story
+
+00:01:56.695 --> 00:01:58.188
+is to be that of a proxy.
+
+00:01:58.188 --> 00:02:01.394
+And the proxy takes data from one side, and ideally, maybe hands it
+
+00:02:01.394 --> 00:02:02.208
+out to the other.
+
+00:02:02.208 --> 00:02:05.808
+But this proxy might, indeed, be eavesdropping, might be a little nosey.
+
+00:02:05.808 --> 00:02:09.688
+And so as a packet comes in this way from Alice, might look in the packet and
+
+00:02:09.688 --> 00:02:12.258
+decide, uh-uh, we&#x27;re not going to send this to Bob.
+
+00:02:12.258 --> 00:02:15.598
+And then it might just be dropped or effectively deleted.
+
+00:02:15.598 --> 00:02:21.445
+So companies, universities, even home networks can use proxies to decide yes or no
+
+00:02:21.445 --> 00:02:24.868
+whether or not to allow certain traffic through.
+
+00:02:25.053 --> 00:02:30.209
+But the catch here is that, literally, all of that traffic by design now is going
+
+00:02:30.209 --> 00:02:31.863
+through this middle point.
+
+00:02:31.863 --> 00:02:37.997
+And here&#x27;s where things can get troubling, especially if you do attend a university
+
+00:02:37.997 --> 00:02:42.801
+or you do work for a company where they maybe issued your laptop,
+
+00:02:42.801 --> 00:02:44.353
+or desktop, or phone.
+
+00:02:44.353 --> 00:02:48.809
+So if your company or your school has given you a laptop, or desktop, or phone, that
+
+00:02:48.809 --> 00:02:52.363
+might be nice that this is one of the perks, to have this hardware.
+
+00:02:52.363 --> 00:02:56.116
+But if they have preconfigured it with software, realize that
+
+00:02:56.116 --> 00:02:58.023
+there are implications of that.
+
+00:02:58.023 --> 00:03:02.345
+You might have your own username and password on that laptop, or desktop, or phone,
+
+00:03:02.345 --> 00:03:06.666
+but they might have installed administratively, with root access, so to speak, some
+
+00:03:06.666 --> 00:03:10.206
+kind of software that could actually be monitoring everything you&#x27;re
+
+00:03:10.206 --> 00:03:11.403
+doing on that computer.
+
+00:03:11.403 --> 00:03:13.953
+And this is not uncommon in the corporate workplace.
+
+00:03:13.953 --> 00:03:16.233
+But they can also do things more technically.
+
+00:03:16.233 --> 00:03:22.142
+Like they could install their own certificate authority on your laptop, or desktop,
+
+00:03:22.142 --> 00:03:28.050
+or phone, essentially adding to the list of certificate authorities that Microsoft,
+
+00:03:28.050 --> 00:03:33.033
+and Google, and Apple, and Mozilla have baked into their own browsers.
+
+00:03:33.033 --> 00:03:39.130
+The implication of this is that even if you think that you, as Alice, can securely
+
+00:03:39.130 --> 00:03:45.152
+communicate with Bob, and maybe Bob in this story is gmail.com, or amazon.com, or
+
+00:03:45.152 --> 00:03:51.397
+facebook.com, even if you think that Alice and Bob can-- you, Alice, can communicate
+
+00:03:51.397 --> 00:03:57.271
+securely with Bob and establish a connection between https://gmail.com, if your
+
+00:03:57.271 --> 00:04:03.293
+browser, that is your phone, or laptop, or desktop has a certificate installed by
+
+00:04:03.293 --> 00:04:08.795
+your company or university that&#x27;s acting as a CA, a certificate authority,
+
+00:04:08.795 --> 00:04:14.891
+essentially your computer could be tricked into thinking that you&#x27;re connecting to
+
+00:04:14.891 --> 00:04:20.913
+the real gmail.com, but you&#x27;re actually connecting to the company&#x27;s proxy server.

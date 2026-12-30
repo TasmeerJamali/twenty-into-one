@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.416
+We&#x27;re going to be creating software that&#x27;s going to run on a web server such that
+
+00:00:03.416 --> 00:00:06.863
+clients, running in their web browser, can make requests to our web server.
+
+00:00:06.863 --> 00:00:10.193
+And our server is going to respond back with some sort of response.
+
+00:00:10.193 --> 00:00:12.203
+And so how does this process actually happen?
+
+00:00:12.203 --> 00:00:16.189
+Well ultimately, it boils down to this protocol, HTTP, otherwise known as the
+
+00:00:16.189 --> 00:00:20.486
+HyperText Transfer Protocol, which is the protocol for how messages are going to be
+
+00:00:20.486 --> 00:00:22.453
+sent back and forth over the internet.
+
+00:00:22.453 --> 00:00:26.657
+In this case, you can think about this as a computer, some user, which we might call
+
+00:00:26.657 --> 00:00:30.712
+the client, and then our server, which is going to be the server that is going to
+
+00:00:30.712 --> 00:00:32.113
+contain our web application.
+
+00:00:32.113 --> 00:00:36.013
+We are going to write a Django web application that is going to run on this server.
+
+00:00:36.013 --> 00:00:38.293
+And clients are going to make requests to that server.
+
+00:00:38.293 --> 00:00:43.167
+The server is going to process that request and then return some sort of response.
+
+00:00:43.167 --> 00:00:48.288
+So on the one hand, we have a very simple GET request, where let&#x27;s say we have a
+
+00:00:48.288 --> 00:00:52.861
+server on the right hand side here, and a client or a computer on the
+
+00:00:52.861 --> 00:00:54.186
+left hand side here.
+
+00:00:54.186 --> 00:01:00.231
+And if this client, this computer, wants to access some web page, they might make
+
+00:01:00.231 --> 00:01:02.246
+what we call a GET request.
+
+00:01:02.246 --> 00:01:06.806
+Maybe they say, I want to see what&#x27;s on that slash route of this page.
+
+00:01:06.806 --> 00:01:12.356
+They would send a GET request to get whatever is available at that slash route.
+
+00:01:12.356 --> 00:01:14.606
+So here is them sending that request.
+
+00:01:14.606 --> 00:01:20.493
+The server, meanwhile, then says, OK, I understand you want to get whatever is at
+
+00:01:20.493 --> 00:01:21.656
+the slash route.
+
+00:01:21.656 --> 00:01:26.036
+Why don&#x27;t I give you this file, which is right there at that slash route.
+
+00:01:26.036 --> 00:01:31.951
+Maybe in terms of Flask, it says, let me render this file for you, and let me give
+
+00:01:31.951 --> 00:01:35.333
+it back to you so you can see it on your own computer here.

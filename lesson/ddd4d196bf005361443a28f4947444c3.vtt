@@ -1,0 +1,310 @@
+WEBVTT
+
+00:00:00.114 --> 00:00:02.364
+Well, I&#x27;m going to be controlling one or more sprites.
+
+00:00:02.364 --> 00:00:05.855
+Much like in the world of games are familiar, a sprite is like a character that you
+
+00:00:05.855 --> 00:00:06.864
+might see on the screen.
+
+00:00:06.864 --> 00:00:10.072
+The default character in the world of Scratch is, in fact, a cat
+
+00:00:10.072 --> 00:00:11.124
+that looks like this.
+
+00:00:11.124 --> 00:00:15.748
+And if in this case, I have just one cat, I can then make that cat do things in his
+
+00:00:15.748 --> 00:00:20.427
+own little world at top right by making the cat move up, down, left, right, spinning
+
+00:00:20.427 --> 00:00:22.544
+around, or doing other things as well.
+
+00:00:22.544 --> 00:00:26.402
+But if you want to introduce a dog or a bird or any number of other custom
+
+00:00:26.402 --> 00:00:29.843
+characters, you just add more sprites and they get their own place
+
+00:00:29.843 --> 00:00:30.833
+in that same world.
+
+00:00:30.833 --> 00:00:33.023
+Every sprite can take on different costumes.
+
+00:00:33.023 --> 00:00:36.993
+And a costume is just what that sprite happens to look like.
+
+00:00:36.993 --> 00:00:41.215
+And so let&#x27;s explore now how we can change the costume for one of
+
+00:00:41.215 --> 00:00:42.773
+these fish, for example.
+
+00:00:42.773 --> 00:00:46.643
+Up at the top of the Scratch window, you&#x27;ll notice a couple of tabs.
+
+00:00:46.643 --> 00:00:49.653
+The tab that&#x27;s selected by default is called the Code tab.
+
+00:00:49.653 --> 00:00:53.792
+And while we haven&#x27;t added any code to our projects just yet, ultimately as you
+
+00:00:53.792 --> 00:00:58.192
+start to build more complex projects, you&#x27;ll be using the Code tab to take blocks of
+
+00:00:58.192 --> 00:01:02.487
+code and drag them into this code editor in order to decide what it is that you&#x27;re
+
+00:01:02.487 --> 00:01:04.163
+Scratch sprites are going to do.
+
+00:01:04.163 --> 00:01:08.826
+But the tab that we&#x27;re interested in now is this second tab, which is called the
+
+00:01:08.826 --> 00:01:13.488
+Costumes tab, which is going to allow us to see and edit and modify the costumes
+
+00:01:13.488 --> 00:01:15.333
+that belong to any given sprite.
+
+00:01:15.376 --> 00:01:18.166
+So sprites in Scratch exist on the stage.
+
+00:01:18.166 --> 00:01:22.988
+And in particular, they exist at a particular location on that stage, which is
+
+00:01:22.988 --> 00:01:25.336
+organized into an x,y coordinate grid.
+
+00:01:25.336 --> 00:01:29.750
+And so if you imagine that this rectangle here is the stage, this looks similar to
+
+00:01:29.750 --> 00:01:34.163
+an x,y coordinate grid you might have seen in a geometry class, for example, where
+
+00:01:34.163 --> 00:01:38.523
+we have the x-value, which just represents how far to the left or to the right is
+
+00:01:38.523 --> 00:01:39.976
+our character on the stage.
+
+00:01:39.976 --> 00:01:45.092
+And we have the y-value, which represents how far up or down the sprite is on the
+
+00:01:45.092 --> 00:01:45.976
+stage as well.
+
+00:01:45.976 --> 00:01:49.006
+The perfect center of the stage is point 0,0.
+
+00:01:49.006 --> 00:01:53.241
+If x is equal to 0 and y is equal to 0, then our sprite is going to be exactly at
+
+00:01:53.241 --> 00:01:54.496
+the middle of the stage.
+
+00:01:54.496 --> 00:01:58.816
+But if we increase the x-value, make it a positive value, it&#x27;ll move further towards
+
+00:01:58.816 --> 00:02:00.256
+the right part of the stage.
+
+00:02:00.256 --> 00:02:04.076
+And if we decrease the x-value, make it more negative, then the sprite is going to
+
+00:02:04.076 --> 00:02:05.986
+be further to the left side of the stage.
+
+00:02:05.986 --> 00:02:09.436
+And likewise, the same thing goes for y but in the up and down direction.
+
+00:02:09.436 --> 00:02:13.001
+If I have a sprite where y is equal to 0, it&#x27;s going to be perfectly
+
+00:02:13.001 --> 00:02:14.626
+level at the middle vertically.
+
+00:02:14.626 --> 00:02:18.736
+But if I increase the y-value, then our sprite is going to move up along this stage.
+
+00:02:18.736 --> 00:02:23.459
+And if I decrease the y-value, then our sprite is going to move down along that
+
+00:02:23.459 --> 00:02:23.917
+stage as well.
+
+00:02:24.229 --> 00:02:28.722
+In addition to being able to change the position of the sprite, we also have a few
+
+00:02:28.722 --> 00:02:32.119
+other controls that are in this part of the Scratch interface.
+
+00:02:32.119 --> 00:02:35.029
+Over here I have the ability to give my sprite a name.
+
+00:02:35.029 --> 00:02:38.934
+Right now my sprite is just called Sprite1, which is the default name that Scratch
+
+00:02:38.934 --> 00:02:40.459
+gives to a sprite that I create.
+
+00:02:40.459 --> 00:02:43.439
+But I could rename this, I could call this the Cat, for example.
+
+00:02:43.439 --> 00:02:47.612
+And what you&#x27;ll notice is that when I rename the sprite, call it my Cat, then down
+
+00:02:47.612 --> 00:02:51.735
+below in this bottom portion of the Scratch interface, this is where I see all of
+
+00:02:51.735 --> 00:02:53.059
+the sprites in my project.
+
+00:02:53.059 --> 00:02:56.636
+Right now there&#x27;s just one, but each one is labeled by its name, which
+
+00:02:56.636 --> 00:02:57.709
+right now is the Cat.
+
+00:02:57.709 --> 00:03:02.119
+And as we start to get more and more sprites that will be added to our projects,
+
+00:03:02.119 --> 00:03:06.695
+it&#x27;s going to be helpful to keep track of which sprite is which by knowing what the
+
+00:03:06.695 --> 00:03:08.239
+name of any given sprite is.
+
+00:03:08.239 --> 00:03:12.356
+Underneath the place where I can name any individual sprite, I also have a toggle
+
+00:03:12.356 --> 00:03:16.169
+where I can decide whether or not that sprite should be shown on the stage.
+
+00:03:16.169 --> 00:03:20.078
+Right now we are showing the cat, but I could click this button over here to hide
+
+00:03:20.078 --> 00:03:21.189
+the cat from the stage.
+
+00:03:21.189 --> 00:03:23.679
+And if I want to bring it back, I can show it again.
+
+00:03:23.679 --> 00:03:29.062
+So I can show and hide the cat to decide whether, for any particular sprite, that
+
+00:03:29.062 --> 00:03:31.389
+sprite appears on the stage or not.
+
+00:03:31.389 --> 00:03:33.669
+I also have these other two controls.
+
+00:03:33.669 --> 00:03:36.369
+This control here controls the size of the sprite.
+
+00:03:36.369 --> 00:03:40.923
+Right now the size is 100, meaning it is at 100% size, which is the
+
+00:03:40.923 --> 00:03:42.759
+normal size for any sprite.
+
+00:03:42.759 --> 00:03:43.779
+But I can change that.
+
+00:03:43.779 --> 00:03:47.607
+If I want the sprite to be half as big, I could change the size to
+
+00:03:47.607 --> 00:03:48.709
+be 50, for example.
+
+00:03:48.709 --> 00:03:50.349
+And now the sprite is much smaller.
+
+00:03:50.349 --> 00:03:55.519
+If I want to make my sprite larger I would change it to let&#x27;s say 200, for example.
+
+00:03:55.519 --> 00:03:57.879
+And now the sprite is going to be larger.
+
+00:03:57.879 --> 00:04:00.099
+But for now, I&#x27;ll go ahead and keep it at 100.
+
+00:04:00.099 --> 00:04:04.727
+And over time we&#x27;ll start to see that we can change the size as well by way of the
+
+00:04:04.727 --> 00:04:07.549
+blocks that will be introduced a little bit later.
+
+00:04:07.549 --> 00:04:10.599
+And then finally in these controls, I have a direction control.
+
+00:04:10.599 --> 00:04:14.644
+And the direction control, controls which way that my cat, in this
+
+00:04:14.644 --> 00:04:16.299
+case, happens to be facing.
+
+00:04:16.299 --> 00:04:19.279
+Right now it&#x27;s at 90, meaning 90 degrees.
+
+00:04:19.279 --> 00:04:21.759
+In other words, the cat is facing to the right.
+
+00:04:21.896 --> 00:04:24.496
+So using that ability, we can add new characters.
+
+00:04:24.496 --> 00:04:27.616
+We can add new objects to our Scratch project.
+
+00:04:27.616 --> 00:04:30.780
+And if we wanted multiple of a given character we can even
+
+00:04:30.780 --> 00:04:32.416
+duplicate a particular sprite.
+
+00:04:32.416 --> 00:04:36.886
+So let&#x27;s imagine that I want two fish, for example, inside of this environment.
+
+00:04:36.886 --> 00:04:40.964
+I&#x27;m going to click on the fish and then I can either right-click or I can
+
+00:04:40.964 --> 00:04:42.416
+control-click on the fish.
+
+00:04:42.416 --> 00:04:45.551
+And when I do that a little menu will pop up where I can here say,
+
+00:04:45.551 --> 00:04:46.786
+let me duplicate the fish.
+
+00:04:46.786 --> 00:04:48.196
+Let&#x27;s get a second fish.
+
+00:04:48.196 --> 00:04:50.506
+And you&#x27;ll notice that it&#x27;s called Fish2 by default.
+
+00:04:50.506 --> 00:04:54.046
+I could change that if I wanted to but Fish2 is OK.
+
+00:04:54.046 --> 00:04:58.734
+And I&#x27;ll take the two fish and separate them a little bit on the stage just by
+
+00:04:58.734 --> 00:04:59.876
+moving them around.
+
+00:04:59.876 --> 00:05:01.906
+And so now I&#x27;m starting to construct this scene.
+
+00:05:01.906 --> 00:05:07.063
+And this is why you can use Scratch to tell stories or create animations or create
+
+00:05:07.063 --> 00:05:12.345
+pieces of art, just by deciding what it is that you want to exist on this stage, and
+
+00:05:12.345 --> 00:05:14.315
+then add them to the stage as well.

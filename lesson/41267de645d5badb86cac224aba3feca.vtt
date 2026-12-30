@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.706
+Here&#x27;s a three-way fork in the road in Scratch.
+
+00:00:02.706 --> 00:00:05.556
+If x is less than y, then say this.
+
+00:00:05.556 --> 00:00:09.166
+Else, if x is greater than y, say this.
+
+00:00:09.166 --> 00:00:12.676
+Else, if x equals y, then say this.
+
+00:00:12.676 --> 00:00:16.627
+So this is a little more precise because now we&#x27;re handling equality, not just
+
+00:00:16.627 --> 00:00:18.096
+greater than or the opposite.
+
+00:00:18.096 --> 00:00:20.716
+In C, it&#x27;s going to look similar to before.
+
+00:00:20.716 --> 00:00:22.176
+But we&#x27;re adding this element here.
+
+00:00:22.176 --> 00:00:25.748
+And at first glance, especially if you&#x27;ve never programmed before, it looks like I&#x27;m
+
+00:00:25.748 --> 00:00:26.896
+an idiot and I made a typo.
+
+00:00:26.896 --> 00:00:29.246
+What looks wrong?
+
+00:00:29.246 --> 00:00:31.776
+There&#x27;s two equal signs-- not a typo.
+
+00:00:31.776 --> 00:00:36.378
+So it turns out, recall from earlier, when we use the equal sign the first time
+
+00:00:36.378 --> 00:00:41.095
+around, we used it in the context of getting a return value back from a function,
+
+00:00:41.095 --> 00:00:44.706
+like the get_string function handed me back the user&#x27;s answer.
+
+00:00:44.706 --> 00:00:49.293
+So unfortunately, because humans decades ago decided, hey, let&#x27;s use the equal sign
+
+00:00:49.293 --> 00:00:53.934
+to assign a return value from the right-hand side of a line of code to the left-hand
+
+00:00:53.934 --> 00:00:58.521
+side, we sort of painted ourselves into a corner and like, oh, shoot, what do we do
+
+00:00:58.521 --> 00:01:02.886
+when we actually want to test for equality of two values on the left and right?
+
+00:01:02.886 --> 00:01:07.236
+So what most languages, including C, do, is use double equal signs.
+
+00:01:07.236 --> 00:01:09.636
+So you say double equals or equals equals or whatever.
+
+00:01:09.636 --> 00:01:11.946
+But it is, in fact, syntactically correct.
+
+00:01:11.958 --> 00:01:15.483
+And let&#x27;s just do something a little simple using some operator, so to speak.
+
+00:01:15.483 --> 00:01:17.023
+And I haven&#x27;t used this word by name.
+
+00:01:17.023 --> 00:01:21.787
+But it turns out that there&#x27;s lots of operators that come with C, just like a lot of
+
+00:01:21.787 --> 00:01:26.493
+operators that came with Scratch, for doing assignment or less than or less than or
+
+00:01:26.493 --> 00:01:31.143
+equal to, greater than, greater than or equal to, actually equal to, not equal to.
+
+00:01:31.143 --> 00:01:32.813
+Now, some of these are a little cryptic.
+
+00:01:32.813 --> 00:01:37.418
+But there&#x27;s no easily-found key on your US English keyboard, at least, where you can
+
+00:01:37.418 --> 00:01:40.103
+do less than or equals or greater than or equals.
+
+00:01:40.103 --> 00:01:44.200
+So what most programming languages do is you don&#x27;t use a special symbol where
+
+00:01:44.200 --> 00:01:46.913
+there&#x27;s an angled bracket and then a line below it.
+
+00:01:46.913 --> 00:01:48.593
+You actually just use two characters.
+
+00:01:48.593 --> 00:01:51.403
+So greater than or equal is literally this, this.
+
+00:01:51.403 --> 00:01:53.203
+Less than or equal is literally this, this.
+
+00:01:53.203 --> 00:01:55.753
+We already saw that equals is this, this.
+
+00:01:55.753 --> 00:01:58.773
+And not equals is to use an exclamation point.
+
+00:01:58.773 --> 00:02:00.443
+So this, too, is a thing in programming.
+
+00:02:00.443 --> 00:02:04.233
+Using the exclamation point, pronounced bang, is how you
+
+00:02:04.233 --> 00:02:06.533
+invert, logically, certain things.
+
+00:02:06.533 --> 00:02:11.813
+So &quot;bang equals&quot; or &quot;not equals&quot; is how you would express exactly that idea.
+
+00:02:11.813 --> 00:02:15.947
+It&#x27;s just a symbol on the keyboard that some human decided, let&#x27;s use this one to
+
+00:02:15.947 --> 00:02:16.763
+invert the idea.
+
+00:02:16.792 --> 00:02:22.616
+What these mean are these take two operands and compare them.
+
+00:02:22.616 --> 00:02:25.096
+So if I want to see if--
+
+00:02:32.886 --> 00:02:39.736
+if I say a less than b and a is 2 and b is 3, then this is gonna return true.
+
+00:02:39.736 --> 00:02:44.526
+The value of this expression becomes true.
+
+00:02:44.526 --> 00:02:50.966
+And if I say a greater than b, obviously it&#x27;s gonna be false, right.
+
+00:02:50.966 --> 00:02:55.716
+And all of these operators work in basically the same way.
+
+00:02:55.716 --> 00:02:58.906
+They take two operations, and they give you a Boolean value back.

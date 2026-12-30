@@ -1,0 +1,229 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.460
+Well, because it is a data frame, R gives me some special syntax, some special
+
+00:00:04.460 --> 00:00:08.618
+actual characters I could type to access those columns and those rows.
+
+00:00:08.618 --> 00:00:13.847
+Now, one way is to use what we call bracket notation, where I could take the name of
+
+00:00:13.847 --> 00:00:19.013
+this data frame, use brackets, and then supply the number of the row and the number
+
+00:00:19.013 --> 00:00:21.068
+of the column that I want to see.
+
+00:00:21.068 --> 00:00:26.227
+So for instance, let&#x27;s say I wanted to access this particular value, Mario, in the
+
+00:00:26.227 --> 00:00:28.178
+first column and the first row.
+
+00:00:28.178 --> 00:00:33.795
+Well, in that case, I could type votes bracket 1 comma space 1 for the first value
+
+00:00:33.795 --> 00:00:36.398
+in the first row and the first column.
+
+00:00:36.398 --> 00:00:42.275
+But more often, you&#x27;ll want to access not just one particular value but all the
+
+00:00:42.275 --> 00:00:45.698
+values in a column or all the values in a row.
+
+00:00:45.698 --> 00:00:50.928
+And to do that, you can simply omit one or the other, the row or the column value.
+
+00:00:50.928 --> 00:00:56.128
+So here to access all the candidates, I could type votes bracket comma space 1,
+
+00:00:56.128 --> 00:01:01.658
+omitting the row number but only supplying the column number, the first column here.
+
+00:01:01.658 --> 00:01:05.018
+That will give me this list of Mario, Peach, and Bowser.
+
+00:01:05.018 --> 00:01:06.578
+What if I wanted the poll numbers?
+
+00:01:06.578 --> 00:01:12.770
+Well, I could do votes comma 2, and that would give me 37, 43, 84, and same for
+
+00:01:12.770 --> 00:01:15.278
+mail, but now with the number 3.
+
+00:01:15.278 --> 00:01:17.348
+So let&#x27;s try it in R.
+
+00:01:17.348 --> 00:01:21.488
+I&#x27;ll come back over to RStudio and go back to my program.
+
+00:01:21.488 --> 00:01:25.412
+And our goal, again, was to sum up let&#x27;s say the number of votes we
+
+00:01:25.412 --> 00:01:26.408
+got at the polls.
+
+00:01:26.408 --> 00:01:31.562
+So I could at least see those values if I do votes bracket and then
+
+00:01:31.562 --> 00:01:33.408
+comma 2, just like this.
+
+00:01:33.408 --> 00:01:36.458
+Let me clear my console and run this line.
+
+00:01:36.458 --> 00:01:42.008
+And now I see those same values, 37, 43, 84.
+
+00:01:42.008 --> 00:01:47.909
+Same thing here, 37, 43, 84, even though in my console, they&#x27;re kind of turned on
+
+00:01:47.909 --> 00:01:53.250
+their side like this, these are, in fact, the same values I&#x27;ve seen in my table.
+
+00:01:53.250 --> 00:01:58.429
+There is actually a function called subset that works on data frames and takes both
+
+00:01:58.429 --> 00:02:03.824
+a data frame and a logical vector as input, returning for us all the rows for which
+
+00:02:03.824 --> 00:02:05.904
+that logical expression is true.
+
+00:02:05.904 --> 00:02:08.314
+That logical vector evaluates to TRUE.
+
+00:02:08.314 --> 00:02:10.204
+So let&#x27;s try this.
+
+00:02:10.204 --> 00:02:12.324
+Why don&#x27;t I instead use subset here.
+
+00:02:12.324 --> 00:02:18.112
+I want to subset my data frame to only find those rows where weight is
+
+00:02:18.112 --> 00:02:19.434
+not equal to NA.
+
+00:02:19.434 --> 00:02:20.874
+Well, I could still use subset.
+
+00:02:20.874 --> 00:02:25.930
+I could use subset here, which means the subset function, and I could pass, as the
+
+00:02:25.930 --> 00:02:28.704
+first input to subset, the chicks data frame.
+
+00:02:28.704 --> 00:02:34.088
+And now, as the second input, the second argument, I now need to give it a logical
+
+00:02:34.088 --> 00:02:39.144
+expression to evaluate, to see, which rows to keep and which rows to exclude.
+
+00:02:39.144 --> 00:02:43.824
+Now, one thing is I could say is not not is.na.
+
+00:02:43.824 --> 00:02:46.884
+So this means any row that is not equal to NA.
+
+00:02:46.884 --> 00:02:51.794
+And I could then give the weight column of chicks as input.
+
+00:02:51.794 --> 00:02:54.014
+Notice here the syntax is a little bit different.
+
+00:02:54.014 --> 00:03:00.077
+I no longer need to use the dollar sign notation to actually access the row or the
+
+00:03:00.077 --> 00:03:01.334
+column of chicks.
+
+00:03:01.334 --> 00:03:03.704
+I instead just type in the column itself.
+
+00:03:03.704 --> 00:03:07.964
+And this works because subset takes as input the data frame.
+
+00:03:07.964 --> 00:03:12.234
+It will assume if I say weight, I&#x27;m talking about, in this case,
+
+00:03:12.234 --> 00:03:13.634
+the column in chicks.
+
+00:03:13.634 --> 00:03:16.034
+So this should have the same result.
+
+00:03:16.034 --> 00:03:22.697
+If I run line one and then line two, if I view now chicks, I should see that all of
+
+00:03:22.697 --> 00:03:27.674
+those waits that were previously NA are gone from my data set.
+
+00:03:27.792 --> 00:03:32.460
+But it&#x27;s really not good practice for me to actually have these row names not now
+
+00:03:32.460 --> 00:03:37.340
+ascend one after the other in sequential order, to have these missing values here.
+
+00:03:37.340 --> 00:03:39.190
+So I need to reset them.
+
+00:03:39.190 --> 00:03:43.750
+And I can do that using a special value that we saw earlier called null.
+
+00:03:43.750 --> 00:03:46.160
+I&#x27;ll come back to RStudio here.
+
+00:03:46.160 --> 00:03:51.935
+And if I want to reset the row names for this chicks data set, I
+
+00:03:51.935 --> 00:03:53.740
+could do as follows.
+
+00:03:53.740 --> 00:03:57.010
+I could not just print row names or see what they are.
+
+00:03:57.010 --> 00:03:59.140
+I could assign them some value.
+
+00:03:59.140 --> 00:04:05.463
+And R has a handy trick, where if I assign the row names of some data frame to be
+
+00:04:05.463 --> 00:04:11.865
+NULL, capital N-U-L-L, that will reset them to count sequentially 1 up through the
+
+00:04:11.865 --> 00:04:13.660
+number of rows we have.
+
+00:04:13.660 --> 00:04:16.930
+Now, null, remember, meant literally nothing.
+
+00:04:16.930 --> 00:04:19.210
+There&#x27;s intentionally no value at all here.
+
+00:04:19.210 --> 00:04:20.650
+It means nothing at all.
+
+00:04:20.650 --> 00:04:24.849
+But when I assign this value to be the data frames row names, it kind of
+
+00:04:24.849 --> 00:04:25.840
+gets rid of them.
+
+00:04:25.840 --> 00:04:28.210
+And R decides to build them back in.
+
+00:04:28.210 --> 00:04:29.270
+So let&#x27;s try this.
+
+00:04:29.270 --> 00:04:30.580
+I&#x27;ll run line four.
+
+00:04:30.580 --> 00:04:33.220
+And now, I&#x27;ll check on the row names again.
+
+00:04:33.220 --> 00:04:37.730
+And I&#x27;ll see that we&#x27;re back to now being in sequential order.

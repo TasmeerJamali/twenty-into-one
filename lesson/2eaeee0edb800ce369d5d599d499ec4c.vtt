@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.114 --> 00:00:02.364
+Well, I&#x27;m going to be controlling one or more sprites.
+
+00:00:02.364 --> 00:00:05.855
+Much like in the world of games are familiar, a sprite is like a character that you
+
+00:00:05.855 --> 00:00:06.864
+might see on the screen.
+
+00:00:06.864 --> 00:00:10.072
+The default character in the world of Scratch is, in fact, a cat
+
+00:00:10.072 --> 00:00:11.124
+that looks like this.
+
+00:00:11.124 --> 00:00:15.748
+And if in this case, I have just one cat, I can then make that cat do things in his
+
+00:00:15.748 --> 00:00:20.427
+own little world at top right by making the cat move up, down, left, right, spinning
+
+00:00:20.427 --> 00:00:22.544
+around, or doing other things as well.
+
+00:00:22.544 --> 00:00:26.402
+But if you want to introduce a dog or a bird or any number of other custom
+
+00:00:26.402 --> 00:00:29.843
+characters, you just add more sprites and they get their own place
+
+00:00:29.843 --> 00:00:30.833
+in that same world.
+
+00:00:30.833 --> 00:00:35.631
+So this is where we start to dive a little bit into sprite sheets, which is a major
+
+00:00:35.631 --> 00:00:40.509
+component of game development, 2D game development that we&#x27;ll be looking at in the
+
+00:00:40.509 --> 00:00:42.353
+future and in this application.
+
+00:00:42.353 --> 00:00:46.783
+But a sprite sheet is just, ultimately, rather than have-- I don&#x27;t know how many
+
+00:00:46.783 --> 00:00:49.163
+images there are on this sprite sheet here.
+
+00:00:49.163 --> 00:00:54.178
+But however many of these files, just have one file put them all together, and then
+
+00:00:54.178 --> 00:00:57.863
+using rectangles, define where all the different sprites are.
+
+00:00:57.863 --> 00:01:01.646
+And then when we want to draw, use those rectangles and just tell
+
+00:01:01.646 --> 00:01:06.418
+love.graphics.draw, I want you to draw this texture, this sprite sheet, but I want
+
+00:01:06.418 --> 00:01:08.513
+you to draw just this section of it.
+
+00:01:08.513 --> 00:01:12.503
+You&#x27;d pass it in a quad, which is just simply rectangle with height, X and Y.
+
+00:01:12.503 --> 00:01:16.913
+And love 2D will know, OK, I&#x27;m going to draw the image, but only this bit.
+
+00:01:16.913 --> 00:01:21.375
+And it has the effect of looking as if you&#x27;re only drawing tiny little images as
+
+00:01:21.375 --> 00:01:22.667
+opposed to one monstrous image.
+
+00:01:22.821 --> 00:01:26.591
+So what we do is we can actually query the body for its X.
+
+00:01:26.591 --> 00:01:28.471
+We can query the body for its Y.
+
+00:01:28.471 --> 00:01:31.091
+And we can also query the body for its angle.
+
+00:01:31.091 --> 00:01:36.873
+And then we can draw the texture and the quad that we want to using those XY and the
+
+00:01:36.873 --> 00:01:42.518
+angle, and that will have the effect of drawing a sprite in the world that mirrors
+
+00:01:42.518 --> 00:01:46.511
+what&#x27;s going on in Box2D, rather than just a simple shape.
+
+00:01:46.511 --> 00:01:51.581
+So that&#x27;s as simple as it is for drawing a sprite instead of a shape.
+
+00:01:51.581 --> 00:01:55.551
+You can see here, the 17.5 17.5.
+
+00:01:55.551 --> 00:01:57.721
+Does anybody know what that&#x27;s for?
+
+00:01:57.721 --> 00:01:58.561
+Not sure.
+
+00:01:58.561 --> 00:02:05.351
+So 17.5 17.5 at the end is half of the width and half of the height of the aliens.
+
+00:02:05.351 --> 00:02:07.991
+So aliens are 35 by 35 in this game.
+
+00:02:07.991 --> 00:02:09.371
+We pass those in.
+
+00:02:09.371 --> 00:02:11.771
+This is the center of origin.
+
+00:02:11.771 --> 00:02:18.344
+So when we rotate something by center of origin, it basically describes where the
+
+00:02:18.344 --> 00:02:20.941
+rotation is going to take place.
+
+00:02:20.941 --> 00:02:25.457
+So if it&#x27;s rotated about the top left and we rotate something, it&#x27;s going to have
+
+00:02:25.457 --> 00:02:29.471
+the effect of the sprite going around in a circle in sort of an odd way.
+
+00:02:29.471 --> 00:02:34.340
+If we rotate the sprite based on the center of origin of the actual sprite itself,
+
+00:02:34.340 --> 00:02:38.081
+that will have the effect of rotating the sprite on its center.
+
+00:02:38.081 --> 00:02:42.896
+So you can set that origin wherever you want to and it&#x27;ll perform a 360 degree
+
+00:02:42.896 --> 00:02:44.501
+rotation about that point.
+
+00:02:44.501 --> 00:02:48.399
+And we&#x27;re setting that point to half-- to basically the middle of where we&#x27;re
+
+00:02:48.399 --> 00:02:49.361
+drawing the sprite.
+
+00:02:49.361 --> 00:02:53.623
+So that will have the effect of when we give it this angle here, self dot body to
+
+00:02:53.623 --> 00:02:56.201
+get angle, the rotation will take place in place.

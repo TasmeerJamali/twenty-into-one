@@ -1,0 +1,259 @@
+WEBVTT
+
+00:00:00.064 --> 00:00:04.835
+And to recap, the problems we&#x27;ve solved and the problems we&#x27;ve created are-- arrays
+
+00:00:04.835 --> 00:00:07.594
+were problematic because they were a fixed size.
+
+00:00:07.594 --> 00:00:08.974
+And that can get us into trouble.
+
+00:00:08.974 --> 00:00:13.415
+Or it causes us to waste more space preemptively even though we might
+
+00:00:13.415 --> 00:00:14.444
+not ever use it.
+
+00:00:14.444 --> 00:00:18.963
+So we introduce the linked lists again to solve that problem by being more dynamic
+
+00:00:18.963 --> 00:00:22.654
+and only allocate as much memory as we need on demand step by step.
+
+00:00:22.654 --> 00:00:25.654
+But, of course, we&#x27;re spending extra space for the pointers.
+
+00:00:25.654 --> 00:00:29.804
+We might gain performance if we at least prepend all of our elements to it.
+
+00:00:29.804 --> 00:00:34.194
+But we lose time again if we append or insert in sorted order.
+
+00:00:34.194 --> 00:00:37.764
+So it&#x27;s not clear, frankly, I think, to me, even hearing these upsides and
+
+00:00:37.764 --> 00:00:39.404
+downsides, if there&#x27;s a clear win.
+
+00:00:39.404 --> 00:00:44.480
+But maybe there&#x27;s a way to get the best of both worlds by trying to capture the
+
+00:00:44.480 --> 00:00:49.749
+upsides of having information that is kept in sorted order that allows us to maybe
+
+00:00:49.749 --> 00:00:54.054
+divide and conquer still but still gives us the dynamism to grow or
+
+00:00:54.054 --> 00:00:55.724
+shrink the data structure.
+
+00:00:55.724 --> 00:00:57.620
+And thus we&#x27;re born trees.
+
+00:00:58.111 --> 00:01:01.071
+So let&#x27;s see if we can&#x27;t make some mashups now.
+
+00:01:01.241 --> 00:01:05.892
+Take some arrays, take some link lists, literally mash them together into a sort of
+
+00:01:05.892 --> 00:01:10.598
+Frankenstein data structure and see if we can&#x27;t get some of the speed of arrays, but
+
+00:01:10.598 --> 00:01:12.111
+the dynamism of link lists.
+
+00:01:12.161 --> 00:01:13.401
+And so I give you trees.
+
+00:01:13.451 --> 00:01:16.948
+If you think about it in your mind&#x27;s eye what a family tree looks like, where you
+
+00:01:16.948 --> 00:01:20.403
+typically have some parents and then some children and some grandchildren and so
+
+00:01:20.403 --> 00:01:23.943
+forth, it&#x27;s this sort of tree-like structure, even though by convention it&#x27;s drawn
+
+00:01:23.943 --> 00:01:26.491
+top down instead of bottom up like trees in the real world.
+
+00:01:26.531 --> 00:01:30.401
+But the top of that family tree we&#x27;re going to call the root of the tree.
+
+00:01:30.491 --> 00:01:32.281
+It just so happens to indeed grow down.
+
+00:01:32.491 --> 00:01:36.717
+But a tree is a very common data structure and it&#x27;s interesting vis a vis arrays and
+
+00:01:36.717 --> 00:01:40.491
+linked lists in that it&#x27;s the first of our two dimensional data structures.
+
+00:01:40.571 --> 00:01:44.951
+An array is effectively just a Single dimension along from left to right.
+
+00:01:45.111 --> 00:01:48.267
+A link list is essentially the same, even though in reality it might be up, down,
+
+00:01:48.267 --> 00:01:49.241
+left and right in memory.
+
+00:01:49.281 --> 00:01:52.031
+It&#x27;s still just one thing stitched together in a single dimension.
+
+00:01:52.111 --> 00:01:56.725
+A tree adds now a second dimension and specifically useful for us is what we&#x27;re
+
+00:01:56.725 --> 00:02:01.281
+going to call binary search trees, which is spoiler, going to give us back the
+
+00:02:01.281 --> 00:02:05.779
+ability to use binary search, but we&#x27;re going to store the data a little more
+
+00:02:05.779 --> 00:02:07.531
+cleverly than in arrays alone.
+
+00:02:07.531 --> 00:02:11.449
+Instead of storing our data in one dimension in a binary search tree, we&#x27;re going to
+
+00:02:11.449 --> 00:02:15.321
+Store in effect in two different dimensions and that&#x27;s going to gain us some speed.
+
+00:02:15.489 --> 00:02:20.679
+Remember, in general, a binary search tree is a tree.
+
+00:02:20.679 --> 00:02:24.359
+It&#x27;s binary, and it has the search property.
+
+00:02:24.359 --> 00:02:25.619
+Those three things.
+
+00:02:25.619 --> 00:02:26.979
+This is a rooted binary tree.
+
+00:02:26.979 --> 00:02:28.129
+It has a root.
+
+00:02:28.129 --> 00:02:31.189
+It&#x27;s binary, so there&#x27;s a left child and a right child.
+
+00:02:31.189 --> 00:02:33.589
+Some nodes lack a right or left child.
+
+00:02:33.589 --> 00:02:36.359
+Some nodes lack both.
+
+00:02:36.359 --> 00:02:38.099
+Every node has a key.
+
+00:02:38.099 --> 00:02:39.429
+This is the search part.
+
+00:02:39.429 --> 00:02:43.739
+You store key in every node, and you have this BST property, or also called the
+
+00:02:43.739 --> 00:02:48.321
+search property, that every node-- if you have a node the stores key x, everybody in
+
+00:02:48.321 --> 00:02:52.903
+the left subtree stores a key that&#x27;s less than or equal to x, and everyone that&#x27;s in
+
+00:02:52.903 --> 00:02:56.449
+the right subtree stores a key that&#x27;s greater than or equal to x.
+
+00:02:56.449 --> 00:03:01.273
+So not just the left and right children, but every descendant way down there is
+
+00:03:01.273 --> 00:03:02.189
+smaller than x.
+
+00:03:02.189 --> 00:03:04.689
+Every descendent way down there is greater than x.
+
+00:03:05.297 --> 00:03:09.588
+So this then invites the question, Well, how long does it take us to search for a
+
+00:03:09.588 --> 00:03:11.177
+value in a binary search tree?
+
+00:03:11.337 --> 00:03:14.507
+Well, if the number is 5, it&#x27;s going to take me 12 steps.
+
+00:03:14.627 --> 00:03:18.525
+But if there&#x27;s an elements here, can someone want to generalize that either
+
+00:03:18.525 --> 00:03:20.967
+mathematically or just instinctively big go of.
+
+00:03:22.507 --> 00:03:26.314
+Logn and even if you&#x27;re not quite sure how the math works out any time you take a
+
+00:03:26.314 --> 00:03:30.075
+data set and you have it, have it, have it, we&#x27;re talking about log based 2 of N
+
+00:03:30.075 --> 00:03:33.177
+again and indeed that&#x27;s going to describe the height of this tree.
+
+00:03:33.217 --> 00:03:38.446
+The height of this tree is essentially log based 2 of N because if N is 7, it&#x27;s
+
+00:03:38.446 --> 00:03:42.417
+going to give me. essentially 2 when we round appropriately.
+
+00:03:42.467 --> 00:03:46.946
+If we round up if we&#x27;ve got 8 elements log based 2 of 82 to the 3, so that means 3,
+
+00:03:46.946 --> 00:03:50.507
+so 123, it kind of works out even if I&#x27;m doing that a bit quickly.
+
+00:03:50.677 --> 00:03:55.177
+The height of this tree is log base 2 of N, AKA big O of log N.
+
+00:03:55.333 --> 00:03:58.149
+Well, we can pluck off the easy case first, the base case.
+
+00:03:58.189 --> 00:04:02.179
+If the tree itself is null, like if you hand me nothing, I&#x27;ll give you your answer
+
+00:04:02.179 --> 00:04:05.439
+right now, false, like there&#x27;s no number here if the tree is empty.
+
+00:04:05.479 --> 00:04:06.349
+So that&#x27;s easy.
+
+00:04:06.609 --> 00:04:10.269
+Otherwise, if the number you&#x27;re looking for is less than.
+
+00:04:10.399 --> 00:04:12.769
+The number in the current node.
+
+00:04:12.939 --> 00:04:15.519
+So tree is what&#x27;s passed in a pointer to the root.
+
+00:04:15.689 --> 00:04:19.649
+So if you follow the arrow, you can get inside of that value and see its number.
+
+00:04:19.939 --> 00:04:24.219
+If the number you&#x27;re looking for is less than that, OK, you want to what snip off
+
+00:04:24.219 --> 00:04:26.649
+the right tree and dive down the left subtree.
+
+00:04:26.689 --> 00:04:31.769
+So you search the tree&#x27;s left child for the same number.
+
+00:04:32.309 --> 00:04:36.149
+Else if the number you&#x27;re looking for is greater than that number, you search.
+
+00:04:36.609 --> 00:04:39.399
+For the trees, right, child, for that same number.
+
+00:04:39.689 --> 00:04:41.649
+And the 4th and final scenario is what?
+
+00:04:41.769 --> 00:04:47.067
+Well, if the number you&#x27;re looking for equals the number in the current node, you
+
+00:04:47.067 --> 00:04:48.309
+got it return true.

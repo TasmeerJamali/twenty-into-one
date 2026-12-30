@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.827
+So the canonical motivation, of course, for shortest paths is-- now, if you want to
+
+00:00:07.827 --> 00:00:15.635
+steal, or I guess borrow, a cannon from Caltech and bring it over to MIT, then you
+
+00:00:15.635 --> 00:00:21.444
+want the fastest way of getting here with your illegal goods.
+
+00:00:21.444 --> 00:00:26.645
+And you want to find the shortest way or the fastest way of getting from one
+
+00:00:26.645 --> 00:00:28.014
+location to another.
+
+00:00:28.014 --> 00:00:32.952
+So Google Maps go from point A to point B.
+
+00:00:32.952 --> 00:00:35.915
+That&#x27;s a classic application of the
+
+00:00:35.915 --> 00:00:38.144
+shortest path problem.
+
+00:00:38.144 --> 00:00:43.537
+In this case, you could imagine that distance would be something that would be a
+
+00:00:43.537 --> 00:00:48.054
+very simple metric that you could use for the weights on the edges.
+
+00:00:48.428 --> 00:00:51.998
+So probably the most common graph problem that people solve, is
+
+00:00:51.998 --> 00:00:53.868
+called the shortest path problem.
+
+00:00:57.588 --> 00:01:00.538
+We talked about this briefly last time.
+
+00:01:00.538 --> 00:01:07.350
+The notion here is for some pair of nodes, n1 and n2, we want to find the shortest
+
+00:01:07.350 --> 00:01:11.338
+sequence of edges that connects those two nodes.
+
+00:01:14.108 --> 00:01:14.618
+All right?
+
+00:01:14.618 --> 00:01:17.058
+So that&#x27;s very straightforward.
+
+00:01:17.058 --> 00:01:28.320
+Then there is the shortest weighted path, where instead of trying to find the
+
+00:01:28.320 --> 00:01:38.558
+shortest sequence of edges, we want to find the smallest total weight.
+
+00:01:38.558 --> 00:01:43.329
+So it may be that we traverse a few extra edges, but since they have a shorter
+
+00:01:43.329 --> 00:01:45.898
+weights, we end up getting a shorter path.
+
+00:01:48.498 --> 00:01:53.358
+So we might indirect to do the shortest path.
+
+00:01:53.358 --> 00:01:58.048
+This is probably the more common problem.
+
+00:01:58.048 --> 00:02:06.254
+So for example, that&#x27;s the problem that Google Maps solves, when you ask it to give
+
+00:02:06.254 --> 00:02:08.528
+you driving directions.
+
+00:02:08.528 --> 00:02:15.033
+And you&#x27;ll notice when you use something like Google Maps or MapQuest, you can tell
+
+00:02:15.033 --> 00:02:21.460
+it to minimize the time, in which case maybe it will route you on a freeway, where
+
+00:02:21.460 --> 00:02:27.338
+you can drive at 80 miles an hour, even though you drive a few extra miles.
+
+00:02:27.338 --> 00:02:33.047
+Or you can tell it to minimize the distance in which case it may take you on these
+
+00:02:33.047 --> 00:02:38.756
+crummy little surface roads where you have to drive slowly, but you&#x27;ll cover fewer
+
+00:02:38.756 --> 00:02:40.358
+miles and use less gas.
+
+00:02:40.358 --> 00:02:47.120
+So you get to tell it which set of weights you care about, and then it finds you the
+
+00:02:47.120 --> 00:02:49.417
+shortest path, given those weights.
+
+00:02:49.417 --> 00:03:01.479
+And the shortest path problem is, as you can imagine, something that tries to find a
+
+00:03:01.479 --> 00:03:06.067
+path p that has minimum weight.
+
+00:03:06.067 --> 00:03:09.857
+So in general, you have some set up for the problem.
+
+00:03:09.857 --> 00:03:13.367
+But it comes down to find p with--
+
+00:03:19.277 --> 00:03:22.617
+And there are many, many possible paths.
+
+00:03:22.617 --> 00:03:27.185
+You have to understand that there are potentially an exponential number of paths in
+
+00:03:27.185 --> 00:03:29.057
+the graphs that we would consider.
+
+00:03:29.667 --> 00:03:31.894
+Dijkstra is a very straightforward algorithm.
+
+00:03:31.894 --> 00:03:36.024
+It&#x27;s not trivial to prove its correctness.
+
+00:03:36.024 --> 00:03:41.451
+But from a standpoint of coding, from a standpoint of understanding the flow, it&#x27;s a
+
+00:03:41.451 --> 00:03:43.454
+very straightforward algorithm.
+
+00:03:43.454 --> 00:03:48.694
+One of the reasons why that&#x27;s the case is because it&#x27;s a greedy algorithm.
+
+00:03:48.694 --> 00:03:54.214
+It does things incrementally, maximizing the benefit, as you will.
+
+00:03:54.214 --> 00:03:57.434
+And intuitively builds the shortest paths.
+
+00:03:57.434 --> 00:03:59.500
+And it goes vertex by vertex.
+
+00:03:59.890 --> 00:04:06.282
+The simpler algorithm, which we&#x27;ll look at first, is called Dijkstra, after Edsger
+
+00:04:06.282 --> 00:04:12.830
+Dijkstra, who did some similar work in concurrent programming, won the Turing Award.
+
+00:04:12.830 --> 00:04:19.978
+But on the side invented this cool algorithm-- or at least gets credit for it--
+
+00:04:19.978 --> 00:04:26.040
+called Dijkstra&#x27;s algorithm that assumes non-negative weight edges.
+
+00:04:26.040 --> 00:04:27.540
+So I should really say non-negative.
+
+00:04:27.540 --> 00:04:30.200
+So read that as non-negative.
+
+00:04:30.200 --> 00:04:40.143
+And that has a complexity of order V log V plus E.
+
+00:04:40.143 --> 00:04:41.800
+All right.
+
+00:04:41.800 --> 00:04:47.750
+So this is practically linear time.

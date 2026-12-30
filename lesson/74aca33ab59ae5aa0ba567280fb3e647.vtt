@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.058 --> 00:00:02.648
+Long story short, it&#x27;s actually kind of hard.
+
+00:00:02.648 --> 00:00:08.396
+It&#x27;s annoying in C to get user input, ironically, to get the human to type in a word
+
+00:00:08.396 --> 00:00:09.218
+or a number.
+
+00:00:09.218 --> 00:00:12.238
+You have to jump through some technical hoops to make that happen.
+
+00:00:12.238 --> 00:00:15.748
+And we&#x27;ll show you how to do it like the real way in a few weeks.
+
+00:00:15.748 --> 00:00:20.203
+But for now, among the first training wheels is a CS50 library code that we wrote
+
+00:00:20.203 --> 00:00:22.238
+that will just make your life easier.
+
+00:00:22.238 --> 00:00:27.049
+And indeed, we&#x27;re going to give you access to functions that simplify the process of
+
+00:00:27.049 --> 00:00:29.168
+actually getting input from the user.
+
+00:00:29.168 --> 00:00:34.164
+So case in point, we&#x27;re going to give you access to functions like get_string, when
+
+00:00:34.164 --> 00:00:38.438
+you want to get a string of text from the user-- a string is just text.
+
+00:00:38.438 --> 00:00:42.183
+So if you want to get one character, one word, one sentence, one paragraph, you can
+
+00:00:42.183 --> 00:00:43.718
+call a function called get_string.
+
+00:00:43.718 --> 00:00:45.848
+We&#x27;re going to give you another one called get_int.
+
+00:00:45.848 --> 00:00:49.811
+When you want to get an integer from the user, like 1 or 0 or negative 1 or anything
+
+00:00:49.811 --> 00:00:51.698
+else, you can use that function as well.
+
+00:00:51.792 --> 00:00:53.723
+Exactly, we can get user input.
+
+00:00:53.723 --> 00:00:57.387
+So instead of just hard coding Yuliia, baking it inside of my code,
+
+00:00:57.387 --> 00:00:58.973
+I can do something different.
+
+00:00:58.973 --> 00:01:02.213
+I can, again, get input from the user.
+
+00:01:02.213 --> 00:01:07.499
+So for that, I&#x27;m going to create a variable called name, and it&#x27;s going to have type
+
+00:01:07.499 --> 00:01:09.953
+string, which is what we use for words.
+
+00:01:09.953 --> 00:01:13.403
+I&#x27;m going to use another function called get_string.
+
+00:01:13.403 --> 00:01:16.816
+Very similar to get_int, it&#x27;s just meant to getting strings
+
+00:01:16.816 --> 00:01:18.263
+from users, not integers.
+
+00:01:18.263 --> 00:01:21.553
+And then, I&#x27;m going to ask, &quot;what is your name?&quot;
+
+00:01:21.553 --> 00:01:25.043
+Leaving space, not forgetting about the semicolon.
+
+00:01:25.043 --> 00:01:29.863
+And then here, I&#x27;m going to say, &quot;Hello, name.&quot;
+
+00:01:29.863 --> 00:01:32.793
+OK, make hello.
+
+00:01:32.793 --> 00:01:36.823
+Oh, OK, here&#x27;s our first error, right?
+
+00:01:36.823 --> 00:01:38.893
+They&#x27;re super cryptic.
+
+00:01:38.893 --> 00:01:44.743
+This is a lot-- use of undeclared identifier, Did you mean stdin?
+
+00:01:48.903 --> 00:01:50.173
+Very cryptic.
+
+00:01:50.173 --> 00:01:52.273
+Nica is saying, &quot;include cs50.&quot;
+
+00:01:52.273 --> 00:01:54.553
+Exactly, great thinking.
+
+00:01:54.553 --> 00:02:00.570
+So what I didn&#x27;t mention earlier when we were talking about get_int is that they&#x27;re
+
+00:02:00.570 --> 00:02:02.673
+coming from the CS50 library.
+
+00:02:02.673 --> 00:02:08.113
+So for that, I&#x27;m going to include cs50.h.
+
+00:02:11.373 --> 00:02:18.253
+And so this will allow us to use now string and get_string to get user&#x27;s input.
+
+00:02:19.029 --> 00:02:24.893
+So we&#x27;ve seen that we can set values to variables like balance equals 20, but let&#x27;s
+
+00:02:24.893 --> 00:02:27.789
+say we wanted to get input from the user.
+
+00:02:28.579 --> 00:02:35.622
+So, in this case, we&#x27;ve used a get in function, which is something included in
+
+00:02:35.622 --> 00:02:42.755
+CS50.H and we have the integer type, again, balance is the name, and then we&#x27;re
+
+00:02:42.755 --> 00:02:50.339
+assigning it to not just a value now, um, it&#x27;s the value that this function, get in.
+
+00:02:51.179 --> 00:02:52.689
+Returns.
+
+00:02:53.099 --> 00:02:59.294
+So get it will prompt the user to enter a balance and that value will be stored in
+
+00:02:59.294 --> 00:03:01.409
+the variable called balance.
+
+00:03:03.939 --> 00:03:07.119
+So again, get into is the name of the function.
+
+00:03:08.759 --> 00:03:11.139
+And then this is the function input.
+
+00:03:11.389 --> 00:03:18.300
+So get in, you can look at the manual for this, but get in will take in um a string
+
+00:03:18.300 --> 00:03:25.044
+of like what you want the input to say before the user types in what they want to
+
+00:03:25.044 --> 00:03:26.459
+put the value as.
+
+00:03:26.847 --> 00:03:28.807
+What if I put in something that&#x27;s not a number?
+
+00:03:28.807 --> 00:03:32.483
+So here, too, is where the CS50 library and the implementation of
+
+00:03:32.483 --> 00:03:34.067
+get_int will be your friend.
+
+00:03:34.067 --> 00:03:39.494
+So for instance, if I run ./compare and I want to compare cats and dogs, I could
+
+00:03:39.494 --> 00:03:40.987
+type in &quot;cats,&quot; Enter.
+
+00:03:40.987 --> 00:03:42.857
+It&#x27;s just going to prompt me again and again.
+
+00:03:42.857 --> 00:03:44.817
+It&#x27;s not going to let me type in &quot;dogs&quot; either.
+
+00:03:44.817 --> 00:03:46.817
+It&#x27;s going to force me to give it an integer.
+
+00:03:46.817 --> 00:03:48.957
+C does not do that by default.
+
+00:03:48.957 --> 00:03:52.727
+And in fact, as we&#x27;ll soon see over the course of CS50, C is actually a very
+
+00:03:52.727 --> 00:03:56.745
+dangerous language at the end of the day because it just trusts that the human is
+
+00:03:56.745 --> 00:03:57.737
+doing what it wants.

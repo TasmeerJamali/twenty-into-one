@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.017 --> 00:00:04.063
+So before we get into looking at some actual concrete code, I think the most
+
+00:00:04.063 --> 00:00:07.577
+fundamental thing we should take a look at is what a game loop is.
+
+00:00:07.577 --> 00:00:12.801
+So a game, fundamentally, is just an infinite loop, like a while true
+
+00:00:12.801 --> 00:00:13.937
+or a while one.
+
+00:00:13.937 --> 00:00:18.581
+Only in this case, every iteration of that loop we&#x27;re doing a set of steps back to
+
+00:00:18.581 --> 00:00:19.997
+back over and over again.
+
+00:00:19.997 --> 00:00:24.121
+We&#x27;re processing input so we&#x27;re seeing, has the user pressed a key on the keyboard,
+
+00:00:24.121 --> 00:00:28.047
+have they touched their joystick, have they moved the mouse, clicked the mouse.
+
+00:00:28.047 --> 00:00:30.167
+If they have, we need to feed that into our update.
+
+00:00:30.167 --> 00:00:33.642
+We need to keep track of that, and then change anything in our game state that
+
+00:00:33.642 --> 00:00:34.667
+relies upon that input.
+
+00:00:34.667 --> 00:00:39.206
+So we should move our paddles, we should detect collision, we should register all of
+
+00:00:39.206 --> 00:00:42.557
+this, and then whatever has updated, we want to rerender that.
+
+00:00:42.557 --> 00:00:47.753
+We want to render it-- render where it&#x27;s changed so that we have the-- we see on our
+
+00:00:47.753 --> 00:00:52.454
+screen, visually, that things have actually changed in our game world and we
+
+00:00:52.454 --> 00:00:55.732
+interact with it, and we get a sense that we&#x27;re using
+
+00:00:55.732 --> 00:00:57.620
+something, interacting with something dynamic.
+
+00:00:57.625 --> 00:01:01.093
+Love.update(dt) is a very important function.
+
+00:01:01.093 --> 00:01:03.243
+This function takes in a variable called (dt).
+
+00:01:03.243 --> 00:01:05.683
+Love passes it in a function.
+
+00:01:05.683 --> 00:01:11.010
+You&#x27;re going to overwrite it with your own behavior, and Love is going to execute
+
+00:01:11.010 --> 00:01:16.468
+this every frame, passing it in delta time, and you can use delta time (dt) in that
+
+00:01:16.468 --> 00:01:21.203
+function to change your application based upon how much time has passed.
+
+00:01:21.203 --> 00:01:25.884
+(dt) will always be a fraction of a second, potentially more, depending on how slow
+
+00:01:25.884 --> 00:01:26.843
+your computer is.
+
+00:01:26.843 --> 00:01:29.933
+But, typically, one-sixtieth of a second.
+
+00:01:29.933 --> 00:01:35.079
+And you can scale anything in your game by that amount to get even behavior across
+
+00:01:35.079 --> 00:01:35.625
+all frame rates.
+
+00:01:35.725 --> 00:01:39.874
+Another important-- very important function which is the input phase of our game
+
+00:01:39.874 --> 00:01:44.179
+loop that we saw earlier, love.keypressed(key) is what&#x27;s going to allow us to start
+
+00:01:44.179 --> 00:01:46.305
+interacting with that aspect of our game.
+
+00:01:46.305 --> 00:01:50.135
+So love.keypressed(key) is a callback function that LOVE expects in main.lua.
+
+00:01:50.135 --> 00:01:51.635
+We&#x27;re going to overwrite it.
+
+00:01:51.635 --> 00:01:55.655
+It gets passed in a key, and this function gets called every time by LOVE 2D
+
+00:01:55.655 --> 00:01:56.925
+whenever we press a key.
+
+00:01:56.925 --> 00:01:59.505
+It&#x27;ll detect a key pressed, and it will call this function.
+
+00:01:59.505 --> 00:02:03.461
+Whatever we&#x27;ve defined in here, it will call it, and we can set it to take in
+
+00:02:03.461 --> 00:02:07.725
+certain keys and perform certain operations on that input and it will get a string.
+
+00:02:07.725 --> 00:02:12.524
+So if we say-- if we press the escape key, key is going to be equal to the string
+
+00:02:12.524 --> 00:02:15.455
+escape in that function, and we have access to that.

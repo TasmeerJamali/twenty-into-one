@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.057 --> 00:00:02.187
+So let&#x27;s consider for instance queues in the first place.
+
+00:00:02.267 --> 00:00:04.687
+So a queue is something you sort of experience all the time.
+
+00:00:04.687 --> 00:00:08.907
+Any time you go to a store, uh, go to some event for which you have to line up in a
+
+00:00:08.907 --> 00:00:13.026
+so-called queue, you&#x27;d ideally like there to be some fairness property about that
+
+00:00:13.026 --> 00:00:16.687
+queue, such that if you got in line first, you get into the store first.
+
+00:00:16.727 --> 00:00:19.357
+You get to check out first or some other such goal.
+
+00:00:19.517 --> 00:00:23.563
+Meanwhile, the person who got there last actually is at the end of the line. is at
+
+00:00:23.563 --> 00:00:27.017
+the end of the line and therefore gets served or enters in at the end.
+
+00:00:27.227 --> 00:00:31.415
+So queues have what computer scientists would say is a FIFO property
+
+00:00:31.415 --> 00:00:32.647
+first in, first out.
+
+00:00:32.857 --> 00:00:35.199
+That is, if you&#x27;re the first person in line, you&#x27;re the first person to
+
+00:00:35.199 --> 00:00:35.727
+get out of line.
+
+00:00:35.807 --> 00:00:38.619
+And for many problems that is a good solution, certainly if
+
+00:00:38.619 --> 00:00:40.097
+you&#x27;re concerned with fairness.
+
+00:00:40.557 --> 00:00:44.966
+But more technically, AQ has what we&#x27;ll call two operations NQ, which is a fancy way
+
+00:00:44.966 --> 00:00:49.165
+of saying getting in line, and DQ, a fancy way of saying getting out of the line
+
+00:00:49.165 --> 00:00:50.208
+from the front of it.
+
+00:00:50.268 --> 00:00:54.298
+Similar to a stack, we have two operations that we can perform on queues.
+
+00:00:54.298 --> 00:01:00.114
+The names are enqueue, which is to add a new element to the end of the queue, and
+
+00:01:00.114 --> 00:01:05.498
+dequeue, which is to remove the oldest element from the front of the queue.
+
+00:01:05.498 --> 00:01:10.720
+So we&#x27;re going to add elements onto the end of the queue, and we&#x27;re going to remove
+
+00:01:10.720 --> 00:01:13.048
+elements from the front of the queue.
+
+00:01:13.048 --> 00:01:17.381
+Again, with the stack, we were adding elements to the top of the stack and removing
+
+00:01:17.381 --> 00:01:19.208
+elements from the top of the stack.
+
+00:01:19.208 --> 00:01:23.398
+So with enqueue, it&#x27;s adding to the end, removing from the front.
+
+00:01:23.398 --> 00:01:27.640
+So the oldest thing in there is always the next thing to come out if
+
+00:01:27.640 --> 00:01:29.000
+we try and dequeue something.
+
+00:01:29.174 --> 00:01:31.624
+The structure definition looks pretty similar.
+
+00:01:31.624 --> 00:01:37.244
+We have another array there of data type value, so it can hold arbitrary data types.
+
+00:01:37.244 --> 00:01:40.124
+We&#x27;re again going to use integers in this example.
+
+00:01:40.124 --> 00:01:45.606
+And just like with our array-based stack implementation, because we&#x27;re using an
+
+00:01:45.606 --> 00:01:51.297
+array, we necessarily have that limitation that C kind of enforces on us, which is
+
+00:01:51.297 --> 00:01:56.224
+we don&#x27;t have any dynamism in our ability to grow and shrink the array.
+
+00:01:56.224 --> 00:02:01.046
+We have to decide at the beginning what is the maximum number of things that we can
+
+00:02:01.046 --> 00:02:05.927
+put into this queue, and in this case, capacity would be some pound defined constant
+
+00:02:05.927 --> 00:02:06.624
+in our code.
+
+00:02:06.624 --> 00:02:09.984
+And for the purposes of this video, capacity is going to be 10.
+
+00:02:09.984 --> 00:02:14.877
+We need to keep track of the front of the queue so we know which element we want to
+
+00:02:14.877 --> 00:02:19.711
+dequeue, and we also need to keep track of something else-- the number of elements
+
+00:02:19.711 --> 00:02:21.244
+that we have in our queue.
+
+00:02:21.244 --> 00:02:25.704
+Notice we&#x27;re not keeping track of the end of the queue, just the size of the queue.
+
+00:02:25.704 --> 00:02:28.864
+And the reason for that will hopefully become a bit clearer in a moment.

@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.280 --> 00:00:05.850
+And the core thing about a permissionless system is there is no central authority.
+
+00:00:05.850 --> 00:00:11.515
+And if there&#x27;s no central authority, how does a distributed network, like the
+
+00:00:11.515 --> 00:00:15.340
+distributed set of generals, come to some agreement?
+
+00:00:15.340 --> 00:00:16.390
+Do we attack?
+
+00:00:16.390 --> 00:00:18.750
+Do we retreat?
+
+00:00:18.750 --> 00:00:24.080
+Well, it&#x27;s based on a consensus protocol and a native currency.
+
+00:00:24.080 --> 00:00:28.790
+That&#x27;s the key innovation of Satoshi Nakamoto, is to pull it all together.
+
+00:00:29.458 --> 00:00:34.776
+So back to blockchain, the innovation was basically, how do we do this with a chain?
+
+00:00:34.776 --> 00:00:37.056
+How do we do this with a chain set of works?
+
+00:00:37.056 --> 00:00:43.793
+And remember, Stuart Haber, that whole thing about the blockchain and what&#x27;s in the
+
+00:00:43.793 --> 00:00:47.446
+New York Times was that chain of information.
+
+00:00:47.446 --> 00:00:51.636
+But here, why don&#x27;t we do a proof of work between the chain?
+
+00:00:51.636 --> 00:00:54.766
+And I found a little graphic.
+
+00:00:54.766 --> 00:01:04.501
+But the SHA-256, that&#x27;s the formula which is used to hash the header-- the previous
+
+00:01:04.501 --> 00:01:10.836
+hash, the transaction hash, a time stamp, and a nonce.
+
+00:01:13.696 --> 00:01:18.106
+Can you find a hash that has a certain number of leading zeros?
+
+00:01:18.106 --> 00:01:20.626
+This was the key innovation.
+
+00:01:20.626 --> 00:01:26.529
+In a sense, or maybe Satoshi Nakamoto was just taking Adam Back&#x27;s
+
+00:01:26.529 --> 00:01:28.346
+email proof of work.
+
+00:01:32.866 --> 00:01:39.506
+Remember the reading for last week of blocks?
+
+00:01:39.506 --> 00:01:45.900
+This is colored green because each of them have hashes that in this case have
+
+00:01:45.900 --> 00:01:50.136
+leading, if I&#x27;m right-- is this leading four zeros?
+
+00:01:50.136 --> 00:01:50.976
+Leading four zeros.
+
+00:01:51.980 --> 00:01:54.110
+So now to the chains themselves.
+
+00:01:57.660 --> 00:02:04.504
+The consensus of blockchains-- and many people would say that, in fact, the reality
+
+00:02:04.504 --> 00:02:11.431
+of blockchains is only the longest chain is the one that other miners, other people,
+
+00:02:11.431 --> 00:02:12.750
+will build upon.
+
+00:02:12.750 --> 00:02:18.660
+As I understand, though, it&#x27;s not written into the base computational code.
+
+00:02:18.660 --> 00:02:23.570
+It&#x27;s really just a consensus that comes about.
+
+00:02:23.570 --> 00:02:30.950
+This is an example-- the purple block and the black blocks.
+
+00:02:30.950 --> 00:02:33.290
+The purple blocks are kind of stale blocks.
+
+00:02:33.290 --> 00:02:35.630
+They were mined.
+
+00:02:35.630 --> 00:02:38.670
+They were computationally solved a proof of work.
+
+00:02:38.670 --> 00:02:41.890
+But nobody mined on top of them.
+
+00:02:41.890 --> 00:02:48.940
+And if somebody doesn&#x27;t mine on top of them, then eventually they&#x27;re ignored.
+
+00:02:48.940 --> 00:02:52.510
+Some people call them orphan blocks.
+
+00:02:52.510 --> 00:02:57.130
+But I&#x27;ll call them stale blocks, because they were actually created.
+
+00:02:57.130 --> 00:03:00.550
+But the information that&#x27;s in them is kind of worthless.
+
+00:03:00.550 --> 00:03:02.820
+It&#x27;s not needed.
+
+00:03:02.820 --> 00:03:06.960
+In the actual Bitcoin technology, this happens from time to time.
+
+00:03:06.960 --> 00:03:09.730
+But it hasn&#x27;t happened in over a year.
+
+00:03:09.730 --> 00:03:15.970
+The technology, it&#x27;s-- and you can look on various websites to find this out.
+
+00:03:15.970 --> 00:03:22.220
+Probably at the maximum, the longest stale chain goes out to two or three blocks.
+
+00:03:22.220 --> 00:03:24.490
+But it&#x27;s very, very rare.
+
+00:03:25.167 --> 00:03:28.529
+It verifiably moves data on a decentralized network.
+
+00:03:28.529 --> 00:03:35.061
+And the economics of blockchain technology are really around that, verification, and
+
+00:03:35.061 --> 00:03:39.959
+the economics of verification, and the economics of networking.
+
+00:03:39.959 --> 00:03:45.723
+And in many ways, blockchain adds certain costs to the verification through this
+
+00:03:45.723 --> 00:03:51.200
+consensus protocol that we&#x27;ll be studying, but it lowers some other costs of
+
+00:03:51.200 --> 00:03:56.099
+verification, because you&#x27;re not relying on a centralized authority.
+
+00:03:56.099 --> 00:03:59.459
+So it&#x27;s really a trade off of cost to verification.
+
+00:03:59.459 --> 00:04:05.037
+I don&#x27;t think it&#x27;s-- I&#x27;m not a purist that says it&#x27;s better or worse, but it&#x27;s a
+
+00:04:05.037 --> 00:04:08.247
+trade off of cost and verification through decentralized networks.

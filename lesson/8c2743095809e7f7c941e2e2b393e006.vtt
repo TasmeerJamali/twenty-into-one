@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.203 --> 00:00:04.653
+So it turns out that on the outside of these envelopes, minimally is what we&#x27;ll call
+
+00:00:04.653 --> 00:00:09.104
+a port number, which is literally just a unique number that the world has decided on
+
+00:00:09.104 --> 00:00:13.343
+that uniquely represents the type of service that that envelope is destined for.
+
+00:00:13.343 --> 00:00:18.749
+So, for instance, if you at your browser were going to pull up a website like
+
+00:00:18.749 --> 00:00:24.225
+http://www/example.com, on the outside of that envelope would not only be some
+
+00:00:24.225 --> 00:00:29.421
+mention of www.example.com, but also a so-called port number, namely 80 by
+
+00:00:29.421 --> 00:00:34.757
+convention, which means that this envelope should be opened not by the other
+
+00:00:34.757 --> 00:00:39.883
+servers&#x27; email server or chat server, but by its web server specifically.
+
+00:00:39.883 --> 00:00:45.292
+Now, if the web server were to respond to us by saying, uh-uh, we want you to use
+
+00:00:45.292 --> 00:00:50.434
+HTTPS instead, essentially redirecting the browser to a secure version of the
+
+00:00:50.434 --> 00:00:55.777
+website, my browser would then have to send a second request to the server, this
+
+00:00:55.777 --> 00:01:01.186
+time still mentioning www.example.com, but on the outside of that envelope, among
+
+00:01:01.186 --> 00:01:05.193
+other details, would be a different port number, namely 443.
+
+00:01:05.193 --> 00:01:08.363
+Now these aren&#x27;t the kinds of things you have to memorize, but the computers
+
+00:01:08.363 --> 00:01:09.823
+certainly know what they represent.
+
+00:01:09.823 --> 00:01:15.462
+And, in fact, common numbers include 80 for HTTP, 443 for HTTPS, 22 for SSH, and
+
+00:01:15.462 --> 00:01:21.171
+hundreds, if not thousands, of other numbers as well, that humans decided on, but
+
+00:01:21.171 --> 00:01:26.951
+the computers actually rely on to know what piece of software on a computer should
+
+00:01:26.951 --> 00:01:31.039
+actually expect and open up these virtual envelopes, these
+
+00:01:31.039 --> 00:01:32.870
+things we&#x27;ve called packets.
+
+00:01:32.875 --> 00:01:35.827
+So what&#x27;s the problem or danger here?
+
+00:01:35.827 --> 00:01:40.877
+Well, it turns out that your computer can be listening for internet traffic on none
+
+00:01:40.877 --> 00:01:45.987
+of these ports, in which case it&#x27;s completely disconnected from inbound connections.
+
+00:01:45.987 --> 00:01:50.840
+But very often, computers, especially servers, are listening, so to speak, for
+
+00:01:50.840 --> 00:01:55.071
+envelopes destined for maybe port 22, maybe port 80, maybe port 443,
+
+00:01:55.071 --> 00:01:56.377
+maybe others as well.
+
+00:01:56.377 --> 00:02:00.492
+So you might think, well, that&#x27;s not great, because if these numbers are
+
+00:02:00.492 --> 00:02:04.263
+standardized, then adversaries could maybe try to access my server
+
+00:02:04.263 --> 00:02:05.577
+via those port numbers.
+
+00:02:05.577 --> 00:02:07.587
+Because they too know what they are.
+
+00:02:07.587 --> 00:02:12.845
+So you might think, all right, well, let me run my web server on a number other than
+
+00:02:12.845 --> 00:02:17.288
+80, or a number other than 443, and just choose a random number between
+
+00:02:17.288 --> 00:02:18.477
+0 and 65,000 or so.
+
+00:02:18.477 --> 00:02:21.567
+Because the odds that the adversary is going to guess that are much lower.
+
+00:02:21.567 --> 00:02:23.577
+SSH, you might consider doing the same.
+
+00:02:23.577 --> 00:02:28.110
+But unfortunately, it&#x27;s all too easy for adversaries to wage this kind of attack,
+
+00:02:28.110 --> 00:02:29.397
+known as port scanning.
+
+00:02:29.397 --> 00:02:34.364
+And recall that we did our own brute force attack in classes past on our own
+
+00:02:34.364 --> 00:02:39.722
+passwords, for instance, trying to figure out all possible passwords that might be
+
+00:02:39.722 --> 00:02:40.767
+locking a phone.
+
+00:02:40.767 --> 00:02:46.227
+And it&#x27;s not that hard to use code very much like that with a loop of some sort that
+
+00:02:46.227 --> 00:02:51.297
+just tries every possible port number between some range, roughly 0 to 65,000.
+
+00:02:51.297 --> 00:02:57.328
+So port scanning refers to the equivalent of accessing-- knocking on the door of
+
+00:02:57.328 --> 00:03:00.267
+every possible port number on a server.
+
+00:03:00.267 --> 00:03:03.207
+Now most of those doors might be closed and no one might be home.
+
+00:03:03.207 --> 00:03:08.257
+That is they might not be expecting any traffic or visitors on those numbers.
+
+00:03:08.257 --> 00:03:12.686
+But by writing software that tries all of those port numbers, you can essentially
+
+00:03:12.686 --> 00:03:15.747
+discover services that are running on certain computers.
+
+00:03:15.747 --> 00:03:18.267
+Now, hopefully, that in and of itself is not a problem.
+
+00:03:18.267 --> 00:03:22.887
+Because most likely, the purpose of these services is to be on the internet.
+
+00:03:22.887 --> 00:03:26.247
+But hopefully, these services too are using encryption.
+
+00:03:26.247 --> 00:03:28.167
+Hopefully, they&#x27;re using authentication.
+
+00:03:28.167 --> 00:03:29.977
+But that&#x27;s not always the case.
+
+00:03:30.292 --> 00:03:33.863
+Now you might not want to block access to sites based solely on their IP address,
+
+00:03:33.863 --> 00:03:35.661
+but perhaps based on those port numbers.
+
+00:03:35.661 --> 00:03:39.754
+So, for instance, if you wanted to block all internet traffic in or out of a
+
+00:03:39.754 --> 00:03:43.901
+network, you could just use your firewall to block all of those port numbers.
+
+00:03:43.901 --> 00:03:48.232
+But if, wait a minute, you realize that you still want to be able to remotely
+
+00:03:48.232 --> 00:03:52.563
+control a computer or server in that network, you could open up just one port
+
+00:03:52.563 --> 00:03:57.232
+number, for instance, 22, if you want to allow SSH back and forth, or whatever port
+
+00:03:57.232 --> 00:03:59.931
+number your preferred VPN software uses instead.

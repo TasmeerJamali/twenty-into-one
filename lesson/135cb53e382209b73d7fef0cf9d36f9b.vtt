@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.887
+Well, let me first ask this question.
+
+00:00:01.887 --> 00:00:13.227
+Can we look at the code and anticipate how many guesses it&#x27;s going to have to take?
+
+00:00:13.227 --> 00:00:18.442
+We&#x27;re going back to this issue of computational complexity, but here, not of the
+
+00:00:18.442 --> 00:00:20.267
+problem but of the solution.
+
+00:00:20.267 --> 00:00:23.037
+So this is algorithmic analysis.
+
+00:00:23.037 --> 00:00:30.226
+We&#x27;re analyzing the algorithm, this exhaustive enumeration algorithm, and trying to
+
+00:00:30.226 --> 00:00:33.542
+figure out how long it&#x27;s likely to take to run.
+
+00:00:33.669 --> 00:00:40.214
+So now, suppose I ask you the question, how long does some algorithm implemented by
+
+00:00:40.214 --> 00:00:41.949
+a program take to run?
+
+00:00:41.949 --> 00:00:45.319
+How would you go about answering that question?
+
+00:00:45.319 --> 00:00:50.753
+Well, you could say, all right, I&#x27;m going to run it on some computer on some input
+
+00:00:50.753 --> 00:00:51.549
+and time it.
+
+00:00:51.549 --> 00:00:52.219
+Look at my watch.
+
+00:00:52.219 --> 00:00:54.549
+That took three minutes.
+
+00:00:54.549 --> 00:00:57.659
+I ran this other algorithm, and it took two minutes.
+
+00:00:57.659 --> 00:01:00.229
+It&#x27;s a better algorithm.
+
+00:01:00.229 --> 00:01:06.309
+Well, that would be really a bad way to look at it.
+
+00:01:06.309 --> 00:01:15.263
+The reasons we don&#x27;t think about computational complexity, and that&#x27;s really what
+
+00:01:15.263 --> 00:01:24.327
+people call this topic in terms of how long a program takes to run on a particular
+
+00:01:24.327 --> 00:01:28.749
+computer, and it&#x27;s not a stable measure.
+
+00:01:28.749 --> 00:01:32.829
+To do that, it&#x27;s influenced by the speed of the machine.
+
+00:01:37.899 --> 00:01:42.319
+So a program that took 1 minute on my computer might take 30 seconds on yours.
+
+00:01:47.099 --> 00:01:52.699
+It has to do with the cleverness of the Python implementation.
+
+00:01:55.979 --> 00:02:03.078
+Maybe I have a better implementation of Python than you do, so my programs will run
+
+00:02:03.078 --> 00:02:04.789
+a little bit faster.
+
+00:02:04.789 --> 00:02:12.120
+But most importantly, the reason we don&#x27;t depend upon running programs is it depends
+
+00:02:12.120 --> 00:02:13.429
+upon the input.
+
+00:02:21.509 --> 00:02:27.062
+So I might choose one input for which the program took 2 minutes and another
+
+00:02:27.062 --> 00:02:30.569
+seemingly similar input in which it took 1 hour.
+
+00:02:30.569 --> 00:02:35.072
+So I need to get some way to talk about it more abstractly.
+
+00:02:35.083 --> 00:02:38.178
+That&#x27;s the great thing about algorithmic analysis.
+
+00:02:38.178 --> 00:02:43.652
+We can actually get accurate guesses as to how long a program is likely
+
+00:02:43.652 --> 00:02:44.808
+to take to run.
+
+00:02:44.808 --> 00:02:48.968
+This is an important thing because sometimes we do that and we say, oh, it&#x27;s going
+
+00:02:48.968 --> 00:02:49.728
+to take a year.
+
+00:02:49.728 --> 00:02:51.238
+I better not even try.
+
+00:02:51.238 --> 00:02:53.808
+I better find a smarter algorithm.
+
+00:02:53.808 --> 00:02:57.468
+Or we do it and say, well, it&#x27;s going to take almost no time at all.
+
+00:02:57.468 --> 00:03:00.718
+I&#x27;m not going to waste my time looking for a smarter algorithm.
+
+00:03:00.718 --> 00:03:04.198
+I&#x27;m going to live with the one I&#x27;ve got.
+
+00:03:04.198 --> 00:03:08.968
+It&#x27;s important, and again, as I said, it&#x27;s a topic we&#x27;re going to get back to.
+
+00:03:08.968 --> 00:03:14.268
+Of course, whether it&#x27;s 26, 27, or even 50 doesn&#x27;t really matter.
+
+00:03:14.268 --> 00:03:17.408
+What matters is it&#x27;s not a billion.
+
+00:03:17.408 --> 00:03:17.958
+Right?
+
+00:03:17.958 --> 00:03:20.888
+Because we don&#x27;t really care small differences.
+
+00:03:20.888 --> 00:03:26.388
+Whether it takes 25 or it takes 50 will be an imperceptible difference.
+
+00:03:26.388 --> 00:03:29.358
+It&#x27;s whether it&#x27;s a huge difference that matters.
+
+00:03:29.358 --> 00:03:35.625
+And that&#x27;s really the kind of things we&#x27;re going after is orders of magnitude.
+
+00:03:35.625 --> 00:03:39.695
+But even then, it&#x27;s still not great as games get more complex.
+
+00:03:39.695 --> 00:03:45.197
+Tic-tac-toe, fortunately, is a relatively simple game, and we might reasonably ask a
+
+00:03:45.197 --> 00:03:49.585
+question like, how many total possible tic-tac-toe games are there?
+
+00:03:49.585 --> 00:03:50.545
+You can think about it.
+
+00:03:50.545 --> 00:03:53.585
+You can try and estimate, how many moves are there at any given point?
+
+00:03:53.585 --> 00:03:55.445
+How many moves long can the game last?
+
+00:03:55.445 --> 00:04:03.725
+It turns out there are about 255,000 possible tic-tac-toe games that can be played.
+
+00:04:03.725 --> 00:04:07.949
+But compare that to a more complex game, something like a game of chess, for
+
+00:04:07.949 --> 00:04:11.895
+example-- far more pieces, far more moves, games that last much longer.
+
+00:04:11.895 --> 00:04:14.885
+How many total possible chess games could there be?
+
+00:04:14.885 --> 00:04:19.492
+It turns out that after just four moves each, four moves by the white player, four
+
+00:04:19.492 --> 00:04:24.155
+moves by the black player, that there are 288 billion possible chess games that can
+
+00:04:24.155 --> 00:04:27.245
+result from that situation, after just four moves each.
+
+00:04:27.245 --> 00:04:28.275
+And going even further.
+
+00:04:28.275 --> 00:04:32.992
+If you look at entire chess games and how many possible chess games there could be
+
+00:04:32.992 --> 00:04:37.651
+as a result there, there are more than 10 to the 29,000 possible chess games, far
+
+00:04:37.651 --> 00:04:40.355
+more chess games than could ever be considered.
+
+00:04:40.355 --> 00:04:44.958
+And this is a pretty big problem for the Minimax algorithm, because the Minimax
+
+00:04:44.958 --> 00:04:49.736
+algorithm starts with an initial state, considers all the possible actions and all
+
+00:04:49.736 --> 00:04:54.455
+the possible actions after that, all the way until we get to the end of the game.
+
+00:04:54.455 --> 00:04:59.006
+And that&#x27;s going to be a problem if the computer is going to need to look through
+
+00:04:59.006 --> 00:05:03.164
+this many states, which is far more than any computer could ever do in any
+
+00:05:03.164 --> 00:05:04.405
+reasonable amount of time.

@@ -1,0 +1,313 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.370
+Think of the event heads in the second toss.
+
+00:00:06.050 --> 00:00:12.026
+Initially, the probability of heads in the second toss, you know, that it&#x27;s P, the
+
+00:00:12.026 --> 00:00:14.650
+probability of success of your coin.
+
+00:00:14.650 --> 00:00:20.210
+If I tell you that the first toss resulted in heads, what&#x27;s the probability that the
+
+00:00:20.210 --> 00:00:21.600
+second toss is heads?
+
+00:00:21.600 --> 00:00:22.457
+It&#x27;s again P.
+
+00:00:22.457 --> 00:00:26.175
+If I tell you that the first toss was tails, what&#x27;s the probability
+
+00:00:26.175 --> 00:00:27.870
+that the second toss is heads?
+
+00:00:27.870 --> 00:00:29.065
+It&#x27;s again P.
+
+00:00:29.065 --> 00:00:35.042
+So whether I tell you the result of the first toss, or I don&#x27;t tell
+
+00:00:35.042 --> 00:00:38.850
+you, it doesn&#x27;t make any difference to you.
+
+00:00:38.850 --> 00:00:44.210
+You would always say the probability of heads in the second toss is going to P, no
+
+00:00:44.210 --> 00:00:46.760
+matter what happened in the first toss.
+
+00:00:46.760 --> 00:00:51.913
+This is a special situation to which we&#x27;re going to give a name, and we&#x27;re going to
+
+00:00:51.913 --> 00:00:53.900
+call that property independence.
+
+00:00:53.900 --> 00:01:00.031
+Basically independence between two things stands for the fact that the first thing,
+
+00:01:00.031 --> 00:01:06.163
+whether it occurred or not, doesn&#x27;t give you any information, does not cause you to
+
+00:01:06.163 --> 00:01:09.340
+change your beliefs about the second event.
+
+00:01:09.340 --> 00:01:11.960
+This is the intuition.
+
+00:01:11.960 --> 00:01:16.490
+Let&#x27;s try to translate this into mathematics.
+
+00:01:16.490 --> 00:01:24.090
+We have two events, and we&#x27;re going to say that they&#x27;re independent if your initial
+
+00:01:24.090 --> 00:01:30.500
+beliefs about B are not going to change if I tell you that A occurred.
+
+00:01:30.500 --> 00:01:35.060
+So you believe something how likely B is.
+
+00:01:35.060 --> 00:01:38.000
+Then somebody comes and tells you, you know, A has happened.
+
+00:01:38.000 --> 00:01:40.150
+Are you going to change your beliefs?
+
+00:01:40.150 --> 00:01:42.560
+No, I&#x27;m not going to change them.
+
+00:01:42.560 --> 00:01:45.880
+Whenever you are in such a situation, then you say that the
+
+00:01:45.880 --> 00:01:47.400
+two events are independent.
+
+00:01:47.400 --> 00:01:53.875
+Intuitively, the fact that A occurred does not convey any information to you about
+
+00:01:53.875 --> 00:01:55.940
+the likelihood of event B.
+
+00:01:55.940 --> 00:01:59.244
+The information that A provides is not so
+
+00:01:59.244 --> 00:02:01.140
+useful, is not relevant.
+
+00:02:01.140 --> 00:02:03.370
+A has to do with something else.
+
+00:02:03.625 --> 00:02:11.773
+In a stochastic process, two events are independent if the outcome of one event has
+
+00:02:11.773 --> 00:02:15.909
+no influence on the outcome of the other.
+
+00:02:15.909 --> 00:02:23.260
+The events are independent if the outcome of one event has no influence on the
+
+00:02:23.260 --> 00:02:23.708
+outcome of the other.
+
+00:02:23.768 --> 00:02:31.858
+So we can take this as a first attempt into a definition of independence.
+
+00:02:31.858 --> 00:02:38.109
+Now remember that we have this property, the probability of two things happening is
+
+00:02:38.109 --> 00:02:43.908
+the probability of the first times the conditional probability of the second.
+
+00:02:43.908 --> 00:02:47.533
+If we have independence, this conditional probability is the
+
+00:02:47.533 --> 00:02:49.828
+same as the unconditional probability.
+
+00:02:49.828 --> 00:02:55.059
+So if we have independence according to that definition, we get this property that
+
+00:02:55.059 --> 00:02:58.567
+you can find the probability of two things happening by
+
+00:02:58.567 --> 00:03:01.628
+just multiplying their individual probabilities.
+
+00:03:01.628 --> 00:03:04.058
+Probability of heads in the first toss is 1/2.
+
+00:03:04.058 --> 00:03:06.888
+Probability of heads in the second toss is 1/2.
+
+00:03:06.888 --> 00:03:10.188
+Probability of heads heads is 1/4.
+
+00:03:10.188 --> 00:03:14.718
+That&#x27;s what happens if your two tosses are independent of each other.
+
+00:03:14.718 --> 00:03:22.184
+So this property here is a consequence of this definition, but it&#x27;s actually nicer,
+
+00:03:22.184 --> 00:03:27.580
+better, simpler, cleaner, more beautiful to take this as our
+
+00:03:27.580 --> 00:03:30.368
+definition instead of that one.
+
+00:03:30.368 --> 00:03:33.168
+Are the two definitions equivalent?
+
+00:03:33.168 --> 00:03:37.028
+Well, they&#x27;re are almost the same, except for one thing.
+
+00:03:37.028 --> 00:03:40.800
+Conditional probabilities are only defined if you condition on an
+
+00:03:40.800 --> 00:03:42.888
+event that has positive probability.
+
+00:03:42.888 --> 00:03:49.100
+So this definition would be limited to cases where event A has positive probability,
+
+00:03:49.100 --> 00:03:54.128
+whereas this definition is something that you can write down always.
+
+00:03:54.128 --> 00:04:00.032
+We will say that two events are independent if and only if their probability of
+
+00:04:00.032 --> 00:04:03.843
+happening simultaneously is equal to the product of
+
+00:04:03.843 --> 00:04:06.458
+their two individual probabilities.
+
+00:04:06.458 --> 00:04:10.678
+And in particular, we can have events of zero probability.
+
+00:04:10.678 --> 00:04:12.208
+There&#x27;s nothing wrong with that.
+
+00:04:12.208 --> 00:04:18.262
+If A has 0 probability, then A intersection B will also have zero probability,
+
+00:04:18.262 --> 00:04:20.978
+because it&#x27;s an even smaller event.
+
+00:04:20.978 --> 00:04:25.188
+And so we&#x27;re going to get zero is equal to zero.
+
+00:04:25.208 --> 00:04:32.515
+Now suppose that we have two events that are laid out like this.
+
+00:04:32.515 --> 00:04:35.375
+Are these two events independent or not?
+
+00:04:39.705 --> 00:04:43.275
+The picture kind of tells you that one is separate from the other.
+
+00:04:43.275 --> 00:04:46.305
+But separate has nothing to do with independent.
+
+00:04:46.305 --> 00:04:50.475
+In fact, these two events are as dependent as Siamese twins.
+
+00:04:50.475 --> 00:04:51.615
+Why is that?
+
+00:04:51.615 --> 00:04:58.195
+If I tell you that A occurred, then you are certain that B did not occur.
+
+00:04:58.195 --> 00:05:04.537
+So information about the occurrence of A definitely affects your beliefs about the
+
+00:05:04.537 --> 00:05:07.464
+possible occurrence or non-occurrence of B.
+
+00:05:07.464 --> 00:05:10.878
+When the picture is like that, knowing
+
+00:05:10.878 --> 00:05:17.220
+that A occurred will change drastically my beliefs about B, because now I suddenly
+
+00:05:17.220 --> 00:05:20.005
+become certain that B did not occur.
+
+00:05:20.005 --> 00:05:24.495
+So a picture like this is a case actually of extreme dependence.
+
+00:05:24.495 --> 00:05:28.575
+So don&#x27;t confuse independence with disjointness.
+
+00:05:28.575 --> 00:05:31.545
+They&#x27;re very different types of properties.
+
+00:05:32.175 --> 00:05:38.592
+So what I want you to retain is this notion that the independence is something that
+
+00:05:38.592 --> 00:05:45.009
+you can check formally using this definition, but also you can check intuitively by
+
+00:05:45.009 --> 00:05:51.425
+if, in some cases, you can reason that whatever happens and determines whether A is
+
+00:05:51.425 --> 00:05:57.378
+going to occur or not, has nothing absolutely to do with whatever happens and
+
+00:05:57.378 --> 00:06:00.935
+determines whether B is going to occur or not.
+
+00:06:00.935 --> 00:06:07.182
+So if I&#x27;m doing a science experiment in this room, and it gets hit by some noise
+
+00:06:07.182 --> 00:06:09.135
+that&#x27;s causes randomness.
+
+00:06:09.135 --> 00:06:14.181
+And then five years later, somebody somewhere else does the same science experiment
+
+00:06:14.181 --> 00:06:18.802
+somewhere else, it gets hit by other noise, you would usually say that these
+
+00:06:18.802 --> 00:06:20.505
+experiments are independent.
+
+00:06:20.505 --> 00:06:26.473
+So what events happen in one experiment are not going to change your beliefs about
+
+00:06:26.473 --> 00:06:32.222
+what might be happening in the other, because the sources of noise in these two
+
+00:06:32.222 --> 00:06:34.915
+experiments are completely unrelated.
+
+00:06:34.915 --> 00:06:36.675
+They have nothing to do with each other.
+
+00:06:36.675 --> 00:06:42.415
+So if I flip a coin here today, and I flip a coin in my office tomorrow, one
+
+00:06:42.415 --> 00:06:44.455
+shouldn&#x27;t affect the other.
+
+00:06:44.455 --> 00:06:49.255
+So the events that I get from these should be independent.
+
+00:06:49.255 --> 00:06:52.265
+So that&#x27;s usually how independence arises.
+
+00:06:52.265 --> 00:06:56.505
+By having distinct physical phenomena that do not interact.
+
+00:06:56.505 --> 00:07:02.359
+Sometimes you also get independence even though there is a physical interaction, but
+
+00:07:02.359 --> 00:07:05.495
+you just happen to have a numerical accident.
+
+00:07:05.495 --> 00:07:11.276
+A and B might be physically related very tightly, but a numerical accident happens
+
+00:07:11.276 --> 00:07:16.208
+and you get equality here, that&#x27;s another case where we do get independence.

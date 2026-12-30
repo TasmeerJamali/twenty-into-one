@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00:00.446 --> 00:00:04.346
+So why am I making such a big deal of normal distributions?
+
+00:00:04.346 --> 00:00:07.742
+They have lots of nice mathematical properties, some of which
+
+00:00:07.742 --> 00:00:09.246
+we&#x27;ve already talked about.
+
+00:00:09.246 --> 00:00:13.126
+But all of that would be irrelevant if we didn&#x27;t see them.
+
+00:00:13.126 --> 00:00:16.216
+The good news is they&#x27;re all over the place.
+
+00:00:16.216 --> 00:00:19.006
+I&#x27;ve just taken a few here.
+
+00:00:19.006 --> 00:00:22.426
+Up here we&#x27;ll see SAT scores.
+
+00:00:22.426 --> 00:00:28.366
+I would never show that to high school students, or GREs to you guys.
+
+00:00:28.366 --> 00:00:32.152
+But you can see that they are amazingly well-distributed
+
+00:00:32.152 --> 00:00:34.046
+along a normal distribution.
+
+00:00:37.766 --> 00:00:44.526
+On down here, this is plotting percent change in oil prices.
+
+00:00:44.526 --> 00:00:49.486
+And again, we see something very close to a normal distribution.
+
+00:00:49.486 --> 00:00:52.456
+And here is just looking at heights of men and women.
+
+00:00:52.456 --> 00:00:55.086
+And again, they clearly look very normal.
+
+00:00:58.436 --> 00:01:03.650
+So it&#x27;s really quite impressive how often they occur.
+
+00:01:03.918 --> 00:01:10.785
+And as we talk about things like standard deviation or a coefficient of variation,
+
+00:01:10.785 --> 00:01:16.480
+we are talking about not just the average value but the distribution
+
+00:01:16.480 --> 00:01:18.658
+of values in these trials.
+
+00:01:18.658 --> 00:01:25.378
+The normal distribution, which is very common, has some interesting properties.
+
+00:01:25.378 --> 00:01:38.848
+It always peaks at the mean and falls off symmetrically.
+
+00:01:49.358 --> 00:01:58.518
+The shape of the normal distribution, so I&#x27;m told, looks something like this.
+
+00:01:58.518 --> 00:02:03.588
+And there are people who imagine it looks like a bell.
+
+00:02:03.588 --> 00:02:08.617
+And therefore, the normal distribution is often also called the bell curve.
+
+00:02:08.625 --> 00:02:17.197
+The nice thing here is that there is something called the empirical rule, which is
+
+00:02:17.197 --> 00:02:20.371
+used for normal distributions.
+
+00:02:31.761 --> 00:02:36.268
+They give us a handy way to estimate confidence intervals given the
+
+00:02:36.268 --> 00:02:38.421
+mean and the standard deviation.
+
+00:02:41.061 --> 00:02:52.189
+If we have a true normal distribution, then roughly speaking, 68% of the data are
+
+00:02:52.189 --> 00:02:58.921
+within the one standard deviation above the mean.
+
+00:03:09.111 --> 00:03:14.441
+And 95% percent within two standard deviations.
+
+00:03:14.441 --> 00:03:21.201
+And almost all, 99.7%, will fall within three.
+
+00:03:24.261 --> 00:03:27.551
+These values are approximations.
+
+00:03:27.551 --> 00:03:28.971
+They&#x27;re not exactly right.
+
+00:03:28.971 --> 00:03:31.851
+It&#x27;s not exactly 68 and 95.
+
+00:03:31.851 --> 00:03:35.245
+But they&#x27;re good enough for government work.
+
+00:03:35.250 --> 00:03:39.699
+Normal distributions are very easy to generate in Python.
+
+00:03:39.699 --> 00:03:45.004
+I have a little example here of generating, not a real normal distribution, but a
+
+00:03:45.004 --> 00:03:46.969
+discrete approximation of one.
+
+00:03:49.619 --> 00:03:56.829
+And the thing to really notice about it here is this line random.gauss.
+
+00:03:56.829 --> 00:04:02.169
+So that&#x27;s a built in function of the random library.
+
+00:04:02.169 --> 00:04:05.729
+The first argument is the mean.
+
+00:04:05.729 --> 00:04:10.117
+And the second argument is the standard deviation or a mu and
+
+00:04:10.117 --> 00:04:12.419
+sigma as they&#x27;re usually called.
+
+00:04:12.419 --> 00:04:19.564
+Every time I call that, I will get a different-- or usually a different random value
+
+00:04:19.564 --> 00:04:24.667
+drawn from a Gaussian with the mean, in this case of 0 and a
+
+00:04:24.667 --> 00:04:25.790
+standard deviation of 100.

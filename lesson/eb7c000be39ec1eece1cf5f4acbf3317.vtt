@@ -1,0 +1,238 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.900
+Buffer is just a chunk of memory.
+
+00:00:01.900 --> 00:00:06.220
+And buffer overflows means overflowing, using too much of that memory.
+
+00:00:06.220 --> 00:00:07.550
+And buffers are everywhere.
+
+00:00:07.550 --> 00:00:11.160
+In fact, if you&#x27;ve used YouTube recently, and maybe it&#x27;s just kind of paused and
+
+00:00:11.160 --> 00:00:14.680
+spinning, and spinning, and spinning, maybe you&#x27;re on a really bad connection.
+
+00:00:14.680 --> 00:00:17.050
+There&#x27;s no more bytes in your buffer.
+
+00:00:17.050 --> 00:00:20.200
+There&#x27;s no more video footage in the buffer because maybe you have
+
+00:00:20.200 --> 00:00:21.250
+such a bad connection.
+
+00:00:21.250 --> 00:00:25.755
+But if Google were to make mistakes and try to download too many bytes at a time,
+
+00:00:25.755 --> 00:00:27.590
+they too could overflow a buffer.
+
+00:00:27.590 --> 00:00:32.286
+And if YouTube or similar apps have ever crashed, it could be because they&#x27;re trying
+
+00:00:32.286 --> 00:00:34.970
+to use more memory than they actually should be.
+
+00:00:34.970 --> 00:00:36.792
+So these things are sort of everywhere.
+
+00:00:36.792 --> 00:00:42.165
+The catch, though, is that sometimes software doesn&#x27;t necessarily know in advance or
+
+00:00:42.165 --> 00:00:47.097
+predict correctly in advance how much input you, the human, might give it.
+
+00:00:47.097 --> 00:00:51.852
+So, for instance, a computer program might decide to take up this much memory at the
+
+00:00:51.852 --> 00:00:56.551
+bottom but then not realize that, oh, wait a minute, what if the human timescale in
+
+00:00:56.551 --> 00:01:01.250
+a really long name or a really long essay or just gives me more keystrokes as input
+
+00:01:01.250 --> 00:01:04.647
+than I, the programmer who wrote this software, anticipated?
+
+00:01:04.647 --> 00:01:09.868
+That might mean that even as you allocate what are called frames of memory on this
+
+00:01:09.868 --> 00:01:14.517
+stack, the user&#x27;s input might not stay confined to that particular frame.
+
+00:01:14.517 --> 00:01:19.301
+If they type in too many characters at their keyboard, what&#x27;s supposed to go here
+
+00:01:19.301 --> 00:01:23.317
+might end up going down here, so overflowing these frames of memory.
+
+00:01:23.317 --> 00:01:27.660
+So the computer or the programmer makes hopefully an educated guess as to how much
+
+00:01:27.660 --> 00:01:29.037
+input the user might have.
+
+00:01:29.037 --> 00:01:34.054
+But if they&#x27;re wrong, that input might be too tall and therefore overlap other parts
+
+00:01:34.054 --> 00:01:35.547
+of the computer&#x27;s memory.
+
+00:01:35.686 --> 00:01:41.796
+So, one thing that they leverage is that system software is often written in C.
+
+00:01:49.596 --> 00:01:55.601
+And so by system software, I mean things like databases, compilers, network servers,
+
+00:01:55.601 --> 00:01:56.816
+things like that.
+
+00:01:56.816 --> 00:02:00.286
+And you can also think of things like your favorite command shell.
+
+00:02:00.286 --> 00:02:02.736
+All of those types of things are typically written in C.
+
+00:02:02.736 --> 00:02:04.746
+So, why are these things typically written in C?
+
+00:02:04.746 --> 00:02:09.686
+Well, they&#x27;re written in C because our community, of course, is obsessed with speed.
+
+00:02:09.686 --> 00:02:14.148
+And so C is supposed to be like high-level assembly, it takes us very close to the
+
+00:02:14.148 --> 00:02:18.718
+hardware, and so as a result, all these very mission critical systems are written in
+
+00:02:18.718 --> 00:02:20.296
+this very low level language.
+
+00:02:20.296 --> 00:02:26.302
+Now, the problem with things being written in C is that C
+
+00:02:26.302 --> 00:02:30.306
+actually exposes raw memory Addresses.
+
+00:02:38.966 --> 00:02:39.466
+Right?
+
+00:02:39.466 --> 00:02:44.700
+And so not only does it expose raw memory addresses, but it also performs no bounds
+
+00:02:44.700 --> 00:02:48.106
+checking when programs manipulate those raw addresses.
+
+00:02:48.106 --> 00:02:48.606
+Right?
+
+00:02:48.606 --> 00:02:51.426
+And so as you can imagine, this is a recipe for disaster.
+
+00:02:51.426 --> 00:02:52.096
+OK?
+
+00:02:52.096 --> 00:02:54.866
+So, once again, why doesn&#x27;t C check these bounds?
+
+00:02:54.866 --> 00:02:57.436
+Well, one reason is because the hardware doesn&#x27;t do that.
+
+00:02:57.436 --> 00:03:02.476
+And people who write in C typically want the max amount of speed possible.
+
+00:03:02.476 --> 00:03:06.220
+The other reason is that in C, as we&#x27;ll discuss later, it can actually be very
+
+00:03:06.220 --> 00:03:09.964
+difficult to determine the semantics of what it means to have a pointer that&#x27;s
+
+00:03:09.964 --> 00:03:10.876
+actually in bounds.
+
+00:03:10.876 --> 00:03:13.897
+So, in some cases, it would be very difficult for the C runtime
+
+00:03:13.897 --> 00:03:15.096
+to automatically do that.
+
+00:03:15.292 --> 00:03:20.512
+And thus was the issue with the real world a few months back with CrowdStrike.
+
+00:03:20.512 --> 00:03:25.006
+So this is very popular security-related software, ironically, that a lot of the
+
+00:03:25.006 --> 00:03:28.432
+world has installed on their servers to keep themselves safe.
+
+00:03:28.432 --> 00:03:33.318
+For those unfamiliar, unfortunately, this very software crashed some months back,
+
+00:03:33.318 --> 00:03:38.265
+taking down very important systems with it, including Delta Airlines&#x27;s site and so
+
+00:03:38.265 --> 00:03:39.532
+many other companies.
+
+00:03:39.532 --> 00:03:43.635
+And this cost the world millions of dollars, probably in lost labor and effort
+
+00:03:43.635 --> 00:03:47.212
+because systems went down, sales were lost, human time was incurred.
+
+00:03:47.212 --> 00:03:51.682
+And it boiled down, in retrospect, to the stupidest of bugs, if I might say.
+
+00:03:51.682 --> 00:03:55.100
+If you read through their very long PDF, their postmortem that describes what
+
+00:03:55.100 --> 00:03:58.740
+exactly went wrong, which took a few weeks, I believe, to come out, there was this
+
+00:03:58.740 --> 00:04:01.492
+paragraph here, which actually sounds like a lot of big words.
+
+00:04:01.492 --> 00:04:04.871
+&quot;Sensors that receive the new version of channel file 291, carrying the problematic
+
+00:04:04.871 --> 00:04:07.232
+content, were exposed to a latent out-of-bounds read issue
+
+00:04:07.232 --> 00:04:08.372
+in the content interpreter.&quot;
+
+00:04:08.372 --> 00:04:11.462
+Like, the real interesting part is the last sentence.
+
+00:04:11.462 --> 00:04:15.032
+The content interpreter expected only 20 values.
+
+00:04:15.032 --> 00:04:20.297
+Therefore, the attempt to access the 21st value produced an out of bounds memory
+
+00:04:20.297 --> 00:04:25.232
+read beyond the end of the input data array and resulted in a system crash.
+
+00:04:25.232 --> 00:04:29.456
+So, literally, even though you&#x27;re only in a class like this for a couple of months
+
+00:04:29.456 --> 00:04:33.061
+time now, they had an array of size 20, and they wrote code that tried
+
+00:04:33.061 --> 00:04:34.452
+to access the 21st element.
+
+00:04:34.452 --> 00:04:36.122
+They touched memory they shouldn&#x27;t have.
+
+00:04:36.122 --> 00:04:37.892
+The software froze or crashed.
+
+00:04:37.892 --> 00:04:43.998
+Therefore, the system itself froze or crashed and cost the world millions of dollars
+
+00:04:43.998 --> 00:04:48.722
+in downtime and other side effects because of one off-by-I error.

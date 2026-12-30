@@ -1,0 +1,319 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.799
+So in Scratch, there&#x27;s a function called say.
+
+00:00:02.799 --> 00:00:06.574
+Recall that it takes an input, otherwise known as an argument, or
+
+00:00:06.574 --> 00:00:08.199
+a parameter is another name.
+
+00:00:08.199 --> 00:00:12.359
+And that&#x27;s always provided in these white ovals, zero or more white ovals.
+
+00:00:12.359 --> 00:00:17.150
+In C, we&#x27;ve already seen, but let&#x27;s do it a little more pedantically, the equivalent
+
+00:00:17.150 --> 00:00:19.089
+say is essentially the word print.
+
+00:00:19.089 --> 00:00:20.959
+Why did MIT say you say?
+
+00:00:20.959 --> 00:00:22.839
+Just because it&#x27;s a little more kid friendly.
+
+00:00:22.839 --> 00:00:24.849
+But print is the idea in our environment.
+
+00:00:24.849 --> 00:00:28.206
+It&#x27;s actually not print, it&#x27;s printf, because we&#x27;re going to be able to format our
+
+00:00:28.206 --> 00:00:29.229
+text in interesting ways.
+
+00:00:29.229 --> 00:00:30.269
+More on that in a moment.
+
+00:00:30.269 --> 00:00:35.391
+But notice, the opening parentheses and closing parentheses here conjure up the idea
+
+00:00:35.391 --> 00:00:36.549
+of that white oval.
+
+00:00:36.549 --> 00:00:39.039
+So that&#x27;s kind of intentional on MIT&#x27;s part.
+
+00:00:39.039 --> 00:00:41.799
+What, though, in C goes between these parentheses?
+
+00:00:41.799 --> 00:00:45.125
+Well, literally the input or the argument you want to pass to
+
+00:00:45.125 --> 00:00:46.869
+the function, like Hello, world.
+
+00:00:46.869 --> 00:00:50.584
+But in C, you have to be a little more pedantic because you don&#x27;t have a nice little
+
+00:00:50.584 --> 00:00:52.839
+graphic like this purple block with the white oval.
+
+00:00:52.839 --> 00:00:55.609
+You have to surround everything in double quotes.
+
+00:00:55.609 --> 00:00:59.871
+Those of you with prior programming experience, in C, you need double quotes, not
+
+00:00:59.871 --> 00:01:01.449
+single quotes in this context.
+
+00:01:01.449 --> 00:01:06.190
+And then there&#x27;s this arcane detail here, backslash n, which we&#x27;ll come back to in
+
+00:01:06.190 --> 00:01:06.999
+just a moment.
+
+00:01:06.999 --> 00:01:11.860
+But that&#x27;s essentially what&#x27;s going on, line by line from Scratch to C, there&#x27;s kind
+
+00:01:11.860 --> 00:01:15.448
+of an equality between those two, even though, of course, look
+
+00:01:15.448 --> 00:01:16.779
+a little bit different.
+
+00:01:16.833 --> 00:01:20.060
+I still use printf because printf is the equivalent of Say.
+
+00:01:20.060 --> 00:01:27.000
+Inside of my parentheses, I&#x27;m going to go ahead and say, weirdly, &quot;hello, %s.&quot;
+
+00:01:27.000 --> 00:01:30.560
+So there&#x27;s no real analog in C of Join.
+
+00:01:30.560 --> 00:01:36.330
+Instead, there&#x27;s a way to specially format text using printf, hence
+
+00:01:36.330 --> 00:01:37.880
+the F in &quot;printf.&quot;
+
+00:01:37.880 --> 00:01:41.265
+And what you do in printf is you type whatever English word or human
+
+00:01:41.265 --> 00:01:42.260
+words that you want.
+
+00:01:42.260 --> 00:01:45.090
+You then use %s a placeholder.
+
+00:01:45.090 --> 00:01:50.910
+If you want a string of text to be added to your own text, you literally write &quot;%s.&quot;
+
+00:01:50.910 --> 00:01:54.620
+And let me anticipate a question from the crowd-- how do you print out %s?
+
+00:01:54.620 --> 00:01:58.670
+There&#x27;s a solution to that, too, if you literally ever want to print out %s.
+
+00:01:58.670 --> 00:02:03.072
+But it&#x27;s deliberately a weird choice of characters so that the probability that we
+
+00:02:03.072 --> 00:02:06.454
+ever need to type this ourselves is just low that no one really
+
+00:02:06.454 --> 00:02:07.850
+worries too much about it.
+
+00:02:07.850 --> 00:02:09.530
+All right, but that&#x27;s not quite enough.
+
+00:02:09.530 --> 00:02:15.694
+In addition to saying &quot;hello&quot;, comma, space, placeholder %s-- and just for
+
+00:02:15.694 --> 00:02:18.860
+vocabulary sake, that&#x27;s a format code.
+
+00:02:18.860 --> 00:02:21.230
+Again, &quot;format&quot; being the F in printf.
+
+00:02:21.230 --> 00:02:23.990
+I still need my double quotes around the whole thing.
+
+00:02:23.990 --> 00:02:28.261
+In this case, to match my previous program, I am going to go ahead and add the
+
+00:02:28.261 --> 00:02:30.890
+backslash n to move the cursor to the next line.
+
+00:02:30.890 --> 00:02:34.820
+And now I&#x27;ve left a crazy amount of room here, but that&#x27;s deliberate.
+
+00:02:34.820 --> 00:02:39.615
+Does anyone have an instinct for what I&#x27;m probably going to want to add after the
+
+00:02:39.615 --> 00:02:42.160
+quotes but still inside of the parentheses?
+
+00:02:42.160 --> 00:02:43.290
+The answer.
+
+00:02:43.290 --> 00:02:44.820
+So answer itself.
+
+00:02:44.820 --> 00:02:50.990
+I need to somehow tell printf with a second input, otherwise known as an argument,
+
+00:02:50.990 --> 00:02:53.850
+what I want to substitute for that %s.
+
+00:02:53.850 --> 00:02:59.404
+And so I put a comma and then the name of the variable that I want printf to figure
+
+00:02:59.404 --> 00:03:01.010
+out how to plug in here.
+
+00:03:01.010 --> 00:03:04.050
+So honestly it&#x27;s a little annoying, and this is kind of a dated approach.
+
+00:03:04.050 --> 00:03:07.707
+Newer, more modern languages, like we&#x27;ll see later in the course, Python and
+
+00:03:07.707 --> 00:03:10.930
+JavaScript, actually have much more user-friendly ways of doing it.
+
+00:03:10.930 --> 00:03:15.776
+But once you wrap your mind around the heuristics, the rules here, it&#x27;s just
+
+00:03:15.776 --> 00:03:20.175
+formatting a string by plugging in whatever you want into this format
+
+00:03:20.175 --> 00:03:21.450
+string, so to speak.
+
+00:03:21.759 --> 00:03:27.859
+So instead of just baking in just string name inside of my input of printf, I
+
+00:03:27.859 --> 00:03:31.029
+actually want to make it dynamic, right?
+
+00:03:31.029 --> 00:03:32.379
+I want to be able to change it.
+
+00:03:32.379 --> 00:03:40.389
+So for that, I&#x27;m going to go back to our placeholders or these percent operators.
+
+00:03:40.389 --> 00:03:43.089
+And after the comma, I&#x27;m going to put name.
+
+00:03:43.089 --> 00:03:48.759
+So what I&#x27;m saying is the text itself is going to be &quot;Hello, comma, space&quot;, and then
+
+00:03:48.759 --> 00:03:54.429
+I&#x27;m saving a placeholder for a value stored in variable name that is of type string.
+
+00:03:54.429 --> 00:04:00.309
+So you see how these pieces are connecting between each other, string name, variable
+
+00:04:00.309 --> 00:04:01.779
+names of type string?
+
+00:04:01.779 --> 00:04:03.959
+So we use a %as operator.
+
+00:04:03.959 --> 00:04:06.250
+All these pieces are connected together.
+
+00:04:06.250 --> 00:04:10.661
+It turns out that there are other types of data, other types of variables in the
+
+00:04:10.661 --> 00:04:15.199
+world, not just strings but indeed, per before, we have things called integers,
+
+00:04:15.199 --> 00:04:20.025
+&quot;int&quot; for short, floating point values, &quot;float&quot; for short, and a few others as well.
+
+00:04:20.025 --> 00:04:24.244
+So rather than only focus on string, let&#x27;s get a little more interesting with
+
+00:04:24.244 --> 00:04:28.682
+numbers here and see what we can do with something like integers, again &quot;int&quot; for
+
+00:04:28.682 --> 00:04:33.065
+short, by taking a look at not get_string, as before, but now how about get_int.
+
+00:04:33.065 --> 00:04:37.542
+And for this, I&#x27;m going to give us a few other tools in our toolkit, those format
+
+00:04:37.542 --> 00:04:42.075
+codes to which I alluded earlier, like %s, fortunately are pretty straightforward.
+
+00:04:42.075 --> 00:04:46.856
+And here is a list of most of the popular format codes that you might ever care
+
+00:04:46.856 --> 00:04:47.945
+about with printf.
+
+00:04:47.945 --> 00:04:50.615
+In particular, we saw %s for string.
+
+00:04:50.615 --> 00:04:53.495
+And you can perhaps guess which one we&#x27;re going to use for integers.
+
+00:04:53.495 --> 00:04:54.365
+%i.
+
+00:04:54.365 --> 00:04:57.075
+Yeah, so %i is what we&#x27;re going to use for integers.
+
+00:04:57.208 --> 00:04:59.354
+So it&#x27;s kind of just by convention.
+
+00:04:59.354 --> 00:05:06.225
+The people who wrote printf, who came before us and made this function, they simply
+
+00:05:06.225 --> 00:05:10.364
+decided that printf would take one or more inputs.
+
+00:05:10.364 --> 00:05:14.594
+So here I say, hello %s backslash n.
+
+00:05:14.594 --> 00:05:20.737
+And if I want to include-- if I want to take the value of this variable name and put
+
+00:05:20.737 --> 00:05:26.734
+it in this placeholder, I just simply follow up with this first input called hello
+
+00:05:26.734 --> 00:05:30.684
+comma %s backslash n and include that variable itself.
+
+00:05:30.684 --> 00:05:33.314
+If you want to get more advanced with this, you actually could.
+
+00:05:33.314 --> 00:05:36.854
+So let&#x27;s say I want to take a first name and a last name.
+
+00:05:36.854 --> 00:05:41.984
+I could actually have two placeholders, hello %s space %s.
+
+00:05:41.984 --> 00:05:48.547
+And now if I wanted to include another variable, one let&#x27;s say changes name to first
+
+00:05:48.547 --> 00:05:54.564
+name and then have one later called last name, here&#x27;s how I could use printf.
+
+00:05:54.564 --> 00:05:58.144
+I could now have three inputs separated by commas.
+
+00:05:58.144 --> 00:06:01.824
+The first is the actual string I want to print with the placeholders.
+
+00:06:01.824 --> 00:06:07.436
+The next one is the first variable to replace that is the value of first name will
+
+00:06:07.436 --> 00:06:13.185
+go into this first placeholder and then the second variable, last name, that will go
+
+00:06:13.185 --> 00:06:15.444
+into the second placeholder here.

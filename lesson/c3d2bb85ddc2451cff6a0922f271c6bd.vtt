@@ -1,0 +1,130 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.885
+And the first tool is known as Markov&#x27;s theorem.
+
+00:00:02.885 --> 00:00:09.777
+Markov&#x27;s theorem says that if the random variable is always non-negative, then it is
+
+00:00:09.777 --> 00:00:13.305
+unlikely to greatly exceed its expectation.
+
+00:00:13.305 --> 00:00:33.690
+In particular, if R is a non-negative random variable, then for all x bigger than 0,
+
+00:00:33.690 --> 00:00:53.590
+the probability that R is at least x is at most the expected value of R, the mean,
+
+00:00:53.590 --> 00:00:56.745
+divided by x.
+
+00:00:56.745 --> 00:01:02.676
+So in other words, if R is never negative-- for example, say the
+
+00:01:02.676 --> 00:01:05.085
+expected value is smaller.
+
+00:01:05.085 --> 00:01:09.035
+Then the probability R is large will be a small number.
+
+00:01:09.035 --> 00:01:12.495
+Because I&#x27;ll have a small number over a big number.
+
+00:01:12.495 --> 00:01:17.695
+So it says that you are unlikely to greatly exceed the expected value.
+
+00:01:18.304 --> 00:01:21.934
+All right, there&#x27;s a simple corollary, which is useful.
+
+00:01:24.924 --> 00:01:37.525
+Again, if R is a non-negative random variable, then for all c bigger than 0, the
+
+00:01:37.525 --> 00:01:49.654
+probability that R is at least c times its expected value is at most 1 and c.
+
+00:01:49.654 --> 00:01:54.404
+So the probability you&#x27;re twice your expected value is at most 1/2.
+
+00:01:54.404 --> 00:01:57.884
+And the proof is very easy.
+
+00:01:57.884 --> 00:02:04.854
+We just set x to be equal to c times the expected value of R in the theorem.
+
+00:02:08.234 --> 00:02:14.347
+So I just plug in x is c times the expected value of R.
+
+00:02:14.347 --> 00:02:16.967
+And I get expected value of
+
+00:02:16.967 --> 00:02:22.544
+R over c times the expected value of R, which is 1/c.
+
+00:02:22.544 --> 00:02:27.333
+So you just plug in that value in Markov&#x27;s theorem, and it comes out.
+
+00:02:27.333 --> 00:02:35.392
+OK, so the common theme here in using Markov to get Chebyshev, to get Chernoff, to
+
+00:02:35.392 --> 00:02:40.046
+get the Markov extensions, is always the same.
+
+00:02:40.046 --> 00:02:43.076
+And let me show you what that theme is.
+
+00:02:48.726 --> 00:02:52.226
+Because you can use it to get even other results.
+
+00:02:54.766 --> 00:03:01.448
+When we&#x27;re trying to figure out the probability that T is at least c times its
+
+00:03:01.448 --> 00:03:08.216
+expected value, or actually even in general, even more generally than that, the
+
+00:03:08.216 --> 00:03:15.240
+probability that A is bigger than B, even more generally, well, that&#x27;s the same as
+
+00:03:15.240 --> 00:03:22.436
+the probability that f of A is bigger than f of B as long as you don&#x27;t change signs.
+
+00:03:22.436 --> 00:03:28.692
+And then by Markov, this is at most the expected value of that as long as it&#x27;s
+
+00:03:28.692 --> 00:03:30.536
+non-negative over that.
+
+00:03:34.026 --> 00:03:39.012
+In Chebyshev, what function f did we use for Chebyshev
+
+00:03:39.012 --> 00:03:41.966
+in deriving Chebyshev&#x27;s theorem?
+
+00:03:41.966 --> 00:03:43.686
+What was f doing in Chebyshev?
+
+00:03:43.686 --> 00:03:45.676
+Actually I probably just erased it.
+
+00:03:48.466 --> 00:03:50.306
+What operation were we doing with Chebyshev?
+
+00:03:50.306 --> 00:03:52.046
+Variance.
+
+00:03:52.046 --> 00:03:52.946
+Variance.
+
+00:03:52.946 --> 00:03:56.926
+And that meant we were squaring it.
+
+00:03:56.926 --> 00:04:02.076
+So the technique used to prove Chebyshev was f was the square function.
+
+00:04:02.076 --> 00:04:07.334
+For Chernoff, f is the exponentiation function, which turns out to be-- in fact,
+
+00:04:07.334 --> 00:04:11.737
+when we did it for Chernoff, that&#x27;s the optimal choice of functions
+
+00:04:11.737 --> 00:04:12.986
+to get good bounds.

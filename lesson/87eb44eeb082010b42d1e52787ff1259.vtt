@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.950
+Each time through the loop, I&#x27;m taking a guess at to what the value is, and I&#x27;m
+
+00:00:05.950 --> 00:00:08.000
+checking whether it&#x27;s true.
+
+00:00:08.000 --> 00:00:12.110
+But I&#x27;m enumerating the guesses in a very systematic way.
+
+00:00:12.110 --> 00:00:14.320
+They&#x27;re not just random guesses.
+
+00:00:14.320 --> 00:00:16.790
+I&#x27;m enumerating all the possible answers.
+
+00:00:20.940 --> 00:00:26.813
+If I get through the entire space of answers, or possible answers, and I don&#x27;t find
+
+00:00:26.813 --> 00:00:32.120
+a solution, then I know that it doesn&#x27;t exist, and it&#x27;s not a perfect cube.
+
+00:00:32.120 --> 00:00:36.261
+So that&#x27;s why it&#x27;s called exhaustive enumeration because I&#x27;m exhausting
+
+00:00:36.261 --> 00:00:38.010
+the space of possible answers.
+
+00:00:38.792 --> 00:00:42.718
+So here&#x27;s the code for the approximate solution of a cube root.
+
+00:00:42.718 --> 00:00:46.891
+It might look intimidating, but, look, almost half this code
+
+00:00:46.891 --> 00:00:49.048
+is just initializing variables.
+
+00:00:49.048 --> 00:00:54.118
+So we&#x27;re initializing, this is the cube we want to find the cube root of.
+
+00:00:54.118 --> 00:00:55.408
+We pick an epsilon of this.
+
+00:00:55.408 --> 00:00:57.328
+We start with a guess of 0.
+
+00:00:57.328 --> 00:00:59.518
+We start with an increment of 0.0001.
+
+00:00:59.518 --> 00:01:02.975
+And just for fun, let&#x27;s keep track of the number of guesses that it takes us to get
+
+00:01:02.975 --> 00:01:03.558
+to the answer.
+
+00:01:07.028 --> 00:01:10.578
+This is similar to the guess and check from before.
+
+00:01:15.988 --> 00:01:16.698
+It&#x27;s not similar.
+
+00:01:16.698 --> 00:01:19.638
+Well this part is similar to the guess and check from before.
+
+00:01:19.638 --> 00:01:24.358
+So we&#x27;re going to take the guess to the power of 3 minus the cube, right?
+
+00:01:24.358 --> 00:01:27.808
+So that&#x27;s how far away are we from the actual answer?
+
+00:01:27.808 --> 00:01:32.689
+And we&#x27;re going to say, if that&#x27;s not good enough-- so if we&#x27;re still greater than
+
+00:01:32.689 --> 00:01:35.368
+or equal to the epsilon-- then keep guessing.
+
+00:01:35.368 --> 00:01:41.451
+So we&#x27;re going to be stuck in this loop, where we keep guessing values, until we&#x27;ve
+
+00:01:41.451 --> 00:01:46.508
+reached a guess that&#x27;s good enough, so until we&#x27;re less than epsilon.
+
+00:01:46.508 --> 00:01:52.182
+And way we keep guessing is just with this line, right here, which says, increment
+
+00:01:52.182 --> 00:01:56.818
+my guess by increment, and increment being this really small value.
+
+00:01:56.818 --> 00:01:57.788
+That make sense?
+
+00:02:00.758 --> 00:02:04.167
+So I&#x27;m going to keep incrementing my guess by that small value.
+
+00:02:04.167 --> 00:02:07.001
+So let&#x27;s step through this code.
+
+00:02:07.001 --> 00:02:11.951
+We have, first of all, a for loop just like before.
+
+00:02:11.951 --> 00:02:19.071
+And we&#x27;re going to go through 0 to 8 in this case.
+
+00:02:19.071 --> 00:02:22.205
+We&#x27;re using the absolute value, because we might want to find the
+
+00:02:22.205 --> 00:02:23.651
+cube root of negative numbers.
+
+00:02:26.321 --> 00:02:30.161
+First thing we&#x27;re doing is doing this check here.
+
+00:02:33.401 --> 00:02:38.983
+Instead of guessing whether the guess to the power of 3 is equal to the cube, we&#x27;re
+
+00:02:38.983 --> 00:02:43.354
+going to check if it&#x27;s greater or equal to, and we&#x27;re going to do
+
+00:02:43.354 --> 00:02:45.371
+that for the following reason.
+
+00:02:45.371 --> 00:02:52.219
+So if we&#x27;re trying to find the cube root of 8, for example, versus a cube root of
+
+00:02:52.219 --> 00:02:57.291
+9-- this is 8 and this is 9-- what is this code going to do?
+
+00:02:57.291 --> 00:03:00.321
+It&#x27;s going to first guess 0.
+
+00:03:00.321 --> 00:03:04.321
+0 cubed is not greater or equal to 8.
+
+00:03:04.321 --> 00:03:06.241
+1 cubed is not greater or equal to 8.
+
+00:03:06.241 --> 00:03:10.398
+2 cubed is greater or equal to 8, so here, once we&#x27;ve guessed 2,
+
+00:03:10.398 --> 00:03:11.761
+we&#x27;re going to break.
+
+00:03:11.761 --> 00:03:16.081
+Because we found a number that works.
+
+00:03:16.081 --> 00:03:17.791
+And there&#x27;s no need to keep looking.
+
+00:03:17.791 --> 00:03:24.670
+Once we&#x27;ve found the cubed root of this number 8, there&#x27;s no need to keep searching
+
+00:03:24.670 --> 00:03:27.321
+the remainder, 3, 4, 5, 6, 7, 8.
+
+00:03:30.381 --> 00:03:35.111
+Sort of the same idea when we&#x27;re trying to find the cube root of 9.
+
+00:03:35.111 --> 00:03:36.281
+We&#x27;re going to start with 0.
+
+00:03:36.281 --> 00:03:40.411
+0 to the power of 3 is less than 9.
+
+00:03:40.411 --> 00:03:41.831
+1 to the power of 3 is less 9.
+
+00:03:41.831 --> 00:03:43.761
+2 to the power of 3 is less than 9.
+
+00:03:43.761 --> 00:03:48.111
+When we get to 3 to the power of 3, that&#x27;s going to be greater than 9.
+
+00:03:48.375 --> 00:03:53.680
+But the way I think of it is, it&#x27;s the number guessing game, right?
+
+00:03:53.680 --> 00:03:57.900
+So I say to you, I&#x27;m thinking of a number between 0 and 100.
+
+00:03:57.900 --> 00:03:59.830
+Or in this case, maxVal.
+
+00:03:59.830 --> 00:04:04.050
+And your job is to guess, as quickly as possible, what number I&#x27;m thinking of.
+
+00:04:04.050 --> 00:04:09.050
+The only thing I can tell you is that you give me a guess and I&#x27;ll tell you if it&#x27;s
+
+00:04:09.050 --> 00:04:11.460
+higher or lower, or if it is the answer.
+
+00:04:11.460 --> 00:04:18.710
+So if I&#x27;m thinking of a number between 0 and 100, what&#x27;s the strategy?
+
+00:04:19.780 --> 00:04:20.690
+Binary search.
+
+00:04:20.690 --> 00:04:21.840
+Binary search, yeah.
+
+00:04:21.840 --> 00:04:22.880
+Binary search, right?
+
+00:04:22.880 --> 00:04:25.310
+So you&#x27;re going to start in the middle.
+
+00:04:25.310 --> 00:04:30.142
+You&#x27;re going to start at 50, and you&#x27;re going to say-- and I&#x27;m going to say, well,
+
+00:04:30.142 --> 00:04:32.500
+no, the number I&#x27;m thinking of is lower.
+
+00:04:32.500 --> 00:04:36.720
+So now you&#x27;re going to guess between 0 and 50, 25.
+
+00:04:36.720 --> 00:04:38.565
+And I&#x27;m going to say it&#x27;s higher.

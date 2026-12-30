@@ -1,0 +1,223 @@
+WEBVTT
+
+00:00:00.314 --> 00:00:02.134
+We&#x27;ll be talking about turn based systems.
+
+00:00:02.134 --> 00:00:06.632
+So an RPGs like Pokemon and others, there are often battle systems that are usually
+
+00:00:06.632 --> 00:00:11.184
+turn based in this particular genre where you&#x27;re fighting-- you have one team or one
+
+00:00:11.184 --> 00:00:15.574
+character fighting against against one other team or one other character, and you
+
+00:00:15.574 --> 00:00:17.254
+take turns fighting each other.
+
+00:00:17.254 --> 00:00:21.013
+And you have an indefinite amount of time to make your decision and then form some
+
+00:00:21.013 --> 00:00:23.764
+sort of strategy as to how you want to approach the problem.
+
+00:00:23.764 --> 00:00:27.996
+We&#x27;ll be taking a look at a very primitive turn based system, but
+
+00:00:27.996 --> 00:00:28.375
+a fully functional one today.
+
+00:00:28.375 --> 00:00:32.997
+And there&#x27;s a common dichotomy in most of these sorts of games, be it Final Fantasy,
+
+00:00:32.997 --> 00:00:37.484
+or Dragon Quest, or Pokemon where there is a field, where you are walking around,
+
+00:00:37.484 --> 00:00:42.027
+you&#x27;re character interacting with a game world with NPCs, going through towns, and
+
+00:00:42.027 --> 00:00:42.803
+what have you.
+
+00:00:42.803 --> 00:00:46.414
+And then a battle mode, sort of a battle state where you&#x27;re actually fighting
+
+00:00:46.414 --> 00:00:50.213
+against some sort of enemy, or a series of enemies, a party or a single creature.
+
+00:00:50.213 --> 00:00:55.384
+And so we&#x27;ve implemented simple versions of both of these to illustrate and also the
+
+00:00:55.384 --> 00:00:55.583
+transitions between them.
+
+00:00:55.901 --> 00:00:59.328
+In this case, it&#x27;s whenever you press the button, and they happen to be on grass,
+
+00:00:59.328 --> 00:01:00.851
+it&#x27;ll do a random chance, one in 10.
+
+00:01:00.851 --> 00:01:05.201
+And if it&#x27;s equal to 1, 10% chance it&#x27;ll trigger an encounter.
+
+00:01:05.201 --> 00:01:09.748
+So that&#x27;s the gist behind triggering a random encounter, and a lot of these games
+
+00:01:09.748 --> 00:01:11.881
+really-- some games do it differently.
+
+00:01:11.881 --> 00:01:15.770
+They&#x27;ll sometimes make it more likely the more steps you&#x27;ve taken, they&#x27;ll like sort
+
+00:01:15.770 --> 00:01:18.825
+of keep a counter to say, oh, I&#x27;ve taken 100 steps, it should be a
+
+00:01:18.825 --> 00:01:19.751
+lot more likely now.
+
+00:01:19.751 --> 00:01:24.649
+Some games will just be completely random, 1 in 10, 1 in 5, depending on how the
+
+00:01:24.649 --> 00:01:27.281
+developers decided to implement their game.
+
+00:01:27.281 --> 00:01:30.611
+The former is a bit more robust.
+
+00:01:30.611 --> 00:01:33.821
+But for simplicity, we just chose, math.random10 equals 1.
+
+00:01:34.417 --> 00:01:37.487
+It&#x27;s effectively mostly a data structure.
+
+00:01:37.487 --> 00:01:46.045
+And we use this in our battles to throw dice effectively back and forth, and have a
+
+00:01:46.045 --> 00:01:52.437
+victor and a loser, and then gain XP and gain levels that way.
+
+00:01:52.437 --> 00:01:56.277
+So any questions as to how a Pokemon object class works?
+
+00:01:59.157 --> 00:02:00.747
+Cool.
+
+00:02:00.747 --> 00:02:04.095
+We&#x27;ll take a quick look at what the actual definitions look like, which you can
+
+00:02:04.095 --> 00:02:05.027
+probably take a guess.
+
+00:02:05.027 --> 00:02:07.657
+It&#x27;s very simple, just key names.
+
+00:02:07.657 --> 00:02:12.439
+And then we have the actual name, we have the sprite names, we have the HP, attack,
+
+00:02:12.439 --> 00:02:17.220
+defense-- all the things that get put into the actual object, they need a reference
+
+00:02:17.220 --> 00:02:18.487
+to in the definitions.
+
+00:02:18.487 --> 00:02:22.490
+And so Pokemon ultimately are just this, they&#x27;re just data, right, which is what we
+
+00:02:22.490 --> 00:02:24.997
+talked about in a prior lecture, data driven design.
+
+00:02:24.997 --> 00:02:29.599
+The more you can take all of your Pokemon and make them into, or anything, Pokemon
+
+00:02:29.599 --> 00:02:33.976
+or any object, and turn it into an easy to write data structure like this, the
+
+00:02:33.976 --> 00:02:35.827
+easier it is for you to add more.
+
+00:02:35.827 --> 00:02:40.087
+We could easily add, it wouldn&#x27;t take too long to create 150 of these.
+
+00:02:41.507 --> 00:02:47.347
+So we have a base-- so here&#x27;s how the split works for the stats in this case, right?
+
+00:02:47.347 --> 00:02:51.297
+We have base HP, base attack, base defense, and base speed.
+
+00:02:51.297 --> 00:02:58.237
+A level 1 Pokemon has-- a level 0 Pokemon has these stats of this species, right?
+
+00:02:58.237 --> 00:03:03.663
+Every Bamboon or whatever Pokemon that we choose will have whatever we&#x27;ve allocated
+
+00:03:03.663 --> 00:03:07.717
+it to be it&#x27;s base HP, base, attack, base defense, base speed.
+
+00:03:07.717 --> 00:03:13.717
+And then the thing about Pokemon and I mean, a lot of RPGs will sort of do this
+
+00:03:13.717 --> 00:03:17.819
+thing, but we need some way of leveling up the Pokemon
+
+00:03:17.819 --> 00:03:20.857
+in an necessarily non-deterministic way.
+
+00:03:20.857 --> 00:03:25.217
+Like two Piggies that level up may not have the same stats, right?
+
+00:03:25.217 --> 00:03:28.718
+One might have slightly higher attack than the other, one might have slightly higher
+
+00:03:28.718 --> 00:03:29.677
+defense than the other.
+
+00:03:29.677 --> 00:03:33.457
+We do this using what&#x27;s called an IV, and that&#x27;s what Pokemon itself does.
+
+00:03:33.457 --> 00:03:37.734
+And it&#x27;s short for individual value, this is sort of like the DNA
+
+00:03:37.734 --> 00:03:39.247
+of your Pokemon, right?
+
+00:03:39.247 --> 00:03:45.857
+So this HP IV is separate from your base attack, base speed, base et cetera.
+
+00:03:45.857 --> 00:03:49.542
+And this basically, it gets compared against a dice roll every time
+
+00:03:49.542 --> 00:03:50.917
+you level up three times.
+
+00:03:54.047 --> 00:03:59.589
+And this is how I&#x27;ve programmed it, it&#x27;s not necessarily how Pokemon itself does it,
+
+00:03:59.589 --> 00:04:04.009
+but you will roll a dice six times, or three times, one through six
+
+00:04:04.009 --> 00:04:05.197
+like a normal die.
+
+00:04:05.197 --> 00:04:12.067
+And you&#x27;ll look to see if that roll is greater than your IV, right?
+
+00:04:12.067 --> 00:04:18.427
+Or it&#x27;ll check to see whether your IV is less than or equal to that dice roll.
+
+00:04:18.427 --> 00:04:23.077
+And if it is-- or sorry, if it&#x27;s greater than or equal to that dice roll.
+
+00:04:23.077 --> 00:04:29.017
+And if it is, it will increment that stat by 1 for those three dice rolls.
+
+00:04:29.017 --> 00:04:34.566
+So you can get up to three more, or you can increase the stat by up
+
+00:04:34.566 --> 00:04:36.637
+to three times per level.
+
+00:04:36.637 --> 00:04:39.427
+But you can only have an IV up to five.
+
+00:04:39.427 --> 00:04:45.497
+So you&#x27;re rolling against a six, and you will occasionally not roll a 6.

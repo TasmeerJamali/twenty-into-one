@@ -1,0 +1,313 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.497
+Let&#x27;s introduce another concept from scratch and programming more generally known as
+
+00:00:03.497 --> 00:00:05.845
+conditionals, like those proverbial forks in the road.
+
+00:00:05.845 --> 00:00:07.785
+If something is true, do this.
+
+00:00:07.785 --> 00:00:09.505
+Else, maybe do this other thing.
+
+00:00:09.505 --> 00:00:13.155
+So in Scratch, we might have had a set of puzzle pieces that looked like this.
+
+00:00:13.155 --> 00:00:18.955
+If x is less than y, then say, or have the cat say, x is less than y.
+
+00:00:18.955 --> 00:00:20.335
+So sort of stupid program.
+
+00:00:20.335 --> 00:00:23.565
+But it just demonstrates how we have two variables, x and y.
+
+00:00:23.565 --> 00:00:27.265
+In the context of Scratch, we&#x27;re comparing them with a Boolean expression.
+
+00:00:27.265 --> 00:00:32.748
+We&#x27;re using a conditional to then conditionally say or not say this phrase here,
+
+00:00:32.748 --> 00:00:37.767
+depending on whether this question has an answer of true or false, yes or no.
+
+00:00:37.767 --> 00:00:38.436
+In C,
+
+00:00:38.436 --> 00:00:40.835
+it doesn&#x27;t look all that different.
+
+00:00:40.835 --> 00:00:41.965
+It&#x27;s a little more cryptic.
+
+00:00:41.965 --> 00:00:43.695
+But you say literally &quot;if.&quot;
+
+00:00:43.695 --> 00:00:46.885
+You use parentheses, similar to functions.
+
+00:00:46.885 --> 00:00:50.175
+But confusingly, by convention, you put a space after the word &quot;if.&quot;
+
+00:00:50.175 --> 00:00:52.165
+So you don&#x27;t put spaces after function names.
+
+00:00:52.165 --> 00:00:54.585
+You do put spaces after words like &quot;if.&quot;
+
+00:00:54.585 --> 00:00:58.675
+And you use the parentheses to conjure up this weird trapezoidal-like shape.
+
+00:00:58.675 --> 00:01:01.165
+So there&#x27;s no real keys that conjure that.
+
+00:01:01.165 --> 00:01:03.685
+So C uses parentheses, like most languages.
+
+00:01:03.685 --> 00:01:07.522
+And then there&#x27;s these weird curly braces, which, at least in English, we don&#x27;t use
+
+00:01:07.522 --> 00:01:08.215
+all that often.
+
+00:01:08.215 --> 00:01:11.035
+But they&#x27;re there on your keyboard, English or otherwise.
+
+00:01:11.035 --> 00:01:14.845
+And they essentially allow us to create this hugging shape to the puzzle piece.
+
+00:01:14.845 --> 00:01:20.058
+Anything inside of those curly braces is going to be equivalent to anything inside
+
+00:01:20.058 --> 00:01:24.445
+of this yellow hug that&#x27;s sort of grabbing one or more pieces inside.
+
+00:01:24.445 --> 00:01:25.585
+So what do we put inside?
+
+00:01:25.585 --> 00:01:30.090
+Well, this part is straightforward-- printf, quote, unquote, &quot;x is less than y&quot;
+
+00:01:30.090 --> 00:01:31.345
+backslash n semicolon.
+
+00:01:31.345 --> 00:01:32.605
+So nothing new here.
+
+00:01:32.605 --> 00:01:36.565
+The only bit of new code is this if construct instead.
+
+00:01:37.163 --> 00:01:38.553
+So conditionals.
+
+00:01:38.803 --> 00:01:44.443
+This is, we want some code to run, but only under a certain condition.
+
+00:01:45.303 --> 00:01:50.411
+In this case, going back to our like wallet or personal finance app example, let&#x27;s
+
+00:01:50.411 --> 00:01:55.207
+say I want to print out the balance, but I only want to do so if the person&#x27;s
+
+00:01:55.207 --> 00:01:57.573
+balance is actually a positive number.
+
+00:01:58.683 --> 00:02:00.603
+So I have this statement here.
+
+00:02:00.893 --> 00:02:05.493
+If balance is less than 0, print insufficient funds.
+
+00:02:05.693 --> 00:02:09.163
+Let&#x27;s break down what each piece of this does.
+
+00:02:10.313 --> 00:02:14.743
+So this section here is what we call buoyan expression.
+
+00:02:15.033 --> 00:02:21.105
+That means that whatever goes inside of those parentheses, it&#x27;s gonna evaluate to be
+
+00:02:21.105 --> 00:02:22.623
+either true or false.
+
+00:02:22.953 --> 00:02:28.775
+In this case, um, whether balance is less than zero, we&#x27;ll evaluate to be either
+
+00:02:28.775 --> 00:02:29.793
+true or false.
+
+00:02:32.133 --> 00:02:35.973
+This is what the portion of it we call the conditional, the if.
+
+00:02:36.883 --> 00:02:40.784
+And then this statement is going to run if this bullying
+
+00:02:40.784 --> 00:02:42.803
+expression evaluates to true.
+
+00:02:45.383 --> 00:02:49.013
+We can extend this a bit further and then provide another case.
+
+00:02:49.543 --> 00:02:53.727
+So we have this first case if balance is less than 0,
+
+00:02:53.727 --> 00:02:56.173
+we&#x27;ll print insufficient funds.
+
+00:02:56.583 --> 00:03:02.196
+If the balance is not less than 0, which is our E case, then we can print like
+
+00:03:02.196 --> 00:03:07.233
+available balance and then later maybe we&#x27;ll print out um the balance.
+
+00:03:08.083 --> 00:03:13.953
+So something to note here is that these two cases are mutually exclusive, right?
+
+00:03:14.043 --> 00:03:19.393
+Like you&#x27;re not gonna have a balance that&#x27;s both negative and not negative.
+
+00:03:19.543 --> 00:03:24.823
+And so, these two cases are never going to be happening at the same time.
+
+00:03:25.344 --> 00:03:28.134
+What if you have an if-else, so a two-way fork in the road?
+
+00:03:28.134 --> 00:03:29.934
+This is what that looked like in Scratch.
+
+00:03:29.934 --> 00:03:32.954
+Same question-- if x is less than y, then say x is less than y.
+
+00:03:32.954 --> 00:03:35.364
+Else, say x is not less than y.
+
+00:03:35.364 --> 00:03:40.023
+In C, the code is going to be set up initially like this, so two sets of curly
+
+00:03:40.023 --> 00:03:44.444
+braces to represent this pair of yellow bars and this pair of yellow bars.
+
+00:03:44.444 --> 00:03:49.502
+And what&#x27;s inside of them-- indented, no less, just like our pseudocode last week--
+
+00:03:49.502 --> 00:03:52.914
+is two printfs-- x is less than y, x is not less than y.
+
+00:03:52.914 --> 00:03:53.694
+So that&#x27;s it.
+
+00:03:53.694 --> 00:03:57.394
+So the only new stuff here really is now the else keyword, which does not need
+
+00:03:57.394 --> 00:04:00.524
+parentheses because you&#x27;re just saying, else, do this other thing.
+
+00:04:01.042 --> 00:04:04.982
+In C, it&#x27;s possible to create an if-else if-else chain.
+
+00:04:04.982 --> 00:04:09.572
+In fact you can have if-else if-else if-else, if, and so on and so on and so on.
+
+00:04:09.572 --> 00:04:11.512
+In Scratch, this required nesting the blocks.
+
+00:04:11.512 --> 00:04:15.760
+You add an if-else, and you had to put another one inside of the else, and so on,
+
+00:04:15.760 --> 00:04:17.962
+and it got kind of nested and complicated.
+
+00:04:17.962 --> 00:04:19.302
+But C, we don&#x27;t have to do that.
+
+00:04:19.302 --> 00:04:22.152
+We can actually just have it be a chain like this.
+
+00:04:22.152 --> 00:04:25.202
+Again, as you might expect, all of these branches are mutually exclusive.
+
+00:04:25.202 --> 00:04:27.602
+You can only ever go down one of the branch.
+
+00:04:27.602 --> 00:04:29.122
+If this is true.
+
+00:04:29.122 --> 00:04:30.782
+Otherwise, if this is true.
+
+00:04:30.782 --> 00:04:32.552
+Otherwise, if this is true.
+
+00:04:32.552 --> 00:04:33.972
+Otherwise, do this.
+
+00:04:33.972 --> 00:04:37.862
+So all four of the branches in this example are mutually exclusive.
+
+00:04:37.862 --> 00:04:40.958
+It&#x27;s an if-else if-else chain.
+
+00:04:41.028 --> 00:04:44.162
+What goes in the curly braces, nothing all that interesting, just a
+
+00:04:44.162 --> 00:04:45.098
+bunch more print Fs.
+
+00:04:45.218 --> 00:04:49.617
+But here&#x27;s an opportunity to distinguish not only the equivalence of this scratch
+
+00:04:49.617 --> 00:04:54.070
+code with C code, but a missed design opportunity that we sort of tripped over, if
+
+00:04:54.070 --> 00:04:55.048
+briefly last week.
+
+00:04:55.138 --> 00:04:59.618
+This is arguably not well designed, even though it is correct.
+
+00:05:01.208 --> 00:05:04.018
+Why, yeah.
+
+00:05:04.938 --> 00:05:08.488
+Yeah, we don&#x27;t need to ask this third boolean expression.
+
+00:05:08.578 --> 00:05:11.398
+Is X equal equal toy, so to speak?
+
+00:05:11.448 --> 00:05:16.249
+Well, logically, if we&#x27;re using sort of normal person numbers, it&#x27;s either less than
+
+00:05:16.249 --> 00:05:18.478
+or greater than or by default equal to.
+
+00:05:18.508 --> 00:05:22.140
+So you&#x27;re just wasting the computer&#x27;s time and in turn the user&#x27;s time by asking
+
+00:05:22.140 --> 00:05:23.048
+this third question.
+
+00:05:23.128 --> 00:05:28.363
+So slightly better here would be get Of the ELTS if just have a default case, an ETS
+
+00:05:28.363 --> 00:05:30.918
+block, so to speak, that looks like this.
+
+00:05:31.208 --> 00:05:34.755
+If it stands to reason that there&#x27;s only 3 possibilities, you only really need to
+
+00:05:34.755 --> 00:05:36.288
+interrogate 2 of them out of the 3.
+
+00:05:36.368 --> 00:05:39.321
+So a minor optimization, but you can imagine doing that again and again
+
+00:05:39.321 --> 00:05:40.278
+and again in your code.
+
+00:05:40.488 --> 00:05:44.537
+You don&#x27;t want to be wasting the computer or the user&#x27;s time if you can improve
+
+00:05:44.537 --> 00:05:45.408
+things like that.

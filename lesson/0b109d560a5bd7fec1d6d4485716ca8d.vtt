@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.805
+In the second part, we want to say something about the exponential of A*t.
+
+00:00:05.805 --> 00:00:12.645
+So let me first give you the recipe to cook up the exponential of A*t.
+
+00:00:12.645 --> 00:00:22.015
+The exponential of A*t is equal to the product of three matrices.
+
+00:00:22.015 --> 00:00:30.836
+So you usually we denote them by S times e to the power capital lambda
+
+00:00:30.836 --> 00:00:33.105
+t times S inverse.
+
+00:00:33.105 --> 00:00:37.285
+And you may ask what S is, and what this matrix is.
+
+00:00:37.285 --> 00:00:45.525
+So S is the matrix that has x_1, x_2, and x_3 being its column vectors.
+
+00:00:45.525 --> 00:00:53.235
+So S is x_1, x_2, and x_3.
+
+00:00:53.235 --> 00:00:55.565
+Let me copy it down here.
+
+00:00:55.565 --> 00:01:03.835
+So that&#x27;s 1, 1, 1; 1 -1, 1; 4, -2, 1.
+
+00:01:06.425 --> 00:01:12.575
+And the matrix in the middle, e to the power lambda*t is a diagonal matrix.
+
+00:01:12.575 --> 00:01:19.288
+So e to the power lambda*t, it&#x27;s a diagonal matrix, and its diagonal entries are
+
+00:01:19.288 --> 00:01:25.917
+given by e to the power lambda_1*t-- so that&#x27;s e to the power t-- then e to the
+
+00:01:25.917 --> 00:01:32.295
+power lambda_2*t-- negative t-- and e to the power lambda_3*t-- negative 2t.
+
+00:01:35.455 --> 00:01:37.155
+0 everywhere else.
+
+00:01:37.155 --> 00:01:39.694
+So that&#x27;s e to the power lambda*t.
+
+00:01:39.835 --> 00:01:44.992
+And if we have other fun-- any function of the matrix, we could define the
+
+00:01:44.992 --> 00:01:46.665
+exponential of a matrix.
+
+00:01:46.665 --> 00:01:48.645
+18.03 would do that.
+
+00:01:48.645 --> 00:01:53.415
+Let&#x27;s just write it down, as if we know what it means.
+
+00:01:53.415 --> 00:01:55.815
+Does it have the same eigenvector?
+
+00:01:55.815 --> 00:01:56.895
+Well, sure.
+
+00:01:56.895 --> 00:02:03.240
+Because e to the At-- the exponential of a matrix-- if I see e to the something-- I
+
+00:02:03.240 --> 00:02:08.055
+think of that long, infinite series that gives the exponential.
+
+00:02:08.055 --> 00:02:12.795
+Those-- all the terms in that series have powers of A.
+
+00:02:12.795 --> 00:02:14.325
+So everything is working.
+
+00:02:14.325 --> 00:02:17.905
+Every term in that series-- x is an eigenvector.
+
+00:02:17.905 --> 00:02:27.370
+And when I put it all together, I learn that the eigenvalue is e to the lambda t.
+
+00:02:27.370 --> 00:02:32.745
+That&#x27;s just a typical and successful work use.

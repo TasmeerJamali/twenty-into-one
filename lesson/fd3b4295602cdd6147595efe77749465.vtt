@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:00.019 --> 00:00:04.099
+Problem solving programming is really about input becoming output.
+
+00:00:04.099 --> 00:00:07.369
+And we&#x27;ll focus today then on a certain type of input becoming output.
+
+00:00:07.369 --> 00:00:11.451
+Someone has to get the source code, that&#x27;s written in a language like C, into the
+
+00:00:11.451 --> 00:00:15.079
+machine code, the zeros and ones that the computer actually understands.
+
+00:00:15.079 --> 00:00:17.349
+So source code today is going to be our input.
+
+00:00:17.349 --> 00:00:19.129
+Machine code is going to be our output.
+
+00:00:19.129 --> 00:00:24.048
+And we&#x27;re going to give you today a special program called a compiler, whose purpose
+
+00:00:24.048 --> 00:00:26.449
+in life is to translate one to the other.
+
+00:00:26.449 --> 00:00:28.909
+And there&#x27;s compilers for different languages in the world.
+
+00:00:28.909 --> 00:00:32.479
+We&#x27;re going to focus on one that supports today&#x27;s language, known as C.
+
+00:00:32.812 --> 00:00:36.772
+The first loop optimization I want to talk about is hoisting.
+
+00:00:36.772 --> 00:00:41.532
+The goal of hoisting, which is also called loop-invariant code motion, is to avoid
+
+00:00:41.532 --> 00:00:45.652
+recomputing a loop-invariant code each time through the body of a loop.
+
+00:00:45.652 --> 00:00:51.119
+So if you have a for loop where in each iteration are computing the same thing,
+
+00:00:51.119 --> 00:00:55.202
+well, you can actually save work by just computing it once.
+
+00:00:55.202 --> 00:01:00.732
+So in this example here, I&#x27;m looping over an array of length N.
+
+00:01:00.732 --> 00:01:08.004
+And them I&#x27;m setting Y of i equal to X of i times the exponential of the square root
+
+00:01:08.004 --> 00:01:09.302
+of pi over two.
+
+00:01:09.302 --> 00:01:13.394
+But this exponential square root of pi over two is actually the
+
+00:01:13.394 --> 00:01:14.952
+same in every iteration.
+
+00:01:14.952 --> 00:01:19.582
+So I don&#x27;t actually have to compute that every time.
+
+00:01:19.582 --> 00:01:22.532
+So here&#x27;s a version of the code that does hoisting.
+
+00:01:22.532 --> 00:01:26.516
+I just move this expression outside of the for loop and stored it
+
+00:01:26.516 --> 00:01:27.802
+in a variable factor.
+
+00:01:27.802 --> 00:01:30.712
+And then now inside the for loop, I just have to multiply by factor.
+
+00:01:30.712 --> 00:01:34.732
+I already computed what this expression is.
+
+00:01:34.732 --> 00:01:39.483
+And this can save running time, because computing the exponential, the square root
+
+00:01:39.483 --> 00:01:42.322
+of pi over two, is actually relatively expensive.
+
+00:01:46.082 --> 00:01:51.525
+So turns out that for this example, you know, the compiler can probably figure it
+
+00:01:51.525 --> 00:01:53.742
+out and do this hoisting for you.
+
+00:01:53.742 --> 00:01:58.573
+But in some cases, the compiler might not be able to figure it out, especially if
+
+00:01:58.573 --> 00:02:01.972
+these functions here might change throughout the program.
+
+00:02:01.972 --> 00:02:07.661
+So it&#x27;s a good idea to know what this optimization is, so you can apply it in your
+
+00:02:07.661 --> 00:02:10.782
+code when the compiler doesn&#x27;t do it for you.
+
+00:02:11.347 --> 00:02:16.445
+So Clang, which is the compiler that we&#x27;ll be using, provides a collection of
+
+00:02:16.445 --> 00:02:21.079
+optimization switches, and you can specify a switch to the compiler to
+
+00:02:21.079 --> 00:02:22.337
+ask it to optimize.
+
+00:02:22.337 --> 00:02:25.897
+So you do minus O, and then a number.
+
+00:02:25.897 --> 00:02:30.347
+And 0, if you look at the documentation, it says, &quot;Do not optimize.&quot;
+
+00:02:30.347 --> 00:02:32.347
+1 says, &quot;Optimize.&quot;
+
+00:02:32.347 --> 00:02:34.747
+2 says, &quot;Optimize even more.&quot;
+
+00:02:34.747 --> 00:02:36.777
+3 says, &quot;Optimize yet more.&quot;
+
+00:02:36.777 --> 00:02:37.777
+OK?
+
+00:02:37.777 --> 00:02:44.121
+In this case, it turns out that even though it optimized more in O3, it turns out O2
+
+00:02:44.121 --> 00:02:45.707
+was a better setting.
+
+00:02:45.707 --> 00:02:46.597
+OK?
+
+00:02:46.597 --> 00:02:47.737
+This is one of these cases.
+
+00:02:47.737 --> 00:02:49.057
+It doesn&#x27;t happen all the time.
+
+00:02:49.057 --> 00:02:54.481
+Usually, O3 does better than O2, but in this case O2 actually optimized better than
+
+00:02:54.481 --> 00:02:58.337
+O3, because the optimizations are to some extent heuristic.
+
+00:02:58.337 --> 00:02:59.347
+OK?
+
+00:02:59.347 --> 00:03:01.687
+And there are also other kinds of optimization.
+
+00:03:01.687 --> 00:03:07.433
+You can have it do profile-guided optimization, where you look at what the
+
+00:03:07.433 --> 00:03:13.490
+performance was and feed that back into the code, and then the compiler can be
+
+00:03:13.490 --> 00:03:15.897
+smarter about how it optimizes.
+
+00:03:15.897 --> 00:03:17.533
+And there are a variety of other things.
+
+00:03:17.575 --> 00:03:23.465
+The most important thing is you maintain the invariant of correctness in your code.
+
+00:03:23.465 --> 00:03:27.911
+You do not want to make something that goes faster, but is wrong, and
+
+00:03:27.911 --> 00:03:29.845
+have to debug the correctness.
+
+00:03:29.845 --> 00:03:35.482
+You&#x27;d much rather ensure that things are correct, are moving to the place that you
+
+00:03:35.482 --> 00:03:36.445
+want to do it.
+
+00:03:36.445 --> 00:03:40.825
+And then you can optimize for performance.
+
+00:03:40.825 --> 00:03:44.345
+So the most important thing is keep that invariant of correctness.

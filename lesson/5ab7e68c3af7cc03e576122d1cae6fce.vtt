@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.336
+So here&#x27;s the notation we&#x27;re going to use.
+
+00:00:02.336 --> 00:00:04.096
+It&#x27;s called Big O notation.
+
+00:00:04.096 --> 00:00:07.993
+I have to admit-- and John&#x27;s not here today to remind me the history-- I think it
+
+00:00:07.993 --> 00:00:10.206
+comes because we used Omicron-- God knows why.
+
+00:00:10.206 --> 00:00:12.366
+Sounds like something from Futurama.
+
+00:00:12.366 --> 00:00:16.826
+But we used Omicron as our symbol to define this.
+
+00:00:16.826 --> 00:00:18.786
+I&#x27;m having such good luck with bad jokes today.
+
+00:00:18.786 --> 00:00:21.076
+You&#x27;re not even wincing when I throw those things out.
+
+00:00:21.076 --> 00:00:22.416
+But that&#x27;s OK.
+
+00:00:22.416 --> 00:00:23.716
+It&#x27;s called Big O notation.
+
+00:00:23.716 --> 00:00:24.636
+We&#x27;re going to use it.
+
+00:00:24.636 --> 00:00:25.956
+We&#x27;re going to describe the rules of it.
+
+00:00:25.956 --> 00:00:27.366
+Is this the tradition of it?
+
+00:00:27.366 --> 00:00:30.986
+It describes the worst case, because it&#x27;s often the bottleneck we&#x27;re after.
+
+00:00:30.986 --> 00:00:35.298
+And as we said, it&#x27;s going to express the growth of the program
+
+00:00:35.298 --> 00:00:35.583
+relative to the input size.
+
+00:00:36.131 --> 00:00:46.373
+This is typically done using a notation we call big O notation written
+
+00:00:46.373 --> 00:00:48.421
+as a single O.
+
+00:00:48.421 --> 00:00:58.494
+So if I write order n, O(n), what this says is this algorithm, the complexity, the
+
+00:00:58.494 --> 00:01:01.811
+time grows linearly with n.
+
+00:01:04.391 --> 00:01:07.041
+Doesn&#x27;t say whether it&#x27;s 3 times n or 2 times n.
+
+00:01:07.041 --> 00:01:10.421
+It&#x27;s linear in n is what this says.
+
+00:01:10.421 --> 00:01:12.771
+Well, why do we call it big O?
+
+00:01:12.771 --> 00:01:17.791
+Well, some people think it&#x27;s because, oh my God, this program will never end.
+
+00:01:17.791 --> 00:01:19.768
+But in fact, no.
+
+00:01:19.768 --> 00:01:24.711
+This notion was introduced to computer science by Donald Knuth.
+
+00:01:24.711 --> 00:01:29.661
+And he chose the Greek letter omicron because it was used in the 19th century by
+
+00:01:29.661 --> 00:01:31.331
+people developing calculus.
+
+00:01:34.411 --> 00:01:37.631
+We don&#x27;t typically write omicron because it&#x27;s harder to types.
+
+00:01:37.631 --> 00:01:44.471
+So we usually use the capital Latin letter O, hence, life gets simple.
+
+00:01:44.471 --> 00:01:54.617
+What this does is it gives us an upper bound for the asymptotic
+
+00:01:54.617 --> 00:01:58.321
+growth of the function.
+
+00:01:58.321 --> 00:02:10.757
+So formerly, we would write something like f of x, where f is some function of the
+
+00:02:10.757 --> 00:02:16.671
+input x, is order, let&#x27;s say x squared.
+
+00:02:16.671 --> 00:02:19.061
+That would say it&#x27;s quadratic in the size of x.
+
+00:02:19.875 --> 00:02:24.842
+And so the way a computer scientist typically describes the running time of an
+
+00:02:24.842 --> 00:02:30.258
+algorithm is by using a capital O as a letter and using it to imply on the order of
+
+00:02:30.258 --> 00:02:31.302
+this many steps.
+
+00:02:31.302 --> 00:02:36.012
+And I actually keep saying as a turn of phrase, wave my hand at a problem.
+
+00:02:36.012 --> 00:02:39.018
+This is the mathematical equivalent of I don&#x27;t really care about
+
+00:02:39.018 --> 00:02:40.802
+the very precise mathematical formula.
+
+00:02:40.802 --> 00:02:44.532
+It is roughly on the order of this fast or this slow.
+
+00:02:44.532 --> 00:02:48.683
+So what this means is that if you want to describe the running time of this
+
+00:02:48.683 --> 00:02:53.222
+algorithm, this one, or this one, syntactically, you literally write on a piece of
+
+00:02:53.222 --> 00:02:57.207
+paper or an essay or the like, big O, and then, in parentheses, a little
+
+00:02:57.207 --> 00:03:01.801
+mathematical formula that describes how the running time relates to the size of the
+
+00:03:01.801 --> 00:03:03.572
+problem, just like this xy grid.
+
+00:03:03.572 --> 00:03:08.335
+But it turns out, and I&#x27;ll claim, we rarely care about denominators if they&#x27;re just
+
+00:03:08.335 --> 00:03:09.942
+constants, like 2 or 3 or 4.
+
+00:03:09.942 --> 00:03:13.032
+All we care about really is the highest order term.
+
+00:03:13.032 --> 00:03:17.834
+So whatever the biggest mathematical component is in the expression, the one that
+
+00:03:17.834 --> 00:03:22.637
+really matters as n gets big, that&#x27;s the one we care about because, frankly, if n
+
+00:03:22.637 --> 00:03:26.253
+is, like, 2 billion pages, 2 billion in size, well, 1 billion
+
+00:03:26.253 --> 00:03:27.972
+still feels pretty darn slow.
+
+00:03:27.972 --> 00:03:30.997
+If it&#x27;s going to take that many steps, they might as well be just as
+
+00:03:30.997 --> 00:03:31.842
+slow as each other.
+
+00:03:31.842 --> 00:03:36.241
+But this one here, similarly, if you remember your logarithms, even the base doesn&#x27;t
+
+00:03:36.241 --> 00:03:39.697
+matter because you can actually multiply 1 logarithm by a constant
+
+00:03:39.697 --> 00:03:40.692
+to change the base.
+
+00:03:40.692 --> 00:03:44.752
+And so here, too, we&#x27;re going to get rid of the specific constant like 2.
+
+00:03:44.752 --> 00:03:47.082
+And here then is how we would describe the running time.
+
+00:03:47.082 --> 00:03:50.991
+And, in fact, if you zoom out in your mind&#x27;s eye and assume that the y-axis is
+
+00:03:50.991 --> 00:03:55.151
+bigger and the x-axis is bigger, if you keep zooming out, zooming out, zooming out,
+
+00:03:55.151 --> 00:03:59.261
+these two lines are actually going to pretty much look the same once you&#x27;ve zoomed
+
+00:03:59.261 --> 00:04:00.012
+out far enough.
+
+00:04:00.250 --> 00:04:12.913
+So for these three guys, to summarize-- sort of you can keep track of them pretty
+
+00:04:12.913 --> 00:04:20.596
+simply-- O means less than or equal.
+
+00:04:20.596 --> 00:04:24.136
+Omega means greater than or equal.
+
+00:04:24.136 --> 00:04:27.570
+Theta means equal up to constant factors.
+
+00:04:27.583 --> 00:04:32.808
+One last piece of Greek symbology here-- capital theta here is used when big O and
+
+00:04:32.808 --> 00:04:37.727
+omega are exactly the same thing, which won&#x27;t always apply, but sometimes, an
+
+00:04:37.727 --> 00:04:42.838
+algorithm performs at this rate as well as at this rate, and they&#x27;re one and the
+
+00:04:42.838 --> 00:04:45.330
+same depending on the algorithm itself.
+
+00:04:45.330 --> 00:04:47.040
+So here&#x27;s a little cheat sheet here.
+
+00:04:47.040 --> 00:04:48.660
+And how about linear search?
+
+00:04:48.660 --> 00:04:54.164
+So linear search, in the best case, takes only one step-- in the worst case, takes
+
+00:04:54.164 --> 00:04:55.440
+as many as n steps.
+
+00:04:55.440 --> 00:04:57.210
+So those are not really one and the same.
+
+00:04:57.210 --> 00:04:59.420
+So theta is really inapplicable here.
+
+00:04:59.420 --> 00:05:03.875
+And binary search, too, this is sort of inapplicable because in the best case, it
+
+00:05:03.875 --> 00:05:06.570
+might take me one step, hence the big omega of 1.
+
+00:05:06.570 --> 00:05:10.910
+But in the worst case, and it&#x27;s not even that bad, it might take me big O of log n.
+
+00:05:10.910 --> 00:05:12.490
+So theta doesn&#x27;t apply here.

@@ -1,0 +1,364 @@
+WEBVTT
+
+00:00:00.051 --> 00:00:03.619
+And another popular type of machine learning, especially nowadays,
+
+00:00:03.619 --> 00:00:05.511
+is known as reinforcement learning.
+
+00:00:05.511 --> 00:00:09.768
+And the idea of reinforcement learning is rather than just being given a whole data
+
+00:00:09.768 --> 00:00:13.819
+set at the beginning of input-output pairs, reinforcement learning is all about
+
+00:00:13.819 --> 00:00:15.101
+learning from experience.
+
+00:00:15.101 --> 00:00:19.126
+And reinforcement learning are agent, whether it&#x27;s like a physical robot that&#x27;s
+
+00:00:19.126 --> 00:00:22.540
+trying to make actions in the world or just some virtual agent that
+
+00:00:22.540 --> 00:00:24.171
+has a program running somewhere.
+
+00:00:24.171 --> 00:00:28.249
+Our agent is going to be given a set of rewards or punishments in the form of
+
+00:00:28.249 --> 00:00:31.851
+numerical values, but you can think of them as reward or punishment.
+
+00:00:31.851 --> 00:00:37.147
+And based on that, it learns what actions to take in the future that our agent, our
+
+00:00:37.147 --> 00:00:39.891
+AI will be put in some sort of environment.
+
+00:00:39.891 --> 00:00:42.552
+It will make some actions and based on the actions that it
+
+00:00:42.552 --> 00:00:43.791
+makes, it learns something.
+
+00:00:43.791 --> 00:00:47.212
+It either gets a reward when it does something well, it gets a punishment when it
+
+00:00:47.212 --> 00:00:48.141
+does something poorly.
+
+00:00:48.141 --> 00:00:52.930
+And it learns what to do or what not to do in the future based
+
+00:00:52.930 --> 00:00:55.280
+on those individual experiences.
+
+00:00:55.423 --> 00:00:57.993
+So what might this actually look like in practice?
+
+00:00:57.993 --> 00:01:01.836
+Well, let&#x27;s just create a little simulated world here where I have this agent that
+
+00:01:01.836 --> 00:01:05.774
+is just trying to navigate its way-- this agent is this yellow dot here like a robot
+
+00:01:05.774 --> 00:01:08.493
+in the world trying to navigate its way through this grid.
+
+00:01:08.493 --> 00:01:11.393
+And ultimately, it&#x27;s trying to find its way to the goal.
+
+00:01:11.393 --> 00:01:15.483
+And if it gets to the green goal, then it&#x27;s going to get some sort of reward.
+
+00:01:15.483 --> 00:01:20.103
+But then we might also have some red squares that are places where you get some sort
+
+00:01:20.103 --> 00:01:23.733
+of punishment, some bad place where we don&#x27;t want the agent to go.
+
+00:01:23.733 --> 00:01:27.999
+And if it ends up in the red square, then our agent is going to get some sort of
+
+00:01:27.999 --> 00:01:29.653
+punishment as a result of that.
+
+00:01:29.653 --> 00:01:32.863
+But the agent that originally doesn&#x27;t know all of these details.
+
+00:01:32.863 --> 00:01:36.529
+It doesn&#x27;t know that these states are associated with punishments, but maybe it does
+
+00:01:36.529 --> 00:01:39.453
+know that the state is associated with a reward-- maybe it doesn&#x27;t.
+
+00:01:39.453 --> 00:01:43.780
+But it just needs to sort of interact with the environment to try and figure out
+
+00:01:43.780 --> 00:01:45.403
+what to do and what not to do.
+
+00:01:45.403 --> 00:01:49.037
+So the first thing the agent might do is given no additional information, if it
+
+00:01:49.037 --> 00:01:52.718
+doesn&#x27;t know what the punishments are, it doesn&#x27;t know where the rewards are, it
+
+00:01:52.718 --> 00:01:54.283
+just might try and take an action.
+
+00:01:54.283 --> 00:01:58.963
+And it takes an action and ends up realizing that he&#x27;s got some sort of punishment.
+
+00:01:58.963 --> 00:02:01.183
+And so what does it learn from that experience?
+
+00:02:01.183 --> 00:02:05.284
+Well, it might learn that when you&#x27;re in this state in the future don&#x27;t take the
+
+00:02:05.284 --> 00:02:08.463
+action, move to the right-- that that is a bad action to take.
+
+00:02:08.463 --> 00:02:12.025
+That in the future, if you ever find yourself back in the state, don&#x27;t take this
+
+00:02:12.025 --> 00:02:15.542
+action of going to the right when you&#x27;re in this particular state, because that
+
+00:02:15.542 --> 00:02:16.433
+leads to punishment.
+
+00:02:16.433 --> 00:02:18.013
+That might be the intuition, at least.
+
+00:02:18.013 --> 00:02:19.863
+And so you could try doing other actions.
+
+00:02:19.863 --> 00:02:20.553
+You move up.
+
+00:02:20.553 --> 00:02:24.814
+All right, that didn&#x27;t lead to any immediate rewards, maybe try something else, then
+
+00:02:24.814 --> 00:02:26.083
+maybe try something else.
+
+00:02:26.083 --> 00:02:28.163
+And now you found that you got another punishment.
+
+00:02:28.163 --> 00:02:30.163
+And so you learn something from that experience.
+
+00:02:30.163 --> 00:02:34.532
+So the next time you do this whole process, you know that if you ever end up in
+
+00:02:34.532 --> 00:02:38.957
+this, square you shouldn&#x27;t take the down action, because being in this state and
+
+00:02:38.957 --> 00:02:43.493
+taking that action ultimately leads to some sort of punishment, a negative reward,
+
+00:02:43.493 --> 00:02:44.323
+in other words.
+
+00:02:44.323 --> 00:02:45.423
+And this process repeats.
+
+00:02:45.671 --> 00:02:49.949
+So in order to begin to formalize this, the first thing we need to do is formalize
+
+00:02:49.949 --> 00:02:54.175
+this notion of what we mean about states and actions and rewards-- like what does
+
+00:02:54.175 --> 00:02:55.271
+this world look like.
+
+00:02:55.271 --> 00:02:58.910
+And oftentimes, we&#x27;ll formulate this world as what&#x27;s known as
+
+00:02:58.910 --> 00:03:00.461
+a Markov decision process.
+
+00:03:00.461 --> 00:03:04.800
+Similar in spirit to Markov chains, which you might recall from before, but a Markov
+
+00:03:04.800 --> 00:03:09.088
+decision process is a model that we can use for decision making for an agent trying
+
+00:03:09.088 --> 00:03:11.051
+to make decisions in this environment.
+
+00:03:11.051 --> 00:03:15.904
+And it&#x27;s a model that allows us to represent the various different states that an
+
+00:03:15.904 --> 00:03:20.756
+agent can be in, the various different actions that they can take, and also, what
+
+00:03:20.756 --> 00:03:24.651
+the reward is for taking one action as opposed to another action.
+
+00:03:24.651 --> 00:03:27.081
+So what then does that actually look like?
+
+00:03:27.081 --> 00:03:31.597
+Well, if you recall, a Markov chain from before, a Markov chain looked a little
+
+00:03:31.597 --> 00:03:32.741
+something like this.
+
+00:03:32.741 --> 00:03:36.855
+Where we had a whole bunch of these individual states, and each state immediately
+
+00:03:36.855 --> 00:03:40.361
+transitioned to another state based on some probability distribution.
+
+00:03:40.361 --> 00:03:43.898
+We saw this in the context of the weather before, where if it was sunny, we said
+
+00:03:43.898 --> 00:03:46.241
+with some probability, it will be sunny the next day.
+
+00:03:46.241 --> 00:03:49.391
+With some other probability, it&#x27;ll be rainy, for example.
+
+00:03:49.391 --> 00:03:51.811
+But we could also imagine generalizing this.
+
+00:03:51.811 --> 00:03:53.531
+It&#x27;s not just sun and rain anymore.
+
+00:03:53.531 --> 00:03:57.021
+We just have these states, where one state leads to another state
+
+00:03:57.021 --> 00:03:59.331
+according to some probability distribution.
+
+00:03:59.331 --> 00:04:02.531
+But in this original model, there was no agent that had any
+
+00:04:02.531 --> 00:04:03.941
+control over this process.
+
+00:04:03.941 --> 00:04:07.636
+It was just entirely probability-based, where with some probability, we moved to
+
+00:04:07.636 --> 00:04:10.407
+this next state, but maybe it&#x27;s going to be some other state
+
+00:04:10.407 --> 00:04:11.701
+with some other probability.
+
+00:04:11.701 --> 00:04:16.089
+What we&#x27;ll now have is the ability for the agent in this state to choose from a set
+
+00:04:16.089 --> 00:04:20.478
+of actions, where maybe instead of just one path forward, they have three different
+
+00:04:20.478 --> 00:04:23.651
+choices of actions that each lead them down different paths.
+
+00:04:23.651 --> 00:04:27.428
+And even this is a bit of an oversimplification, because in each of these states,
+
+00:04:27.428 --> 00:04:30.691
+you might imagine more branching points were there more decisions that
+
+00:04:30.691 --> 00:04:31.671
+can be taken as well.
+
+00:04:31.671 --> 00:04:35.720
+So we&#x27;ve extended the Markov chain to say that from a state, you
+
+00:04:35.720 --> 00:04:37.871
+now have available action choices.
+
+00:04:37.871 --> 00:04:43.100
+And each of those actions might be associated with its own probability distribution
+
+00:04:43.100 --> 00:04:45.192
+of going to various different states.
+
+00:04:45.219 --> 00:04:49.254
+And so let&#x27;s now try to formalize this idea-- formalize the idea that we would like
+
+00:04:49.254 --> 00:04:52.900
+to be able to learn in this state, taking this action, is that a good thing
+
+00:04:52.900 --> 00:04:53.629
+or a bad thing.
+
+00:04:53.629 --> 00:04:56.209
+There are lots of different models for reinforcement learning.
+
+00:04:56.209 --> 00:04:58.129
+We&#x27;re just going to look at one of them today.
+
+00:04:58.129 --> 00:05:01.699
+And the one that we&#x27;re going to look at is a method known as Q learning.
+
+00:05:01.699 --> 00:05:06.906
+And what Q learning is all about is about learning a function, a function Q, that
+
+00:05:06.906 --> 00:05:11.278
+takes inputs s and a, where s is a state and a is an action that you
+
+00:05:11.278 --> 00:05:12.499
+take in that state.
+
+00:05:12.499 --> 00:05:18.710
+And what this Q function is going to do is it is going to estimate the value-- how
+
+00:05:18.710 --> 00:05:23.329
+much reward will I get from taking this action in this state.
+
+00:05:23.329 --> 00:05:27.923
+Originally, we don&#x27;t know what this Q function should be, but over time, based on
+
+00:05:27.923 --> 00:05:32.574
+experience, based on trying things out and seeing what the result is, I would like
+
+00:05:32.574 --> 00:05:36.997
+to try and learn what q of s, a is for any particular state and any particular
+
+00:05:36.997 --> 00:05:39.209
+action that I might take in that state.
+
+00:05:39.458 --> 00:05:44.299
+Once we have some good estimate for every state and for every action, what the value
+
+00:05:44.299 --> 00:05:48.210
+is of taking that action, then we can do something like implement
+
+00:05:48.210 --> 00:05:50.135
+a greedy decision making policy.
+
+00:05:50.135 --> 00:05:55.758
+That if I am in a state and I want to know what actions should I take in that state,
+
+00:05:55.758 --> 00:06:00.845
+then I consider for all of my possible actions, what is the value of Q s, a.
+
+00:06:00.845 --> 00:06:04.325
+What is my estimated value of taking that action in that state.
+
+00:06:04.325 --> 00:06:08.805
+And I will just pick the action that has the highest value after
+
+00:06:08.805 --> 00:06:10.695
+I evaluate that expression.
+
+00:06:10.695 --> 00:06:12.905
+So I pick the action that has the highest value.
+
+00:06:12.905 --> 00:06:15.365
+And based on that, that tells me what action I should take.
+
+00:06:15.365 --> 00:06:20.752
+At any given state that I&#x27;m in, I can just greedily say across all my actions, this
+
+00:06:20.752 --> 00:06:25.944
+action gives me the highest expected value, and so I&#x27;ll go ahead and choose that
+
+00:06:25.944 --> 00:06:28.167
+action as the action that I take as well.

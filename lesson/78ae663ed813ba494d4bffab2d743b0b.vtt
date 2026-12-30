@@ -1,0 +1,292 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.279
+And you can think of each view as something the user might want to see.
+
+00:00:04.279 --> 00:00:06.479
+So let&#x27;s go ahead and just create a default view.
+
+00:00:06.479 --> 00:00:10.429
+In order to create a view in Django, we&#x27;re going to define a function.
+
+00:00:10.429 --> 00:00:12.809
+So this function I&#x27;ll just call index.
+
+00:00:12.809 --> 00:00:17.279
+This function, by convention, takes as argument a request argument.
+
+00:00:17.279 --> 00:00:21.879
+And this is going to be an argument that&#x27;s going to represent the HTTP request that
+
+00:00:21.879 --> 00:00:24.539
+the user made in order to access our web server.
+
+00:00:24.539 --> 00:00:28.155
+So if we want information about that request, we can look inside of this requested
+
+00:00:28.155 --> 00:00:29.919
+object to get access to some other data.
+
+00:00:29.919 --> 00:00:32.829
+And we&#x27;ll take a look at that momentarily too.
+
+00:00:32.829 --> 00:00:35.179
+But now, what would I like for this request to do?
+
+00:00:35.179 --> 00:00:41.693
+Well, what I want to do for now is, let&#x27;s just do something simple and return an
+
+00:00:41.693 --> 00:00:45.439
+HttpResponse of, &quot;Hello, world!,&quot; for example.
+
+00:00:45.439 --> 00:00:49.219
+Now, HttpResponse is a special class created by Django.
+
+00:00:49.219 --> 00:00:52.159
+And so if I want to use it, I&#x27;ll generally need to import it.
+
+00:00:52.159 --> 00:00:55.609
+And so Django is going to give us a lot of features that we might want to use in our
+
+00:00:55.609 --> 00:00:58.197
+web applications, but if we want to use them, we generally have
+
+00:00:58.197 --> 00:00:59.059
+to import them first.
+
+00:00:59.059 --> 00:01:04.495
+And it just so happens-- and I only know this from reading Django&#x27;s documentation--
+
+00:01:04.495 --> 00:01:09.931
+that I can include a line like this, from django.http import HttpResponse, to say I
+
+00:01:09.931 --> 00:01:13.729
+would like to import the ability to give an HTTP response.
+
+00:01:13.729 --> 00:01:17.029
+And now what I have is a function representing my view.
+
+00:01:17.029 --> 00:01:18.749
+This function is called index.
+
+00:01:18.749 --> 00:01:23.401
+And what the index function does is it just returns an HTTP
+
+00:01:23.401 --> 00:01:25.070
+response of, &quot;Hello, world!&quot;
+
+00:01:25.083 --> 00:01:28.460
+Now all that&#x27;s left to do is to actually create that index function.
+
+00:01:28.460 --> 00:01:30.430
+So we go into views.py.
+
+00:01:30.430 --> 00:01:34.482
+And here now I&#x27;ll define an index function that takes an HTTP
+
+00:01:34.482 --> 00:01:36.010
+request as an argument.
+
+00:01:36.010 --> 00:01:41.060
+And now inside of this index function, I would like to add some logic that checks
+
+00:01:41.060 --> 00:01:42.930
+whether or not it&#x27;s January 1.
+
+00:01:42.930 --> 00:01:44.970
+And so how might I go about doing that in Python?
+
+00:01:44.970 --> 00:01:48.770
+Well, it turns out that there is a date time module in Python.
+
+00:01:48.770 --> 00:01:52.432
+And you can learn about this just by reading up about its documentation to figure
+
+00:01:52.432 --> 00:01:53.200
+out how it works.
+
+00:01:53.200 --> 00:01:56.871
+And the date time module gives me access to things about the date
+
+00:01:56.871 --> 00:01:58.170
+and time, for instance.
+
+00:01:58.170 --> 00:02:01.921
+And I can play around with the date time module outside of Django just to get a feel
+
+00:02:01.921 --> 00:02:02.680
+for how it works.
+
+00:02:02.680 --> 00:02:07.335
+If I just type python into the interpreter-- into my command line, rather, what I
+
+00:02:07.335 --> 00:02:11.530
+get is the Python interpreter that lets me just write Python code just to
+
+00:02:11.530 --> 00:02:16.300
+experiment, and test, and see what the result of running this Python code would be.
+
+00:02:16.300 --> 00:02:20.240
+So I can try, like, import datetime, for example.
+
+00:02:20.240 --> 00:02:26.500
+And let me create a new variable called now, which is datetime.datetime.now.
+
+00:02:26.500 --> 00:02:31.060
+It just so happens that inside of the datetime module is a function called
+
+00:02:31.060 --> 00:02:34.880
+datetime.now that gets the current date and time, for example.
+
+00:02:34.880 --> 00:02:39.844
+And so inside of now, I have access to variables like now.year, for example, which
+
+00:02:39.844 --> 00:02:44.868
+tells me the year, now.month, now.day that gives me information about the year, the
+
+00:02:44.868 --> 00:02:49.771
+month, and the day of the current timestamp based on getting whatever the current
+
+00:02:49.771 --> 00:02:50.860
+time is right now.
+
+00:02:50.860 --> 00:02:52.750
+And given that I have this information.
+
+00:02:52.750 --> 00:02:58.534
+You can imagine us constructing a Boolean condition to check whether or not today is
+
+00:02:58.534 --> 00:02:59.980
+in fact the new year.
+
+00:02:59.980 --> 00:03:07.350
+And that condition might look like now.month equals 1 and now.day equals 1.
+
+00:03:07.350 --> 00:03:11.780
+And I can press Return and see that, OK, the result of this condition is false.
+
+00:03:11.780 --> 00:03:17.680
+It is not true that both the month the day are true-- or are 1, rather.
+
+00:03:17.680 --> 00:03:23.068
+And so using that sort of condition, I can now take that and adapt it into my Django
+
+00:03:23.068 --> 00:03:27.623
+view that I&#x27;m using to try and render whether or not it&#x27;s the new year or not.
+
+00:03:27.625 --> 00:03:32.304
+And this is where we now begin to create some URL configuration, some sort of
+
+00:03:32.304 --> 00:03:37.636
+setting to tell Django when a particular URL is visited, then this function should
+
+00:03:37.636 --> 00:03:41.277
+be run in order to return that particular HTTP response.
+
+00:03:41.277 --> 00:03:46.140
+So how to do that-- well, in order to do that, we&#x27;re going to need to create a
+
+00:03:46.140 --> 00:03:48.447
+urls.py file for this particular app.
+
+00:03:48.447 --> 00:03:52.277
+So Django has one urls.py file that works for the entire project.
+
+00:03:52.277 --> 00:03:57.013
+But oftentimes we&#x27;ll have each app contain its own urls.py file just for the sake of
+
+00:03:57.013 --> 00:04:01.748
+separating things out into different places, such that if we have multiple different
+
+00:04:01.748 --> 00:04:06.089
+apps, each of which is doing something independent, we can have each of those
+
+00:04:06.089 --> 00:04:10.599
+individual apps have its own urls.py file to control what URLs are available for
+
+00:04:10.599 --> 00:04:11.727
+that particular app.
+
+00:04:11.727 --> 00:04:15.077
+So I&#x27;ll go ahead and go into the hello directory.
+
+00:04:15.077 --> 00:04:21.197
+And I&#x27;ll create a new file inside of the hello directory called you urls.py.
+
+00:04:21.197 --> 00:04:26.377
+And what urls.py needs is, it needs to define a variable called urlpatterns, which
+
+00:04:26.377 --> 00:04:30.421
+will be a list of all of the allowable URLs that can be accessed
+
+00:04:30.421 --> 00:04:31.937
+for this particular app.
+
+00:04:31.937 --> 00:04:38.807
+And the way you create a URL is by first importing from django.urls import path.
+
+00:04:38.807 --> 00:04:40.487
+And let&#x27;s create our first URL.
+
+00:04:40.487 --> 00:04:41.157
+I&#x27;ll say path.
+
+00:04:41.157 --> 00:04:45.270
+And then the first argument here, I&#x27;m going to give the empty string to mean no
+
+00:04:45.270 --> 00:04:49.331
+additional argument-- and we&#x27;ll see what that means in just a moment-- meaning
+
+00:04:49.331 --> 00:04:50.997
+nothing at the end of the route.
+
+00:04:50.997 --> 00:04:55.399
+And then the second argument to path is what view should be rendered
+
+00:04:55.399 --> 00:04:57.017
+when this URL is visited.
+
+00:04:57.017 --> 00:05:02.881
+And so if I want to render my index view-- recall that in views.py over here, I have
+
+00:05:02.881 --> 00:05:08.604
+this index function-- then what I want to render when someone visits this URL, the
+
+00:05:08.604 --> 00:05:11.257
+empty URL, is going to be views.index.
+
+00:05:11.257 --> 00:05:15.627
+Views represents views.py, that file where I&#x27;ve defined all of my views.
+
+00:05:15.627 --> 00:05:21.313
+And an index just so happens to be the name of the function that I want to call when
+
+00:05:21.313 --> 00:05:23.417
+someone visits this URL, for example.
+
+00:05:23.417 --> 00:05:26.996
+Now, that file isn&#x27;t given to us by default, so we need to create it.
+
+00:05:26.996 --> 00:05:35.366
+I need to go into my newyear folder and create a new file called urls.py.
+
+00:05:35.366 --> 00:05:41.701
+And inside of that file, I&#x27;ll do from django.urls import path, from . import views,
+
+00:05:41.701 --> 00:05:48.036
+and then define some urlpattern, same as before, where I&#x27;ll just have a single path
+
+00:05:48.036 --> 00:05:51.776
+that loads the index function inside of views.py.
+
+00:05:51.776 --> 00:05:54.506
+And it has a name of index.
+
+00:05:54.506 --> 00:05:59.492
+So again, just mirroring the type of structure that we&#x27;ve already seen before in the
+
+00:05:59.492 --> 00:06:04.242
+hello app-- this app is just going to have a single route, the empty route, that
+
+00:06:04.242 --> 00:06:05.287
+loads the index function.

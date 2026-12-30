@@ -1,0 +1,289 @@
+WEBVTT
+
+00:00:00.082 --> 00:00:05.134
+So far in our discussion of probability, we&#x27;ve focused our attention on the
+
+00:00:05.134 --> 00:00:10.725
+probability that some kind of event occurs-- the probability you win the Monty Hall
+
+00:00:10.725 --> 00:00:16.316
+game, the probability that you get a heads when you flip a coin, the probability we
+
+00:00:16.316 --> 00:00:20.492
+all have different birthdays in the room-- that kind of thing.
+
+00:00:20.492 --> 00:00:23.682
+In each case, the event happens or it doesn&#x27;t.
+
+00:00:23.682 --> 00:00:26.552
+It&#x27;s a zero-one kind of thing.
+
+00:00:26.552 --> 00:00:30.180
+For the rest of the course, we&#x27;re going to start talking
+
+00:00:30.180 --> 00:00:32.382
+about more complicated situations.
+
+00:00:32.382 --> 00:00:37.955
+Instead of talking about zero-one events, like winning or losing, we&#x27;re going to
+
+00:00:37.955 --> 00:00:40.532
+start talking about how much you win.
+
+00:00:40.532 --> 00:00:46.557
+Instead of talking about whether or not you get a heads in a coin flip, we&#x27;re going
+
+00:00:46.557 --> 00:00:52.002
+to talk about flipping lots of coins and asking how many heads did you get?
+
+00:00:52.002 --> 00:00:59.252
+Now, this involves the notion of a random variable to count how much or how many in
+
+00:00:59.252 --> 00:01:00.912
+a random situation.
+
+00:01:01.463 --> 00:01:04.425
+Now, sometimes when we deal with probability, we don&#x27;t just care
+
+00:01:04.425 --> 00:01:05.443
+about a Boolean event.
+
+00:01:05.443 --> 00:01:08.023
+Like, did this happen or did this not happen?
+
+00:01:08.023 --> 00:01:12.868
+Sometimes we might want the ability to represent variable values in a probability
+
+00:01:12.868 --> 00:01:17.353
+space where some variable might take on multiple different possible values.
+
+00:01:17.353 --> 00:01:22.303
+And in probability, we call a variable in probability theory a random variable.
+
+00:01:22.303 --> 00:01:27.259
+A random variable in probability is just some variable in probability theory that
+
+00:01:27.259 --> 00:01:30.073
+has some domain of values that it can take on.
+
+00:01:30.073 --> 00:01:31.213
+So what do I mean by this?
+
+00:01:31.213 --> 00:01:35.420
+Well, what I mean is I might have a random variable that is just called Roll, for
+
+00:01:35.420 --> 00:01:37.393
+example, that has six possible values.
+
+00:01:37.393 --> 00:01:42.618
+Roll is my variable, and the possible values, the domain of values that it can take
+
+00:01:42.618 --> 00:01:44.443
+on, are 1, 2, 3, 4, 5, and 6.
+
+00:01:44.443 --> 00:01:46.773
+And I might like to know the probability of each.
+
+00:01:46.773 --> 00:01:48.643
+In this case, they happen to all be the same.
+
+00:01:48.643 --> 00:01:51.653
+But in other random variables, that might not be the case.
+
+00:01:51.653 --> 00:01:55.813
+For example, I might have a random variable to represent the weather, for example,
+
+00:01:55.813 --> 00:01:59.972
+where the domain of values it could take on are things like sun or cloudy or rainy
+
+00:01:59.972 --> 00:02:04.183
+or windy or snowy, and each of those might have a different probability, and I care
+
+00:02:04.183 --> 00:02:08.139
+about knowing, what is the probability that the weather equals sun or that the
+
+00:02:08.139 --> 00:02:12.045
+weather equals clouds, for instance, and I might like to do some mathematical
+
+00:02:12.045 --> 00:02:14.023
+calculations based on that information.
+
+00:02:14.023 --> 00:02:16.543
+Other random variables might be something like traffic.
+
+00:02:16.543 --> 00:02:20.113
+What are the odds that there is no traffic or light traffic or heavy traffic?
+
+00:02:20.113 --> 00:02:24.237
+Traffic, in this case, is my random variable, and the values that that random
+
+00:02:24.237 --> 00:02:25.843
+variable can take on are here.
+
+00:02:25.843 --> 00:02:28.033
+It&#x27;s either none or light or heavy.
+
+00:02:28.033 --> 00:02:32.401
+And I, the person doing these calculations, I, the person encoding these random
+
+00:02:32.401 --> 00:02:36.768
+variables into my computer, need to make the decision as to what these possible
+
+00:02:36.768 --> 00:02:37.873
+values actually are.
+
+00:02:37.873 --> 00:02:41.477
+You might imagine, for example, for a flight, if I care about whether or not I make
+
+00:02:41.477 --> 00:02:44.515
+it to a flight on time, my flight has a couple of possible values that
+
+00:02:44.515 --> 00:02:45.253
+it could take on.
+
+00:02:45.253 --> 00:02:46.543
+My flight could be on time.
+
+00:02:46.543 --> 00:02:47.783
+My flight could be delayed.
+
+00:02:47.783 --> 00:02:49.093
+My flight could be canceled.
+
+00:02:49.093 --> 00:02:54.047
+So flight, in this case, is my random variable, and these are the values
+
+00:02:54.047 --> 00:02:55.423
+that it can take on.
+
+00:02:55.423 --> 00:03:00.104
+And often I&#x27;ll want to know something about the probability that my random variable
+
+00:03:00.104 --> 00:03:02.250
+takes on each of those possible values.
+
+00:03:03.030 --> 00:03:05.580
+So what is a random variable?
+
+00:03:08.980 --> 00:03:15.070
+It&#x27;s an assignment of a numerical value to every possible outcome of the experiment.
+
+00:03:15.070 --> 00:03:16.550
+So here&#x27;s the picture.
+
+00:03:16.550 --> 00:03:22.020
+The sample space is this class, and we&#x27;ve got lots of students in here.
+
+00:03:22.020 --> 00:03:25.600
+This is our sample space, omega.
+
+00:03:25.600 --> 00:03:29.340
+I&#x27;m interested in the height of a random student.
+
+00:03:29.340 --> 00:03:35.387
+So I&#x27;m going to use a real line where I record height, and let&#x27;s say
+
+00:03:35.387 --> 00:03:37.610
+this is height in inches.
+
+00:03:37.610 --> 00:03:41.500
+And the experiment happens, I pick a random student.
+
+00:03:41.500 --> 00:03:45.977
+And I go and measure the height of that random student, and that gives
+
+00:03:45.977 --> 00:03:47.320
+me a specific number.
+
+00:03:47.320 --> 00:03:50.430
+So what&#x27;s a good number in inches?
+
+00:03:50.430 --> 00:03:53.550
+Let&#x27;s say 60.
+
+00:03:53.550 --> 00:03:53.960
+OK.
+
+00:03:53.960 --> 00:04:01.150
+Or I pick another student, and that student has a height of 71 inches, and so on.
+
+00:04:01.536 --> 00:04:04.186
+For example, say that we toss three coins.
+
+00:04:12.656 --> 00:04:21.176
+We could let R equal the number of heads among the three coins.
+
+00:04:21.176 --> 00:04:23.136
+And R is thus a random variable.
+
+00:04:23.136 --> 00:04:28.992
+For example, for the outcome where the first coin is heads, the second is tails, and
+
+00:04:28.992 --> 00:04:33.872
+the third is heads, R would be the real number 2, indicating I got two
+
+00:04:33.872 --> 00:04:35.406
+heads in that outcome.
+
+00:04:38.256 --> 00:04:47.558
+We could also define another value called M, which we&#x27;ll say is 1 if all three coins
+
+00:04:47.558 --> 00:04:56.086
+match, if they&#x27;re all the same, and 0 otherwise, if they&#x27;re not all the same.
+
+00:04:59.496 --> 00:05:08.876
+For example, M on the outcome heads, heads, tails is 0.
+
+00:05:08.876 --> 00:05:14.216
+M on the outcome tails, tails, tails would be 1, because they all are the same.
+
+00:05:17.026 --> 00:05:18.216
+Is M a random variable?
+
+00:05:21.576 --> 00:05:25.466
+Yeah, it assigns a value, a real number, to every outcome.
+
+00:05:25.466 --> 00:05:29.700
+And that value is either 0 or 1, depending on if all the coins match.
+
+00:05:29.734 --> 00:05:32.514
+Now, random variables can be of different types.
+
+00:05:32.514 --> 00:05:34.954
+They can be discrete or continuous.
+
+00:05:34.954 --> 00:05:40.784
+Suppose that I measure the heights in inches, but I round to the nearest inch.
+
+00:05:40.784 --> 00:05:45.514
+Then the numerical values I&#x27;m going to get here would be just integers.
+
+00:05:45.514 --> 00:05:49.034
+So that would make it an integer valued random variable.
+
+00:05:49.034 --> 00:05:51.384
+And this is a discrete random variable.
+
+00:05:51.384 --> 00:05:57.317
+Or maybe I have a scale for measuring height which is infinitely precise and records
+
+00:05:57.317 --> 00:06:01.344
+your height to an infinite number of digits of precision.
+
+00:06:01.344 --> 00:06:05.944
+In that case, your height would be just a general real number.
+
+00:06:05.944 --> 00:06:10.004
+So we would have a random variable that takes values in the entire
+
+00:06:10.004 --> 00:06:11.234
+set of real numbers.
+
+00:06:11.234 --> 00:06:16.864
+Well, I guess not really negative numbers, but the set of non-negative numbers.
+
+00:06:16.864 --> 00:06:20.394
+And that would be a continuous random variable.
+
+00:06:20.394 --> 00:06:22.764
+It takes values in a continuous set.

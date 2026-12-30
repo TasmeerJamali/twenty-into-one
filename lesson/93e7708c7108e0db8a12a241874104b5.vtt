@@ -1,0 +1,346 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.541
+Well, I&#x27;ve called it generically a packet.
+
+00:00:01.541 --> 00:00:04.291
+And a packet is a generic term for some amount of information.
+
+00:00:04.291 --> 00:00:06.901
+But it&#x27;s kind of analogous to an envelope in the real world.
+
+00:00:06.901 --> 00:00:10.817
+If you&#x27;re still in the habit of sending letters or postal mail, you typically put
+
+00:00:10.817 --> 00:00:13.331
+your information inside of an envelope such as this.
+
+00:00:13.331 --> 00:00:16.831
+And then you hand it off to the mail carrier, or you drop it into the mail box.
+
+00:00:16.831 --> 00:00:20.735
+And then humans, in the case of the Postal Service, actually get it from point A to
+
+00:00:20.735 --> 00:00:21.328
+point B.
+
+00:00:21.328 --> 00:00:24.591
+But odds are it goes through different cities, different countries, even.
+
+00:00:24.591 --> 00:00:28.021
+So you can think of that as roughly analogous to these things called routers.
+
+00:00:28.021 --> 00:00:32.975
+But the technical term for what it is the TFs were just doing is they were
+
+00:00:32.975 --> 00:00:36.121
+implementing a protocol that we know as TCP/IP.
+
+00:00:36.121 --> 00:00:40.610
+And this is actually probably a pair of acronyms that you&#x27;ve probably seen, maybe on
+
+00:00:40.610 --> 00:00:44.511
+your Mac, PC, or phone, even if you haven&#x27;t really thought much about it.
+
+00:00:44.511 --> 00:00:48.967
+But this is actually a pair of protocols, two protocols that the internet generally
+
+00:00:48.967 --> 00:00:52.880
+uses nowadays and has for some time to get data from point A to point B.
+
+00:00:52.880 --> 00:00:53.369
+And let&#x27;s
+
+00:00:53.369 --> 00:00:57.610
+consider each of these halves so you have a sense of what it is the internet is
+
+00:00:57.610 --> 00:01:00.401
+doing when you do send an email or do anything else.
+
+00:01:01.128 --> 00:01:04.588
+And so what IP is going to do is split this data into packets.
+
+00:01:04.588 --> 00:01:09.879
+It&#x27;s gonna take this big email or FTP transfer or file transfer or maybe I&#x27;m making
+
+00:01:09.879 --> 00:01:13.768
+a request to a web browser because I want a picture of a cat.
+
+00:01:14.098 --> 00:01:18.828
+Um And it&#x27;s gonna take that request or that email or that file and break it up into
+
+00:01:18.828 --> 00:01:21.678
+many pieces and send all of the pieces separately.
+
+00:01:21.688 --> 00:01:26.352
+So, in fact, I&#x27;m filling the highway with a lot of small cars which can all move
+
+00:01:26.352 --> 00:01:31.250
+instead of a big truck that might, if something goes wrong, um, throttle the traffic
+
+00:01:31.250 --> 00:01:35.565
+for everybody else, another side effect of this is if there&#x27;s some sort of
+
+00:01:35.565 --> 00:01:40.287
+catastrophic failure and a piece and, um, and, you know, something goes wrong and
+
+00:01:40.287 --> 00:01:45.069
+the packet gets dropped, something is failed and the message can&#x27;t be communicated
+
+00:01:45.069 --> 00:01:46.468
+the net with the router.
+
+00:01:46.478 --> 00:01:47.948
+Maybe had too much stuff going in.
+
+00:01:47.948 --> 00:01:49.248
+It couldn&#x27;t juggle everything.
+
+00:01:49.258 --> 00:01:50.558
+And so it just literally dropped it.
+
+00:01:50.558 --> 00:01:51.538
+That&#x27;s sort of the analogy.
+
+00:01:51.538 --> 00:01:51.788
+Right.
+
+00:01:51.798 --> 00:01:53.658
+It has to, it&#x27;s got a lot of things going on.
+
+00:01:53.658 --> 00:01:55.774
+It&#x27;s passing information from point A to point B.
+
+00:01:55.774 --> 00:01:56.714
+We&#x27;re not the only
+
+00:01:56.714 --> 00:01:57.928
+two people on the internet.
+
+00:01:57.938 --> 00:02:02.252
+So it&#x27;s has to process a lot of traffic and if it doesn&#x27;t have enough hands and it
+
+00:02:02.252 --> 00:02:05.672
+can&#x27;t figure out what it&#x27;s doing, it might just drop something so
+
+00:02:05.672 --> 00:02:06.988
+it can do something else.
+
+00:02:06.988 --> 00:02:11.466
+It&#x27;s got too much going on if we had our messages one huge block and
+
+00:02:11.466 --> 00:02:13.178
+that was what got dropped.
+
+00:02:13.308 --> 00:02:17.656
+Now, we have to send the message again and we are now possibly causing traffic again
+
+00:02:17.656 --> 00:02:20.918
+and we were on the risk of that huge block being dropped again.
+
+00:02:21.518 --> 00:02:26.181
+But if the data has been broken up into packets and we drop one of those, it&#x27;s a lot
+
+00:02:26.181 --> 00:02:29.679
+less costly to send that packet one more time as opposed to the
+
+00:02:29.679 --> 00:02:31.178
+entire thing one more time.
+
+00:02:31.188 --> 00:02:35.735
+So IP is responsible for getting information from point A to point B and also
+
+00:02:35.735 --> 00:02:40.578
+breaking the information into small pieces so that the network isn&#x27;t overly taxed.
+
+00:02:40.875 --> 00:02:45.457
+Well, let&#x27;s talk about it when a program wants to send data, TCP helps break into
+
+00:02:45.457 --> 00:02:49.605
+chunks and communicates those packets to the computer&#x27;s network software.
+
+00:02:49.815 --> 00:02:53.015
+So it takes the data and it wraps information around it.
+
+00:02:53.015 --> 00:02:58.910
+That indicates what port it&#x27;s supposed to go to and what order that packet
+
+00:02:58.910 --> 00:03:00.025
+is out of all.
+
+00:03:00.025 --> 00:03:03.405
+So my packet one of 10, 2 of 10, 3 of 10 and so on.
+
+00:03:04.065 --> 00:03:10.368
+IP gets those data chunks that have been wrapped with TCP and wraps more information
+
+00:03:10.368 --> 00:03:13.445
+about where the packet is supposed to go.
+
+00:03:13.745 --> 00:03:16.045
+We might call this the IP layer surrounding the packet.
+
+00:03:16.055 --> 00:03:21.389
+So it&#x27;s sort of like one of those nesting dolls, we have the data in the middle and
+
+00:03:21.389 --> 00:03:26.658
+then TCP on top of it telling it where the data inside of TCP is supposed to go to
+
+00:03:26.658 --> 00:03:29.935
+what port or what this service on a machine around.
+
+00:03:29.935 --> 00:03:35.515
+That is the IP layer, what IP address, what machine is actually getting this.
+
+00:03:36.395 --> 00:03:40.723
+So then that packet that&#x27;s been wrapped with all those layers is sent through uh
+
+00:03:40.723 --> 00:03:45.268
+internet protocol through the system of routers getting from point A to point B when
+
+00:03:45.268 --> 00:03:49.759
+the receiving uh machine or device gets it, it looks at the IP layer, it says, yep,
+
+00:03:49.759 --> 00:03:50.895
+that&#x27;s my IP address.
+
+00:03:50.905 --> 00:03:54.325
+So it takes off sort of cracks, the egg and takes off the IP layer.
+
+00:03:54.485 --> 00:03:59.125
+Then it sees that there&#x27;s a TCP layer and it says OK, it looks like this is going to
+
+00:03:59.125 --> 00:04:02.605
+port X or port Y and apparently it&#x27;s packet number eight of 15.
+
+00:04:02.605 --> 00:04:03.995
+So that&#x27;s good to know.
+
+00:04:03.995 --> 00:04:08.265
+So then it can take that information, take off the TCP layer.
+
+00:04:08.275 --> 00:04:12.693
+Now knowing that it&#x27;s for port X and it&#x27;s packet number eight and it can get at the
+
+00:04:12.693 --> 00:04:16.685
+data inside and it can prepare the data to be organized in the correct way.
+
+00:04:16.695 --> 00:04:20.857
+And once all of the data is received TCP can hand it off to the correct service and
+
+00:04:20.857 --> 00:04:23.415
+say here you go, here&#x27;s the data that you received.
+
+00:04:23.625 --> 00:04:29.571
+Maybe the most important thing IP does is it standardizes what you put, so to speak,
+
+00:04:29.571 --> 00:04:31.982
+on the outside of these envelopes.
+
+00:04:31.982 --> 00:04:35.142
+It says that every computer is going to have a unique address of that form,
+
+00:04:35.142 --> 00:04:37.332
+something dot something dot something dot something.
+
+00:04:37.332 --> 00:04:42.239
+And so just like in the real world, if I want to send this packet from Phyllis to
+
+00:04:42.239 --> 00:04:47.207
+Brian, and suppose that Brian&#x27;s IP address is a number, like, very simply 1.2.3.4,
+
+00:04:47.207 --> 00:04:52.113
+what Phyllis would do is put that IP address in the middle of this envelope, just
+
+00:04:52.113 --> 00:04:55.142
+like you would address a letter in the real world.
+
+00:04:55.142 --> 00:05:00.410
+But so that Brian could reply to her, if only to confirm receipt, she&#x27;s also going
+
+00:05:00.410 --> 00:05:05.613
+to put in the top left of this envelope, virtually, her own IP address, which for
+
+00:05:05.613 --> 00:05:08.182
+the sake of discussion is maybe 5.6.7.8.
+
+00:05:08.182 --> 00:05:10.052
+In practice, they won&#x27;t be as pretty as that.
+
+00:05:10.052 --> 00:05:11.682
+But it&#x27;s the general idea.
+
+00:05:11.682 --> 00:05:16.247
+So you have a source address from which it&#x27;s coming and a destination
+
+00:05:16.247 --> 00:05:17.702
+| to which it&#x27;s going.
+
+00:05:17.702 --> 00:05:19.232
+And that&#x27;s what IP does.
+
+00:05:19.232 --> 00:05:22.992
+It sort of standardizes, in addition to a bunch of other numbers and values that
+
+00:05:22.992 --> 00:05:24.542
+need to be in this envelope, too.
+
+00:05:24.542 --> 00:05:29.006
+It really just mandates that computers on the internet minimally provide a source
+
+00:05:29.006 --> 00:05:33.634
+address and a destination address so that the envelope can get from point A to point
+
+00:05:33.634 --> 00:05:33.919
+B.
+
+00:05:33.919 --> 00:05:35.342
+But that&#x27;s not quite enough.
+
+00:05:35.702 --> 00:05:39.892
+One, it guarantees delivery, or really &quot;guarantees&quot; delivery.
+
+00:05:39.892 --> 00:05:42.952
+And it does that actually by doing this.
+
+00:05:42.952 --> 00:05:47.139
+It does that by having Phyllis write on the outside of the envelope not just the
+
+00:05:47.139 --> 00:05:51.482
+source address and destination address, but also what we&#x27;ll call a sequence number.
+
+00:05:51.482 --> 00:05:55.269
+So, for instance, this would be packet one of two that she might
+
+00:05:55.269 --> 00:05:56.452
+be sending to Brian.
+
+00:05:56.452 --> 00:05:59.362
+So maybe in, like, the memo field, she could write one of two.
+
+00:05:59.362 --> 00:06:04.187
+And then, if she happens to send a second packet to Brian, she might write similarly
+
+00:06:04.187 --> 00:06:06.542
+a source address and destination address.
+
+00:06:06.542 --> 00:06:08.332
+But she might write two out of two.
+
+00:06:08.332 --> 00:06:12.616
+Because now, logically, if Brian only gets one of these, that sequence number is
+
+00:06:12.616 --> 00:06:16.954
+enough information for him to know wait a minute, I need to ask Phyllis to resend
+
+00:06:16.954 --> 00:06:19.042
+number one, or maybe resend number two.
+
+00:06:19.042 --> 00:06:22.985
+If both of them don&#x27;t get through, I mean, honestly, that&#x27;s probably when Phyllis
+
+00:06:22.985 --> 00:06:24.592
+hits reload or resends the email.
+
+00:06:24.592 --> 00:06:28.650
+But in general, these sequence numbers help with guaranteeing delivery.

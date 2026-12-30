@@ -1,0 +1,199 @@
+WEBVTT
+
+00:00:00.221 --> 00:00:04.919
+Using curly brackets, two of them, on the left and right, I&#x27;m going to go ahead and
+
+00:00:04.919 --> 00:00:06.561
+plug in a variable like name.
+
+00:00:06.561 --> 00:00:11.852
+So here&#x27;s now where I&#x27;m treating index.html not as literally an HTML page anymore,
+
+00:00:11.852 --> 00:00:14.691
+but more as a template in the literal sense.
+
+00:00:14.691 --> 00:00:18.810
+So a template is kind of like a blueprint whereby you can construct most of what you
+
+00:00:18.810 --> 00:00:22.881
+want the human to see but then leave little placeholders in, a la a blueprint where
+
+00:00:22.881 --> 00:00:24.401
+you can fill in certain blanks.
+
+00:00:24.401 --> 00:00:29.037
+The double curly quotes here is actually a feature of technically another language--
+
+00:00:29.037 --> 00:00:31.631
+it&#x27;s not a programming language-- called Jinja.
+
+00:00:31.631 --> 00:00:35.802
+But Jinja is simply a language that a bunch of other humans came up with that
+
+00:00:35.802 --> 00:00:39.214
+standardizes what syntax you can use for these placeholders and
+
+00:00:39.214 --> 00:00:40.731
+some other features as well.
+
+00:00:40.731 --> 00:00:45.111
+So this is going to happen more and more as you progress more in programming and CS.
+
+00:00:45.111 --> 00:00:48.281
+It&#x27;s not going to be as simple as, oh, I&#x27;m implementing something in Python.
+
+00:00:48.281 --> 00:00:50.121
+Or, oh, I&#x27;m implementing something in C.
+
+00:00:50.121 --> 00:00:55.640
+It&#x27;s generally going to be, oh, I&#x27;m implementing something with this full stack of
+
+00:00:55.640 --> 00:01:00.621
+software, including HTML, CSS, Python, some SQL, some Jinja, and so forth.
+
+00:01:00.621 --> 00:01:04.667
+So into your vocabulary is now going to generally come a list of technologies that
+
+00:01:04.667 --> 00:01:08.171
+you&#x27;re using when solving some problem, no longer individual languages.
+
+00:01:08.171 --> 00:01:09.881
+So, by this, I just mean this.
+
+00:01:09.881 --> 00:01:14.564
+The Flask framework took a look around the internet and saw, OK, the humans at the
+
+00:01:14.564 --> 00:01:18.791
+Jinja group came up with a nice simple syntax for putting placeholders in.
+
+00:01:18.791 --> 00:01:21.761
+Let&#x27;s support that syntax in Flask.
+
+00:01:21.761 --> 00:01:24.681
+So it&#x27;s sort of one framework collaborating with another.
+
+00:01:24.968 --> 00:01:28.328
+If I go back into VS code, open up index.
+
+00:01:28.488 --> 00:01:33.819
+HTML again, and instead of putting the word world there, what I&#x27;d like to see is not
+
+00:01:33.819 --> 00:01:39.150
+hello world, but hello placeholder, but of course if I literally type that I&#x27;m gonna
+
+00:01:39.150 --> 00:01:43.338
+see literally placeholder unless I surround placeholder with pairs
+
+00:01:43.338 --> 00:01:44.988
+of curly braces like this.
+
+00:01:45.388 --> 00:01:50.330
+By using these pairs of curly braces, I&#x27;m telling Flask that I want to interpolate,
+
+00:01:50.330 --> 00:01:51.938
+so to speak, that variable.
+
+00:01:51.978 --> 00:01:53.728
+I want to substitute in its value.
+
+00:01:53.898 --> 00:01:55.658
+So this is yet another syntax in Python.
+
+00:01:55.668 --> 00:01:56.888
+We saw F strings.
+
+00:01:57.018 --> 00:02:00.838
+In C we saw percent S when using something like print F.
+
+00:02:00.838 --> 00:02:02.748
+In an HTML file when using
+
+00:02:02.748 --> 00:02:08.271
+flask specifically, we use these pair of curly braces to denote this is indeed a
+
+00:02:08.271 --> 00:02:11.378
+placeholder whose value should be plugged in.
+
+00:02:11.982 --> 00:02:13.452
+All right, well, a quick convention here.
+
+00:02:13.622 --> 00:02:17.285
+It&#x27;s I&#x27;ve used the word placeholder here just to kind of hit the nail on the head
+
+00:02:17.285 --> 00:02:20.767
+and make clear this is a placeholder, but frankly it&#x27;s a little more readable
+
+00:02:20.767 --> 00:02:24.474
+stylistically to not just put hello generic placeholder, but to say something like
+
+00:02:24.474 --> 00:02:28.182
+hello common name so that a colleague or even myself looking at this file down the
+
+00:02:28.182 --> 00:02:31.212
+line knows that OK, we&#x27;re trying to print out the user&#x27;s name here.
+
+00:02:31.612 --> 00:02:32.182
+That&#x27;s fine.
+
+00:02:32.212 --> 00:02:36.100
+You can change the name of these variables to be anything you want, and even though
+
+00:02:36.100 --> 00:02:39.051
+it looks weird, it&#x27;s conventional in Flask to do something like
+
+00:02:39.051 --> 00:02:40.082
+this name equals name.
+
+00:02:40.372 --> 00:02:43.362
+But each of these names means something different.
+
+00:02:43.652 --> 00:02:47.382
+This is the name of the placeholder that I&#x27;m going to put in my actual template.
+
+00:02:47.592 --> 00:02:51.543
+This is the value that I actually want to give it, and it just keeps me a little
+
+00:02:51.543 --> 00:02:55.691
+saner by just reusing the same name instead of calling it placeholder or placeholder
+
+00:02:55.691 --> 00:02:58.852
+1, placeholder 2, placeholder 3, or something generic like that.
+
+00:02:59.092 --> 00:03:03.692
+Now it&#x27;s just a little clear, even though it looks weird to say name equals name.
+
+00:03:04.182 --> 00:03:07.012
+Again, that just allows me to do this in my template.
+
+00:03:07.339 --> 00:03:10.779
+I can call a function called render_template, which comes with Flask.
+
+00:03:10.779 --> 00:03:15.451
+And its purpose in life is to go get that file from a folder called templates, open
+
+00:03:15.451 --> 00:03:19.166
+it up and then send all of those bytes, all of those characters to
+
+00:03:19.166 --> 00:03:20.629
+the user&#x27;s actual browser.
+
+00:03:20.629 --> 00:03:21.919
+So let me go ahead and do this.
+
+00:03:21.919 --> 00:03:23.379
+Let me open my terminal again.
+
+00:03:23.379 --> 00:03:27.519
+Let me do flask run inside of this same folder hello.
+
+00:03:27.519 --> 00:03:31.941
+I&#x27;m now going to go back to my tab here, click Reload, and nothing
+
+00:03:31.941 --> 00:03:33.549
+appears to have changed.
+
+00:03:33.549 --> 00:03:39.240
+But if I right-click and choose View source this time after reloading, now you&#x27;ll
+
+00:03:39.240 --> 00:03:41.663
+see all of the HTML that I composed.

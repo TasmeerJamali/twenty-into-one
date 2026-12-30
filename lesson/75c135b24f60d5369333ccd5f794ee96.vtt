@@ -1,0 +1,247 @@
+WEBVTT
+
+00:00:00.072 --> 00:00:08.701
+So the one sentence summary of this class is that this is about efficient procedures
+
+00:00:08.701 --> 00:00:12.502
+for solving problems on large inputs.
+
+00:00:12.502 --> 00:00:19.415
+And when I say large inputs, I mean things like the US highway system, a map of all
+
+00:00:19.415 --> 00:00:26.329
+of the highways in the United States; the human genome, which has a billion letters
+
+00:00:26.329 --> 00:00:32.826
+in its alphabet; a social network responding to Facebook, that I guess has 500
+
+00:00:32.826 --> 00:00:34.492
+million nodes or so.
+
+00:00:34.492 --> 00:00:35.932
+So these are large inputs.
+
+00:00:35.932 --> 00:00:39.122
+Now our definition of large has really changed with the times.
+
+00:00:39.122 --> 00:00:44.622
+And so really the 21st century definition of large is, I guess, a trillion.
+
+00:00:44.622 --> 00:00:45.122
+Right?
+
+00:00:45.122 --> 00:00:48.332
+Back when I was your age large was like 1,000.
+
+00:00:50.052 --> 00:00:52.492
+I guess I&#x27;m dating myself here.
+
+00:00:52.492 --> 00:00:54.412
+Back when Eric was your age, it was a million.
+
+00:00:54.412 --> 00:00:54.912
+Right?
+
+00:00:56.302 --> 00:01:04.072
+But what&#x27;s happening really the world is moving faster, things are getting bigger.
+
+00:01:04.072 --> 00:01:10.378
+We have the capability of computing on large inputs, but that doesn&#x27;t mean that
+
+00:01:10.378 --> 00:01:13.412
+efficiency isn&#x27;t of paramount concern.
+
+00:01:13.412 --> 00:01:19.451
+The fact of matter is that you can, maybe, scan a billion elements in
+
+00:01:19.451 --> 00:01:21.202
+a matter of seconds.
+
+00:01:21.202 --> 00:01:25.817
+But if you had an algorithm that required cubic complexity, suddenly you&#x27;re not
+
+00:01:25.817 --> 00:01:29.732
+talking about 10 raised to 9, you&#x27;re talking about 10 raised to 27.
+
+00:01:29.732 --> 00:01:37.361
+And even current computers can&#x27;t really handle those kinds of numbers, so efficiency
+
+00:01:37.361 --> 00:01:38.542
+is a concern.
+
+00:01:38.542 --> 00:01:42.320
+And as inputs get larger, it becomes more of a concern.
+
+00:01:42.333 --> 00:01:45.428
+That&#x27;s the great thing about algorithmic analysis.
+
+00:01:45.428 --> 00:01:50.902
+We can actually get accurate guesses as to how long a program is likely
+
+00:01:50.902 --> 00:01:52.058
+to take to run.
+
+00:01:52.058 --> 00:01:56.218
+This is an important thing because sometimes we do that and we say, oh, it&#x27;s going
+
+00:01:56.218 --> 00:01:56.978
+to take a year.
+
+00:01:56.978 --> 00:01:58.488
+I better not even try.
+
+00:01:58.488 --> 00:02:01.058
+I better find a smarter algorithm.
+
+00:02:01.058 --> 00:02:04.718
+Or we do it and say, well, it&#x27;s going to take almost no time at all.
+
+00:02:04.718 --> 00:02:07.968
+I&#x27;m not going to waste my time looking for a smarter algorithm.
+
+00:02:07.968 --> 00:02:11.448
+I&#x27;m going to live with the one I&#x27;ve got.
+
+00:02:11.448 --> 00:02:16.218
+It&#x27;s important, and again, as I said, it&#x27;s a topic we&#x27;re going to get back to.
+
+00:02:16.218 --> 00:02:21.518
+Of course, whether it&#x27;s 26, 27, or even 50 doesn&#x27;t really matter.
+
+00:02:21.518 --> 00:02:24.658
+What matters is it&#x27;s not a billion.
+
+00:02:24.658 --> 00:02:25.208
+Right?
+
+00:02:25.208 --> 00:02:28.138
+Because we don&#x27;t really care small differences.
+
+00:02:28.138 --> 00:02:33.638
+Whether it takes 25 or it takes 50 will be an imperceptible difference.
+
+00:02:33.638 --> 00:02:36.608
+It&#x27;s whether it&#x27;s a huge difference that matters.
+
+00:02:36.608 --> 00:02:42.875
+And that&#x27;s really the kind of things we&#x27;re going after is orders of magnitude.
+
+00:02:42.875 --> 00:02:45.152
+So what&#x27;s the worst case scenario with linear search?
+
+00:02:45.152 --> 00:02:49.940
+Well we have to look through every single element, either because the target element
+
+00:02:49.940 --> 00:02:54.670
+is the last element of the array, or the element we&#x27;re looking for doesn&#x27;t actually
+
+00:02:54.670 --> 00:02:56.152
+exist in the array at all.
+
+00:02:56.152 --> 00:02:57.402
+What&#x27;s the best case scenario?
+
+00:02:57.402 --> 00:03:00.072
+Well we might find the element immediately.
+
+00:03:00.072 --> 00:03:03.974
+And how many elements do we then have to look at in the best case, if we&#x27;re looking
+
+00:03:03.974 --> 00:03:06.042
+for it and we find it at the very beginning?
+
+00:03:06.042 --> 00:03:07.492
+We can stop immediately.
+
+00:03:07.492 --> 00:03:10.622
+What does this say about the complexity of linear search?
+
+00:03:10.622 --> 00:03:13.292
+Well in the worst case, we have to look at every single element.
+
+00:03:13.292 --> 00:03:16.572
+And so it runs in O of n, in the worst case.
+
+00:03:16.572 --> 00:03:19.182
+In the best case, we&#x27;re gonna find the element immediately.
+
+00:03:19.182 --> 00:03:21.775
+And so runs in omega of 1.
+
+00:03:21.792 --> 00:03:25.796
+In the general case, how well do each of these algorithms perform?
+
+00:03:25.796 --> 00:03:31.856
+So a better question to ask here is this one, which is, what&#x27;s the greatest number
+
+00:03:31.856 --> 00:03:34.886
+of steps these algorithms will ever take?
+
+00:03:34.886 --> 00:03:37.676
+And let&#x27;s focus actually just here on our seven people.
+
+00:03:37.676 --> 00:03:42.166
+Let&#x27;s say, how long would linear search take?
+
+00:03:42.166 --> 00:03:47.586
+And if we took the greatest number of steps here, it seems like seven.
+
+00:03:47.586 --> 00:03:48.086
+Right?
+
+00:03:48.086 --> 00:03:48.926
+So seven steps.
+
+00:03:48.926 --> 00:03:53.268
+We have to go through all the different people to find out have we found the person
+
+00:03:53.268 --> 00:03:54.576
+we&#x27;re looking for or not.
+
+00:03:54.576 --> 00:03:56.126
+So it seems like seven.
+
+00:03:56.126 --> 00:03:58.766
+What about binary search, though?
+
+00:03:58.766 --> 00:04:06.126
+What&#x27;s the greatest number of steps it would ever take if we had seven people?
+
+00:04:06.126 --> 00:04:09.196
+I&#x27;m seeing n over 2, or dividing it in half.
+
+00:04:09.196 --> 00:04:10.866
+And you&#x27;re almost there.
+
+00:04:10.866 --> 00:04:12.796
+It, in fact, is a logarithm.
+
+00:04:12.796 --> 00:04:16.566
+So a logarithm allows us to take something and divide it in half, divide it in half
+
+00:04:16.566 --> 00:04:18.156
+again, and divide it in half again.
+
+00:04:18.156 --> 00:04:23.468
+So it&#x27;s more appropriate here to say that linear search takes about seven steps, and
+
+00:04:23.468 --> 00:04:28.779
+binary search for this particular input of seven people takes log base 2 of 7, which
+
+00:04:28.779 --> 00:04:34.091
+basically means how many times we can divide 7 by 2, which turns out to be something
+
+00:04:34.091 --> 00:04:35.166
+like-- let&#x27;s see.
+
+00:04:35.166 --> 00:04:38.886
+Maybe three or so steps.
+
+00:04:38.886 --> 00:04:43.556
+So in the worst case, if you will, linear search takes seven steps.
+
+00:04:43.556 --> 00:04:49.175
+In the worst case, binary search takes far fewer, and therefore might
+
+00:04:49.175 --> 00:04:50.332
+be a better algorithm.

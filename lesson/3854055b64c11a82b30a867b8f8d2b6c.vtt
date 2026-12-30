@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.305
+But the way I think of it is, it&#x27;s the number guessing game, right?
+
+00:00:05.305 --> 00:00:09.525
+So I say to you, I&#x27;m thinking of a number between 0 and 100.
+
+00:00:09.525 --> 00:00:11.455
+Or in this case, maxVal.
+
+00:00:11.455 --> 00:00:15.675
+And your job is to guess, as quickly as possible, what number I&#x27;m thinking of.
+
+00:00:15.675 --> 00:00:20.675
+The only thing I can tell you is that you give me a guess and I&#x27;ll tell you if it&#x27;s
+
+00:00:20.675 --> 00:00:23.085
+higher or lower, or if it is the answer.
+
+00:00:23.085 --> 00:00:30.335
+So if I&#x27;m thinking of a number between 0 and 100, what&#x27;s the strategy?
+
+00:00:31.405 --> 00:00:32.315
+Binary search.
+
+00:00:32.315 --> 00:00:33.465
+Binary search, yeah.
+
+00:00:33.465 --> 00:00:34.505
+Binary search, right?
+
+00:00:34.505 --> 00:00:36.935
+So you&#x27;re going to start in the middle.
+
+00:00:36.935 --> 00:00:41.767
+You&#x27;re going to start at 50, and you&#x27;re going to say-- and I&#x27;m going to say, well,
+
+00:00:41.767 --> 00:00:44.125
+no, the number I&#x27;m thinking of is lower.
+
+00:00:44.125 --> 00:00:48.345
+So now you&#x27;re going to guess between 0 and 50, 25.
+
+00:00:48.345 --> 00:00:50.190
+And I&#x27;m going to say it&#x27;s higher.
+
+00:00:50.278 --> 00:00:53.528
+There&#x27;s still one catch.
+
+00:00:53.528 --> 00:00:55.698
+And what&#x27;s the catch?
+
+00:00:55.698 --> 00:00:59.268
+There&#x27;s an assumption to binary search.
+
+00:00:59.268 --> 00:01:03.608
+Binary search works only when what assumption is true?
+
+00:01:03.608 --> 00:01:04.538
+It&#x27;s sorted.
+
+00:01:04.538 --> 00:01:14.758
+The list is sorted because it depends on that piece of knowledge.
+
+00:01:16.000 --> 00:01:18.163
+I&#x27;m going to assume it&#x27;s sorted.
+
+00:01:18.163 --> 00:01:23.054
+And I&#x27;m going to pick an index that divides the list in half, just pick the midpoint
+
+00:01:23.054 --> 00:01:23.753
+in the list.
+
+00:01:23.753 --> 00:01:25.373
+And I&#x27;m going to check that value.
+
+00:01:25.373 --> 00:01:28.163
+I&#x27;m going to ask, is the element in the list at that point the
+
+00:01:28.163 --> 00:01:29.153
+thing I&#x27;m looking for?
+
+00:01:29.153 --> 00:01:31.783
+If it is, great, I&#x27;m done.
+
+00:01:31.783 --> 00:01:37.545
+If I&#x27;m not that lucky, I&#x27;m then going to ask, is it larger or smaller than the thing
+
+00:01:37.545 --> 00:01:38.643
+I&#x27;m looking for?
+
+00:01:38.643 --> 00:01:44.840
+And based on that, I&#x27;m either going to search the front half or the back
+
+00:01:44.840 --> 00:01:46.303
+half of the list.
+
+00:01:46.303 --> 00:01:48.323
+Ooh, that&#x27;s nice, OK?
+
+00:01:48.323 --> 00:01:52.783
+Because if you think about it, in something that was just a linear algorithm, at
+
+00:01:52.783 --> 00:01:55.403
+each step, I reduced the size the problem by 1.
+
+00:01:55.403 --> 00:02:01.320
+I went from a problem of size n to a problem of size n minus 1 to a problem of size
+
+00:02:01.320 --> 00:02:02.033
+n minus 2.
+
+00:02:02.033 --> 00:02:04.703
+Here, I&#x27;m taking a problem of size n.
+
+00:02:04.703 --> 00:02:10.863
+I&#x27;m reducing it to n/2 in one step, because I can throw half the list away.
+
+00:02:10.863 --> 00:02:13.723
+So this is a version of divide and conquer, things we&#x27;ve seen before.
+
+00:02:13.723 --> 00:02:16.792
+I&#x27;m breaking it down into smaller versions of the problem.
+
+00:02:16.792 --> 00:02:18.937
+Bisection search-- I&#x27;m going to give it a list of numbers.
+
+00:02:18.937 --> 00:02:22.257
+I&#x27;m going to give it something I&#x27;m looking for.
+
+00:02:22.257 --> 00:02:23.517
+We can walk through this code.
+
+00:02:23.517 --> 00:02:26.437
+Hopefully it&#x27;s something that you&#x27;re going to be able to recognize pretty clearly.
+
+00:02:26.437 --> 00:02:31.277
+It says if the list is empty, there&#x27;s nothing there, the thing I&#x27;m looking for can&#x27;t
+
+00:02:31.277 --> 00:02:32.717
+be there, I return False.
+
+00:02:32.717 --> 00:02:37.827
+If there&#x27;s exactly one element in the list, then I just check it.
+
+00:02:37.827 --> 00:02:40.207
+If that thing&#x27;s the thing I&#x27;m looking for, return True.
+
+00:02:40.207 --> 00:02:41.307
+Otherwise, return False.
+
+00:02:41.307 --> 00:02:43.797
+So I&#x27;m just going to return the value there.
+
+00:02:43.797 --> 00:02:50.231
+Otherwise, find the midpoint-- notice the integer division here-- find the midpoint
+
+00:02:50.231 --> 00:02:52.247
+in that list and check it.
+
+00:02:52.247 --> 00:02:57.250
+In particular, say, if the thing at the midpoint is bigger than the thing I&#x27;m
+
+00:02:57.250 --> 00:03:02.708
+looking for, then I&#x27;m going to return a recursive call to this function only looking
+
+00:03:02.708 --> 00:03:04.657
+at the first half of the list.
+
+00:03:04.657 --> 00:03:06.477
+I&#x27;m just slicing into it.
+
+00:03:06.477 --> 00:03:12.427
+Otherwise, I&#x27;ll do the same thing on the second half of the list.
+
+00:03:12.427 --> 00:03:15.833
+Nice, this is implementing exactly what I said.

@@ -1,0 +1,379 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.442
+So what&#x27;s the solution here?
+
+00:00:01.442 --> 00:00:05.831
+Well, we actually need to be a little more clever when it comes
+
+00:00:05.831 --> 00:00:07.502
+to making actual copies.
+
+00:00:07.502 --> 00:00:12.832
+Up until now, super simple to copy integers, chars, floats, longs, doubles.
+
+00:00:12.832 --> 00:00:17.477
+All of those primitive data types, super simple because code like that, on line 10,
+
+00:00:17.477 --> 00:00:18.372
+would just work.
+
+00:00:18.372 --> 00:00:22.862
+But, whenever you&#x27;re talking about something fancier like a string, which isn&#x27;t one
+
+00:00:22.862 --> 00:00:27.297
+location-- it&#x27;s sort of a sequence of locations, someone&#x27;s got to do the hard work
+
+00:00:27.297 --> 00:00:31.841
+of allocating another chunk of memory, copying the characters from old into new, and
+
+00:00:31.841 --> 00:00:33.842
+somehow keeping track of all of that.
+
+00:00:33.842 --> 00:00:37.558
+Now, we&#x27;ll do this ourselves in just a moment, but, thankfully, there&#x27;s going to be
+
+00:00:37.558 --> 00:00:39.752
+a library that can make our lives easier instead.
+
+00:00:39.752 --> 00:00:43.142
+So let me go ahead and do this.
+
+00:00:43.142 --> 00:00:50.102
+Let me propose that we, in VS Code, improve this code as follows.
+
+00:00:50.102 --> 00:00:57.267
+Instead of just blindly copying s and calling it t, I&#x27;m going to actually use a new
+
+00:00:57.267 --> 00:00:59.252
+function called malloc.
+
+00:00:59.252 --> 00:01:00.752
+We haven&#x27;t needed this before.
+
+00:01:00.752 --> 00:01:03.482
+It&#x27;s among the remaining tools in our toolkit in C.
+
+00:01:03.482 --> 00:01:05.822
+But malloc stands for memory allocation.
+
+00:01:05.822 --> 00:01:10.262
+And it&#x27;s a function that super simply lets you pass in as input a number.
+
+00:01:10.262 --> 00:01:12.422
+How many bytes of memory do you want?
+
+00:01:12.422 --> 00:01:15.122
+And it will hand you back a chunk of memory.
+
+00:01:15.122 --> 00:01:19.267
+Specifically, it will hand you back the address of that chunk of memory,
+
+00:01:19.267 --> 00:01:23.182
+specifically, the address of the first byte of that chunk of memory.
+
+00:01:23.182 --> 00:01:24.252
+Free is the opposite.
+
+00:01:24.252 --> 00:01:27.488
+Once you&#x27;re done with this memory, you can call free and give it back to the
+
+00:01:27.488 --> 00:01:29.872
+computer so that you don&#x27;t eventually run out of memory.
+
+00:01:29.872 --> 00:01:31.622
+You can give things back when you&#x27;re done.
+
+00:01:32.029 --> 00:01:36.779
+Well, let me actually go into, say, my computer&#x27;s memory again and propose that, if
+
+00:01:36.779 --> 00:01:41.473
+what I had before was this situation, where s is pointing at this chunk of memory,
+
+00:01:41.473 --> 00:01:46.280
+and t was accidentally pointing in that same chunk of memory, what we really want to
+
+00:01:46.280 --> 00:01:48.799
+do is have t point at a new chunk of memory.
+
+00:01:48.799 --> 00:01:51.709
+And malloc is what gives us this chunk of memory.
+
+00:01:51.709 --> 00:01:57.386
+And then using that for loop, can I copy the H, the I, the exclamation point, and
+
+00:01:57.386 --> 00:01:59.069
+even the backslash zero.
+
+00:01:59.069 --> 00:02:04.557
+So now, this is a little subtle, but malloc is what gives me access to this new
+
+00:02:04.557 --> 00:02:05.669
+chunk of memory.
+
+00:02:05.669 --> 00:02:10.109
+Malloc takes one argument, the number of bytes that you want it to find for you.
+
+00:02:10.109 --> 00:02:11.069
+Take a guess.
+
+00:02:11.069 --> 00:02:16.019
+What value is malloc returning?
+
+00:02:16.019 --> 00:02:21.269
+Conceptually, it&#x27;s returning a chunk of memory, but that&#x27;s kind of handwavy.
+
+00:02:21.269 --> 00:02:23.249
+What might malloc actually be returning?
+
+00:02:23.249 --> 00:02:25.729
+Maybe the pointer to the first character?
+
+00:02:25.729 --> 00:02:30.543
+Perfect. malloc is returning the address of that chunk of memory,
+
+00:02:30.543 --> 00:02:32.099
+not the last address.
+
+00:02:32.099 --> 00:02:33.269
+The first address.
+
+00:02:33.269 --> 00:02:35.099
+And here&#x27;s a difference with strings.
+
+00:02:35.099 --> 00:02:38.759
+This chunk of memory is not magically terminated with null for you.
+
+00:02:38.759 --> 00:02:43.007
+I had to do that with for loop. malloc, and in turn, your operating system, does
+
+00:02:43.007 --> 00:02:45.609
+keep track of how big these chunks of memory are.
+
+00:02:45.609 --> 00:02:50.146
+So even though it&#x27;s only returning the address of the first byte of that memory, the
+
+00:02:50.146 --> 00:02:54.629
+operating system is going to know that it used up four bytes here, four bytes here.
+
+00:02:54.629 --> 00:02:57.961
+And it will keep track of that so that it doesn&#x27;t give you an overlapping address in
+
+00:02:57.961 --> 00:02:59.429
+the future because that would be bad.
+
+00:02:59.429 --> 00:03:00.719
+Your data would get corrupted.
+
+00:03:00.719 --> 00:03:04.259
+But you, similarly, have to remember or figure out how many
+
+00:03:04.259 --> 00:03:06.119
+bytes are available thereafter.
+
+00:03:06.119 --> 00:03:10.958
+It&#x27;s up to you to manage it, as by putting a null character there yourself.
+
+00:03:10.958 --> 00:03:15.815
+However, there&#x27;s one other function recall that was on our cheat sheet a moment ago,
+
+00:03:15.815 --> 00:03:19.590
+whereby malloc is accompanied by one other function called Free.
+
+00:03:19.590 --> 00:03:21.570
+So Free is the opposite of malloc.
+
+00:03:21.570 --> 00:03:25.505
+When you&#x27;re done with your computer&#x27;s memory, you&#x27;re supposed to give it back to
+
+00:03:25.505 --> 00:03:28.800
+Windows, to Mac OS, to Linux so it can reuse it for something else.
+
+00:03:28.800 --> 00:03:32.768
+And frankly, if you&#x27;ve ever been using your computer for hours on end, days on end,
+
+00:03:32.768 --> 00:03:36.783
+and maybe it&#x27;s getting slower, and slower, maybe it&#x27;s Photoshop, maybe it&#x27;s a really
+
+00:03:36.783 --> 00:03:40.320
+big document, generally, really big files consume lots and lots of memory.
+
+00:03:40.320 --> 00:03:44.504
+If the humans who wrote that software, be it Photoshop or something else, wrote
+
+00:03:44.504 --> 00:03:48.846
+buggy code and kept using malloc, malloc, malloc, malloc, asking for more and more
+
+00:03:48.846 --> 00:03:52.871
+memory, but they never call the opposite function, Free, your computer might
+
+00:03:52.871 --> 00:03:54.300
+actually run out of memory.
+
+00:03:54.300 --> 00:03:58.200
+And typically, the symptom is that it gets so darn slow it becomes annoying to use.
+
+00:03:58.200 --> 00:04:01.754
+And frankly, the mouse starts moving very slowly, maybe the thing freezes
+
+00:04:01.754 --> 00:04:03.360
+altogether, the computer crashes.
+
+00:04:03.360 --> 00:04:05.560
+Bad things happen when you run out of memory.
+
+00:04:05.560 --> 00:04:11.246
+So in my case here, if I go back to VS Code, it&#x27;s actually on me in this language
+
+00:04:11.246 --> 00:04:16.931
+called C to actually manage the memory myself so that, when I have called malloc,
+
+00:04:16.931 --> 00:04:20.230
+thereafter, I had better free that same memory.
+
+00:04:20.230 --> 00:04:21.900
+Now, I don&#x27;t want to free it right away.
+
+00:04:21.900 --> 00:04:23.370
+I want to free it when I&#x27;m done with it.
+
+00:04:23.370 --> 00:04:29.401
+So frankly, the very last thing I&#x27;m going to do in my program here is called Free on
+
+00:04:29.401 --> 00:04:32.200
+t because t is what I malloced up here.
+
+00:04:32.200 --> 00:04:35.443
+So at the very bottom of my program, I should free t.
+
+00:04:35.443 --> 00:04:37.065
+And then just to be super
+
+00:04:37.065 --> 00:04:41.190
+nitpicky, let me return zero just to signify success at this point.
+
+00:04:41.190 --> 00:04:44.940
+Now, there&#x27;s a slight asymmetry, which is a little inconsistent here.
+
+00:04:44.940 --> 00:04:49.715
+Even though getstring, I&#x27;m going to imply, is still allocating memory for me, it
+
+00:04:49.715 --> 00:04:54.190
+actually does use malloc. getstring and CS50&#x27;s other functions are special.
+
+00:04:54.190 --> 00:04:59.518
+They manage memory for you, so you do not and should not free memory that getstring
+
+00:04:59.518 --> 00:05:00.480
+returns to you.
+
+00:05:00.480 --> 00:05:01.830
+We handle all of that for you.
+
+00:05:01.830 --> 00:05:05.290
+But that&#x27;s a training wheel that&#x27;s going to be taken off as of this week anyway, so
+
+00:05:05.290 --> 00:05:06.040
+it&#x27;s kind of moot.
+
+00:05:06.040 --> 00:05:07.020
+So not to worry.
+
+00:05:07.020 --> 00:05:10.998
+But I&#x27;m only freeing memory that malloced.
+
+00:05:11.120 --> 00:05:15.177
+On line 15, I&#x27;m asking the computer for memory, and it&#x27;s going to hand me those 4
+
+00:05:15.177 --> 00:05:17.680
+bytes, but technically I&#x27;m never giving them back.
+
+00:05:17.800 --> 00:05:21.296
+And so even though this program is so short that it&#x27;s going to quit pretty soon and
+
+00:05:21.296 --> 00:05:24.665
+it&#x27;s not a big deal, the computer will automatically reclaim that memory in long
+
+00:05:24.665 --> 00:05:27.950
+running programs that like servers or things that are running for a long time.
+
+00:05:28.340 --> 00:05:30.760
+If you use Malock and ask for memory but never give.
+
+00:05:30.840 --> 00:05:33.630
+Back to the computer, never free it, so to speak.
+
+00:05:33.800 --> 00:05:37.910
+Your computer might get slower and slower and slower and slower, essentially because
+
+00:05:37.910 --> 00:05:41.921
+it&#x27;s running out of memory, not physically, but the computer thinks it&#x27;s using all
+
+00:05:41.921 --> 00:05:44.220
+of its memory even if it&#x27;s not actively in use.
+
+00:05:44.360 --> 00:05:49.516
+You, as the human know best and so at the end of this program, when I am completely
+
+00:05:49.516 --> 00:05:52.661
+done with T, you should similarly call free of T.
+
+00:05:52.661 --> 00:05:54.548
+Passing in the address that you
+
+00:05:54.548 --> 00:05:59.020
+allocated previously so that the operating system gets that memory back.
+
+00:05:59.090 --> 00:06:00.990
+If you don&#x27;t do that, it&#x27;s what&#x27;s called a memory leak.
+
+00:06:01.110 --> 00:06:06.207
+If you&#x27;ve ever used a Mac program, a Windows program, iPhone or Android program that
+
+00:06:06.207 --> 00:06:11.304
+some of how it&#x27;s just getting slower and slower and slower and slower, that is often
+
+00:06:11.304 --> 00:06:15.915
+a symptom of a human having messed up and not freeing memory that they don&#x27;t
+
+00:06:15.915 --> 00:06:17.250
+actually need anymore.
+
+00:06:18.019 --> 00:06:22.287
+So with memory, a lot of things can go wrong and in fact, a question came up during
+
+00:06:22.287 --> 00:06:26.453
+the break about whether or not I should have also called free on S, which was the
+
+00:06:26.453 --> 00:06:28.869
+string that I actually got back from GetString.
+
+00:06:28.979 --> 00:06:30.353
+The short answer is no.
+
+00:06:30.353 --> 00:06:33.101
+This has been a deliberate choice over the past several
+
+00:06:33.101 --> 00:06:37.327
+weeks whereby the implementation by CS 50 of GetString automatically frees memory
+
+00:06:37.327 --> 00:06:40.979
+that it has given to you once it is no longer needed, so that&#x27;s a bit.
+
+00:06:41.089 --> 00:06:42.339
+Magic underneath the hood.
+
+00:06:42.509 --> 00:06:45.909
+Once those once you no longer use that though that feature goes away.
+
+00:06:46.079 --> 00:06:50.394
+But because I actually used Mao to get my memory for T, I did have
+
+00:06:50.394 --> 00:06:52.289
+to free that specific memory.
+
+00:06:52.319 --> 00:06:56.589
+So the rule of thumb quite simply is if you mallocked it, you must free it.
+
+00:06:56.589 --> 00:07:00.989
+If we get string mallocked it, you do not have to free it yourself.

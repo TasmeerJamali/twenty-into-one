@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.018
+Incidentally, the time of the first arrival has a PDF whose form is quite simple.
+
+00:00:06.018 --> 00:00:09.708
+If you let k equal to one here, this term disappears.
+
+00:00:09.708 --> 00:00:12.168
+That term becomes a one.
+
+00:00:12.168 --> 00:00:15.738
+You&#x27;re left with just lambda, e to the minus lambda.
+
+00:00:15.738 --> 00:00:19.068
+And you recognize it, it&#x27;s the exponential distribution.
+
+00:00:19.068 --> 00:00:23.542
+So the time until the first arrival in a Poisson process
+
+00:00:23.542 --> 00:00:25.690
+is an exponential distribution.
+
+00:00:25.708 --> 00:00:31.298
+So think of a process where you have a light bulb.
+
+00:00:31.298 --> 00:00:34.861
+The time at the light bulb burns out, you can model it by
+
+00:00:34.861 --> 00:00:36.798
+an exponential random variable.
+
+00:00:39.618 --> 00:00:46.662
+And suppose that they tell you that so far, we&#x27;re are sitting at some time, T.
+
+00:00:46.662 --> 00:00:47.543
+And I
+
+00:00:47.543 --> 00:00:52.448
+tell you that the light bulb has not yet burned out.
+
+00:00:52.448 --> 00:00:56.228
+What does this tell you about the future of the light bulb?
+
+00:00:56.228 --> 00:01:01.658
+Is the fact that they didn&#x27;t burn out, so far, is it good news or is it bad news?
+
+00:01:01.658 --> 00:01:07.559
+Would you rather keep this light bulb that has worked for t times steps
+
+00:01:07.559 --> 00:01:08.888
+and is still OK?
+
+00:01:08.888 --> 00:01:15.678
+Or would you rather use a new light bulb that starts new at that point in time?
+
+00:01:15.678 --> 00:01:21.158
+Because of the memorylessness property, the past of that light bulb doesn&#x27;t matter.
+
+00:01:21.158 --> 00:01:27.043
+So the future of this light bulb is statistically the same as the future
+
+00:01:27.043 --> 00:01:28.678
+of a new light bulb.
+
+00:01:28.678 --> 00:01:32.100
+For both of them, the time until they burn out is going to
+
+00:01:32.100 --> 00:01:34.518
+be described an exponential distribution.
+
+00:01:34.518 --> 00:01:42.067
+So one way that people described the situation is to say that used is exactly as
+
+00:01:42.067 --> 00:01:43.388
+good as a new.
+
+00:01:43.388 --> 00:01:47.158
+So a used on is no worse than a new one.
+
+00:01:47.158 --> 00:01:49.888
+A used one is no better than a new one.
+
+00:01:49.888 --> 00:01:55.672
+So a used light bulb that hasn&#x27;t yet burnt out is exactly as good as
+
+00:01:55.672 --> 00:01:57.118
+a new light bulb.
+
+00:01:57.292 --> 00:01:59.608
+You start at time 0.
+
+00:01:59.608 --> 00:02:05.448
+There&#x27;s going to be a time at which the first arrival occurs, and call that time T1.
+
+00:02:05.448 --> 00:02:11.788
+This time turns out to have an exponential distribution with parameter lambda.
+
+00:02:11.788 --> 00:02:18.748
+Once you get an arrival, it&#x27;s as if the process starts fresh.
+
+00:02:18.748 --> 00:02:22.572
+The best way to understand why this is the case is by thinking in terms of the
+
+00:02:22.572 --> 00:02:24.288
+analogy with the Bernoulli process.
+
+00:02:24.288 --> 00:02:29.199
+If you believe that statement for the Bernoulli process, since this is a limiting
+
+00:02:29.199 --> 00:02:30.958
+case, it should also be true.
+
+00:02:30.958 --> 00:02:36.486
+So starting from this time, we&#x27;re going to wait a random amount of time until we get
+
+00:02:36.486 --> 00:02:40.698
+the second arrival This random amount of time, let&#x27;s call it T2.
+
+00:02:40.698 --> 00:02:44.604
+This time, T2 is also going to have an exponential distribution
+
+00:02:44.604 --> 00:02:46.588
+with the same parameter, lambda.
+
+00:02:46.588 --> 00:02:50.332
+And these two are going to be independent of each other.

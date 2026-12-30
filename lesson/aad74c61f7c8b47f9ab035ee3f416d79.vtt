@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.681 --> 00:00:09.396
+And then, I&#x27;m thinking-- remembering about this similar stuff-- I&#x27;m thinking that S
+
+00:00:09.396 --> 00:00:15.171
+is similar to a matrix that just shows the eigenvalues.
+
+00:00:15.171 --> 00:00:23.954
+So S is similar to-- I&#x27;m going to put in an M-- well, I&#x27;m going to connect S-- that
+
+00:00:23.954 --> 00:00:30.621
+matrix-- with the eigenvalue matrix, which has the eigenvalues.
+
+00:00:30.621 --> 00:00:39.721
+So here is my-- everybody calls that matrix capital lambda, because everybody calls
+
+00:00:39.721 --> 00:00:43.011
+the eigenvalues little lambda.
+
+00:00:43.011 --> 00:00:47.791
+So the matrix that has them is called capital lambda.
+
+00:00:47.791 --> 00:00:54.593
+And I-- my claim is that these guys are similar-- that this matrix, S, that you&#x27;re
+
+00:00:54.593 --> 00:01:00.028
+seeing up there-- I believe there is an M I believe there is an M.
+
+00:01:00.028 --> 00:01:01.478
+So that S-- what
+
+00:01:01.478 --> 00:01:02.971
+did I put in here?
+
+00:01:02.971 --> 00:01:04.831
+So I&#x27;m following this pattern.
+
+00:01:04.831 --> 00:01:13.051
+I believe that there would be an M and an M inverse, so that this would mean that.
+
+00:01:13.051 --> 00:01:15.331
+And that&#x27;s nice.
+
+00:01:15.331 --> 00:01:21.186
+First of all, it would confirm that the eigenvalues stay the same,
+
+00:01:21.186 --> 00:01:23.671
+which was certain to happen.
+
+00:01:23.671 --> 00:01:29.181
+And then it would also mean that I had got a diagonal matrix.
+
+00:01:29.181 --> 00:01:32.411
+And of course, that&#x27;s a natural goal-- to get a diagonal matrix.
+
+00:01:35.001 --> 00:01:42.971
+So we might hope that the M that gets us there is like an important matrix.
+
+00:01:42.971 --> 00:01:44.981
+So do you see what I&#x27;m doing here?
+
+00:01:44.981 --> 00:01:49.811
+It comes under the heading of diagonalizing a matrix.
+
+00:01:49.811 --> 00:01:52.505
+I start with a matrix, S.
+
+00:01:52.505 --> 00:01:54.301
+I find it&#x27;s eigenvalues.
+
+00:01:54.301 --> 00:01:56.881
+They go on into lambda.
+
+00:01:56.881 --> 00:02:05.441
+And I believe I can find an M, so that I see they&#x27;re similar.
+
+00:02:08.141 --> 00:02:12.981
+Well, this is where we use eigenvectors and eigenvalues.
+
+00:02:12.981 --> 00:02:23.212
+So recall, that we can take any matrix A that&#x27;s diagonalizable and write it as U D U
+
+00:02:23.212 --> 00:02:33.077
+inverse, where D is a diagonal matrix and this matrix U is a matrix whose columns
+
+00:02:33.077 --> 00:02:34.625
+correspond to the eigenvectors of A.

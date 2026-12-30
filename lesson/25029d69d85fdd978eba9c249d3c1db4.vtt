@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.277 --> 00:00:06.965
+For those interested, it&#x27;s called stack-based, where you sort of move the code over
+
+00:00:06.965 --> 00:00:10.027
+one at a time as it&#x27;s being performed.
+
+00:00:10.027 --> 00:00:11.647
+And it gives some flexibility.
+
+00:00:11.647 --> 00:00:18.848
+And back to Emily&#x27;s question about why there was lock time, or Shimon&#x27;s, scripting
+
+00:00:18.848 --> 00:00:25.874
+code allows for some conditionality, that it appears that Nakamoto was trying to
+
+00:00:25.874 --> 00:00:32.109
+give some ability to condition a transaction on events, but not so much
+
+00:00:32.109 --> 00:00:38.257
+conditionality, so much flexibility, that he needed a Turing complete.
+
+00:00:38.257 --> 00:00:41.257
+So he kind of, I&#x27;m going to say, chose a midway place.
+
+00:00:43.837 --> 00:00:49.687
+I believe, you could have created Bitcoin and say there was no scripting language.
+
+00:00:49.687 --> 00:00:57.647
+It was just going to be a straight instruction, moving this input to another output.
+
+00:00:57.647 --> 00:01:02.807
+Created a little bit of computer code, but not a lot.
+
+00:01:02.807 --> 00:01:07.607
+That&#x27;s what I think of the economics and the marketplace for this.
+
+00:01:08.167 --> 00:01:17.207
+But Satoshi Nakamoto decided to put a little bit of computer programming inside.
+
+00:01:17.207 --> 00:01:22.378
+And I&#x27;m not going to get the count right, but there&#x27;s several hundred, but not
+
+00:01:22.378 --> 00:01:26.488
+several thousand, little operations and codes that you can use
+
+00:01:26.488 --> 00:01:27.947
+in the Bitcoin script.
+
+00:01:27.947 --> 00:01:34.301
+It&#x27;s not Turing complete, which means you can&#x27;t do a lot of the things that you can
+
+00:01:34.301 --> 00:01:37.287
+do in all the rest of computer science.
+
+00:01:37.287 --> 00:01:39.897
+But it&#x27;s more secure.
+
+00:01:39.897 --> 00:01:42.537
+In essence, it has fewer attack vectors.
+
+00:01:42.537 --> 00:01:46.000
+It&#x27;s harder to bring down a little bit.

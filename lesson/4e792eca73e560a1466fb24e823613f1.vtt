@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.045 --> 00:00:03.075
+How do we check that four vectors are linearly independent?
+
+00:00:03.075 --> 00:00:05.205
+Well, there&#x27;s a couple of different ways.
+
+00:00:05.205 --> 00:00:08.015
+But here&#x27;s what we&#x27;re going to do.
+
+00:00:08.015 --> 00:00:11.745
+We&#x27;re going to put these vectors as rows of a matrix.
+
+00:00:11.745 --> 00:00:14.475
+And then we&#x27;ll do elimination.
+
+00:00:14.475 --> 00:00:19.975
+And when we get to the end, the rows that have pivots are the independent ones.
+
+00:00:19.975 --> 00:00:21.625
+So let&#x27;s do that.
+
+00:00:24.165 --> 00:00:43.145
+1, 1, -2, 0, -1; 1, 2, 0, -4, 1; 0, 1, 3, -3, 2; 2, 3, 0, -2, 0.
+
+00:00:44.317 --> 00:00:48.908
+And how do you know if a set of vectors that you choose for your
+
+00:00:48.908 --> 00:00:50.917
+basis is linearly dependent?
+
+00:00:50.917 --> 00:00:55.997
+Well, again, you just find the determinant of that matrix.
+
+00:00:55.997 --> 00:01:01.467
+And if it&#x27;s zero, those vectors are linearly dependent.
+
+00:01:01.467 --> 00:01:08.284
+So what that corresponds to is you&#x27;re taking your data and when you transform it
+
+00:01:08.284 --> 00:01:15.016
+into a new basis, if the determinant of that matrix F is zero, then what you&#x27;re
+
+00:01:15.016 --> 00:01:20.129
+doing is you&#x27;re taking those data and transforming them to a
+
+00:01:20.129 --> 00:01:23.197
+space where they&#x27;re being collapsed.
+
+00:01:23.197 --> 00:01:30.235
+Let&#x27;s say if you&#x27;re in three dimensions, those data are being collapsed onto a plane
+
+00:01:30.235 --> 00:01:31.827
+or onto a line, OK?
+
+00:01:31.827 --> 00:01:35.947
+And that means you can&#x27;t undo that transformation, all right?
+
+00:01:35.947 --> 00:01:40.917
+And the way to tell whether you&#x27;ve got that problem is looking at the determinant.

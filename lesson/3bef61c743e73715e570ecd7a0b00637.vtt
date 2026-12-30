@@ -1,0 +1,268 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.693
+It has a very simple formula.
+
+00:00:01.693 --> 00:00:06.548
+The goal, if you&#x27;re unfamiliar, is you have birds that you control by a sling shot
+
+00:00:06.548 --> 00:00:08.383
+on the left side of the screen.
+
+00:00:08.383 --> 00:00:13.086
+And then these pigs that have stolen your eggs, you&#x27;re trying to destroy them or
+
+00:00:13.086 --> 00:00:16.319
+kill them by knocking down their fortresses made out of
+
+00:00:16.319 --> 00:00:18.553
+various materials, wood, glass, metal.
+
+00:00:18.553 --> 00:00:20.173
+And you get a few different bird types.
+
+00:00:20.173 --> 00:00:23.833
+But the gist of it is, basically, just sling shot a bird into
+
+00:00:23.833 --> 00:00:25.633
+some structure, knock it down.
+
+00:00:25.633 --> 00:00:30.665
+And the whole entire underlying mechanism for how things work is via a physics
+
+00:00:30.665 --> 00:00:35.762
+engine, which we&#x27;ll talk about today in lecture, called Box2D Probably the most
+
+00:00:35.762 --> 00:00:37.633
+ubiquitous 2D physics engine.
+
+00:00:37.633 --> 00:00:40.423
+But that&#x27;s the overall structure of the game.
+
+00:00:40.423 --> 00:00:44.313
+It&#x27;s literally just throwing things into structures, knocking them down.
+
+00:00:44.609 --> 00:00:48.202
+So we have the world, which encapsulates everything, all the
+
+00:00:48.202 --> 00:00:49.699
+bodies, all the fixtures.
+
+00:00:49.699 --> 00:00:54.834
+And then we have the bodies, which are the entities in our game world that have
+
+00:00:54.834 --> 00:00:57.109
+position and velocity, effectively.
+
+00:00:57.109 --> 00:01:03.890
+The last key ingredient here that will allow us to create interactions between the
+
+00:01:03.890 --> 00:01:06.619
+bodies that we have are fixtures.
+
+00:01:06.619 --> 00:01:12.548
+And fixtures, all a fixture is, is this abstract object that will allow you to
+
+00:01:12.548 --> 00:01:14.449
+attach a shape to a body.
+
+00:01:14.449 --> 00:01:16.269
+So bodies are shapeless by default.
+
+00:01:16.269 --> 00:01:17.539
+They don&#x27;t have a shape.
+
+00:01:17.539 --> 00:01:22.729
+They are just a container that has position velocity, effectively.
+
+00:01:22.729 --> 00:01:24.809
+But they don&#x27;t interact with anything else.
+
+00:01:24.809 --> 00:01:28.070
+And they don&#x27;t know how to interact with anything else until you
+
+00:01:28.070 --> 00:01:29.089
+give them a fixture.
+
+00:01:29.089 --> 00:01:32.969
+And the fixture you will give the body and a shape.
+
+00:01:32.969 --> 00:01:37.853
+So for example, if you want the bird that we were looking at earlier, the alien, the
+
+00:01:37.853 --> 00:01:42.679
+round alien, we create a body for it in our world, which doesn&#x27;t mean anything yet.
+
+00:01:42.679 --> 00:01:46.609
+But we say, I&#x27;m going to attach a fixture to that alien.
+
+00:01:46.609 --> 00:01:48.559
+I&#x27;m going to give it a circle shape.
+
+00:01:48.559 --> 00:01:53.478
+And it&#x27;ll then know whenever it performs any calculations, that that alien should
+
+00:01:53.478 --> 00:01:55.969
+interact with things as if it were round.
+
+00:01:55.969 --> 00:02:00.959
+And therefore trigger collisions based on a circular hitbox, as opposed to a
+
+00:02:00.959 --> 00:02:03.979
+rectangular or polygonal hitbox, as we&#x27;ll see.
+
+00:02:03.979 --> 00:02:09.291
+Fixtures, in addition to attaching shapes to bodies, which will, as said here,
+
+00:02:09.291 --> 00:02:14.809
+influence how they collide with other bodies, they have density, which we&#x27;ll see.
+
+00:02:14.809 --> 00:02:19.380
+So that things with higher density obviously will fall faster, or not fall faster,
+
+00:02:19.380 --> 00:02:22.669
+but they will influence things as if they have more weight.
+
+00:02:22.669 --> 00:02:26.459
+They will push things farther when they collide with them.
+
+00:02:26.459 --> 00:02:28.909
+They also have friction and they have restitution.
+
+00:02:28.909 --> 00:02:30.919
+Restitution is bounciness.
+
+00:02:30.919 --> 00:02:35.543
+So if something, if we had our alien, no restitution when it hits the ground it&#x27;ll
+
+00:02:35.543 --> 00:02:36.389
+just fall flat.
+
+00:02:36.389 --> 00:02:39.887
+But if we give it a higher restitution it will actually bounce when
+
+00:02:39.887 --> 00:02:40.879
+it hits the ground.
+
+00:02:40.879 --> 00:02:44.250
+And therefore interact with the world a little bit differently.
+
+00:02:44.250 --> 00:02:47.875
+So I alluded to having three different body types before,
+
+00:02:47.875 --> 00:02:49.967
+static, dynamic, and kinematic.
+
+00:02:49.967 --> 00:02:55.340
+So a static body will exist in our world but not actually be affected by gravity or
+
+00:02:55.340 --> 00:02:57.347
+the collision of anything else.
+
+00:02:57.347 --> 00:03:01.086
+Things can hit it and bounce off of it and do their own thing, but the static body
+
+00:03:01.086 --> 00:03:03.047
+will never be influenced by something else.
+
+00:03:03.047 --> 00:03:07.077
+It exists as some sort of permanent structure, almost like the ground.
+
+00:03:07.077 --> 00:03:11.194
+You don&#x27;t really affect the ground by moving into it and bouncing into it, unless
+
+00:03:11.194 --> 00:03:12.617
+you do it with enough force.
+
+00:03:12.617 --> 00:03:18.347
+But in our Box2D world, a static body cannot be influenced by anything else.
+
+00:03:18.347 --> 00:03:21.027
+A dynamic body is the opposite.
+
+00:03:21.027 --> 00:03:26.567
+It has the full simulation of Box2D.
+
+00:03:26.567 --> 00:03:30.047
+Gravity affects it, things collide into it, it will bounce off of them.
+
+00:03:30.047 --> 00:03:32.267
+It&#x27;ll do what you would expect a normal body to do.
+
+00:03:32.267 --> 00:03:36.407
+If I throw a ball in this room and it hits the wall, it&#x27;s a dynamic body.
+
+00:03:36.407 --> 00:03:39.197
+The walls are the static bodies in this case.
+
+00:03:39.197 --> 00:03:42.977
+And then a kinematic body is a hybrid between the two.
+
+00:03:42.977 --> 00:03:49.060
+It&#x27;s something that can move and can rotate and do things, but it&#x27;s not influenced
+
+00:03:49.060 --> 00:03:51.657
+by other objects colliding with it.
+
+00:03:51.657 --> 00:03:56.340
+So, for example, if I have a platform that&#x27;s just spinning indefinitely, but it&#x27;s
+
+00:03:56.340 --> 00:04:00.040
+not being affected by gravity and it doesn&#x27;t move when I hit it,
+
+00:04:00.040 --> 00:04:01.427
+that&#x27;s a kinematic body.
+
+00:04:01.427 --> 00:04:05.389
+It&#x27;s still moving and it&#x27;s semi-static and it influences other things,
+
+00:04:05.389 --> 00:04:06.917
+but it&#x27;s not purely static.
+
+00:04:06.917 --> 00:04:09.915
+It does have a little bit of behavior that it can grant it.
+
+00:04:10.589 --> 00:04:15.689
+And with every collision in Box2D, there are four callbacks that take place.
+
+00:04:15.689 --> 00:04:20.736
+There&#x27;s begin contact, so when two things begin to overlap or begin
+
+00:04:20.736 --> 00:04:22.469
+to contact one another.
+
+00:04:22.469 --> 00:04:27.829
+End contact, so once that ends, once two objects are pushed away from each other.
+
+00:04:27.829 --> 00:04:32.113
+Presolved, which happens right before the collision actually gets solved in Box2D,
+
+00:04:32.113 --> 00:04:35.039
+meaning that the things get pushed away from each other.
+
+00:04:35.039 --> 00:04:38.969
+And then postsolved, meaning right after they get pushed away from each other.
+
+00:04:38.969 --> 00:04:44.459
+And the postsolved in particular is interesting because it gets the information
+
+00:04:44.459 --> 00:04:47.379
+about how the collision needed to resolve.
+
+00:04:47.379 --> 00:04:53.489
+So how much velocity or rotation needed to happen within that interaction.
+
+00:04:53.489 --> 00:04:57.179
+And we will not be using end contact, presolve, or postsolve.
+
+00:04:57.179 --> 00:05:01.342
+We will only be using begin contact because, really, that&#x27;s all we need in order to
+
+00:05:01.342 --> 00:05:03.449
+model the behavior that we&#x27;re looking for.
+
+00:05:03.449 --> 00:05:06.943
+Because anything that happens in our game we can just figure it out as soon as two
+
+00:05:06.943 --> 00:05:08.009
+objects touch each other.

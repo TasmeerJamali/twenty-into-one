@@ -1,0 +1,241 @@
+WEBVTT
+
+00:00:00.057 --> 00:00:03.097
+The idea of radix sort is simple.
+
+00:00:03.097 --> 00:00:06.587
+It&#x27;s actually kind of the Excel spreadsheet approach.
+
+00:00:06.587 --> 00:00:13.407
+We&#x27;re going to imagine we want to break each integer into a bunch of columns.
+
+00:00:25.297 --> 00:00:26.677
+How do we do that?
+
+00:00:26.677 --> 00:00:30.970
+Well, the way we normally write down numbers, except not necessarily in decimal, in
+
+00:00:30.970 --> 00:00:31.943
+some arbitrary base b.
+
+00:00:31.943 --> 00:00:34.134
+So I say, oh, an integer in base b.
+
+00:00:34.134 --> 00:00:35.108
+Well then there&#x27;s the
+
+00:00:35.108 --> 00:00:39.245
+least significant digit and then the next one and the next one and the next one,
+
+00:00:39.245 --> 00:00:40.487
+some sequence of digits.
+
+00:00:40.487 --> 00:00:48.771
+And if I know that the maximum value is k, I know that the number of digits, which
+
+00:00:48.771 --> 00:00:57.155
+I&#x27;m going to call-- for each number which I&#x27;m going to call d, is just lg base b of
+
+00:00:57.155 --> 00:00:59.277
+k plus one, whatever.
+
+00:00:59.277 --> 00:01:04.574
+We&#x27;ve got to be super precise here because if I&#x27;m in base b then that&#x27;s
+
+00:01:04.574 --> 00:01:05.917
+what lg is, right?
+
+00:01:05.917 --> 00:01:09.227
+So normally we think of lg base 2 because we&#x27;re writing things in binary.
+
+00:01:09.227 --> 00:01:12.217
+Computer scientists normally think that way.
+
+00:01:12.217 --> 00:01:14.717
+And fine, so now we decomposed our integer.
+
+00:01:14.717 --> 00:01:18.893
+I&#x27;m not going to actually compute this base b representation, because it would take
+
+00:01:18.893 --> 00:01:19.497
+a long time.
+
+00:01:19.497 --> 00:01:23.547
+I&#x27;d have to spend n times lg k time to do that.
+
+00:01:23.547 --> 00:01:25.597
+I don&#x27;t want to do that.
+
+00:01:25.597 --> 00:01:28.717
+OK, but just imagine it that way.
+
+00:01:28.717 --> 00:01:34.432
+And then the algorithm as follows, sort the integers, all of them,
+
+00:01:34.432 --> 00:01:37.117
+by the least significant digit.
+
+00:01:42.307 --> 00:01:44.167
+Sort by the next least significant digit.
+
+00:01:44.167 --> 00:01:50.767
+Dot, dot, dot, sort by the most significant digit.
+
+00:01:50.767 --> 00:01:55.227
+So there are d iterations here, for d digits.
+
+00:01:55.227 --> 00:01:59.756
+Sort all the integers by the least significant, all the integers by the
+
+00:01:59.756 --> 00:01:59.830
+next, and so on.
+
+00:02:00.527 --> 00:02:06.577
+This is I guess sort by digit using counting sort.
+
+00:02:06.577 --> 00:02:10.347
+So how long does it take to sort using counting sort in this setting?
+
+00:02:16.387 --> 00:02:17.847
+Normally, it&#x27;s n plus k.
+
+00:02:21.587 --> 00:02:24.793
+Here it is, n plus b.
+
+00:02:24.793 --> 00:02:25.327
+Good.
+
+00:02:30.377 --> 00:02:34.627
+Because all of our digits are between 0 and b minus 1.
+
+00:02:34.627 --> 00:02:36.307
+So we&#x27;re just sorting by digit.
+
+00:02:36.307 --> 00:02:39.507
+Now here is where we&#x27;re using this idea of a key.
+
+00:02:39.507 --> 00:02:41.787
+When we say key, I wanted our integers.
+
+00:02:41.787 --> 00:02:45.407
+What we do is compute the digit we care about.
+
+00:02:45.407 --> 00:02:51.667
+So if we&#x27;re in this step, the key function will be compute the least significant
+
+00:02:51.667 --> 00:02:57.927
+digit, which is like taking it mod b to compute the most significant digits like
+
+00:02:57.927 --> 00:03:01.527
+dividing by b to the power of d minus 1 or so.
+
+00:03:01.527 --> 00:03:02.747
+OK but it&#x27;s a constant.
+
+00:03:02.747 --> 00:03:06.647
+You do one divide and one mod, the constant number of operations.
+
+00:03:06.647 --> 00:03:08.507
+You can extract the digit in constant time.
+
+00:03:08.507 --> 00:03:11.707
+So the key function is constant time and so this works.
+
+00:03:12.142 --> 00:03:16.202
+So it&#x27;s n plus b times d.
+
+00:03:16.202 --> 00:03:22.582
+Now d was that lg thing, lg base b of n.
+
+00:03:22.582 --> 00:03:25.082
+I have this b.
+
+00:03:25.082 --> 00:03:27.582
+What should be b?
+
+00:03:27.582 --> 00:03:29.982
+You gotta love the English language.
+
+00:03:29.982 --> 00:03:35.252
+What should I choose b to be, or not to be?
+
+00:03:35.252 --> 00:03:36.642
+That&#x27;s the question.
+
+00:03:36.642 --> 00:03:38.102
+Any suggestions?
+
+00:03:38.102 --> 00:03:39.412
+I want to minimize this, right?
+
+00:03:39.412 --> 00:03:41.502
+I want minimum running time.
+
+00:03:41.502 --> 00:03:45.192
+So I&#x27;d like b to kind of large to make this base large.
+
+00:03:45.192 --> 00:03:47.902
+Sorry, this is not n, this is k.
+
+00:03:47.902 --> 00:03:50.572
+I copied that wrong out of excitement.
+
+00:03:50.572 --> 00:03:53.172
+Just copying this over.
+
+00:03:53.172 --> 00:03:57.144
+OK, I&#x27;d like b to be large, but I don&#x27;t want it to be so large because I don&#x27;t want
+
+00:03:57.144 --> 00:03:59.632
+it to be bigger than n so what should I set b to be?
+
+00:03:59.632 --> 00:04:00.452
+N.
+
+00:04:00.452 --> 00:04:02.252
+N, good choice.
+
+00:04:02.252 --> 00:04:06.664
+It&#x27;s a good trick whenever you have a sum of things you want to minimize, usually
+
+00:04:06.664 --> 00:04:07.972
+it&#x27;s when they&#x27;re equal.
+
+00:04:07.972 --> 00:04:11.442
+Occasionally it&#x27;s the extreme like when b is 0 or something.
+
+00:04:11.442 --> 00:04:13.442
+B as 0 not a good plan.
+
+00:04:13.442 --> 00:04:17.962
+Base 0 is pretty slow.
+
+00:04:17.962 --> 00:04:23.712
+So if I set-- I&#x27;ll write it here-- you can prove it with a derivative or whatever.
+
+00:04:23.712 --> 00:04:31.722
+This is going to be minimized when b is-- I&#x27;ll be vague-- theta n.
+
+00:04:31.722 --> 00:04:39.732
+So then it&#x27;s going to come out to n times lg base n of k.
+
+00:04:39.732 --> 00:04:48.094
+And lo and behold, when k is polynomial in n, it&#x27;s k to some constant, then that
+
+00:04:48.094 --> 00:04:49.662
+will be linear.
+
+00:04:49.662 --> 00:04:51.272
+So let me write that.
+
+00:04:51.272 --> 00:05:02.111
+If k equals n to the c, or say is at most n to the c, then this is going to be order
+
+00:05:02.111 --> 00:05:03.402
+n times c.
+
+00:05:03.402 --> 00:05:07.662
+So if your integers are reasonably small, you get a linear time sorting algorithm.
+
+00:05:07.662 --> 00:05:11.828
+And reasonably small means polynomial in n, in value.

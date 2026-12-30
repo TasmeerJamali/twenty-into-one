@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.320
+But it turns out JavaScript has other ways of allowing functions to run
+
+00:00:03.320 --> 00:00:04.377
+in fact on their own.
+
+00:00:04.377 --> 00:00:08.739
+We can set what are called intervals, where a particular function runs every some
+
+00:00:08.739 --> 00:00:10.677
+number of milliseconds, for example.
+
+00:00:10.677 --> 00:00:15.068
+And so if we go back to like the counter example from before, right now for this
+
+00:00:15.068 --> 00:00:19.458
+counter example, I have to be the one to press the count button that is going to
+
+00:00:19.458 --> 00:00:23.190
+increment the value of count every single time, but I could put that
+
+00:00:23.190 --> 00:00:24.837
+inside of an interval instead.
+
+00:00:24.837 --> 00:00:31.407
+So let me go back to counter.html, whose JavaScript is inside of counter.js.
+
+00:00:31.407 --> 00:00:42.152
+And now, what I&#x27;d like to say is I would like when the DOM content is loaded, let me
+
+00:00:42.152 --> 00:00:46.757
+set an interval for count and 1,000.
+
+00:00:46.757 --> 00:00:50.816
+So what is that going to do? setInterval is a function built into JavaScript here,
+
+00:00:50.816 --> 00:00:54.975
+where I&#x27;m saying that I would like to create a new interval where every so often, go
+
+00:00:54.975 --> 00:00:56.757
+ahead and run a particular function.
+
+00:00:56.757 --> 00:00:58.757
+And I would like to run the count function.
+
+00:00:58.757 --> 00:01:02.117
+We&#x27;ll recall that count function is going to increment the value of count.
+
+00:01:02.117 --> 00:01:04.617
+And I&#x27;ll get rid of this alert for now, just for simplicity.
+
+00:01:04.617 --> 00:01:09.129
+All I want the count function to do is update the h1 with the new value of the
+
+00:01:09.129 --> 00:01:13.988
+counter and go ahead and run that count function every 1,000 milliseconds, otherwise
+
+00:01:13.988 --> 00:01:17.517
+known as every 1 second, go ahead and run the count function.
+
+00:01:17.517 --> 00:01:22.547
+So now when I open counter.html, it&#x27;s 0, but every second now, it&#x27;s going to
+
+00:01:22.547 --> 00:01:25.857
+change-- every second, updating one by one by one.
+
+00:01:25.857 --> 00:01:27.227
+I don&#x27;t have to click the button.
+
+00:01:27.227 --> 00:01:31.285
+Of course, I could and the event handler would still work, but the interval is
+
+00:01:31.285 --> 00:01:34.667
+saying now every one second, go ahead and run the count function.
+
+00:01:34.667 --> 00:01:36.377
+And that has this particular result.
+
+00:01:36.377 --> 00:01:40.291
+So if you&#x27;ve ever seen a web page that displays the current time in seconds and it
+
+00:01:40.291 --> 00:01:44.157
+was like a countdown timer or it was displaying the current time with seconds, it
+
+00:01:44.157 --> 00:01:47.975
+might be doing something like this, just having some sort of interval that every
+
+00:01:47.975 --> 00:01:51.936
+second is going to count and increment in order to say update the number to the one
+
+00:01:51.936 --> 00:01:53.750
+greater, one greater, and one greater than that.
+
+00:01:53.750 --> 00:01:57.527
+Well, let&#x27;s look at one other example that evokes a tag from yesteryear.
+
+00:01:57.527 --> 00:02:03.014
+Let me go into my source directory and grab an example called blink.html, and show
+
+00:02:03.014 --> 00:02:04.687
+you in this code here in.
+
+00:02:04.687 --> 00:02:09.422
+If I hide my terminal window, we&#x27;ve got a function in this file inside of my script
+
+00:02:09.422 --> 00:02:13.187
+tag called blink, which apparently toggles visibility of greeting.
+
+00:02:13.187 --> 00:02:13.937
+But what does that mean?
+
+00:02:13.937 --> 00:02:15.437
+Well, let&#x27;s try to infer here.
+
+00:02:15.437 --> 00:02:18.660
+There&#x27;s a variable called body, which is set equal to the
+
+00:02:18.660 --> 00:02:20.357
+return value of querySelector.
+
+00:02:20.357 --> 00:02:22.187
+And we&#x27;re checking this question.
+
+00:02:22.187 --> 00:02:29.076
+If the visibility of that element is hidden, then change the visibility to visible,
+
+00:02:29.076 --> 00:02:32.147
+else change the visibility to hidden.
+
+00:02:32.147 --> 00:02:35.897
+Now, this too is one of these left hand and right hand were not intercommunicating.
+
+00:02:35.897 --> 00:02:41.368
+I have no idea why the opposite of visible is not invisible, but the opposite of
+
+00:02:41.368 --> 00:02:44.787
+visible in CSS is hidden, for better or for worse.
+
+00:02:44.787 --> 00:02:48.651
+So what&#x27;s really happening here is we have a conditional, an if else construct,
+
+00:02:48.651 --> 00:02:51.537
+that&#x27;s saying if the visibility is hidden, make it visible.
+
+00:02:51.537 --> 00:02:54.807
+But if it&#x27;s visible, make it hidden, back or forth.
+
+00:02:54.807 --> 00:02:56.187
+How is this being used?
+
+00:02:56.187 --> 00:02:59.187
+Well, here is another function that comes with JavaScript.
+
+00:02:59.187 --> 00:03:03.407
+There&#x27;s a global variable called window, which refers to the browser window itself.
+
+00:03:03.407 --> 00:03:06.347
+That comes with a method called setInterval-- capital I.
+
+00:03:06.347 --> 00:03:10.482
+That function takes two arguments, the first of which is the name of
+
+00:03:10.482 --> 00:03:11.637
+a function to call.
+
+00:03:11.637 --> 00:03:16.497
+Notice again, not using parentheses, because I don&#x27;t want to call blink on line 22.
+
+00:03:16.497 --> 00:03:21.177
+I want to pass the name of that blink function to the setInterval function.
+
+00:03:21.177 --> 00:03:22.907
+And 500 is the second argument.
+
+00:03:22.907 --> 00:03:24.957
+That refers to a number of milliseconds.
+
+00:03:24.957 --> 00:03:30.120
+And what set interval does, as you might imagine, is it will now call the blink
+
+00:03:30.120 --> 00:03:33.387
+function every 500 milliseconds, or half a second.

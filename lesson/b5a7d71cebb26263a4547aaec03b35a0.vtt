@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.090
+Continuous random variables are random variables that take
+
+00:00:04.090 --> 00:00:06.065
+values over the continuum.
+
+00:00:06.065 --> 00:00:10.955
+So the numerical value of the random variable can be any real number.
+
+00:00:10.955 --> 00:00:14.315
+They don&#x27;t take values just in a discrete set.
+
+00:00:14.315 --> 00:00:16.375
+So we have our sample space.
+
+00:00:16.375 --> 00:00:17.735
+The experiment happens.
+
+00:00:17.735 --> 00:00:21.445
+We get some omega, a sample point in the sample space.
+
+00:00:21.445 --> 00:00:26.504
+And once that point is determined, it determines the numerical value
+
+00:00:26.504 --> 00:00:28.215
+of the random variable.
+
+00:00:28.215 --> 00:00:31.085
+Remember, random variables are functions on the sample space.
+
+00:00:31.085 --> 00:00:32.735
+You pick a sample point.
+
+00:00:32.735 --> 00:00:35.405
+This determines the numerical value of the random variable.
+
+00:00:35.405 --> 00:00:41.495
+So that numerical value is going to be some real number on that line.
+
+00:00:41.526 --> 00:00:44.306
+Now, random variables can be of different types.
+
+00:00:44.306 --> 00:00:46.746
+They can be discrete or continuous.
+
+00:00:46.746 --> 00:00:52.576
+Suppose that I measure the heights in inches, but I round to the nearest inch.
+
+00:00:52.576 --> 00:00:57.306
+Then the numerical values I&#x27;m going to get here would be just integers.
+
+00:00:57.306 --> 00:01:00.826
+So that would make it an integer valued random variable.
+
+00:01:00.826 --> 00:01:03.176
+And this is a discrete random variable.
+
+00:01:03.176 --> 00:01:09.109
+Or maybe I have a scale for measuring height which is infinitely precise and records
+
+00:01:09.109 --> 00:01:13.136
+your height to an infinite number of digits of precision.
+
+00:01:13.136 --> 00:01:17.736
+In that case, your height would be just a general real number.
+
+00:01:17.736 --> 00:01:21.795
+So we would have a random variable that takes values in the entire
+
+00:01:21.795 --> 00:01:23.026
+set of real numbers.
+
+00:01:23.026 --> 00:01:28.656
+Well, I guess not really negative numbers, but the set of non-negative numbers.
+
+00:01:28.656 --> 00:01:32.186
+And that would be a continuous random variable.
+
+00:01:32.186 --> 00:01:34.556
+It takes values in a continuous set.
+
+00:01:34.899 --> 00:01:42.529
+Now, in the continuous case, this total unit of probability mass does not sit just
+
+00:01:42.529 --> 00:01:47.739
+on discrete points but is spread all over the real axis.
+
+00:01:47.739 --> 00:01:52.109
+So now we&#x27;re going to have a unit of mass that spreads on top of the real axis.
+
+00:01:52.109 --> 00:01:55.619
+How do we describe masses that are continuously spread?
+
+00:01:55.619 --> 00:01:59.279
+The way we describe them is by specifying densities.
+
+00:01:59.279 --> 00:02:03.399
+That is, how thick is the mass that&#x27;s sitting here?
+
+00:02:03.399 --> 00:02:05.809
+How dense is the mass that&#x27;s sitting there?
+
+00:02:05.809 --> 00:02:07.859
+So that&#x27;s exactly what we&#x27;re going to do.
+
+00:02:07.859 --> 00:02:14.066
+We&#x27;re going to introduce the concept of a probability density function that tells us
+
+00:02:14.066 --> 00:02:18.869
+how probabilities accumulate at different parts of the real axis.
+
+00:02:19.500 --> 00:02:27.012
+Now, for a more formal definition, we&#x27;re going to say that a random variable X is
+
+00:02:27.012 --> 00:02:33.166
+said to be continuous if it can be described by a density function
+
+00:02:33.166 --> 00:02:35.310
+in the following sense.
+
+00:02:35.310 --> 00:02:37.440
+We have a density function.
+
+00:02:37.440 --> 00:02:44.843
+And we calculate probabilities of falling inside an interval by finding the area
+
+00:02:44.843 --> 00:02:49.470
+under the curve that sits on top of that interval.
+
+00:02:49.470 --> 00:02:53.720
+So that&#x27;s sort of the defining relation for continuous random variables.
+
+00:02:53.720 --> 00:02:55.390
+It&#x27;s an implicit definition.
+
+00:02:55.390 --> 00:02:58.747
+And it tells us a random variable is continuous if we
+
+00:02:58.747 --> 00:03:01.090
+can calculate probabilities this way.
+
+00:03:01.090 --> 00:03:05.030
+So the probability of falling in this interval is the area under this curve.
+
+00:03:05.030 --> 00:03:11.550
+Mathematically, it&#x27;s the integral of the density over this particular interval.
+
+00:03:11.550 --> 00:03:16.745
+If the density happens to be constant over that interval, the area under the curve
+
+00:03:16.745 --> 00:03:21.053
+would be the length of the interval times the height of the density,
+
+00:03:21.053 --> 00:03:22.700
+which sort of makes sense.
+
+00:03:22.700 --> 00:03:28.295
+Now, because the density is not constant but it kind of moves around, what you need
+
+00:03:28.295 --> 00:03:30.250
+is to write down an integral.
+
+00:03:30.442 --> 00:03:36.798
+What is the probability that the random variable takes a specific value if we have a
+
+00:03:36.798 --> 00:03:38.842
+continuous random variable?
+
+00:03:38.842 --> 00:03:40.602
+Well, this would be the case.
+
+00:03:40.602 --> 00:03:45.062
+It&#x27;s a case of a trivial interval, where the two end points coincide.
+
+00:03:45.062 --> 00:03:48.072
+So it would be the integral from a to itself.
+
+00:03:48.072 --> 00:03:50.922
+So you&#x27;re integrating just over a single point.
+
+00:03:50.922 --> 00:03:55.002
+Now, when you integrate over a single point, the integral is just 0.
+
+00:03:55.002 --> 00:03:59.962
+The area under the curve, if you&#x27;re only looking at a single point, it&#x27;s 0.
+
+00:03:59.962 --> 00:04:05.437
+So big property of continuous random variables is that any individual
+
+00:04:05.437 --> 00:04:07.342
+point has 0 probability.
+
+00:04:07.342 --> 00:04:13.272
+In particular, when you look at the value of the density, the density does not tell
+
+00:04:13.272 --> 00:04:15.702
+you the probability of that point.
+
+00:04:15.702 --> 00:04:18.262
+The point itself has 0 probability.

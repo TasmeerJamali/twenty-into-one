@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.086 --> 00:00:04.139
+And so what SQL is going to allow us to do is it is going to be a database of
+
+00:00:04.139 --> 00:00:08.456
+language that is designed to interact with relational database management systems.
+
+00:00:08.456 --> 00:00:13.406
+Databases that organize data into tables where every table has rows and columns.
+
+00:00:13.406 --> 00:00:17.173
+And it turns out, there are a number of different database management systems that
+
+00:00:17.173 --> 00:00:19.976
+implement parts of the SQL standard of this type of language.
+
+00:00:19.976 --> 00:00:24.643
+Some of the more popular are MySQL, PostgreSQL, and SQLite but there are definitely
+
+00:00:24.643 --> 00:00:25.486
+others as well.
+
+00:00:25.486 --> 00:00:29.027
+And each of these has various different features and different use cases where some
+
+00:00:29.027 --> 00:00:30.136
+might be more appropriate.
+
+00:00:30.136 --> 00:00:35.519
+MySQL and PostgreSQL, otherwise known as just Postgres, are more heavier database
+
+00:00:35.519 --> 00:00:37.646
+management systems, so to speak.
+
+00:00:37.646 --> 00:00:41.842
+They&#x27;re generally running on servers elsewhere where a lot of big companies will use
+
+00:00:41.842 --> 00:00:45.837
+servers like this in order to store data and represent their data in a sort of a
+
+00:00:45.837 --> 00:00:47.036
+separate database where.
+
+00:00:47.036 --> 00:00:50.464
+The idea of that is that you might want your web application running on one server
+
+00:00:50.464 --> 00:00:53.516
+but you might want your database running as an entirely separate process.
+
+00:00:53.516 --> 00:00:57.869
+Such that they can behave independently, you can debug and test them independently,
+
+00:00:57.869 --> 00:01:00.806
+and if one goes down, the other doesn&#x27;t go down as well.
+
+00:01:00.806 --> 00:01:05.216
+SQLite is a bit of a simpler lighter weight implementation of the SQL standard.
+
+00:01:05.216 --> 00:01:09.372
+And what SQLite is going to do is rather than be an entire server that is going to
+
+00:01:09.372 --> 00:01:13.628
+be listening for requests and making responses, SQLite is just going to store all of
+
+00:01:13.628 --> 00:01:14.946
+its data as a single file.
+
+00:01:14.946 --> 00:01:18.685
+So we&#x27;re going to store SQL data inside of a SQLite file and that&#x27;s going to make it
+
+00:01:18.685 --> 00:01:22.335
+a little bit easier for us as we&#x27;re just getting started to begin to write queries
+
+00:01:22.335 --> 00:01:25.406
+and add things to our database and retrieve things from our database.
+
+00:01:25.406 --> 00:01:29.950
+But know that many of the same types of SQL syntax that we&#x27;ll see with SQLite, which
+
+00:01:29.950 --> 00:01:34.115
+is Django&#x27;s default, can also be applied to other languages as well and other
+
+00:01:34.115 --> 00:01:35.540
+database management systems too.
+
+00:01:35.542 --> 00:01:41.944
+Now, today, we&#x27;ll introduce you to a few new DBMSes, or database management systems,
+
+00:01:41.944 --> 00:01:46.237
+like MySQL and PostgreSQL-- or just Postgres for short.
+
+00:01:46.237 --> 00:01:52.631
+And developers often reach to these when they want to scale some application or some
+
+00:01:52.631 --> 00:01:58.949
+database because, whereas SQLite was a embedded database, MySQL and Postgres, these
+
+00:01:58.949 --> 00:02:00.547
+are database servers.
+
+00:02:00.547 --> 00:02:06.522
+That means they often run on their own dedicated hardware that you connect to over
+
+00:02:06.522 --> 00:02:09.217
+the internet to run your SQL queries.
+
+00:02:09.217 --> 00:02:12.847
+And now, being a database server, they have a few advantages.
+
+00:02:12.847 --> 00:02:19.156
+They can store data not just on disk, like on an SSD or a hard drive, but in RAM, or
+
+00:02:19.156 --> 00:02:23.737
+Random Access Memory, which often allows for faster querying.
+
+00:02:23.737 --> 00:02:28.907
+They also have a full feature set to take advantage of ways you could scale, like
+
+00:02:28.907 --> 00:02:32.792
+replication and sharding, that we&#x27;ll talk about later on today.
+
+00:02:32.792 --> 00:02:36.644
+So here we&#x27;re using the SQLite database management system.
+
+00:02:36.644 --> 00:02:42.464
+It is similar to but distinct in some ways from others like MySQL or PostgreSQL.
+
+00:02:42.464 --> 00:02:46.958
+I would say that most of what you&#x27;re doing here could also be ported to MySQL and
+
+00:02:46.958 --> 00:02:50.620
+PostgreSQL with a few exceptions that you might need to treat on a
+
+00:02:50.620 --> 00:02:51.674
+case by case basis.
+
+00:02:51.674 --> 00:02:57.410
+In fact, the developers of SQLite built things so that it would be easy to port
+
+00:02:57.410 --> 00:03:02.784
+their database schemas to another schema like MySQL or PostgreSQL as well.

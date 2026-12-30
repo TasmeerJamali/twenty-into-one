@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.050 --> 00:00:04.160
+So it&#x27;s nice to be able to get a single character out of my string.
+
+00:00:04.160 --> 00:00:07.130
+But sometimes, I might want to get a substring.
+
+00:00:07.130 --> 00:00:12.867
+So I want to start at the first character and go halfway into the string, or I want
+
+00:00:12.867 --> 00:00:18.120
+to take a few characters in between, or I want to skip every other letter or
+
+00:00:18.120 --> 00:00:20.400
+something like that in my string.
+
+00:00:20.400 --> 00:00:27.347
+So if I want to do this slightly more complicated interaction with strings, we call
+
+00:00:27.347 --> 00:00:30.360
+that slicing, slicing into a string.
+
+00:00:30.360 --> 00:00:35.392
+And this notation here should seem a little bit familiar, because we saw it last
+
+00:00:35.392 --> 00:00:37.530
+lecture when we did it with range.
+
+00:00:37.530 --> 00:00:40.660
+We had a start, stop, and a step.
+
+00:00:40.660 --> 00:00:45.190
+The notation was a little bit different, because, in range, we had open-close
+
+00:00:45.190 --> 00:00:47.190
+parentheses and commas in between.
+
+00:00:47.190 --> 00:00:51.750
+But except for that, this sort of works the same.
+
+00:00:51.750 --> 00:00:56.278
+The start is the index, starting from 0, from where you want to
+
+00:00:56.278 --> 00:00:57.930
+slice into this string.
+
+00:00:57.930 --> 00:01:01.020
+The stop is the stop index.
+
+00:01:01.020 --> 00:01:05.250
+So you&#x27;re going to go up until stop minus 1 and take that index.
+
+00:01:05.250 --> 00:01:09.850
+And then the step is how many letters you wish to take.
+
+00:01:13.060 --> 00:01:15.220
+So this is the full notation here.
+
+00:01:15.220 --> 00:01:22.370
+But sometimes, you can not give it a third sort of number in here.
+
+00:01:22.370 --> 00:01:26.408
+So if you only give it two numbers, then, to Python, that represents just the start
+
+00:01:26.408 --> 00:01:27.040
+and the stop.
+
+00:01:27.040 --> 00:01:28.620
+And by default, step is going to be 1.
+
+00:01:31.730 --> 00:01:35.320
+And there&#x27;s a lot of other things you can do with strings.
+
+00:01:35.320 --> 00:01:38.170
+You can omit numbers and just leave colons in Python.
+
+00:01:40.980 --> 00:01:47.941
+By definition, the way that whoever wrote slicing had decided, if you omit numbers,
+
+00:01:47.941 --> 00:01:52.470
+then it&#x27;s going to be equivalent to these things here.
+
+00:01:52.470 --> 00:01:55.310
+So we slice using square brackets, just like indexing.
+
+00:01:55.458 --> 00:02:02.269
+If you do s and then nothing inside except colons, notice that you&#x27;re going to have
+
+00:02:02.269 --> 00:02:07.285
+s, and then nothing, and then colon, nothing, colon, nothing.
+
+00:02:07.285 --> 00:02:10.255
+So nothing for start, nothing for stop, nothing for step.
+
+00:02:10.255 --> 00:02:14.125
+And that&#x27;s just going to value it to the string, itself.
+
+00:02:14.125 --> 00:02:18.685
+It&#x27;s the same as 0 to the length s going every step.
+
+00:02:18.685 --> 00:02:20.785
+This one might actually be useful.
+
+00:02:20.785 --> 00:02:23.215
+It reverses the string automatically for you.
+
+00:02:23.215 --> 00:02:28.025
+So with this one little line here, you can get the inverse of your string.
+
+00:02:28.025 --> 00:02:29.275
+And that&#x27;s equivalent to that.
+
+00:02:32.215 --> 00:02:36.818
+So the minus 1 represents starting from the end and going back every letter.

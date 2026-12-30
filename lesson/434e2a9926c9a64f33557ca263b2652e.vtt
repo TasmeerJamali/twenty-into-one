@@ -1,0 +1,307 @@
+WEBVTT
+
+00:00:00.134 --> 00:00:01.964
+There&#x27;s a lot more to Python than just that.
+
+00:00:01.964 --> 00:00:05.684
+We can also use it to write web applications.
+
+00:00:05.684 --> 00:00:10.246
+It is a really common use case to have website back ends that are written in Python
+
+00:00:10.246 --> 00:00:14.533
+because Python contains a lot more native functionality to support things like
+
+00:00:14.533 --> 00:00:18.655
+networking, opening socket connections, maintaining connections between two
+
+00:00:18.655 --> 00:00:20.634
+different locations on the internet.
+
+00:00:20.634 --> 00:00:26.365
+And C can do these things too, but in C, it&#x27;s really, really difficult and really a
+
+00:00:26.365 --> 00:00:27.194
+lot of code.
+
+00:00:27.194 --> 00:00:32.432
+In Python, because it is a more modern language that abstracts away some of these
+
+00:00:32.432 --> 00:00:37.865
+kind of boring, tedious details of C, it thus becomes a lot more straightforward and
+
+00:00:37.865 --> 00:00:42.974
+a lot more tenable to write more complex web apps in Python instead of using C.
+
+00:00:42.974 --> 00:00:47.237
+In addition, there are a lot of what are called web frameworks that make this even
+
+00:00:47.237 --> 00:00:51.344
+easier because they take some of the Python things that we would have to do and
+
+00:00:51.344 --> 00:00:52.384
+abstract those away.
+
+00:00:52.384 --> 00:00:56.836
+So basically you can think of a web framework sort of like a library that&#x27;s written
+
+00:00:56.836 --> 00:01:01.235
+in Python, that is specialized in taking advantage and doing some of the things in
+
+00:01:01.235 --> 00:01:04.454
+Python for you that you would otherwise have to do yourself.
+
+00:01:04.454 --> 00:01:09.050
+Creating a web server in Python is not all that many lines of code to do
+
+00:01:09.050 --> 00:01:10.454
+it in just raw Python.
+
+00:01:10.454 --> 00:01:11.624
+But it&#x27;s a little tedious.
+
+00:01:11.624 --> 00:01:13.384
+Not nearly as tedious as C.
+
+00:01:13.384 --> 00:01:16.454
+But using one of these different web frameworks.
+
+00:01:16.454 --> 00:01:21.399
+For example, Django, Pyramid, or what we use in CS50, which is Flask, makes
+
+00:01:21.399 --> 00:01:22.454
+it a lot easier.
+
+00:01:22.454 --> 00:01:24.764
+Now, those frameworks are all great.
+
+00:01:24.764 --> 00:01:29.997
+We&#x27;re talking about Flask in CS50 specifically because it is very lightweight and
+
+00:01:29.997 --> 00:01:35.295
+still quite feature-rich, which means that it will work well on CS50 IDE where you
+
+00:01:35.295 --> 00:01:40.657
+are using a cloud-based infrastructure, and the amount of space and memory you have
+
+00:01:40.657 --> 00:01:42.014
+is limited by design.
+
+00:01:42.014 --> 00:01:46.610
+Using the lightest weight web framework possible was really important.
+
+00:01:46.625 --> 00:01:51.652
+And in fact, it&#x27;s been much better in CS50 alone that once you understand some
+
+00:01:51.652 --> 00:01:56.249
+concept, rather than reinvent that wheel yourself, use a framework, or
+
+00:01:56.249 --> 00:01:58.219
+rather, use a library instead.
+
+00:01:58.219 --> 00:02:02.672
+And indeed, that&#x27;s what we&#x27;re going to focus on today is a very popular micro
+
+00:02:02.672 --> 00:02:07.531
+framework in the world of Python, which means a relatively small library that solves
+
+00:02:07.531 --> 00:02:12.157
+some very common problems and saves us the trouble of having to write all of the
+
+00:02:12.157 --> 00:02:16.900
+code that reads the insides of those virtual envelopes and figure out exactly what
+
+00:02:16.900 --> 00:02:21.469
+web page is requested or route and exactly what keys and values were passed in.
+
+00:02:21.469 --> 00:02:26.639
+To do so, we&#x27;re going to go ahead ultimately and not use http-server anymore.
+
+00:02:26.639 --> 00:02:29.849
+That recall is a command that only serves up static content.
+
+00:02:29.849 --> 00:02:34.049
+Starting today, we&#x27;re actually going to run a command, namely flask run.
+
+00:02:34.049 --> 00:02:38.173
+So not only is Flask a library, as we&#x27;ll soon see, which means we have functions and
+
+00:02:38.173 --> 00:02:40.529
+other features of it we can use in our own code.
+
+00:02:40.529 --> 00:02:45.448
+It&#x27;s also, once you install it, a command that you can run in a terminal window like
+
+00:02:45.448 --> 00:02:46.619
+your own code space.
+
+00:02:46.619 --> 00:02:51.341
+And so ultimately, instead of running http-server today, we&#x27;re going to run flask
+
+00:02:51.341 --> 00:02:55.655
+run to still start a web server, but a web server that&#x27;s even smarter than
+
+00:02:55.655 --> 00:02:59.795
+http-server because it&#x27;s not just going to spit out the raw contents of
+
+00:02:59.795 --> 00:03:01.019
+files to the browser.
+
+00:03:01.019 --> 00:03:05.653
+It&#x27;s actually going to execute your and my Python code to generate
+
+00:03:05.653 --> 00:03:07.619
+those web pages dynamically.
+
+00:03:08.339 --> 00:03:11.709
+So getting started using Flask is really easy within CS50 IDE.
+
+00:03:11.709 --> 00:03:14.802
+We first open up a Python file and in general, we&#x27;re going
+
+00:03:14.802 --> 00:03:16.189
+to call it application.py.
+
+00:03:16.189 --> 00:03:20.176
+But you can call it whatever you want but in all these examples, we&#x27;re going to be
+
+00:03:20.176 --> 00:03:21.829
+referring to it as application.py.
+
+00:03:21.829 --> 00:03:24.949
+The very first line of application.py is going to be the following.
+
+00:03:24.949 --> 00:03:27.769
+From Flask, import capital F, Flask.
+
+00:03:27.769 --> 00:03:31.249
+So flask with a lowercase f is the name of a module.
+
+00:03:31.249 --> 00:03:35.269
+Capital F Flask is going to be the name of a function within that module.
+
+00:03:35.269 --> 00:03:36.939
+In particular, it&#x27;s going to be a class.
+
+00:03:36.939 --> 00:03:41.642
+Generally, you may recall from our video on Python syntax, that we indicate classes
+
+00:03:41.642 --> 00:03:42.889
+with a capital letter.
+
+00:03:42.889 --> 00:03:46.609
+That&#x27;s what we&#x27;re doing here, we&#x27;re importing the Flask class.
+
+00:03:46.609 --> 00:03:49.969
+After we import it, we then need to initialize a Flask application.
+
+00:03:49.969 --> 00:03:53.339
+You saw that on the previous code example as well.
+
+00:03:53.339 --> 00:03:57.449
+App equals flask parentheses underscore underscore name underscore underscore.
+
+00:03:57.449 --> 00:04:01.529
+Underscore underscore name underscore underscore is just the name of the file.
+
+00:04:01.529 --> 00:04:06.489
+So basically this is creating a flask application based on whatever file this line
+
+00:04:06.489 --> 00:04:07.639
+of code appears in.
+
+00:04:07.639 --> 00:04:10.249
+Which, again, is always going to be generally application.py.
+
+00:04:10.249 --> 00:04:16.322
+So it&#x27;s basically creating an app, a Flask application from the application.py file.
+
+00:04:16.363 --> 00:04:19.311
+We also then need to-- So we&#x27;ve now written some code, the
+
+00:04:19.311 --> 00:04:20.683
+index and sample functions.
+
+00:04:20.683 --> 00:04:24.133
+Now we want to run our Flask application.
+
+00:04:24.133 --> 00:04:28.873
+We do that in three steps, the first two of which you only have to run once.
+
+00:04:28.873 --> 00:04:31.363
+First thing you have to do is export the Flask app.
+
+00:04:31.363 --> 00:04:37.043
+Flask app is a system variable and it&#x27;s going to become stored in the memory of your
+
+00:04:37.043 --> 00:04:42.453
+IDE specifically, so that if you ever run an application again, it knows exactly
+
+00:04:42.453 --> 00:04:44.143
+which application to run.
+
+00:04:44.143 --> 00:04:48.138
+So we&#x27;re basically just saving in memory somewhere the location
+
+00:04:48.138 --> 00:04:49.723
+of our Flask application.
+
+00:04:49.723 --> 00:04:52.273
+It&#x27;s being stored in a system variable.
+
+00:04:52.273 --> 00:04:56.063
+So export flask app equals application.py, because that&#x27;s the name of our file.
+
+00:04:56.063 --> 00:04:59.459
+The second line is technically optional but it&#x27;s recommended particularly
+
+00:04:59.459 --> 00:05:00.343
+as you get started.
+
+00:05:00.343 --> 00:05:02.243
+Export flask debug equals 1.
+
+00:05:02.243 --> 00:05:04.023
+1 here just basically means true.
+
+00:05:04.023 --> 00:05:08.091
+So basically you&#x27;re going to be running it so that when you run your flask
+
+00:05:08.091 --> 00:05:11.774
+application in your IDE, you are seeing all of the things that it&#x27;s
+
+00:05:11.774 --> 00:05:12.873
+doing in debug mode.
+
+00:05:12.873 --> 00:05:16.303
+So if something goes wrong, it will get printed out to your terminal, you&#x27;ll see it.
+
+00:05:16.303 --> 00:05:19.063
+It&#x27;s not like your site will just crash and you won&#x27;t know what happened.
+
+00:05:19.063 --> 00:05:23.107
+And then after executing those two lines of code, again, in our IDE, just executing
+
+00:05:23.107 --> 00:05:25.543
+those two commands, rather, in our IDE, flask run.
+
+00:05:25.543 --> 00:05:29.724
+And then what will happen specifically in your IDE, is it will take about a second
+
+00:05:29.724 --> 00:05:34.007
+to spin up and then it&#x27;ll give you a URL that you can click on and visit, which will
+
+00:05:34.007 --> 00:05:35.893
+be the home page of your application.
+
+00:05:35.893 --> 00:05:39.479
+Again, after the first time you get configured with the particular application you
+
+00:05:39.479 --> 00:05:42.933
+want to run, you can leave these two blue lines out, you won&#x27;t need them again.
+
+00:05:42.933 --> 00:05:46.739
+You can just continue to type flask run and it will continue to run that same
+
+00:05:46.739 --> 00:05:49.753
+application over and over until you no longer want to run it.

@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.560
+And let&#x27;s introduce now something called a common table expression, or a CTE.
+
+00:00:06.560 --> 00:00:11.527
+And a common table expression is simply a view that exists for the
+
+00:00:11.527 --> 00:00:13.560
+duration of a single query.
+
+00:00:13.560 --> 00:00:18.500
+So a regular view, as we saw before, exists forever in my schema.
+
+00:00:18.500 --> 00:00:21.950
+A temporary view exists for a single connection.
+
+00:00:21.950 --> 00:00:26.030
+But a CTE exists for a single query.
+
+00:00:26.250 --> 00:00:28.160
+And the syntax looks just a bit different.
+
+00:00:28.160 --> 00:00:34.476
+With a CTE I can write a single query, but at the beginning of that query, define
+
+00:00:34.476 --> 00:00:37.360
+the CTE, the Common Table Expression.
+
+00:00:37.360 --> 00:00:43.851
+To do so, I would say with and give it some name, as and then inside these
+
+00:00:43.851 --> 00:00:48.500
+parentheses say the query I want to be this CTE here.
+
+00:00:48.500 --> 00:00:53.740
+I could then optionally follow it up with more CTEs for this same query.
+
+00:00:53.740 --> 00:01:00.370
+Or I could omit the comma, and then use just select from the name of a CTE up above.
+
+00:01:00.583 --> 00:01:06.473
+OK, so this CTE is useful when you have subqueries you don&#x27;t want to repeat or when
+
+00:01:06.473 --> 00:01:11.448
+you want to make a view that only exists for the duration of a query.
+
+00:01:11.448 --> 00:01:17.184
+And it&#x27;s with all of these tools, like views, temporary views, and CTEs that we can
+
+00:01:17.184 --> 00:01:22.714
+get away with storing statistics about some data in our data set and not storing
+
+00:01:22.714 --> 00:01:27.828
+them in the actual database, but only inside this view we might have here.

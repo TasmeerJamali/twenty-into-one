@@ -1,0 +1,235 @@
+WEBVTT
+
+00:00:00.244 --> 00:00:06.424
+And before I write down what you do, what does the word spectral mean?
+
+00:00:06.424 --> 00:00:10.594
+You see spectral graph theory, spectral clustering.
+
+00:00:10.594 --> 00:00:16.744
+And in other parts of mathematics, you see that-- you see spectral theorem.
+
+00:00:16.744 --> 00:00:22.497
+I gave you the most-- and I described it as the most important-- perhaps-- theorem
+
+00:00:22.497 --> 00:00:26.004
+in linear algebra-- at least one of the top three.
+
+00:00:29.784 --> 00:00:34.839
+So I&#x27;ll write it over here, because it&#x27;s not-- it doesn&#x27;t-- this is--
+
+00:00:34.839 --> 00:00:36.964
+it&#x27;s the same word, spectral.
+
+00:00:42.374 --> 00:00:44.714
+Well, let me ask that question again?
+
+00:00:44.714 --> 00:00:47.404
+What&#x27;s that word spectral about?
+
+00:00:47.404 --> 00:00:48.464
+What does that mean?
+
+00:00:48.464 --> 00:00:55.521
+That means that if I have a matrix, and I want to talk about its spectrum, what is
+
+00:00:55.521 --> 00:00:57.844
+the spectrum of the matrix?
+
+00:00:57.844 --> 00:01:02.034
+It is the eigenvalues.
+
+00:01:02.034 --> 00:01:09.604
+So spectral theory, spectral clustering is using the eigenvalues of some matrix.
+
+00:01:09.604 --> 00:01:12.734
+That&#x27;s what that spectral is telling me.
+
+00:01:13.595 --> 00:01:18.758
+So I&#x27;ll call that matrix S now, as a reminder always that I&#x27;m
+
+00:01:18.758 --> 00:01:21.975
+talking here about symmetric matrices.
+
+00:01:21.975 --> 00:01:25.715
+So what do I-- what are the key facts to know?
+
+00:01:25.715 --> 00:01:36.365
+Eigenvalues are real numbers, if the matrix is.
+
+00:01:36.365 --> 00:01:39.333
+I&#x27;m thinking of real symmetric matrices.
+
+00:01:39.333 --> 00:01:45.281
+And now finally, last breath is, what if the matrix is symmetric?
+
+00:01:45.281 --> 00:01:46.871
+Then we have different letters.
+
+00:01:46.871 --> 00:01:50.851
+That&#x27;s the only-- that&#x27;s the significant change.
+
+00:01:50.851 --> 00:01:57.311
+The eigenvector matrix is now an orthogonal matrix.
+
+00:01:57.311 --> 00:02:03.375
+I&#x27;m coming back to the key fact of what makes symmetric-- how do I read-- how do I
+
+00:02:03.375 --> 00:02:08.181
+see symmetric helping me in the eigenvector and eigenvalue world?
+
+00:02:08.181 --> 00:02:13.961
+Well, it tells me that the eigenvectors are orthogonal.
+
+00:02:13.961 --> 00:02:17.394
+So the x is Q.
+
+00:02:17.394 --> 00:02:20.141
+The eigenvalues are real.
+
+00:02:20.141 --> 00:02:23.881
+And the eigenvectors is x inverse.
+
+00:02:23.881 --> 00:02:27.911
+But now I&#x27;m going to make those eigenvectors unit vectors.
+
+00:02:27.911 --> 00:02:29.231
+I&#x27;m going to normalize it.
+
+00:02:29.231 --> 00:02:32.836
+So I&#x27;m really allowing-- I have an orthogonal matrix Q.
+
+00:02:32.836 --> 00:02:35.359
+So I have a different way to
+
+00:02:35.359 --> 00:02:39.371
+write this, and this is the end of the-- today&#x27;s class.
+
+00:02:39.371 --> 00:02:42.431
+Q lambda.
+
+00:02:42.431 --> 00:02:45.361
+And what can you tell me about Q inverse?
+
+00:02:45.361 --> 00:02:46.481
+It&#x27;s Q transpose.
+
+00:02:46.481 --> 00:02:47.631
+It&#x27;s Q transpose.
+
+00:02:47.631 --> 00:02:48.131
+Thanks.
+
+00:02:48.131 --> 00:02:50.241
+So that was the last lecture.
+
+00:02:50.241 --> 00:02:55.609
+So now the orthogonal lecture is coming up at the last second
+
+00:02:55.609 --> 00:02:58.601
+of the symmetric matrices lecture.
+
+00:02:58.601 --> 00:03:03.731
+And this has the name spectral theorem, which I&#x27;ll just put there.
+
+00:03:07.561 --> 00:03:17.051
+And the whole point is that it tells you what every symmetric matrix looks like--
+
+00:03:17.051 --> 00:03:21.292
+orthogonal eigenvectors, real eigenvalues.
+
+00:03:21.391 --> 00:03:30.485
+So the spectral theorem, of course, is that for a symmetric matrix S, the
+
+00:03:30.485 --> 00:03:37.711
+eigenvalues are real, and the eigenvectors are orthogonal.
+
+00:03:37.711 --> 00:03:47.476
+And don&#x27;t forget what the real, full statement is here, because there could be
+
+00:03:47.476 --> 00:03:50.731
+repeated real eigenvalues.
+
+00:03:50.731 --> 00:03:59.776
+And what does the spectral theorem tell me for symmetric matrices, if lambda equals
+
+00:03:59.776 --> 00:04:08.821
+5 is repeated four times-- if it&#x27;s a four times solution of the equation that gives
+
+00:04:08.821 --> 00:04:13.181
+eigenvalues, then what&#x27;s the conclusion?
+
+00:04:13.181 --> 00:04:20.211
+Then there are four independent, orthogonal eigenvectors to go with it.
+
+00:04:20.211 --> 00:04:23.921
+We can&#x27;t say that about matrices-- about all matrices.
+
+00:04:23.921 --> 00:04:28.151
+But we can say it about all symmetric matrices.
+
+00:04:28.151 --> 00:04:31.381
+And in fact, those eigenvectors are orthogonal.
+
+00:04:31.381 --> 00:04:33.341
+So we&#x27;re even saying more.
+
+00:04:33.341 --> 00:04:38.350
+We can find four orthogonal eigenvectors that go with
+
+00:04:38.350 --> 00:04:41.281
+a multiplicity for eigenvalues.
+
+00:04:41.281 --> 00:04:41.781
+OK.
+
+00:04:41.781 --> 00:04:43.417
+That&#x27;s spectral theorem.
+
+00:04:43.561 --> 00:04:46.371
+So, in a way, this is actually telling you even more.
+
+00:04:46.371 --> 00:04:50.165
+It&#x27;s telling you that any matrix that&#x27;s symmetric, you can
+
+00:04:50.165 --> 00:04:51.931
+actually turn it somewhere.
+
+00:04:51.931 --> 00:04:55.993
+And that&#x27;ll start to dilate things in the directions that you have, and then turn it
+
+00:04:55.993 --> 00:04:57.541
+back to what you originally had.
+
+00:04:57.541 --> 00:05:01.794
+And that&#x27;s actually exactly the effect of applying a symmetric
+
+00:05:01.794 --> 00:05:03.921
+matrix through a vector, right?
+
+00:05:03.921 --> 00:05:05.661
+And it&#x27;s pretty impressive.
+
+00:05:05.661 --> 00:05:08.794
+It says if I take sigma times v.
+
+00:05:08.794 --> 00:05:11.536
+Any sigma that&#x27;s of this form, what
+
+00:05:11.536 --> 00:05:14.301
+I&#x27;m doing is-- that&#x27;s symmetric.
+
+00:05:14.301 --> 00:05:17.852
+What I&#x27;m really doing to v is I&#x27;m changing its coordinate system,
+
+00:05:17.852 --> 00:05:18.891
+so I&#x27;m rotating it.
+
+00:05:18.891 --> 00:05:23.701
+Then I&#x27;m changing-- I&#x27;m multiplying its coordinates, and then I&#x27;m rotating it back.
+
+00:05:23.701 --> 00:05:29.417
+That&#x27;s all it&#x27;s doing, and that&#x27;s what all symmetric matrices do, which means that
+
+00:05:29.417 --> 00:05:30.375
+this is doing a lot.

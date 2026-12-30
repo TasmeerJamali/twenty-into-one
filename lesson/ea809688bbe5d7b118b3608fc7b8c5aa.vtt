@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.333
+And one technique we can use for just making HTML elements a little more responsive,
+
+00:00:04.333 --> 00:00:08.484
+a little bit more interesting, is by adding some animation to them as well-- the
+
+00:00:08.484 --> 00:00:12.324
+ability for things to move around and change their properties in some way.
+
+00:00:12.324 --> 00:00:15.534
+And it turns out that CSS has support for animation.
+
+00:00:15.534 --> 00:00:19.693
+CSS has already given us support for things like styling elements, saying we want
+
+00:00:19.693 --> 00:00:22.774
+this element to be of this color and this size, for example.
+
+00:00:22.774 --> 00:00:27.201
+But it also gives us the ability to animate those properties as well, to change the
+
+00:00:27.201 --> 00:00:31.414
+size of something or change the position of something over some amount of time.
+
+00:00:31.414 --> 00:00:35.304
+And so let&#x27;s now take a look at an example of what that might actually look like.
+
+00:00:35.304 --> 00:00:40.524
+I&#x27;ll go ahead and create a new file and I&#x27;ll call it animate.html.
+
+00:00:40.524 --> 00:00:48.984
+And inside of animate.html, I&#x27;ll go ahead and start by including our usual HTML.
+
+00:00:48.984 --> 00:00:52.764
+Title is Animate.
+
+00:00:52.764 --> 00:00:56.749
+And what I&#x27;d like to do is just add a little bit of animation using
+
+00:00:56.749 --> 00:00:58.534
+CSS into this particular page.
+
+00:00:58.534 --> 00:01:02.740
+I&#x27;m going to start with just a heading, a heading that says something like
+
+00:01:02.740 --> 00:01:04.104
+&quot;Welcome!&quot;, for example.
+
+00:01:04.104 --> 00:01:06.144
+It&#x27;s just going to display a welcome message.
+
+00:01:06.144 --> 00:01:12.864
+Such that now if I open animate.html, here&#x27;s what I see-- just a
+
+00:01:12.864 --> 00:01:15.804
+message that says &quot;Welcome!&quot;
+
+00:01:15.804 --> 00:01:18.414
+But now let&#x27;s add some CSS to it.
+
+00:01:18.414 --> 00:01:20.814
+Let&#x27;s go into the style tag.
+
+00:01:20.814 --> 00:01:25.944
+And for h1, for this heading, I&#x27;d like to apply a particular animation to it.
+
+00:01:25.944 --> 00:01:30.444
+And I first need to specify what the animation&#x27;s name is going to be.
+
+00:01:30.444 --> 00:01:32.334
+And I can pick a name for the animation.
+
+00:01:32.334 --> 00:01:36.004
+I&#x27;ll say something like &quot;grow,&quot; for example.
+
+00:01:36.004 --> 00:01:39.714
+I&#x27;ll set the animation&#x27;s duration to be 2 seconds.
+
+00:01:39.714 --> 00:01:42.526
+And then the animation fill-mode is like what direction should
+
+00:01:42.526 --> 00:01:43.524
+the animation move in.
+
+00:01:43.524 --> 00:01:44.334
+Should it go forwards?
+
+00:01:44.334 --> 00:01:45.304
+Should it go backwards?
+
+00:01:45.304 --> 00:01:49.009
+We&#x27;ll generally want our animation to go forward, so they&#x27;re making some sort of
+
+00:01:49.009 --> 00:01:52.204
+forward progress according to some rules that we&#x27;re going to specify.
+
+00:01:52.204 --> 00:01:56.257
+So here I&#x27;m saying we&#x27;re going to animate all of our headings using an animation
+
+00:01:56.257 --> 00:01:59.904
+called grow, and now I need to define what that animation actually does.
+
+00:02:00.218 --> 00:02:05.549
+And so what we&#x27;ll do inside of the script is to first say document.addEventLis
+
+00:02:05.549 --> 00:02:10.333
+tener(&#x27;DOMContentLoaded&#x27;), meaning wait until the DOM is done loading,
+
+00:02:10.333 --> 00:02:11.768
+as we&#x27;ve done before.
+
+00:02:11.768 --> 00:02:16.648
+And let me now get that h1 element-- document.querySelector(&#x27;h1&#x27;).
+
+00:02:19.808 --> 00:02:28.508
+And initially, I&#x27;m going to set its style.animationPlayState equal to paused.
+
+00:02:28.508 --> 00:02:32.380
+So animationPlayState is a property of the style that lets me decide if the
+
+00:02:32.380 --> 00:02:36.098
+animation is playing or paused, and I can control that using JavaScript.
+
+00:02:36.098 --> 00:02:41.436
+Rather than just say run infinitely forever, I can say the animationPlayState should
+
+00:02:41.436 --> 00:02:46.203
+start out as paused, by first getting the h1 element and then modifying the
+
+00:02:46.203 --> 00:02:49.698
+animationPlayState property of that particular element.
+
+00:02:49.698 --> 00:02:54.635
+But now what I&#x27;d like to happen is any time someone clicks on the button, I want to
+
+00:02:54.635 --> 00:02:56.538
+change the animation play state.
+
+00:02:56.538 --> 00:03:03.397
+So I&#x27;m going to say document.querySelector(&#x27;button&#x27;), meaning get that button, and
+
+00:03:03.397 --> 00:03:10.005
+when someone clicks on the button, let&#x27;s run this function where if the current
+
+00:03:10.005 --> 00:03:14.522
+animationPlayState is paused, well, then, go ahead and
+
+00:03:14.522 --> 00:03:17.868
+set animationPlayState equal to running.
+
+00:03:17.868 --> 00:03:23.521
+And otherwise, if it&#x27;s already running, then let&#x27;s go ahead and set the
+
+00:03:23.521 --> 00:03:25.875
+animationPlayState equal to paused.
+
+00:03:25.886 --> 00:03:32.074
+So what I can do is say something like, let&#x27;s go ahead and give this post an
+
+00:03:32.074 --> 00:03:35.086
+animation associated with every post.
+
+00:03:35.086 --> 00:03:39.347
+We&#x27;ll give it an animation-name called hide, an animation-duration of 2 seconds--
+
+00:03:39.347 --> 00:03:43.713
+we&#x27;ll say it&#x27;ll take you 2 seconds in order to hide-- and an animation-fill-mode of
+
+00:03:43.713 --> 00:03:46.396
+forwards, I want to go forwards with the animation.
+
+00:03:46.396 --> 00:03:50.732
+And initially, I&#x27;ll give the post an animation-play-state of paused, meaning
+
+00:03:50.732 --> 00:03:55.353
+initially, I don&#x27;t want the animation to be running, because I don&#x27;t want to hide
+
+00:03:55.353 --> 00:03:56.836
+all the posts immediately.
+
+00:03:56.836 --> 00:03:58.336
+Pause this animation.
+
+00:03:58.336 --> 00:04:03.856
+Later, we&#x27;ll go ahead and run the animation in order to actually hide the post.
+
+00:04:03.856 --> 00:04:08.116
+Then I need to define, what does it actually mean to hide the post?
+
+00:04:08.116 --> 00:04:11.336
+And I&#x27;ll say, well, all right, at the 0% mark, what does it mean?
+
+00:04:11.336 --> 00:04:13.336
+Let&#x27;s give yourselves an opacity of 1.
+
+00:04:13.336 --> 00:04:18.477
+Opacity is a CSS property that just controls how opaque or how transparent an HTML
+
+00:04:18.477 --> 00:04:19.856
+element happens to be.
+
+00:04:19.856 --> 00:04:25.066
+And at the end, 100% of the way done with the animation, we&#x27;ll set opacity to 0.
+
+00:04:25.066 --> 00:04:27.346
+So initially, we can fully see the element.
+
+00:04:27.346 --> 00:04:30.046
+At the end, the element is totally transparent.
+
+00:04:30.046 --> 00:04:34.756
+And now what I need to do is actually trigger this to happen somehow.
+
+00:04:34.756 --> 00:04:38.476
+So this is probably going to happen inside of my event listener.
+
+00:04:38.476 --> 00:04:43.689
+We&#x27;re-- instead of removing the element right away, let me just take the
+
+00:04:43.689 --> 00:04:49.699
+parentElement and set its animationPlayState equal to running, for example, meaning
+
+00:04:49.699 --> 00:04:55.564
+when I click the Hide button, go ahead and run the animation that will change the
+
+00:04:55.564 --> 00:04:59.836
+opacity from 1 to 0 over the course of a couple of seconds.
+
+00:04:59.836 --> 00:05:03.966
+And then if I really want to, I can add another event listener to
+
+00:05:03.966 --> 00:05:06.826
+say take the parentElement, addEventListener.
+
+00:05:06.826 --> 00:05:13.096
+There&#x27;s an event called animationend, which happens when the animation is over.
+
+00:05:13.096 --> 00:05:19.307
+And then I can say, all right, when the animation is over, we&#x27;ll then go ahead and
+
+00:05:19.307 --> 00:05:19.958
+remove the element.

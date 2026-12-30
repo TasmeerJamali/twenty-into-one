@@ -1,0 +1,256 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.198
+And let me just remind us what we mean by unpacking.
+
+00:00:02.198 --> 00:00:05.028
+Because this is actually a feature of Python that we&#x27;ve seen before.
+
+00:00:05.028 --> 00:00:09.597
+For instance, suppose that I write a program that prompts the user for their name,
+
+00:00:09.597 --> 00:00:10.878
+like David space Malan.
+
+00:00:10.878 --> 00:00:15.428
+Wouldn&#x27;t it be nice if we could split the user&#x27;s name into two separate variables?
+
+00:00:15.428 --> 00:00:18.598
+And when we&#x27;ve done this in the past, we&#x27;ve done it in a few different ways.
+
+00:00:18.598 --> 00:00:23.654
+But one of them involved unpacking a single value that comes back from that, like a
+
+00:00:23.654 --> 00:00:28.588
+list or some other data structure, and putting it immediately into two variables.
+
+00:00:28.588 --> 00:00:29.728
+So let&#x27;s do this here.
+
+00:00:29.728 --> 00:00:34.351
+Let me go ahead and call the input function, asking someone
+
+00:00:34.351 --> 00:00:36.858
+what&#x27;s your name, question mark.
+
+00:00:36.858 --> 00:00:40.608
+Then, let me go ahead and just split a little naively on a single space.
+
+00:00:40.608 --> 00:00:44.194
+So I&#x27;m assuming that the only users at the moment are people like
+
+00:00:44.194 --> 00:00:45.408
+me, David space Malan.
+
+00:00:45.408 --> 00:00:47.148
+No middle names, no multiple names.
+
+00:00:47.148 --> 00:00:50.448
+It&#x27;s just one and two, which itself could be buggy for other users.
+
+00:00:50.448 --> 00:00:55.085
+But for now, I&#x27;m keeping it simple, just to remind us that I can now unpack that
+
+00:00:55.085 --> 00:00:58.853
+return value with something like first underscore last equals the
+
+00:00:58.853 --> 00:01:00.128
+return value of input.
+
+00:01:00.128 --> 00:01:03.998
+And now I can go ahead and do something like this, like printing out with an f
+
+00:01:03.998 --> 00:01:06.678
+string, Hello, comma, and then in curly braces, first.
+
+00:01:06.678 --> 00:01:10.413
+If I just want to greet myself or any other user as, Hello, David,
+
+00:01:10.413 --> 00:01:11.658
+without the last name.
+
+00:01:11.658 --> 00:01:15.718
+And frankly, if I&#x27;m not using the last name, recall that a Python convention is just
+
+00:01:15.718 --> 00:01:19.488
+to name it underscore to make clear that you know you&#x27;re not using that value.
+
+00:01:19.488 --> 00:01:23.428
+But it does need to be there because you&#x27;re unpacking two values at once.
+
+00:01:23.428 --> 00:01:26.148
+So if I run this, it won&#x27;t be all that unfamiliar.
+
+00:01:26.148 --> 00:01:28.308
+I&#x27;m just going to run now Python of unpack.py.
+
+00:01:28.308 --> 00:01:30.498
+I&#x27;ll type in David Malan, which has a single space.
+
+00:01:30.498 --> 00:01:33.292
+And there we have it, Hello, comma, David.
+
+00:01:33.292 --> 00:01:37.657
+Let me define a simple function called total that just tells me the total value of
+
+00:01:37.657 --> 00:01:41.820
+someone&#x27;s vault in Gringotts, the wizarding bank, based on how many galleons,
+
+00:01:41.820 --> 00:01:46.199
+sickles, and knuts that they have, which again, are currencies from the wizarding
+
+00:01:46.199 --> 00:01:48.524
+world as opposed to our actual human world.
+
+00:01:48.524 --> 00:01:51.968
+So this total function might take a variable like galleons and
+
+00:01:51.968 --> 00:01:53.524
+sickles and knuts like this.
+
+00:01:53.524 --> 00:01:56.399
+And then, it&#x27;s going to return the formula, which I admittedly had
+
+00:01:56.399 --> 00:01:57.184
+to look up myself.
+
+00:01:57.184 --> 00:02:01.976
+And it turns out that the formula for converting galleons and sickles
+
+00:02:01.976 --> 00:02:03.574
+to knuts would be this.
+
+00:02:03.574 --> 00:02:09.997
+Galleons times 17 plus sickles, then times all of that by 29 and then
+
+00:02:09.997 --> 00:02:12.604
+add in the individual knuts.
+
+00:02:12.604 --> 00:02:16.294
+Not sure in what detail this came up in the books or movies.
+
+00:02:16.294 --> 00:02:18.434
+But here we have it, the official formula.
+
+00:02:18.434 --> 00:02:18.934
+All right.
+
+00:02:18.934 --> 00:02:20.834
+Now let&#x27;s go ahead and do this.
+
+00:02:20.834 --> 00:02:24.454
+Let me go ahead and call the total function with just some sample inputs.
+
+00:02:24.454 --> 00:02:29.944
+Suppose that someone like Harry has 100 galleons, 50 sickles, and 25 knuts.
+
+00:02:29.944 --> 00:02:32.374
+Let me go ahead and print that out on the screen.
+
+00:02:32.374 --> 00:02:37.651
+Well, if total returns an integer, which I think this arithmetic expression will do,
+
+00:02:37.651 --> 00:02:42.364
+let me go ahead and store, rather, pass the return value of total to print.
+
+00:02:42.364 --> 00:02:45.004
+And then just for clarity, let me write knuts at the end So?
+
+00:02:45.004 --> 00:02:48.667
+I know that the unit of measure here is indeed knuts in total.
+
+00:02:48.667 --> 00:02:52.306
+Right now, a list is packed with multiple values.
+
+00:02:52.306 --> 00:02:56.876
+My current list has these three values, 100, 50, and 25 respectively.
+
+00:02:56.876 --> 00:02:58.666
+But they&#x27;re all packed up in this one list.
+
+00:02:58.666 --> 00:03:04.530
+Wouldn&#x27;t it be nice if I could unpack that list, just like I previously unpacked the
+
+00:03:04.530 --> 00:03:09.556
+return value of the str class&#x27;s split function into multiple things too.
+
+00:03:09.556 --> 00:03:11.686
+And indeed, I can do just that.
+
+00:03:11.686 --> 00:03:17.816
+Python actually allows me to pass in not coins but star coins.
+
+00:03:17.816 --> 00:03:21.700
+So if you use a single asterisk at the beginning of your variable,
+
+00:03:21.700 --> 00:03:22.876
+that will unpack it.
+
+00:03:22.876 --> 00:03:28.815
+And it will take one sequence, in this case coins of size three, and explode it, if
+
+00:03:28.815 --> 00:03:32.536
+you will, unpack it into three individual arguments.
+
+00:03:32.536 --> 00:03:33.766
+No commas are needed.
+
+00:03:33.766 --> 00:03:35.506
+Python just handles this for you.
+
+00:03:35.506 --> 00:03:41.794
+But the effect of passing in star coins is to pass in the individual
+
+00:03:41.794 --> 00:03:43.736
+members of that list.
+
+00:03:43.736 --> 00:03:46.876
+Which in this case are going to be 100, 50, and 25 respectively.
+
+00:03:46.876 --> 00:03:49.724
+Which is perfect, because now it&#x27;s going to line up with
+
+00:03:49.724 --> 00:03:51.656
+galleons, sickles, knuts respectively.
+
+00:03:51.656 --> 00:03:56.512
+So now when I run Python of unpack.py, we&#x27;re back in business and
+
+00:03:56.512 --> 00:03:58.006
+the math checks out.
+
+00:03:58.006 --> 00:04:02.227
+But I&#x27;ve cleaned up my code by just introducing this new symbol, which we&#x27;ve used,
+
+00:04:02.227 --> 00:04:05.366
+of course, in other contexts for multiplication and the like.
+
+00:04:05.366 --> 00:04:09.237
+But now, it&#x27;s also used for unpacking in this way.
+
+00:04:09.250 --> 00:04:14.647
+But, wonderfully, Python allows you to unpack dictionaries as well.
+
+00:04:14.647 --> 00:04:18.787
+For a dictionary, you don&#x27;t use a single asterisk, you use two.
+
+00:04:18.787 --> 00:04:26.407
+And what this syntax has the effect of doing is passing in three values with names.
+
+00:04:26.407 --> 00:04:34.631
+It has the effect of passing in galleons equals 100 comma, sickles equals 50 comma,
+
+00:04:34.631 --> 00:04:36.217
+knuts equals 25.
+
+00:04:36.217 --> 00:04:39.907
+And so, it has the similar effect to the list unpacking.
+
+00:04:39.907 --> 00:04:44.887
+But that just passed in the values, 100, 50, 25 separated by commas in effect.
+
+00:04:44.887 --> 00:04:50.809
+When unpacking a dictionary, it passes in the keys and the values separated
+
+00:04:50.809 --> 00:04:55.627
+conceptually with equal signs just like our function expects.

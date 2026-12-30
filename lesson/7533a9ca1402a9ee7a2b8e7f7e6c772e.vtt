@@ -1,0 +1,334 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.687
+Up until now, we&#x27;ve been writing a lot of code, and you might have been testing your
+
+00:00:03.687 --> 00:00:07.295
+code by running your program, and passing in some sample inputs, and running it
+
+00:00:07.295 --> 00:00:11.040
+again, and passing in some sample inputs, or you might have been waiting for us to
+
+00:00:11.040 --> 00:00:12.090
+test your code instead.
+
+00:00:12.090 --> 00:00:16.664
+But it&#x27;s actually much better practice to get into the habit sooner rather than
+
+00:00:16.664 --> 00:00:19.790
+later of testing your own code using code of your own.
+
+00:00:19.790 --> 00:00:23.807
+In fact, whether you&#x27;re writing a personal project or working in industry, it&#x27;s very
+
+00:00:23.807 --> 00:00:27.823
+common nowadays to not only write code to solve the problems that you want to solve,
+
+00:00:27.823 --> 00:00:31.170
+but also to write a little extra code to test the code that you wrote.
+
+00:00:31.170 --> 00:00:35.144
+And that&#x27;s what we&#x27;re going to focus on today, writing our own test so as to be all
+
+00:00:35.144 --> 00:00:39.069
+the more confident, all the more certain, that the problems we have been trying to
+
+00:00:39.069 --> 00:00:40.840
+solve are, in fact, solved correctly.
+
+00:00:41.277 --> 00:00:43.817
+I have try, except, try, except.
+
+00:00:43.817 --> 00:00:45.257
+I have all of these assertions.
+
+00:00:45.257 --> 00:00:46.707
+I have a main function.
+
+00:00:46.707 --> 00:00:49.577
+I have this if conditional at the bottom of my file.
+
+00:00:49.577 --> 00:00:54.555
+Honestly, who&#x27;s going to want to write 31 lines of code now just to test
+
+00:00:54.555 --> 00:00:55.937
+a two line function?
+
+00:00:55.937 --> 00:01:00.375
+No one&#x27;s going to write test code like this if we&#x27;re all writing so much more code
+
+00:01:00.375 --> 00:01:01.727
+to do the actual testing.
+
+00:01:01.727 --> 00:01:04.077
+So people have solved this problem.
+
+00:01:04.077 --> 00:01:07.615
+If you are in the habit of testing your code a lot, or wanting to, if I&#x27;m in the
+
+00:01:07.615 --> 00:01:11.154
+habit of wanting to test my code a lot, if everyone else in the real world is in
+
+00:01:11.154 --> 00:01:14.780
+this habit of wanting to test their code, why don&#x27;t we create tools that make it a
+
+00:01:14.780 --> 00:01:15.797
+little easier to do so?
+
+00:01:15.797 --> 00:01:20.508
+And in fact, there is a mechanism for doing this, whereby we can use a tool that&#x27;s
+
+00:01:20.508 --> 00:01:21.887
+popularly called pytest.
+
+00:01:21.887 --> 00:01:26.584
+So pytest is a third party program that you can download and install that will
+
+00:01:26.584 --> 00:01:30.557
+automate the testing of your code, so long as you write the tests.
+
+00:01:30.557 --> 00:01:34.771
+But what&#x27;s nice about this library and others like it is that it adopts some
+
+00:01:34.771 --> 00:01:39.427
+conventions so that you don&#x27;t have to write as many lines of code yourself manually.
+
+00:01:39.427 --> 00:01:42.197
+They do some of that automatically for you.
+
+00:01:42.197 --> 00:01:43.627
+Now this is a third party library.
+
+00:01:43.627 --> 00:01:47.473
+There&#x27;s other libraries for unit tests, so to speak, that is testing
+
+00:01:47.473 --> 00:01:48.547
+units of your code.
+
+00:01:48.547 --> 00:01:50.347
+Some of them come with Python itself.
+
+00:01:50.347 --> 00:01:54.314
+We&#x27;re proposing that we look at pytest today because it&#x27;s actually a little simpler
+
+00:01:54.314 --> 00:01:57.277
+than the unit testing frameworks that come with Python itself.
+
+00:01:57.500 --> 00:02:03.505
+Now, if I want to write some tests for my code and do so with code itself, I can use
+
+00:02:03.505 --> 00:02:09.611
+by convention, per pytest, a file called test underscore and then some given name.
+
+00:02:09.611 --> 00:02:15.483
+So I&#x27;ll call this file test_convert.py to test, in this case, this
+
+00:02:15.483 --> 00:02:18.241
+function I have called convert.
+
+00:02:18.241 --> 00:02:24.684
+And again, by convention, in pytest, files that hold tests for our code, in this
+
+00:02:24.684 --> 00:02:27.181
+case, have to begin with test_.
+
+00:02:27.181 --> 00:02:31.151
+So I&#x27;ll go ahead and open up code of test_convert.py.
+
+00:02:31.151 --> 00:02:36.721
+And again, by convention, I&#x27;ll go ahead and import this module called pytest.
+
+00:02:36.721 --> 00:02:38.621
+Now, what could I do?
+
+00:02:38.621 --> 00:02:43.111
+Well, I want to, in this case, test my convert function.
+
+00:02:43.111 --> 00:02:48.476
+In general, when we&#x27;re using py test, we&#x27;re engaging in unit testing, testing
+
+00:02:48.476 --> 00:02:51.611
+individual units or functions in our program.
+
+00:02:51.611 --> 00:02:54.371
+So I&#x27;ll save main for testing later on.
+
+00:02:54.371 --> 00:02:56.941
+I want to focus on convert right now.
+
+00:02:56.941 --> 00:03:03.761
+So I could go ahead and import the convert function from my convert file.
+
+00:03:03.761 --> 00:03:09.191
+I could type from convert, this file here, import the convert function.
+
+00:03:09.191 --> 00:03:14.641
+And now I can use the convert function inside of test_convert.py.
+
+00:03:14.641 --> 00:03:20.875
+Well, here, again by convention, if I want to write some code to test convert, I
+
+00:03:20.875 --> 00:03:25.551
+should write it inside of a function that begins with test_.
+
+00:03:25.551 --> 00:03:30.613
+So maybe the simplest thing to test here is just some simple values, like the
+
+00:03:30.613 --> 00:03:33.571
+conversion between 1 AU and 2 meters instead.
+
+00:03:33.571 --> 00:03:38.431
+So I&#x27;ll type def and then test_conversion here.
+
+00:03:38.431 --> 00:03:43.651
+And this is making for myself a new function that will run when I call
+
+00:03:43.651 --> 00:03:45.190
+pytest in my terminal.
+
+00:03:45.208 --> 00:03:50.426
+And if it is not, pytest will let us know if a program has not behaved as we expect.
+
+00:03:50.426 --> 00:03:55.974
+So here, I could assert, let&#x27;s say, that when I call convert and give it an input of
+
+00:03:55.974 --> 00:04:00.596
+1, that should be equal to, in this case, this large number of meters.
+
+00:04:00.596 --> 00:04:08.506
+I&#x27;ll go ahead and type this in here, 149597870700.
+
+00:04:08.506 --> 00:04:14.686
+Let me double check this here, 149597870700.
+
+00:04:14.686 --> 00:04:20.321
+So this is a large number of meters, but it is the conversion between
+
+00:04:20.321 --> 00:04:21.546
+1 AU to meters.
+
+00:04:21.546 --> 00:04:26.139
+Now, a side note here is that if I was running these tests, I&#x27;d probably want to be
+
+00:04:26.139 --> 00:04:28.296
+very sure this is the right conversion.
+
+00:04:28.296 --> 00:04:32.577
+This is probably a good chance to say if you had to type out-- what is this, 1, 2,
+
+00:04:32.577 --> 00:04:36.701
+3, 6, 9, almost 12 numbers here, just be doubly sure you&#x27;re typing each of them
+
+00:04:36.701 --> 00:04:38.946
+right when you&#x27;re writing tests like these.
+
+00:04:38.946 --> 00:04:43.444
+So here, I&#x27;ll go ahead and run pytest now that I have, in
+
+00:04:43.444 --> 00:04:46.206
+this case, my test_convert.py file.
+
+00:04:46.206 --> 00:04:52.280
+And when I run pytest in my terminal, it will look for a file like this,
+
+00:04:52.280 --> 00:04:55.316
+test_convert-- or begins with test_.
+
+00:04:55.316 --> 00:05:00.603
+It will then run all of the functions that begin with test_ and let me know how many
+
+00:05:00.603 --> 00:05:03.876
+have passed and how many have, in this case, failed.
+
+00:05:03.876 --> 00:05:05.876
+So I&#x27;ll go ahead and run pytest.
+
+00:05:05.876 --> 00:05:09.476
+And fingers crossed, we see that one has passed.
+
+00:05:09.476 --> 00:05:14.936
+In test_convert.py, there is one little dot here, meaning this function did what it
+
+00:05:14.936 --> 00:05:18.278
+was supposed to do and did not encounter any errors.
+
+00:05:18.302 --> 00:05:24.891
+Well, we&#x27;ve seen that in convert.py-- that in convert.py, I have, in this case, not
+
+00:05:24.891 --> 00:05:31.560
+just the pathway of returning the actual conversion but also this pathway of raising
+
+00:05:31.560 --> 00:05:32.592
+a type error.
+
+00:05:32.592 --> 00:05:37.392
+And it&#x27;s, again, a good idea to test all these pathways through our functions.
+
+00:05:37.392 --> 00:05:44.114
+So we could ideally try to test, does convert raise a TypeError when given an input
+
+00:05:44.114 --> 00:05:45.572
+of the wrong type?
+
+00:05:45.572 --> 00:05:47.922
+Well, thanks to pytest, we can actually do this.
+
+00:05:47.922 --> 00:05:50.162
+I&#x27;ll go ahead and go back to test_convert.
+
+00:05:50.162 --> 00:05:57.198
+And let&#x27;s go ahead and try to add in, in this case, a new test, one that tests for
+
+00:05:57.198 --> 00:05:59.772
+the proper error being raised.
+
+00:05:59.772 --> 00:06:02.142
+I&#x27;ll call this one test_error.
+
+00:06:02.142 --> 00:06:06.452
+And again, we&#x27;ll make sure this begins with test_.
+
+00:06:06.452 --> 00:06:14.238
+I can then use what&#x27;s called a context manager with here to go ahead and try to run
+
+00:06:14.238 --> 00:06:20.712
+convert and expect, let&#x27;s say, that I get a TypeError, in particular.
+
+00:06:20.712 --> 00:06:25.691
+So by convention with the syntax of pytest, I could
+
+00:06:25.691 --> 00:06:29.792
+type &quot;with pytest.raises TypeError&quot; colon.
+
+00:06:29.792 --> 00:06:36.729
+And indented inside of this with block, I&#x27;ll type convert and maybe give as input
+
+00:06:36.729 --> 00:06:39.812
+parentheses quote 1, just like this.
+
+00:06:39.812 --> 00:06:46.028
+So this now means that if I were to call convert and give as input &quot;1,&quot; quote,
+
+00:06:46.028 --> 00:06:50.412
+unquote, well, I would expect a TypeError to be raised.
+
+00:06:50.412 --> 00:06:54.762
+So slightly different syntax from what we see on line 7 and 8 but the
+
+00:06:54.762 --> 00:06:56.212
+same kind of semantics.
+
+00:06:56.212 --> 00:07:02.632
+We expect whatever we run inside of this block here will raise a TypeError.
+
+00:07:02.632 --> 00:07:06.782
+I&#x27;ll go ahead and run python convert dot-- or actually, just pytest.
+
+00:07:06.782 --> 00:07:07.822
+I&#x27;ll hit pytest here.
+
+00:07:07.822 --> 00:07:13.786
+And now we&#x27;ll see that two tests have passed, so not just test conversion, but also
+
+00:07:13.786 --> 00:07:15.152
+test_error as well.

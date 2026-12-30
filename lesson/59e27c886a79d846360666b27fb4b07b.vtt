@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:01.089 --> 00:00:09.126
+Well, we do elimination in the same way that we did before in order to find U.
+
+00:00:09.126 --> 00:00:09.599
+But
+
+00:00:09.599 --> 00:00:14.269
+with this question we need to find L as well.
+
+00:00:14.269 --> 00:00:19.304
+So we need to do elimination, but we also need to keep track of the elimination
+
+00:00:19.304 --> 00:00:20.769
+matrices along the way.
+
+00:00:20.769 --> 00:00:21.479
+Good.
+
+00:00:21.479 --> 00:00:23.679
+So let&#x27;s do that.
+
+00:00:23.679 --> 00:00:26.109
+So let me put my matrix up here.
+
+00:00:26.583 --> 00:00:30.411
+But we&#x27;re not just doing elimination, we&#x27;re finding an LU decomposition.
+
+00:00:30.411 --> 00:00:36.328
+So we need to keep track of the matrix that I multiplied the elimination matrix,
+
+00:00:36.328 --> 00:00:41.211
+that I multiplied this matrix A by on the left to get this matrix.
+
+00:00:41.211 --> 00:00:43.031
+So what is that?
+
+00:00:43.031 --> 00:00:45.181
+That&#x27;s this E_(2,1).
+
+00:00:45.181 --> 00:00:49.951
+Since I eliminated the (2, 1) entry, I&#x27;ll call it E_(2,1).
+
+00:00:49.951 --> 00:00:53.511
+And it&#x27;s this matrix.
+
+00:00:53.511 --> 00:00:55.071
+Why is it this matrix?
+
+00:00:55.071 --> 00:00:59.231
+Well, remember how multiplication on the left works.
+
+00:00:59.231 --> 00:01:03.421
+I replaced the first row by just the first row.
+
+00:01:03.421 --> 00:01:09.341
+I replaced the second row by the second row minus a times the first row.
+
+00:01:09.341 --> 00:01:13.913
+So you can just read off from these rows which operations I did.
+
+00:01:13.917 --> 00:01:19.072
+Now we have to find our L matrix, and we need to use these elimination matrices that
+
+00:01:19.072 --> 00:01:22.752
+we&#x27;ve been recording along the way in order to do that.
+
+00:01:22.752 --> 00:01:28.071
+So remember that we started with A, and we got U.
+
+00:01:28.071 --> 00:01:30.972
+And how did we do that?
+
+00:01:30.972 --> 00:01:39.791
+Well we multiplied on the left by all of these elimination matrices, E_(2,1),
+
+00:01:39.791 --> 00:01:42.082
+E_(3,1) and E_(3,2).
+
+00:01:42.082 --> 00:01:45.182
+Sorry if that&#x27;s scrunching together there.
+
+00:01:45.182 --> 00:01:51.719
+Now, if we move these elimination matrices to the other side then we&#x27;ll get L.
+
+00:01:51.719 --> 00:01:52.155
+So
+
+00:01:52.155 --> 00:01:53.532
+what do we have?
+
+00:01:53.532 --> 00:02:04.717
+We have A equals E_(2,1) inverse, E_(3,1) inverse, E_(3,2) inverse times U.
+
+00:02:04.717 --> 00:02:06.581
+And this
+
+00:02:06.581 --> 00:02:12.875
+is our L, this product of these three matrices.

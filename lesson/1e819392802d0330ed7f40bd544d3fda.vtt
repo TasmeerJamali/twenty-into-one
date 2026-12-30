@@ -1,0 +1,262 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.578
+But one other thing we can use CSS for that&#x27;s quite powerful is responsive design.
+
+00:00:04.578 --> 00:00:08.495
+And responsive design is all about making sure that our web pages look good, no
+
+00:00:08.495 --> 00:00:10.578
+matter how you&#x27;re looking at the web page.
+
+00:00:10.578 --> 00:00:13.688
+Nowadays, people aren&#x27;t always looking at web pages on their computers.
+
+00:00:13.688 --> 00:00:17.668
+But they&#x27;re looking at web pages on their mobile phones or on their tablets as well.
+
+00:00:17.668 --> 00:00:21.488
+And it&#x27;s important as we begin to design web pages that we design our web
+
+00:00:21.488 --> 00:00:22.848
+pages in a responsive way.
+
+00:00:22.848 --> 00:00:27.587
+So we&#x27;ll look at a number of different ways we can implement responsive design in
+
+00:00:27.587 --> 00:00:31.098
+our web pages, starting with the discussion of the viewport.
+
+00:00:31.098 --> 00:00:36.081
+And what the viewport is is the viewport is the visual part of the screen that the
+
+00:00:36.081 --> 00:00:37.418
+user can actually see.
+
+00:00:37.418 --> 00:00:41.716
+So the viewport is this entire area of the web page that displays
+
+00:00:41.716 --> 00:00:43.038
+content to the user.
+
+00:00:43.042 --> 00:00:47.654
+Well, one thing that many mobile devices do by default is treat their viewport as
+
+00:00:47.654 --> 00:00:50.481
+though it is the same width as a computer screen.
+
+00:00:50.481 --> 00:00:54.358
+Because not all web pages are optimized from all device mobile devices, you want to
+
+00:00:54.358 --> 00:00:57.021
+make sure that on a mobile device you can see everything.
+
+00:00:57.021 --> 00:01:02.042
+And so many phones will take a web page like this and just shrink it down to fit
+
+00:01:02.042 --> 00:01:05.871
+onto a mobile screen that looks a little something like that.
+
+00:01:05.871 --> 00:01:08.871
+Now, of course, that&#x27;s probably not really what we want it to look like.
+
+00:01:08.871 --> 00:01:12.561
+Ideally, we want our page to adapt to different sized screens.
+
+00:01:12.561 --> 00:01:16.803
+Maybe we want the heading and the image and the text, if that&#x27;s what these are, to
+
+00:01:16.803 --> 00:01:19.131
+grow a little bit to fill that entire screen.
+
+00:01:19.131 --> 00:01:24.492
+And so one simple thing we can do is just to add a little line of code to our HTML
+
+00:01:24.492 --> 00:01:28.611
+inside the head section of our page that controls the viewport.
+
+00:01:28.611 --> 00:01:33.843
+This line of code here is providing some metadata to our HTML page and saying, I
+
+00:01:33.843 --> 00:01:39.141
+would like you to change the viewport to be specifically the width of the device.
+
+00:01:39.141 --> 00:01:43.088
+By default, many phones will use a viewport that&#x27;s actually wider than the width of
+
+00:01:43.088 --> 00:01:47.036
+the device, treat it as if they&#x27;re loading a page in a computer, and then shrinking
+
+00:01:47.036 --> 00:01:48.891
+it down to the size of a mobile device.
+
+00:01:48.891 --> 00:01:53.817
+If you and your web page specify, though, that you want the viewport to be just the
+
+00:01:53.817 --> 00:01:57.793
+device width, oftentimes a page is going to look a whole lot better
+
+00:01:57.793 --> 00:01:58.583
+on a mobile device.
+
+00:01:58.752 --> 00:02:01.845
+There are some other tools we have in our toolbox as well, though,
+
+00:02:01.845 --> 00:02:03.672
+for dealing with mobile responsiveness.
+
+00:02:03.672 --> 00:02:07.045
+And one of the tools built into the latest version of CSS
+
+00:02:07.045 --> 00:02:08.702
+is something called flexbox.
+
+00:02:08.702 --> 00:02:13.361
+And flexbox is quite helpful if we have multiple elements that we&#x27;re all trying to
+
+00:02:13.361 --> 00:02:18.021
+display on the same page at the same time that might overflow if we&#x27;re not careful
+
+00:02:18.021 --> 00:02:19.952
+about how we do responsive design.
+
+00:02:19.952 --> 00:02:23.320
+If we&#x27;re really not careful-- let&#x27;s imagine I have six elements that show
+
+00:02:23.320 --> 00:02:24.612
+up on my computer&#x27;s monitor.
+
+00:02:24.612 --> 00:02:28.328
+When you translate that to a mobile screen, you can imagine they might all shrink
+
+00:02:28.328 --> 00:02:30.942
+down so that they&#x27;re barely visible, something like this.
+
+00:02:30.942 --> 00:02:35.186
+This is probably not what we want if we&#x27;re trying to design a mobile responsive
+
+00:02:35.186 --> 00:02:36.152
+page, for example.
+
+00:02:36.152 --> 00:02:39.132
+So you might imagine, how can we do a little bit better?
+
+00:02:39.132 --> 00:02:43.283
+Well, another thing we could do is take these elements and go ahead and keep them
+
+00:02:43.283 --> 00:02:46.152
+the same size, but make you have to scroll through them.
+
+00:02:46.152 --> 00:02:47.382
+This is now slightly better.
+
+00:02:47.382 --> 00:02:49.002
+The elements that are at least still visible.
+
+00:02:49.002 --> 00:02:51.689
+And they&#x27;re large enough on the screen, but it would be nice not to
+
+00:02:51.689 --> 00:02:52.812
+have to scroll through them.
+
+00:02:52.812 --> 00:02:56.964
+What would be really nice is given that we have all this extra space, I would like
+
+00:02:56.964 --> 00:03:01.166
+to be able to wrap around elements if I don&#x27;t have enough space for them, such that
+
+00:03:01.166 --> 00:03:05.369
+if I&#x27;m translating these six elements to a mobile screen, they translate, but I get
+
+00:03:05.369 --> 00:03:08.862
+them in like two rows, for example, three on the top and three below.
+
+00:03:08.862 --> 00:03:13.316
+And flexbox is an easy way to be able to implement something like this
+
+00:03:13.316 --> 00:03:14.653
+inside of our web pages.
+
+00:03:14.667 --> 00:03:19.498
+Bootstrap even includes a way to make sure that web pages are mobile responsive
+
+00:03:19.498 --> 00:03:22.518
+using something called Bootstrap&#x27;s column model.
+
+00:03:22.518 --> 00:03:24.358
+So I&#x27;ll show you an example of that now.
+
+00:03:24.358 --> 00:03:29.428
+Bootstrap divides its page into 12 distinct columns.
+
+00:03:29.428 --> 00:03:33.263
+So one thing I can do is I&#x27;ve pulled this up in an example I have
+
+00:03:33.263 --> 00:03:35.388
+in advanced called column zero.html.
+
+00:03:35.388 --> 00:03:40.983
+Notice that inside of the body of my page now, I have a div whose class is container
+
+00:03:40.983 --> 00:03:43.248
+and then a div whose class is row.
+
+00:03:43.248 --> 00:03:48.088
+And Bootstrap divides every row into a 12-unit column.
+
+00:03:48.088 --> 00:03:52.938
+So here, for example, I have a whole bunch of divs that are each 3-unit columns.
+
+00:03:52.938 --> 00:03:58.454
+So if I have four 3-unit columns, that will take up a total amount of space equal to
+
+00:03:58.454 --> 00:04:01.738
+12, meaning filling up the entirety of the screen.
+
+00:04:01.738 --> 00:04:07.878
+So if I now open up source column zero.html, here&#x27;s what that looks like.
+
+00:04:07.878 --> 00:04:11.478
+I have four columns, each of which is of width 3.
+
+00:04:11.478 --> 00:04:15.954
+And as a result, as I shrink it, those columns will automatically resize to make
+
+00:04:15.954 --> 00:04:18.528
+sure that they&#x27;re always the appropriate size.
+
+00:04:18.528 --> 00:04:22.618
+Now, as long as they add up to 12, they don&#x27;t only to be the same size.
+
+00:04:22.618 --> 00:04:27.678
+So, for example, if I only wanted three columns, instead of four, I could get rid of
+
+00:04:27.678 --> 00:04:30.148
+the fourth column by deleting those rows.
+
+00:04:30.148 --> 00:04:35.012
+And maybe change the second column instead of being a column of size 3, let&#x27;s make
+
+00:04:35.012 --> 00:04:36.318
+it a column of size 6.
+
+00:04:36.318 --> 00:04:39.348
+So that&#x27;s a length 6 column instead.
+
+00:04:39.348 --> 00:04:44.447
+And now if I refresh the page, now suddenly I see three columns where the middle one
+
+00:04:44.447 --> 00:04:47.118
+is twice as large as the ones on either end.
+
+00:04:47.118 --> 00:04:52.028
+And as I shrink this down, I can see that it shrinks down as well.
+
+00:04:52.028 --> 00:04:55.676
+And one of the advantages of using Bootstrap columns is that they too
+
+00:04:55.676 --> 00:04:56.998
+can be mobile responsive.
+
+00:04:56.998 --> 00:05:00.808
+They too can wrap around other lines if they ever need to.

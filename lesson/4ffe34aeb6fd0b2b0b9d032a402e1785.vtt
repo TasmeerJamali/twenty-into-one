@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.985
+And watch what happens in my Network tab even though the URL of the
+
+00:00:03.985 --> 00:00:05.238
+page is not changing.
+
+00:00:05.238 --> 00:00:05.548
+O.
+
+00:00:05.548 --> 00:00:13.461
+Apparently, an HTTP request was sent from my browser to this URL, which is
+
+00:00:13.461 --> 00:00:17.418
+essentially representing /search?q=O.
+
+00:00:17.418 --> 00:00:20.278
+Notice that the response was 200.
+
+00:00:20.278 --> 00:00:21.948
+And what is in that response?
+
+00:00:21.948 --> 00:00:23.448
+Well, let me click on that row.
+
+00:00:23.448 --> 00:00:26.208
+Let me click on response.
+
+00:00:26.208 --> 00:00:29.058
+And, very interestingly, notice what came back.
+
+00:00:29.058 --> 00:00:30.408
+It&#x27;s not a whole web page.
+
+00:00:30.408 --> 00:00:35.394
+It&#x27;s just a bunch of li elements, which you can kind of infer are probably the ones
+
+00:00:35.394 --> 00:00:38.338
+that are getting snuck into the page dynamically.
+
+00:00:38.502 --> 00:00:42.238
+But if I go back to the template, here&#x27;s some JavaScript code, which we haven&#x27;t
+
+00:00:42.238 --> 00:00:45.643
+spent much time on, but you can start to wrap your mind around this line
+
+00:00:45.643 --> 00:00:46.542
+by line as follows.
+
+00:00:46.542 --> 00:00:48.582
+Give me a variable called input.
+
+00:00:48.582 --> 00:00:54.614
+Set it equal to the element from the DOM, the tree in the computer&#x27;s memory for the
+
+00:00:54.614 --> 00:00:59.412
+input element, so that rectangle from our pictures from last week.
+
+00:00:59.412 --> 00:01:03.762
+Then listen to that input for the input event.
+
+00:01:03.762 --> 00:01:08.520
+I showed briefly last week a list of like dragging and clicking and mouse up and
+
+00:01:08.520 --> 00:01:10.602
+mouse down and key up and key down.
+
+00:01:10.602 --> 00:01:13.572
+And input just means generally inputting into a text box.
+
+00:01:13.572 --> 00:01:14.892
+Here, I&#x27;m calling a function.
+
+00:01:14.892 --> 00:01:18.457
+It&#x27;s an asynchronous function in the sense that there-- it&#x27;s going to get
+
+00:01:18.457 --> 00:01:19.532
+back to me eventually.
+
+00:01:19.532 --> 00:01:21.872
+If the server is slow, it might take a moment or two.
+
+00:01:21.872 --> 00:01:25.442
+But, inside of this function, give me a variable called response.
+
+00:01:25.442 --> 00:01:33.417
+Go ahead and fetch the URL whose path or route is /search?q= and then concatenate
+
+00:01:33.417 --> 00:01:40.112
+onto that whatever the user&#x27;s input that is the value of that input.
+
+00:01:40.112 --> 00:01:46.396
+Then create a variable called shows, go into that response from the server, and get
+
+00:01:46.396 --> 00:01:47.532
+its text value.
+
+00:01:47.532 --> 00:01:49.452
+So we&#x27;re not going to spend much time on this.
+
+00:01:49.452 --> 00:01:54.292
+But fetch is a function that comes with browsers today in JavaScript that lets you
+
+00:01:54.292 --> 00:01:55.532
+make an HTTP request.
+
+00:01:55.532 --> 00:01:57.302
+Fetch more content from the server.
+
+00:01:57.302 --> 00:02:01.592
+And you essentially pass it in the URL that you want to fetch or get.
+
+00:02:01.592 --> 00:02:07.040
+This function here response.text just grabs the text from that response, which means
+
+00:02:07.040 --> 00:02:12.489
+if I go to the Network tab and I type in O as before and I click this, response.text
+
+00:02:12.489 --> 00:02:16.122
+is all of this stuff that we manually looked at earlier.
+
+00:02:16.122 --> 00:02:20.272
+So you&#x27;re just getting all of the text that came back from the server that happened
+
+00:02:20.272 --> 00:02:20.772
+to be lis.
+
+00:02:20.772 --> 00:02:28.431
+Lastly, go into the document, the DOM, select the ul element, go into its inner
+
+00:02:28.431 --> 00:02:34.120
+HTML, and change the inner HTML to be that text, aka shows.
+
+00:02:34.125 --> 00:02:38.150
+So if I go into shows3, notice I&#x27;m doing the same code as before.
+
+00:02:38.150 --> 00:02:42.920
+I&#x27;m building up a Python list of shows that results from that SQL query.
+
+00:02:42.920 --> 00:02:48.440
+But, instead of passing it into any template, I&#x27;m just jsonifying that text.
+
+00:02:48.440 --> 00:02:52.506
+What that means is that what I&#x27;m essentially going to send from the server to the
+
+00:02:52.506 --> 00:02:56.070
+browser is literally something that looks like this here on the screen.
+
+00:02:56.070 --> 00:03:01.372
+So if I go back to VS Code here and run flask run in this final version, and I go
+
+00:03:01.372 --> 00:03:06.150
+over to my other tab here and reload, I have the same response as before.
+
+00:03:06.150 --> 00:03:07.860
+And it&#x27;s actually going to work the same.
+
+00:03:07.860 --> 00:03:09.690
+Office is going to still work the same.
+
+00:03:09.690 --> 00:03:16.633
+But if I undo that and go to inspect and go to my Network tab here and now search
+
+00:03:16.633 --> 00:03:19.290
+for O, same paradigm as before.
+
+00:03:19.290 --> 00:03:22.600
+There /search?q=o, let&#x27;s click on that.
+
+00:03:22.600 --> 00:03:27.673
+But notice-- and let me make this even bigger on the screen-- this, even though it
+
+00:03:27.673 --> 00:03:31.200
+looks more verbose and it is, it&#x27;s way more standardized.
+
+00:03:31.200 --> 00:03:35.549
+And this is the, quote, unquote, &quot;right way&quot; to send data over the internet when you
+
+00:03:35.549 --> 00:03:39.070
+want two pieces of software to generate and consume it respectively.
+
+00:03:39.070 --> 00:03:43.084
+Here, now, we have not only just the titles of the shows, but I&#x27;ve even been
+
+00:03:43.084 --> 00:03:47.415
+generous and sent the number of episodes, the unique ID, the title, the year, I&#x27;ve
+
+00:03:47.415 --> 00:03:51.640
+essentially sent the entire SQL database in a standard, portable, textual format
+
+00:03:51.640 --> 00:03:52.960
+that my code can now use.

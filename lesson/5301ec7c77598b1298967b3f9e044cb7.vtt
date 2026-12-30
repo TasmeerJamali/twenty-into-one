@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00:00.126 --> 00:00:03.746
+So data structures, again, is this way via which you can structure your data.
+
+00:00:03.746 --> 00:00:07.555
+But more specifically in C, It&#x27;s how you can use your computer&#x27;s memory in
+
+00:00:07.555 --> 00:00:11.776
+interesting and, daresay, clever ways to actually solve problems more effectively.
+
+00:00:11.776 --> 00:00:14.818
+But we&#x27;re going to see today that there&#x27;s actually different
+
+00:00:14.818 --> 00:00:16.086
+types of data structures.
+
+00:00:16.086 --> 00:00:20.270
+And we&#x27;ll make the distinction between abstractions, like high-level descriptions of
+
+00:00:20.270 --> 00:00:23.856
+these structures and the lower-level implementation details so to speak.
+
+00:00:23.856 --> 00:00:27.876
+So in particular, we&#x27;ll talk first today about what we call abstract data types.
+
+00:00:27.876 --> 00:00:30.896
+So an abstract data type is like a data structure.
+
+00:00:30.896 --> 00:00:33.956
+But it offers certain properties, certain characteristics.
+
+00:00:33.956 --> 00:00:36.182
+And it&#x27;s actually up to the programmer how to
+
+00:00:36.182 --> 00:00:38.556
+implement the underlying implementation details.
+
+00:00:38.708 --> 00:00:42.844
+So again, the overarching goal of just introducing stacks and queues at this point
+
+00:00:42.844 --> 00:00:47.000
+is that there is this distinction between an abstract data type, like, some way of
+
+00:00:47.000 --> 00:00:50.598
+organizing information that has certain properties, certain operations.
+
+00:00:50.598 --> 00:00:55.258
+But you don&#x27;t necessarily need to know or care how it&#x27;s implemented in code because
+
+00:00:55.258 --> 00:00:59.750
+clearly you can implement it one way or the other and the actual data structures
+
+00:00:59.750 --> 00:01:02.388
+with which you are building those abstractions.
+
+00:01:02.388 --> 00:01:03.558
+So one&#x27;s high level.
+
+00:01:03.558 --> 00:01:04.578
+One&#x27;s low level.
+
+00:01:04.578 --> 00:01:07.458
+And indeed, that&#x27;s the whole purpose of abstraction.
+
+00:01:09.369 --> 00:01:16.414
+I&#x27;m going to give this problem a name because it&#x27;s important and we often forget to
+
+00:01:16.414 --> 00:01:19.809
+distinguish between two types of things.
+
+00:01:22.669 --> 00:01:29.999
+This is kind of an old term, but I would call this an abstract data type.
+
+00:01:29.999 --> 00:01:35.179
+This is just the problem specification of what you&#x27;re trying to do.
+
+00:01:35.179 --> 00:01:37.199
+You might call this an interface or something.
+
+00:01:37.199 --> 00:01:39.871
+This is the problem statement versus the data structure is how
+
+00:01:39.871 --> 00:01:40.819
+you actually solve it.
+
+00:01:40.819 --> 00:01:42.929
+The hash tables are the data structure.
+
+00:01:42.929 --> 00:01:46.623
+The dictionary is the problem or the abstract data type.
+
+00:01:46.625 --> 00:01:51.819
+Dictionaries are another abstract data type similar in spirit to stacks and queues
+
+00:01:51.819 --> 00:01:55.264
+in that you can implement them in different ways.
+
+00:01:55.264 --> 00:01:59.194
+A dictionary is a data structure that stores keys and values.
+
+00:01:59.194 --> 00:02:01.544
+And those are technical terms, keys and values.
+
+00:02:01.544 --> 00:02:06.748
+The analog in the human world would be literally a dictionary that you&#x27;d have in a
+
+00:02:06.748 --> 00:02:11.318
+classroom, a dictionary with words and definitions, more generally known
+
+00:02:11.318 --> 00:02:12.524
+as keys and values.
+
+00:02:12.524 --> 00:02:14.224
+So that&#x27;s all a dictionary is.
+
+00:02:14.224 --> 00:02:16.714
+It associates keys with values.
+
+00:02:16.714 --> 00:02:20.259
+So, for instance, you could think of it almost as like two columns in a spreadsheet,
+
+00:02:20.259 --> 00:02:23.044
+where on the left you put the key, on the right you put the value.
+
+00:02:23.044 --> 00:02:26.794
+Or, specifically, you put the word in a dictionary and the definition thereafter.
+
+00:02:26.794 --> 00:02:30.424
+And that&#x27;s roughly how the printed pages in a dictionary are laid out.
+
+00:02:30.424 --> 00:02:36.034
+So dictionaries associate words with definitions or more generally keys with values.

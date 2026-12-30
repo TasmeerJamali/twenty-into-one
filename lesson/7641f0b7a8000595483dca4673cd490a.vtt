@@ -1,0 +1,256 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.712
+But for now, we&#x27;ll just keep doubling it because this is just getting bigger and
+
+00:00:04.712 --> 00:00:09.726
+bigger, seemingly infinitely large And the C program-- but, oh, my god, apparently
+
+00:00:09.726 --> 00:00:14.739
+the Instagram Reels cut off the meme too short because eventually it goes negative
+
+00:00:14.739 --> 00:00:15.411
+and then 0.
+
+00:00:15.411 --> 00:00:18.441
+What&#x27;s actually going on here?
+
+00:00:18.441 --> 00:00:20.461
+The code is actually correct.
+
+00:00:20.461 --> 00:00:24.271
+But we&#x27;re bumping up against a different kind of problem.
+
+00:00:24.271 --> 00:00:27.331
+Any instinct for what is actually going wrong here?
+
+00:00:27.331 --> 00:00:28.961
+It&#x27;s not doubling forever.
+
+00:00:28.961 --> 00:00:29.571
+Yeah.
+
+00:00:29.571 --> 00:00:31.401
+There&#x27;s not enough bits to store.
+
+00:00:31.401 --> 00:00:34.771
+Yeah, there&#x27;s not enough bits to store bigger and bigger numbers.
+
+00:00:34.771 --> 00:00:38.832
+Recall, with 32 bits, which happens to be how big most ints are, you can count as
+
+00:00:38.832 --> 00:00:42.942
+high as 4 billion if you start at 0 or roughly as high as 2 billion if you want to
+
+00:00:42.942 --> 00:00:46.651
+handle negative numbers as well, negative 2 billion to positive 2 billion.
+
+00:00:46.651 --> 00:00:51.021
+So eventually, once I get to $2 billion, or $1 billion, it goes negative.
+
+00:00:51.021 --> 00:00:53.091
+And then it just goes to 0 altogether.
+
+00:00:53.091 --> 00:00:57.396
+This is because of something called integer overflow, whereby if you only have a
+
+00:00:57.396 --> 00:01:01.271
+finite number of bits and you keep incrementing them, incrementing them,
+
+00:01:01.271 --> 00:01:04.715
+incrementing them, eventually you can&#x27;t just carry the 1 because
+
+00:01:04.715 --> 00:01:05.791
+there&#x27;s no 33rd bit.
+
+00:01:05.791 --> 00:01:09.501
+So all of the other bits wrap around from ones to zeros.
+
+00:01:09.501 --> 00:01:15.228
+And it looks like all 32 of your bits are 0 because the 33rd bit was supposed to be
+
+00:01:15.228 --> 00:01:17.021
+the 1, but it&#x27;s not there.
+
+00:01:17.021 --> 00:01:18.511
+They don&#x27;t have enough memory.
+
+00:01:18.511 --> 00:01:23.488
+So this is a fundamental problem with computers whereby if you count high enough,
+
+00:01:23.488 --> 00:01:28.588
+things will just start to break, at least if you&#x27;re using C or C++ or certain other
+
+00:01:28.588 --> 00:01:30.861
+languages that don&#x27;t anticipate this.
+
+00:01:31.000 --> 00:01:35.260
+In fact, one of the most famous ones from the 1980s was the original Pac-Man game--
+
+00:01:35.260 --> 00:01:37.055
+only had support for 255 levels.
+
+00:01:37.055 --> 00:01:37.555
+Why?
+
+00:01:37.555 --> 00:01:38.925
+They were using 8 bits.
+
+00:01:38.925 --> 00:01:41.165
+Recall that 8 bits gives you 256.
+
+00:01:41.165 --> 00:01:43.835
+But if you start counting at 0, you can only go to 255.
+
+00:01:43.835 --> 00:01:49.174
+So the crazy kids who were so good at Pac-Man that they got to level 256, the makers
+
+00:01:49.174 --> 00:01:54.005
+of Pac-Man did not anticipate that anyone was going to win that many levels.
+
+00:01:54.005 --> 00:01:56.295
+And just weird stuff happened on the screen.
+
+00:01:56.295 --> 00:02:00.904
+All of the fruit started overwriting everything because they didn&#x27;t have enough
+
+00:02:00.904 --> 00:02:05.572
+memory allocated to the level, nor did they have a condition that says, if level
+
+00:02:05.572 --> 00:02:07.265
+equals equals 255, &quot;you win.&quot;
+
+00:02:07.265 --> 00:02:10.515
+There was just nothing handling that corner case, so to speak.
+
+00:02:10.792 --> 00:02:14.808
+So picture here is a Boeing 787 from a few years back, long before there were all
+
+00:02:14.808 --> 00:02:18.934
+the more recent problems with. planes whereby after 248 days of continuous power,
+
+00:02:18.934 --> 00:02:23.161
+which is kind of a thing in the aviation industry like time is money, and generally
+
+00:02:23.161 --> 00:02:27.185
+they want the planes in the air as much as possible, which means they want them
+
+00:02:27.185 --> 00:02:31.412
+powered on as much as possible, which means they don&#x27;t like turn them off at night.
+
+00:02:31.492 --> 00:02:33.042
+They keep them going and flying.
+
+00:02:33.292 --> 00:02:37.555
+After 248 days, the New York Times reported a few years back that
+
+00:02:37.555 --> 00:02:38.932
+a Model 787 airplane.
+
+00:02:39.482 --> 00:02:43.875
+That has been powered continuously for 248 days can lose all alternating current
+
+00:02:43.875 --> 00:02:46.621
+electrical power due to the generator control unit
+
+00:02:46.621 --> 00:02:48.872
+simultaneously going into fail-safe mode.
+
+00:02:49.102 --> 00:02:52.927
+This condition is caused by a software counter internal to the GCUs that will
+
+00:02:52.927 --> 00:02:55.112
+overflow after 248 days of continuous power.
+
+00:02:55.362 --> 00:02:59.082
+Boeing is in the process at the time of developing a GCU software upgrade.
+
+00:02:59.182 --> 00:03:01.082
+Will remedy the unsafe condition.
+
+00:03:01.252 --> 00:03:06.261
+So literally what this means is that the power to these planes would just shut off
+
+00:03:06.261 --> 00:03:11.330
+if the planes were on for more than 248 days at a time, and this was a common thing
+
+00:03:11.330 --> 00:03:13.162
+for lanes to be maximal power.
+
+00:03:13.692 --> 00:03:16.292
+Why was this actually happening or what was the solution?
+
+00:03:16.372 --> 00:03:20.372
+Well, the short term fix, because it took a while for Boeing to fix this, was what?
+
+00:03:20.492 --> 00:03:24.521
+What would you do if the symptom is that the plane shuts off
+
+00:03:24.521 --> 00:03:26.602
+midflight after 248 days, yeah.
+
+00:03:28.242 --> 00:03:32.086
+Literally turn it off and back on again, much like you&#x27;ve probably been taught with
+
+00:03:32.086 --> 00:03:35.374
+your phones and computers and any other electronic devices that somehow
+
+00:03:35.374 --> 00:03:36.392
+freak out on occasion.
+
+00:03:36.642 --> 00:03:37.442
+Reboot the plane.
+
+00:03:37.562 --> 00:03:38.402
+Now why is that?
+
+00:03:38.522 --> 00:03:43.024
+Well, any time you reboot a phone or a laptop or a plane, all of those variables get
+
+00:03:43.024 --> 00:03:47.418
+reset to their default values, which, if it&#x27;s the first line of code, like in some
+
+00:03:47.418 --> 00:03:49.722
+of my examples, get set back to zero again.
+
+00:03:49.802 --> 00:03:53.352
+For instance, the first line of code is executed from top to bottom.
+
+00:03:53.582 --> 00:03:54.962
+So this effectively solved the.
+
+00:03:55.042 --> 00:03:55.272
+Problem.
+
+00:03:55.433 --> 00:03:58.183
+But what about another problem from C, integer overflow?
+
+00:03:58.183 --> 00:04:02.622
+If you just count to high, recall that you might accidentally overflow the capacity
+
+00:04:02.622 --> 00:04:06.793
+of an integer and end up going back to 0, or worse, going negative altogether.
+
+00:04:06.793 --> 00:04:10.033
+In Python, this problem does not exist.
+
+00:04:10.033 --> 00:04:15.551
+In Python, when you have an integer, a.k.a. int, even though we haven&#x27;t needed to
+
+00:04:15.551 --> 00:04:19.093
+use the keyword int, it will grow and grow and grow.
+
+00:04:19.093 --> 00:04:23.193
+And Python will reserve more and more memory for that integer to fit it.
+
+00:04:23.193 --> 00:04:25.373
+So it is not a fixed number of bits.
+
+00:04:25.373 --> 00:04:28.503
+So floating point imprecision is still a problem.
+
+00:04:28.503 --> 00:04:32.869
+Integer overflow-- not a problem in the latest versions of Python,
+
+00:04:32.869 --> 00:04:34.853
+so a difference worth knowing.

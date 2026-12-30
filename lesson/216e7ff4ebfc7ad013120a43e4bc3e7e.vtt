@@ -1,0 +1,259 @@
+WEBVTT
+
+00:00:00.208 --> 00:00:08.157
+So how many cycles does it take if the value that you&#x27;re fetching from memory is not
+
+00:00:08.157 --> 00:00:11.468
+in cache or whatever or a register?
+
+00:00:11.468 --> 00:00:15.229
+If I&#x27;m fetching something from memory, how many cycles of the machine does it
+
+00:00:15.229 --> 00:00:16.498
+typically take these days.
+
+00:00:19.268 --> 00:00:19.838
+Yeah.
+
+00:00:19.838 --> 00:00:21.168
+A few hundred?
+
+00:00:21.168 --> 00:00:25.518
+Yeah, a couple of hundred or more, yeah, a couple hundred cycles.
+
+00:00:25.518 --> 00:00:28.528
+To fetch something from memory.
+
+00:00:28.528 --> 00:00:30.058
+It&#x27;s so slow.
+
+00:00:30.058 --> 00:00:32.968
+No, it&#x27;s the processors are so fast.
+
+00:00:32.968 --> 00:00:38.795
+And so clearly, if you can get things into registers, most registers you can access
+
+00:00:38.795 --> 00:00:40.058
+in a single cycle.
+
+00:00:40.058 --> 00:00:44.618
+So we want to move things close to the processor, operate on them, shove them back.
+
+00:00:44.618 --> 00:00:49.178
+And while we pull things from memory, we want other things to be to be working on.
+
+00:00:49.178 --> 00:00:53.658
+And so the hardware is all organized to do that.
+
+00:00:53.658 --> 00:00:56.978
+Now, of course, we spend a lot of time fetching stuff from memory.
+
+00:00:56.978 --> 00:00:58.628
+And that&#x27;s one reason we use caching.
+
+00:00:58.628 --> 00:01:01.548
+And we&#x27;ll have a big thing-- caching is really important.
+
+00:01:01.548 --> 00:01:05.370
+We&#x27;re going spend a bunch of time on how to get the best out of your cache.
+
+00:01:05.430 --> 00:01:07.640
+And so there are a number of ways we can do caching.
+
+00:01:07.640 --> 00:01:11.964
+One way we can do caching is on the client side via client-side caching where the
+
+00:01:11.964 --> 00:01:16.341
+idea is that your browser-- whether it&#x27;s Safari, or Chrome, or something else-- is
+
+00:01:16.341 --> 00:01:20.290
+able to cache data, store information, so that the browser doesn&#x27;t need to
+
+00:01:20.290 --> 00:01:23.760
+re-request the same information the next time it visits the page.
+
+00:01:23.760 --> 00:01:27.517
+For example, if you request a page and it loads an image-- on the page, for
+
+00:01:27.517 --> 00:01:31.424
+example-- and you reload the page, well, your web browser might try and make a
+
+00:01:31.424 --> 00:01:34.730
+request again for the exact same image and then display it to you.
+
+00:01:34.730 --> 00:01:39.406
+But an alternative might be that your web browser could just save a copy of the
+
+00:01:39.406 --> 00:01:44.201
+image inside of a cache to locally store a version of the image so that, the next
+
+00:01:44.201 --> 00:01:49.055
+time that the user makes a request to the website, the user doesn&#x27;t need to reload
+
+00:01:49.055 --> 00:01:50.120
+that entire image.
+
+00:01:50.120 --> 00:01:54.676
+And that might be true of entire web pages and web resources-- that if there is some
+
+00:01:54.676 --> 00:01:59.232
+page that doesn&#x27;t change very often then, if the web browser just stores a cached, a
+
+00:01:59.232 --> 00:02:03.679
+saved version of that page, then the next time the user goes to their web browser,
+
+00:02:03.679 --> 00:02:07.910
+tries to access that page, rather than re-request to the server and make a new
+
+00:02:07.910 --> 00:02:12.303
+request that the server needs to respond to, if the browser has that page cached,
+
+00:02:12.303 --> 00:02:16.696
+the browser can just display the cached-- saved-- version of the page, saving the
+
+00:02:16.696 --> 00:02:18.540
+need to talk to the server at all.
+
+00:02:18.540 --> 00:02:21.680
+So this can certainly help to reduce the load on any given server.
+
+00:02:21.680 --> 00:02:25.811
+If users are caching information inside of the web browser, it makes the experience
+
+00:02:25.811 --> 00:02:29.793
+faster for the user because they can see the information immediately rather than
+
+00:02:29.793 --> 00:02:32.780
+need to make a request and wait for a response to come back.
+
+00:02:32.780 --> 00:02:36.903
+And it&#x27;s good for the server because the server doesn&#x27;t need to be dealing with as
+
+00:02:36.903 --> 00:02:39.870
+many requests if some of those requests are getting cached.
+
+00:02:39.870 --> 00:02:45.788
+And so one approach to trying to do this is by adding this inside of the headers of
+
+00:02:45.788 --> 00:02:47.000
+an HTTP response.
+
+00:02:47.000 --> 00:02:52.497
+When your web server responds to some requests, the web server can include a line
+
+00:02:52.497 --> 00:02:58.063
+like this inside of the response-- something like cache-control max-age-86400-- in
+
+00:02:58.063 --> 00:03:03.560
+effect, specifying the number of seconds that you should cache this resource for.
+
+00:03:03.792 --> 00:03:08.565
+The idea of caching is to store results that have been accessed recently, so that
+
+00:03:08.565 --> 00:03:11.798
+you don&#x27;t need to compute them again in the program.
+
+00:03:11.798 --> 00:03:13.928
+So let&#x27;s look at an example.
+
+00:03:13.928 --> 00:03:20.738
+Let&#x27;s say we wanted to compute the hypotenuse of a right triangle with side lengths
+
+00:03:20.738 --> 00:03:21.826
+A and B.
+
+00:03:21.826 --> 00:03:27.629
+So the formula for computing this is, you take the square root of A times A
+
+00:03:27.629 --> 00:03:29.188
+plus B times B.
+
+00:03:29.188 --> 00:03:33.864
+OK, so turns out that the square root operator is actually a
+
+00:03:33.864 --> 00:03:38.377
+relatively expensive, more expensive than additions and
+
+00:03:38.377 --> 00:03:41.248
+multiplications on modern machines.
+
+00:03:41.248 --> 00:03:46.998
+So you don&#x27;t want to have to call the square root function if you don&#x27;t have to.
+
+00:03:46.998 --> 00:03:50.658
+And one way to avoid doing that is to create a cache.
+
+00:03:50.658 --> 00:03:55.678
+So here I have a cache just storing the previous hypotenuse that I calculated.
+
+00:03:55.678 --> 00:04:00.928
+And I also store the values of A and B that were passed to the function.
+
+00:04:00.928 --> 00:04:05.745
+And then now when I call the hypotenuse function, I can first check if A is equal to
+
+00:04:05.745 --> 00:04:09.415
+the cached value of A and if B is equal to the cached value of B.
+
+00:04:09.415 --> 00:04:10.333
+And if both of
+
+00:04:10.333 --> 00:04:13.888
+those are true, then I already computed the hypotenuse before.
+
+00:04:13.888 --> 00:04:16.449
+And then I can just return cached of h.
+
+00:04:16.449 --> 00:04:19.580
+But if it&#x27;s not in my cache, now I need to
+
+00:04:19.580 --> 00:04:20.968
+actually compute it.
+
+00:04:20.968 --> 00:04:23.488
+So I need to call the square root function.
+
+00:04:23.488 --> 00:04:26.091
+And then I store the result into cached h.
+
+00:04:26.091 --> 00:04:28.984
+And I also store A and B into cached A
+
+00:04:28.984 --> 00:04:30.748
+and cached B respectively.
+
+00:04:30.748 --> 00:04:33.791
+And then finally, I returned cached h.
+
+00:04:33.791 --> 00:04:36.399
+So this example isn&#x27;t actually very
+
+00:04:36.399 --> 00:04:39.988
+realistic, because my cache is only a size one.
+
+00:04:39.988 --> 00:04:45.078
+And it&#x27;s very unlikely, in a program, you&#x27;re going to repeatedly call some function
+
+00:04:45.078 --> 00:04:46.918
+with the same input arguments.
+
+00:04:46.918 --> 00:04:49.178
+But you can actually make a larger cache.
+
+00:04:49.178 --> 00:04:52.696
+You can make a cache of size 1,000, storing the 1,000
+
+00:04:52.696 --> 00:04:55.418
+most recently computer hypotenuse values.
+
+00:04:55.418 --> 00:04:59.466
+And then now when you call the hypotenuse function, you can just check
+
+00:04:59.466 --> 00:05:00.738
+if it&#x27;s in your cache.
+
+00:05:00.738 --> 00:05:05.250
+Checking the larger cache is going to be more expensive, because there are more
+
+00:05:05.250 --> 00:05:06.207
+values to look at.

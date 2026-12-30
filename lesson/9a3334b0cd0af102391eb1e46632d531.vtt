@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.932
+Lambda is used to create an anonymous function, anonymous in the sense
+
+00:00:06.932 --> 00:00:08.954
+that it has no name.
+
+00:00:08.954 --> 00:00:12.504
+So you start with the keyword lambda.
+
+00:00:12.504 --> 00:00:17.604
+You then give it a sequence of identifiers and then some expression.
+
+00:00:21.604 --> 00:00:29.884
+What lambda does is it builds a function that evaluates that expression on those
+
+00:00:29.884 --> 00:00:36.404
+parameters and returns the result of evaluating the expression.
+
+00:00:36.404 --> 00:00:43.125
+So instead of writing def, I have inline defined a function.
+
+00:00:43.167 --> 00:00:47.901
+Now, it turns out, as always, if you&#x27;re defining something, be it a variable or, in
+
+00:00:47.901 --> 00:00:52.635
+this case, a function, and then immediately using it but never, once again, needing
+
+00:00:52.635 --> 00:00:56.399
+the name of that function, like, get_name, we can actually tighten
+
+00:00:56.399 --> 00:00:57.597
+this code up further.
+
+00:00:57.597 --> 00:00:58.947
+I can actually do this.
+
+00:00:58.947 --> 00:01:03.335
+I can get rid of the get_name function all together, just like I could get rid of a
+
+00:01:03.335 --> 00:01:05.397
+variable that isn&#x27;t strictly necessary.
+
+00:01:05.397 --> 00:01:10.503
+And instead of passing key, the name of a function, I can actually pass key what&#x27;s
+
+00:01:10.503 --> 00:01:14.737
+called a lambda function, which is an anonymous function, a function
+
+00:01:14.737 --> 00:01:16.107
+that just has no name.
+
+00:01:16.107 --> 00:01:16.647
+Why?
+
+00:01:16.647 --> 00:01:19.642
+Because you don&#x27;t need to give it a name if you&#x27;re only going to call
+
+00:01:19.642 --> 00:01:20.337
+it in one place.
+
+00:01:20.337 --> 00:01:22.867
+And the syntax for this in Python is a little weird.
+
+00:01:22.867 --> 00:01:27.983
+But if I do key equals literally the word lambda, then something like student, which
+
+00:01:27.983 --> 00:01:32.978
+is the name of the parameter I expect this function to take, and then I don&#x27;t even
+
+00:01:32.978 --> 00:01:34.197
+type the Return key.
+
+00:01:34.197 --> 00:01:37.797
+I instead just say, student, bracket, name.
+
+00:01:37.797 --> 00:01:40.267
+So what am I doing here with my code?
+
+00:01:40.267 --> 00:01:45.287
+This code here that I&#x27;ve highlighted is equivalent to the get_name function I
+
+00:01:45.287 --> 00:01:46.917
+implemented a moment ago.
+
+00:01:46.917 --> 00:01:48.967
+The syntax is admittedly a little different.
+
+00:01:48.967 --> 00:01:49.977
+I don&#x27;t use def.
+
+00:01:49.977 --> 00:01:52.227
+I didn&#x27;t even give it a name, like get_name.
+
+00:01:52.227 --> 00:01:56.604
+I, instead, am using this other keyword in Python called lambda, which says, hey,
+
+00:01:56.604 --> 00:01:59.307
+Python, here comes a function, but it has no name.
+
+00:01:59.307 --> 00:02:00.297
+It&#x27;s anonymous.
+
+00:02:00.297 --> 00:02:02.697
+That function takes a parameter.
+
+00:02:02.697 --> 00:02:04.167
+I could call it anything I want.
+
+00:02:04.167 --> 00:02:05.227
+I&#x27;m calling it student.
+
+00:02:05.227 --> 00:02:05.727
+Why?
+
+00:02:05.727 --> 00:02:11.160
+Because this function that&#x27;s passed in as key is called on every one of the students
+
+00:02:11.160 --> 00:02:14.847
+in that list, every one of the dictionaries in that list.
+
+00:02:14.847 --> 00:02:17.637
+What do I want this anonymous function to return?
+
+00:02:17.637 --> 00:02:22.714
+Well given a student, I want to index into that dictionary and access their name so
+
+00:02:22.714 --> 00:02:27.547
+that the string Hermione, and Harry, and Ron, and Draco is ultimately returned.
+
+00:02:27.547 --> 00:02:32.566
+And that&#x27;s what the sorted function uses to decide how to sort these bigger
+
+00:02:32.566 --> 00:02:36.000
+dictionaries that have other keys, like house, as well.
+
+00:02:36.000 --> 00:02:40.277
+Well, what function do I want to apply to every word that&#x27;s been passed in?
+
+00:02:40.277 --> 00:02:44.700
+Well, it turns out, thanks to my knowledge now of object-oriented programming, I
+
+00:02:44.700 --> 00:02:48.017
+know that in the str class there is a function called upper.
+
+00:02:48.017 --> 00:02:52.141
+We&#x27;ve usually called it by using the name of a string
+
+00:02:52.141 --> 00:02:55.097
+variable.upper open paren close paren.
+
+00:02:55.097 --> 00:03:00.358
+But if you read the documentation for the str class, you&#x27;ll see that the function is
+
+00:03:00.358 --> 00:03:02.237
+described indeed as str.upper.
+
+00:03:02.237 --> 00:03:06.947
+I&#x27;m not using parentheses, open and close, at the end of str.upper.
+
+00:03:06.947 --> 00:03:08.657
+Because I don&#x27;t want to call it now.
+
+00:03:08.657 --> 00:03:14.829
+I want to pass this function to the map function, so that map can somehow add those
+
+00:03:14.829 --> 00:03:19.737
+parentheses, so to speak, and call it on every one of these words.
+
+00:03:19.737 --> 00:03:22.469
+And this is what map does quite powerfully, and is an
+
+00:03:22.469 --> 00:03:24.737
+instance, indeed, of functional programming.
+
+00:03:24.737 --> 00:03:28.397
+Whereby I&#x27;m passing to this map function another function.
+
+00:03:28.397 --> 00:03:29.177
+Not calling it.
+
+00:03:29.177 --> 00:03:32.267
+I&#x27;m just passing it in by a reference of sorts.
+
+00:03:32.267 --> 00:03:38.130
+And what map is going to do for me is iterate over each of those words, call
+
+00:03:38.130 --> 00:03:44.456
+str.upper on each of those words, and return to me a brand new list containing all
+
+00:03:44.456 --> 00:03:47.387
+of those results together in one list.

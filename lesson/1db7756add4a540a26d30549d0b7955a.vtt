@@ -1,0 +1,289 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.150
+And so what is ESLint?
+
+00:00:02.150 --> 00:00:06.510
+You may have seen it floating around on open source projects that you use.
+
+00:00:06.510 --> 00:00:11.120
+You may have seen me try to use it earlier today as I was debugging a syntax error.
+
+00:00:11.120 --> 00:00:16.013
+But what this is is it&#x27;s a fully pluggable tool for identifying and reporting on
+
+00:00:16.013 --> 00:00:17.420
+patterns in JavaScript.
+
+00:00:17.420 --> 00:00:22.748
+Or, in other words, it allows us to enforce some code style rules and statically
+
+00:00:22.748 --> 00:00:26.810
+analyze our code to ensure that it complies with those rules.
+
+00:00:26.810 --> 00:00:32.030
+What this helps us do is it helps ensure the style consistency across our code base.
+
+00:00:32.030 --> 00:00:36.266
+And this is great if we have maybe a hundred different people using the same code
+
+00:00:36.266 --> 00:00:39.770
+base, where maybe everybody writes JavaScript slightly differently.
+
+00:00:39.770 --> 00:00:44.060
+What we can do is we can use ESLint to yell at our developers and say, hey, we
+
+00:00:44.060 --> 00:00:46.700
+should all be writing the same style JavaScript.
+
+00:00:46.700 --> 00:00:48.625
+Maybe you should use this instead.
+
+00:00:48.625 --> 00:00:50.205
+And so how do we go ahead and set it up?
+
+00:00:50.205 --> 00:00:51.965
+Well, first we&#x27;ll need to install it.
+
+00:00:51.965 --> 00:00:54.085
+So there are two different ways you can install it.
+
+00:00:54.085 --> 00:00:58.890
+You can install it per particular project, which means it&#x27;s not installed on your
+
+00:00:58.890 --> 00:01:02.865
+computer as a whole, like you can&#x27;t just type eslint at a terminal.
+
+00:01:02.865 --> 00:01:05.825
+But what it does is it allows you to use it in your particular project.
+
+00:01:05.825 --> 00:01:09.565
+So if you want to use an npm script to ESLint.
+
+00:01:09.565 --> 00:01:13.325
+Or if you want to-- I&#x27;ll show you a command later to use it directly.
+
+00:01:13.325 --> 00:01:17.575
+You can install it for a particular library rather than your whole computer.
+
+00:01:17.575 --> 00:01:18.655
+Or you can do it globally.
+
+00:01:18.655 --> 00:01:24.144
+You can just do npm install -g or --global, which allows you to just run that
+
+00:01:24.144 --> 00:01:25.855
+command eslint anywhere.
+
+00:01:25.855 --> 00:01:28.795
+So let&#x27;s actually install it here.
+
+00:01:28.795 --> 00:01:31.715
+And I&#x27;m going to install it only in this project.
+
+00:01:31.715 --> 00:01:38.575
+So I&#x27;m going to npm install --save-dev, or capital D, eslint.
+
+00:01:39.375 --> 00:01:40.584
+We should create our own config.
+
+00:01:40.584 --> 00:01:44.794
+And so we can do this by, again, two different ways.
+
+00:01:44.794 --> 00:01:49.714
+If we installed it globally, we can just do eslint init.
+
+00:01:49.714 --> 00:01:51.594
+I believe that should be --init.
+
+00:01:51.594 --> 00:01:53.484
+Or we can do per project.
+
+00:01:53.484 --> 00:01:59.533
+So we can do ./node_modules/.bin/eslint, which is where that eslint script happens
+
+00:01:59.533 --> 00:02:01.894
+to live, and then initialize it.
+
+00:02:01.894 --> 00:02:04.854
+So let&#x27;s go ahead and do that.
+
+00:02:04.854 --> 00:02:17.344
+I can do npm, or I can do ./node_modules/.bin/eslint, and then --init.
+
+00:02:17.344 --> 00:02:21.814
+And now it&#x27;s going to ask me a few questions, like how do I actually want
+
+00:02:21.814 --> 00:02:22.794
+to lint my code.
+
+00:02:22.794 --> 00:02:24.714
+So let&#x27;s answer some questions about my style.
+
+00:02:24.714 --> 00:02:26.114
+Are we using ES6 features?
+
+00:02:26.114 --> 00:02:26.844
+Yes, we are.
+
+00:02:26.844 --> 00:02:28.464
+Are you using ES6 modules?
+
+00:02:28.464 --> 00:02:28.974
+Yes, we are.
+
+00:02:28.974 --> 00:02:30.384
+We&#x27;re using the import.
+
+00:02:30.384 --> 00:02:32.694
+Where is it going to run?
+
+00:02:32.694 --> 00:02:35.544
+Technically neither, but browser is the more accurate one here.
+
+00:02:35.544 --> 00:02:37.704
+Do we use CommonJS?
+
+00:02:37.704 --> 00:02:38.364
+No, we don&#x27;t.
+
+00:02:38.364 --> 00:02:39.964
+You don&#x27;t have to know what that is?
+
+00:02:39.964 --> 00:02:40.904
+Do we use JSX?
+
+00:02:40.904 --> 00:02:42.054
+Yes, in fact we do.
+
+00:02:42.054 --> 00:02:44.544
+And in fact we also use React.
+
+00:02:44.544 --> 00:02:46.464
+What style of indentation do I use?
+
+00:02:46.464 --> 00:02:48.194
+I use spaces.
+
+00:02:48.194 --> 00:02:49.314
+What quotes do I use?
+
+00:02:49.314 --> 00:02:50.744
+I prefer single.
+
+00:02:50.744 --> 00:02:52.704
+What line endings do we use?
+
+00:02:52.704 --> 00:02:54.684
+I&#x27;m using Unix.
+
+00:02:54.684 --> 00:02:56.064
+Do I require semicolons?
+
+00:02:56.064 --> 00:02:57.664
+This one is of great debate.
+
+00:02:57.664 --> 00:02:59.084
+I prefer not.
+
+00:02:59.084 --> 00:03:02.764
+And what format do we want our config file to be in?
+
+00:03:02.764 --> 00:03:03.684
+There&#x27;s a few options.
+
+00:03:03.684 --> 00:03:05.884
+I&#x27;m just going to use YAML here.
+
+00:03:05.884 --> 00:03:08.612
+And then it&#x27;s going to install the dependencies for me and
+
+00:03:08.612 --> 00:03:10.164
+actually create this config file.
+
+00:03:13.444 --> 00:03:17.634
+And as that installs, let&#x27;s forge ahead.
+
+00:03:17.634 --> 00:03:21.354
+So we can create our own config by answering that questionnaire.
+
+00:03:21.354 --> 00:03:23.610
+We&#x27;ll see exactly how that looks in a second.
+
+00:03:23.672 --> 00:03:29.462
+So it turns out that we can run eslint as an npm script.
+
+00:03:29.462 --> 00:03:37.838
+And so, just like our authserver has a script that allows us to do this thing called
+
+00:03:37.838 --> 00:03:45.816
+npm start and start the server here, the reason that it works is because, in our
+
+00:03:45.816 --> 00:03:50.602
+package.json, we have this thing called scripts.
+
+00:03:50.602 --> 00:03:54.512
+And we have defined a script called start that just runs that index file.
+
+00:03:54.512 --> 00:04:04.012
+And so we can also, in this project, add a script to our package.json
+
+00:04:04.012 --> 00:04:06.352
+to lint our file.
+
+00:04:06.352 --> 00:04:09.402
+And so let&#x27;s go up here, add this thing called scripts.
+
+00:04:13.642 --> 00:04:16.452
+And now I&#x27;m going to add a script called lint.
+
+00:04:16.452 --> 00:04:17.812
+And what&#x27;s it going to do?
+
+00:04:17.812 --> 00:04:20.092
+Well, it&#x27;s going to run eslint.
+
+00:04:20.092 --> 00:04:26.272
+And I don&#x27;t have to do ./node_modules/.bin/eslint because the package.json knows
+
+00:04:26.272 --> 00:04:32.219
+that, for this particular project, it knows that eslint is installed as a dev
+
+00:04:32.219 --> 00:04:35.232
+dependency for this particular project.
+
+00:04:35.232 --> 00:04:40.562
+So it knows that it should look for that in that ./node_modules/,bin/eslint file.
+
+00:04:40.562 --> 00:04:42.402
+So we can just use it here.
+
+00:04:42.402 --> 00:04:44.982
+And then we can just start listing off any files that we want.
+
+00:04:44.982 --> 00:04:46.892
+So we can do api.js.
+
+00:04:46.892 --> 00:04:54.932
+We can do our components directory, and list off any other ones that we want.
+
+00:04:54.932 --> 00:04:58.152
+And for this example let&#x27;s just do those two.
+
+00:04:58.152 --> 00:04:59.942
+And now I can actually just run that here.
+
+00:04:59.942 --> 00:05:03.512
+I can do npm run to see exactly what scripts are available.
+
+00:05:03.512 --> 00:05:04.952
+I see that we have a lint one.
+
+00:05:04.952 --> 00:05:08.122
+So now I can run npm run lint.
+
+00:05:08.122 --> 00:05:13.903
+And it will go ahead, run this eslint api.js and /components for us, and it will go
+
+00:05:13.903 --> 00:05:16.202
+ahead and just lint all of those.

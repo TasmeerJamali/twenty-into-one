@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.832
+It&#x27;s an example of what we call a random walk.
+
+00:00:06.292 --> 00:00:08.362
+Random walks you&#x27;re going to see all over the place.
+
+00:00:08.362 --> 00:00:11.662
+They&#x27;re an incredibly useful way of building a simulation.
+
+00:00:11.662 --> 00:00:16.726
+And the essential idea of a random walk is, if I&#x27;ve got a system of interacting
+
+00:00:16.726 --> 00:00:21.917
+objects-- could be pollen particles-- I want to model what happens in that system
+
+00:00:21.917 --> 00:00:27.045
+under the assumption that each one of those things is going to move at each time
+
+00:00:27.045 --> 00:00:29.352
+step under some random distribution.
+
+00:00:29.352 --> 00:00:30.812
+It&#x27;s going to move in a particular direction.
+
+00:00:30.812 --> 00:00:33.285
+I want to model what the overall system does.
+
+00:00:33.778 --> 00:00:36.198
+In the example I&#x27;m going to use to motivate a random walk, we&#x27;re going
+
+00:00:36.198 --> 00:00:36.958
+to build a simulation.
+
+00:00:36.958 --> 00:00:40.828
+Here is what was the traditional view of a random walk.
+
+00:00:40.828 --> 00:00:42.108
+So here&#x27;s the motivation.
+
+00:00:42.108 --> 00:00:44.778
+Excuse me a second.
+
+00:00:44.778 --> 00:00:47.948
+Let&#x27;s take a drunken university student.
+
+00:00:47.948 --> 00:00:50.138
+Not an Institute student, a University student.
+
+00:00:50.138 --> 00:00:53.584
+So this is a Harvard student, not an MIT student, because I
+
+00:00:53.584 --> 00:00:55.278
+know you&#x27;re all well-behaved.
+
+00:00:55.278 --> 00:00:57.548
+At least smile at me when I make these bad jokes.
+
+00:00:57.548 --> 00:00:58.528
+Thank you.
+
+00:00:58.528 --> 00:00:58.738
+All right.
+
+00:00:58.738 --> 00:01:01.028
+You&#x27;ve got a drunken student.
+
+00:01:01.028 --> 00:01:03.558
+They&#x27;re out on a big field.
+
+00:01:03.558 --> 00:01:07.614
+And they start off in the middle of the field, and every second, this student can
+
+00:01:07.614 --> 00:01:10.268
+take one step in one of the four cardinal directions.
+
+00:01:10.268 --> 00:01:14.038
+So north, south, east, west.
+
+00:01:14.038 --> 00:01:19.103
+After 1,000 seconds-- after 1,000 steps-- how far away is that student from where he
+
+00:01:19.103 --> 00:01:20.248
+or she started out?
+
+00:01:20.738 --> 00:01:26.433
+The guys who mow the lawn at Fenway have been over and very nicely put x- and y-axes
+
+00:01:26.433 --> 00:01:27.518
+onto this field.
+
+00:01:27.518 --> 00:01:32.708
+And let&#x27;s assume the students starts off there.
+
+00:01:32.708 --> 00:01:33.828
+We&#x27;ll just call that the origin.
+
+00:01:33.828 --> 00:01:37.058
+It doesn&#x27;t matter what it is, but that&#x27;s where the students starts off.
+
+00:01:37.058 --> 00:01:41.871
+And what I want to do is I want to get a very rough sense of how far away the
+
+00:01:41.871 --> 00:01:44.058
+student might go after a few steps.
+
+00:01:44.058 --> 00:01:47.268
+We won&#x27;t be able to go very far, but enough steps that we can start estimating this.
+
+00:01:47.268 --> 00:01:49.568
+So they start there.
+
+00:01:49.568 --> 00:01:56.908
+After one step, there are the places the student could end up.
+
+00:01:56.908 --> 00:01:58.328
+Equally likely.
+
+00:01:58.328 --> 00:02:07.165
+So after one step, if I want to build a distance associated probability, there&#x27;s
+
+00:02:07.165 --> 00:02:15.008
+probability 1 they&#x27;re 1 unit away, no matter which direction they went.
+
+00:02:15.008 --> 00:02:16.928
+OK, let&#x27;s take this one here.
+
+00:02:20.078 --> 00:02:22.348
+Let&#x27;s assume the student went east.
+
+00:02:22.348 --> 00:02:24.048
+In fact, they&#x27;re all going to be roughly the same.
+
+00:02:24.048 --> 00:02:27.008
+And the second step, where can the student go?
+
+00:02:27.008 --> 00:02:33.398
+He can go there, he can go there, he can go there, or he could go there.
+
+00:02:33.398 --> 00:02:35.248
+Right?
+
+00:02:35.248 --> 00:02:36.698
+So what are the distances here?
+
+00:02:36.698 --> 00:02:45.427
+Well, in one out of four cases, he&#x27;s at a distance 0, which would be back to where
+
+00:02:45.427 --> 00:02:51.068
+we started, which is that original pretty good guess.
+
+00:02:51.068 --> 00:02:54.928
+If he goes there or he goes there, those are both what distance away?
+
+00:02:54.928 --> 00:02:56.728
+Root 2, right?
+
+00:02:56.728 --> 00:03:02.388
+So it could be root 2 away, 2 out of 4 times.
+
+00:03:02.388 --> 00:03:05.138
+And if we went east again, we&#x27;re 2 units away.
+
+00:03:09.958 --> 00:03:13.138
+Again, with probability 1 in 4.
+
+00:03:13.138 --> 00:03:16.459
+I&#x27;m cheating slightly here, in the sense that I should do the same things if the
+
+00:03:16.459 --> 00:03:19.448
+first step was north, south, or west, but they&#x27;re all symmetric to this.
+
+00:03:19.448 --> 00:03:20.468
+So it&#x27;ll all come out the same way.
+
+00:03:20.468 --> 00:03:22.478
+So there is what happens after two steps.
+
+00:03:23.151 --> 00:03:29.570
+Well we can look at these numbers and try and think about them in our heads, but in
+
+00:03:29.570 --> 00:03:33.051
+fact, it&#x27;s a lot easier to look at a picture.
+
+00:03:33.051 --> 00:03:39.676
+And this will get us to a theme that we&#x27;ll be getting to shortly in the course of
+
+00:03:39.676 --> 00:03:41.721
+how do we visualize data.
+
+00:03:41.721 --> 00:03:45.181
+So here we have a visualization.
+
+00:03:45.181 --> 00:03:52.864
+What I&#x27;m plotting, here, is the mean number of the mean distance against the number
+
+00:03:52.864 --> 00:03:55.641
+of steps for this random walk.
+
+00:03:55.641 --> 00:04:02.801
+And what we can see is, as we knew, at 0, it&#x27;s 0, and then it sort of goes up.
+
+00:04:02.801 --> 00:04:04.361
+And I&#x27;ve taken it only up to a 1,000.
+
+00:04:04.361 --> 00:04:08.951
+And at 1,000 we&#x27;re somewhere, it looks like, around 25 steps.
+
+00:04:11.781 --> 00:04:14.371
+So we can learn something.
+
+00:04:14.371 --> 00:04:17.241
+Well what can we learn from this?
+
+00:04:17.241 --> 00:04:18.631
+How fast is it growing?
+
+00:04:18.631 --> 00:04:22.761
+Well it seems to grow pretty fast, and then it flattens out.
+
+00:04:26.111 --> 00:04:33.138
+It looks to me like, roughly speaking, the distance is growing as sort of close to
+
+00:04:33.138 --> 00:04:35.790
+the square root of the number of steps.

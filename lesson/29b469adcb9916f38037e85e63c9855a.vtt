@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.018 --> 00:00:04.735
+One way to do this would actually be to add one more HTML attribute that we haven&#x27;t
+
+00:00:04.735 --> 00:00:06.668
+needed or used before, that of ID.
+
+00:00:06.668 --> 00:00:10.718
+I can use almost any name for this ID that I want.
+
+00:00:10.718 --> 00:00:15.038
+And I&#x27;m going to say, quote, unquote, &quot;Harvard&quot; is the unique ID of this link.
+
+00:00:15.038 --> 00:00:19.118
+And the unique ID of this link is quote, unquote, &quot;Yale,&quot; for instance.
+
+00:00:19.118 --> 00:00:23.048
+And what I can now do up here is I&#x27;m going to get rid of this color red.
+
+00:00:23.048 --> 00:00:27.516
+Because I don&#x27;t want all anchor tags to be red, but I do want Harvard
+
+00:00:27.516 --> 00:00:28.488
+tags to be red.
+
+00:00:28.488 --> 00:00:34.720
+So I can say #harvard and then color: red;, and then I can do #Yale and I can say
+
+00:00:34.720 --> 00:00:36.798
+color: blue;, for instance.
+
+00:00:36.798 --> 00:00:39.668
+The hash symbol here represents an ID.
+
+00:00:39.668 --> 00:00:42.528
+The dot we saw earlier represents a class.
+
+00:00:42.528 --> 00:00:46.151
+And when you don&#x27;t have a symbol before it, it represents literally the
+
+00:00:46.151 --> 00:00:46.968
+name of the tag.
+
+00:00:46.968 --> 00:00:51.409
+So when I mentioned these various selectors earlier, type selector is just the name
+
+00:00:51.409 --> 00:00:51.998
+of the tag.
+
+00:00:51.998 --> 00:00:53.828
+Class selector is the dot.
+
+00:00:53.828 --> 00:00:55.118
+ID selector is the hash.
+
+00:00:55.375 --> 00:01:00.691
+So while IDs are a way of giving a name to an HTML element that is unique, sometimes
+
+00:01:00.691 --> 00:01:05.870
+I want to give a name to an HTML element that is not unique, some name that can
+
+00:01:05.870 --> 00:01:08.624
+apply to multiple different HTML elements.
+
+00:01:08.624 --> 00:01:11.504
+And when we do that, we call that a class.
+
+00:01:11.504 --> 00:01:16.065
+An ID is a way of giving a unique name to an HTML element, while a class is a way of
+
+00:01:16.065 --> 00:01:19.214
+giving a name to an HTML element that might not be unique.
+
+00:01:19.214 --> 00:01:24.974
+It might apply it to zero or one or two or more different HTML elements.
+
+00:01:24.974 --> 00:01:26.714
+So here&#x27;s what that might look like.
+
+00:01:26.714 --> 00:01:30.962
+Instead of giving each of these h1s an ID that&#x27;s different, I can give
+
+00:01:30.962 --> 00:01:31.994
+each one a class.
+
+00:01:31.994 --> 00:01:35.247
+We&#x27;ll give this a class of Baz, again, just another arbitrary
+
+00:01:35.247 --> 00:01:36.474
+name that we&#x27;ve chosen.
+
+00:01:36.474 --> 00:01:40.404
+And I&#x27;ll give this each one a class of Baz as well.
+
+00:01:40.404 --> 00:01:45.164
+They both belong to the same class called Baz, in this case.
+
+00:01:45.164 --> 00:01:50.677
+And now, inside of my style code, I would like to say just the style the elements
+
+00:01:50.677 --> 00:01:52.174
+that are of class Baz.
+
+00:01:52.174 --> 00:01:57.029
+And just as we have a special symbol, the hashtag, for styling definitely something
+
+00:01:57.029 --> 00:02:01.884
+with a particular ID, to style everything with a particular class, I can use a dot.
+
+00:02:01.884 --> 00:02:07.952
+So dot Baz, in this case, is going to style only the elements that have
+
+00:02:07.952 --> 00:02:09.234
+a class of Baz.
+
+00:02:09.234 --> 00:02:15.642
+So here, I can now say, take all of the elements with a class of Baz and go ahead
+
+00:02:15.642 --> 00:02:18.094
+and give those a color of blue.
+
+00:02:18.094 --> 00:02:21.744
+So now, I have two h1s that belong to class Baz.
+
+00:02:21.744 --> 00:02:23.524
+The other h1 does not.
+
+00:02:23.524 --> 00:02:28.196
+And I&#x27;ve styled only the things that are of class Baz, such that now when I go back
+
+00:02:28.196 --> 00:02:31.855
+to the page and refresh the page, my first two headings, those do
+
+00:02:31.855 --> 00:02:32.924
+get styled as blue.
+
+00:02:32.924 --> 00:02:37.440
+But the third heading does not, because I&#x27;ve applied a class to these two elements
+
+00:02:37.440 --> 00:02:40.208
+that does not get applied to this third element there.
+
+00:02:40.208 --> 00:02:44.962
+And in order to deal with that we have to start to deal with the CSS problem of
+
+00:02:44.962 --> 00:02:50.304
+specificity, of what happens when I have multiple different CSS selectors that could
+
+00:02:50.304 --> 00:02:52.657
+apply to the exact same HTML element?
+
+00:02:52.657 --> 00:02:59.567
+And this often happens when we start to add IDs and classes to our elements as well.
+
+00:02:59.567 --> 00:03:03.537
+So when we deal with specificity, specificity goes in a particular order.
+
+00:03:03.537 --> 00:03:08.530
+There&#x27;s an order of precedence that we can follow for determining what style should
+
+00:03:08.530 --> 00:03:11.417
+ultimately be applied to any particular element.
+
+00:03:11.417 --> 00:03:16.203
+The first, most powerful-- most specific way of referencing an element is inline
+
+00:03:16.203 --> 00:03:21.109
+styling, literally adding a style equals attribute to our HTML elements in the way
+
+00:03:21.109 --> 00:03:25.177
+we did way at the beginning when we were first taking a look at CSS.
+
+00:03:25.177 --> 00:03:30.419
+If we associate inline styling with an HTML element, that&#x27;s going to take precedence
+
+00:03:30.419 --> 00:03:35.349
+over any styling that&#x27;s inside the style section of our head of the web page or
+
+00:03:35.349 --> 00:03:40.528
+inside of a separate dot CSS file, because the reasoning goes, if you are literally
+
+00:03:40.528 --> 00:03:45.457
+putting the style code attached to the element itself, then we probably want to
+
+00:03:45.457 --> 00:03:47.017
+apply it to that element.
+
+00:03:47.017 --> 00:03:51.659
+After that, specificity goes in order of how precisely we
+
+00:03:51.659 --> 00:03:53.857
+are identifying an element.
+
+00:03:53.857 --> 00:03:56.347
+An ID is a unique way to identify an element.
+
+00:03:56.347 --> 00:03:59.147
+There is only one element with that particular ID.
+
+00:03:59.147 --> 00:04:04.404
+So if I&#x27;ve added style to a particular ID, that is going to be pretty highly valued
+
+00:04:04.404 --> 00:04:06.367
+in terms of how specific it is.
+
+00:04:06.367 --> 00:04:07.787
+Next, we look at classes.
+
+00:04:07.787 --> 00:04:11.560
+So if there&#x27;s no ID selector, we look for, did we reference the
+
+00:04:11.560 --> 00:04:12.817
+element by its class?
+
+00:04:12.817 --> 00:04:15.977
+And if so, then that takes next precedence.
+
+00:04:15.977 --> 00:04:20.137
+And otherwise, then we fall back to what type of HTML element it is.
+
+00:04:20.137 --> 00:04:21.217
+Is it an h1?
+
+00:04:21.217 --> 00:04:22.567
+Is it an ordered list?
+
+00:04:22.567 --> 00:04:23.647
+Is it a table?
+
+00:04:23.647 --> 00:04:25.937
+So in short, the type is the least specific.
+
+00:04:25.937 --> 00:04:27.757
+Class is slightly more specific.
+
+00:04:27.757 --> 00:04:29.177
+ID is more than that.
+
+00:04:29.177 --> 00:04:34.902
+And the most specificity we can provide is by literally putting the CSS inline with
+
+00:04:34.902 --> 00:04:36.238
+the HTML element itself.

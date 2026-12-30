@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.265 --> 00:00:04.017
+We&#x27;ll be talking about hit boxes today, predominantly, in the context of box
+
+00:00:04.017 --> 00:00:08.015
+collision, because we&#x27;ll be talking about Pong, which is just paddles and a ball.
+
+00:00:08.015 --> 00:00:09.055
+Those are all rectangles.
+
+00:00:09.055 --> 00:00:13.734
+And they&#x27;ll be colliding with what&#x27;s called axis aligned bound-- axis aligned
+
+00:00:13.734 --> 00:00:18.718
+bounding boxes, which makes calculating whether two boxes collided very simple, as
+
+00:00:18.718 --> 00:00:23.160
+opposed to calculating rotated hit boxes, which is a bit more complicated.
+
+00:00:23.359 --> 00:00:25.929
+We need some way of detecting collision.
+
+00:00:25.929 --> 00:00:33.639
+So in 2D games, generally, there&#x27;s a concept of aa bb collision detection.
+
+00:00:33.639 --> 00:00:38.905
+And what this is is axis aligned bounding box collision detection, which means that
+
+00:00:38.905 --> 00:00:44.171
+we have bounding boxes, just rectangles, quads, which have an x and a y and a width
+
+00:00:44.171 --> 00:00:46.329
+and a height which are nonrotated.
+
+00:00:46.329 --> 00:00:48.759
+So they&#x27;re completely aligned with our axes.
+
+00:00:48.759 --> 00:00:51.099
+They&#x27;re completely parallel perpendicular.
+
+00:00:51.099 --> 00:00:56.793
+So the only way that we can get this easy math, the aa bb collision detection
+
+00:00:56.793 --> 00:01:00.269
+working is if we have no rotation of our boxes.
+
+00:01:00.269 --> 00:01:01.729
+They have to be completely aligned.
+
+00:01:01.729 --> 00:01:07.375
+But if they are, we have a very simple algorithm, which is we&#x27;re just making sure
+
+00:01:07.375 --> 00:01:11.975
+that no edges of our boxes are outside the opposite edges of our--
+
+00:01:11.975 --> 00:01:13.579
+of the other rectangle.
+
+00:01:13.579 --> 00:01:19.359
+So if we have one rectangle-- and I&#x27;ll illustrate this on the screen here.
+
+00:01:19.359 --> 00:01:21.579
+We have two rectangles.
+
+00:01:21.579 --> 00:01:28.144
+If this top edge is below this edge, we know no matter what, they&#x27;re not going to
+
+00:01:28.144 --> 00:01:30.819
+inter-- they&#x27;re not intersecting.
+
+00:01:30.819 --> 00:01:33.009
+There is no way it can because it&#x27;s below here.
+
+00:01:33.009 --> 00:01:37.075
+So no matter where it is on the x and the y, if it&#x27;s below here,
+
+00:01:37.075 --> 00:01:38.409
+it&#x27;s not a collision.
+
+00:01:38.409 --> 00:01:44.209
+If this edge is on this side of this rectangle, we know, as well, there&#x27;s no way
+
+00:01:44.209 --> 00:01:46.239
+those two boxes can overlap.
+
+00:01:46.239 --> 00:01:49.629
+And it applies to every edge as long as it is the opposite edge.
+
+00:01:49.629 --> 00:01:54.286
+So if this edge is below this one, if this edge is above this one, if this edge is
+
+00:01:54.286 --> 00:01:58.772
+on the right, and this edge is on the left, it means that no matter what, those
+
+00:01:58.772 --> 00:01:59.907
+boxes aren&#x27;t colliding.
+
+00:01:59.986 --> 00:02:03.356
+So a hitbox is a rectangle, basically.
+
+00:02:03.356 --> 00:02:06.106
+And it&#x27;s how we&#x27;ve implemented it in the distro.
+
+00:02:06.106 --> 00:02:09.506
+But we can see here there&#x27;s a few different sort of rectangles overlapping.
+
+00:02:09.506 --> 00:02:11.216
+We have the green rectangles here.
+
+00:02:11.216 --> 00:02:12.456
+These are hurtboxes.
+
+00:02:12.456 --> 00:02:14.006
+These are where you can get hurt.
+
+00:02:14.006 --> 00:02:15.206
+And then this is a hitbox.
+
+00:02:15.206 --> 00:02:17.486
+This is where you can hit something.
+
+00:02:17.486 --> 00:02:21.616
+And so games, like especially with fighting games, in a lot of games of fairly
+
+00:02:21.616 --> 00:02:25.905
+complex interactions, and complex entities that have weapons or particles, things
+
+00:02:25.905 --> 00:02:27.176
+like that all do damage.
+
+00:02:27.176 --> 00:02:32.067
+You&#x27;ll see a lot of complicated overlapping, and arrangement of these rectangles
+
+00:02:32.067 --> 00:02:37.142
+that sort of bring about how things interact with each other in terms of collision,
+
+00:02:37.142 --> 00:02:40.016
+and doing damage, and affecting other entities.
+
+00:02:40.016 --> 00:02:44.786
+In this case, he&#x27;s doing an attack that goes from the left to the right.
+
+00:02:44.786 --> 00:02:45.956
+It&#x27;s a low attack.
+
+00:02:45.956 --> 00:02:48.666
+Only his foot, essentially, a little bit inwards.
+
+00:02:48.666 --> 00:02:51.836
+But essentially his foot does damage, whereas the rest of him is vulnerable.
+
+00:02:51.836 --> 00:02:55.758
+If someone were to come up to him from up above and attack him, it
+
+00:02:55.758 --> 00:02:57.006
+would do some damage.
+
+00:02:57.006 --> 00:03:02.740
+And there&#x27;s Minecraft, and it shows you how the same sort of principle applies to 3D
+
+00:03:02.740 --> 00:03:03.696
+games as well.
+
+00:03:03.696 --> 00:03:08.636
+In this case, what you see there are all hurtboxes.
+
+00:03:08.636 --> 00:03:10.316
+Those are all aware things can get hurt.
+
+00:03:10.316 --> 00:03:14.293
+Even though those are few of those things are items, so that only really affects
+
+00:03:14.293 --> 00:03:17.426
+whether or not the player collides with them and picks them up.
+
+00:03:17.426 --> 00:03:21.537
+But that&#x27;s basically the difference between hitboxes and hurtboxes.

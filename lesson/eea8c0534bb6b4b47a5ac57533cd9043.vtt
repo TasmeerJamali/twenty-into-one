@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.106 --> 00:00:05.292
+While we talk about Super Mario Bros. today, some of the topics we&#x27;ll actually be
+
+00:00:05.292 --> 00:00:10.413
+talking about are tile maps-- so how we can take basically a series of numbers--
+
+00:00:10.413 --> 00:00:13.166
+tile IDs-- and turn that into a game world.
+
+00:00:13.166 --> 00:00:19.786
+As you can see here, the game is broken up into blocks of 16 by 16 tiles.
+
+00:00:19.786 --> 00:00:24.625
+You can see the bricks and the question mark blocks, and the pipes are even all
+
+00:00:24.625 --> 00:00:26.156
+composed of simple tiles.
+
+00:00:26.156 --> 00:00:28.136
+And they map to IDs.
+
+00:00:28.136 --> 00:00:33.271
+And when you take a 2D table or array and you just iterate over all of it and render
+
+00:00:33.271 --> 00:00:38.345
+the appropriate tile at the appropriate x, y, you get the appearance of existing in
+
+00:00:38.345 --> 00:00:43.000
+some game world, even though it&#x27;s just composed of a bunch of tiny little blocks.
+
+00:00:43.059 --> 00:00:49.990
+So remind me, what does the ID actually map to when we&#x27;re you drawing
+
+00:00:49.990 --> 00:00:51.999
+tiles to the screen?
+
+00:00:51.999 --> 00:00:55.479
+If we want to give a tile an ID, what does that, what should that map to?
+
+00:00:55.479 --> 00:00:56.449
+Yeah?
+
+00:00:56.449 --> 00:00:58.869
+The frame in the sprite sheet.
+
+00:00:58.869 --> 00:01:01.889
+The frame in the sprite sheet, that&#x27;s correct.
+
+00:01:01.889 --> 00:01:05.069
+It doesn&#x27;t have to for all game engines, for all implementations.
+
+00:01:05.069 --> 00:01:10.207
+But it&#x27;s the easiest thing to do, is just to give your tile an ID that you can then
+
+00:01:10.207 --> 00:01:13.859
+just draw, you can index into your sprite sheet at that ID.
+
+00:01:13.859 --> 00:01:16.979
+It&#x27;s just very, very simple, lightweight clean approach to modeling.
+
+00:01:17.284 --> 00:01:21.723
+So that&#x27;s basically how we generate the overall-- it&#x27;s a
+
+00:01:21.723 --> 00:01:24.814
+very easy, simple generation algorithm.
+
+00:01:24.814 --> 00:01:31.141
+What I&#x27;ve done is for randomization here, we have actually a table of potential left
+
+00:01:31.141 --> 00:01:35.284
+walls, potential right walls, potential top and bottom.
+
+00:01:35.284 --> 00:01:39.812
+And then we just ascribe it a random value within there, based on
+
+00:01:39.812 --> 00:01:41.344
+however large that is.
+
+00:01:41.344 --> 00:01:43.744
+And that gives us variable, we can see it.
+
+00:01:43.744 --> 00:01:47.674
+We have random-- every time I generate it.
+
+00:01:47.674 --> 00:01:51.354
+So take note of maybe some of the tiles visually that you can see there on the map.
+
+00:01:54.794 --> 00:01:56.244
+Notice that they change.
+
+00:01:56.244 --> 00:01:59.314
+Notice that the switch has also changed.
+
+00:01:59.314 --> 00:02:00.824
+Notice that they changed again.
+
+00:02:00.824 --> 00:02:02.274
+So everything is variable.
+
+00:02:02.274 --> 00:02:03.424
+We have a little bit of visual variety.
+
+00:02:03.424 --> 00:02:05.294
+This is what we did, essentially, with Mario.
+
+00:02:05.294 --> 00:02:07.634
+We changed the tile set, and the topper set.
+
+00:02:07.634 --> 00:02:11.395
+Only now we&#x27;re just changing, we have only one tile sheet, but several variations at
+
+00:02:11.395 --> 00:02:12.514
+the same tile they&#x27;re in.
+
+00:02:12.514 --> 00:02:15.604
+So all we need to do is pick a random variation of whatever tile.
+
+00:02:15.604 --> 00:02:20.919
+And that involves us looking at the sprite sheet, picking out which individual
+
+00:02:20.919 --> 00:02:26.643
+tiles, which separate tiles, map to the specific type of tile, and then just picking
+
+00:02:26.643 --> 00:02:29.820
+a random value from that table That&#x27;s how that works.

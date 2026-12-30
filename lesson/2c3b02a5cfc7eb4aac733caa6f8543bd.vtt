@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:18.670
+So let me take a matrix, say, 2, 3, 5, 1, 1, 7, and 3, 4, 12.
+
+00:00:18.670 --> 00:00:24.950
+And I&#x27;ll always call matrices A.
+
+00:00:24.950 --> 00:00:30.230
+So first step is just A times x, A times a vector.
+
+00:00:30.230 --> 00:00:35.120
+So I multiply A by, let&#x27;s say, x1, x2, x3.
+
+00:00:35.120 --> 00:00:39.790
+And how do I look at that answer?
+
+00:00:39.790 --> 00:00:46.920
+So the choices-- think of the rows of the matrix or think of the columns.
+
+00:00:46.920 --> 00:00:53.837
+And if you think of the rows, which is the standard way to multiply, you would take
+
+00:00:53.837 --> 00:00:55.170
+the dot product.
+
+00:00:55.170 --> 00:01:05.760
+So the first way is dot products of row dotted with x.
+
+00:01:08.670 --> 00:01:11.680
+2x1 plus x2 plus 3x3.
+
+00:01:11.680 --> 00:01:16.810
+It gives you the answer a component at a time.
+
+00:01:16.810 --> 00:01:19.110
+That&#x27;s the low level way.
+
+00:01:19.110 --> 00:01:22.620
+The good way to see it is vector-wise.
+
+00:01:22.620 --> 00:01:34.261
+See this as x1 multiplies that first column, x2 times the second column, 1, 1, 7,
+
+00:01:34.261 --> 00:01:40.010
+and x3 times the third column, 3, 4, 12.
+
+00:01:44.470 --> 00:01:46.960
+Good.
+
+00:01:46.960 --> 00:01:53.220
+So it&#x27;s a combination of vectors, and of course, it produces a vector.
+
+00:01:53.220 --> 00:01:57.980
+And here, we have a 3 by 3 matrix on our vectors are in R3.
+
+00:01:58.000 --> 00:02:04.485
+And the next step is think about all combinations of the columns of A.
+
+00:02:04.485 --> 00:02:11.095
+We take the matrix A, and we take all x&#x27;s and we imagine all the outputs.
+
+00:02:11.095 --> 00:02:14.755
+And what I want to ask you is, what does that look like?
+
+00:02:14.755 --> 00:02:19.495
+If I just take 1 vector x, I get a vector output.
+
+00:02:19.495 --> 00:02:21.835
+It takes a vector to a vector.
+
+00:02:21.835 --> 00:02:29.381
+But now I take all x&#x27;s-- all of vectors x in 3D and I get all these answers, and I
+
+00:02:29.381 --> 00:02:31.865
+think of them all together.
+
+00:02:34.445 --> 00:02:39.365
+So I&#x27;ve got a bunch of vectors-- infinitely many vectors, actually.
+
+00:02:39.365 --> 00:02:45.605
+And the question is, if I plot those infinitely many vectors, what do I have?
+
+00:02:45.605 --> 00:02:51.812
+And the beauty of linear algebra is that questions like this-- you can answer them
+
+00:02:51.812 --> 00:02:53.855
+and you intuitively see it.
+
+00:02:53.855 --> 00:03:02.045
+You certainly see it in 3D and you have the right idea in 10 dimensions, even.
+
+00:03:02.045 --> 00:03:06.515
+Most of us don&#x27;t see too well in 10d-- in R10.
+
+00:03:06.515 --> 00:03:08.165
+But here we got three.
+
+00:03:10.675 --> 00:03:12.275
+So do you see what I&#x27;m saying?
+
+00:03:12.275 --> 00:03:14.375
+I&#x27;m taking all x&#x27;s.
+
+00:03:14.375 --> 00:03:23.225
+So all Ax gives us a big bunch of vectors.
+
+00:03:23.225 --> 00:03:30.355
+And that collection of vectors is called the column space of A.
+
+00:03:30.355 --> 00:03:33.885
+It&#x27;s a space, in other words.
+
+00:03:33.885 --> 00:03:36.835
+That&#x27;s the key word there, the column space of A.
+
+00:03:36.875 --> 00:03:43.992
+Give me a matrix whose column space would only be a line.
+
+00:03:43.992 --> 00:03:45.122
+All 1s?
+
+00:03:45.122 --> 00:03:45.642
+OK.
+
+00:03:45.642 --> 00:03:49.842
+Wow, that&#x27;s a-- let me liven it up a little.
+
+00:03:49.842 --> 00:03:54.522
+3, 3, 3, 8, 8, 8.
+
+00:03:58.692 --> 00:04:04.212
+So I think that the combinations of those columns are all on the same line.
+
+00:04:04.212 --> 00:04:08.142
+That says that the column space is just a line.
+
+00:04:08.142 --> 00:04:14.862
+And I would say then that the matrix-- so column space of this A is a line.
+
+00:04:14.862 --> 00:04:21.792
+Another way I could say this is that the rank of the matrix is 1.
+
+00:04:21.792 --> 00:04:25.812
+The rank is sort of the dimension of the column space.
+
+00:04:25.812 --> 00:04:27.522
+Well, not sort, that&#x27;s what it is.
+
+00:04:27.522 --> 00:04:31.872
+The rank is the dimension of the column-- everybody sees that you get a line?
+
+00:04:31.872 --> 00:04:39.071
+Because any combination x1 of that plus x2 of that plus x3 of that is going to go
+
+00:04:39.071 --> 00:04:40.492
+along that line.

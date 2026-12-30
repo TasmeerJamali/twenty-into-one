@@ -1,0 +1,262 @@
+WEBVTT
+
+00:00:00.230 --> 00:00:07.510
+All right, so we&#x27;re going to cover two ways to get strong constant time bounds.
+
+00:00:07.510 --> 00:00:09.880
+Probably the most useful one is called universal hashing.
+
+00:00:09.880 --> 00:00:11.760
+We&#x27;ll spend most of our time on that.
+
+00:00:11.760 --> 00:00:14.700
+But the theoretically cooler one is called perfect hashing.
+
+00:00:14.700 --> 00:00:17.500
+Universal hashing, we&#x27;re going to guarantee there are very
+
+00:00:17.500 --> 00:00:18.900
+few conflicts in expectation.
+
+00:00:18.900 --> 00:00:22.560
+Perfect hashing , we&#x27;re going to guarantee there are zero conflicts.
+
+00:00:22.560 --> 00:00:28.610
+The catch is, at least in its obvious form, it only works for static sets.
+
+00:00:28.610 --> 00:00:34.076
+If you forbid, insert, and delete and just want to do search, then perfect hashing
+
+00:00:34.076 --> 00:00:35.210
+is a good method.
+
+00:00:35.210 --> 00:00:39.778
+So like if you&#x27;re actually storing a dictionary, like the OED, English doesn&#x27;t
+
+00:00:39.778 --> 00:00:40.950
+change that quickly.
+
+00:00:40.950 --> 00:00:45.137
+So you can afford to recompute your data structure whenever you
+
+00:00:45.137 --> 00:00:46.600
+release a new edition.
+
+00:00:46.600 --> 00:00:48.230
+But let&#x27;s start with universal hashing.
+
+00:00:48.230 --> 00:00:51.920
+This is a nice powerful technique.
+
+00:00:51.920 --> 00:00:54.350
+It works for dynamic data.
+
+00:00:54.350 --> 00:00:58.556
+Insert, delete, and search will be constant expected time with
+
+00:00:58.556 --> 00:01:00.660
+no assumptions about the input.
+
+00:01:00.660 --> 00:01:02.120
+So it will not be average case.
+
+00:01:02.120 --> 00:01:04.360
+It&#x27;s in some sense worse case but randomized.
+
+00:01:05.218 --> 00:01:09.708
+So here we&#x27;re solving-- you can actually make this data structure dynamic.
+
+00:01:09.708 --> 00:01:18.596
+But we&#x27;re going to solve the static dictionary problem which is when you have no
+
+00:01:18.596 --> 00:01:20.818
+inserts and deletes.
+
+00:01:20.818 --> 00:01:22.488
+You&#x27;re given the keys up front.
+
+00:01:26.048 --> 00:01:27.188
+You&#x27;re given n keys.
+
+00:01:27.188 --> 00:01:30.848
+You want to build a table that supports search.
+
+00:01:34.708 --> 00:01:35.878
+And that&#x27;s it.
+
+00:01:35.878 --> 00:01:46.782
+You want search to be constant time and perfect hashing, also known as FKS hashing
+
+00:01:46.782 --> 00:01:55.558
+because it was invented by Fredman, Komlos, and Szemeredi in 1984.
+
+00:01:55.558 --> 00:02:05.808
+What we will achieve is constant time worst case for search.
+
+00:02:12.958 --> 00:02:16.791
+So that&#x27;s a little better because here we&#x27;re just doing constant
+
+00:02:16.791 --> 00:02:18.288
+expected time for search.
+
+00:02:18.288 --> 00:02:22.548
+But it&#x27;s worse in that we have to know the keys up in advance.
+
+00:02:22.548 --> 00:02:26.908
+We&#x27;re going to take the linear space in the worst case.
+
+00:02:27.542 --> 00:02:33.286
+All right, so the big idea for perfect hashing is to use two levels.
+
+00:02:39.646 --> 00:02:41.916
+So let me draw a picture.
+
+00:02:41.916 --> 00:02:51.116
+We have our universe, and we&#x27;re mapping that via hash function h1 into a table.
+
+00:02:51.116 --> 00:02:52.576
+Look familiar?
+
+00:02:52.576 --> 00:02:55.476
+Exactly the diagram I drew before.
+
+00:02:55.476 --> 00:02:59.160
+It&#x27;s going to have some table size m.
+
+00:02:59.160 --> 00:03:03.765
+And we&#x27;re going to set m to be within a
+
+00:03:03.765 --> 00:03:06.026
+constant factor of n.
+
+00:03:06.026 --> 00:03:12.740
+So right now it looks exactly like regular-- and it&#x27;s going to be a universal, h1 is
+
+00:03:12.740 --> 00:03:18.016
+chosen from a universal hash family, so universal hashing applies.
+
+00:03:18.016 --> 00:03:22.696
+The trouble is we&#x27;re going to get some lists here.
+
+00:03:22.696 --> 00:03:29.098
+And we don&#x27;t want to store the set of colliding elements, the set of elements that
+
+00:03:29.098 --> 00:03:34.486
+hash to that place, with a linked list because linked lists are slow.
+
+00:03:34.486 --> 00:03:37.626
+Instead we&#x27;re going to store them using a hash table.
+
+00:03:37.626 --> 00:03:39.936
+It sounds crazy.
+
+00:03:39.936 --> 00:03:45.276
+But we&#x27;re going to have-- so this is position 1.
+
+00:03:45.276 --> 00:03:48.406
+This is going to be h2,1.
+
+00:03:48.406 --> 00:03:55.166
+There&#x27;s going to be another hash function h2,0 that maps to some other hash table.
+
+00:03:55.166 --> 00:03:58.116
+These hash tables are going to be of varying sizes.
+
+00:03:58.116 --> 00:04:03.236
+Some of them will be of size 0 because nothing hashes there.
+
+00:04:03.236 --> 00:04:08.105
+But in general each of these slots is going to map instead of to a linked
+
+00:04:08.105 --> 00:04:09.506
+list to a hash table.
+
+00:04:09.506 --> 00:04:15.196
+So this would be h2, m minus 1.
+
+00:04:15.196 --> 00:04:18.896
+I&#x27;m going to guarantee in the second level of hashing there are zero collisions.
+
+00:04:20.434 --> 00:04:26.768
+Let me first tell you step 2.5 which is I want there to be zero collisions in each
+
+00:04:26.768 --> 00:04:28.004
+of these tables.
+
+00:04:28.004 --> 00:04:32.587
+It&#x27;s only going to happen with probability of 1/2 So if it doesn&#x27;t
+
+00:04:32.587 --> 00:04:34.184
+happen, just try again.
+
+00:04:34.184 --> 00:04:52.772
+So 2.5 is while there&#x27;s some hash function h2,j that maps 2 keys that we&#x27;re given to
+
+00:04:52.772 --> 00:05:10.476
+the same slot at the second level, this is for some j and let&#x27;s say ki different
+
+00:05:10.476 --> 00:05:13.574
+from ki prime.
+
+00:05:13.574 --> 00:05:16.594
+But they map to the same place by the first hash function.
+
+00:05:22.634 --> 00:05:29.636
+So if two keys map to the same secondary table and there&#x27;s a conflict, then I&#x27;m just
+
+00:05:29.636 --> 00:05:32.304
+going to redo that construction.
+
+00:05:32.304 --> 00:05:38.304
+So I&#x27;m going to repick h2,j. h2,j was a random choice.
+
+00:05:38.304 --> 00:05:43.514
+So if I get a bad choice, I&#x27;ll just try another one.
+
+00:05:43.514 --> 00:05:48.750
+Just keep randomly choosing the a or randomly choosing this hash function until
+
+00:05:48.750 --> 00:05:52.064
+there are zero collisions in that secondary table.
+
+00:05:52.064 --> 00:05:54.204
+And I&#x27;m going to do this for each table.
+
+00:05:54.204 --> 00:05:57.631
+So we worry about how long these will take, but I claim expected
+
+00:05:57.631 --> 00:05:59.024
+constant number of trials.
+
+00:06:01.844 --> 00:06:03.534
+So let&#x27;s do the second one first.
+
+00:06:09.324 --> 00:06:14.150
+After we do this y loop there are no collisions with the proper notion of the word
+
+00:06:14.150 --> 00:06:17.778
+collisions, which is two different keys mapping to the same value.
+
+00:06:17.792 --> 00:06:22.378
+So at this point we have guaranteed that searches are constant time worst case after
+
+00:06:22.378 --> 00:06:29.725
+we do all these 4 steps because we apply h1, we figure out which slot we fit in.
+
+00:06:29.725 --> 00:06:34.864
+Say it&#x27;s slot j, then we apply h2j and if your item&#x27;s in the overall table, it
+
+00:06:34.864 --> 00:06:37.105
+should be in that secondary table.
+
+00:06:37.105 --> 00:06:39.950
+Because there are no collisions you can see, is that one item the
+
+00:06:39.950 --> 00:06:40.825
+one I&#x27;m looking for?
+
+00:06:40.825 --> 00:06:41.615
+If so, return it.
+
+00:06:41.615 --> 00:06:43.250
+If not, it&#x27;s not anywhere.

@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.305 --> 00:00:04.457
+And it turns out that if you try and access a property of an object that doesn&#x27;t
+
+00:00:04.457 --> 00:00:08.504
+exist, what you get back is a particular JavaScript variable called undefined,
+
+00:00:08.504 --> 00:00:10.165
+meaning there is no value there.
+
+00:00:10.165 --> 00:00:16.380
+So for example, if I have something like let person = first name is Harry and last
+
+00:00:16.380 --> 00:00:21.079
+name is Potter like we did before, I can access something like
+
+00:00:21.079 --> 00:00:23.125
+person.first and get Harry.
+
+00:00:23.125 --> 00:00:25.615
+I can access person.last and get Potter.
+
+00:00:25.615 --> 00:00:30.880
+But if access person.middle, that is going to be a special variable in JavaScript or
+
+00:00:30.880 --> 00:00:35.895
+a special value in JavaScript called undefined, meaning there is no value there.
+
+00:00:35.895 --> 00:00:38.725
+It&#x27;s slightly different from null, which also has a similar meaning.
+
+00:00:38.725 --> 00:00:41.045
+They&#x27;re used in slightly different contexts.
+
+00:00:41.045 --> 00:00:50.202
+So here, what I can say is if the rate is not undefined, well then, let&#x27;s go ahead
+
+00:00:50.202 --> 00:00:59.136
+and update not the body, but the result to say 1 USD is equal to this rate-- not
+
+00:00:59.136 --> 00:01:05.725
+necessarily euros, but whatever the currency happens to be.
+
+00:01:05.725 --> 00:01:11.483
+And otherwise, let&#x27;s go ahead and document.querySelector result .innerHTML = invalid
+
+00:01:11.483 --> 00:01:17.104
+currency, just to let the user know that the currency they tried to provide is not
+
+00:01:17.104 --> 00:01:22.862
+actually a valid currency, and so we&#x27;re going to need to try a different currency in
+
+00:01:22.862 --> 00:01:24.375
+order to get the result to work.
+
+00:01:24.394 --> 00:01:28.184
+So if we go ahead and save this, we can watch what happens.
+
+00:01:28.184 --> 00:01:28.894
+So let me log in.
+
+00:01:28.894 --> 00:01:31.174
+Uh-oh, undefined is not an object.
+
+00:01:31.174 --> 00:01:34.824
+So what the heck is going on here?
+
+00:01:34.824 --> 00:01:36.864
+I thought that we were doing what we wanted.
+
+00:01:36.864 --> 00:01:42.214
+So let&#x27;s actually first console.log what we&#x27;re getting.
+
+00:01:42.214 --> 00:01:43.714
+So before we go ahead and set state.
+
+00:01:46.824 --> 00:01:49.784
+Let&#x27;s console.log those results.
+
+00:01:53.284 --> 00:01:56.984
+So when we log in, we see a bunch of things.
+
+00:01:56.984 --> 00:01:57.664
+It&#x27;s working.
+
+00:01:57.664 --> 00:01:58.924
+Our request is sent.
+
+00:01:58.924 --> 00:02:00.134
+And what does this look like?
+
+00:02:00.134 --> 00:02:05.564
+Well, we see there&#x27;s an object, there&#x27;s a cell, there&#x27;s a date of birth, an email,
+
+00:02:05.564 --> 00:02:07.484
+gender, ID, location, log in.
+
+00:02:07.484 --> 00:02:10.054
+There&#x27;s a bunch of stuff that we cared about.
+
+00:02:10.054 --> 00:02:13.584
+But we get this red screen, called undefined is not an object.
+
+00:02:13.584 --> 00:02:15.764
+What could be happening here?
+
+00:02:15.764 --> 00:02:21.424
+Well, we have a small hint, evaluating contact on name 0.2 uppercase.
+
+00:02:21.424 --> 00:02:23.114
+Where are we doing that?
+
+00:02:23.114 --> 00:02:27.804
+Well, we&#x27;re actually-- we&#x27;re assuming that the data that comes back is the same as
+
+00:02:27.804 --> 00:02:32.494
+the data that we had in our original application, but that&#x27;s not necessarily true.
+
+00:02:38.454 --> 00:02:43.924
+So let&#x27;s look at the row that we defined earlier.
+
+00:02:43.924 --> 00:02:49.002
+In this, we assumed that each person that came down had a key with the name in it
+
+00:02:49.002 --> 00:02:50.444
+and a key called phone.
+
+00:02:50.444 --> 00:02:54.944
+But that&#x27;s not necessarily true with our new objects.
+
+00:02:54.944 --> 00:03:00.494
+The phone is still called phone.
+
+00:03:00.494 --> 00:03:08.501
+But name is actually now an object, where we have first, last, and title, and so
+
+00:03:08.501 --> 00:03:12.404
+props.name might not necessarily exist.
+
+00:03:15.384 --> 00:03:21.159
+So let&#x27;s actually push this problem to a little bit later and forge ahead with the
+
+00:03:21.159 --> 00:03:23.624
+state of fetching that we&#x27;re doing.

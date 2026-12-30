@@ -1,0 +1,229 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.090
+Now if you recall from an earlier video, when we were talking about variable scope,
+
+00:00:06.090 --> 00:00:10.912
+I mentioned that all the data that we pass between functions in C
+
+00:00:10.912 --> 00:00:12.322
+is passed by value.
+
+00:00:12.322 --> 00:00:16.957
+And I may not have used that term, what I meant there was that we
+
+00:00:16.957 --> 00:00:18.882
+are passing copies of data.
+
+00:00:18.882 --> 00:00:23.726
+When we pass a variable to a function, we&#x27;re not actually passing the variable to
+
+00:00:23.726 --> 00:00:24.922
+the function, right?
+
+00:00:24.922 --> 00:00:29.382
+We&#x27;re passing a copy of that data to the function.
+
+00:00:29.382 --> 00:00:33.489
+The function does what it will and it calculates some value, and maybe we use that
+
+00:00:33.489 --> 00:00:34.892
+value when it gives it back.
+
+00:00:34.892 --> 00:00:40.031
+There was one exception to this rule of passing by value, and we&#x27;ll come back to
+
+00:00:40.031 --> 00:00:42.922
+what that is a little later on in this video.
+
+00:00:42.922 --> 00:00:48.164
+If we use pointers instead of using variables, or instead of using the variables
+
+00:00:48.164 --> 00:00:53.602
+themselves or copies of the variables, we can now pass the variables around between
+
+00:00:53.602 --> 00:00:55.502
+functions in a different way.
+
+00:00:55.502 --> 00:00:59.900
+This means that if we make a change in one function, that change will actually take
+
+00:00:59.900 --> 00:01:01.542
+effect in a different function.
+
+00:01:01.542 --> 00:01:05.828
+Again, this is something that we couldn&#x27;t do previously, and if you&#x27;ve ever tried to
+
+00:01:05.828 --> 00:01:10.012
+swap the value of two variables in a function, you&#x27;ve noticed this problem sort of
+
+00:01:10.012 --> 00:01:10.982
+creeping up, right?
+
+00:01:10.982 --> 00:01:16.756
+If we want to swap X and Y, and we pass them to a function called swap, inside of
+
+00:01:16.756 --> 00:01:20.392
+the function swap the variables do exchange values.
+
+00:01:20.392 --> 00:01:26.161
+One becomes two, two becomes one, but we don&#x27;t actually change anything in the
+
+00:01:26.161 --> 00:01:28.602
+original function, in the caller.
+
+00:01:28.602 --> 00:01:31.262
+Because we can&#x27;t, we&#x27;re only working with copies of them.
+
+00:01:31.633 --> 00:01:36.978
+So today, we introduce a technique, whereby you can pass by reference instead, pass
+
+00:01:36.978 --> 00:01:42.259
+by pointer instead, because instead of just passing in copies, what if we actually
+
+00:01:42.259 --> 00:01:46.574
+tell swap where x is and where y is, not what it is and what it is,
+
+00:01:46.574 --> 00:01:47.733
+but where each is?
+
+00:01:47.733 --> 00:01:51.619
+Then swap can follow the proverbial treasure map, go to those
+
+00:01:51.619 --> 00:01:54.103
+locations, and change them permanently.
+
+00:01:54.103 --> 00:01:58.413
+So this was the bad code in red, and this is going to escalate quickly visually.
+
+00:01:58.413 --> 00:02:01.353
+But it&#x27;s just an application of today&#x27;s ideas.
+
+00:02:01.353 --> 00:02:04.083
+This is the correct solution now.
+
+00:02:04.083 --> 00:02:05.283
+So let me do before.
+
+00:02:05.283 --> 00:02:06.613
+In red is bad.
+
+00:02:06.613 --> 00:02:08.853
+Green, after, is correct.
+
+00:02:08.853 --> 00:02:09.483
+Why?
+
+00:02:09.483 --> 00:02:14.073
+The way you specify pass by reference or pointer instead is you change swap to take,
+
+00:02:14.073 --> 00:02:17.133
+not two integers, per se, but two addresses of integers.
+
+00:02:17.133 --> 00:02:19.443
+And the syntax for that today is just to add the star.
+
+00:02:19.443 --> 00:02:21.753
+So int star, and int star.
+
+00:02:21.753 --> 00:02:24.123
+Meanwhile, the code down here has to change.
+
+00:02:24.123 --> 00:02:25.383
+Temp does not have to change.
+
+00:02:25.383 --> 00:02:31.143
+Temp is still just a variable that&#x27;s ready for some value.
+
+00:02:31.143 --> 00:02:36.133
+But the a and the b, and the b need to be rewritten as follows.
+
+00:02:36.133 --> 00:02:41.295
+So star a means go to the address a, and get its value, and put it in temp, just
+
+00:02:41.295 --> 00:02:44.973
+like you reached for one of the glasses and poured it in.
+
+00:02:44.973 --> 00:02:48.873
+Star b means, go to the value in b and grab it.
+
+00:02:48.873 --> 00:02:54.240
+And then go to the value at a and change it to be that at b.
+
+00:02:54.240 --> 00:02:55.582
+And then lastly, this
+
+00:02:55.582 --> 00:02:56.973
+is not now sweat.
+
+00:02:56.973 --> 00:02:58.713
+This is now colored liquid.
+
+00:02:58.713 --> 00:03:06.223
+This last line is go to the address b, and put temp there instead.
+
+00:03:06.223 --> 00:03:08.553
+So the picture now is fundamentally different.
+
+00:03:08.553 --> 00:03:09.903
+Main looks the same still.
+
+00:03:09.903 --> 00:03:14.463
+But when swap is called, effectively, and we won&#x27;t bother with OX123 or 456.
+
+00:03:14.463 --> 00:03:19.824
+Let&#x27;s just do it with arrows pointing at things. a is a pointer to x, b
+
+00:03:19.824 --> 00:03:21.183
+is a pointer to y.
+
+00:03:21.183 --> 00:03:23.673
+So what do those lines of code tell us to do?
+
+00:03:23.673 --> 00:03:24.443
+Go to a.
+
+00:03:24.443 --> 00:03:27.236
+So that means this, kind of like the old chutes and ladders game,
+
+00:03:27.236 --> 00:03:28.053
+if you ever played.
+
+00:03:28.053 --> 00:03:32.373
+Follow the arrow, and that leads you to the number one, and store it in temp.
+
+00:03:32.373 --> 00:03:34.042
+So that one was straightforward.
+
+00:03:34.042 --> 00:03:39.796
+We discussed in a video about variable scope, that most variables in C, when you
+
+00:03:39.796 --> 00:03:42.972
+call them in functions, are passed by value.
+
+00:03:42.972 --> 00:03:46.652
+Do you remember what it means to pass something by value?
+
+00:03:46.652 --> 00:03:50.602
+It means we&#x27;re making a copy of the variable that&#x27;s being passed in.
+
+00:03:50.602 --> 00:03:54.042
+The callee function, the function that&#x27;s receiving the variable,
+
+00:03:54.042 --> 00:03:55.762
+doesn&#x27;t get the variable itself.
+
+00:03:55.762 --> 00:03:58.882
+It gets its own local copy of it to work with.
+
+00:03:58.882 --> 00:04:02.102
+Arrays, of course, do not follow this rule.
+
+00:04:02.102 --> 00:04:05.632
+Rather, what we call this is passing by reference.
+
+00:04:05.632 --> 00:04:09.392
+The callee actually does receive the array.
+
+00:04:09.392 --> 00:04:12.202
+It does not receive its own local copy of it.

@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.167
+But if I want to use ints for whatever reason-- because I want the user to type in
+
+00:00:04.167 --> 00:00:08.597
+integers, but I want to show them real numbers with decimal points for correct
+
+00:00:08.597 --> 00:00:11.210
+math-- I can do what&#x27;s called casting a value.
+
+00:00:11.210 --> 00:00:16.744
+I can, in parentheses-- which is a weird new use of parentheses-- I can say, hey,
+
+00:00:16.744 --> 00:00:20.502
+computer, please treat the following integer as a float
+
+00:00:20.502 --> 00:00:23.030
+instead, thereby avoiding truncation.
+
+00:00:23.030 --> 00:00:24.770
+Do not truncate for me.
+
+00:00:24.770 --> 00:00:31.333
+So if I now run make calculator again, &quot;./calculator,&quot; and type in, for instance, 1
+
+00:00:31.333 --> 00:00:35.840
+for x, 3 for y, now I get an actual floating point value.
+
+00:00:35.840 --> 00:00:37.090
+I&#x27;m formatting it as such.
+
+00:00:37.090 --> 00:00:41.704
+And I&#x27;m telling the computer to actually arithmetically calculate it
+
+00:00:41.704 --> 00:00:42.790
+as such as well.
+
+00:00:43.176 --> 00:00:45.046
+But there is a solution.
+
+00:00:45.046 --> 00:00:50.406
+We can actually convert, or cast, integers to floating point values.
+
+00:00:50.406 --> 00:00:53.316
+So we can tell C, I know this is an integer now.
+
+00:00:53.316 --> 00:00:57.793
+But go ahead and treat it as though it has a decimal point, even if it&#x27;s .0 At the
+
+00:00:57.793 --> 00:00:58.776
+end of the number.
+
+00:00:58.776 --> 00:01:02.905
+So I can go into this, and I can use parentheses and literally
+
+00:01:02.905 --> 00:01:04.836
+write &quot;float&quot; in parentheses.
+
+00:01:04.836 --> 00:01:09.786
+And over here for y, I can literally use parentheses and convert y to a float.
+
+00:01:09.786 --> 00:01:12.216
+The term of art here is type casting.
+
+00:01:12.216 --> 00:01:16.923
+You&#x27;re converting one type to another effectively, or technically treating one type
+
+00:01:16.923 --> 00:01:21.516
+as though it&#x27;s another even if it doesn&#x27;t necessarily have a mathematical impact.
+
+00:01:21.516 --> 00:01:28.306
+But what it means now is that z will be defined by dividing one float by another.
+
+00:01:28.306 --> 00:01:30.786
+So truncation will not now happen.
+
+00:01:30.786 --> 00:01:33.666
+So let me do make calculator, ./calculator.
+
+00:01:33.666 --> 00:01:36.186
+And now 1 divided by 3, there it is.
+
+00:01:36.186 --> 00:01:38.566
+Now the math is actually correct.
+
+00:01:38.708 --> 00:01:42.552
+Oftentimes, you don&#x27;t want to work with numbers as strings, right?
+
+00:01:42.552 --> 00:01:45.042
+You want to work with numbers as numbers, right?
+
+00:01:45.042 --> 00:01:47.182
+So you have to cast.
+
+00:01:47.182 --> 00:01:48.552
+And we learned that last lecture.
+
+00:01:48.552 --> 00:01:53.652
+You cast by just putting in this little bit right in front of the input.
+
+00:01:53.652 --> 00:01:55.572
+And you can cast it to whatever type you want.
+
+00:01:55.572 --> 00:01:59.772
+Here I cast it to an int, but you can also cast to a float if you want
+
+00:01:59.772 --> 00:02:00.972
+to work with floats.
+
+00:02:00.972 --> 00:02:06.090
+And that converts whatever the user typed in, as long as it&#x27;s some number that
+
+00:02:06.090 --> 00:02:09.502
+Python knows how to convert, into the number itself.
+
+00:02:09.502 --> 00:02:16.465
+So in this case, if the user gives me 5, I&#x27;m going to print out 5 times 5 instead of
+
+00:02:16.465 --> 00:02:16.858
+5 five times.

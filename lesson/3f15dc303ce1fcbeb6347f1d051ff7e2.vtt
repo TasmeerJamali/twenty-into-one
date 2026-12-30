@@ -1,0 +1,220 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.197
+And the simplest way to store a bunch of data isn&#x27;t with anything fancy, in fact,
+
+00:00:05.197 --> 00:00:09.089
+but just a literal text file, something ending in .txt, or,
+
+00:00:09.089 --> 00:00:10.804
+maybe more commonly, .csv.
+
+00:00:10.804 --> 00:00:16.263
+In fact, what we&#x27;d call a flat file database is literally just code for a text file
+
+00:00:16.263 --> 00:00:18.104
+containing all of your data.
+
+00:00:18.104 --> 00:00:22.324
+But your data typically has delimiters that separate some values from others.
+
+00:00:22.324 --> 00:00:27.375
+And, in fact, the most common approach, daresay, is to use, indeed, comma-separated
+
+00:00:27.375 --> 00:00:28.714
+values, or, CSV files.
+
+00:00:28.714 --> 00:00:33.343
+And what that means is that in simple text alone, just asking, maybe Unicode, you
+
+00:00:33.343 --> 00:00:37.687
+sort of mimic the idea of rows and columns by using newline characters, like
+
+00:00:37.687 --> 00:00:40.544
+backslash n, to represent row after row after row.
+
+00:00:40.544 --> 00:00:41.794
+That&#x27;s pretty straightforward.
+
+00:00:41.794 --> 00:00:43.564
+To just move the cursor to the next line.
+
+00:00:43.564 --> 00:00:48.210
+And because text files aren&#x27;t graphical, so there&#x27;s no notion of vertical bars that
+
+00:00:48.210 --> 00:00:52.688
+you can put between what you and I think of as columns, you literally just use a
+
+00:00:52.688 --> 00:00:56.494
+comma, or some other such symbol to separate one value from another.
+
+00:00:56.875 --> 00:01:02.273
+The CSV module is going to do a lot of this for me, so I&#x27;m going to go ahead and say
+
+00:01:02.273 --> 00:01:06.671
+with open, quote, unquote, favorites.csv comma, quote, unquote, &quot;r&#x27;.
+
+00:01:06.671 --> 00:01:10.354
+And this is going to allow me to open a file called favorites.csv, which is the
+
+00:01:10.354 --> 00:01:12.591
+shorter name I gave that same file a moment ago.
+
+00:01:12.591 --> 00:01:15.201
+Quote, unquote, &quot;r&quot; means open it in read mode.
+
+00:01:15.201 --> 00:01:19.625
+And I&#x27;m going to give this a variable name of file just so that I know how to refer
+
+00:01:19.625 --> 00:01:21.651
+to this file once it&#x27;s open in memory.
+
+00:01:21.651 --> 00:01:25.947
+Then if I want to read this file line by line, it turns out, thanks to this Python
+
+00:01:25.947 --> 00:01:28.461
+package called csv, I can do this pretty easily.
+
+00:01:28.461 --> 00:01:31.071
+For instance, I&#x27;m going to create a variable called reader.
+
+00:01:31.071 --> 00:01:36.111
+I&#x27;m going to set that equal to the return value of csv.reader.
+
+00:01:36.111 --> 00:01:40.796
+So, inside of the csv package, there is a function called reader that is going to
+
+00:01:40.796 --> 00:01:45.422
+give me exactly that, conceptually, some kind of object in the computer&#x27;s memory
+
+00:01:45.422 --> 00:01:47.331
+that knows how to read CSV files.
+
+00:01:47.331 --> 00:01:49.281
+I have to tell it what file to read.
+
+00:01:49.281 --> 00:01:53.361
+So I&#x27;m going to pass in that same variable that I just got back from
+
+00:01:53.361 --> 00:01:55.041
+opening the CSV file itself.
+
+00:01:55.041 --> 00:02:00.889
+Now, for the moment, I want to go ahead and iterate over all of these rows, so for
+
+00:02:00.889 --> 00:02:02.601
+each row in that reader.
+
+00:02:02.601 --> 00:02:06.966
+And this is wonderfully useful Python syntax for just iterating line by line over
+
+00:02:06.966 --> 00:02:08.151
+this so-called reader.
+
+00:02:08.151 --> 00:02:14.120
+Let&#x27;s just go ahead and do something simple print out the second column
+
+00:02:14.120 --> 00:02:15.801
+we see in that file.
+
+00:02:15.801 --> 00:02:19.731
+So recall that these columns are going to be 0-indexed as our Python lists.
+
+00:02:19.731 --> 00:02:22.821
+So 0 would be the timestamp, and I don&#x27;t really care about that.
+
+00:02:22.821 --> 00:02:25.551
+1 is going to be the favorite language.
+
+00:02:25.551 --> 00:02:29.601
+And 2 is going to be the favorite problem among our problem sets.
+
+00:02:29.601 --> 00:02:35.022
+Let me go down now into my terminal window, run python of favorites.py, cross my
+
+00:02:35.022 --> 00:02:40.578
+fingers as always, and, voila, I seem to get out very quickly on the screen a list
+
+00:02:40.578 --> 00:02:43.167
+of all of the languages in that column.
+
+00:02:43.167 --> 00:02:48.329
+It turns out that my program as written is a little vulnerable to changes
+
+00:02:48.329 --> 00:02:49.496
+in the CSV file.
+
+00:02:49.496 --> 00:02:53.525
+If you&#x27;ve used Google Sheets or Microsoft Excel, you probably know that you can
+
+00:02:53.525 --> 00:02:57.706
+click on those programs and drag to move the column to the left or to the right if
+
+00:02:57.706 --> 00:02:59.236
+you want to reorder your data.
+
+00:02:59.236 --> 00:03:04.300
+And the problem with that is that if I or if a colleague of mine gives me a CSV file
+
+00:03:04.300 --> 00:03:08.942
+whose columns are now in a slightly different order, that&#x27;s going to create a
+
+00:03:08.942 --> 00:03:13.644
+problem for my code, which is currently assuming that the favorite language is
+
+00:03:13.644 --> 00:03:18.406
+always in bracket 0, so the second column, the middle column among those three.
+
+00:03:18.406 --> 00:03:23.175
+But it&#x27;d be nice in general to make your code a little more robust against changes
+
+00:03:23.175 --> 00:03:26.956
+to the input so that things just don&#x27;t break, unbeknownst to you.
+
+00:03:26.956 --> 00:03:32.717
+So I&#x27;m actually going to introduce a different feature of the CSV package whereby,
+
+00:03:32.717 --> 00:03:38.477
+instead of using a reader, I&#x27;m going to actually use something called a dictionary
+
+00:03:38.477 --> 00:03:44.238
+reader or DictReader, which is going to give me back essentially not a sequence of
+
+00:03:44.238 --> 00:03:50.069
+lists, one per row indexed by numbers 0, 1, 2, but it&#x27;s, actually, this DictReader,
+
+00:03:50.069 --> 00:03:55.689
+going to give me back a dictionary or dict for each row so that instead of using
+
+00:03:55.689 --> 00:04:01.449
+numeric indices like 0, 1, and 2, I can actually use strings as keys to get at the
+
+00:04:01.449 --> 00:04:03.276
+data that I actually want.
+
+00:04:03.276 --> 00:04:08.296
+Specifically, I can use the names of the columns as defined in that first
+
+00:04:08.296 --> 00:04:09.396
+row of the file.
+
+00:04:09.396 --> 00:04:12.156
+So let me go ahead now and make a couple of other changes.
+
+00:04:12.156 --> 00:04:15.066
+We no longer need to ignore the first row of the file.
+
+00:04:15.066 --> 00:04:19.858
+So I&#x27;m going to get rid of this call to next because the dictionary reader is going
+
+00:04:19.858 --> 00:04:23.957
+to assume that the very first line of the CSV file has the header names
+
+00:04:23.957 --> 00:04:24.996
+that I care about.
+
+00:04:24.996 --> 00:04:27.846
+And it&#x27;s going to consume that row for me automatically
+
+00:04:27.846 --> 00:04:30.126
+before iterating over everything thereafter.

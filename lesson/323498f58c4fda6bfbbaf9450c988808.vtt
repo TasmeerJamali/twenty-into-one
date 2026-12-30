@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.483
+Models are going to be a way of creating a Python class that is going to represent
+
+00:00:04.483 --> 00:00:07.481
+data that I want Django to store inside of a database.
+
+00:00:07.481 --> 00:00:11.714
+So when I create a model, Django is going to figure out what SQL syntax it needs to
+
+00:00:11.714 --> 00:00:15.131
+use it to A-- create that table but then B-- manipulate that table.
+
+00:00:15.131 --> 00:00:19.841
+Selecting and updating and inserting anytime I make changes to those models.
+
+00:00:19.841 --> 00:00:24.585
+So here what I can do is inside of every app that gets created-- in this case called
+
+00:00:24.585 --> 00:00:26.731
+&quot;flights&quot;-- there is a models.py file.
+
+00:00:26.731 --> 00:00:31.158
+We haven&#x27;t looked at this before, but this is going to be the place where we get to
+
+00:00:31.158 --> 00:00:34.251
+define what models are going to exist for our application.
+
+00:00:34.251 --> 00:00:36.561
+Every model is going to be a Python class.
+
+00:00:36.561 --> 00:00:41.137
+You can think of this as having one model for each of the main tables we care about
+
+00:00:41.137 --> 00:00:42.571
+storing information about.
+
+00:00:43.005 --> 00:00:46.545
+Now what I can do is I can create a new flight.
+
+00:00:46.545 --> 00:00:53.624
+I can say something like f= a flight whose origin is &quot;New York&quot; and whose
+
+00:00:53.624 --> 00:00:59.055
+destination is &quot;London&quot; and whose duration= 415 minutes.
+
+00:00:59.055 --> 00:01:03.495
+And then I can say f.save to save that new flight that I have created.
+
+00:01:03.495 --> 00:01:07.968
+This syntax-- I&#x27;ll go ahead and make it a little bit bigger so you can see it a
+
+00:01:07.968 --> 00:01:11.365
+little easier-- is my way of inserting data into this table.
+
+00:01:11.365 --> 00:01:13.755
+I don&#x27;t need to use an INSERT query in SQL.
+
+00:01:13.755 --> 00:01:18.006
+I just have to write a Python command, and Django knows that when I create a new
+
+00:01:18.006 --> 00:01:21.194
+flight and save it, that it should run an instant command on
+
+00:01:21.194 --> 00:01:22.575
+the underlying SQL tables.
+
+00:01:23.068 --> 00:01:27.759
+If I want to query that flight, get information about that flight, I can say
+
+00:01:27.759 --> 00:01:32.018
+something like, flight.objects.all is the equivalent of a Select-All.
+
+00:01:32.018 --> 00:01:36.398
+Get me all of the flights that exist inside of my database.
+
+00:01:36.398 --> 00:01:40.748
+Here I see I get back a query set, which is just a set of results.
+
+00:01:40.748 --> 00:01:44.078
+Here I have one flight that came back, flight object 1.
+
+00:01:44.078 --> 00:01:46.838
+So a flight has been created for me with ID 1.
+
+00:01:47.634 --> 00:01:52.974
+If I wanted to get just that one flight, I can say flight equals flights.first.
+
+00:01:52.974 --> 00:01:54.444
+Flights is a query set.
+
+00:01:54.444 --> 00:01:56.884
+First gets me that first flight.
+
+00:01:56.884 --> 00:02:00.384
+And so now, I have this flight from New York to London.
+
+00:02:00.384 --> 00:02:04.694
+And just as in any Python object, I can begin to access properties of that object.
+
+00:02:04.694 --> 00:02:06.954
+I can say, all right, flight, what is your ID?
+
+00:02:06.954 --> 00:02:08.724
+Flight, what is your origin?
+
+00:02:08.724 --> 00:02:10.164
+Flight, what is your destination?
+
+00:02:10.164 --> 00:02:11.794
+Flight, what is your duration?
+
+00:02:11.794 --> 00:02:15.086
+And I can access, as values, all of the properties of this flight
+
+00:02:15.086 --> 00:02:16.554
+that I ultimately care about.

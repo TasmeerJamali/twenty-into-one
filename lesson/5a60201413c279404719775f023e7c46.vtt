@@ -1,0 +1,175 @@
+WEBVTT
+
+00:00:00.082 --> 00:00:05.906
+And we discussed the simplest random process there is, the Bernoulli process, which
+
+00:00:05.906 --> 00:00:10.187
+is nothing but the sequence of Bernoulli trials-- an infinite
+
+00:00:10.187 --> 00:00:12.222
+sequence of Bernoulli trials.
+
+00:00:12.222 --> 00:00:15.892
+For example, flipping a coin over and over.
+
+00:00:15.892 --> 00:00:20.943
+Once we understand what&#x27;s going on with that process, then what we want is to move
+
+00:00:20.943 --> 00:00:24.392
+into a continuous time version of the Bernoulli process.
+
+00:00:24.392 --> 00:00:27.062
+And this is what we will call the Poisson process.
+
+00:00:27.062 --> 00:00:30.767
+And for the Poisson process, we&#x27;re going to do exactly the same things that we did
+
+00:00:30.767 --> 00:00:31.942
+for the Bernoulli process.
+
+00:00:31.942 --> 00:00:38.318
+That is, talk about the number of arrivals during a given time period, and talk also
+
+00:00:38.318 --> 00:00:42.266
+about the time between consecutive arrivals, and for
+
+00:00:42.266 --> 00:00:43.667
+the distribution of inter-arrival times.
+
+00:00:43.667 --> 00:00:48.543
+So the best way to think about the Poisson process is that we divide time into
+
+00:00:48.543 --> 00:00:49.917
+extremely tiny slots.
+
+00:00:49.917 --> 00:00:54.797
+And in each time slot, there&#x27;s an independent possibility of having an arrival.
+
+00:00:54.797 --> 00:00:57.537
+Different time slots are independent of each other.
+
+00:00:57.537 --> 00:01:02.576
+On the other hand, when the slot is tiny, the probability for obtaining an arrival
+
+00:01:02.576 --> 00:01:05.587
+during that tiny slot is itself going to be tiny.
+
+00:01:05.775 --> 00:01:11.045
+So for a small duration, delta, the probability of obtaining 1
+
+00:01:11.045 --> 00:01:13.085
+arrival is lambda delta.
+
+00:01:13.085 --> 00:01:17.230
+The remaining probability is assigned to the event that we get to
+
+00:01:17.230 --> 00:01:19.335
+no arrivals during that interval.
+
+00:01:19.335 --> 00:01:24.617
+The probability of obtaining more than 1 arrival in a tiny
+
+00:01:24.617 --> 00:01:26.985
+interval is essentially 0.
+
+00:01:26.985 --> 00:01:33.975
+And when we say essentially, it&#x27;s means modular, terms that of order delta squared.
+
+00:01:33.975 --> 00:01:39.045
+And when delta is very small, anything which is delta squared can be ignored.
+
+00:01:39.045 --> 00:01:43.615
+So up to delta squared terms, that&#x27;s what happened during a little interval.
+
+00:01:43.625 --> 00:01:45.941
+You start at time 0.
+
+00:01:45.941 --> 00:01:51.781
+There&#x27;s going to be a time at which the first arrival occurs, and call that time T1.
+
+00:01:51.781 --> 00:01:58.121
+This time turns out to have an exponential distribution with parameter lambda.
+
+00:01:58.121 --> 00:02:05.081
+Once you get an arrival, it&#x27;s as if the process starts fresh.
+
+00:02:05.081 --> 00:02:08.905
+The best way to understand why this is the case is by thinking in terms of the
+
+00:02:08.905 --> 00:02:10.621
+analogy with the Bernoulli process.
+
+00:02:10.621 --> 00:02:15.532
+If you believe that statement for the Bernoulli process, since this is a limiting
+
+00:02:15.532 --> 00:02:17.291
+case, it should also be true.
+
+00:02:17.291 --> 00:02:22.819
+So starting from this time, we&#x27;re going to wait a random amount of time until we get
+
+00:02:22.819 --> 00:02:27.031
+the second arrival This random amount of time, let&#x27;s call it T2.
+
+00:02:27.031 --> 00:02:30.937
+This time, T2 is also going to have an exponential distribution
+
+00:02:30.937 --> 00:02:32.921
+with the same parameter, lambda.
+
+00:02:32.921 --> 00:02:36.665
+And these two are going to be independent of each other.
+
+00:02:36.883 --> 00:02:40.473
+So now we&#x27;re going to take this formula and see how to use it.
+
+00:02:40.473 --> 00:02:45.663
+First we&#x27;re going to do a completely trivial, straightforward example.
+
+00:02:45.663 --> 00:02:54.332
+So 15 years ago when that example was made, email was coming at a rate of five
+
+00:02:54.332 --> 00:02:56.333
+messages per hour.
+
+00:02:56.333 --> 00:02:59.763
+I wish that was the case today.
+
+00:02:59.763 --> 00:03:06.866
+And now emails that are coming in, let&#x27;s say during the day-- the arrival rates of
+
+00:03:06.866 --> 00:03:12.063
+emails are probably different in different times of the day.
+
+00:03:12.063 --> 00:03:16.886
+But if you fix a time slot, let&#x27;s say 1:00 to 2:00 in the afternoon, there&#x27;s
+
+00:03:16.886 --> 00:03:18.473
+probably a constant rate.
+
+00:03:18.473 --> 00:03:23.893
+And email arrivals are reasonably well modeled by a Poisson process.
+
+00:03:23.893 --> 00:03:27.323
+Speaking of modeling, it&#x27;s not just email arrivals.
+
+00:03:27.323 --> 00:03:32.032
+Whenever arrivals happen in a completely random way, without any additional
+
+00:03:32.032 --> 00:03:36.113
+structure, the Poisson process is a good model of these arrivals.
+
+00:03:36.113 --> 00:03:40.553
+So the times at which car accidents will happen, that&#x27;s a Poisson processes.
+
+00:03:44.633 --> 00:03:50.760
+If you have a very, very weak light source that&#x27;s shooting out photons, just one at
+
+00:03:50.760 --> 00:03:55.780
+a time, the times at which these photons will go out is well modeled
+
+00:03:55.780 --> 00:03:57.773
+again by a Poisson process.
+
+00:03:57.773 --> 00:03:59.542
+So it&#x27;s completely random.

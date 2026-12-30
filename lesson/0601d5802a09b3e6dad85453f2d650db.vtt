@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.055 --> 00:00:05.346
+Now in merge sort, the idea is to sort smaller arrays and then combine those arrays
+
+00:00:05.346 --> 00:00:10.445
+together or merge them, as in the name of the algorithm itself, in sorted order.
+
+00:00:10.445 --> 00:00:14.691
+So instead of having to think about, we have one six-element array, let&#x27;s think
+
+00:00:14.691 --> 00:00:19.098
+instead that we have six one-element arrays, and then let&#x27;s just recombine them in
+
+00:00:19.098 --> 00:00:21.355
+the correct order and merge them together.
+
+00:00:21.355 --> 00:00:22.765
+That would be one way to sort it.
+
+00:00:22.765 --> 00:00:24.095
+And that&#x27;s what merge sort does.
+
+00:00:24.095 --> 00:00:28.815
+And it leverages something called recursion, which we&#x27;ll talk about
+
+00:00:28.815 --> 00:00:30.365
+soon in another video.
+
+00:00:30.365 --> 00:00:34.792
+And if you want to get a better understanding of how recursion works, you might want
+
+00:00:34.792 --> 00:00:39.061
+to take a look at that video before coming and watching this one, because this is
+
+00:00:39.061 --> 00:00:41.275
+going to talk about recursion quite a bit.
+
+00:00:41.275 --> 00:00:44.999
+Merge sort is definitely the most complicated of the four different types of sorts
+
+00:00:44.999 --> 00:00:46.225
+that we cover in the class.
+
+00:00:46.225 --> 00:00:49.195
+And so I&#x27;m going to go through this one a little more slowly than the other ones.
+
+00:00:49.195 --> 00:00:53.665
+But the algorithm for merge sort itself is actually pretty few steps.
+
+00:00:53.665 --> 00:00:58.170
+We&#x27;re basically going to say, we&#x27;re going to sort the left half of the array, sort
+
+00:00:58.170 --> 00:01:01.905
+the right half of the array, and then merge the two halves together.
+
+00:01:01.905 --> 00:01:05.355
+That is fundamentally what merge sort is all about.
+
+00:01:05.552 --> 00:01:10.318
+So here we&#x27;re trying to merge together two sorted arrays, and this is a subroutine
+
+00:01:10.318 --> 00:01:13.282
+that&#x27;s used in merge sort if you&#x27;ve seen it before.
+
+00:01:13.282 --> 00:01:16.562
+So the inputs to this function are three arrays.
+
+00:01:16.562 --> 00:01:20.662
+So we want to merge together arrays A and B and store the result in C.
+
+00:01:20.662 --> 00:01:25.972
+And then we also pass the function the sizes of A and B in na and nb.
+
+00:01:28.562 --> 00:01:30.662
+So what does the restrict keyword do here?
+
+00:01:30.662 --> 00:01:31.382
+Does anyone know?
+
+00:01:36.892 --> 00:01:42.881
+So the restrict keyword tells the compiler that this is going to be the only pointer
+
+00:01:42.881 --> 00:01:45.662
+that can point to that particular data.
+
+00:01:45.662 --> 00:01:49.042
+And this enables the compiler to do more optimizations.
+
+00:01:49.042 --> 00:01:53.387
+So when you&#x27;re writing programs and you know that there can only be one pointer
+
+00:01:53.387 --> 00:01:58.007
+pointing to specific pieces of data, then you can declare that restrict keyword, and
+
+00:01:58.007 --> 00:02:01.142
+this gives the compiler more freedom to do optimizations.
+
+00:02:04.662 --> 00:02:08.502
+So now let&#x27;s look at this procedure here.
+
+00:02:08.502 --> 00:02:13.669
+So while the sizes of A and B are nonzero, we&#x27;re going to go into this if-else
+
+00:02:13.669 --> 00:02:19.234
+clause and we&#x27;re going to check if the element pointed to by A is less than or equal
+
+00:02:19.234 --> 00:02:21.525
+to the element pointed to by B.
+
+00:02:21.525 --> 00:02:24.798
+And if so, we&#x27;re going to store that element pointed
+
+00:02:24.798 --> 00:02:25.792
+to by A into C.
+
+00:02:25.792 --> 00:02:30.622
+And then we&#x27;re going to increment both the C and A pointers.
+
+00:02:30.622 --> 00:02:33.012
+And then we&#x27;re going to decrement na.
+
+00:02:33.012 --> 00:02:38.372
+This tells us that there&#x27;s one less element in A that we need to merge in now.
+
+00:02:38.372 --> 00:02:43.712
+And, otherwise, we do the same thing but with array B and nb.
+
+00:02:43.712 --> 00:02:49.857
+And if one of the two arrays becomes empty, then we go to one of these two while
+
+00:02:49.857 --> 00:02:56.003
+loops at the bottom and we just copy all the remaining elements in the non-empty
+
+00:02:56.003 --> 00:02:57.002
+array into C.
+
+00:02:57.002 --> 00:03:01.590
+So here, if na is greater than 0, then A is a non-empty array, and then we just copy
+
+00:03:01.590 --> 00:03:03.502
+the remaining elements of A into C.
+
+00:03:03.502 --> 00:03:06.642
+And, otherwise, we copy the remaining elements of B into C.
+
+00:03:06.838 --> 00:03:09.918
+So let&#x27;s do a simple example.
+
+00:03:09.918 --> 00:03:14.678
+Let&#x27;s say we want to merge these two arrays in green into the blue array here.
+
+00:03:14.678 --> 00:03:20.888
+So let&#x27;s say the top array is A, and the bottom array is B, and the blue array is C.
+
+00:03:20.888 --> 00:03:26.528
+So, initially, A and B are pointing to the beginning of these two green arrays.
+
+00:03:26.528 --> 00:03:31.308
+And since both arrays are non-empty, we&#x27;re going to compare the
+
+00:03:31.308 --> 00:03:33.128
+first two elements here.
+
+00:03:33.128 --> 00:03:37.688
+And we see that 3 is less than 4, so we&#x27;re going to place 3 into the array C.
+
+00:03:37.688 --> 00:03:41.918
+And then we&#x27;re going to increment the pointer in A to point to the next element.
+
+00:03:41.918 --> 00:03:47.648
+And we&#x27;re also going to increment the pointer C to point to the next slot.
+
+00:03:47.648 --> 00:03:49.508
+Now we&#x27;re going to compare 4 and 12.
+
+00:03:49.508 --> 00:03:55.099
+4 is less than 12, so we place 4 into the array C, and we increment array B.
+
+00:03:55.099 --> 00:03:55.409
+And
+
+00:03:55.409 --> 00:03:57.548
+then we just keep doing this.
+
+00:03:57.548 --> 00:03:58.898
+So 12 is less than 14.
+
+00:03:58.898 --> 00:04:01.158
+14 is less than 19.
+
+00:04:01.158 --> 00:04:03.228
+19 Is less than 21.
+
+00:04:03.228 --> 00:04:05.488
+21 is less than 46.
+
+00:04:05.488 --> 00:04:07.388
+And here 23 is less than 46.
+
+00:04:07.388 --> 00:04:09.848
+And at this point, one of the arrays becomes empty.
+
+00:04:09.848 --> 00:04:11.888
+So B is empty now.
+
+00:04:11.888 --> 00:04:14.318
+So now we get to the second while loop.
+
+00:04:14.318 --> 00:04:18.730
+And we see that A still has elements in it, and we just copy the remaining elements
+
+00:04:18.730 --> 00:04:19.368
+in A into C.
+
+00:04:19.368 --> 00:04:20.198
+And then we&#x27;re done.

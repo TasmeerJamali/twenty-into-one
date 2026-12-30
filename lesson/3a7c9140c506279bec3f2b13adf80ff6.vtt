@@ -1,0 +1,268 @@
+WEBVTT
+
+00:00:00.065 --> 00:00:04.071
+So when vertical scaling ends up not being enough, an alternative-- as you might
+
+00:00:04.071 --> 00:00:06.475
+imagine-- is what&#x27;s known as horizontal scaling.
+
+00:00:06.475 --> 00:00:11.075
+And the idea behind horizontal scaling is that, when one server isn&#x27;t enough to be
+
+00:00:11.075 --> 00:00:15.619
+able to service all of the users that might be trying to use a web application at
+
+00:00:15.619 --> 00:00:20.331
+the same time, well, then we can take the approach of saying, well, rather than just
+
+00:00:20.331 --> 00:00:24.595
+using one server, let&#x27;s go ahead and split it up into two different servers.
+
+00:00:24.595 --> 00:00:28.175
+We now have two servers that are both running the web application.
+
+00:00:28.175 --> 00:00:32.209
+And now, effectively, we&#x27;ve been able to double the number of users that this web
+
+00:00:32.209 --> 00:00:33.355
+application can handle.
+
+00:00:33.355 --> 00:00:38.553
+Rather than just a single server that can service 100 users, if we have two of them,
+
+00:00:38.553 --> 00:00:43.441
+now we can service 200 users at any given time if you imagine 100 of them using
+
+00:00:43.441 --> 00:00:46.875
+server A over here and 100 of them using server B over there.
+
+00:00:46.989 --> 00:00:50.204
+And it&#x27;s for that reason that we might introduce another piece of
+
+00:00:50.204 --> 00:00:51.539
+hardware into this picture.
+
+00:00:51.539 --> 00:00:55.369
+And that additional piece of hardware is what we might call a load balancer.
+
+00:00:55.369 --> 00:00:59.659
+And a load balancer is just another piece of hardware that is going to sit in front
+
+00:00:59.659 --> 00:01:01.209
+of these servers, so to speak.
+
+00:01:01.209 --> 00:01:05.541
+In other words, when a user makes a request to a web page, rather than immediately
+
+00:01:05.541 --> 00:01:09.873
+getting that request to one of these web servers, the request is first going to go
+
+00:01:09.873 --> 00:01:14.099
+through this load balancer where the request first comes into the load balancer.
+
+00:01:14.099 --> 00:01:18.589
+And the load balancer then decides whether to send that request to server A or to
+
+00:01:18.589 --> 00:01:20.418
+send that request to server B.
+
+00:01:20.418 --> 00:01:22.857
+And this process is likely less expensive than
+
+00:01:22.857 --> 00:01:25.629
+actually dealing with and processing that request.
+
+00:01:25.629 --> 00:01:28.739
+So the load balancer is effectively just acting as a dispatcher.
+
+00:01:28.739 --> 00:01:30.609
+It waits for those requests to come in.
+
+00:01:30.609 --> 00:01:34.495
+And when the requests do come in, the load balancer directs those requests either to
+
+00:01:34.495 --> 00:01:35.929
+go to one server or to another.
+
+00:01:35.929 --> 00:01:38.969
+And you might imagine the story where we have more than just two servers.
+
+00:01:38.969 --> 00:01:40.559
+Maybe we have many servers.
+
+00:01:40.559 --> 00:01:43.814
+And the load balancer is just going to balance between all
+
+00:01:43.814 --> 00:01:45.329
+of those different servers.
+
+00:01:45.329 --> 00:01:49.552
+And this process of deciding which server to send a request to is known as load
+
+00:01:49.552 --> 00:01:52.919
+balancing, which is what the load balancer is ultimately doing.
+
+00:01:53.042 --> 00:01:56.760
+And so for that reason, another approach you might take is round-robin approach
+
+00:01:56.760 --> 00:02:01.032
+where the approach is, instead, for the very first user, go ahead and assign that
+
+00:02:01.032 --> 00:02:02.404
+user to server number one.
+
+00:02:02.404 --> 00:02:04.594
+For the next user, assign them to server number two.
+
+00:02:04.594 --> 00:02:08.993
+And maybe, if there are five servers, you say, the third user goes to server three,
+
+00:02:08.993 --> 00:02:13.446
+user four goes to server four, user five goes to server five, and then user six goes
+
+00:02:13.446 --> 00:02:14.824
+back to server number one.
+
+00:02:14.824 --> 00:02:17.014
+You basically rotate going one through five.
+
+00:02:17.014 --> 00:02:20.426
+And then, once you&#x27;ve assigned someone to each of the servers, you go
+
+00:02:20.426 --> 00:02:21.514
+back to the beginning.
+
+00:02:21.514 --> 00:02:25.511
+This is also a relatively easy thing to implement because you can simply just keep
+
+00:02:25.511 --> 00:02:29.557
+count somewhere in the load balancer saying, what was the most recent server that I
+
+00:02:29.557 --> 00:02:30.484
+assigned a user to?
+
+00:02:30.484 --> 00:02:34.845
+And the next time a request comes in, go ahead and assign it to the next server, and
+
+00:02:34.845 --> 00:02:39.207
+the next server after that, effectively doing a round-robin style approach where you
+
+00:02:39.207 --> 00:02:42.708
+go through all the servers once before going through the servers again.
+
+00:02:42.708 --> 00:02:47.442
+Now, this might seem better than random choice in the sense that it&#x27;s going to more
+
+00:02:47.442 --> 00:02:52.227
+equitably decide whether to assign any particular request to any particular server.
+
+00:02:52.227 --> 00:02:54.627
+But it also suffers from certain problems.
+
+00:02:54.627 --> 00:02:58.827
+Round robin might be great, but if some requests take longer than other requests, we
+
+00:02:58.827 --> 00:03:02.827
+might also get unlucky, and the requests that are taking longer might end up all
+
+00:03:02.827 --> 00:03:05.677
+going to one of the servers as opposed to another server.
+
+00:03:05.677 --> 00:03:10.136
+So there are other approaches that we might want to go to as well-- for example,
+
+00:03:10.136 --> 00:03:14.762
+something like fewest connections where the approach there is to say, go ahead, and
+
+00:03:14.762 --> 00:03:19.165
+when a user makes a request, the load balancer should pick which of the servers
+
+00:03:19.165 --> 00:03:23.846
+currently has the fewest active connections from other users and other requests that
+
+00:03:23.846 --> 00:03:26.577
+are currently connected to those servers instead.
+
+00:03:26.577 --> 00:03:30.250
+And by choosing the server that happens to have the fewest connections, you&#x27;re
+
+00:03:30.250 --> 00:03:33.876
+probably going to do a better job of trying to balance out between all of the
+
+00:03:33.876 --> 00:03:37.737
+various different requests that might be happening inside of your web application.
+
+00:03:37.737 --> 00:03:40.737
+And while this might do a better job, there are trade offs here as well.
+
+00:03:40.737 --> 00:03:45.709
+It might be more expensive, for example, to compute which of the servers happens to
+
+00:03:45.709 --> 00:03:50.680
+have the fewest number of connections, whereas it&#x27;s much easier just to say, choose
+
+00:03:50.680 --> 00:03:55.711
+a server at random or to do the round-robin style approach of just 1, 2, 3, 4, 5, 1,
+
+00:03:55.711 --> 00:03:58.107
+2, 3, 4, 5, again, and again, and again.
+
+00:03:58.125 --> 00:04:01.900
+Now, one thing you might notice is that, even in this picture, now the load balancer
+
+00:04:01.900 --> 00:04:05.576
+appears to be like a single point of failure where, if the low balance happens to
+
+00:04:05.576 --> 00:04:09.070
+fail, well, now nothing is going to work because the load balancer is the one
+
+00:04:09.070 --> 00:04:12.428
+responsible for directing traffic to all of the various different servers.
+
+00:04:12.428 --> 00:04:16.757
+And so even though there is no single server that is a point to failure, this load
+
+00:04:16.757 --> 00:04:19.608
+balancer also appears to be a single point of failure.
+
+00:04:19.608 --> 00:04:20.778
+And that&#x27;s definitely true.
+
+00:04:20.778 --> 00:04:24.981
+And you might imagine instead having multiple load balancers where one load balancer
+
+00:04:24.981 --> 00:04:29.135
+goes down, another load balancer can swoop in, acting as a hot spare where it picks
+
+00:04:29.135 --> 00:04:32.888
+up all of the traffic that was originally going to the first load balancer.
+
+00:04:32.888 --> 00:04:36.788
+And if it ever goes down, a second one is ready to take its place.
+
+00:04:36.788 --> 00:04:39.903
+And it might also be doing this kind of heartbeat process-- checking up
+
+00:04:39.903 --> 00:04:41.088
+on the first load balancer.
+
+00:04:41.088 --> 00:04:44.208
+And if all goes well, the second load balancer doesn&#x27;t have to do anything.
+
+00:04:44.208 --> 00:04:48.156
+But if the first load balancer ever were to fail, well, then the second load
+
+00:04:48.156 --> 00:04:52.364
+balancer can step in and begin servicing those requests, directing them to all of
+
+00:04:52.364 --> 00:04:54.078
+these individual servers as well.
+
+00:04:54.078 --> 00:04:57.905
+And so there, too-- another opportunity to think about where the single points of
+
+00:04:57.905 --> 00:05:01.827
+failure are and thinking about how we might address the single points of failure in
+
+00:05:01.827 --> 00:05:04.500
+order to make sure that our web applications are scalable.

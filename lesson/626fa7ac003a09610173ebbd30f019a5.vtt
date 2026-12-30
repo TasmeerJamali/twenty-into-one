@@ -1,0 +1,259 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.591
+And let me change the type of this input to be not text, not search, but email.
+
+00:00:05.591 --> 00:00:09.734
+And it turns out that this is one of the officially supported types of inputs
+
+00:00:09.734 --> 00:00:13.931
+nowadays, where the browser will now know that, OK, before I can let the human
+
+00:00:13.931 --> 00:00:17.321
+submit this form, I&#x27;d better check that they typed in an email.
+
+00:00:17.321 --> 00:00:19.121
+So let me reload this page.
+
+00:00:19.121 --> 00:00:22.290
+Let me again foolishly try to type in just my name, not my
+
+00:00:22.290 --> 00:00:23.711
+email, and click Register.
+
+00:00:23.711 --> 00:00:26.441
+And now notice, I&#x27;m getting admonished by the browser.
+
+00:00:26.441 --> 00:00:30.191
+This is a default pop-up that&#x27;s saying, please include an @ in the email address.
+
+00:00:30.191 --> 00:00:31.421
+David is missing an @.
+
+00:00:31.421 --> 00:00:33.491
+So obviously, I&#x27;ve not typed an email address.
+
+00:00:33.491 --> 00:00:37.091
+So let me fix this-- malan@harvard.edu.
+
+00:00:37.091 --> 00:00:38.591
+Now the error has gone away.
+
+00:00:38.591 --> 00:00:39.481
+I can click Register.
+
+00:00:39.481 --> 00:00:43.987
+And even though nothing useful happens, again, the URL changed, indicating that I
+
+00:00:43.987 --> 00:00:46.601
+did submit the form, just to know we&#x27;re useful.
+
+00:00:46.726 --> 00:00:48.536
+But there is a danger here.
+
+00:00:48.536 --> 00:00:53.117
+Suppose that, even though this catches invalid phone numbers now-- register, it&#x27;s
+
+00:00:53.117 --> 00:00:55.436
+telling me to match the requested format.
+
+00:00:55.436 --> 00:01:00.535
+Unfortunately, as great as all these features are-- these patterns are that I just
+
+00:01:00.535 --> 00:01:04.826
+introduced you as web developers now should never trust user&#x27;s input.
+
+00:01:04.826 --> 00:01:05.446
+Why?
+
+00:01:05.446 --> 00:01:09.839
+The only thing stopping the user from typing in invalid data, like their name
+
+00:01:09.839 --> 00:01:14.518
+instead of their email, or their name instead of a phone number, or something else
+
+00:01:14.518 --> 00:01:18.056
+invalid, is the code that they&#x27;ve downloaded to their browser.
+
+00:01:18.056 --> 00:01:22.715
+But recall that, even though when they View Page Source, they see exactly what came
+
+00:01:22.715 --> 00:01:23.726
+from your website.
+
+00:01:23.726 --> 00:01:27.856
+They can open their own browser&#x27;s developer tools via Inspect here.
+
+00:01:27.856 --> 00:01:31.276
+They can go to those elements, and for instance, expand the form
+
+00:01:31.276 --> 00:01:32.666
+by clicking this triangle.
+
+00:01:32.666 --> 00:01:37.205
+And if they don&#x27;t like the pattern you&#x27;re imposing on them, well, let me just go
+
+00:01:37.205 --> 00:01:38.056
+ahead in there.
+
+00:01:38.056 --> 00:01:39.176
+Delete that.
+
+00:01:39.176 --> 00:01:40.196
+Hit Enter.
+
+00:01:40.196 --> 00:01:42.016
+OK, watch what happens now.
+
+00:01:42.016 --> 00:01:46.256
+I have modified in memory version of the web page.
+
+00:01:46.256 --> 00:01:48.286
+I can click Register now all I want.
+
+00:01:48.286 --> 00:01:52.526
+And I have just submitted D-A-V-I-D instead of a phone number.
+
+00:01:52.526 --> 00:01:57.088
+So this is to say, unfortunately, that to this week alone we do not yet have enough
+
+00:01:57.088 --> 00:02:00.386
+skills or enough knowledge to correctly validate user input.
+
+00:02:00.386 --> 00:02:02.306
+We can make the experience more user-friendly.
+
+00:02:02.306 --> 00:02:06.096
+We can tell them right away in the browser, you&#x27;re doing something wrong, please
+
+00:02:06.096 --> 00:02:07.376
+don&#x27;t submit this form yet.
+
+00:02:07.376 --> 00:02:12.119
+But we&#x27;re also going to need, before long, a server side mechanism for defending
+
+00:02:12.119 --> 00:02:14.042
+against that kind of attack, too.
+
+00:02:14.152 --> 00:02:14.922
+So let me do that.
+
+00:02:14.922 --> 00:02:16.602
+Let me go over to app.py.
+
+00:02:16.602 --> 00:02:21.138
+And, in app.py-- and we&#x27;ll no longer support football there-- let&#x27;s do
+
+00:02:21.138 --> 00:02:23.082
+this in my registration route.
+
+00:02:23.082 --> 00:02:26.862
+So, instead of just checking, is there a value?
+
+00:02:26.862 --> 00:02:30.783
+And the whole point of using not is kind of like in C where you use an exclamation
+
+00:02:30.783 --> 00:02:32.122
+point to invert the meaning.
+
+00:02:32.122 --> 00:02:36.252
+So if it&#x27;s empty but it&#x27;s not, then it&#x27;s-- the whole value is true.
+
+00:02:36.252 --> 00:02:37.732
+Let&#x27;s get rid of this line.
+
+00:02:37.732 --> 00:02:40.102
+And let&#x27;s instead do something like this.
+
+00:02:40.102 --> 00:02:44.412
+How about if not request.form.get name.
+
+00:02:44.412 --> 00:02:46.542
+So let&#x27;s still just check for a name.
+
+00:02:46.542 --> 00:02:54.972
+Or request.form.get, quote, unquote, &quot;sport&quot; is not in the sports list.
+
+00:02:54.972 --> 00:02:57.472
+Now go ahead and say there&#x27;s a failure.
+
+00:02:57.472 --> 00:02:58.432
+So what does this mean?
+
+00:02:58.432 --> 00:03:02.962
+If I go back to the browser and reload, I now see only three sports.
+
+00:03:02.962 --> 00:03:05.082
+And I think this will work, OK, David.
+
+00:03:05.082 --> 00:03:08.842
+We&#x27;ll register, say, for soccer, Register, and it seems to work.
+
+00:03:08.842 --> 00:03:13.192
+But if some hacker comes along and really wants to register for American football,
+
+00:03:13.192 --> 00:03:14.412
+I&#x27;ll right-click there.
+
+00:03:14.412 --> 00:03:15.762
+I&#x27;ll inspect this.
+
+00:03:15.762 --> 00:03:21.072
+I&#x27;m going to hack the form and add a bogus option at the very end just for myself.
+
+00:03:21.072 --> 00:03:28.162
+And, down here, I&#x27;m going to say option value equals, quote, unquote, &quot;football&quot;.
+
+00:03:28.162 --> 00:03:32.485
+And then, inside of the option, I&#x27;m going to say football just to be consistent even
+
+00:03:32.485 --> 00:03:34.132
+though they&#x27;re one and the same.
+
+00:03:34.132 --> 00:03:35.302
+Save that.
+
+00:03:35.302 --> 00:03:37.342
+Close the developer tools.
+
+00:03:37.342 --> 00:03:39.382
+Choose the hacked option.
+
+00:03:39.382 --> 00:03:42.842
+Register, but, no, we caught it this time.
+
+00:03:42.842 --> 00:03:44.402
+So this is hugely important.
+
+00:03:44.402 --> 00:03:48.962
+And there are so many darn websites in the real world where the programmers either
+
+00:03:48.962 --> 00:03:52.522
+don&#x27;t know or don&#x27;t care to actually validate stuff server side.
+
+00:03:52.522 --> 00:03:55.102
+This is how servers quite often get hacked.
+
+00:03:55.102 --> 00:03:58.852
+You might have client-side validation using HTML or JavaScript.
+
+00:03:58.852 --> 00:03:59.602
+And it looks nice.
+
+00:03:59.602 --> 00:04:00.362
+It&#x27;s immediate.
+
+00:04:00.362 --> 00:04:01.762
+It&#x27;s very pretty and graphical.
+
+00:04:01.762 --> 00:04:06.056
+But if you&#x27;re not also paranoically checking on the server, this is indeed how
+
+00:04:06.056 --> 00:04:07.102
+servers get hacked.
+
+00:04:07.102 --> 00:04:10.904
+Or, at least in the best case here, your data set is sort of polluted with sports
+
+00:04:10.904 --> 00:04:12.782
+that you&#x27;re not actually going to offer.

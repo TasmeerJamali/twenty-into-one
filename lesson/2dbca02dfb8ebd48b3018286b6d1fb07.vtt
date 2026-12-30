@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.081 --> 00:00:04.333
+Of course right now, when I click on this green flag-- nothing&#x27;s happening, and so
+
+00:00:04.333 --> 00:00:08.584
+here is where we&#x27;re going to introduce a new concept in programming and that&#x27;s the
+
+00:00:08.584 --> 00:00:09.621
+concept of an Event.
+
+00:00:09.621 --> 00:00:13.971
+And we can see the Event blocks as one of the options along the left hand side of
+
+00:00:13.971 --> 00:00:14.991
+the Scratch window.
+
+00:00:14.991 --> 00:00:19.983
+And an Event is just something that happens inside of our program that we could have
+
+00:00:19.983 --> 00:00:21.231
+some code respond to.
+
+00:00:21.231 --> 00:00:26.112
+We could say that, when something happens-- for example, when the flag is clicked--
+
+00:00:26.112 --> 00:00:30.757
+then I want the cat to say hello for two seconds, or I want the dinosaur to say
+
+00:00:30.757 --> 00:00:32.521
+hello for two seconds as well.
+
+00:00:32.521 --> 00:00:38.204
+And so, we do have this very first Event block here, When Flag Clicked, and I&#x27;m
+
+00:00:38.204 --> 00:00:44.031
+going to take this block and drag it on top of the Say Hello For 2 Seconds block.
+
+00:00:44.031 --> 00:00:49.615
+And so now I&#x27;ve attached my code to a particular Event-- this block here is called
+
+00:00:49.615 --> 00:00:50.841
+When Flag Clicked.
+
+00:00:50.841 --> 00:00:55.094
+It means that when this Event happens, when the flag is clicked, we are going to run
+
+00:00:55.094 --> 00:00:57.321
+all of the code that is attached beneath it.
+
+00:00:57.321 --> 00:01:01.661
+And notice that nothing can be attached on top of this event block-- this event is
+
+00:01:01.661 --> 00:01:05.631
+the beginning of the script of these blocks of code that I want to now run.
+
+00:01:06.049 --> 00:01:09.037
+And one big area where JavaScript can be quite powerful
+
+00:01:09.037 --> 00:01:10.829
+is with event-driven programming.
+
+00:01:10.829 --> 00:01:15.411
+And what event-driven programming is all about is thinking about things that happen
+
+00:01:15.411 --> 00:01:17.729
+on the web in terms of events that happen.
+
+00:01:17.729 --> 00:01:19.109
+What are some examples of events?
+
+00:01:19.109 --> 00:01:23.103
+Events are things like the user clicks on a button, or the user selects something
+
+00:01:23.103 --> 00:01:26.849
+from a dropdown list, or the user scrolls through a list, or submits a form.
+
+00:01:26.849 --> 00:01:30.333
+Anything the user does can generally be thought of as an event.
+
+00:01:30.466 --> 00:01:33.796
+And there are many, many different events that exist in JavaScript.
+
+00:01:33.796 --> 00:01:35.776
+There&#x27;s onclick, which we&#x27;ve seen already.
+
+00:01:35.776 --> 00:01:39.472
+Onmouseover can detect like when you mouse over something, when you&#x27;re hovering over
+
+00:01:39.472 --> 00:01:40.396
+a particular element.
+
+00:01:40.396 --> 00:01:44.215
+If you&#x27;ve ever seen websites that somehow respond when your mouse moves over
+
+00:01:44.215 --> 00:01:46.426
+something, that can be how it&#x27;s implemented.
+
+00:01:46.426 --> 00:01:51.225
+Onkeydown and onkeyup can respond to keyboard events, something like when you press
+
+00:01:51.225 --> 00:01:52.496
+a key on the keyboard.
+
+00:01:52.496 --> 00:01:56.530
+When you press down on the key, that&#x27;s onkeydown, and when you lift your finger off
+
+00:01:56.530 --> 00:01:57.696
+the key, that&#x27;s onkeyup.
+
+00:01:57.696 --> 00:02:02.261
+And there are other events as well, many more events than are just listed here that
+
+00:02:02.261 --> 00:02:06.661
+you can listen for and respond to, so that you can really interact with the user
+
+00:02:06.661 --> 00:02:08.458
+based on what it is that they&#x27;re doing.

@@ -1,0 +1,277 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.268
+So what is the Bernoulli process?
+
+00:00:03.268 --> 00:00:09.813
+The Bernoulli process is nothing but a sequence of independent Bernoulli trials that
+
+00:00:09.813 --> 00:00:12.228
+you can think of as coin flips.
+
+00:00:12.228 --> 00:00:16.458
+So you can think the result of each trial being heads or tails.
+
+00:00:16.458 --> 00:00:21.827
+It&#x27;s a little more convenient maybe to talk about successes and failures instead of
+
+00:00:21.827 --> 00:00:22.798
+heads or tails.
+
+00:00:22.798 --> 00:00:28.438
+Or if you wish numerical values, to use a 1 for a success and 0 for a failure.
+
+00:00:28.438 --> 00:00:34.824
+So the model is that each one of these trials has the same probability of success,
+
+00:00:34.824 --> 00:00:35.228
+p.
+
+00:00:35.228 --> 00:00:38.873
+And the other assumption is that these trials are
+
+00:00:38.873 --> 00:00:41.065
+statistically independent of each other.
+
+00:00:41.083 --> 00:00:45.578
+Next I want to talk about the binomial distribution.
+
+00:00:45.578 --> 00:00:53.076
+And this is the most important distribution in computer science, and probably the
+
+00:00:53.076 --> 00:00:58.908
+most important in all of discrete calculations in the sciences.
+
+00:00:58.908 --> 00:01:01.658
+In continuous distributions, you get the normal distribution.
+
+00:01:01.658 --> 00:01:07.738
+But, for discrete problems, the binomial is the most important.
+
+00:01:07.738 --> 00:01:09.088
+And there&#x27;s two versions.
+
+00:01:09.088 --> 00:01:14.478
+There&#x27;s the unbiased binomial distribution and then there&#x27;s the biased one.
+
+00:01:19.638 --> 00:01:21.348
+Now this one&#x27;s a little more complicated.
+
+00:01:21.348 --> 00:01:28.868
+You&#x27;ve got a parameter n again, and the distribution function on k, probability of
+
+00:01:28.868 --> 00:01:33.178
+getting k is n choose k times 2 to the minus n.
+
+00:01:33.178 --> 00:01:39.738
+And n is at least 1, and k is between 0 and n.
+
+00:01:39.738 --> 00:01:50.791
+And then for the general binomial distribution, we have fn of k, the probability of
+
+00:01:50.791 --> 00:02:01.311
+getting k is n choose k times-- actually, it&#x27;s fnp, there&#x27;s another parameter p
+
+00:02:01.311 --> 00:02:08.768
+here. p to the k times 1 minus p to the n minus k power.
+
+00:02:08.768 --> 00:02:11.818
+And p is a value between 0 to 1 typically.
+
+00:02:11.818 --> 00:02:14.508
+It&#x27;s a probability of something happening.
+
+00:02:14.508 --> 00:02:17.738
+So in the general case, you&#x27;ve got nnp.
+
+00:02:17.738 --> 00:02:21.928
+The unbiased case corresponds to when p is 1/2.
+
+00:02:21.928 --> 00:02:28.133
+Because if p is 1/2, you get 2 to the minus k and 2 the minus n minus k, and that&#x27;s
+
+00:02:28.133 --> 00:02:29.778
+just 2 to the minus n.
+
+00:02:29.778 --> 00:02:32.168
+So you can think of this as the case when p is 1/2.
+
+00:02:33.475 --> 00:02:36.995
+So let&#x27;s do another, more interesting one.
+
+00:02:36.995 --> 00:02:41.865
+So let&#x27;s revisit the coin tossing problem from last time.
+
+00:02:41.865 --> 00:02:52.455
+Let us fix a number n, and we decide to flip a coin n consecutive times.
+
+00:02:52.455 --> 00:02:55.475
+Each time the coin tosses are independent.
+
+00:02:55.475 --> 00:03:00.335
+And each one of the tosses will have a probability, p, of obtaining heads.
+
+00:03:00.335 --> 00:03:03.991
+Let&#x27;s consider the random variable, which is the total number of
+
+00:03:03.991 --> 00:03:05.705
+heads that have been obtained.
+
+00:03:05.705 --> 00:03:09.065
+Well, that&#x27;s something that we dealt with last time.
+
+00:03:09.065 --> 00:03:14.854
+We know the probabilities for different numbers of heads, but we&#x27;re just going to do
+
+00:03:14.854 --> 00:03:17.335
+the same now using today&#x27;s notation.
+
+00:03:17.335 --> 00:03:20.985
+So let&#x27;s, for concreteness, n equal to 4.
+
+00:03:20.985 --> 00:03:25.745
+Px is the PMF of that random variable, X.
+
+00:03:25.745 --> 00:03:32.121
+Px(2) is meant to be, by definition, it&#x27;s the probability that a random variable
+
+00:03:32.121 --> 00:03:33.795
+takes the value of 2.
+
+00:03:33.795 --> 00:03:39.455
+So this is the probability that we have, exactly two heads in our four tosses.
+
+00:03:39.455 --> 00:03:43.285
+The event of exactly two heads can happen in multiple ways.
+
+00:03:43.285 --> 00:03:46.295
+And here I&#x27;ve written down the different ways that it can happen.
+
+00:03:46.295 --> 00:03:50.295
+It turns out that there&#x27;s exactly six ways that it can happen.
+
+00:03:50.295 --> 00:03:54.650
+And each one of these ways, luckily enough, has the
+
+00:03:54.650 --> 00:03:58.835
+same probability-- p-squared times (1-p)-squared.
+
+00:03:58.835 --> 00:04:04.065
+So that gives us the value for the PMF evaluated at 2.
+
+00:04:04.065 --> 00:04:09.212
+So here we just counted explicitly that we have six possible ways that this can
+
+00:04:09.212 --> 00:04:12.275
+happen, and this gave rise to this factor of 6.
+
+00:04:12.275 --> 00:04:18.725
+But this factor of 6 turns out to be the same as this 4 choose 2.
+
+00:04:18.725 --> 00:04:24.723
+If you remember definition from last time, 4 choose 2 is 4 factorial divided by 2
+
+00:04:24.723 --> 00:04:29.125
+factorial, divided by 2 factorial, which is indeed equal to 6.
+
+00:04:29.421 --> 00:04:33.321
+In this case, we look at each coin flip one at a time.
+
+00:04:33.321 --> 00:04:39.831
+For the i-th flip, if it resulted in heads or a success, we record it 1.
+
+00:04:39.831 --> 00:04:41.941
+If not, we record it 0.
+
+00:04:41.941 --> 00:04:45.261
+And then we look at the random variable.
+
+00:04:45.261 --> 00:04:50.301
+If we take the sum of the Xi&#x27;s, what is it going to be?
+
+00:04:50.301 --> 00:04:56.877
+We add one each time that we get a success, so the sum is going to be the total
+
+00:04:56.877 --> 00:04:58.541
+number of successes.
+
+00:04:58.541 --> 00:05:03.045
+So we break up the random variable of interest as a sum of really
+
+00:05:03.045 --> 00:05:05.331
+nice and simple random variables.
+
+00:05:05.331 --> 00:05:08.101
+And now we can use the linearity of expectations.
+
+00:05:08.101 --> 00:05:12.837
+We&#x27;re going to find the expectation of X by finding the expectation of the Xi&#x27;s and
+
+00:05:12.837 --> 00:05:14.491
+then adding the expectations.
+
+00:05:14.491 --> 00:05:17.241
+What&#x27;s the expected value of Xi?
+
+00:05:17.241 --> 00:05:21.347
+Well, Xi takes the value 1 with probability p, and takes the
+
+00:05:21.347 --> 00:05:23.331
+value 0 with probability 1-p.
+
+00:05:23.331 --> 00:05:26.474
+So the expected value of Xi is just p.
+
+00:05:26.474 --> 00:05:29.965
+So the expected value of X is going to be
+
+00:05:29.965 --> 00:05:31.477
+just n times p.
+
+00:05:31.477 --> 00:05:36.765
+Because X is the sum of n terms, each one of which has expectation
+
+00:05:36.765 --> 00:05:42.245
+p, the expected value of the sum is the sum of the expected values.
+
+00:05:42.250 --> 00:05:47.711
+In fact, if you were to plot this thing, if you plot the binomial distribution
+
+00:05:47.711 --> 00:05:50.645
+function, it looks something like this.
+
+00:06:01.455 --> 00:06:09.085
+All right, so I have 0 to n, and then I have pn, which is the maximum.
+
+00:06:09.085 --> 00:06:10.035
+Here&#x27;s the probability.
+
+00:06:10.035 --> 00:06:12.685
+It goes 0 to 1.
+
+00:06:12.685 --> 00:06:21.555
+And your maximum value is here at 8% in the case of 100 coins, and it just zooms
+
+00:06:21.555 --> 00:06:24.105
+down exponential small.
+
+00:06:24.105 --> 00:06:27.235
+You can&#x27;t even draw because it gets so small so fast.
+
+00:06:27.235 --> 00:06:34.965
+This height here is about 1 over root n.
+
+00:06:34.965 --> 00:06:40.045
+And this width here of the hump, is about root n.
+
+00:06:40.045 --> 00:06:45.595
+And these things zoom down to 0, exponentially fast.
+
+00:06:45.595 --> 00:06:48.345
+And so that&#x27;s what the binomial distribution looks like.
+
+00:06:48.345 --> 00:06:56.797
+And so it says that you are very likely to be very close to pn heads,
+
+00:06:56.797 --> 00:06:59.208
+or pn things happening.

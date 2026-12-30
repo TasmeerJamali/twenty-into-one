@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.118 --> 00:00:03.798
+Well talk about hitboxes and hurtboxes, and what the difference is between the two.
+
+00:00:03.798 --> 00:00:09.003
+Hitboxes being rectangles on the screen that inflict damage upon other entities in
+
+00:00:09.003 --> 00:00:14.145
+your game world, and hurtboxes sort of being the rectangle that models where your
+
+00:00:14.145 --> 00:00:18.588
+player, or where an entity in the game can be hurt by other hit boxes.
+
+00:00:18.588 --> 00:00:19.658
+Well look at events.
+
+00:00:19.658 --> 00:00:25.136
+So events are a way of broadcasting some key message that tells the game world oh
+
+00:00:25.136 --> 00:00:26.488
+this thing happened.
+
+00:00:26.736 --> 00:00:30.106
+So a hitbox is a rectangle, basically.
+
+00:00:30.106 --> 00:00:32.856
+And it&#x27;s how we&#x27;ve implemented it in the distro.
+
+00:00:32.856 --> 00:00:36.256
+But we can see here there&#x27;s a few different sort of rectangles overlapping.
+
+00:00:36.256 --> 00:00:37.966
+We have the green rectangles here.
+
+00:00:37.966 --> 00:00:39.206
+These are hurtboxes.
+
+00:00:39.206 --> 00:00:40.756
+These are where you can get hurt.
+
+00:00:40.756 --> 00:00:41.956
+And then this is a hitbox.
+
+00:00:41.956 --> 00:00:44.236
+This is where you can hit something.
+
+00:00:44.236 --> 00:00:48.366
+And so games, like especially with fighting games, in a lot of games of fairly
+
+00:00:48.366 --> 00:00:52.655
+complex interactions, and complex entities that have weapons or particles, things
+
+00:00:52.655 --> 00:00:53.926
+like that all do damage.
+
+00:00:53.926 --> 00:00:58.817
+You&#x27;ll see a lot of complicated overlapping, and arrangement of these rectangles
+
+00:00:58.817 --> 00:01:03.892
+that sort of bring about how things interact with each other in terms of collision,
+
+00:01:03.892 --> 00:01:06.766
+and doing damage, and affecting other entities.
+
+00:01:06.766 --> 00:01:11.536
+In this case, he&#x27;s doing an attack that goes from the left to the right.
+
+00:01:11.536 --> 00:01:12.706
+It&#x27;s a low attack.
+
+00:01:12.706 --> 00:01:15.416
+Only his foot, essentially, a little bit inwards.
+
+00:01:15.416 --> 00:01:18.586
+But essentially his foot does damage, whereas the rest of him is vulnerable.
+
+00:01:18.586 --> 00:01:22.508
+If someone were to come up to him from up above and attack him, it
+
+00:01:22.508 --> 00:01:23.756
+would do some damage.
+
+00:01:23.756 --> 00:01:29.490
+And there&#x27;s Minecraft, and it shows you how the same sort of principle applies to 3D
+
+00:01:29.490 --> 00:01:30.446
+games as well.
+
+00:01:30.446 --> 00:01:35.386
+In this case, what you see there are all hurtboxes.
+
+00:01:35.386 --> 00:01:37.066
+Those are all aware things can get hurt.
+
+00:01:37.066 --> 00:01:41.043
+Even though those are few of those things are items, so that only really affects
+
+00:01:41.043 --> 00:01:44.176
+whether or not the player collides with them and picks them up.
+
+00:01:44.176 --> 00:01:48.287
+But that&#x27;s basically the difference between hitboxes and hurtboxes.
+
+00:01:48.292 --> 00:01:52.424
+But we can see this is literally just a rectangle class. xy, a width and a height.
+
+00:01:52.424 --> 00:01:56.565
+self.x, self.y, self-taught, self.width, self.height equals all those things.
+
+00:01:56.565 --> 00:01:58.935
+That&#x27;s all you need for a hitbox.
+
+00:01:58.935 --> 00:02:02.445
+Literally box, just all you need are those fields.
+
+00:02:02.445 --> 00:02:05.125
+And then you can do simply collides.
+
+00:02:05.125 --> 00:02:06.125
+Just like you do entity.
+
+00:02:06.125 --> 00:02:08.295
+Entity collides hurtbox.
+
+00:02:08.295 --> 00:02:09.375
+Yes, no, true or false.
+
+00:02:09.375 --> 00:02:14.295
+Because recall, collides expects xy width or height.
+
+00:02:14.295 --> 00:02:16.702
+And it&#x27;s defined an entity.lua.
+
+00:02:16.751 --> 00:02:21.614
+The swing sword state is a new state, and what this does is
+
+00:02:21.614 --> 00:02:23.921
+the player presses spacebar.
+
+00:02:23.921 --> 00:02:26.351
+It triggers this swing sword state.
+
+00:02:26.351 --> 00:02:27.611
+There&#x27;s a new animation.
+
+00:02:27.611 --> 00:02:32.021
+So we go into the swing sword animation, relative to which direction we&#x27;re in.
+
+00:02:32.021 --> 00:02:37.424
+And we get that direction and then we calculate the xy width and
+
+00:02:37.424 --> 00:02:40.041
+height of whatever our hurtbox.
+
+00:02:40.041 --> 00:02:43.841
+Should be hitbox, is going to be for the sword.
+
+00:02:43.841 --> 00:02:45.611
+When the sword hits something.
+
+00:02:45.611 --> 00:02:51.583
+So that hitbox, if it&#x27;s facing the left, it&#x27;s going to be 8 pixels wide by 16 tall,
+
+00:02:51.583 --> 00:02:54.821
+which is roughly the left side of the player.
+
+00:02:54.821 --> 00:02:58.601
+And then we just calculate the x and y depending on which position we&#x27;re in.
+
+00:02:58.601 --> 00:03:04.671
+It should be roughly centered based on whatever direction the player is looking at.
+
+00:03:04.671 --> 00:03:07.961
+And so we then instantiate that hurtbox here.
+
+00:03:07.961 --> 00:03:11.321
+We call it a self.swordhurtbox.
+
+00:03:11.321 --> 00:03:14.161
+And then all we really need to do is what?
+
+00:03:14.161 --> 00:03:18.091
+In our game loop to check to see if we&#x27;ve hit an entity?
+
+00:03:24.161 --> 00:03:30.071
+We just need to loop over the entities in our room, the current room right?
+
+00:03:30.071 --> 00:03:30.701
+Here.
+
+00:03:30.701 --> 00:03:35.051
+So every entity in the dungeon&#x27;s current room.entities.
+
+00:03:35.051 --> 00:03:40.743
+If the entity collides with our sword hurtbox, sword hitbox, then, we saw this
+
+00:03:40.743 --> 00:03:43.151
+method before, entity damage one.
+
+00:03:43.151 --> 00:03:44.981
+And then hit enemy play.
+
+00:03:44.981 --> 00:03:46.061
+That&#x27;s as simple as it is.

@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.222 --> 00:00:05.747
+You should never trust users input because it could be mistyped or misspelled at
+
+00:00:05.747 --> 00:00:08.992
+best, but it could be malicious input at worst.
+
+00:00:08.992 --> 00:00:13.144
+You should always assume the worst, unfortunately of your here users and somehow
+
+00:00:13.144 --> 00:00:14.182
+defend against this.
+
+00:00:14.182 --> 00:00:15.682
+So what is the solution?
+
+00:00:15.682 --> 00:00:20.669
+The right solution here notice-- and it&#x27;s very subtle-- would be to escape the
+
+00:00:20.669 --> 00:00:22.522
+single quote that I typed in.
+
+00:00:22.522 --> 00:00:28.812
+And we saw this earlier when I had to escape the apostrophe in Hello comma It&#x27;s Me.
+
+00:00:28.812 --> 00:00:33.059
+I could encode-- make sure that no matter what the human types in, I change any
+
+00:00:33.059 --> 00:00:36.392
+single quotes to two single quotes to escape them accordingly.
+
+00:00:36.392 --> 00:00:39.142
+But that&#x27;s going to be annoying and hard to remember all the time.
+
+00:00:39.142 --> 00:00:43.458
+So, really, the right solution is to do indeed what I started out preaching, which
+
+00:00:43.458 --> 00:00:47.352
+is use placeholders, like question marks, which comes with cs50&#x27;s library.
+
+00:00:47.352 --> 00:00:48.892
+But, again, this is not a CS50 thing.
+
+00:00:48.892 --> 00:00:54.352
+It is representative of how many, if not most, SQL libraries out there let you
+
+00:00:54.352 --> 00:00:58.272
+execute SQL code inside of another language like Python.
+
+00:00:58.375 --> 00:01:02.931
+Well one strategy is using what we call a prepared statement.
+
+00:01:02.931 --> 00:01:06.021
+A prepared statement is kind of what it sounds like.
+
+00:01:06.021 --> 00:01:13.461
+A prepared statement is a statement that we will later on Insert some values into.
+
+00:01:13.461 --> 00:01:19.095
+We might treat it like a fill in the blank, like here is my select and I&#x27;ll let you
+
+00:01:19.095 --> 00:01:21.471
+fill in what you want me to select.
+
+00:01:21.471 --> 00:01:26.881
+But I&#x27;ll make sure to clean your input before actually adding it in.
+
+00:01:26.881 --> 00:01:28.671
+So let&#x27;s think through a few of these here.
+
+00:01:28.671 --> 00:01:33.651
+Here I have prepare name from statement.
+
+00:01:33.651 --> 00:01:40.778
+This is a SQL statement I can use to prepare some statement, to take some user input
+
+00:01:40.778 --> 00:01:47.481
+to make sure that when I add in that user input, nothing malicious will happen.
+
+00:01:47.481 --> 00:01:53.319
+And in particular, I can make sure the statement looks something like this, select
+
+00:01:53.319 --> 00:01:57.021
+balance from accounts where ID equals question mark.
+
+00:01:57.021 --> 00:02:00.351
+This question mark is just a question mark.
+
+00:02:00.351 --> 00:02:07.418
+But syntactically it stands for the ability of this statement to clean whatever I
+
+00:02:07.418 --> 00:02:13.438
+put inside of it to make sure it doesn&#x27;t inadvertently run SQL code I
+
+00:02:13.438 --> 00:02:15.105
+don&#x27;t want it to run.
+
+00:02:15.125 --> 00:02:20.723
+So in single quotes I have the query I&#x27;m trying to prepare to take user input.
+
+00:02:20.723 --> 00:02:23.693
+And I&#x27;m giving it some name, like balance check.
+
+00:02:23.693 --> 00:02:25.583
+So I&#x27;ll hit Enter now.
+
+00:02:25.583 --> 00:02:29.273
+And I&#x27;ll see the query is OK, statement prepared.
+
+00:02:29.273 --> 00:02:36.466
+Now if I want to run this statement to check on somebody&#x27;s balance, I can go through
+
+00:02:36.466 --> 00:02:37.493
+a few steps.
+
+00:02:37.493 --> 00:02:40.163
+I could first set my own variable.
+
+00:02:40.163 --> 00:02:42.983
+Like let&#x27;s say I get some user input from the user.
+
+00:02:42.983 --> 00:02:44.393
+They type in 1.
+
+00:02:44.393 --> 00:02:51.923
+Underneath the hood in SQL, I could say set this variable called ID equal to 1.
+
+00:02:51.923 --> 00:02:57.293
+This at symbol, which is a convention for variables in MySQL.
+
+00:02:57.293 --> 00:02:58.913
+Now I&#x27;ll hit Enter.
+
+00:02:58.913 --> 00:03:05.936
+So the user input is stored separately in some variable not inside of MySQL query,
+
+00:03:05.936 --> 00:03:07.563
+like we saw before.
+
+00:03:07.563 --> 00:03:09.293
+Now I can execute.
+
+00:03:09.293 --> 00:03:18.012
+I can say execute, in this case, the balance check statement using that same
+
+00:03:18.012 --> 00:03:19.733
+variable at ID.
+
+00:03:19.733 --> 00:03:26.552
+So that question mark I had before I will then take whatever the user typed in and
+
+00:03:26.552 --> 00:03:31.043
+clean it, and then substitute in that value into this.
+
+00:03:31.043 --> 00:03:33.203
+So I&#x27;ll say using ID.
+
+00:03:33.203 --> 00:03:37.075
+And now I get back Alice&#x27;s balance.

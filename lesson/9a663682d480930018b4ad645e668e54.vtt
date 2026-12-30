@@ -1,0 +1,259 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.750
+Where a steady state, what does it mean it?
+
+00:00:03.750 --> 00:00:11.450
+Does it mean the state itself becomes steady and stops at one place?
+
+00:00:11.450 --> 00:00:15.190
+No, the state of the chain keeps jumping forever.
+
+00:00:15.190 --> 00:00:20.463
+The state of the chain will keep making transitions, will keep going back and forth
+
+00:00:20.463 --> 00:00:21.480
+between 1 and 2.
+
+00:00:21.480 --> 00:00:27.670
+So the state itself, the Xn, does not become steady in any sense.
+
+00:00:27.670 --> 00:00:32.560
+What becomes steady are the probabilities that describe Xn.
+
+00:00:32.560 --> 00:00:38.957
+That is, after a long time elapses, the probability that you find yourself at state
+
+00:00:38.957 --> 00:00:45.045
+1 becomes a constant 2/7, and the probability that you find yourself in state 2
+
+00:00:45.045 --> 00:00:46.510
+becomes a constant.
+
+00:00:46.510 --> 00:00:51.920
+So jumps will keep happening, but at any given time, if you ask what&#x27;s the
+
+00:00:51.920 --> 00:00:57.330
+probability that right now I am at state 1, the answer is going to be 2/7.
+
+00:00:57.330 --> 00:01:00.350
+Incidentally, do the numbers sort of makes sense?
+
+00:01:00.350 --> 00:01:04.970
+Why is this number bigger than that number?
+
+00:01:04.970 --> 00:01:09.200
+Well, this state is a little more sticky than that state.
+
+00:01:09.200 --> 00:01:12.700
+Once you enter here, it&#x27;s kind of harder to get out.
+
+00:01:12.700 --> 00:01:16.080
+So when you enter here, you spend a lot of time here.
+
+00:01:16.080 --> 00:01:20.985
+This one is easier to get out, because the probability is 0.5, so when you enter
+
+00:01:20.985 --> 00:01:23.070
+there, you tend to get out faster.
+
+00:01:23.671 --> 00:01:31.311
+So let&#x27;s see how we might calculate those steady-state probabilities.
+
+00:01:31.311 --> 00:01:37.007
+The way we calculate the steady-state probabilities is by taking this recursion,
+
+00:01:37.007 --> 00:01:42.845
+which is always true for the end-step transition probabilities, and take the limit
+
+00:01:42.845 --> 00:01:43.841
+of both sides.
+
+00:01:43.841 --> 00:01:49.821
+The limit of this side is the steady-state probability of state j, which is pi sub
+
+00:01:49.821 --> 00:01:50.186
+j.
+
+00:01:50.186 --> 00:01:54.561
+The limit of this side, we put the limit inside the summation.
+
+00:01:54.561 --> 00:01:58.771
+Now, as n goes to infinity, n - also goes to infinity.
+
+00:01:58.771 --> 00:02:03.731
+So this Rik is going to be the steady-state probability of state
+
+00:02:03.731 --> 00:02:05.591
+k starting from state i.
+
+00:02:05.591 --> 00:02:07.611
+Now where we started doesn&#x27;t matter.
+
+00:02:07.611 --> 00:02:10.731
+So this is just the steady-state probability of state k.
+
+00:02:10.731 --> 00:02:16.203
+So this term converges to that one, and this gives us an equation that&#x27;s satisfied
+
+00:02:16.203 --> 00:02:18.471
+by the steady-state probabilities.
+
+00:02:18.471 --> 00:02:20.591
+Actually, it&#x27;s not one equation.
+
+00:02:20.591 --> 00:02:25.021
+We get one equation for each one of the j&#x27;s.
+
+00:02:25.021 --> 00:02:28.684
+So if we have 10 possible states, we&#x27;re going to get the system
+
+00:02:28.684 --> 00:02:30.021
+of 10 linear equations.
+
+00:02:30.021 --> 00:02:33.281
+In the unknowns, pi(1) up to pi(10).
+
+00:02:33.281 --> 00:02:33.651
+OK.
+
+00:02:33.651 --> 00:02:35.241
+10 unknowns, 10 equations.
+
+00:02:35.241 --> 00:02:37.591
+You might think that we are in business.
+
+00:02:37.591 --> 00:02:42.091
+But actually, this system of equations is singular.
+
+00:02:42.091 --> 00:02:44.621
+0 is a possible solution of this system.
+
+00:02:44.621 --> 00:02:48.341
+If you plug pi equal to zero everywhere, the equations are satisfied.
+
+00:02:48.341 --> 00:02:53.507
+It does not have a unique solution, so maybe we need one more condition to get the
+
+00:02:53.507 --> 00:02:56.341
+uniquely solvable system of linear equations.
+
+00:02:56.341 --> 00:03:00.591
+It turns out that this system of equations has a unique solution.
+
+00:03:00.591 --> 00:03:05.600
+If you impose an additional condition, which is pretty natural, the pi(j)&#x27;s are the
+
+00:03:05.600 --> 00:03:09.401
+probabilities of the different states, so they should add to 1.
+
+00:03:09.401 --> 00:03:12.851
+So you want this one equation to the mix.
+
+00:03:12.851 --> 00:03:19.393
+And once you do that, then this system of equations is going to
+
+00:03:19.393 --> 00:03:21.781
+have a unique solution.
+
+00:03:22.217 --> 00:03:26.857
+And let us write down the balance equations for this example.
+
+00:03:26.857 --> 00:03:33.390
+So the steady-state probability that I find myself at state 1 is the probability
+
+00:03:33.390 --> 00:03:39.677
+that the previous time I was at state 1 and I made a self-transition-- So the
+
+00:03:39.677 --> 00:03:46.537
+probability that I was here last time and I made a transition of this kind, plus the
+
+00:03:46.537 --> 00:03:52.987
+probability that the last time I was here and I made a transition of that kind.
+
+00:03:52.987 --> 00:03:56.867
+So plus pi(2) times 0.2.
+
+00:03:56.867 --> 00:04:03.480
+And similarly, for the other states, the steady-state probably that I find myself at
+
+00:04:03.480 --> 00:04:09.936
+state 2 is the probability that last time I was at state 1 and I made a transition
+
+00:04:09.936 --> 00:04:16.313
+into state 2, plus the probability that the last time I was at state 2 and I made
+
+00:04:16.313 --> 00:04:18.517
+the transition into state 1.
+
+00:04:18.517 --> 00:04:22.807
+Now, these are two equations and two unknowns, pi(1) and pi(2).
+
+00:04:22.807 --> 00:04:27.937
+But you notice that both of these equations tell you the same thing.
+
+00:04:27.937 --> 00:04:32.997
+They tell you that 0.5pi(1) equals 0.2pi(2).
+
+00:04:38.537 --> 00:04:43.677
+Either of these equations tell you exactly this if you move terms around.
+
+00:04:43.677 --> 00:04:46.217
+So these two equations are not really two equations.
+
+00:04:46.217 --> 00:04:47.777
+It&#x27;s just one equation.
+
+00:04:47.777 --> 00:04:53.191
+They are linearly dependent equations, and in order to solve the problem, we need
+
+00:04:53.191 --> 00:04:57.067
+the additional condition that pi(1) + pi(2) is equal to 1.
+
+00:04:57.067 --> 00:05:00.647
+Now, we have our system of two equations, which you can solve.
+
+00:05:00.647 --> 00:05:09.377
+And once you solve it, you find that pi(1) is 2/7 and pi(2) is 5/7.
+
+00:05:09.377 --> 00:05:14.897
+So these are the steady state probabilities of the two different states.
+
+00:05:15.208 --> 00:05:16.917
+And let&#x27;s verify this.
+
+00:05:16.917 --> 00:05:20.447
+If this number is 2/7, what is the next number going to be?
+
+00:05:24.947 --> 00:05:33.637
+The next number is going to be 2/7 -- (not 2.7) -- it&#x27;s going to be 2/7.
+
+00:05:33.637 --> 00:05:41.551
+That&#x27;s the probability that I find myself at that state, times 0.5-- that&#x27;s the next
+
+00:05:41.551 --> 00:05:48.805
+transition that takes me to state 1 -- plus 5/7-- that would be the remaining
+
+00:05:48.805 --> 00:05:53.987
+probability that I find myself in state 2 -- times 1/5.
+
+00:05:57.587 --> 00:06:02.437
+And so that gives me, again, 2/7.
+
+00:06:02.437 --> 00:06:09.636
+So this calculation basically illustrates, if this number has become 2/7, then the
+
+00:06:09.636 --> 00:06:12.797
+next number is also going to be 2/7.
+
+00:06:12.797 --> 00:06:15.487
+And of course this number here is going to have to be 5/7.
+
+00:06:18.127 --> 00:06:23.247
+And this one would have to be again, the same, 5/7.
+
+00:06:23.247 --> 00:06:29.955
+So the probability that I find myself at state 1, after a long time has elapsed,
+
+00:06:29.955 --> 00:06:33.057
+settles into some steady state value.

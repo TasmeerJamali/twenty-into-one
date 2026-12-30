@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.710
+What is a payment and settlement system?
+
+00:00:03.710 --> 00:00:05.330
+Anybody want to give it a shot?
+
+00:00:08.570 --> 00:00:11.090
+Alpha I&#x27;m going to move money to you.
+
+00:00:11.090 --> 00:00:14.660
+A payment system is moving money from Gary to Alpha.
+
+00:00:14.660 --> 00:00:16.790
+You don&#x27;t have to answer this question.
+
+00:00:16.790 --> 00:00:21.760
+Payment system is moving money from me to Alpha.
+
+00:00:21.760 --> 00:00:22.470
+What is it doing?
+
+00:00:26.990 --> 00:00:28.510
+It&#x27;s transferring?
+
+00:00:28.510 --> 00:00:29.180
+Good.
+
+00:00:29.180 --> 00:00:29.890
+Kelly?
+
+00:00:29.890 --> 00:00:34.013
+I&#x27;m just going back to our second class, but a method to amend and report the
+
+00:00:34.013 --> 00:00:35.030
+changes to letters?
+
+00:00:35.030 --> 00:00:37.330
+Right.
+
+00:00:37.330 --> 00:00:38.440
+I&#x27;m breaking it down.
+
+00:00:38.440 --> 00:00:39.290
+It is a transfer.
+
+00:00:39.290 --> 00:00:40.790
+But is absolutely right.
+
+00:00:40.790 --> 00:00:45.040
+It&#x27;s transferring value from Gary-- from me to Alpha.
+
+00:00:45.040 --> 00:00:46.030
+But Kelly&#x27;s right.
+
+00:00:46.030 --> 00:00:48.130
+It&#x27;s amending two ledgers.
+
+00:00:48.130 --> 00:00:52.624
+It&#x27;s going to amend the ledger on my side negative and
+
+00:00:52.624 --> 00:00:55.370
+hopefully amend Alpha&#x27;s positive.
+
+00:00:55.370 --> 00:00:58.180
+So it&#x27;s amending and recording ledgers.
+
+00:00:58.208 --> 00:01:04.140
+It&#x27;s a method, basically, to amend and record changes in a ledger for money.
+
+00:01:04.140 --> 00:01:06.820
+I know it&#x27;s not what you usually think about a payment system.
+
+00:01:06.820 --> 00:01:15.087
+But if you go into Starbucks and buy a cup of coffee and use your cell phone, aren&#x27;t
+
+00:01:15.087 --> 00:01:19.220
+you really just amending a set of ledgers?
+
+00:01:19.220 --> 00:01:25.230
+Starbucks&#x27; ledger goes up, and yup, your ledger goes down.
+
+00:01:25.230 --> 00:01:28.740
+Well, your monetary ledger goes up.
+
+00:01:28.740 --> 00:01:34.260
+Your utility, your fulfillment from that latte might go up.
+
+00:01:34.260 --> 00:01:37.020
+I&#x27;m talking about the financial ledger.
+
+00:01:37.020 --> 00:01:42.872
+So I just wanted to ground-- when we talk about payment systems, think about it&#x27;s
+
+00:01:42.872 --> 00:01:47.858
+really just a way to amend, usually, two parties ledgers&#x27;-- one going
+
+00:01:47.858 --> 00:01:48.458
+up, one going down.
+
+00:01:48.458 --> 00:01:57.866
+Settlement means changing the data in a ledger, and doing it with finality.
+
+00:01:57.866 --> 00:02:02.266
+In essence, do I have $10 or $11?
+
+00:02:02.266 --> 00:02:09.536
+A payment settlement system is when you finally say, I&#x27;ve got $11, no longer $10.
+
+00:02:09.536 --> 00:02:15.076
+And Amanda&#x27;s got $9 instead of $10.
+
+00:02:15.076 --> 00:02:15.796
+You went down.
+
+00:02:15.796 --> 00:02:16.556
+I went up.
+
+00:02:16.556 --> 00:02:17.316
+Is that all right?
+
+00:02:17.316 --> 00:02:18.196
+Yeah.
+
+00:02:18.196 --> 00:02:20.016
+Thank you.
+
+00:02:20.016 --> 00:02:22.356
+You&#x27;ll hear a lot about clearing and settlement.
+
+00:02:22.356 --> 00:02:28.228
+The word settlement means to finally change the data in a ledger, and that we&#x27;re not
+
+00:02:28.228 --> 00:02:29.976
+going to come back to it.
+
+00:02:29.976 --> 00:02:30.896
+It&#x27;s done.
+
+00:02:30.896 --> 00:02:32.250
+It&#x27;s final.
+
+00:02:32.250 --> 00:02:37.239
+This is a kind of chart that I borrowed from somebody else&#x27;s paper.
+
+00:02:37.239 --> 00:02:39.809
+But the central banks at the top is at the center.
+
+00:02:42.659 --> 00:02:47.659
+And if Alice and Bob-- and we&#x27;ll be talking about Alice and Bob in Bitcoin time, so
+
+00:02:47.659 --> 00:02:52.298
+you can pull this chart down later-- want to transact and they&#x27;re at the same
+
+00:02:52.298 --> 00:02:57.179
+commercial bank, Bank Number 1, then commercial Bank Number 1 has to change their
+
+00:02:57.179 --> 00:02:59.589
+ledgers, moving money from Alice to Bob.
+
+00:02:59.589 --> 00:03:05.586
+In essence, if you&#x27;re both two people at Bank of America, you can move your balance
+
+00:03:05.586 --> 00:03:06.959
+at Bank of America.
+
+00:03:06.959 --> 00:03:13.721
+But if you&#x27;re at Bank of America going over to Citicorp, then something has to go
+
+00:03:13.721 --> 00:03:19.399
+between two ledgers, Bank of America&#x27;s ledger and Citicorp&#x27;s ledger.
+
+00:03:19.399 --> 00:03:28.062
+And the only way to transact between two banks&#x27; ledgers is some balancing act has to
+
+00:03:28.062 --> 00:03:31.865
+happen at the top ledger, called the central bank.

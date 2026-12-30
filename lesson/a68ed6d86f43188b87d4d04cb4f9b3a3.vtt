@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.195 --> 00:00:04.845
+So we&#x27;ll start with a one dimensional version of what we call peak finding.
+
+00:00:08.265 --> 00:00:13.085
+And a peak finder is something in the one dimensional case.
+
+00:00:16.635 --> 00:00:20.695
+Runs on an array of numbers.
+
+00:00:20.695 --> 00:00:29.475
+And I&#x27;m just putting-- -symbols for each of these numbers here.
+
+00:00:29.475 --> 00:00:34.005
+And the numbers are positive, negative.
+
+00:00:34.005 --> 00:00:36.935
+We&#x27;ll just assume they&#x27;re all positive, it doesn&#x27;t really matter.
+
+00:00:36.935 --> 00:00:40.915
+The algorithms we describe will work.
+
+00:00:40.915 --> 00:00:45.905
+And so we have this one dimensional array that has nine different positions.
+
+00:00:45.905 --> 00:00:49.855
+And a through i are numbers.
+
+00:00:52.365 --> 00:00:55.485
+And we want to find a peak.
+
+00:00:55.485 --> 00:00:58.635
+And so we have to define what we mean by a peak.
+
+00:00:58.635 --> 00:01:10.821
+And so, in particular, as an example, position 2 is a peak if, and only if, b
+
+00:01:10.821 --> 00:01:20.475
+greater than or equal to a, and b greater than or equal to c.
+
+00:01:20.475 --> 00:01:24.725
+So it&#x27;s really a very local property corresponding to a peak.
+
+00:01:24.725 --> 00:01:27.475
+In the one dimensional case, it&#x27;s trivial.
+
+00:01:27.475 --> 00:01:28.675
+Look to your left.
+
+00:01:28.675 --> 00:01:30.445
+Look to your right.
+
+00:01:30.445 --> 00:01:35.909
+If you are equal or greater than both of the elements that you see on the left and
+
+00:01:35.909 --> 00:01:37.575
+the right, you&#x27;re a peak.
+
+00:01:37.575 --> 00:01:38.215
+OK?
+
+00:01:38.215 --> 00:01:43.155
+And in the case of the edges, you only have to look to one side.
+
+00:01:43.155 --> 00:01:49.378
+So position 9 is a peak if i greater than or equal to h.
+
+00:01:49.378 --> 00:01:52.489
+So you just have to look to
+
+00:01:52.489 --> 00:01:59.935
+your left there, because you&#x27;re all the way on the right hand side.
+
+00:02:00.667 --> 00:02:17.399
+So-- -if a n over 2 is less than a n over 2 minus 1, then-- -only look
+
+00:02:17.399 --> 00:02:21.494
+at the left half.
+
+00:02:24.794 --> 00:02:31.524
+1 through n over 2 minus 1 to look for peak-- for a peak.
+
+00:02:35.494 --> 00:02:35.994
+All right?
+
+00:02:35.994 --> 00:02:37.414
+So that&#x27;s step one.
+
+00:02:37.414 --> 00:02:41.128
+And you know I could put it on the right hand side or the left
+
+00:02:41.128 --> 00:02:43.104
+hand side, doesn&#x27;t really matter.
+
+00:02:43.104 --> 00:02:47.424
+I chose to do the left hand side first, the left half.
+
+00:02:47.424 --> 00:02:53.823
+And so what I&#x27;ve done is, through that one step, if in fact you have that
+
+00:02:53.823 --> 00:03:01.098
+condition-- a n over 2 is less than a n over 2 minus 1-- then you move to your left
+
+00:03:01.098 --> 00:03:04.604
+and you work on one half of the problem.
+
+00:03:04.604 --> 00:03:15.674
+But if that&#x27;s not the case, then if n over-- n over 2 is less than a over n over-- n
+
+00:03:15.674 --> 00:03:24.634
+by 2 plus 1, then only look at n over 2 plus 1 through n for a peak.
+
+00:03:24.634 --> 00:03:27.074
+So I haven&#x27;t bothered writing out all the words.
+
+00:03:27.074 --> 00:03:30.594
+They&#x27;re exactly the same as the left hand side.
+
+00:03:30.594 --> 00:03:33.274
+You just look to the right hand side.
+
+00:03:33.274 --> 00:03:39.274
+Otherwise if both of these conditions don&#x27;t fire, you&#x27;re actually done.
+
+00:03:39.274 --> 00:03:39.774
+OK?
+
+00:03:39.774 --> 00:03:43.624
+That&#x27;s actually the best case in terms of finishing early, at
+
+00:03:43.624 --> 00:03:45.454
+least in this recursive step.
+
+00:03:45.454 --> 00:03:49.694
+Because now the n over 2 position is a peak.
+
+00:03:54.324 --> 00:03:59.268
+Because what you found is that the n over 2 position is greater than or equal to
+
+00:03:59.268 --> 00:04:03.964
+both of its adjacent positions, and that&#x27;s exactly the definition of a peak.

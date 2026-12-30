@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.400
+Of course, as with any situation of machine learning, as we begin to make our models
+
+00:00:04.400 --> 00:00:08.841
+more and more complex, to model more and more complex functions, the risk we run is
+
+00:00:08.841 --> 00:00:10.286
+something like overfitting.
+
+00:00:10.286 --> 00:00:14.829
+And we talked about overfitting last time in the context of overfitting based on
+
+00:00:14.829 --> 00:00:19.599
+when we were training our models to be able to learn some sort of decision boundary,
+
+00:00:19.599 --> 00:00:24.142
+where overfitting happens when we fit too closely to the training data, and as a
+
+00:00:24.142 --> 00:00:27.606
+result, we don&#x27;t generalize well to other situations as well.
+
+00:00:27.606 --> 00:00:32.098
+And one of the risks we run with a far more complex neural network that has many,
+
+00:00:32.098 --> 00:00:36.756
+many different nodes is that we might overfit based on the input data; we might grow
+
+00:00:36.756 --> 00:00:41.192
+over-reliant on certain nodes to calculate things just purely based on the input
+
+00:00:41.192 --> 00:00:44.796
+data that doesn&#x27;t allow us to generalize very well to the output.
+
+00:00:44.796 --> 00:00:48.704
+And there are a number of strategies for dealing with overfitting, but one of the
+
+00:00:48.704 --> 00:00:52.516
+most popular in the context of neural networks is a technique known as dropout.
+
+00:00:52.516 --> 00:00:57.377
+And what dropout does is it when we&#x27;re training the neural network, what we&#x27;ll do in
+
+00:00:57.377 --> 00:01:02.065
+dropout, is temporarily remove units, temporarily remove these artificial neurons
+
+00:01:02.065 --> 00:01:05.479
+from our network, chosen at random, and the goal here is to
+
+00:01:05.479 --> 00:01:07.736
+prevent over-reliance on certain units.
+
+00:01:07.736 --> 00:01:11.874
+So what generally happens in overfitting is that we begin to over-rely on certain
+
+00:01:11.874 --> 00:01:14.939
+units inside the neural network to be able to tell us how to
+
+00:01:14.939 --> 00:01:16.216
+interpret the input data.
+
+00:01:16.216 --> 00:01:20.910
+What dropout will do is randomly remove some of these units in order to reduce the
+
+00:01:20.910 --> 00:01:25.604
+chance that we over-rely on certain units, to make our neural network more robust,
+
+00:01:25.604 --> 00:01:28.924
+to be able to handle the situations even when we just drop
+
+00:01:28.924 --> 00:01:30.756
+out particular neurons entirely.
+
+00:01:30.756 --> 00:01:34.551
+So the way that might work is we have a network like this, and as we&#x27;re training it,
+
+00:01:34.551 --> 00:01:38.210
+when we go about trying to update the weights the first time, we&#x27;ll just randomly
+
+00:01:38.210 --> 00:01:40.966
+pick some percentage of the nodes to drop out of the network.
+
+00:01:40.966 --> 00:01:42.896
+It&#x27;s as if those nodes aren&#x27;t there at all.
+
+00:01:42.896 --> 00:01:46.106
+It&#x27;s as if the weights associated with those nodes aren&#x27;t there at all.
+
+00:01:46.106 --> 00:01:47.546
+And we&#x27;ll train in this way.
+
+00:01:47.628 --> 00:01:50.298
+And now, here&#x27;s the rest of the whole network.
+
+00:01:50.298 --> 00:01:54.664
+Here, I&#x27;m saying, let&#x27;s add a hidden layer to my neural network with 128 units-- so
+
+00:01:54.664 --> 00:01:58.767
+a whole bunch of hidden units inside of the hidden layer-- and just to prevent
+
+00:01:58.767 --> 00:02:02.028
+overfitting, I can add a dropout to that-- say, you know what?
+
+00:02:02.028 --> 00:02:06.431
+When you&#x27;re training, randomly drop out half from this hidden layer, just to make
+
+00:02:06.431 --> 00:02:09.528
+sure we don&#x27;t become over-reliant on any particular node.
+
+00:02:09.528 --> 00:02:12.888
+We begin to really generalize and stop ourselves from overfitting.
+
+00:02:12.888 --> 00:02:17.686
+So TensorFlow allows us, just by adding a single line, to add dropout into our model
+
+00:02:17.686 --> 00:02:22.484
+as well, such that when it&#x27;s training, it will perform this dropout step in order to
+
+00:02:22.484 --> 00:02:25.500
+help make sure that we don&#x27;t overfit on this particular data.

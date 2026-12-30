@@ -1,0 +1,343 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.761
+In particular, the input needs to be of a fixed shape, like a fixed number of
+
+00:00:03.761 --> 00:00:08.028
+neurons are in the input layer, and there&#x27;s a fixed shape for the output, like a
+
+00:00:08.028 --> 00:00:11.336
+fixed number of neurons in the output layer, and that has some
+
+00:00:11.336 --> 00:00:12.563
+limitations of its own.
+
+00:00:12.563 --> 00:00:17.189
+And a possible solution to this-- and we&#x27;ll see examples of the types of problems we
+
+00:00:17.189 --> 00:00:21.594
+can solve for this in just the second-- is instead of just a feed-forward neural
+
+00:00:21.594 --> 00:00:25.834
+network where there are only connections in one direction, from left to right
+
+00:00:25.834 --> 00:00:30.240
+effectively, across the network, we can also imagine a recurrent neural network,
+
+00:00:30.240 --> 00:00:34.810
+where a recurrent neural network generates output that gets fed back into itself as
+
+00:00:34.810 --> 00:00:36.903
+input for future runs of that network.
+
+00:00:36.903 --> 00:00:41.194
+So whereas in a traditional neural network, we have inputs that get fed into the
+
+00:00:41.194 --> 00:00:45.646
+network that get fed into the output, and the only thing that determines the output
+
+00:00:45.646 --> 00:00:49.884
+is based on the original input and based on the calculation we do inside of the
+
+00:00:49.884 --> 00:00:54.229
+network itself, this goes in contrast with a recurrent neural network, where in a
+
+00:00:54.229 --> 00:00:58.574
+recurrent neural network, you can imagine output from the network feeding back to
+
+00:00:58.574 --> 00:01:02.436
+itself into the network again as input for the next time that you do the
+
+00:01:02.436 --> 00:01:04.313
+calculations inside of the network.
+
+00:01:04.313 --> 00:01:10.085
+What this allows is it allows the network to maintain some sort of state, to store
+
+00:01:10.085 --> 00:01:15.153
+some sort of information that can be used on future runs of the network.
+
+00:01:15.153 --> 00:01:19.226
+Previously, the network just defined some weights, and we passed inputs through the
+
+00:01:19.226 --> 00:01:23.152
+network, and it generated outputs, but the network wasn&#x27;t saving any information
+
+00:01:23.152 --> 00:01:26.391
+based on those inputs to be able to remember for future iterations
+
+00:01:26.391 --> 00:01:27.323
+or for future runs.
+
+00:01:27.323 --> 00:01:31.809
+What a recurrent neural network will let us do is let the network store information
+
+00:01:31.809 --> 00:01:36.080
+that gets passed back in as input to the network again the next time we try and
+
+00:01:36.080 --> 00:01:37.593
+perform some sort of action.
+
+00:01:38.125 --> 00:01:43.298
+And so the strategy here is to use a recurrent neural network, a neural network that
+
+00:01:43.298 --> 00:01:47.642
+can feed its own output back into itself as input for the next time.
+
+00:01:47.642 --> 00:01:52.235
+And this allows us to do what we call a one-to-many relationship for inputs to
+
+00:01:52.235 --> 00:01:56.827
+outputs, that in vanilla, more traditional neural networks-- these are what we
+
+00:01:56.827 --> 00:02:01.714
+consider to be one-to-one neural networks-- you pass in one set of values as input,
+
+00:02:01.714 --> 00:02:06.484
+you get one vector of values as the output-- but in this case, we want to pass in
+
+00:02:06.484 --> 00:02:11.253
+one value as input-- the image-- and we want to get a sequence-- many values-- as
+
+00:02:11.253 --> 00:02:14.845
+output, where each value is like one of these words that gets
+
+00:02:14.845 --> 00:02:17.082
+produced by this particular algorithm.
+
+00:02:17.082 --> 00:02:20.779
+And so the way we might do this is we might imagine starting by providing input the
+
+00:02:20.779 --> 00:02:24.431
+image into our neural network, and the neural network is going to generate output,
+
+00:02:24.431 --> 00:02:27.950
+but the output is not going to be the whole sequence of words, because we can&#x27;t
+
+00:02:27.950 --> 00:02:29.642
+represent the whole sequence of words.
+
+00:02:29.642 --> 00:02:32.272
+I&#x27;m using just a fixed set of neurons.
+
+00:02:32.272 --> 00:02:35.382
+Instead, the output is just going to be the first word.
+
+00:02:35.382 --> 00:02:38.176
+We&#x27;re going to train the network to output what the first word of
+
+00:02:38.176 --> 00:02:39.122
+the caption should be.
+
+00:02:39.122 --> 00:02:43.455
+And you could imagine that Microsoft has trained to this by running a whole bunch of
+
+00:02:43.455 --> 00:02:47.634
+training samples through the AI, giving it a whole bunch of pictures and what the
+
+00:02:47.634 --> 00:02:51.142
+appropriate caption was, and having the AI begin to learn from that.
+
+00:02:51.142 --> 00:02:55.764
+But now, because the network generates output that can be fed back into itself, you
+
+00:02:55.764 --> 00:03:00.274
+can imagine the output of the network being fed back into the same network-- this
+
+00:03:00.274 --> 00:03:04.729
+here looks like a separate network, but it&#x27;s really the same network that&#x27;s just
+
+00:03:04.729 --> 00:03:09.351
+getting different input-- that this network&#x27;s output gets fed back into itself, but
+
+00:03:09.351 --> 00:03:14.029
+it&#x27;s going to generate another output, and that other output is going to be like the
+
+00:03:14.029 --> 00:03:15.532
+second word in the caption.
+
+00:03:15.532 --> 00:03:19.405
+And this recurrent neural network then, this network is going to generate other
+
+00:03:19.405 --> 00:03:23.473
+output that can be fed back into itself to generate yet another word, fed back into
+
+00:03:23.473 --> 00:03:25.042
+itself to generate another word.
+
+00:03:25.042 --> 00:03:28.483
+And so recurrent neural networks allow us to represent this
+
+00:03:28.483 --> 00:03:30.232
+sort of one-to-many structure.
+
+00:03:30.819 --> 00:03:34.471
+And so you might imagine if you want to classify a video into a number of different
+
+00:03:34.471 --> 00:03:38.079
+genres, like an educational video, or a music video, or different types of videos.
+
+00:03:38.079 --> 00:03:42.983
+That&#x27;s a classification task, where you want to take input each of the frames of the
+
+00:03:42.983 --> 00:03:47.713
+video, and you want to output something like what it is and what category that it
+
+00:03:47.713 --> 00:03:48.939
+happens to belong to.
+
+00:03:48.939 --> 00:03:53.773
+And you can imagine doing this sort of thing-- this sort of many-to-one learning--
+
+00:03:53.773 --> 00:03:55.719
+anytime your input is a sequence.
+
+00:03:55.719 --> 00:03:58.809
+And so input is a sequence in the context of a video.
+
+00:03:58.809 --> 00:04:02.707
+It could be in the context of like, if someone has typed a message, and you want to
+
+00:04:02.707 --> 00:04:06.651
+be able to categorize that message, like if you&#x27;re trying to take a movie review and
+
+00:04:06.651 --> 00:04:09.939
+trying to classify it as is it a positive review or a negative review.
+
+00:04:09.939 --> 00:04:12.997
+That input is a sequence of words, and the output is a
+
+00:04:12.997 --> 00:04:15.149
+classification-- positive or negative.
+
+00:04:15.149 --> 00:04:19.289
+There too, a recurrent neural network might be helpful for analyzing sequences of
+
+00:04:19.289 --> 00:04:22.969
+words, and they&#x27;re quite popular when it comes to dealing with language.
+
+00:04:22.969 --> 00:04:27.352
+It could even be used for spoken language as well, that spoken language is an audio
+
+00:04:27.352 --> 00:04:31.789
+waveform that can be segmented into distinct chunks, and each of those can be passed
+
+00:04:31.789 --> 00:04:35.961
+in as an input into a recurrent neural network to be able to classify someone&#x27;s
+
+00:04:35.961 --> 00:04:40.345
+voice, for instance, if you want to do voice recognition, to say is this one person
+
+00:04:40.345 --> 00:04:41.349
+or is this another?
+
+00:04:41.349 --> 00:04:46.345
+Here are also cases where you might want this many-to-one architecture for a
+
+00:04:46.345 --> 00:04:47.667
+recurrent neural network.
+
+00:04:47.690 --> 00:04:52.331
+So what Google Translate is doing is it&#x27;s taking some text written in one language
+
+00:04:52.331 --> 00:04:56.973
+and converting it into text written in some other language, for example, where now
+
+00:04:56.973 --> 00:05:01.558
+this input is a sequence of data-- it&#x27;s a sequence of words-- and the output is a
+
+00:05:01.558 --> 00:05:03.030
+sequence of words as well.
+
+00:05:03.030 --> 00:05:04.260
+It&#x27;s also a sequence.
+
+00:05:04.260 --> 00:05:07.160
+So here, we want effectively like a many-to-many relationship.
+
+00:05:07.160 --> 00:05:11.150
+Our input is a sequence, and our output is a sequence as well.
+
+00:05:11.150 --> 00:05:15.162
+And it&#x27;s not quite going to work to just say, take each word in the input and
+
+00:05:15.162 --> 00:05:19.488
+translate it into a word in the output, because ultimately, different languages put
+
+00:05:19.488 --> 00:05:23.344
+their words in different orders, and maybe one language uses two words for
+
+00:05:23.344 --> 00:05:25.950
+something, whereas another language only uses one.
+
+00:05:25.950 --> 00:05:30.936
+So we really want some way to take this information-- that&#x27;s input-- encode it
+
+00:05:30.936 --> 00:05:36.050
+somehow, and use that encoding to generate what the output ultimately should be.
+
+00:05:36.050 --> 00:05:40.187
+And this has been one of the big advancements in automated translation technology is
+
+00:05:40.187 --> 00:05:44.029
+the ability to use own networks to do this, instead of older, more traditional
+
+00:05:44.029 --> 00:05:46.640
+methods, and this has improved accuracy dramatically.
+
+00:05:46.640 --> 00:05:50.780
+And the way you might imagine doing this is, again, using a recurrent neural network
+
+00:05:50.780 --> 00:05:52.850
+with multiple inputs and multiple outputs.
+
+00:05:52.850 --> 00:05:54.410
+We start by passing in all the input.
+
+00:05:54.410 --> 00:05:55.960
+Input goes into the network.
+
+00:05:55.960 --> 00:06:00.076
+Another input, like another word, goes into network, and we do this multiple times,
+
+00:06:00.076 --> 00:06:03.350
+like once for each word in the input that I&#x27;m trying to translate.
+
+00:06:03.350 --> 00:06:08.002
+And only after all of that is done, does the network now start to generate output,
+
+00:06:08.002 --> 00:06:12.711
+like the first word of the translated sentence, and the next word of the translated
+
+00:06:12.711 --> 00:06:17.193
+sentence, so on and so forth, where each time the network passes information to
+
+00:06:17.193 --> 00:06:21.845
+itself by allowing for this model of giving some sort of state from one run in the
+
+00:06:21.845 --> 00:06:26.271
+network to the next run, assembling information about all the inputs, and then
+
+00:06:26.271 --> 00:06:30.810
+passing in information about which part of the output in order to generate next.
+
+00:06:30.810 --> 00:06:33.379
+And there are a number of different types of these sorts
+
+00:06:33.379 --> 00:06:34.710
+of recurrent neural networks.
+
+00:06:34.710 --> 00:06:38.763
+One of the most popular is known as the long short-term memory neural network,
+
+00:06:38.763 --> 00:06:40.010
+otherwise known as LSTM.
+
+00:06:40.010 --> 00:06:44.356
+But in general, these types of networks can be very, very powerful whenever we&#x27;re
+
+00:06:44.356 --> 00:06:48.380
+dealing with sequences, whether those are sequences of images or especially
+
+00:06:48.380 --> 00:06:51.657
+sequences of words when it comes towards dealing with natural language.

@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.037 --> 00:00:08.885
+So now, we have to think about problems, and I guess the message here is, at our
+
+00:00:08.885 --> 00:00:12.867
+starting point, has to be convexity.
+
+00:00:12.867 --> 00:00:19.520
+Convexity is the key word for these problems, for the function that
+
+00:00:19.520 --> 00:00:21.507
+we want to minimize.
+
+00:00:21.507 --> 00:00:29.614
+If that&#x27;s a convex function, well first of all, the convex function is likely to
+
+00:00:29.614 --> 00:00:31.337
+have one minimum.
+
+00:00:31.337 --> 00:00:39.244
+And the picture that&#x27;s in our mind of steepest descent, this picture of a bowl, a
+
+00:00:39.244 --> 00:00:43.080
+bowl is the graph of the convex function.
+
+00:00:43.083 --> 00:00:44.252
+So what&#x27;s a convex set?
+
+00:00:44.252 --> 00:00:51.474
+That is a convex set, because if I take any two points in the set and draw the line
+
+00:00:51.474 --> 00:00:54.432
+between them, it stays in the set.
+
+00:00:54.432 --> 00:01:10.618
+So that&#x27;s convexity, any edge, line, from x1 to x2 stays in the set.
+
+00:01:10.724 --> 00:01:12.944
+All right, so what is a concave function?
+
+00:01:12.944 --> 00:01:16.439
+Well, by definition, it&#x27;s just a function for which-- let&#x27;s think of
+
+00:01:16.439 --> 00:01:18.134
+it as being twice differentiable.
+
+00:01:18.134 --> 00:01:21.514
+You can define functions that are not differentiable as being concave, but let&#x27;s
+
+00:01:21.514 --> 00:01:23.414
+think about it as having a second derivative.
+
+00:01:23.414 --> 00:01:28.193
+And so if you look at the function that has a second derivative, concave are the
+
+00:01:28.193 --> 00:01:32.434
+functions that have their second derivative that&#x27;s negative everywhere.
+
+00:01:32.434 --> 00:01:36.804
+Not just at the maximum, everywhere, OK?
+
+00:01:36.804 --> 00:01:40.533
+And so if it&#x27;s strictly concave, this second derivative is
+
+00:01:40.533 --> 00:01:42.654
+actually strictly less than zero.
+
+00:01:42.654 --> 00:01:49.180
+And particularly if I think of a linear function, y is equal to x, then this
+
+00:01:49.180 --> 00:01:54.504
+function has its second derivative which is equal to zero, OK?
+
+00:01:54.504 --> 00:01:56.394
+So it is concave.
+
+00:01:56.394 --> 00:01:58.804
+But it&#x27;s not strictly concave, OK?
+
+00:01:58.804 --> 00:02:02.056
+If I look at the function which is negative x squared, what
+
+00:02:02.056 --> 00:02:03.434
+is its second derivative?
+
+00:02:06.074 --> 00:02:07.184
+Minus 2.
+
+00:02:07.184 --> 00:02:10.184
+So it&#x27;s strictly negative everywhere, OK?
+
+00:02:10.184 --> 00:02:15.224
+So actually, this is a pretty canonical example strictly concave function.
+
+00:02:15.224 --> 00:02:17.803
+If you want to think of a picture of a strictly concave function,
+
+00:02:17.803 --> 00:02:18.914
+think of negative x squared.
+
+00:02:18.914 --> 00:02:23.144
+So parabola pointing downwards.
+
+00:02:23.144 --> 00:02:27.354
+OK, so we can talk about strictly convex functions.
+
+00:02:27.354 --> 00:02:31.134
+So convex is just happening when the negative of the function is concave.
+
+00:02:31.134 --> 00:02:35.274
+So that translates into having a second derivative which is either non-negative or
+
+00:02:35.274 --> 00:02:39.414
+positive, depending on whether you&#x27;re talking about convexity or strict convexity.
+
+00:02:39.414 --> 00:02:43.149
+But again, those convex functions are convenient when you&#x27;re
+
+00:02:43.149 --> 00:02:44.954
+trying to minimize something.
+
+00:02:44.954 --> 00:02:48.235
+And since we&#x27;re trying to maximize the function, we&#x27;re looking for concave.
+
+00:02:48.601 --> 00:02:54.494
+All right, and so as I said, finding maximizers of concave or strictly concave
+
+00:02:54.494 --> 00:02:58.951
+function is the same as it was in the one-dimensional case.
+
+00:02:58.951 --> 00:03:02.790
+What I do-- sorry, in the one-dimensional case, we just agreed that we just take the
+
+00:03:02.790 --> 00:03:04.161
+derivative and set it to zero.
+
+00:03:04.161 --> 00:03:07.351
+In the high dimensional case, we take the gradient and set it equal to zero.
+
+00:03:07.351 --> 00:03:10.381
+Again, that&#x27;s calculus, all right?
+
+00:03:10.381 --> 00:03:15.571
+So it turns out that so this is going to give me equations, right?
+
+00:03:15.571 --> 00:03:17.611
+The first one is an equation in theta.
+
+00:03:17.611 --> 00:03:22.129
+The second one is an equation in theta1, theta2, theta3, all the way to theta d.
+
+00:03:22.129 --> 00:03:22.411
+And
+
+00:03:22.411 --> 00:03:27.211
+it doesn&#x27;t mean that because I can write this equation that I can actually solve it.
+
+00:03:27.211 --> 00:03:29.191
+This equation might be super nasty.
+
+00:03:29.191 --> 00:03:35.499
+It might be like some polynomial and exponentials and logs equal zero,
+
+00:03:35.499 --> 00:03:37.301
+or some crazy thing.
+
+00:03:37.301 --> 00:03:42.500
+And so there&#x27;s actually, for a concave function, since we know there&#x27;s a unique
+
+00:03:42.500 --> 00:03:47.765
+maximizer, there&#x27;s this theory of convex optimization, which really, since those
+
+00:03:47.765 --> 00:03:52.701
+books are talking about minimizing, you had to find some sort of direction.
+
+00:03:52.701 --> 00:03:56.361
+But you can think of it as the theory of concave maximization.
+
+00:03:56.361 --> 00:04:00.743
+And they allow you to find algorithms to solve this
+
+00:04:00.743 --> 00:04:03.751
+numerically and fairly efficiently.
+
+00:04:03.751 --> 00:04:04.881
+OK, that means fast.
+
+00:04:04.881 --> 00:04:09.557
+Even if d is of size 10,000, you&#x27;re going to wait for one second and it&#x27;s going to
+
+00:04:09.557 --> 00:04:10.125
+tell you what the maximum is.

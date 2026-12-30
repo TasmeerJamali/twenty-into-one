@@ -1,0 +1,334 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.068
+Let&#x27;s imagine, for example, that I want to style multiple different elements in
+
+00:00:05.068 --> 00:00:08.356
+different ways, but using some common properties.
+
+00:00:08.356 --> 00:00:11.707
+So, for example, let me create a new file that I&#x27;ll, in
+
+00:00:11.707 --> 00:00:13.596
+this case, call variables.html.
+
+00:00:13.596 --> 00:00:15.456
+And you&#x27;ll see why in a moment.
+
+00:00:15.456 --> 00:00:19.404
+I&#x27;ll go ahead and copy hello.html, but I&#x27;ll get rid of all this
+
+00:00:19.404 --> 00:00:20.846
+Bootstrap inside of it.
+
+00:00:20.846 --> 00:00:28.304
+Let&#x27;s imagine that here I have in maybe two list, an ordered list and an unordered
+
+00:00:28.304 --> 00:00:35.853
+list, where my unordered list has an ordered item, maybe three unordered items, and
+
+00:00:35.853 --> 00:00:39.946
+my ordered list also has three ordered items.
+
+00:00:39.946 --> 00:00:43.936
+Again, just for sake of demonstration, I&#x27;m showing that we have these two lists now.
+
+00:00:43.936 --> 00:00:48.856
+And I&#x27;ll open up variables.html just to give you a sense for what
+
+00:00:48.856 --> 00:00:50.446
+that could look like.
+
+00:00:50.446 --> 00:00:54.667
+We have three unordered items in an unordered list, three ordered
+
+00:00:54.667 --> 00:00:56.356
+items in our ordered list.
+
+00:00:56.356 --> 00:00:59.636
+Let&#x27;s imagine I wanted to style these a little bit differently.
+
+00:00:59.636 --> 00:01:05.779
+Maybe inside the style section of my page I want to style the unordered list to have
+
+00:01:05.779 --> 00:01:09.436
+a font size of 14 pixels and maybe a color of red.
+
+00:01:09.436 --> 00:01:14.166
+And my ordered list, I would like that to have a font size of maybe larger, 18
+
+00:01:14.166 --> 00:01:16.106
+pixels, but also a color of red.
+
+00:01:16.106 --> 00:01:20.073
+I want to keep the same color for all the text, but I want the font
+
+00:01:20.073 --> 00:01:21.376
+sizes to be different.
+
+00:01:21.376 --> 00:01:23.566
+Now, if I refresh this page, here&#x27;s what I see.
+
+00:01:23.566 --> 00:01:25.166
+They are indeed of different sizes.
+
+00:01:25.166 --> 00:01:28.876
+The ordered list items are larger than the unordered list items.
+
+00:01:28.876 --> 00:01:30.536
+And they&#x27;re all red.
+
+00:01:30.536 --> 00:01:34.624
+But there was some redundancy, some repetition that was introduced when I was
+
+00:01:34.624 --> 00:01:35.686
+writing my CSS code.
+
+00:01:35.686 --> 00:01:40.683
+In particular when I was writing my CSS code, I&#x27;ve repeated this usage
+
+00:01:40.683 --> 00:01:41.896
+of the color red.
+
+00:01:41.896 --> 00:01:46.239
+If I ever want to change the color from red to blue, for example, I&#x27;m going to have
+
+00:01:46.239 --> 00:01:48.436
+to change my code in two different places.
+
+00:01:48.436 --> 00:01:52.716
+Ultimately, I&#x27;d just like for my CSS to be a little bit more powerful.
+
+00:01:52.983 --> 00:01:55.583
+So let&#x27;s take a look at an example of this now.
+
+00:01:55.583 --> 00:02:00.902
+I&#x27;m going to create a new file, normally when we created our CSS files, we called
+
+00:02:00.902 --> 00:02:05.303
+them like variables.css, something dot CSS to stand for a CSS file.
+
+00:02:05.303 --> 00:02:07.343
+Sass is a different language, though.
+
+00:02:07.343 --> 00:02:09.563
+So it&#x27;s going to require a different extension.
+
+00:02:09.563 --> 00:02:16.113
+We&#x27;re going to conventionally use dot scss to stand for this is a Sass file.
+
+00:02:16.113 --> 00:02:19.373
+So here is now variables.scss.
+
+00:02:19.373 --> 00:02:23.190
+And now what I can do in Sass is I can actually create variables in the same way
+
+00:02:23.190 --> 00:02:26.149
+that we could create variables in a programming language, like
+
+00:02:26.149 --> 00:02:27.533
+Python, which we&#x27;ll soon see.
+
+00:02:27.533 --> 00:02:31.943
+CSS normally doesn&#x27;t support variables, but Sass is going to give us that power.
+
+00:02:31.943 --> 00:02:35.043
+In Sass, all variables begin with a dollar sign.
+
+00:02:35.043 --> 00:02:40.063
+So I can create a variable $color to create a variable called color.
+
+00:02:40.063 --> 00:02:44.393
+And I can say the variable called color is going to be equal to red.
+
+00:02:44.393 --> 00:02:49.629
+So this line here, line 1, is my way of telling Sass I&#x27;d like to create a variable
+
+00:02:49.629 --> 00:02:52.823
+called color and I&#x27;d like for its value to be red.
+
+00:02:52.823 --> 00:02:55.013
+And now, I can add the same styling I had before.
+
+00:02:55.013 --> 00:02:59.486
+I can just use normal CSS and say for an unordered list I&#x27;d like the font
+
+00:02:59.486 --> 00:03:00.773
+size to be 14 pixels.
+
+00:03:00.773 --> 00:03:06.023
+But the color, instead of saying red here, I can use the name of a variable.
+
+00:03:06.023 --> 00:03:12.655
+I can say $color to mean go ahead and use the value of the variable color as the
+
+00:03:12.655 --> 00:03:15.143
+color for this unordered list.
+
+00:03:15.143 --> 00:03:21.633
+Then for an ordered list, I&#x27;ll also say font size 18 pixels and say color should
+
+00:03:21.633 --> 00:03:24.473
+also be this variable called color.
+
+00:03:24.473 --> 00:03:27.323
+By using a variable, I&#x27;ve removed the repetition.
+
+00:03:27.323 --> 00:03:31.330
+Rather than having the word red show up in multiple places in my code where I would
+
+00:03:31.330 --> 00:03:34.226
+need to change it twice if I ever needed to change it, now I
+
+00:03:34.226 --> 00:03:35.723
+have defined the variable once.
+
+00:03:35.723 --> 00:03:40.687
+And I only ever need to change it in one place if I ever need to make modifications
+
+00:03:40.687 --> 00:03:41.657
+to this particular file.
+
+00:03:41.667 --> 00:03:45.027
+So now, let&#x27;s try and link this file.
+
+00:03:45.027 --> 00:03:47.607
+We&#x27;ll go back to variables.html.
+
+00:03:47.607 --> 00:03:54.399
+Instead of putting the style code here, I&#x27;ll go ahead and link a style sheet and
+
+00:03:54.399 --> 00:03:59.749
+say, the href should be variables.scss, because that&#x27;s the file
+
+00:03:59.749 --> 00:04:01.787
+where my styling exists.
+
+00:04:01.787 --> 00:04:07.637
+So now let me try and open up variables.html after I&#x27;ve linked the CSS.
+
+00:04:07.637 --> 00:04:09.977
+And, all right, something seems not quite right.
+
+00:04:09.977 --> 00:04:11.417
+I specified font sizes.
+
+00:04:11.417 --> 00:04:13.367
+I specified that everything should be red.
+
+00:04:13.367 --> 00:04:14.417
+But it&#x27;s not showing up.
+
+00:04:14.417 --> 00:04:16.107
+Everything is showing up black.
+
+00:04:16.107 --> 00:04:19.517
+And I don&#x27;t see any of the differences in sizing.
+
+00:04:19.517 --> 00:04:25.127
+And the reason for this is while the web browser, things like Chrome and Safari and
+
+00:04:25.127 --> 00:04:30.197
+Firefox can understand CSS, they can&#x27;t by default understand SCSS, or Sass.
+
+00:04:30.197 --> 00:04:35.637
+Sass is an extension to CSS that web browsers don&#x27;t understand out of the box.
+
+00:04:35.637 --> 00:04:40.657
+So in order to solve this problem, once we&#x27;ve written our Sass file, we need to
+
+00:04:40.657 --> 00:04:45.868
+compile it, convert it, translate it, so to speak, from Sass into plain old CSS so
+
+00:04:45.868 --> 00:04:48.537
+that our browser is able to understand it.
+
+00:04:48.537 --> 00:04:51.714
+And in order to do this, you&#x27;ll need to install a program called
+
+00:04:51.714 --> 00:04:52.807
+Sass on your computer.
+
+00:04:52.807 --> 00:04:55.337
+And you can install it on Mac or PC or Linux.
+
+00:04:55.337 --> 00:05:02.646
+And now, in the terminal, in order to do this compilation, I&#x27;m going to say Sass
+
+00:05:02.646 --> 00:05:08.677
+variables.scss, the file I&#x27;d like to compile, colon variables.css.
+
+00:05:08.677 --> 00:05:12.867
+So variables.scss is the file that I would like to compile.
+
+00:05:12.867 --> 00:05:16.307
+And the file I&#x27;d like to generate is variables.css.
+
+00:05:16.307 --> 00:05:21.077
+I&#x27;d like to turn my Sass file into a plain old CSS file.
+
+00:05:21.077 --> 00:05:22.787
+I&#x27;ll go ahead and press Return.
+
+00:05:22.787 --> 00:05:25.807
+And all right, that compilation process is now done.
+
+00:05:25.807 --> 00:05:32.060
+And so now, inside of variables.html, instead of referencing the SCSS file, I&#x27;m
+
+00:05:32.060 --> 00:05:38.314
+going to reference the CSS file as the style sheet, because my web browser only
+
+00:05:38.314 --> 00:05:41.797
+understands CSS, it doesn&#x27;t understand Sass.
+
+00:05:41.797 --> 00:05:45.187
+Now, when I load the page, now I see the result I expect.
+
+00:05:45.333 --> 00:05:47.626
+What I&#x27;d like to do is just automate that process.
+
+00:05:47.626 --> 00:05:49.636
+And Sass makes it easy to do this.
+
+00:05:49.636 --> 00:05:56.826
+I can just say, Sass dash dash watch variables.scss variables.css.
+
+00:05:56.826 --> 00:06:00.706
+And what that&#x27;s going to do is now you see Sass is watching for changes.
+
+00:06:00.706 --> 00:06:04.606
+Sass is going to monitor the variables.scss file.
+
+00:06:04.606 --> 00:06:08.356
+And if ever I change my Sass file, Sass is going to know about it.
+
+00:06:08.356 --> 00:06:12.516
+And it&#x27;s automatically going to recompile the corresponding CSS file.
+
+00:06:12.516 --> 00:06:16.330
+And you can do this not just with single files, but entire directories as well if
+
+00:06:16.330 --> 00:06:18.166
+you have multiple different Sass files.
+
+00:06:18.166 --> 00:06:24.444
+So now, what I can do is if in the variables.scss file I change the color-- instead
+
+00:06:24.444 --> 00:06:28.603
+of blue, I now want it to be green, for example-- I now
+
+00:06:28.603 --> 00:06:30.796
+save the variables.scss file.
+
+00:06:30.796 --> 00:06:36.441
+And now, without doing anything-- take a look at my terminal-- Sass detected a
+
+00:06:36.441 --> 00:06:42.086
+change to variables.scss, so it gave me a new version of my original CSS file.
+
+00:06:42.086 --> 00:06:48.216
+If I go back to my web browser now, refresh the page, now, all of the text is green,
+
+00:06:48.216 --> 00:06:49.743
+as I would expect it to be.

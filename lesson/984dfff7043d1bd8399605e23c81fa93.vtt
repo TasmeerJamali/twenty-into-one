@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.324
+Maybe you want to page that is somehow able to store information, such as that on
+
+00:00:04.324 --> 00:00:08.974
+subsequent visits, we&#x27;re able to utilize the information that was already stored--
+
+00:00:08.974 --> 00:00:11.810
+some way of remembering information for later use.
+
+00:00:11.810 --> 00:00:15.848
+In later versions of JavaScript and more modern browsers now allow us to do
+
+00:00:15.848 --> 00:00:18.270
+something just like that called localStorage.
+
+00:00:18.270 --> 00:00:22.971
+And what localStorage is is it&#x27;s a way for us to be able to store information inside
+
+00:00:22.971 --> 00:00:27.504
+of the user&#x27;s web browser-- that a page can ask to store particular values inside
+
+00:00:27.504 --> 00:00:32.149
+the web browser and later on, on subsequent visits to that page, we can go back and
+
+00:00:32.149 --> 00:00:36.738
+say let&#x27;s extract those values that were previously stored inside of localStorage.
+
+00:00:36.738 --> 00:00:41.439
+localStorage is going to give us access to two key functions that we&#x27;re going to use
+
+00:00:41.439 --> 00:00:43.230
+to manipulate this localStorage.
+
+00:00:43.230 --> 00:00:47.405
+The first is localStorage.getItem, where we would like to get something out of
+
+00:00:47.405 --> 00:00:51.420
+localStorage based on its key-- some name that we have given to that value.
+
+00:00:51.420 --> 00:00:56.431
+And we also have access to localStorage.setItem, which goes ahead and adds a new
+
+00:00:56.431 --> 00:01:01.505
+value to localStorage or replaces an existing value in localStorage, setting this
+
+00:01:01.505 --> 00:01:03.510
+key equal to a particular value.
+
+00:01:03.510 --> 00:01:08.281
+So we can use localStorage then to allow our web pages, using JavaScript, to be able
+
+00:01:08.281 --> 00:01:11.860
+to store information and retrieve information from the browser.
+
+00:01:12.132 --> 00:01:16.204
+Well, if you look back at counter.html, you&#x27;ll notice that the reason is just inside
+
+00:01:16.204 --> 00:01:17.222
+the body of the page.
+
+00:01:17.222 --> 00:01:20.252
+The initial value of h1 is just always 0.
+
+00:01:20.252 --> 00:01:25.735
+So if I want to fix that, then what I need to say is when the DOM content is loaded,
+
+00:01:25.735 --> 00:01:28.542
+go ahead and get document.querySelector h1.
+
+00:01:28.542 --> 00:01:36.295
+Go ahead and update the innerHTML equal to whatever localStorage.getItem counter
+
+00:01:36.295 --> 00:01:37.652
+happens to be.
+
+00:01:37.652 --> 00:01:42.655
+So every time I open the page, even before I click the button, even before the event
+
+00:01:42.655 --> 00:01:47.479
+listener is triggered, I&#x27;d like to say, go ahead and replace this heading, update
+
+00:01:47.479 --> 00:01:50.874
+its innerHTML to be the result of getting the counter out
+
+00:01:50.874 --> 00:01:52.602
+of localStorage, for example.
+
+00:01:52.602 --> 00:01:55.232
+So now if I refresh the page, it&#x27;s at 11.
+
+00:01:55.232 --> 00:01:56.892
+I can update, update, update.
+
+00:01:56.892 --> 00:01:58.922
+Click again some number of times.
+
+00:01:58.922 --> 00:02:00.542
+Bring it up to 18, for example.
+
+00:02:00.542 --> 00:02:03.022
+Refresh the page, and it stays at the number 18.
+
+00:02:03.022 --> 00:02:06.889
+And no matter what value I get it to, it&#x27;s going to store that number inside of
+
+00:02:06.889 --> 00:02:10.023
+local storage, such that when I refresh the page, that number is
+
+00:02:10.023 --> 00:02:11.002
+going to stay there.
+
+00:02:11.002 --> 00:02:14.348
+And we can actually see the value inside of localStorage by,
+
+00:02:14.348 --> 00:02:16.412
+again, going into Chrome&#x27;s inspector.
+
+00:02:16.412 --> 00:02:17.762
+I go into Chrome.
+
+00:02:17.762 --> 00:02:23.147
+If I go to the Application tab and I go to Local Storage here on the left, I can see
+
+00:02:23.147 --> 00:02:28.212
+that I have a value for key counter, whose value in this case happens to be 28.
+
+00:02:28.212 --> 00:02:29.432
+And you could go into local storage.
+
+00:02:29.432 --> 00:02:30.782
+You could manipulate this value.
+
+00:02:30.782 --> 00:02:32.042
+You could delete it if you want.
+
+00:02:32.042 --> 00:02:36.557
+But this just goes to show you that we have now stored this value inside of my
+
+00:02:36.557 --> 00:02:41.072
+browser, such that on subsequent visits if this page gets loaded again, we can
+
+00:02:41.072 --> 00:02:43.917
+access that value from inside of the application as well.

@@ -1,0 +1,400 @@
+WEBVTT
+
+00:00:00.162 --> 00:00:04.089
+One type of security vulnerability that Django is quite good at defending against is
+
+00:00:04.089 --> 00:00:07.782
+one that we&#x27;ve seen before, but we&#x27;ll explore in more detail how it might work.
+
+00:00:07.782 --> 00:00:12.683
+And it&#x27;s this idea of cross-site request forgery where you fake a request to a
+
+00:00:12.683 --> 00:00:17.332
+website when you didn&#x27;t intend to actually make a request to that website.
+
+00:00:17.332 --> 00:00:21.795
+So you might imagine that, if your bank, for example, had a URL that allowed you to
+
+00:00:21.795 --> 00:00:25.505
+transfer money from one person to another person-- we&#x27;ve talked about
+
+00:00:25.505 --> 00:00:26.742
+this idea a little bit.
+
+00:00:26.742 --> 00:00:30.792
+But imagine now how you could implement this if it really was just a URL.
+
+00:00:30.875 --> 00:00:34.811
+You could go to /transfer and say, as get parameters, who am
+
+00:00:34.811 --> 00:00:36.405
+I transferring money to?
+
+00:00:36.405 --> 00:00:38.295
+And what is the amount that I&#x27;m transferring?
+
+00:00:38.295 --> 00:00:43.235
+Then someone else on some other website could, in the body of their page, just have
+
+00:00:43.235 --> 00:00:45.615
+a link where that link says, click here.
+
+00:00:45.615 --> 00:00:50.396
+And it links to your bank.com, or whatever your bank is, transferring money
+
+00:00:50.396 --> 00:00:51.735
+to me in this amount.
+
+00:00:51.735 --> 00:00:56.020
+And if some user unknowingly just clicked on that link not knowing where it would
+
+00:00:56.020 --> 00:01:00.410
+take them, this website might be able to forge a request to the bank-- make it seem
+
+00:01:00.410 --> 00:01:04.801
+like the user had gone to the bank and tried to initiate some kind of transfer and,
+
+00:01:04.801 --> 00:01:06.705
+ultimately, tried to transfer money.
+
+00:01:06.705 --> 00:01:09.675
+And it doesn&#x27;t even necessarily need to be in a link.
+
+00:01:09.675 --> 00:01:13.575
+How else might you get some new request to happen inside of the web browser?
+
+00:01:13.575 --> 00:01:17.655
+You might imagine-- though it might seem a bit strange-- to put this
+
+00:01:17.655 --> 00:01:18.795
+inside of an image.
+
+00:01:18.795 --> 00:01:23.119
+Image source, the source of the image, is this particular URL--
+
+00:01:23.119 --> 00:01:24.835
+the bank&#x27;s transfer page.
+
+00:01:24.835 --> 00:01:26.505
+Now, that doesn&#x27;t really make any sense.
+
+00:01:26.505 --> 00:01:28.185
+The transfer page is not an image.
+
+00:01:28.185 --> 00:01:29.685
+But it doesn&#x27;t matter.
+
+00:01:29.685 --> 00:01:34.847
+All an image tag is going to do is try to make a request to this source URL to get
+
+00:01:34.847 --> 00:01:38.875
+that image and then try to display it in the user&#x27;s web browser.
+
+00:01:38.875 --> 00:01:42.633
+But the first part is what&#x27;s important-- the fact that this source ends up being
+
+00:01:42.633 --> 00:01:43.995
+requested by the web browser.
+
+00:01:43.995 --> 00:01:49.033
+Without the user having to click on or do anything, they might try and request from
+
+00:01:49.033 --> 00:01:53.950
+your bank.com/transfer this particular request, which might initiate some sort of
+
+00:01:53.950 --> 00:01:56.925
+bank transfer without the user even realizing it.
+
+00:01:56.925 --> 00:02:01.239
+And it&#x27;s for that reason that we generally suggest that, anytime you&#x27;re creating a
+
+00:02:01.239 --> 00:02:05.448
+website that is going to allow for the manipulation of some kind of state-- that
+
+00:02:05.448 --> 00:02:09.868
+allows for some change to happen, something like transferring money-- you don&#x27;t want
+
+00:02:09.868 --> 00:02:14.234
+that to be a Git request, something that you could just load in an image or load by
+
+00:02:14.234 --> 00:02:16.865
+clicking on a link that takes you to another page.
+
+00:02:16.865 --> 00:02:22.111
+You don&#x27;t want that to happen because then it makes it very easy for someone else to
+
+00:02:22.111 --> 00:02:27.045
+fake a request to your page by just creating an image or linking to, somehow, a
+
+00:02:27.045 --> 00:02:29.855
+website, transferring funds from one user to another.
+
+00:02:29.949 --> 00:02:35.426
+Well, it turns out using not just HTML but this language we&#x27;ve seen a little bit of
+
+00:02:35.426 --> 00:02:40.969
+today, namely, JavaScript, can be used to automate the process of submitting a form.
+
+00:02:40.969 --> 00:02:45.436
+So if an adversary now has this HTML in their website, they don&#x27;t have to wait and
+
+00:02:45.436 --> 00:02:49.576
+hope that someone like you or me is going to come along and click the button
+
+00:02:49.576 --> 00:02:54.044
+explicitly, because that would be a little weird to click a button thinking you&#x27;re
+
+00:02:54.044 --> 00:02:57.639
+going to buy something now, but it&#x27;s not on the actual amazon.com.
+
+00:02:57.639 --> 00:02:59.109
+That alone doesn&#x27;t matter.
+
+00:02:59.109 --> 00:03:05.333
+If the adversary can just trick you into visiting their website, and their website
+
+00:03:05.333 --> 00:03:11.632
+contains this HTML and this additional JavaScript, they can immediately submit this
+
+00:03:11.632 --> 00:03:15.579
+form for you to Amazon without you clicking a thing.
+
+00:03:15.579 --> 00:03:16.119
+Why?
+
+00:03:16.119 --> 00:03:20.211
+Well, inside of this script tag that I&#x27;ve added down below,
+
+00:03:20.211 --> 00:03:22.569
+I&#x27;ve simply said, document.forms .
+
+00:03:22.569 --> 00:03:27.108
+So this means get me the first form on the page-- and I&#x27;m presuming there&#x27;s only one
+
+00:03:27.108 --> 00:03:28.999
+in this story-- and then submit it.
+
+00:03:28.999 --> 00:03:33.564
+So this is to say, in JavaScript, not only can you do things like trigger alerts on
+
+00:03:33.564 --> 00:03:35.379
+the screen, those dialog windows.
+
+00:03:35.379 --> 00:03:40.029
+You can similarly, through code, automatically submit forms.
+
+00:03:40.029 --> 00:03:42.219
+So it doesn&#x27;t matter that you&#x27;re using POST.
+
+00:03:42.219 --> 00:03:45.609
+It doesn&#x27;t matter that you have an actual button that must be clicked.
+
+00:03:45.609 --> 00:03:47.859
+It doesn&#x27;t have to be a human that clicks that button.
+
+00:03:47.859 --> 00:03:52.689
+It can be their browser automatically executing this JavaScript code in the
+
+00:03:52.689 --> 00:03:56.359
+adversary&#x27;s website that just submits that form for them.
+
+00:03:56.359 --> 00:04:01.269
+So this is the essence now of a cross-site request forgery.
+
+00:04:01.269 --> 00:04:07.369
+If HTML like this exists in the adversary&#x27;s website, some other website, you can
+
+00:04:07.369 --> 00:04:13.697
+nonetheless trick users into executing operations across websites, on amazon.com in
+
+00:04:13.697 --> 00:04:18.729
+this case, even though the users themselves are not on amazon.com.
+
+00:04:18.729 --> 00:04:22.209
+So that&#x27;s the cross-site aspect of these attacks.
+
+00:04:22.209 --> 00:04:26.482
+And it&#x27;s a request forgery in the sense that it&#x27;s sending all of the right
+
+00:04:26.482 --> 00:04:29.139
+information, but it&#x27;s forged by the adversary.
+
+00:04:29.139 --> 00:04:32.949
+It&#x27;s not coming from the amazon.com developers themselves.
+
+00:04:33.083 --> 00:04:36.470
+It says, CSRF verification failed.
+
+00:04:36.470 --> 00:04:40.280
+So CSRF stands for Cross-Site Request Forgery.
+
+00:04:40.280 --> 00:04:44.883
+And what that means, it is a security vulnerability that is inherent in some forms
+
+00:04:44.883 --> 00:04:49.542
+if they&#x27;re not designed in a secure way, meaning that someone could forge a request
+
+00:04:49.542 --> 00:04:54.200
+to a particular website using some form on their own separate website, for example.
+
+00:04:54.200 --> 00:04:58.565
+You might imagine that someone on a different website might trick the user into
+
+00:04:58.565 --> 00:05:02.984
+submitting a form that submits its data to our add task function that adds a new
+
+00:05:02.984 --> 00:05:04.310
+task to their task list.
+
+00:05:04.310 --> 00:05:08.024
+And maybe that&#x27;s not a big deal for tasks, but you might imagine in more secure
+
+00:05:08.024 --> 00:05:11.926
+context, more sensitive context like a bank, for example, they might have a form on
+
+00:05:11.926 --> 00:05:14.840
+their website for transferring money from one user to another.
+
+00:05:14.840 --> 00:05:18.951
+And if they&#x27;re vulnerable to this sort of attack, cross-site request forgery,
+
+00:05:18.951 --> 00:05:23.169
+someone else on a different website could trick the user into submitting a form
+
+00:05:23.169 --> 00:05:24.610
+where it submits form data.
+
+00:05:24.610 --> 00:05:28.618
+And it goes to the bank&#x27;s website to say, I would like to transfer money from this
+
+00:05:28.618 --> 00:05:29.840
+one user to another user.
+
+00:05:29.840 --> 00:05:34.525
+So we would like to be able to design forms that are not vulnerable to that
+
+00:05:34.525 --> 00:05:38.709
+particular security vulnerability, that don&#x27;t allow for requests to
+
+00:05:38.709 --> 00:05:40.520
+be forged by another website.
+
+00:05:40.520 --> 00:05:42.150
+So how can we go about doing this?
+
+00:05:42.150 --> 00:05:46.808
+Well, one strategy that can be used in order to deal with these sorts of attacks is
+
+00:05:46.808 --> 00:05:51.521
+to add into our form a hidden Cross-Site Request Forgery token, or CSRF token, which
+
+00:05:51.521 --> 00:05:55.280
+would just be some unique token that&#x27;s generated for every session.
+
+00:05:55.280 --> 00:05:58.888
+So every time a different user visits this particular form, they
+
+00:05:58.888 --> 00:06:00.410
+see a different CSRF token.
+
+00:06:00.410 --> 00:06:03.725
+And then when the user submits the form, they&#x27;re submitting that
+
+00:06:03.725 --> 00:06:04.760
+token with the form.
+
+00:06:04.760 --> 00:06:07.737
+And our web application is going to check to make sure that that
+
+00:06:07.737 --> 00:06:08.760
+token is indeed valid.
+
+00:06:09.245 --> 00:06:14.635
+The implication of this mechanism, by having a web server output not only the
+
+00:06:14.635 --> 00:06:19.885
+product ID and also the button inside of a form that they might be using to
+
+00:06:19.885 --> 00:06:25.205
+implement this Buy Now feature-- the point is that the server should also be
+
+00:06:25.205 --> 00:06:30.875
+generating some secret, randomly generated piece of information in that server as
+
+00:06:30.875 --> 00:06:32.765
+well, in that HTML as well.
+
+00:06:32.765 --> 00:06:37.292
+And the server should remember that value as by using its own database
+
+00:06:37.292 --> 00:06:38.845
+or some other mechanism.
+
+00:06:38.845 --> 00:06:44.583
+The point here, though, is that only the server, amazon.com in this case, knows what
+
+00:06:44.583 --> 00:06:47.725
+that value should be for you, a specific user.
+
+00:06:47.725 --> 00:06:52.654
+And so an adversary, even if they trick you into visiting their website, where they
+
+00:06:52.654 --> 00:06:57.109
+have HTML that looks quite like this-- the adversary, unless they&#x27;ve hacked
+
+00:06:57.109 --> 00:07:01.801
+amazon.com, which is not part of this story-- they would have no idea what this
+
+00:07:01.801 --> 00:07:06.791
+random value is that amazon.com is using for your Buy Now buttons, because again, if
+
+00:07:06.791 --> 00:07:11.305
+it&#x27;s just an adversary on the internet-- they haven&#x27;t taken over amazon.com.
+
+00:07:11.305 --> 00:07:14.005
+They haven&#x27;t taken over your computer itself.
+
+00:07:14.005 --> 00:07:19.108
+They are just trying to trick you into visiting a web page of their own that has
+
+00:07:19.108 --> 00:07:20.065
+HTML like this.
+
+00:07:20.065 --> 00:07:22.145
+They won&#x27;t know what value to put there.
+
+00:07:22.145 --> 00:07:27.978
+Now, they can try to guess, and maybe they could guess &quot;1234abcd,&quot; but assuming it&#x27;s
+
+00:07:27.978 --> 00:07:33.811
+more random than that, the odds that that adversary guesses your CSRF token value is
+
+00:07:33.811 --> 00:07:39.575
+just so small and low probability that it&#x27;s just not going to happen realistically.
+
+00:07:39.575 --> 00:07:44.069
+So now, even if you visit a web page that contains this HTML, even if it has some
+
+00:07:44.069 --> 00:07:48.620
+JavaScript that automatically submits the form, because the adversary doesn&#x27;t know
+
+00:07:48.620 --> 00:07:52.393
+the value of this CSRF token, amazon.com can just ignore the request
+
+00:07:52.393 --> 00:07:53.725
+to buy that product now.
+
+00:07:53.725 --> 00:07:57.365
+And they can throw up an error message or say something went wrong or the like.
+
+00:07:57.365 --> 00:08:03.068
+But the point is that only the real amazon.com should be able to generate and
+
+00:08:03.068 --> 00:08:05.365
+remember this CSRF token value.
+
+00:08:05.365 --> 00:08:11.183
+And so therefore, they can validate server-side that it&#x27;s indeed you who intends to
+
+00:08:11.183 --> 00:08:12.445
+buy something now.

@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.099 --> 00:00:06.266
+Then there is another norm that&#x27;s named-- has an F.
+
+00:00:06.266 --> 00:00:09.349
+And it&#x27;s named after Frobenius.
+
+00:00:09.349 --> 00:00:10.209
+Sorry about that.
+
+00:00:13.689 --> 00:00:16.699
+And what is that norm?
+
+00:00:16.699 --> 00:00:22.802
+That norm looks at all the entries in the matrix-- just like it was a long vector--
+
+00:00:22.802 --> 00:00:25.669
+and squares them all, and adds them up.
+
+00:00:25.669 --> 00:00:28.999
+So in a way, it&#x27;s like the 2 norm for a vector.
+
+00:00:28.999 --> 00:00:33.019
+It&#x27;s-- so the squared-- or shall I put square root?
+
+00:00:33.019 --> 00:00:34.129
+Maybe I should.
+
+00:00:34.129 --> 00:00:40.829
+It&#x27;s the square root of all the little people in the matrix.
+
+00:00:40.829 --> 00:00:48.769
+So a1, n squared, plus the next a2, 1 squared, and so on.
+
+00:00:48.769 --> 00:00:52.199
+You finally get to a-m-n squared.
+
+00:00:52.199 --> 00:00:57.319
+You just treat the matrix like a long vector.
+
+00:00:57.319 --> 00:01:02.679
+And take this square root just like so.
+
+00:01:02.679 --> 00:01:04.849
+That&#x27;s the Frobenius norm.
+
+00:01:05.556 --> 00:01:11.951
+And then somebody asked a good question after class on Wednesday, what has that got
+
+00:01:11.951 --> 00:01:13.646
+to do with the sigmas?
+
+00:01:13.646 --> 00:01:21.972
+Because my point was that these norms are the guys that go with the sigmas, that
+
+00:01:21.972 --> 00:01:27.176
+have nice formulas for the sigmas, and here it is.
+
+00:01:27.176 --> 00:01:31.116
+It&#x27;s the square root of the sum of the squares of all the sigmas.
+
+00:01:36.086 --> 00:01:38.846
+So let me write Frobenius again.
+
+00:01:43.766 --> 00:01:51.886
+But this notation with an F is now pretty standard, and we should be able to see why
+
+00:01:51.886 --> 00:01:55.542
+that number is the same as that number.
+
+00:01:55.542 --> 00:01:59.625
+So traces are going to come into this little problem.
+
+00:01:59.625 --> 00:02:05.070
+Now there&#x27;s another formula for the Frobenius norm-- even shorter-- well, certainly
+
+00:02:05.070 --> 00:02:08.415
+shorter than this one-- involving a sum of squares.
+
+00:02:08.415 --> 00:02:10.995
+And what&#x27;s that one?
+
+00:02:10.995 --> 00:02:15.785
+What&#x27;s the other way to get the same answer?
+
+00:02:15.785 --> 00:02:19.685
+If I look at the SVD-- look at singular values.
+
+00:02:19.685 --> 00:02:26.505
+I think that this is also equal to the sum square of all the singular values.
+
+00:02:32.465 --> 00:02:38.755
+So it&#x27;s three nice expressions for the Frobenius norm.
+
+00:02:38.755 --> 00:02:42.805
+The nice ones involve A transpose A, or AA transpose.
+
+00:02:42.805 --> 00:02:48.340
+And of course, that connects to the singular values, because what are-- what&#x27;s the
+
+00:02:48.340 --> 00:02:53.403
+connection between singular values and those-- and these guys-- A transpose
+
+00:02:53.403 --> 00:02:54.685
+A, or AA transpose?
+
+00:02:54.685 --> 00:03:03.225
+The singular values are the-- or the singular values squared are the--
+
+00:03:03.225 --> 00:03:04.175
+Eigenvalues.
+
+00:03:04.175 --> 00:03:06.635
+Eigenvalues of A transpose A.
+
+00:03:06.635 --> 00:03:14.609
+And then when I add up the trace, I&#x27;m adding up the eigenvalues and that&#x27;s the--
+
+00:03:14.609 --> 00:03:18.695
+that gives me the Frobenius norm squared.
+
+00:03:19.167 --> 00:03:22.552
+So here I&#x27;m multiplying every column by the matrix Q.
+
+00:03:22.552 --> 00:03:24.602
+What happens to the length of
+
+00:03:24.602 --> 00:03:26.906
+the column when I multiply it by q?
+
+00:03:26.906 --> 00:03:28.076
+It doesn&#x27;t change.
+
+00:03:28.076 --> 00:03:29.396
+Doesn&#x27;t change.
+
+00:03:29.396 --> 00:03:33.146
+So I could add up the length of the columns all squared.
+
+00:03:33.146 --> 00:03:35.826
+Here I wrote it in terms of rows.
+
+00:03:35.826 --> 00:03:40.226
+But I could have reordered that, and got it in terms of columns.
+
+00:03:40.226 --> 00:03:51.789
+That&#x27;s because the length of Q times any vector squared is the same
+
+00:03:51.789 --> 00:03:55.586
+as the vector squared.
+
+00:03:55.586 --> 00:04:03.296
+And these-- take these to be the columns of A.
+
+00:04:03.296 --> 00:04:10.176
+So for column by column, the multiplication by Q doesn&#x27;t change the length.
+
+00:04:10.176 --> 00:04:17.556
+And then when I add up all the columns squared, I get the Frobenius norm squared.
+
+00:04:17.556 --> 00:04:24.258
+And another way to say it-- let&#x27;s make that connection between this fact-- that Q
+
+00:04:24.258 --> 00:04:30.546
+didn&#x27;t change the Frobenius norm-- and this fact, that the Frobenius norm is
+
+00:04:30.546 --> 00:04:33.276
+expressed in terms of the sigmas.
+
+00:04:33.276 --> 00:04:37.216
+So what does Q do to the sigmas?
+
+00:04:37.216 --> 00:04:41.956
+I want to see in another way the answer to why.
+
+00:04:41.956 --> 00:04:47.156
+So if I have a matrix A with singular values, I multiply by Q-- what
+
+00:04:47.156 --> 00:04:49.526
+happens to the singular values?
+
+00:04:49.526 --> 00:04:50.486
+Don&#x27;t change.
+
+00:04:50.486 --> 00:04:51.836
+Don&#x27;t change.
+
+00:04:51.836 --> 00:04:52.706
+Don&#x27;t change.
+
+00:04:52.706 --> 00:04:55.292
+That&#x27;s the key point about singular values.

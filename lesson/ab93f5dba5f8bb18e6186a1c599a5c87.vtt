@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.104 --> 00:00:04.764
+So with that said, what we&#x27;ve just introduced then is this idea of a session
+
+00:00:04.764 --> 00:00:09.793
+whereby, because of how HTTP works and because of how cookies can be sent back and
+
+00:00:09.793 --> 00:00:14.515
+forth from browsers and servers, and because Flask is used by so many people,
+
+00:00:14.515 --> 00:00:19.544
+they&#x27;ve implemented all of the functionality for us to keep track of those cookies
+
+00:00:19.544 --> 00:00:22.304
+and reading them and figuring out who is who.
+
+00:00:22.304 --> 00:00:27.597
+What&#x27;s nice about the session global variable is that you can implement one web
+
+00:00:27.597 --> 00:00:33.091
+application, and if you want to store something in memory for a specific user, you
+
+00:00:33.091 --> 00:00:38.586
+can store it in the session dictionary instead of in a global variable, instead of
+
+00:00:38.586 --> 00:00:39.524
+in a database.
+
+00:00:39.524 --> 00:00:42.825
+So if you want to keep track of who is logged in on a per browser
+
+00:00:42.825 --> 00:00:43.994
+basis, you use session.
+
+00:00:43.994 --> 00:00:48.400
+If by contrast, you were to use a global variable like registrants like we did a
+
+00:00:48.400 --> 00:00:52.917
+little bit ago, every user of your website would have access to that memory, which
+
+00:00:52.917 --> 00:00:53.744
+you don&#x27;t want.
+
+00:00:54.417 --> 00:00:59.780
+Sessions are this feature whereby browsers and servers have a persistent connection
+
+00:00:59.780 --> 00:01:03.657
+to each other even though HTTP is what we&#x27;ll call stateless.
+
+00:01:03.817 --> 00:01:05.937
+So stateless just means that you don&#x27;t have a constant.
+
+00:01:06.097 --> 00:01:10.118
+Connection to the server when you are using a website and that&#x27;s not always true and
+
+00:01:10.118 --> 00:01:13.996
+nowadays you sometimes do have a consistent, a persistent connection, but cookies
+
+00:01:13.996 --> 00:01:18.017
+allow you to close your laptop, even shut down your computer, come back the next day
+
+00:01:18.017 --> 00:01:21.847
+and still have the illusion of being connected just as you were the previous day
+
+00:01:21.847 --> 00:01:24.337
+because of this virtual presentation of hand stamps.
+
+00:01:24.497 --> 00:01:28.487
+So a session more concretely, you can think of in Python as a
+
+00:01:28.487 --> 00:01:30.057
+dictionary of key value.
+
+00:01:30.217 --> 00:01:33.607
+Pairs that you can associate with each and every user.
+
+00:01:33.817 --> 00:01:38.540
+That is to say, when I log into a website that is using sessions implemented with
+
+00:01:38.540 --> 00:01:43.089
+cookies, they can store any number of key value pairs about me in the server&#x27;s
+
+00:01:43.089 --> 00:01:47.871
+memory and my presentation of the hand stamp will ensure that they keep, they know
+
+00:01:47.871 --> 00:01:50.087
+which key value pairs to assign to me.
+
+00:01:50.381 --> 00:01:53.261
+And in fact here is maybe the better metaphor for what a session is.
+
+00:01:53.431 --> 00:01:57.013
+A session essentially gives you the ability to implement a shopping cart like this,
+
+00:01:57.013 --> 00:02:00.421
+where the shopping cart, of course, in the real world is specific to each user.
+
+00:02:00.631 --> 00:02:04.777
+Like if I&#x27;m on Amazon.com and Kelly&#x27;s on Amazon.com and both logged in, we obviously
+
+00:02:04.777 --> 00:02:08.775
+don&#x27;t see the contents of each other&#x27;s carts, and that&#x27;s because we have separate
+
+00:02:08.775 --> 00:02:12.871
+cookies on our hands and so flask or whatever Amazon is using creates the illusion.
+
+00:02:12.961 --> 00:02:17.707
+In that we each have our own global dictionary called session in which Amazon can
+
+00:02:17.707 --> 00:02:21.691
+store any key value pairs it wants like what&#x27;s in our shopping cart.

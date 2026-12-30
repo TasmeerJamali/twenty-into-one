@@ -1,0 +1,235 @@
+WEBVTT
+
+00:00:00.911 --> 00:00:16.011
+So a recurrence is said to be linear if it is of the form f of n equals a constant
+
+00:00:16.011 --> 00:00:31.295
+a1 times f of n minus 1 plus a2 times f of n minus 2 plus dot dot dot d&#x27;th constant
+
+00:00:31.295 --> 00:00:36.158
+ad times f of n minus d.
+
+00:00:36.158 --> 00:00:46.579
+And we could simplify that as the sum i equals 1 to d of a
+
+00:00:46.579 --> 00:00:51.551
+sub i times f of n minus i.
+
+00:00:51.551 --> 00:00:58.209
+And the constants are fixed here, so for fixed a sub i and d.
+
+00:00:58.209 --> 00:01:00.587
+So the number of terms
+
+00:01:00.587 --> 00:01:07.471
+has to be a constant, and each coefficient has to be a constant.
+
+00:01:07.471 --> 00:01:08.991
+Can&#x27;t vary.
+
+00:01:08.991 --> 00:01:13.831
+And we define d to be the order of the recurrence.
+
+00:01:13.831 --> 00:01:17.261
+So d is the order of the recurrence.
+
+00:01:19.781 --> 00:01:21.751
+OK?
+
+00:01:21.751 --> 00:01:25.621
+And you can see, of course, that Fibonacci&#x27;s recurrence is linear.
+
+00:01:25.621 --> 00:01:28.041
+What&#x27;s its order?
+
+00:01:28.041 --> 00:01:29.151
+2.
+
+00:01:29.151 --> 00:01:31.841
+And the coefficients, the a&#x27;s, are just 1.
+
+00:01:31.841 --> 00:01:33.667
+So it&#x27;s a simple linear recurrence.
+
+00:01:33.667 --> 00:01:37.323
+Well, actually, before we do that, can you see the difference between this
+
+00:01:37.323 --> 00:01:40.457
+recurrence, linear, and divide-and-conquer recurrences?
+
+00:01:43.497 --> 00:01:45.367
+Right?
+
+00:01:45.367 --> 00:01:48.437
+What do I have here inside for a divide-and-conquer recurrence?
+
+00:01:51.717 --> 00:01:53.957
+I get a fraction of n, right?
+
+00:01:53.957 --> 00:01:57.956
+And here, I&#x27;m subtracting a constant from n, usually like 1, 2, 3,
+
+00:01:57.956 --> 00:01:59.047
+an integer from n.
+
+00:01:59.047 --> 00:02:03.257
+So linear is when inside you have n minus 1, n minus 2.
+
+00:02:03.257 --> 00:02:06.267
+Divide and conquer, you got n/2 or 3/4 n.
+
+00:02:06.267 --> 00:02:10.152
+And it makes a huge difference in the solution.
+
+00:02:10.167 --> 00:02:15.088
+Now, what we&#x27;re going to do to do it this first time ourselves, and we don&#x27;t have
+
+00:02:15.088 --> 00:02:17.636
+the formula, is to use guess and verify.
+
+00:02:17.636 --> 00:02:21.636
+So we&#x27;re going to guess a solution and check that it works.
+
+00:02:21.636 --> 00:02:24.916
+And we&#x27;re going to guess, really, a class of solutions.
+
+00:02:24.916 --> 00:02:31.571
+We&#x27;re going to try f of n is an exponential in n, alpha to the n
+
+00:02:31.571 --> 00:02:34.066
+for some constant alpha.
+
+00:02:40.196 --> 00:02:44.618
+Now, we&#x27;re going to figure out what alpha is as we go along
+
+00:02:44.618 --> 00:02:47.016
+during the verification process.
+
+00:02:47.016 --> 00:02:47.516
+All right?
+
+00:02:47.516 --> 00:02:52.716
+So let&#x27;s try to verify this guess and plug it in.
+
+00:02:52.716 --> 00:02:58.486
+We know that f of n is f of n minus 1 plus f of n minus 2.
+
+00:02:58.486 --> 00:03:02.006
+Well, let&#x27;s plug that in and see what we get.
+
+00:03:02.006 --> 00:03:09.340
+That gives us alpha to the n equals alpha to the n minus 1 plus alpha to
+
+00:03:09.340 --> 00:03:10.766
+the n minus 2.
+
+00:03:10.766 --> 00:03:11.596
+All right?
+
+00:03:11.596 --> 00:03:20.542
+Now, that means I can divide by alpha to the n minus 2, and I get alpha squared
+
+00:03:20.542 --> 00:03:22.806
+equals alpha plus 1.
+
+00:03:22.806 --> 00:03:27.106
+And now I can use the quadratic formula to solve for alpha.
+
+00:03:27.106 --> 00:03:27.606
+All right?
+
+00:03:27.606 --> 00:03:38.123
+That means that alpha squared minus alpha minus 1 equals 0, which means that alpha
+
+00:03:38.123 --> 00:03:48.768
+equals-- minus minus 1 is 1 plus or minus the square root of-- minus 1 squared is 1
+
+00:03:48.768 --> 00:03:51.846
+minus 4ac plus 4 over 2.
+
+00:03:51.846 --> 00:03:52.346
+OK?
+
+00:03:52.346 --> 00:03:56.876
+So there&#x27;s two possible solutions here.
+
+00:03:56.876 --> 00:03:59.796
+This is 1 plus or minus the square root of 5 over 2.
+
+00:04:02.556 --> 00:04:08.588
+So it works if f of n equals either-- well, we&#x27;ll call the roots here
+
+00:04:08.588 --> 00:04:10.336
+alpha 1 and alpha 2.
+
+00:04:11.292 --> 00:04:14.538
+So there&#x27;s two parts to a recurrence.
+
+00:04:14.538 --> 00:04:24.031
+There&#x27;s this part, OK, and there&#x27;s the boundary conditions-- f(0) equals
+
+00:04:24.031 --> 00:04:26.668
+0 and f(1) equals 1.
+
+00:04:26.668 --> 00:04:28.868
+There are really two parts to it.
+
+00:04:28.868 --> 00:04:34.042
+If you change the boundary conditions, you would change the rest
+
+00:04:34.042 --> 00:04:35.658
+of the terms, right?
+
+00:04:35.658 --> 00:04:42.715
+If I started with 10 and 20, f of 2 would be 30, OK, if I&#x27;m using this recurrence
+
+00:04:42.715 --> 00:04:45.938
+form for n bigger than or equal to 2.
+
+00:04:45.938 --> 00:04:51.134
+Now, so when I&#x27;m computing a solution, first I&#x27;m saying, let&#x27;s ignore the boundary
+
+00:04:51.134 --> 00:04:55.188
+conditions and look at all the recurrences that share this part.
+
+00:04:55.188 --> 00:05:00.998
+And that family of recurrences, I&#x27;m claiming, have these solutions.
+
+00:05:00.998 --> 00:05:06.427
+This is the solution space if I just worry about this part and
+
+00:05:06.427 --> 00:05:08.878
+not the boundary conditions.
+
+00:05:08.878 --> 00:05:16.781
+Now, once I plug the boundary conditions in, that determines which values of c1 and
+
+00:05:16.781 --> 00:05:17.638
+c2 I get.
+
+00:05:17.638 --> 00:05:23.532
+And so if I take the version of the recurrence where f(0) is 0 and f(1) is 1, then
+
+00:05:23.532 --> 00:05:29.138
+c1 is going to be 1 over root 5, and c2 is going to be negative 1 over root 5.
+
+00:05:29.138 --> 00:05:36.771
+If I use this recurrence with f(0) equals 10 and f(1) equals 20, I get different
+
+00:05:36.771 --> 00:05:40.778
+constants, but these powers stay the same.
+
+00:05:40.778 --> 00:05:44.906
+In fact, maybe we&#x27;ll make an exercise like that from the problem set to figure out
+
+00:05:44.906 --> 00:05:46.868
+what it is if I started with 10 and 20.
+
+00:05:46.868 --> 00:05:47.438
+OK?
+
+00:05:47.438 --> 00:05:52.994
+So that&#x27;s what the constants have to do-- they come from the boundary condition,
+
+00:05:52.994 --> 00:05:54.292
+which is sort of a cool fact.

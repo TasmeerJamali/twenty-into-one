@@ -1,0 +1,370 @@
+WEBVTT
+
+00:00:00.026 --> 00:00:04.715
+And it really encompasses a number of different types of tasks all under the broad
+
+00:00:04.715 --> 00:00:09.405
+heading of natural language processing, the idea of coming up with algorithms that
+
+00:00:09.405 --> 00:00:13.236
+allow our AI to be able to process and understand natural language.
+
+00:00:13.236 --> 00:00:16.652
+So these tasks vary in terms of the types of tasks we might want an AI to perform,
+
+00:00:16.652 --> 00:00:19.026
+and therefore, the types of algorithms that we might use.
+
+00:00:19.026 --> 00:00:21.649
+Them but some common tasks that you might see are
+
+00:00:21.649 --> 00:00:23.576
+things like automatic summarization.
+
+00:00:23.576 --> 00:00:27.505
+You give an AI a long document, and you would like for the AI to be able to
+
+00:00:27.505 --> 00:00:31.801
+summarize it, come up with a shorter representation of the same idea, but still in
+
+00:00:31.801 --> 00:00:34.106
+some kind of natural language, like English.
+
+00:00:34.106 --> 00:00:38.724
+Something like information extraction-- given a whole corpus of information in some
+
+00:00:38.724 --> 00:00:43.286
+body of documents or on the internet, for example, we&#x27;d like for our AI to be able
+
+00:00:43.286 --> 00:00:47.849
+to extract some sort of meaningful semantic information out of all of that content
+
+00:00:47.849 --> 00:00:49.796
+that it&#x27;s able to look at and read.
+
+00:00:49.796 --> 00:00:53.219
+Language identification-- the task of, given a page, can you figure out what
+
+00:00:53.219 --> 00:00:54.886
+language that document is written in?
+
+00:00:54.886 --> 00:00:58.432
+This is the type of thing you might see if you use a web browser where, if you open
+
+00:00:58.432 --> 00:01:01.935
+up a page in another language, that web browser might ask you, oh, I think it&#x27;s in
+
+00:01:01.935 --> 00:01:05.396
+this language-- would you like me to translate into English for you, for example?
+
+00:01:05.396 --> 00:01:09.526
+And that language identification process is a task that our AI needs to be able to
+
+00:01:09.526 --> 00:01:13.757
+do, which is then related then to machine translation, the process of taking text in
+
+00:01:13.757 --> 00:01:17.938
+one language and translating it into another language-- which there&#x27;s been a lot of
+
+00:01:17.938 --> 00:01:21.816
+research and development on really over the course of the last several years.
+
+00:01:21.816 --> 00:01:26.505
+And it keeps getting better, in terms of how it is that AI is able to take text in
+
+00:01:26.505 --> 00:01:30.336
+one language and transform that text into another language as well.
+
+00:01:30.336 --> 00:01:33.656
+In addition to that, we have topics like named entity recognition.
+
+00:01:33.656 --> 00:01:37.166
+Given some sequence of text, can you pick out what the named entities are?
+
+00:01:37.166 --> 00:01:41.415
+These are names of companies, or names of people, or names of locations for example,
+
+00:01:41.415 --> 00:01:44.906
+which are often relevant or important parts of a particular document.
+
+00:01:44.906 --> 00:01:48.868
+Speech recognition as a related task not to do with the text that is written, but
+
+00:01:48.868 --> 00:01:52.684
+text that is spoken-- being able to process audio and figure out, what are the
+
+00:01:52.684 --> 00:01:54.396
+actual words that are spoken there?
+
+00:01:54.500 --> 00:01:58.747
+Well, we need to take our input and somehow separate it into all
+
+00:01:58.747 --> 00:02:00.394
+of the individual words.
+
+00:02:00.394 --> 00:02:05.259
+And this is a process generally known as tokenization, the task of splitting up some
+
+00:02:05.259 --> 00:02:09.024
+sequence into distinct pieces, where we call those pieces tokens.
+
+00:02:09.024 --> 00:02:12.064
+Most commonly, this refers to something like word tokenization.
+
+00:02:12.064 --> 00:02:16.297
+I have some sequence of text and I want to split it up into all of the words that
+
+00:02:16.297 --> 00:02:17.190
+show up in that text.
+
+00:02:17.208 --> 00:02:22.431
+And so if I had a sentence like, whatever remains, however improbable, must be the
+
+00:02:22.431 --> 00:02:24.652
+truth, how would I tokenize this?
+
+00:02:24.652 --> 00:02:28.415
+Well, the naive approach is just to say, anytime you see a space, go
+
+00:02:28.415 --> 00:02:29.632
+ahead and split it up.
+
+00:02:29.632 --> 00:02:33.832
+We&#x27;re going to split up this particular string just by looking for spaces.
+
+00:02:33.832 --> 00:02:38.871
+And what we get when we do that is a sentence like this-- whatever remains, however
+
+00:02:38.871 --> 00:02:40.692
+improbable, must be the truth.
+
+00:02:40.692 --> 00:02:44.960
+But what you&#x27;ll notice here is that, if we just split things up in terms of where
+
+00:02:44.960 --> 00:02:47.962
+the spaces are, we end up keeping the punctuation around.
+
+00:02:47.962 --> 00:02:49.992
+There&#x27;s a comma after the word remains.
+
+00:02:49.992 --> 00:02:53.062
+There&#x27;s a comma after improbable, a period after truth.
+
+00:02:53.062 --> 00:02:57.173
+And this poses a little bit of a challenge, when we think about trying to tokenize
+
+00:02:57.173 --> 00:03:01.334
+things into individual words, because if you&#x27;re comparing words to each other, this
+
+00:03:01.334 --> 00:03:05.495
+word truth with a period after it-- if you just string compare it, it&#x27;s going to be
+
+00:03:05.495 --> 00:03:08.302
+different from the word truth without a period after it.
+
+00:03:08.302 --> 00:03:12.251
+And so this punctuation can sometimes pose a problem for us, and so we might want
+
+00:03:12.251 --> 00:03:16.004
+some way of dealing with it-- either treating punctuation as a separate token
+
+00:03:16.004 --> 00:03:19.952
+altogether or maybe removing that punctuation entirely from our sequence as well.
+
+00:03:19.952 --> 00:03:22.052
+So that might be something we want to do.
+
+00:03:22.386 --> 00:03:27.640
+So to deal with that, we&#x27;ll introduce the notion of an n-gram, and an n-gram, more
+
+00:03:27.640 --> 00:03:32.126
+generally, just refers to some sequence of n items inside of our text.
+
+00:03:32.126 --> 00:03:34.596
+And those items might take various different forms.
+
+00:03:34.596 --> 00:03:38.482
+We can have character n-grams, which are just a contiguous sequence of n
+
+00:03:38.482 --> 00:03:43.016
+characters-- so three characters in a row, for example, or four characters in a row.
+
+00:03:43.016 --> 00:03:48.770
+We can also have word n-grams, which are a contiguous sequence of n words in a row
+
+00:03:48.770 --> 00:03:51.086
+from a particular sample of text.
+
+00:03:51.086 --> 00:03:55.124
+And these end up proving quite useful, and you can choose our n to decide how many
+
+00:03:55.124 --> 00:03:56.946
+how long is our sequence going to be.
+
+00:03:56.946 --> 00:04:01.416
+So when n is 1, we&#x27;re just looking at a single word or a single character.
+
+00:04:01.416 --> 00:04:05.006
+And that is what we might call a unigram, just one item.
+
+00:04:05.006 --> 00:04:09.357
+If we&#x27;re looking at two characters or two words, that&#x27;s generally called a bigram--
+
+00:04:09.357 --> 00:04:13.446
+so an n-gram where n is equal to 2, looking at two words that are consecutive.
+
+00:04:13.446 --> 00:04:17.650
+And then, if there are three items, you might imagine we&#x27;ll often call those
+
+00:04:17.650 --> 00:04:21.467
+trigrams-- so three characters in a row or three words that happen to
+
+00:04:21.467 --> 00:04:23.016
+be in a contiguous sequence.
+
+00:04:23.052 --> 00:04:25.842
+What are the trigrams that we can extract from the sentence?
+
+00:04:25.842 --> 00:04:30.918
+If we&#x27;re looking at sequences of three words, well, the first trigram would be how
+
+00:04:30.918 --> 00:04:33.642
+often have-- just a sequence of three words.
+
+00:04:33.642 --> 00:04:36.682
+And then we can look at the next trigram, often have I.
+
+00:04:36.682 --> 00:04:38.952
+The next trigram is have I said.
+
+00:04:38.952 --> 00:04:43.958
+Then I said to, said to you, to you that, for example-- those are all trigrams of
+
+00:04:43.958 --> 00:04:48.162
+words, sequences of three contiguous words that show up in the text.
+
+00:04:48.162 --> 00:04:53.057
+And extracting those bigrams and trigrams, or n-grams more generally, turns out to
+
+00:04:53.057 --> 00:04:57.892
+be quite helpful, because often, when we&#x27;re dealing with analyzing a lot of text,
+
+00:04:57.892 --> 00:05:02.727
+it&#x27;s not going to be particularly meaningful for us to try and analyze the entire
+
+00:05:02.727 --> 00:05:03.742
+text at one time.
+
+00:05:03.742 --> 00:05:08.737
+But instead, we want to segment that text into pieces that we can begin to do some
+
+00:05:08.737 --> 00:05:13.610
+analysis of-- that our AI might never have seen this entire sentence before, but
+
+00:05:13.610 --> 00:05:18.667
+it&#x27;s probably seen the trigram to you that before, because to you that is something
+
+00:05:18.667 --> 00:05:22.992
+that might have come up in other documents that our AI has seen before.
+
+00:05:22.992 --> 00:05:27.905
+And therefore, it knows a little bit about that particular sequence of three words
+
+00:05:27.905 --> 00:05:32.699
+in a row-- or something like have I said, another example of another sequence of
+
+00:05:32.699 --> 00:05:36.774
+three words that&#x27;s probably quite popular, in terms of where you see
+
+00:05:36.774 --> 00:05:38.632
+it inside the English language.
+
+00:05:38.632 --> 00:05:42.182
+So we&#x27;d like some way to be able to extract these sorts of n-grams.
+
+00:05:42.333 --> 00:05:44.137
+So let&#x27;s take a look at an example of that.
+
+00:05:44.137 --> 00:05:50.707
+How can we use NLTK to try to get access to information about n-grams.
+
+00:05:50.707 --> 00:05:53.827
+So here we&#x27;re going to open up ngrams.py.
+
+00:05:53.827 --> 00:05:58.662
+And this is a python program that&#x27;s going to load a corpus of data, just some text
+
+00:05:58.662 --> 00:06:00.667
+files, into our computer&#x27;s memory.
+
+00:06:00.667 --> 00:06:05.342
+And then we&#x27;re going to use NLTK&#x27;s n-gram&#x27;s function, which is going to go through
+
+00:06:05.342 --> 00:06:09.847
+the corpus of text, pulling out all of the n-grams for a particular value of n.
+
+00:06:09.847 --> 00:06:15.563
+And then by using python&#x27;s counter class, we&#x27;re going to figure out what are the
+
+00:06:15.563 --> 00:06:19.637
+most common n-grams inside of this entire corpus of text.
+
+00:06:19.637 --> 00:06:23.525
+And we&#x27;re going to need a dataset in order to do this, and I&#x27;ve prepared a dataset
+
+00:06:23.525 --> 00:06:25.517
+of some of the stories of Sherlock Holmes.
+
+00:06:25.517 --> 00:06:29.267
+So it&#x27;s just a bunch of text files, a lot of words for it to analyze.
+
+00:06:29.267 --> 00:06:34.930
+And as a result, we&#x27;ll get a sense for what sequences of two words or three words
+
+00:06:34.930 --> 00:06:37.937
+tend to be most common in natural language.
+
+00:06:37.937 --> 00:06:39.017
+So let&#x27;s give this a try.
+
+00:06:39.017 --> 00:06:42.797
+We&#x27;ll go into my n-grams directory and we&#x27;ll run ngrams.py.
+
+00:06:42.797 --> 00:06:44.747
+We&#x27;ll try an n value of two.
+
+00:06:44.747 --> 00:06:47.267
+So we&#x27;re looking for sequences of two words in a row.
+
+00:06:47.267 --> 00:06:51.077
+And we&#x27;ll use our corpus of stories from Sherlock Holmes.
+
+00:06:51.077 --> 00:06:55.522
+And when we run this program, we get a list of the most common n-grams where n is
+
+00:06:55.522 --> 00:06:57.827
+equal to two, otherwise known as a bigram.
+
+00:06:57.827 --> 00:07:00.147
+So the most common one is, of the.
+
+00:07:00.147 --> 00:07:04.097
+That&#x27;s a sequence of two words that appears quite frequently in natural language.
+
+00:07:04.097 --> 00:07:06.287
+Then, in the, and, it was.
+
+00:07:06.287 --> 00:07:10.187
+These are all common sequences of two words that appear in a row.
+
+00:07:10.187 --> 00:07:14.607
+Let&#x27;s instead now try running n-grams with n equal to three.
+
+00:07:14.607 --> 00:07:17.247
+Let&#x27;s get all of the trigrams and see what we get.
+
+00:07:17.247 --> 00:07:23.277
+And now we see the most common trigrams are, it was a, one of the, I think that.
+
+00:07:23.277 --> 00:07:27.333
+These are all sequences of three words that appear quite frequently.

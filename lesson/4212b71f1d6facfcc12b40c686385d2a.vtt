@@ -1,0 +1,220 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.905
+You are given a set that consists of n elements and you&#x27;re supposed to take those n
+
+00:00:07.905 --> 00:00:11.335
+elements and put them in a sequence.
+
+00:00:11.335 --> 00:00:13.575
+That is to order them.
+
+00:00:13.575 --> 00:00:18.845
+Any possible ordering of those elements is called a permutation.
+
+00:00:18.845 --> 00:00:25.739
+So for example, if we have the set 1, 2, 3, 4, a possible permutation is the list 2,
+
+00:00:25.739 --> 00:00:26.395
+3, 4, 1.
+
+00:00:29.845 --> 00:00:31.965
+That&#x27;s one possible permutation.
+
+00:00:31.965 --> 00:00:35.792
+And there&#x27;s lots of possible permutations, of course, the question is
+
+00:00:35.792 --> 00:00:36.845
+how many are there.
+
+00:00:36.845 --> 00:00:42.745
+OK, let&#x27;s think about building this permutation by choosing one at a time.
+
+00:00:42.745 --> 00:00:47.615
+Which of these elements goes into each one of these slots?
+
+00:00:47.615 --> 00:00:52.445
+How many choices for the number that goes into the first slot or the elements?
+
+00:00:52.445 --> 00:00:56.965
+Well, we can choose any one of the available elements, so we have n choices.
+
+00:00:59.935 --> 00:01:05.243
+Let&#x27;s say this element goes here, having used up that element, we&#x27;re left with n
+
+00:01:05.243 --> 00:01:10.815
+minus 1 elements and we can pick any one of these and bring it into the second slot.
+
+00:01:10.815 --> 00:01:16.548
+So here we have n choices, here we&#x27;re going to have n minus 1 choices, then how many
+
+00:01:16.548 --> 00:01:19.345
+we put there will have n minus 2 choices.
+
+00:01:19.345 --> 00:01:21.505
+And you go down until the end.
+
+00:01:21.505 --> 00:01:25.165
+What happens at this point when you are to pick the last element?
+
+00:01:25.165 --> 00:01:29.355
+Well, you&#x27;ve used n minus of them, there&#x27;s only one left in your bag.
+
+00:01:29.355 --> 00:01:30.805
+You&#x27;re forced to use that one.
+
+00:01:30.805 --> 00:01:35.205
+So the last stage, you&#x27;re going to have only one choice.
+
+00:01:35.205 --> 00:01:41.967
+So, basically, the number of possible permutations is the product of all integers
+
+00:01:41.967 --> 00:01:45.305
+from n down to one, or from one up to n.
+
+00:01:45.305 --> 00:01:50.495
+And there&#x27;s a symbol that we use for this number, it&#x27;s called n factorial.
+
+00:01:50.495 --> 00:01:54.275
+So n factorial is the number of permutations of n objects.
+
+00:01:54.275 --> 00:01:59.870
+The number of ways that you can order n objects that are given to you.
+
+00:02:00.185 --> 00:02:06.775
+So now let&#x27;s get to a slightly more difficult problem.
+
+00:02:06.775 --> 00:02:13.195
+We&#x27;re given once more a set with n elements.
+
+00:02:16.425 --> 00:02:25.296
+We already know how many subsets that set has, but now we would be interested in
+
+00:02:25.296 --> 00:02:30.285
+subsets that have exactly k elements in them.
+
+00:02:30.285 --> 00:02:44.315
+So we start with our big set that has n elements, and we want to construct a subset
+
+00:02:44.315 --> 00:02:47.695
+that has k elements.
+
+00:02:47.695 --> 00:02:51.885
+Out of those n I&#x27;m going to choose k and put them in there.
+
+00:02:51.885 --> 00:02:53.985
+In how many ways can I do this?
+
+00:02:53.985 --> 00:02:59.357
+More concrete way of thinking about this problem-- you have n people in some group
+
+00:02:59.357 --> 00:03:04.794
+and you want to form a committee by picking people from that group, and you want to
+
+00:03:04.794 --> 00:03:06.825
+form a committee with k people.
+
+00:03:06.825 --> 00:03:08.265
+Where k is a given number.
+
+00:03:08.265 --> 00:03:10.475
+For example, a 5 person committee.
+
+00:03:10.475 --> 00:03:15.255
+How many 5 person committees are possible if you&#x27;re starting with 100 people?
+
+00:03:15.255 --> 00:03:16.765
+So that&#x27;s what we want to count.
+
+00:03:16.765 --> 00:03:20.015
+How many k element subsets are there?
+
+00:03:20.015 --> 00:03:23.835
+We don&#x27;t yet know the answer, but let&#x27;s give a name to it.
+
+00:03:23.835 --> 00:03:31.025
+And the name is going to be this particular symbol, which we read as n choose k.
+
+00:03:31.025 --> 00:03:34.495
+Out of n elements, we want to choose k of them.
+
+00:03:34.970 --> 00:03:40.796
+Now, a different way that I could make an ordered list-- instead of picking the
+
+00:03:40.796 --> 00:03:46.768
+people one at a time, I could first choose my k people who are going to be in the
+
+00:03:46.768 --> 00:03:49.570
+committee, and then put them in order.
+
+00:03:49.570 --> 00:03:54.259
+And tell them out of these k, you are the first, you are the second,
+
+00:03:54.259 --> 00:03:55.500
+you are the third.
+
+00:03:55.500 --> 00:04:01.070
+Starting with this k people, in how many ways can I order them?
+
+00:04:01.070 --> 00:04:03.640
+That&#x27;s the number of permutations.
+
+00:04:06.310 --> 00:04:12.102
+Starting with a set with k objects, in how many ways can I put them
+
+00:04:12.102 --> 00:04:13.830
+in a specific order?
+
+00:04:13.830 --> 00:04:16.630
+How many specific orders are there?
+
+00:04:16.630 --> 00:04:17.880
+That&#x27;s basically the question.
+
+00:04:17.880 --> 00:04:21.780
+In how many ways can I permute these k people and arrange them.
+
+00:04:21.780 --> 00:04:28.150
+So the number of ways that you can do this step is k factorial.
+
+00:04:28.150 --> 00:04:36.486
+So in how many ways can I start with a set with n elements, go through this process,
+
+00:04:36.486 --> 00:04:41.050
+and end up with a sorted list with k elements?
+
+00:04:41.050 --> 00:04:47.285
+By the rule that-- when we have stages, the total number of stages is how many
+
+00:04:47.285 --> 00:04:52.402
+choices we had in the first stage, times how many choices we had
+
+00:04:52.402 --> 00:04:54.000
+in the second stage.
+
+00:04:54.000 --> 00:05:00.380
+The number of ways that this process can happen is this times that.
+
+00:05:00.380 --> 00:05:03.830
+This is a different way that that process could happen.
+
+00:05:03.830 --> 00:05:08.130
+And the number of possible of ways is this number.
+
+00:05:08.130 --> 00:05:16.568
+No matter which way we carry out that process, in the end we have the possible ways
+
+00:05:16.568 --> 00:05:22.260
+of arranging k people out of the n that we started with.
+
+00:05:22.260 --> 00:05:28.083
+So the final answer that we get when we count should be either this,
+
+00:05:28.083 --> 00:05:29.710
+or this times that.
+
+00:05:29.710 --> 00:05:34.540
+Both are equally valid ways of counting, so both should give us the same answer.
+
+00:05:34.540 --> 00:05:37.750
+So we get this equality here.

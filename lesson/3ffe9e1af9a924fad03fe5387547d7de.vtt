@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.092 --> 00:00:03.800
+Well first and foremost, in most any programming language, you tend to have access
+
+00:00:03.800 --> 00:00:05.112
+to what are called functions.
+
+00:00:05.112 --> 00:00:09.962
+A function is like an action or a verb that lets you do something in the program.
+
+00:00:09.962 --> 00:00:13.734
+And generally speaking, any language comes with some predetermined set of
+
+00:00:13.734 --> 00:00:18.075
+functions-- some very basic actions or verbs that the computer will already know how
+
+00:00:18.075 --> 00:00:21.692
+to do for you, that the language, really, will know how to do for you.
+
+00:00:21.692 --> 00:00:26.468
+And you, the programmer, the human, can use those functions at will to get the
+
+00:00:26.468 --> 00:00:28.070
+computer to do those things.
+
+00:00:28.083 --> 00:00:31.462
+So far in the course, all the programs that we&#x27;ve been writing have been written
+
+00:00:31.462 --> 00:00:32.107
+inside of main.
+
+00:00:32.107 --> 00:00:33.397
+They&#x27;re pretty simple programs.
+
+00:00:33.397 --> 00:00:36.077
+You don&#x27;t need to have all these branches and things going on.
+
+00:00:36.077 --> 00:00:39.547
+We can just fit it all inside of main and it doesn&#x27;t get terribly overwhelming.
+
+00:00:39.547 --> 00:00:43.104
+But as the course goes on and as you begin to develop programs independently,
+
+00:00:43.104 --> 00:00:46.337
+they&#x27;re probably going to start to get a lot more than 10 or 15 lines.
+
+00:00:46.337 --> 00:00:50.537
+You might get hundreds or thousands or tens of thousands of lines of code.
+
+00:00:50.537 --> 00:00:53.827
+And it&#x27;s really not that crazy a thought.
+
+00:00:53.827 --> 00:00:58.857
+As such, it&#x27;s probably not a good idea to keep everything inside of main.
+
+00:00:58.857 --> 00:01:02.377
+It can get a little difficult to find what you&#x27;re looking for if you do that.
+
+00:01:02.377 --> 00:01:07.183
+Fortunately, though C, and pretty much every other programming language that might
+
+00:01:07.183 --> 00:01:09.527
+work with, allows us to write functions.
+
+00:01:09.527 --> 00:01:13.218
+And I&#x27;m just going to take a quick aside here to mention that functions is one area
+
+00:01:13.218 --> 00:01:14.107
+of computer science.
+
+00:01:14.107 --> 00:01:17.381
+And you&#x27;ll see many more of them at various points throughout the course
+
+00:01:17.381 --> 00:01:18.427
+and if you continue on.
+
+00:01:18.427 --> 00:01:21.417
+Where there&#x27;s a lot of synonyms for the same word.
+
+00:01:21.417 --> 00:01:22.527
+So we call the functions.
+
+00:01:22.527 --> 00:01:26.791
+But you might also hear them referred to as procedures, or methods, particularly, if
+
+00:01:26.791 --> 00:01:30.851
+you&#x27;ve ever done any object oriented programming before-- and don&#x27;t worry if you
+
+00:01:30.851 --> 00:01:33.745
+haven&#x27;t, not a big deal-- but in audit oriented languages
+
+00:01:33.745 --> 00:01:35.267
+are frequently called methods.
+
+00:01:35.267 --> 00:01:36.807
+Sometimes they&#x27;re called subroutines.
+
+00:01:36.807 --> 00:01:39.827
+But they really all refer to the same basic idea.
+
+00:01:39.958 --> 00:01:43.738
+Now, if you&#x27;re new, you might be asking, how do I know that these are functions?
+
+00:01:43.738 --> 00:01:47.345
+Well, it just so happens that functions have these identifiers you can use to
+
+00:01:47.345 --> 00:01:49.828
+determine when you&#x27;re actually looking at a function.
+
+00:01:49.828 --> 00:01:52.708
+Now, one of these identifiers are these parentheses here.
+
+00:01:52.708 --> 00:01:56.098
+Notice how I called the name of the function, print.
+
+00:01:56.098 --> 00:01:59.788
+And I followed it with parentheses, open and closed here.
+
+00:01:59.788 --> 00:02:04.955
+So when you use, or call, functions, you&#x27;re often going to type the name of the
+
+00:02:04.955 --> 00:02:08.488
+function followed by parentheses, and then some input.
+
+00:02:08.583 --> 00:02:14.000
+Now, to define your own function-- that is, to tell us what code should run when I
+
+00:02:14.000 --> 00:02:19.565
+call or use the function-- you can use the keyword called def, D-E-F, where def
+
+00:02:19.565 --> 00:02:20.974
+stands for &quot;define.&quot;
+
+00:02:20.974 --> 00:02:26.241
+So maybe because this is the main function-- I&#x27;m about to write the main function in
+
+00:02:26.241 --> 00:02:30.004
+my program-- I could just call it main, def main, like this.
+
+00:02:30.004 --> 00:02:34.162
+And I want to include an open parentheses and a closed parentheses,
+
+00:02:34.162 --> 00:02:35.404
+followed by a colon.
+
+00:02:35.404 --> 00:02:41.448
+And that then says I have a new function that I&#x27;ve defined called main that, in this
+
+00:02:41.448 --> 00:02:44.042
+case, won&#x27;t take any particular inputs.

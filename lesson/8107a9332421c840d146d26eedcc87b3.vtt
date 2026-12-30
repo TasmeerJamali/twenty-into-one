@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.082
+At least I showed you exactly what the problem behind closures were.
+
+00:00:00.082 --> 00:00:04.995
+But to explain exactly what they are it&#x27;s functions basically have access to
+
+00:00:04.995 --> 00:00:08.422
+variables that are around when functions are defined.
+
+00:00:08.422 --> 00:00:14.633
+And these functions actually retain the ability to use variables declared by a
+
+00:00:14.633 --> 00:00:18.695
+parent function even after that parent function has
+
+00:00:18.695 --> 00:00:21.402
+returned and possibly disappeared.
+
+00:00:21.402 --> 00:00:23.532
+And this is possible because of JavaScript scoping.
+
+00:00:23.708 --> 00:00:28.962
+Just because it&#x27;s not actually within scope at that point.
+
+00:00:28.962 --> 00:00:34.871
+But as we talked about in the last example, because of closures, functions that are
+
+00:00:34.871 --> 00:00:39.712
+declared have access to their variables at the point of declaration.
+
+00:00:39.712 --> 00:00:44.122
+And so now right here what is the value of i?
+
+00:00:50.732 --> 00:00:52.212
+Can anybody tell me?
+
+00:00:52.212 --> 00:00:52.832
+Five.
+
+00:00:52.832 --> 00:00:54.502
+It&#x27;s going to be five, right?
+
+00:00:54.502 --> 00:00:56.622
+Because we iterated through the numbers 0 and 5.
+
+00:00:56.622 --> 00:01:00.842
+And by the time we got to 5, that was where I was left.
+
+00:01:00.842 --> 00:01:04.072
+And since it was declared with var, a var&#x27;s lifecycle is
+
+00:01:04.072 --> 00:01:06.032
+basically until the function ends.
+
+00:01:06.032 --> 00:01:11.102
+And so line 8 right there, i has a value of 5.
+
+00:01:11.102 --> 00:01:14.252
+And so that&#x27;s what gets wrapped up in the closure at line 5.
+
+00:01:14.252 --> 00:01:19.622
+And so when we invoke line 15, it now prints out 5.
+
+00:01:19.622 --> 00:01:23.102
+Does that make sense to everybody?
+
+00:01:23.102 --> 00:01:24.182
+It&#x27;s a little bit strange.
+
+00:01:24.182 --> 00:01:25.642
+It&#x27;s hard to wrap your head around.
+
+00:01:25.642 --> 00:01:28.282
+But does that kind of makes sense to why that&#x27;s happening?

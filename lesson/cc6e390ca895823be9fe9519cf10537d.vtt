@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.204
+Well, the problem of sorting looks like this.
+
+00:00:02.204 --> 00:00:07.044
+If our input and output paradigm is to be believed, the input to the problem would
+
+00:00:07.044 --> 00:00:11.884
+be unsorted data, so randomly ordered bills or randomly ordered names and numbers.
+
+00:00:11.884 --> 00:00:13.884
+The output, though, we want to be sorted.
+
+00:00:13.884 --> 00:00:18.054
+Specifically, then, if we deal with an array-- here&#x27;s an array of numbers from 0
+
+00:00:18.054 --> 00:00:22.432
+through 7, completely unsorted, so same idea as the dollar bills, but I used smaller
+
+00:00:22.432 --> 00:00:24.204
+numbers because it&#x27;s a bit easier.
+
+00:00:24.204 --> 00:00:28.714
+The goal at hand is to get them from 0 to 7 in increasing order.
+
+00:00:28.714 --> 00:00:31.803
+But for that, we need some algorithm to actually do the
+
+00:00:31.803 --> 00:00:33.994
+sorting, the step-by-step instructions.
+
+00:00:33.994 --> 00:00:36.934
+And it turns out there&#x27;s going to be bunches of ways we can do that.
+
+00:00:37.513 --> 00:00:40.183
+So let&#x27;s talk about why we&#x27;re interested in sorting.
+
+00:00:43.323 --> 00:00:50.000
+There&#x27;s some fairly obvious applications like if you want to maintain a phone book,
+
+00:00:50.000 --> 00:00:56.597
+you&#x27;ve got a bunch of names and numbers corresponding to a telephone directory and
+
+00:00:56.597 --> 00:01:02.792
+you want to keep them in sorted order so it&#x27;s easy to search, mp3 organizers,
+
+00:01:02.792 --> 00:01:04.723
+spreadsheets, et cetera.
+
+00:01:04.723 --> 00:01:06.703
+So there&#x27;s lots of obvious applications.
+
+00:01:06.708 --> 00:01:11.400
+Selection sort is an algorithm that, as you might expect, sorts a set of elements.
+
+00:01:11.400 --> 00:01:16.190
+And algorithm recall is a step-by-step set of instructions for completing a task.
+
+00:01:16.190 --> 00:01:21.087
+In selection sort the basic idea is this, find the smallest unsorted element and add
+
+00:01:21.087 --> 00:01:23.010
+it to the end of the sorted list.
+
+00:01:23.010 --> 00:01:27.900
+Effectively what this does is build a sorted list, one element at a time.
+
+00:01:27.900 --> 00:01:33.254
+Breaking it down to pseudocode we could state this algorithm as follows, repeat this
+
+00:01:33.254 --> 00:01:35.420
+until no unsorted elements remain.
+
+00:01:35.420 --> 00:01:41.436
+Search through the unsorted data to find the smallest value, then swap the smallest
+
+00:01:41.436 --> 00:01:45.060
+value with the first element of the unsorted part.
+
+00:01:45.208 --> 00:01:50.068
+So sorting takes an array of random stuff and outputs an array of things
+
+00:01:50.068 --> 00:01:51.284
+in a sorted order.
+
+00:01:51.284 --> 00:01:54.944
+The array is size n, so it has to output an array of size n.
+
+00:01:54.944 --> 00:01:59.246
+If you can do an algorithm that runs in order n time, then that&#x27;s the best you could
+
+00:01:59.246 --> 00:02:02.114
+possibly accomplish, because you have output n elements.
+
+00:02:02.114 --> 00:02:06.288
+So the best possible time you could get for sorting is theta of n.

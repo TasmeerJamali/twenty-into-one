@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.261
+So TCP gives us one other feature, namely port numbers.
+
+00:00:04.261 --> 00:00:09.090
+Because when Brian receives that envelope, assuming he&#x27;s indeed a computer, how does
+
+00:00:09.090 --> 00:00:13.632
+he know that what&#x27;s inside of that envelope is indeed an email, versus a direct
+
+00:00:13.632 --> 00:00:18.461
+message, versus a little bit of video, versus sound, versus any other type of media.
+
+00:00:18.461 --> 00:00:22.827
+Ideally, the outside of the envelope would have a bit of a clue for him that
+
+00:00:22.827 --> 00:00:25.241
+indicates this is the type of data herein.
+
+00:00:25.241 --> 00:00:29.871
+Or more specifically, this is the program, really, that should open this envelope,
+
+00:00:29.871 --> 00:00:33.711
+the email program, the video conferencing program, or whatever else.
+
+00:00:33.711 --> 00:00:39.364
+So what Phyllis would typically do on the outside of this envelope lastly, in
+
+00:00:39.364 --> 00:00:44.943
+addition to the source address, destination address, and the memo field, the
+
+00:00:44.943 --> 00:00:48.761
+sequence number, she would also write a port number.
+
+00:00:48.761 --> 00:00:53.511
+And it turns out two of the most common port numbers in the world of TCP are these
+
+00:00:53.511 --> 00:00:55.481
+two, 80, which represents the web.
+
+00:00:55.481 --> 00:01:00.179
+That is to say, something called HTTP, more on that today, or HTTPS, which most
+
+00:01:00.179 --> 00:01:03.985
+everyone nowadays probably knows means secure, so it&#x27;s some kind
+
+00:01:03.985 --> 00:01:05.531
+of secure version of HTTP.
+
+00:01:05.531 --> 00:01:07.721
+And that number happens to be 443.
+
+00:01:07.721 --> 00:01:09.641
+There&#x27;s no mathematical significance of these.
+
+00:01:09.641 --> 00:01:10.931
+They&#x27;re just kind of arbitrary.
+
+00:01:10.931 --> 00:01:13.981
+But humans decades ago decided to standardize on these numbers.
+
+00:01:13.981 --> 00:01:19.025
+So what it means for Phyllis is that on the outside of her envelope, she should
+
+00:01:19.025 --> 00:01:24.324
+generally put a colon after the destination address and then the number of the port
+
+00:01:24.324 --> 00:01:26.751
+that she wants to receive this packet.
+
+00:01:26.751 --> 00:01:30.848
+So if she&#x27;s actually not sending an email, but maybe making a web request, and Brian
+
+00:01:30.848 --> 00:01:34.311
+is a web server and Phyllis is a web browser, she would write colon 80.
+
+00:01:34.311 --> 00:01:39.471
+Or if she&#x27;s using HTTPS securely, we would change that 80 to a 443.
+
+00:01:39.500 --> 00:01:43.696
+Well, we&#x27;re going to introduce you to a new command today, called quite
+
+00:01:43.696 --> 00:01:45.369
+appropriately HTTP server.
+
+00:01:45.369 --> 00:01:50.231
+This is a command that you can run in your terminal window that will start your very
+
+00:01:50.231 --> 00:01:52.489
+own web server by default on port 8080.
+
+00:01:52.489 --> 00:01:54.869
+8080 isn&#x27;t that special, but it tends to be a convention.
+
+00:01:54.869 --> 00:01:59.987
+Whenever you want to run a web server on a port other than 80 by default, you would
+
+00:01:59.987 --> 00:02:01.529
+just use 8080 as a go-to.
+
+00:02:01.529 --> 00:02:04.659
+But it could really be any number within a large range.
+
+00:02:04.659 --> 00:02:08.949
+Now, this HTTP server command is going to allow me to serve up some actual content.
+
+00:02:09.458 --> 00:02:12.411
+So what&#x27;s the problem or danger here?
+
+00:02:12.411 --> 00:02:17.460
+Well, it turns out that your computer can be listening for internet traffic on none
+
+00:02:17.460 --> 00:02:22.571
+of these ports, in which case it&#x27;s completely disconnected from inbound connections.
+
+00:02:22.571 --> 00:02:27.423
+But very often, computers, especially servers, are listening, so to speak, for
+
+00:02:27.423 --> 00:02:31.654
+envelopes destined for maybe port 22, maybe port 80, maybe port 443,
+
+00:02:31.654 --> 00:02:32.961
+maybe others as well.
+
+00:02:32.961 --> 00:02:37.075
+So you might think, well, that&#x27;s not great, because if these numbers are
+
+00:02:37.075 --> 00:02:40.846
+standardized, then adversaries could maybe try to access my server
+
+00:02:40.846 --> 00:02:42.161
+via those port numbers.
+
+00:02:42.161 --> 00:02:44.171
+Because they too know what they are.
+
+00:02:44.171 --> 00:02:49.428
+So you might think, all right, well, let me run my web server on a number other than
+
+00:02:49.428 --> 00:02:53.872
+80, or a number other than 443, and just choose a random number between
+
+00:02:53.872 --> 00:02:55.061
+0 and 65,000 or so.
+
+00:02:55.061 --> 00:02:58.151
+Because the odds that the adversary is going to guess that are much lower.
+
+00:02:58.151 --> 00:03:00.161
+SSH, you might consider doing the same.
+
+00:03:00.161 --> 00:03:04.694
+But unfortunately, it&#x27;s all too easy for adversaries to wage this kind of attack,
+
+00:03:04.694 --> 00:03:05.981
+known as port scanning.
+
+00:03:05.981 --> 00:03:10.947
+And recall that we did our own brute force attack in classes past on our own
+
+00:03:10.947 --> 00:03:16.305
+passwords, for instance, trying to figure out all possible passwords that might be
+
+00:03:16.305 --> 00:03:17.351
+locking a phone.
+
+00:03:17.351 --> 00:03:22.811
+And it&#x27;s not that hard to use code very much like that with a loop of some sort that
+
+00:03:22.811 --> 00:03:27.881
+just tries every possible port number between some range, roughly 0 to 65,000.
+
+00:03:27.881 --> 00:03:33.911
+So port scanning refers to the equivalent of accessing-- knocking on the door of
+
+00:03:33.911 --> 00:03:36.851
+every possible port number on a server.
+
+00:03:36.851 --> 00:03:39.791
+Now most of those doors might be closed and no one might be home.
+
+00:03:39.791 --> 00:03:44.841
+That is they might not be expecting any traffic or visitors on those numbers.
+
+00:03:44.841 --> 00:03:49.269
+But by writing software that tries all of those port numbers, you can essentially
+
+00:03:49.269 --> 00:03:52.331
+discover services that are running on certain computers.
+
+00:03:52.331 --> 00:03:54.851
+Now, hopefully, that in and of itself is not a problem.
+
+00:03:54.851 --> 00:03:59.471
+Because most likely, the purpose of these services is to be on the internet.
+
+00:03:59.471 --> 00:04:02.831
+But hopefully, these services too are using encryption.
+
+00:04:02.831 --> 00:04:04.751
+Hopefully, they&#x27;re using authentication.
+
+00:04:04.751 --> 00:04:06.561
+But that&#x27;s not always the case.

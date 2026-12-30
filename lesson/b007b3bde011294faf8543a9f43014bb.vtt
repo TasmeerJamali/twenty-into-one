@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.597 --> 00:00:05.357
+OK, so now let&#x27;s look at garbage collection.
+
+00:00:05.357 --> 00:00:08.777
+This is going to be slightly different from storage allocation.
+
+00:00:08.777 --> 00:00:13.624
+So the idea of garbage collection is to free the programmer from
+
+00:00:13.624 --> 00:00:15.367
+having to free objects.
+
+00:00:15.367 --> 00:00:19.882
+So languages like Java and Python, they have built-in garbage collectors, so the
+
+00:00:19.882 --> 00:00:24.568
+programmer doesn&#x27;t have to free stuff themselves, and this makes it easier to write
+
+00:00:24.568 --> 00:00:29.253
+programs because you don&#x27;t have to worry about double freeing and dangling pointers
+
+00:00:29.253 --> 00:00:29.987
+and so forth.
+
+00:00:33.127 --> 00:00:37.607
+So a garbage collector is going to identify and recycle the objects that the
+
+00:00:37.607 --> 00:00:41.556
+programmer can no longer access so that these memory objects can be
+
+00:00:41.556 --> 00:00:43.207
+used for future allocations.
+
+00:00:43.207 --> 00:00:47.972
+And in addition to having a built-in garbage collector, you can also create your own
+
+00:00:47.972 --> 00:00:51.547
+garbage collector in C, which doesn&#x27;t have a garbage collector.
+
+00:00:51.547 --> 00:00:55.289
+So if you have an application, you can actually create a special-purpose garbage
+
+00:00:55.289 --> 00:00:58.657
+collector that might be more efficient than a general garbage collector.
+
+00:00:59.070 --> 00:01:03.710
+OK, so for garbage collection, let&#x27;s go over some terminology.
+
+00:01:03.710 --> 00:01:09.740
+So there are three types of memory objects, roots, live objects, and dead objects.
+
+00:01:09.740 --> 00:01:14.779
+Roots are objects that are directly accessible by the program, so these are global
+
+00:01:14.779 --> 00:01:17.360
+variables, things on the stack, and so on.
+
+00:01:17.360 --> 00:01:21.980
+Then there are live objects, which are reachable by following the roots via
+
+00:01:21.980 --> 00:01:26.477
+pointers, and then finally, there are dead objects, and these objects are
+
+00:01:26.477 --> 00:01:28.880
+inaccessible via sequences of pointers.
+
+00:01:28.880 --> 00:01:31.845
+And these can be recycled because the programmer can no longer
+
+00:01:31.845 --> 00:01:33.040
+reach these dead objects.
+
+00:01:34.000 --> 00:01:38.970
+So first we need to define a graph abstraction.
+
+00:01:38.970 --> 00:01:44.110
+So let&#x27;s say we have a graph with vertices V and edges E.
+
+00:01:44.110 --> 00:01:46.087
+And the vertex at V
+
+00:01:46.087 --> 00:01:51.725
+contains all of the memory objects in memory, and the edges E
+
+00:01:51.725 --> 00:01:54.960
+are directed edges between objects.
+
+00:01:54.960 --> 00:02:00.524
+So there&#x27;s a directed edge from object A to object B if object A has a pointer to
+
+00:02:00.524 --> 00:02:01.194
+object B.
+
+00:02:01.194 --> 00:02:05.882
+And then, as we said earlier, the live objects are the ones that are
+
+00:02:05.882 --> 00:02:11.378
+reachable from the roots, so we can use a breadth-first-search-like procedure to
+
+00:02:11.378 --> 00:02:13.370
+find all of the live objects.
+
+00:02:13.370 --> 00:02:17.864
+So we just start our breadth-first search from the roots, and we&#x27;ll mark all of the
+
+00:02:17.864 --> 00:02:20.300
+objects that can be reachable from the roots.
+
+00:02:20.300 --> 00:02:28.880
+And then everything else that isn&#x27;t reached, those are available to be reclaimed.
+
+00:02:28.880 --> 00:02:32.605
+So we&#x27;re going to have a FIFO queue, First-In, First-Out
+
+00:02:32.605 --> 00:02:35.000
+queue, for our breadth-first search.
+
+00:02:35.000 --> 00:02:36.840
+This is represented as an array.
+
+00:02:36.840 --> 00:02:41.638
+And we have two pointers, one to the head of the queue and one to the
+
+00:02:41.638 --> 00:02:42.890
+tail of the queue.
+
+00:02:42.890 --> 00:02:48.050
+And here let&#x27;s look at this code, which essentially is like a breadth-first search.
+
+00:02:48.050 --> 00:02:53.144
+So we&#x27;re first going to go over all the vertices in our graph, and we&#x27;re going to
+
+00:02:53.144 --> 00:02:55.220
+check if each vertex v is a root.
+
+00:02:55.220 --> 00:03:01.788
+If it is a root, we&#x27;re going to set its mark to be 1, and we&#x27;re going to place the
+
+00:03:01.788 --> 00:03:03.550
+vertex onto the queue.
+
+00:03:03.550 --> 00:03:07.940
+And otherwise, we&#x27;re going to set the mark of v to be 0.
+
+00:03:07.940 --> 00:03:11.013
+And then while the queue is not empty, we&#x27;re going to dequeue the
+
+00:03:11.013 --> 00:03:12.290
+first thing from the queue.
+
+00:03:12.290 --> 00:03:13.616
+Let that be u.
+
+00:03:13.616 --> 00:03:17.594
+Then we&#x27;re going to look at all the outgoing neighbors of u.
+
+00:03:17.594 --> 00:03:18.257
+So these
+
+00:03:18.257 --> 00:03:22.843
+are vertices v such that there is a directed edge from u to v.
+
+00:03:22.843 --> 00:03:24.153
+We&#x27;re going to check
+
+00:03:24.153 --> 00:03:26.000
+if v&#x27;s mark is equal to 0.
+
+00:03:26.000 --> 00:03:30.505
+If it is, that means we haven&#x27;t explored it yet, so we&#x27;ll set its mark to be 1, and
+
+00:03:30.505 --> 00:03:31.970
+we place it onto the queue.
+
+00:03:31.970 --> 00:03:35.400
+And if the neighbor has already been explored, then we don&#x27;t have to do anything.
+
+00:03:36.195 --> 00:03:40.770
+There&#x27;s generational garbage collection, and this is based on the idea that many
+
+00:03:40.770 --> 00:03:45.517
+objects are short-lived, so a lot of the objects are going to be freed pretty close
+
+00:03:45.517 --> 00:03:47.405
+to the time when you allocate it.
+
+00:03:47.405 --> 00:03:52.295
+And for the ones that aren&#x27;t going to be freed, they tend to be pretty long-lived.
+
+00:03:52.295 --> 00:03:56.769
+And the idea of generational garbage collection is, instead of scanning your whole
+
+00:03:56.769 --> 00:04:00.915
+memory every time, you just do work on the younger objects most of the time.
+
+00:04:00.915 --> 00:04:05.154
+And then once in a while, you try to collect the garbage from the older objects
+
+00:04:05.154 --> 00:04:07.515
+because those tend to not change that often.

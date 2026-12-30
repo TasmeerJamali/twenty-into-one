@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.107
+But of course, if I don&#x27;t type anything in, what might happen here?
+
+00:00:05.107 --> 00:00:09.256
+This might be naive of me to assume that there&#x27;s always going to be something at
+
+00:00:09.256 --> 00:00:10.397
+location1 in sys.argv.
+
+00:00:10.397 --> 00:00:11.807
+Let me go ahead and try this.
+
+00:00:11.807 --> 00:00:13.427
+Python, name.py.
+
+00:00:13.427 --> 00:00:17.588
+And I&#x27;m not giving you my name because at this point, I might not even know that you
+
+00:00:17.588 --> 00:00:18.827
+want my name to be typed.
+
+00:00:18.827 --> 00:00:20.267
+So let me hit Enter now.
+
+00:00:20.267 --> 00:00:22.637
+And uh, oh, we see now an error.
+
+00:00:22.637 --> 00:00:25.637
+A so-called exception in Python, this one&#x27;s a new one.
+
+00:00:25.637 --> 00:00:30.587
+This one&#x27;s an index error that elaborates list index out of range.
+
+00:00:30.587 --> 00:00:34.741
+And turns out this is actually one of the most common mistakes in programming,
+
+00:00:34.741 --> 00:00:39.214
+whether you&#x27;re using a list in Python or arrays or vectors in other languages, is to
+
+00:00:39.214 --> 00:00:41.717
+try to access some element that does not exist.
+
+00:00:41.717 --> 00:00:43.397
+You try to go too far to the left.
+
+00:00:43.397 --> 00:00:48.464
+Or you try to go too far to the right in this object that is just a
+
+00:00:48.464 --> 00:00:49.977
+list of some values.
+
+00:00:49.977 --> 00:00:55.093
+So of course, the mistake here is that I&#x27;m assuming there&#x27;s going to be something at
+
+00:00:55.093 --> 00:00:57.407
+location1 when really, it&#x27;s location0.
+
+00:00:57.407 --> 00:00:59.057
+That&#x27;s the only one that has a value.
+
+00:00:59.057 --> 00:01:03.860
+But fixing this is not going to amount to doing bracket0 because now if I go ahead
+
+00:01:03.860 --> 00:01:08.721
+and rerun this program with no other words after name.py, it says Hello, my name is
+
+00:01:08.721 --> 00:01:13.524
+name.py, which is fine if we&#x27;re making a name tag for the program, but that&#x27;s not,
+
+00:01:13.524 --> 00:01:15.867
+of course, what my goal here is instead.
+
+00:01:16.106 --> 00:01:21.243
+So I could write some code like this-- for i, which is usually the name we give to
+
+00:01:21.243 --> 00:01:26.317
+some variable that is iterating, changing on each iteration-- for i in-- and then
+
+00:01:26.317 --> 00:01:27.946
+the Python range function.
+
+00:01:27.946 --> 00:01:35.766
+And range will give us a list of numbers from 0 up to but not including the value we
+
+00:01:35.766 --> 00:01:38.186
+pass in as input to range.
+
+00:01:38.186 --> 00:01:45.255
+So in effect, maybe I want i here to iterate, let&#x27;s say, from 0, maybe the zeroth
+
+00:01:45.255 --> 00:01:52.323
+index of this list, to 1, the first index of this list, to 2, the second index of
+
+00:01:52.323 --> 00:01:58.519
+this list, and then to 3, the third index of this list, again, indexing
+
+00:01:58.519 --> 00:02:00.526
+from 0 with Mario here.
+
+00:02:00.526 --> 00:02:05.836
+So to do that, I can actually pass in to range here the length of our list.
+
+00:02:05.836 --> 00:02:10.336
+Here, I&#x27;m saying, len of names, which in this case is 4.
+
+00:02:10.336 --> 00:02:14.136
+But range will give us 0, 1, 2, and 3.
+
+00:02:14.489 --> 00:02:16.829
+OK, so we got some error here.
+
+00:02:18.199 --> 00:02:21.789
+We have online 6.
+
+00:02:23.139 --> 00:02:26.519
+String index out of range phrase I.
+
+00:02:27.419 --> 00:02:28.729
+So why is that happening?
+
+00:02:29.259 --> 00:02:30.399
+Any ideas?
+
+00:02:39.849 --> 00:02:39.859
+Yeah.
+
+00:02:40.839 --> 00:02:46.438
+Yeah, so someone&#x27;s suggesting, OK, maybe instead of starting at the length of the
+
+00:02:46.438 --> 00:02:51.069
+phrase, we should be starting at the length of the phrase 1, right?
+
+00:02:51.859 --> 00:02:59.506
+So if my phrase is say 3 characters, if I actually try to begin at our index 3, that
+
+00:02:59.506 --> 00:03:06.789
+is gonna be out of bounds and so that&#x27;s why we see this out of range error here.
+
+00:03:08.009 --> 00:03:09.719
+OK, let&#x27;s try this one more time.
+
+00:03:11.589 --> 00:03:20.099
+Elephant OK, so we see it&#x27;s going backwards, but I&#x27;m missing that last character.

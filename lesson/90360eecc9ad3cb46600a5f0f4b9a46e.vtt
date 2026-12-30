@@ -1,0 +1,274 @@
+WEBVTT
+
+00:00:00.036 --> 00:00:04.866
+So what this does is clearly we can have-- we&#x27;ve updated our level maker.
+
+00:00:04.866 --> 00:00:10.632
+So rather than just having a bunch of very static bricks, we end up doing a little
+
+00:00:10.632 --> 00:00:13.656
+bit more complicated procedural generation.
+
+00:00:13.656 --> 00:00:15.126
+It&#x27;s not complicated though.
+
+00:00:15.126 --> 00:00:20.676
+Just in levelmaker.lua in Breakout6, we have a few different constants here.
+
+00:00:20.676 --> 00:00:23.886
+So solid, alternate, skip, or none.
+
+00:00:23.886 --> 00:00:25.676
+Actually, I don&#x27;t think I use skip or none.
+
+00:00:25.676 --> 00:00:27.246
+Just solid or alternate basically.
+
+00:00:27.246 --> 00:00:28.566
+We have flags now.
+
+00:00:28.566 --> 00:00:30.486
+So number of columns.
+
+00:00:30.486 --> 00:00:34.827
+And we ensure that it&#x27;s odd because even columns with generating
+
+00:00:34.827 --> 00:00:36.726
+patterns leads to asymmetry.
+
+00:00:36.726 --> 00:00:40.066
+So make sure the number of columns is odd.
+
+00:00:40.066 --> 00:00:42.856
+Generate the highest tier and the highest color based on our level.
+
+00:00:42.856 --> 00:00:47.453
+So in this case, we&#x27;ll go no higher of a tier than three because we have no higher
+
+00:00:47.453 --> 00:00:48.406
+tiers than three.
+
+00:00:48.406 --> 00:00:50.466
+It goes zero, one, two, three.
+
+00:00:50.466 --> 00:00:54.366
+And then whatever our level divided by five is, and it would just take math.floor.
+
+00:00:54.366 --> 00:00:58.559
+Math.floor takes in basically performing division and then
+
+00:00:58.559 --> 00:01:00.656
+truncating the decimal point.
+
+00:01:00.656 --> 00:01:01.446
+Well, not division.
+
+00:01:01.446 --> 00:01:04.146
+It just literally truncates the decimal point off of a number.
+
+00:01:04.146 --> 00:01:05.646
+So a level divided by five.
+
+00:01:05.646 --> 00:01:08.946
+Whatever that is before the decimal point.
+
+00:01:08.946 --> 00:01:11.806
+Level modular five plus three for the highest color.
+
+00:01:11.806 --> 00:01:12.816
+So we&#x27;ll cycle.
+
+00:01:12.816 --> 00:01:14.526
+We&#x27;ll go over and over again.
+
+00:01:14.526 --> 00:01:19.129
+Go highest color one, two, three, four, five, and then we&#x27;ll go to a new tier with
+
+00:01:19.129 --> 00:01:20.196
+level divided by 5.
+
+00:01:20.196 --> 00:01:23.814
+So basically, every five levels will increment in tier, and then we&#x27;ll
+
+00:01:23.814 --> 00:01:24.796
+start back at blue.
+
+00:01:25.528 --> 00:01:30.694
+So one thing that we&#x27;ll start talking on-- and we&#x27;ll take a break fairly soon-- is
+
+00:01:30.694 --> 00:01:32.458
+procedural level generation.
+
+00:01:32.458 --> 00:01:37.387
+So I am a big fan of procedural level generation, and platformer levels are actually
+
+00:01:37.387 --> 00:01:41.378
+fairly easy-- at least in a simple sense-- to procedurally generate.
+
+00:01:41.378 --> 00:01:46.861
+And so like with match three, all we basically did was just loop through our grid
+
+00:01:46.861 --> 00:01:50.788
+and just say, oh, get a random color and a random variety.
+
+00:01:50.788 --> 00:01:54.524
+And then with the assignment, it was a little bit more complicated, where you
+
+00:01:54.524 --> 00:01:57.388
+actually had to check to see whether you were on level one.
+
+00:01:57.388 --> 00:02:01.479
+And then if you weren&#x27;t, then your variety should be maybe a certain amount
+
+00:02:01.479 --> 00:02:04.588
+depending on how far along you&#x27;ve progressed in the game.
+
+00:02:07.918 --> 00:02:16.147
+With a platformer level, we have to think about how we can take that grid of tile
+
+00:02:16.147 --> 00:02:20.008
+IDs and think about it mathematically.
+
+00:02:20.008 --> 00:02:26.577
+How can we get the results of a level, but make it different every time-- introduce
+
+00:02:26.577 --> 00:02:28.318
+some variation, right?
+
+00:02:28.318 --> 00:02:33.684
+And so the solution that I found that makes the most sense is
+
+00:02:33.684 --> 00:02:35.708
+going column by column.
+
+00:02:35.708 --> 00:02:41.524
+So here, we just have a bunch of-- this is just a very simple perfect screenshot to
+
+00:02:41.524 --> 00:02:45.238
+illustrate a very simple way of generating the level.
+
+00:02:45.238 --> 00:02:52.344
+But recall, if we just think about these tiles here-- these empty spaces-- being a 0
+
+00:02:52.344 --> 00:02:57.928
+and these being a 1, it&#x27;s sort of almost like binary in this case.
+
+00:02:57.928 --> 00:03:03.838
+We could just fill the entire thing with 0 first, just assume empty space.
+
+00:03:03.838 --> 00:03:08.938
+And then we could just column by column go down and just have a chance every column.
+
+00:03:08.938 --> 00:03:10.948
+OK, do I want to generate a ground here?
+
+00:03:10.948 --> 00:03:15.545
+If I do, start at the ground level and then just generate earth tiles
+
+00:03:15.545 --> 00:03:16.678
+all the way down.
+
+00:03:16.678 --> 00:03:20.947
+And then go to the next x position, do the same thing, do the same thing.
+
+00:03:20.958 --> 00:03:27.511
+And also, you can see-- emergently, we&#x27;re getting double width pillars.
+
+00:03:27.511 --> 00:03:30.761
+And that&#x27;s just kind of a natural byproduct of a lot of these randomizations.
+
+00:03:30.761 --> 00:03:35.451
+A lot of these procedural algorithms-- they&#x27;ll generate outcomes that you might not
+
+00:03:35.451 --> 00:03:38.841
+necessarily have anticipated, which is kind of a cool thing.
+
+00:03:38.841 --> 00:03:43.374
+You didn&#x27;t necessarily program it to have pillars that were two tiles wide, but just
+
+00:03:43.374 --> 00:03:46.341
+the nature of randomization-- that&#x27;s just what you get.
+
+00:03:46.341 --> 00:03:50.851
+And that&#x27;s another exciting thing about procedural level generation is that it can
+
+00:03:50.851 --> 00:03:53.601
+surprise even the person that wrote the algorithm.
+
+00:03:53.601 --> 00:03:57.563
+It&#x27;s really cool, and it saves you work having to create levels.
+
+00:03:57.583 --> 00:04:01.358
+It&#x27;s not just random as we&#x27;ve done before.
+
+00:04:01.358 --> 00:04:04.954
+There has to be a little bit of sort of conscious design on
+
+00:04:04.954 --> 00:04:06.538
+behalf of your algorithms.
+
+00:04:06.538 --> 00:04:10.686
+Today we&#x27;re doing things completely random for illustration, just because a system
+
+00:04:10.686 --> 00:04:12.658
+like this is fairly robust and complex.
+
+00:04:12.658 --> 00:04:15.774
+But with some effort, you could create a simple dungeon generator
+
+00:04:15.774 --> 00:04:17.068
+just using those mechanics.
+
+00:04:17.068 --> 00:04:19.038
+Just make sure that you have locked doors.
+
+00:04:19.038 --> 00:04:21.168
+The locked doors can only open when you have a key.
+
+00:04:21.168 --> 00:04:26.955
+Make sure the key exists in a place that&#x27;s accessible, and sort of create a chain of
+
+00:04:26.955 --> 00:04:27.988
+a control flow.
+
+00:04:27.988 --> 00:04:33.456
+Model maybe via graph of some kind that represents your dungeon,
+
+00:04:33.456 --> 00:04:35.848
+and the progression thereof.
+
+00:04:35.848 --> 00:04:38.498
+So that&#x27;s what a Zelda dungeon looks like.
+
+00:04:38.498 --> 00:04:42.328
+That&#x27;s what a 2D dungeon in this sort of perspective looks like.
+
+00:04:42.328 --> 00:04:45.388
+And it looks-- it will look similar to this in other game engines.
+
+00:04:45.388 --> 00:04:49.540
+It doesn&#x27;t necessarily have to be perfectly modeled as a screen width, screen height
+
+00:04:49.540 --> 00:04:52.258
+room going into another screen width, screen wide room.
+
+00:04:52.258 --> 00:04:58.068
+You can have arbitrarily complex rooms that have arbitrarily
+
+00:04:58.068 --> 00:05:00.488
+complex sizes and shapes.
+
+00:05:00.488 --> 00:05:04.937
+But you still need to make sure that the connections going out of the rooms, like if
+
+00:05:04.937 --> 00:05:08.008
+you can still model left, right, up, down, if you want to.
+
+00:05:08.008 --> 00:05:11.038
+You can model arbitrary numbers of connections between rooms.
+
+00:05:11.038 --> 00:05:14.128
+Just make sure that you have puzzles that can be solved.
+
+00:05:14.128 --> 00:05:18.248
+That&#x27;s the main sort of obstacle in generating your dungeons.

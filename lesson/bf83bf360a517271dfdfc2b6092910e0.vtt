@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.541
+So the first question we need to ask ourselves is, indeed, why is
+
+00:00:04.541 --> 00:00:05.974
+T a linear operator?
+
+00:00:05.974 --> 00:00:12.604
+So what are the abstract properties that a linear operator satisfies?
+
+00:00:12.604 --> 00:00:23.564
+Well, what happens when T acts on the sum of two matrices, A and B?
+
+00:00:23.564 --> 00:00:29.305
+So it produces the matrix the transpose of A plus B.
+
+00:00:29.305 --> 00:00:32.959
+But we know that this is A
+
+00:00:32.959 --> 00:00:35.694
+transpose, B transpose.
+
+00:00:35.694 --> 00:00:43.194
+And so, this is exactly T(A) plus T(B).
+
+00:00:43.194 --> 00:00:53.672
+So the transformation that we&#x27;re analyzing takes the sum of two matrices into the
+
+00:00:53.672 --> 00:00:57.424
+sum of their transformations.
+
+00:00:57.424 --> 00:00:58.704
+OK.
+
+00:00:58.704 --> 00:01:07.431
+Similarly, it takes a multiple of a transformation into the
+
+00:01:07.431 --> 00:01:12.164
+multiple of the transformations.
+
+00:01:15.454 --> 00:01:24.894
+So it takes the matrix c times A to c times A transpose, which is c T of A.
+
+00:01:24.894 --> 00:01:25.654
+OK.
+
+00:01:25.654 --> 00:01:28.780
+So it is a linear operator.
+
+00:01:29.227 --> 00:01:32.871
+So remember, we&#x27;ve been talking about the idea that matrix
+
+00:01:32.871 --> 00:01:35.447
+multiplication performs a transformation.
+
+00:01:35.447 --> 00:01:40.257
+So we can have a vector x that we multiply it by matrix A.
+
+00:01:40.257 --> 00:01:45.697
+It transforms that set of vectors x into some other set of vectors y.
+
+00:01:45.697 --> 00:01:52.972
+And we can go from y back to x by multiplying by A inverse-- if the determinant of
+
+00:01:52.972 --> 00:01:56.077
+that matrix A is not equal to zero.
+
+00:01:56.077 --> 00:02:00.235
+So we&#x27;ve talked about a number of different kinds of matrix transformations by
+
+00:02:00.235 --> 00:02:02.847
+introducing perturbations on the identity matrix.
+
+00:02:02.847 --> 00:02:11.453
+So if we have diagonal matrices, where one of the elements is slightly larger than
+
+00:02:11.453 --> 00:02:20.163
+1, the other diagonal element is equal to 1, you get a stretch of this set of input
+
+00:02:20.163 --> 00:02:22.787
+vectors along the x-axis.
+
+00:02:22.787 --> 00:02:30.299
+Now, that process of stretching vectors along a particular direction has built into
+
+00:02:30.299 --> 00:02:37.177
+it the idea that there are special directions in this matrix transformation.
+
+00:02:37.177 --> 00:02:39.197
+So what do I mean by that?
+
+00:02:39.197 --> 00:02:45.244
+So most of these vectors here, each one of these red dots is one of those x&#x27;s, one
+
+00:02:45.244 --> 00:02:51.364
+of those initial vectors-- if you look at the transformation from x to y going-- so
+
+00:02:51.364 --> 00:02:55.567
+that&#x27;s the x that we put into this matrix transformation.
+
+00:02:55.567 --> 00:03:00.573
+When we multiply by y, we see that that vector has been stretched
+
+00:03:00.573 --> 00:03:02.267
+along the x direction.
+
+00:03:02.267 --> 00:03:07.296
+So for most of these vectors, that stretch involves a change in the
+
+00:03:07.296 --> 00:03:09.097
+direction of the vector.
+
+00:03:09.097 --> 00:03:13.327
+Going from x to y means that the vector has been rotated.
+
+00:03:13.327 --> 00:03:20.437
+So you can see that the green vector is at a different angle than the red vector.
+
+00:03:20.437 --> 00:03:23.917
+So there&#x27;s been a rotation, as well as a stretch.

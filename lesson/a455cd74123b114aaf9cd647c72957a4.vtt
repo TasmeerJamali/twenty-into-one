@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.971
+I&#x27;ll define a new class called FlightTestCase that will just define all of the tests
+
+00:00:04.971 --> 00:00:08.290
+that I would like to run on my flight&#x27;s application.
+
+00:00:08.290 --> 00:00:12.350
+And so things to know about this is that first, I might need to do some initial
+
+00:00:12.350 --> 00:00:15.947
+setup in order to make sure that there&#x27;s some data that I can actually
+
+00:00:15.947 --> 00:00:17.180
+work with and test with.
+
+00:00:17.180 --> 00:00:21.661
+And what Django will do when I go ahead and run these unit tests is that it will
+
+00:00:21.661 --> 00:00:26.309
+create an entirely separate database for me just for testing purposes, that we have
+
+00:00:26.309 --> 00:00:31.014
+one database that contains all the information that actually pertains to the flights
+
+00:00:31.014 --> 00:00:33.310
+that are actually there on my web server.
+
+00:00:33.310 --> 00:00:37.415
+But we might also like to just test things with some dummy flights and some dummy
+
+00:00:37.415 --> 00:00:40.000
+airports just to make sure that things are working.
+
+00:00:40.000 --> 00:00:43.720
+And then once we&#x27;re confident things are working, then we can deploy our web
+
+00:00:43.720 --> 00:00:47.685
+application to let actual users begin to use whatever new features we&#x27;ve added to
+
+00:00:47.685 --> 00:00:49.300
+the web application, for example.
+
+00:00:49.300 --> 00:00:52.930
+So inside of this database, I might need to do some initial setup.
+
+00:00:52.930 --> 00:00:58.060
+And I can do so by defining a setup function inside of my test case class.
+
+00:00:58.060 --> 00:00:59.340
+This is a special function.
+
+00:00:59.340 --> 00:01:04.071
+And Django knows that when it&#x27;s running these tests, it should first do any of the
+
+00:01:04.071 --> 00:01:05.542
+setup steps that we need to do.
+
+00:01:05.549 --> 00:01:06.769
+And now I&#x27;d like to run them.
+
+00:01:06.769 --> 00:01:11.129
+And the way that I can run tests in Django is via a manage.py command. manage.py has
+
+00:01:11.129 --> 00:01:13.829
+a whole bunch of different commands that we can run.
+
+00:01:13.829 --> 00:01:16.919
+We&#x27;ve seen makemigrations and migrate and runserver.
+
+00:01:16.919 --> 00:01:24.215
+But one of them as well is if I go into airline0, I can say python manage.py test
+
+00:01:24.215 --> 00:01:27.909
+that&#x27;s just going to run all of my tests.
+
+00:01:27.909 --> 00:01:28.579
+And we&#x27;re right.
+
+00:01:28.579 --> 00:01:31.219
+It seems that we ran 10 tests.
+
+00:01:31.219 --> 00:01:33.009
+But two of them failed.

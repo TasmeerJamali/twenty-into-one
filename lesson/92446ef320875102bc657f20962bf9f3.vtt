@@ -1,0 +1,295 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.487
+But one thing you might be realizing at this point is that our applications are
+
+00:00:03.487 --> 00:00:05.068
+starting to get fairly complicated.
+
+00:00:05.068 --> 00:00:08.663
+There&#x27;s a lot of JavaScript code needed to manipulate a lot of different parts of
+
+00:00:08.663 --> 00:00:10.128
+our application at the same time.
+
+00:00:10.128 --> 00:00:13.921
+And you can imagine that as web pages start to get more complex and as you want to
+
+00:00:13.921 --> 00:00:17.667
+start making them more interactive and more dynamic, there&#x27;s going to be a lot of
+
+00:00:17.667 --> 00:00:21.506
+JavaScript code required in order to keep everything in sync, in order to make sure
+
+00:00:21.506 --> 00:00:24.928
+that all of the elements are updated when they should, so on and so forth.
+
+00:00:24.928 --> 00:00:29.340
+And it&#x27;s for that reason that in recent years, a lot of JavaScript has now turned to
+
+00:00:29.340 --> 00:00:33.489
+some JavaScript libraries or frameworks that allow to more efficiently and more
+
+00:00:33.489 --> 00:00:37.638
+effectively create user interfaces that are more interactive and more reactive.
+
+00:00:37.638 --> 00:00:41.118
+And one of the most popular of these is a framework known as React.
+
+00:00:41.118 --> 00:00:45.704
+React is a JavaScript library that is going to enable us to be able to design user
+
+00:00:45.704 --> 00:00:50.121
+interfaces that are very interactive, where the content of the web page updates
+
+00:00:50.121 --> 00:00:52.638
+automatically based on some underlying state.
+
+00:00:52.638 --> 00:00:56.899
+And what we&#x27;ll do now is take a look at a brief taste of React to get a sense for
+
+00:00:56.899 --> 00:01:00.791
+how frameworks like it can actually work and can help us in designing some
+
+00:01:00.791 --> 00:01:04.578
+interactive and useful interfaces for users to be able to interact with.
+
+00:01:04.578 --> 00:01:08.703
+React is ultimately based on this idea of declarative programming, a particular
+
+00:01:08.703 --> 00:01:12.985
+style of programming which is different from the types of programming you might be
+
+00:01:12.985 --> 00:01:16.860
+familiar with-- more classical programming styles like imperative programming.
+
+00:01:16.930 --> 00:01:18.260
+What do I mean by componentized?
+
+00:01:18.260 --> 00:01:22.718
+Well, it&#x27;s a process by which you break a very complex problem into a bunch of
+
+00:01:22.718 --> 00:01:24.490
+different, discrete components.
+
+00:01:24.490 --> 00:01:27.110
+You can reuse these components, which is great for consistency.
+
+00:01:27.110 --> 00:01:30.809
+So say you had a bunch of slides, and you wanted to just change
+
+00:01:30.809 --> 00:01:32.160
+how every title looked.
+
+00:01:32.160 --> 00:01:36.102
+Well, if you did this using native DOM manipulation, that might be a bunch of
+
+00:01:36.102 --> 00:01:38.560
+different lines of code that you have to change.
+
+00:01:38.560 --> 00:01:42.814
+But if you did this using React components, it might just be one line that you have
+
+00:01:42.814 --> 00:01:46.350
+to change, and then it&#x27;s applied to every single slide that you have.
+
+00:01:46.350 --> 00:01:50.279
+It&#x27;s also great for iteration speed, because then you can just reuse the components
+
+00:01:50.279 --> 00:01:52.542
+over and over, rather than having to cut and paste code all over the place.
+
+00:01:52.542 --> 00:01:57.401
+And so all of our React applications are going to be composed of components, where a
+
+00:01:57.401 --> 00:02:01.373
+component is just some part of my web application&#x27;s user interface.
+
+00:02:01.373 --> 00:02:05.103
+And to describe a component, I can write a JavaScript function.
+
+00:02:05.103 --> 00:02:08.534
+So I&#x27;ll create a function called App, which is going to
+
+00:02:08.534 --> 00:02:10.343
+represent this app component.
+
+00:02:10.343 --> 00:02:12.893
+And what&#x27;s going to go inside of this app component?
+
+00:02:12.893 --> 00:02:15.683
+Well, it&#x27;s a function, so it&#x27;s going to return something.
+
+00:02:15.683 --> 00:02:20.543
+And what it&#x27;s going to return is what should appear inside of that component.
+
+00:02:20.543 --> 00:02:24.871
+And this app component could really just be, for example, a div
+
+00:02:24.871 --> 00:02:26.933
+that says &quot;Hello!&quot;, let&#x27;s say.
+
+00:02:26.933 --> 00:02:32.469
+And this is where the power of JSX really starts to come in, that here I can write
+
+00:02:32.469 --> 00:02:36.925
+HTML-like syntax inside of my JavaScript code, and JSX is going to
+
+00:02:36.925 --> 00:02:38.613
+be able to understand it.
+
+00:02:38.613 --> 00:02:43.468
+So this function right here is a function called App that is representing a React
+
+00:02:43.468 --> 00:02:47.604
+component, and when this component is rendered onto my web page, it&#x27;s
+
+00:02:47.604 --> 00:02:48.833
+going to say &quot;Hello!&quot;
+
+00:02:48.833 --> 00:02:52.552
+But where components start to get more powerful is when they&#x27;re not always
+
+00:02:52.552 --> 00:02:56.630
+displaying the same information every time, but when we can parameterize those
+
+00:02:56.630 --> 00:02:58.042
+components with properties.
+
+00:02:58.042 --> 00:03:01.922
+Or as React simplifies them, props, short for properties.
+
+00:03:01.922 --> 00:03:03.112
+So what would that mean?
+
+00:03:03.112 --> 00:03:05.962
+We see that HTML elements can take attributes.
+
+00:03:05.962 --> 00:03:10.651
+Likewise, React components can take properties, where maybe I don&#x27;t just want to say
+
+00:03:10.651 --> 00:03:14.224
+hello, but I want to say hello to someone-- hello to Harry or to
+
+00:03:14.224 --> 00:03:15.842
+Ron or Hermione, for example.
+
+00:03:15.842 --> 00:03:23.469
+So I could say Hello name=&quot;Harry&quot;, using syntax much like an HTML attribute, then
+
+00:03:23.469 --> 00:03:29.872
+here I say Hello name=&quot;Ron&quot;, and then finally Hello name=&quot;Hermione&quot;.
+
+00:03:29.872 --> 00:03:36.206
+And so now my hello component is accepting this prop, this property called name,
+
+00:03:36.206 --> 00:03:40.402
+which is different for all three of these components.
+
+00:03:40.402 --> 00:03:44.780
+And so inside this Hello function now, I would like the Hello function to take
+
+00:03:44.780 --> 00:03:47.362
+advantage of these properties, of these props.
+
+00:03:47.362 --> 00:03:50.092
+And so I&#x27;m going to add an argument to the Hello function.
+
+00:03:50.092 --> 00:03:53.362
+That argument is conventionally just called props.
+
+00:03:53.362 --> 00:03:57.412
+And now, instead of just saying Hello, I&#x27;m going to say Hello comma.
+
+00:03:57.412 --> 00:04:01.522
+And then remember, to plug in a JavaScript value, I use curly braces.
+
+00:04:01.522 --> 00:04:06.854
+And inside of those curly braces, I can say props dot and then whatever the name of
+
+00:04:06.854 --> 00:04:07.882
+the property is.
+
+00:04:07.882 --> 00:04:10.832
+In this case, the name of the property is just name.
+
+00:04:10.832 --> 00:04:16.749
+So I can say props.name to say whatever the name prop is, go ahead and plug that in
+
+00:04:16.749 --> 00:04:19.672
+right here inside of the hello component.
+
+00:04:19.672 --> 00:04:24.332
+So the hello component is going to say Hello comma, and then someone&#x27;s name.
+
+00:04:24.332 --> 00:04:27.002
+So I can save that, refresh the page.
+
+00:04:27.002 --> 00:04:31.003
+And now I see &quot;Hello, Harry!&quot;, &quot;Hello, Ron!&quot;, and &quot;Hello, Hermione!&quot;-- three
+
+00:04:31.003 --> 00:04:35.268
+different components, each of which is still just this hello component, but we&#x27;re
+
+00:04:35.268 --> 00:04:39.532
+rendering it with different props, one time with the name of Harry, one time with
+
+00:04:39.532 --> 00:04:42.322
+the name of Ron, and one time with the name Hermione.
+
+00:04:42.322 --> 00:04:45.322
+And so this is where components can start to get a little bit different.
+
+00:04:45.322 --> 00:04:49.861
+By passing in different props into those components, we can decide how that
+
+00:04:49.861 --> 00:04:52.167
+component is ultimately going to render.
+
+00:04:52.167 --> 00:04:57.422
+To do that, I&#x27;ll say ReactDOM.render, and the first argument to this function,
+
+00:04:57.422 --> 00:05:01.350
+ReactDOM.render, is what component would I like to render?
+
+00:05:01.350 --> 00:05:04.750
+The component is this app component that I just created.
+
+00:05:04.750 --> 00:05:08.910
+And so I&#x27;ll say App, again using this HTML-like syntax.
+
+00:05:08.910 --> 00:05:12.303
+And then the second argument is, where on the page would I like
+
+00:05:12.303 --> 00:05:13.650
+to render this component?
+
+00:05:13.650 --> 00:05:19.540
+And I want to render this component right here on line 10, where I have a div whose
+
+00:05:19.540 --> 00:05:20.250
+ID is app.
+
+00:05:20.250 --> 00:05:24.060
+So I&#x27;ll need to add some JavaScript code to find that particular div.
+
+00:05:24.060 --> 00:05:31.986
+And to do that, I can just say document.querySelector and then #app to say find the
+
+00:05:31.986 --> 00:05:37.717
+element with an ID of app, and that is where I would like to
+
+00:05:37.717 --> 00:05:40.200
+render this app component.
+
+00:05:40.200 --> 00:05:44.100
+So I first created this empty div, then I defined this function
+
+00:05:44.100 --> 00:05:46.020
+representing a React component.
+
+00:05:46.020 --> 00:05:51.029
+And then after that, we&#x27;re going to render that component inside of
+
+00:05:51.029 --> 00:05:52.327
+the HTML page itself.

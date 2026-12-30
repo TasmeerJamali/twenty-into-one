@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.224 --> 00:00:02.354
+This is called hoisting.
+
+00:00:02.354 --> 00:00:06.809
+And so certain things are hoisted, which it means basically it takes the definition
+
+00:00:06.809 --> 00:00:10.834
+of something and hoists it to the very top of the file and does that first.
+
+00:00:14.004 --> 00:00:16.394
+Get And a few things are hoisted.
+
+00:00:16.394 --> 00:00:20.750
+Var the-- actually, the declaration of the creation of an
+
+00:00:20.750 --> 00:00:22.814
+empty variable are hoisted.
+
+00:00:22.814 --> 00:00:27.259
+Function definitions are hoisted as well, but const and let are not, as we saw if we
+
+00:00:27.259 --> 00:00:30.964
+tried to access the variable name of the const or let, then it errors.
+
+00:00:31.346 --> 00:00:34.806
+So I defined this function called thisIsHoisted at the very bottom of the file.
+
+00:00:34.806 --> 00:00:38.274
+And all it does is it console.logs, there&#x27;s a function declared at the
+
+00:00:38.274 --> 00:00:39.216
+bottom of the file.
+
+00:00:39.216 --> 00:00:42.906
+But something very interesting is at the very top of this file, I can call it.
+
+00:00:47.926 --> 00:00:49.096
+And that will actually work.
+
+00:00:52.276 --> 00:00:57.156
+And so that is what&#x27;s called function hoisting.
+
+00:00:57.156 --> 00:01:02.022
+The behavior whereby a function definition declared at the very bottom of a file is
+
+00:01:02.022 --> 00:01:05.716
+actually available for use at the very top of the file as well.
+
+00:01:05.958 --> 00:01:17.969
+So notice-- so notice the difference in the two errors.
+
+00:01:17.969 --> 00:01:21.039
+They&#x27;re actually not the exact same error.
+
+00:01:21.039 --> 00:01:25.489
+So who wants to give a guess at what&#x27;s going on here?
+
+00:01:25.489 --> 00:01:30.768
+So when I declared it with a let that&#x27;s saying reference error, thisIsHoisted is not
+
+00:01:30.768 --> 00:01:34.978
+defined, whereas when I use a var, it says TypeError, thisIsHoisted
+
+00:01:34.978 --> 00:01:36.109
+is not a function.
+
+00:01:36.109 --> 00:01:36.859
+Why might that be?
+
+00:01:36.859 --> 00:01:37.359
+Yeah?
+
+00:01:43.939 --> 00:01:44.929
+Uh huh.
+
+00:01:50.889 --> 00:01:52.159
+Exactly.
+
+00:01:52.159 --> 00:01:54.859
+So repeating for the camera., and I&#x27;ll bring up the code as well.
+
+00:02:00.779 --> 00:02:06.760
+So down here, so the first time when we declared this with the let, it&#x27;s not
+
+00:02:06.760 --> 00:02:08.019
+declared at all.
+
+00:02:08.019 --> 00:02:09.999
+This variable does not exist at all.
+
+00:02:09.999 --> 00:02:15.339
+So this is not hoisted, the JavaScript does not know what that means on line 1.
+
+00:02:15.339 --> 00:02:20.039
+But when I use a var here, remember, it hoists the declaration of this variable.
+
+00:02:20.039 --> 00:02:22.619
+So it creates a variable called thisIsHoisted.
+
+00:02:22.619 --> 00:02:26.669
+However, it does not assign it a value until line 25 is executed.
+
+00:02:26.669 --> 00:02:29.999
+And so at line 1, thisIsHoisted exists.
+
+00:02:29.999 --> 00:02:31.869
+It&#x27;s just equal to undefined.
+
+00:02:31.869 --> 00:02:36.224
+And if I try to invoke it like a function, it says, hey, this is an undefined
+
+00:02:36.224 --> 00:02:39.899
+variable, I can&#x27;t invoke it like a function, this is a TypeError.
+
+00:02:39.899 --> 00:02:43.274
+And so even though both of these things errored, the reason that
+
+00:02:43.274 --> 00:02:45.119
+they errored is slightly different.
+
+00:02:45.119 --> 00:02:50.484
+In case one when they&#x27;re declared using a const or a let, that variable just does
+
+00:02:50.484 --> 00:02:51.609
+not exist at all.
+
+00:02:51.609 --> 00:02:55.439
+However, when we declared using var, the variable exists.
+
+00:02:55.439 --> 00:02:59.907
+It&#x27;s just undefined, and so if we try to invoke it like a function, and it says,
+
+00:02:59.907 --> 00:03:02.292
+hey, like, this is undefined, it&#x27;s not a function.

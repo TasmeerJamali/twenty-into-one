@@ -1,0 +1,199 @@
+WEBVTT
+
+00:00:00.244 --> 00:00:04.918
+The big question that you would ask and you should ask yourself when you see this,
+
+00:00:04.918 --> 00:00:05.945
+you say, OK great.
+
+00:00:05.945 --> 00:00:09.284
+I can build symmetric key encryption algorithms.
+
+00:00:09.284 --> 00:00:14.630
+They&#x27;re actually, I would say, somewhat easier to do than to build hash functions,
+
+00:00:14.630 --> 00:00:20.040
+which have a whole lot of more interesting properties and hard to obtain properties
+
+00:00:20.040 --> 00:00:21.734
+like collusion resistance.
+
+00:00:21.734 --> 00:00:29.425
+But the question really is how do Alice and Bob share the secret key, k?
+
+00:00:29.425 --> 00:00:30.514
+So you need that.
+
+00:00:30.514 --> 00:00:36.863
+You need this 128-bit number in order for there to be a channel, a secure channel,
+
+00:00:36.863 --> 00:00:41.045
+that Alice can communicate to Bob with and vice verse.
+
+00:00:41.045 --> 00:00:43.795
+And so now you could say Alice sends Bob a letter.
+
+00:00:43.795 --> 00:00:47.474
+But you know, mal could intercept that letter.
+
+00:00:47.474 --> 00:00:54.190
+And even worse, what wants to do is look at the letter, actually deliver the letter,
+
+00:00:54.190 --> 00:00:59.466
+which is the best thing for him, and Alice and Bob think that they
+
+00:00:59.466 --> 00:01:01.224
+have a secure channel.
+
+00:01:01.224 --> 00:01:03.834
+That&#x27;s sort of best case scenario for mal, right?
+
+00:01:03.834 --> 00:01:07.795
+So you could have mal in the middle here.
+
+00:01:07.795 --> 00:01:11.119
+And you&#x27;ve got to worry about stuff like that.
+
+00:01:11.341 --> 00:01:16.346
+So by contrast, if you do actually want to establish some kind of shared secret,
+
+00:01:16.346 --> 00:01:21.601
+there are alternative algorithms that different humans have invented over the years.
+
+00:01:21.601 --> 00:01:26.358
+So there are alternatives to one algorithm or another, and one of these alternatives
+
+00:01:26.358 --> 00:01:30.661
+is actually called Diffie-Hellman, named after another pair of authors here.
+
+00:01:30.661 --> 00:01:35.935
+So here is the essence of the mathematics for this algorithm, the goal of which is
+
+00:01:35.935 --> 00:01:37.221
+indeed key exchange.
+
+00:01:37.221 --> 00:01:42.756
+To figure out, using fancy mathematics, how both A and B can come up with the same
+
+00:01:42.756 --> 00:01:48.291
+value that they can then use as a shared secret, but without anyone who intercepts
+
+00:01:48.291 --> 00:01:52.274
+any of their messages being able to figure out what is that
+
+00:01:52.274 --> 00:01:54.501
+shared value, that shared secret.
+
+00:01:54.501 --> 00:01:56.581
+So what&#x27;s the essence of the math here?
+
+00:01:56.581 --> 00:01:59.661
+Well, you first pick a value g, which is called a generator.
+
+00:01:59.661 --> 00:02:01.491
+It can be as simple as the number 2.
+
+00:02:01.491 --> 00:02:04.611
+And you pick a big prime number, call it p here.
+
+00:02:04.611 --> 00:02:06.921
+And those are agreed-upon in advance.
+
+00:02:06.921 --> 00:02:12.403
+Meanwhile, person A, say Alice, picks her own private key A, which is another really
+
+00:02:12.403 --> 00:02:16.910
+big number, and then she does this math. g to the power of A mod p.
+
+00:02:16.910 --> 00:02:17.755
+And again, mod
+
+00:02:17.755 --> 00:02:20.691
+refers to taking the remainder of some value.
+
+00:02:20.691 --> 00:02:26.418
+Meanwhile, B, or Bob, still uses the same g, still uses the same p, picks his own
+
+00:02:26.418 --> 00:02:32.073
+private key called B and raises g to the power of B modulo p, and that gives him
+
+00:02:32.073 --> 00:02:35.961
+back this value capital B, whereas Alice had capital A.
+
+00:02:35.961 --> 00:02:41.914
+Then, turns out that Alice and Bob can send those values across the internet-- A one
+
+00:02:41.914 --> 00:02:47.726
+way, B the other way, and thanks to some fancy modular arithmetic here, too, Alice
+
+00:02:47.726 --> 00:02:53.537
+can take Bob&#x27;s B value and raise it to the power of her A value, which effectively
+
+00:02:53.537 --> 00:02:57.269
+gives you g to the power of A times B mod p.
+
+00:02:57.269 --> 00:02:59.136
+Bob, meanwhile, can take Alice&#x27;s A
+
+00:02:59.136 --> 00:03:05.089
+value that was sent to him, raise it to the power of his private key B, and then mod
+
+00:03:05.089 --> 00:03:05.471
+p.
+
+00:03:05.471 --> 00:03:08.533
+So calculate the remainder with respect to p.
+
+00:03:08.533 --> 00:03:10.829
+The end result, and it&#x27;s totally
+
+00:03:10.829 --> 00:03:15.081
+fine if these mathematics are uncomfortable for you or whoo!
+
+00:03:15.728 --> 00:03:21.893
+There&#x27;s one other thing that you want to say to be precise to sort of just cover the
+
+00:03:21.893 --> 00:03:25.268
+spectrum with respect to how this could break.
+
+00:03:25.268 --> 00:03:31.618
+And that is what&#x27;s called the Diffie-Hellman problem, for want of a better names and
+
+00:03:31.618 --> 00:03:35.548
+since these are the folks who first came up with it.
+
+00:03:35.548 --> 00:03:42.219
+And the Diffie-Hellman problem is simply that given g of a and g of b, which is what
+
+00:03:42.219 --> 00:03:48.810
+the pirates see and what the adversary mal sees, we should not be able to compute g
+
+00:03:48.810 --> 00:03:55.401
+of a times b, which is exactly what we get here. g of a raised to b is g of a times
+
+00:03:55.401 --> 00:03:55.754
+b.
+
+00:03:55.754 --> 00:04:01.753
+So given those two things, if there&#x27;s a way of computing g of a times b, even
+
+00:04:01.753 --> 00:04:08.344
+though you potentially haven&#x27;t discovered a and b precisely, g of a times b is just
+
+00:04:08.344 --> 00:04:11.838
+the secret key that Alice and Bob exchanged.
+
+00:04:11.838 --> 00:04:13.398
+So you&#x27;re host.
+
+00:04:13.398 --> 00:04:17.018
+Alice and Bob are host if mal can do this.
+
+00:04:17.018 --> 00:04:19.188
+So there&#x27;s two things going on here.
+
+00:04:19.188 --> 00:04:22.318
+You want the Diffie-Hellman problem to be hard.
+
+00:04:22.318 --> 00:04:25.913
+And you want the discrete log problem to be hard.

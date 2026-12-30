@@ -1,0 +1,268 @@
+WEBVTT
+
+00:00:00.180 --> 00:00:02.500
+So here&#x27;s the idea.
+
+00:00:02.500 --> 00:00:06.349
+A typical experiment may have several random variables
+
+00:00:06.349 --> 00:00:08.630
+associated with that experiment.
+
+00:00:08.630 --> 00:00:11.690
+So a typical student has height and weight.
+
+00:00:11.690 --> 00:00:15.385
+If I give you the PMF of height, that tells me something about distribution of
+
+00:00:15.385 --> 00:00:16.380
+heights in the class.
+
+00:00:16.380 --> 00:00:21.581
+I give you the PMF of weight, it tells me something about the
+
+00:00:21.581 --> 00:00:24.310
+different weights in this class.
+
+00:00:24.310 --> 00:00:29.881
+But if I want to ask a question, is there an association between height and weight,
+
+00:00:29.881 --> 00:00:35.050
+then I need to know a little more how height and weight relate to each other.
+
+00:00:35.050 --> 00:00:41.245
+And the PMF of height individuality and PMF of weight just by itself do not tell me
+
+00:00:41.245 --> 00:00:43.560
+anything about those relations.
+
+00:00:43.560 --> 00:00:50.069
+To be able to say something about those relations, I need to know something about
+
+00:00:50.069 --> 00:00:56.820
+joint probabilities, how likely is it that certain X&#x27;s go together with certain Y&#x27;s.
+
+00:00:56.820 --> 00:01:01.363
+So these probabilities, essentially, capture associations between
+
+00:01:01.363 --> 00:01:03.250
+these two random variables.
+
+00:01:03.250 --> 00:01:08.727
+And it&#x27;s the information I would need to have to do any kind of statistical study
+
+00:01:08.727 --> 00:01:12.920
+that tries to relate the two random variables with each other.
+
+00:01:12.920 --> 00:01:14.760
+These are ordinary probabilities.
+
+00:01:14.760 --> 00:01:16.070
+This is an event.
+
+00:01:16.070 --> 00:01:20.550
+It&#x27;s the event that this thing happens and that thing happens.
+
+00:01:20.550 --> 00:01:23.780
+This is just the notation that we will be using.
+
+00:01:23.780 --> 00:01:26.160
+It&#x27;s called the joint PMF.
+
+00:01:26.160 --> 00:01:32.808
+It&#x27;s the joint Probability Mass Function of the two random variables X and Y looked
+
+00:01:32.808 --> 00:01:34.490
+at together, jointly.
+
+00:01:34.490 --> 00:01:40.114
+And it gives me the probability that any particular numerical
+
+00:01:40.114 --> 00:01:42.420
+outcome pair does happen.
+
+00:01:42.500 --> 00:01:46.550
+So for example, this is the joint PMF of two random variable.
+
+00:01:46.550 --> 00:01:51.540
+It gives us, for any pair or possible values of those random variables, the
+
+00:01:51.540 --> 00:01:54.800
+probability that that pair occurs simultaneously.
+
+00:01:54.800 --> 00:01:59.395
+So it&#x27;s the probability that simultaneously x takes that value, and
+
+00:01:59.395 --> 00:02:01.110
+y takes that other value.
+
+00:02:01.110 --> 00:02:06.077
+And similarly, we have the notion of the conditional PMF, which is just a list of
+
+00:02:06.077 --> 00:02:10.553
+the -- condition of -- the various conditional probabilities of interest,
+
+00:02:10.553 --> 00:02:15.459
+conditional probability that one random variable takes this value given that the
+
+00:02:15.459 --> 00:02:17.280
+other random variable takes that value.
+
+00:02:17.292 --> 00:02:20.312
+OK, what is a basic property of PMFs?
+
+00:02:20.312 --> 00:02:25.222
+First, these are probabilities, so all of the entries have to be non-negative.
+
+00:02:25.222 --> 00:02:31.899
+If you adopt the probabilities over all possible numerical pairs that you could get,
+
+00:02:31.899 --> 00:02:36.032
+of course, the total probability must be equal to 1.
+
+00:02:36.032 --> 00:02:39.052
+So that&#x27;s another thing that we want.
+
+00:02:39.052 --> 00:02:45.392
+Now suppose somebody gives me this model, but I don&#x27;t care about Y&#x27;s.
+
+00:02:45.392 --> 00:02:48.742
+All I care is the distribution of the X&#x27;s.
+
+00:02:48.742 --> 00:02:53.042
+So I&#x27;m going to find the probability that X takes on a particular value.
+
+00:02:53.042 --> 00:02:55.212
+Can I find it from the table?
+
+00:02:55.212 --> 00:02:56.172
+Of course, I can.
+
+00:02:56.172 --> 00:03:03.016
+If you ask me what&#x27;s the probability that X is equal to 3, what I&#x27;m going to do is
+
+00:03:03.016 --> 00:03:06.772
+to add up those three probabilities together.
+
+00:03:06.772 --> 00:03:12.194
+And those probabilities, taken all together, give me the probability that
+
+00:03:12.194 --> 00:03:13.382
+X is equal to 3.
+
+00:03:13.382 --> 00:03:18.292
+These are all the possible ways that the event X equals to 3 can happen.
+
+00:03:18.292 --> 00:03:22.832
+So we add these, and we get the 6/20.
+
+00:03:22.832 --> 00:03:26.162
+What I just did, can we translate it to a formula?
+
+00:03:26.162 --> 00:03:28.492
+What did I do?
+
+00:03:28.492 --> 00:03:31.262
+I fixed the particular value of X.
+
+00:03:31.262 --> 00:03:38.082
+And I added up the values of the joint PMF over all the possible values of Y.
+
+00:03:38.082 --> 00:03:40.692
+So that&#x27;s how you do it.
+
+00:03:40.692 --> 00:03:41.972
+You take the joint.
+
+00:03:41.972 --> 00:03:48.183
+You take one slice of the joint, keeping X fixed, and adding up over the different
+
+00:03:48.183 --> 00:03:49.092
+values of Y.
+
+00:03:49.092 --> 00:03:54.157
+The moral of this example is that, if you know the joint PMFs, then you can find the
+
+00:03:54.157 --> 00:03:57.292
+individual PMFs of every individual random variable.
+
+00:03:57.292 --> 00:03:58.962
+And we have a name for these.
+
+00:03:58.962 --> 00:04:01.822
+We call them the marginal PMFs.
+
+00:04:01.822 --> 00:04:06.874
+We have the joint that talks about both together, and the marginal that talks about
+
+00:04:06.874 --> 00:04:07.952
+them one at the time.
+
+00:04:07.958 --> 00:04:14.079
+For example, to find the marginal from the joint, it&#x27;s pretty straightforward.
+
+00:04:14.079 --> 00:04:19.429
+The probability that x takes a particular value is the sum of the probabilities of
+
+00:04:19.429 --> 00:04:23.539
+all of the different ways that this particular value may occur.
+
+00:04:23.539 --> 00:04:24.729
+What are the different ways?
+
+00:04:24.729 --> 00:04:29.745
+Well, it may occur together with a certain y, or together with some other y, or
+
+00:04:29.745 --> 00:04:31.459
+together with some other y.
+
+00:04:31.459 --> 00:04:37.552
+So you look at all the possible y&#x27;s that can go together with this x, and add the
+
+00:04:37.552 --> 00:04:43.569
+probabilities of all of those pairs for which we get this particular value of x.
+
+00:04:43.569 --> 00:04:48.584
+And then there&#x27;s a relation between that connects these two
+
+00:04:48.584 --> 00:04:52.579
+probabilities with the conditional probability.
+
+00:04:52.579 --> 00:04:54.979
+And it&#x27;s this relation.
+
+00:04:54.979 --> 00:04:56.629
+It&#x27;s nothing new.
+
+00:04:56.629 --> 00:05:02.204
+It&#x27;s just new notation for writing what we already know, that the probability of two
+
+00:05:02.204 --> 00:05:07.512
+things happening is the probability that the first thing happens, and then given
+
+00:05:07.512 --> 00:05:12.489
+that the first thing happens, the probability that the second one happened.
+
+00:05:12.489 --> 00:05:15.399
+So how do we go from one to the other?
+
+00:05:15.399 --> 00:05:22.141
+Think of A as being the event that X takes the value, little x, and B being the
+
+00:05:22.141 --> 00:05:25.469
+event that Y takes the value, little y.
+
+00:05:25.469 --> 00:05:28.635
+So the joint probability is the probability that these
+
+00:05:28.635 --> 00:05:30.569
+two things happen simultaneously.
+
+00:05:30.569 --> 00:05:36.855
+It&#x27;s the probability that X takes this value times the conditional probability that
+
+00:05:36.855 --> 00:05:41.019
+Y takes this value, given that X took that first value.
+
+00:05:41.019 --> 00:05:47.379
+So it&#x27;s the familiar multiplication rule, but just transcribed in our new notation.

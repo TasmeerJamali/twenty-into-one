@@ -1,0 +1,313 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.597
+And, as promised, we&#x27;re going to learn together about these things called loops,
+
+00:00:03.597 --> 00:00:06.897
+these structures that let us repeat some code some number of times.
+
+00:00:06.897 --> 00:00:10.851
+Now, for this, I brought along a friend, the CS50 duck debugger, which is great to
+
+00:00:10.851 --> 00:00:13.792
+talk to about my code, illogic in my thoughts, but also great
+
+00:00:13.792 --> 00:00:14.997
+for thinking about loops.
+
+00:00:14.997 --> 00:00:18.660
+In particular, if you have a duck or any kind of object to squeeze, you could use
+
+00:00:18.660 --> 00:00:21.147
+that to think about how loops work underneath the hood.
+
+00:00:21.147 --> 00:00:24.927
+So let&#x27;s go ahead and jump in and see what this duck can teach us about loops.
+
+00:00:25.462 --> 00:00:27.682
+But there&#x27;s another construct in here.
+
+00:00:27.682 --> 00:00:28.542
+Go back to.
+
+00:00:28.542 --> 00:00:33.378
+Go back to, which literally makes me go back to line three, potentially again and
+
+00:00:33.378 --> 00:00:37.438
+again and again, creating some kind of cycle or what we&#x27;ll typically
+
+00:00:37.438 --> 00:00:38.632
+call a loop instead.
+
+00:00:38.632 --> 00:00:42.488
+So even in this relatively simple real world algorithm, we have these four
+
+00:00:42.488 --> 00:00:46.658
+fundamental characteristics of most computer programs that we will write in this
+
+00:00:46.658 --> 00:00:51.036
+class, and you might write beyond this class, that we have some technical jargon now
+
+00:00:51.036 --> 00:00:51.910
+to describe them.
+
+00:00:52.235 --> 00:00:53.355
+So how can we do this better?
+
+00:00:53.475 --> 00:00:54.555
+Well, remember this thing.
+
+00:00:55.195 --> 00:00:55.935
+Loops.
+
+00:00:55.955 --> 00:00:58.265
+Maybe we can just do something a little more cyclically.
+
+00:00:58.355 --> 00:01:01.805
+So I tell the computer to do something once, but I tell it how many times
+
+00:01:01.805 --> 00:01:02.845
+to do that altogether.
+
+00:01:03.115 --> 00:01:07.291
+So notice here by coincidence under control I have a repeat block which doesn&#x27;t say
+
+00:01:07.291 --> 00:01:09.655
+loop, but that&#x27;s certainly the right semantics.
+
+00:01:09.795 --> 00:01:13.274
+Let me go ahead and drag the repeat block in and I&#x27;ll change the 10 to
+
+00:01:13.274 --> 00:01:14.665
+3 just for consistency here.
+
+00:01:14.795 --> 00:01:16.065
+I&#x27;m going to go back to sound.
+
+00:01:16.145 --> 00:01:17.195
+I&#x27;m going to go ahead and play sound.
+
+00:01:17.315 --> 00:01:22.516
+Meow until done just as before and just so it&#x27;s not meowing too fast under control,
+
+00:01:22.516 --> 00:01:27.717
+I&#x27;m going to grab a wait one second and keep it inside the loop and notice that the
+
+00:01:27.717 --> 00:01:32.730
+loop here is sort of hugging these puzzle pieces by growing to fill however many
+
+00:01:32.730 --> 00:01:34.735
+pieces I actually cram in there.
+
+00:01:34.945 --> 00:01:39.325
+So now if I click play, the effect is going to be the same, but it&#x27;s arguably not
+
+00:01:39.325 --> 00:01:40.785
+only correct but also well.
+
+00:01:41.725 --> 00:01:46.363
+Designed, because now if I wanna change the weight, change it in one place, if I
+
+00:01:46.363 --> 00:01:50.596
+want to change the total number of times, change it in one place, so I&#x27;ve
+
+00:01:50.596 --> 00:01:55.466
+modularized the code and made it better designed in this case, but now this is silly
+
+00:01:55.466 --> 00:02:00.163
+because, Even though I want the cat to meow, it feels like any program in which I
+
+00:02:00.163 --> 00:02:03.758
+want this cat to meow, I have to make these same puzzle pieces
+
+00:02:03.758 --> 00:02:05.265
+and connect them together.
+
+00:02:05.485 --> 00:02:06.535
+How does this work?
+
+00:02:06.535 --> 00:02:10.693
+The first thing that happens is that a variable called i is defined and initialized
+
+00:02:10.693 --> 00:02:11.595
+to the value of 0.
+
+00:02:11.595 --> 00:02:13.635
+That happens once and only once.
+
+00:02:13.635 --> 00:02:15.255
+Then we check the condition.
+
+00:02:15.255 --> 00:02:17.805
+Is 0 less than 3?
+
+00:02:17.805 --> 00:02:18.705
+Obviously yes.
+
+00:02:18.705 --> 00:02:20.925
+So now we don&#x27;t do the plus plus yet.
+
+00:02:20.925 --> 00:02:22.045
+We go into the loop.
+
+00:02:22.045 --> 00:02:24.585
+And this is where the for loop&#x27;s a little confusing at first.
+
+00:02:24.585 --> 00:02:25.695
+We print out &quot;meow.&quot;
+
+00:02:25.695 --> 00:02:26.775
+Then what happens?
+
+00:02:26.775 --> 00:02:27.715
+There&#x27;s no more lines.
+
+00:02:27.715 --> 00:02:31.975
+So we go back to the for loop, and we increment i at that point.
+
+00:02:31.975 --> 00:02:33.435
+So now i is 1.
+
+00:02:33.435 --> 00:02:36.525
+Then we check the condition. i is less than 3?
+
+00:02:36.525 --> 00:02:37.875
+Yes, because 1 is less than 3.
+
+00:02:37.875 --> 00:02:40.275
+We go back into the loop and print &quot;meow.&quot;
+
+00:02:40.275 --> 00:02:43.485
+Now we go back to the plus plus, so i is now 2.
+
+00:02:43.485 --> 00:02:44.625
+We check the condition.
+
+00:02:44.625 --> 00:02:46.125
+2 is less than 3 obviously.
+
+00:02:46.125 --> 00:02:48.435
+So we go back into the loop and print &quot;meow.&quot;
+
+00:02:48.435 --> 00:02:51.825
+Then we do the increment. i is now 3.
+
+00:02:51.825 --> 00:02:54.615
+Is 3 less than 3?
+
+00:02:54.615 --> 00:02:58.863
+No, so we exit the loop, and we&#x27;re done, or we keep going down here
+
+00:02:58.863 --> 00:03:00.195
+if there&#x27;s more code.
+
+00:03:00.292 --> 00:03:02.329
+The next kind of loop is actually pretty similar.
+
+00:03:02.329 --> 00:03:04.999
+It&#x27;s called the do while loop.
+
+00:03:04.999 --> 00:03:09.629
+This loop will execute all the lines of code between the curly braces once, and then
+
+00:03:09.629 --> 00:03:11.669
+it will check the Boolean expression.
+
+00:03:11.669 --> 00:03:16.042
+If the Boolean expression evaluates to true, it&#x27;ll go back and repeat that process
+
+00:03:16.042 --> 00:03:19.829
+over and over and over until the Boolean expression evaluates to false.
+
+00:03:19.829 --> 00:03:25.509
+So this loop, unlike a while loop, is guaranteed to run at least one time.
+
+00:03:25.509 --> 00:03:26.912
+This can be pretty useful.
+
+00:03:26.961 --> 00:03:28.541
+So what are the use cases for a loop?
+
+00:03:28.541 --> 00:03:33.315
+Use you use a while loop when you want a loop to repeat an unknown number of times,
+
+00:03:33.315 --> 00:03:35.271
+but it possibly might not run all.
+
+00:03:35.271 --> 00:03:39.158
+A really common example of a while looping being used is to run the
+
+00:03:39.158 --> 00:03:40.551
+control flow for a game.
+
+00:03:40.551 --> 00:03:44.489
+You might not know how long the user is going to be playing, but you want to keep
+
+00:03:44.489 --> 00:03:45.511
+doing the same thing.
+
+00:03:45.511 --> 00:03:49.041
+Updating the positions of various sprites on the board.
+
+00:03:49.041 --> 00:03:52.085
+You want to keep things moving at all times, but you don&#x27;t know when the user is
+
+00:03:52.085 --> 00:03:54.521
+going to stop playing or when they&#x27;re going to run out of lives.
+
+00:03:54.521 --> 00:03:56.811
+So a while loop is really good for something like that.
+
+00:03:56.811 --> 00:03:58.201
+That&#x27;s a good use case.
+
+00:03:58.201 --> 00:04:00.301
+For a do while loop, it&#x27;s pretty similar.
+
+00:04:00.301 --> 00:04:03.821
+You want a loop to repeat an unknown number of times, but at least once.
+
+00:04:03.821 --> 00:04:07.753
+You might use this for a game too, but a really common use case is prompting the
+
+00:04:07.753 --> 00:04:08.491
+user for input.
+
+00:04:08.491 --> 00:04:12.857
+Generally, you might say something like, give me a positive integer, and you might
+
+00:04:12.857 --> 00:04:14.721
+put that inside of a do while loop.
+
+00:04:14.721 --> 00:04:17.971
+So it will always ask them at least once for a positive integer.
+
+00:04:17.971 --> 00:04:20.921
+If they give you a positive integer, you might break out of the loop.
+
+00:04:20.921 --> 00:04:21.671
+You might be done.
+
+00:04:21.671 --> 00:04:23.971
+The Boolean expression in the do while might be false.
+
+00:04:23.971 --> 00:04:25.211
+And you won&#x27;t ask them again.
+
+00:04:25.211 --> 00:04:29.150
+If they give you a negative number where they type some word or something that&#x27;s not
+
+00:04:29.150 --> 00:04:33.090
+really useful to you, you might use the do while loop to go back and do it again and
+
+00:04:33.090 --> 00:04:33.841
+again and again.
+
+00:04:33.841 --> 00:04:38.174
+You definitely want to ask them to give you a number once, but you don&#x27;t know how
+
+00:04:38.174 --> 00:04:40.421
+many times after that they might be pests.
+
+00:04:40.421 --> 00:04:44.407
+And so a do while it&#x27;s a great use case for prompting the user for input.

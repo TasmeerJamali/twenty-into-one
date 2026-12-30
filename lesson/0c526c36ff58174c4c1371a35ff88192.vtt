@@ -1,0 +1,220 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.844
+So what&#x27;s a promise in real life?
+
+00:00:01.844 --> 00:00:06.091
+It&#x27;s basically you telling somebody that you&#x27;re going to do something eventually,
+
+00:00:06.091 --> 00:00:10.234
+and they can just have your word that you are going to do it eventually, right?
+
+00:00:10.234 --> 00:00:13.154
+And so that kind of seems like the asynchronous model of JavaScript.
+
+00:00:13.154 --> 00:00:17.353
+Whereby you basically get some sort of promise that something is
+
+00:00:17.353 --> 00:00:19.124
+eventually going to happen.
+
+00:00:19.124 --> 00:00:25.138
+And so JavaScript also has this object called a Promise, capital P, whereby you can
+
+00:00:25.138 --> 00:00:30.934
+alleviate callback hell by writing code that assumes that a value is going to be
+
+00:00:30.934 --> 00:00:34.194
+returned eventually with the access function.
+
+00:00:34.194 --> 00:00:39.104
+And a big upside about Promises is that you only need a single error handler.
+
+00:00:39.104 --> 00:00:43.729
+And so we saw with the callbacks&#x27; example over here, we see line 15, if there&#x27;s an
+
+00:00:43.729 --> 00:00:44.744
+error return this.
+
+00:00:44.744 --> 00:00:49.224
+If line 8, if there&#x27;s an error handle it, line 5, if there&#x27;s an error handle it.
+
+00:00:49.224 --> 00:00:51.964
+Like 19, if there&#x27;s an error, handle it.
+
+00:00:51.964 --> 00:00:56.289
+And with Promises what we have-- a big advantage of promises is that we don&#x27;t have
+
+00:00:56.289 --> 00:00:58.874
+to handle the error within every single callback.
+
+00:00:58.874 --> 00:01:00.500
+We can just do it once and be done.
+
+00:01:00.500 --> 00:01:02.346
+And then we know that fetch returns a Promise.
+
+00:01:02.346 --> 00:01:04.536
+And eventually it&#x27;s going to return to us this URL.
+
+00:01:04.536 --> 00:01:10.836
+So we can start to do is write a function that expects the response to come back and
+
+00:01:10.836 --> 00:01:12.786
+start handling it already.
+
+00:01:12.786 --> 00:01:17.586
+And the way you would do this with a promise is this thing called dot then which
+
+00:01:17.586 --> 00:01:19.026
+takes a callback itself.
+
+00:01:19.026 --> 00:01:26.806
+So we could have a callback that takes the response and does something with it.
+
+00:01:26.806 --> 00:01:33.865
+If we want it to then handle that later, we can chain a dot then that takes
+
+00:01:33.865 --> 00:01:39.136
+whatever, some JSON maybe, and does something with that.
+
+00:01:39.136 --> 00:01:42.183
+And maybe if we wanted to do something with that JSON dot later, we can
+
+00:01:42.183 --> 00:01:42.956
+do dot then again.
+
+00:01:47.886 --> 00:01:50.176
+Do something with that.
+
+00:01:50.176 --> 00:01:50.676
+So on.
+
+00:01:50.676 --> 00:01:53.266
+And we can just keep chaining these thens as long as we want.
+
+00:01:53.266 --> 00:01:56.614
+And so this is basically the same as putting a callback within a
+
+00:01:56.614 --> 00:01:58.026
+callback within a callback.
+
+00:01:58.026 --> 00:02:03.336
+But as you see, we don&#x27;t keep creating this Christmas tree of callbacks.
+
+00:02:03.336 --> 00:02:06.286
+Rather we just chain a new dot then.
+
+00:02:06.286 --> 00:02:09.396
+And we don&#x27;t actually have to worry about handling an error here.
+
+00:02:13.426 --> 00:02:15.276
+Instead, what we can do is a dot catch.
+
+00:02:21.666 --> 00:02:26.942
+And this catch function down here will actually handle any errors that get thrown in
+
+00:02:26.942 --> 00:02:29.266
+any of the preceding then statements.
+
+00:02:29.266 --> 00:02:30.846
+And so we could handle the error here.
+
+00:02:33.726 --> 00:02:38.530
+And we would not actually have to do it in any of the then statements over here.
+
+00:02:38.542 --> 00:02:41.627
+So here we have a bunch of callbacks.
+
+00:02:41.627 --> 00:02:44.653
+And one thing that we know is that we don&#x27;t actually have to handle
+
+00:02:44.653 --> 00:02:45.467
+any of the errors.
+
+00:02:45.467 --> 00:02:48.747
+So first thing that we do is we&#x27;re going to do user dot find 1.
+
+00:02:52.847 --> 00:02:53.747
+So basically this.
+
+00:02:57.627 --> 00:03:00.917
+And so before let me show you a before and after.
+
+00:03:05.057 --> 00:03:09.550
+Before we had this function called user dot find 1 which takes in basically the
+
+00:03:09.550 --> 00:03:13.077
+query that we&#x27;re looking for as well as the callback function.
+
+00:03:13.077 --> 00:03:19.905
+But rather than passing in a callback function, we can actually, since this does
+
+00:03:19.905 --> 00:03:25.624
+return a Promise, we can do a dot then that has a callback function
+
+00:03:25.624 --> 00:03:27.417
+which expects a user.
+
+00:03:27.417 --> 00:03:30.477
+And so we&#x27;ve started to start refactor line 5 here.
+
+00:03:30.477 --> 00:03:35.457
+So rather than passing a callback function that takes an error in the user, we just
+
+00:03:35.457 --> 00:03:37.617
+do a dot then that handles the user.
+
+00:03:37.617 --> 00:03:38.907
+And how do we handle the error?
+
+00:03:38.907 --> 00:03:43.147
+Well, we just have a dot catch dot error.
+
+00:03:46.327 --> 00:03:47.907
+And what have we been doing with that?
+
+00:03:47.907 --> 00:03:50.277
+Well, if there&#x27;s an error, we just return callback error.
+
+00:03:53.997 --> 00:03:55.997
+So we can do that in the there.
+
+00:03:55.997 --> 00:03:59.067
+And now we&#x27;re done handling errors for the rest of the Promise.
+
+00:03:59.067 --> 00:04:00.997
+And so we can get rid of line 11.
+
+00:04:00.997 --> 00:04:02.417
+You can get rid of line 17.
+
+00:04:02.417 --> 00:04:03.667
+And we can get rid of line 20.
+
+00:04:06.517 --> 00:04:10.637
+Now we can get rid of 10 since we already refactored it out.
+
+00:04:10.637 --> 00:04:12.167
+Then what do we do with that user?
+
+00:04:12.167 --> 00:04:16.287
+Well, you can cut and paste that into there.
+
+00:04:16.287 --> 00:04:17.747
+So we want to compare the password.
+
+00:04:17.747 --> 00:04:21.067
+And compare password takes in a password as well as a callback.
+
+00:04:21.067 --> 00:04:23.507
+And so let&#x27;s go ahead and return that.
+
+00:04:23.507 --> 00:04:28.147
+And then handle that callback with another then instead.
+
+00:04:28.147 --> 00:04:34.322
+And so rather than having a callback that expects an error and is a match, we can
+
+00:04:34.322 --> 00:04:37.067
+just only handle that is match case.

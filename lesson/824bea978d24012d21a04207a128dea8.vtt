@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.092
+OK, let&#x27;s work together to transform this problem into linear algebra.
+
+00:00:06.092 --> 00:00:21.432
+The idea is to put y double prime, y prime, and y together as a vector.
+
+00:00:21.432 --> 00:00:25.104
+And let me call this vector u.
+
+00:00:25.104 --> 00:00:30.876
+So of course, vector u is also a function in t.
+
+00:00:30.876 --> 00:00:31.400
+So
+
+00:00:31.400 --> 00:00:33.475
+this is vector u.
+
+00:00:33.475 --> 00:00:38.662
+If this is u, what&#x27;s going to be u prime?
+
+00:00:38.662 --> 00:00:47.164
+OK, u prime is going to be-- so I take derivative of every coordinate here that&#x27;s
+
+00:00:47.164 --> 00:00:53.042
+going to be y triple prime, y double prime, and y prime.
+
+00:00:53.042 --> 00:00:58.164
+So this is our u prime t.
+
+00:00:58.164 --> 00:01:08.408
+And my goal is to write u prime as a matrix, call it A,
+
+00:01:08.408 --> 00:01:12.582
+times vector u itself.
+
+00:01:12.582 --> 00:01:14.962
+So I want to put a matrix here.
+
+00:01:18.592 --> 00:01:25.042
+And I want to create this matrix by incorporating this differential equation.
+
+00:01:25.042 --> 00:01:33.117
+If you move everything except y triple prime to the right-hand side of the equation,
+
+00:01:33.117 --> 00:01:40.616
+you can read y triple prime is equal to negative 2 times y double prime-- so y
+
+00:01:40.616 --> 00:01:48.691
+triple prime is negative 2 times y double prime-- plus y prime-- that&#x27;s plus 1 times
+
+00:01:48.691 --> 00:01:50.422
+y prime-- plus 2y.
+
+00:01:50.422 --> 00:01:54.312
+That&#x27;s 2y, right?
+
+00:01:54.312 --> 00:01:56.642
+That gives you the first row.
+
+00:01:56.642 --> 00:02:01.591
+Then look at the second coordinate, this y double prime. y double
+
+00:02:01.591 --> 00:02:03.342
+prime is simply itself.
+
+00:02:03.583 --> 00:02:10.244
+So as we said, we need the eigenvalues and eigenvectors of matrix A, and that
+
+00:02:10.244 --> 00:02:15.511
+involves computing the determinant of the following matrix.
+
+00:02:15.511 --> 00:02:23.401
+So I want to compute the determinant of A minus lambda times the identity matrix I.
+
+00:02:23.401 --> 00:02:25.031
+Let&#x27;s write it out.
+
+00:02:25.031 --> 00:02:37.689
+That&#x27;s the determinant of -2 minus lambda, 1 2; 1, negative lambda, 0;
+
+00:02:37.689 --> 00:02:42.391
+and 0, 1, negative lambda.
+
+00:02:45.701 --> 00:02:50.141
+So we need the determinant of this three by three matrix.
+
+00:02:50.141 --> 00:02:52.071
+Do it in your favorite way.
+
+00:02:52.071 --> 00:02:59.017
+You can either use the big summation formula, or you can do by cofactor along any
+
+00:02:59.017 --> 00:03:00.561
+row or any column.
+
+00:03:00.561 --> 00:03:09.513
+The correct answer should be this is equal to 1 minus lambda times 1 plus lambda
+
+00:03:09.513 --> 00:03:11.751
+times 2 plus lambda.
+
+00:03:14.681 --> 00:03:21.641
+And this polynomial has three roots: 1, -1, and -2.
+
+00:03:21.641 --> 00:03:24.231
+These are the eigenvalues we&#x27;re looking for.
+
+00:03:24.231 --> 00:03:26.091
+So let me write it here.
+
+00:03:26.091 --> 00:03:30.551
+Lambda_1 is equal to 1.
+
+00:03:30.551 --> 00:03:34.841
+Lambda_2 is equal to -1.
+
+00:03:34.841 --> 00:03:42.083
+And lambda_3 is equal to -2.
+
+00:03:42.083 --> 00:03:48.363
+Now we&#x27;ve got everything we need in order to create the general solutions for u(t)
+
+00:03:48.363 --> 00:03:53.373
+So we have eigenvalues, we have the corresponding eigenvectors.
+
+00:03:53.373 --> 00:03:55.313
+What should be u(t)?
+
+00:03:55.313 --> 00:04:04.811
+The general solution for u(t) is equal to some constant C_1 times e to the power
+
+00:04:04.811 --> 00:04:10.550
+lambda_1*t-- so in this case, e to the power t.
+
+00:04:10.550 --> 00:04:11.697
+Then times
+
+00:04:11.697 --> 00:04:14.903
+the first eigenvector, x_1.
+
+00:04:14.903 --> 00:04:23.835
+Plus some other constant C_2 times e to the power lambda_2*t-- so e to the power
+
+00:04:23.835 --> 00:04:26.403
+negative t-- times x_2.
+
+00:04:26.403 --> 00:04:28.493
+That&#x27;s the second eigenvector.
+
+00:04:28.493 --> 00:04:37.296
+Then plus some other constant, C_3 times e to the power lambda_3t--
+
+00:04:37.296 --> 00:04:40.843
+so negative 2t-- times x_3.
+
+00:04:40.843 --> 00:04:43.978
+That gives you the general solution for u.
+
+00:04:43.978 --> 00:04:47.898
+As we just said, if you know what u is,
+
+00:04:47.898 --> 00:04:51.683
+you have all the information you need for y.
+
+00:04:51.683 --> 00:04:59.748
+Just in case you&#x27;re curious about what y is, you can just read the last coordinate
+
+00:04:59.748 --> 00:05:01.813
+of x_1, x_2, and x_3.
+
+00:05:01.813 --> 00:05:05.573
+And you can see that all of them are 1.
+
+00:05:05.573 --> 00:05:17.660
+So y(t) is simply equal to C_1 e to the power lambda t plus C_2 e to the power
+
+00:05:17.660 --> 00:05:24.943
+negative t plus C_3 e to the power negative 2t.
+
+00:05:24.943 --> 00:05:30.273
+And the choice of C_1, C_2, and C_3 is completely arbitrary.

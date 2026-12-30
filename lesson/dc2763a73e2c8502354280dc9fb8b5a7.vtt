@@ -1,0 +1,283 @@
+WEBVTT
+
+00:00:00.160 --> 00:00:17.057
+The regions in any map can be colored in four colors so that
+
+00:00:17.057 --> 00:00:28.040
+adjacent regions have different colors.
+
+00:00:28.040 --> 00:00:31.190
+Like a map of the United States-- every state gets a color.
+
+00:00:31.190 --> 00:00:35.805
+If two states share a border, they have different colors so
+
+00:00:35.805 --> 00:00:37.760
+you can distinguish them.
+
+00:00:37.760 --> 00:00:39.860
+This is known as the four color theorem.
+
+00:00:40.741 --> 00:00:46.197
+So I&#x27;ve got five MIT classes, and I&#x27;m going to put an edge between pairs of classes
+
+00:00:46.197 --> 00:00:48.891
+that have overlapping student enrollment.
+
+00:00:52.121 --> 00:00:57.712
+So in this case, for example, we&#x27;ve assumed in the drawing of his graph, that you
+
+00:00:57.712 --> 00:01:01.854
+can&#x27;t have our exam the same time is 6002, on the assumption
+
+00:01:01.854 --> 00:01:04.131
+there&#x27;s students in both classes.
+
+00:01:04.131 --> 00:01:08.051
+But you could have our exam the same time as 6034.
+
+00:01:08.051 --> 00:01:13.264
+Because there&#x27;s not an overlapping student in both classes, so the exams could be
+
+00:01:13.264 --> 00:01:15.001
+scheduled at the same time.
+
+00:01:15.001 --> 00:01:20.819
+So we&#x27;ve used a graph to represent which courses can&#x27;t have their exam
+
+00:01:20.819 --> 00:01:22.231
+at the same time.
+
+00:01:22.231 --> 00:01:25.591
+Now let&#x27;s also suppose we have a set of slots for the exam.
+
+00:01:28.851 --> 00:01:31.161
+And say they&#x27;re all on a Wednesday.
+
+00:01:31.161 --> 00:01:34.971
+And the first slot is Wednesday from 5:00 to 7:00.
+
+00:01:34.971 --> 00:01:38.921
+And the next one is 7:00 to 9:00.
+
+00:01:38.921 --> 00:01:43.561
+And then, the next one is 9:00 to 11:00.
+
+00:01:43.561 --> 00:01:51.421
+And then 11:00 to 1:00 in the morning, and then 1:00 to 3:00, getting pretty late.
+
+00:01:51.421 --> 00:01:58.781
+And your job is to figure out how not to have to use these later exam slots.
+
+00:01:58.781 --> 00:02:03.586
+You&#x27;d like to use as few as possible so you&#x27;re not going too late night, or come
+
+00:02:03.586 --> 00:02:07.430
+before the holidays, so you&#x27;re not having exams on Christmas and
+
+00:02:07.430 --> 00:02:08.871
+New Year&#x27;s, for example.
+
+00:02:11.941 --> 00:02:17.331
+So the goal is to assign slots to the nodes.
+
+00:02:17.331 --> 00:02:23.534
+Put every node in a slot so you don&#x27;t have nodes hooked by an edge
+
+00:02:23.534 --> 00:02:25.417
+getting the same slot.
+
+00:02:25.417 --> 00:02:29.874
+The underlying principle you&#x27;re sort of thinking about here is you&#x27;ve got some
+
+00:02:29.874 --> 00:02:33.646
+notion of the order in which you&#x27;re going to process your graph.
+
+00:02:33.646 --> 00:02:37.186
+And you&#x27;re going to start with a high degree nodes, in your case.
+
+00:02:37.186 --> 00:02:41.606
+And as you go along, you&#x27;re going to start coloring the nodes.
+
+00:02:41.606 --> 00:02:44.646
+And you&#x27;re going to make sure you color them legally.
+
+00:02:44.646 --> 00:02:49.926
+And it sounds like you&#x27;re going to color them with a low color as you go along.
+
+00:02:49.926 --> 00:02:55.516
+And that is probably the most basic graph coloring approach.
+
+00:02:55.516 --> 00:02:59.216
+And almost you could almost say is a generic approach.
+
+00:02:59.216 --> 00:03:02.746
+So let&#x27;s define that, and then see prove some facts about it.
+
+00:03:07.366 --> 00:03:11.726
+Most of the graph coloring algorithms in practice are based on this approach.
+
+00:03:11.726 --> 00:03:15.976
+And we&#x27;re going to call it the basic graph coloring algorithm.
+
+00:03:24.896 --> 00:03:31.995
+And for our graph G, with vertices V, and edges E.
+
+00:03:31.995 --> 00:03:37.157
+So the first step is going to be
+
+00:03:37.157 --> 00:03:41.736
+to order the nodes from 1 to n.
+
+00:03:44.766 --> 00:03:48.866
+Now in your case, you were suggesting an ordering where I have the
+
+00:03:48.866 --> 00:03:50.356
+high degree nodes first.
+
+00:03:50.356 --> 00:03:51.876
+All right.
+
+00:03:51.876 --> 00:03:53.706
+But for now we&#x27;re not going to specify that.
+
+00:03:53.706 --> 00:03:57.946
+We&#x27;re going to make it any ordering you want.
+
+00:03:57.946 --> 00:04:02.146
+And then we&#x27;re going to have a notion of an order on the colors, as well.
+
+00:04:08.476 --> 00:04:12.259
+And I don&#x27;t know how many colors, but they&#x27;re going to be numbered 1,
+
+00:04:12.259 --> 00:04:13.136
+2, and so forth.
+
+00:04:13.136 --> 00:04:20.156
+And then we&#x27;re going to process the nodes one at a time, to N.
+
+00:04:20.156 --> 00:04:26.398
+We color the nodes, what is step I, we color the Ith node V sub i
+
+00:04:26.398 --> 00:04:29.086
+with the lowest legal color.
+
+00:04:29.792 --> 00:04:42.958
+So if every node in a graph G has degree, at most, d-- so that&#x27;s the biggest degree
+
+00:04:42.958 --> 00:04:55.957
+in the graph, D-- then this basic algorithm uses, at most, d plus 1 colors for G.
+
+00:04:55.957 --> 00:04:56.721
+No
+
+00:04:56.721 --> 00:05:08.518
+matter what the ordering is, you&#x27;ll never do worse than d plus 1 colors.
+
+00:05:08.518 --> 00:05:15.208
+So what&#x27;s the value of d for our exam graph over here? d is 3.
+
+00:05:15.208 --> 00:05:18.268
+Every node has degree, at most, three.
+
+00:05:18.268 --> 00:05:23.036
+And so it says, that no matter what ordering you picked here, you&#x27;d get
+
+00:05:23.036 --> 00:05:24.167
+at most four colors.
+
+00:05:24.268 --> 00:05:27.978
+Now coloring problems come up in all sorts of applications.
+
+00:05:27.978 --> 00:05:33.248
+You know with this company, Akamai, that came out of MIT, we&#x27;ve talked about.
+
+00:05:33.248 --> 00:05:37.668
+We run a network of 75,000 servers.
+
+00:05:37.668 --> 00:05:41.458
+And they&#x27;re used to distribute content on the internet, and so forth.
+
+00:05:41.458 --> 00:05:44.810
+And we have to deploy a new version of our software on those
+
+00:05:44.810 --> 00:05:46.598
+servers, pretty much every week.
+
+00:05:46.598 --> 00:05:48.738
+We&#x27;re pushing new software out.
+
+00:05:48.738 --> 00:05:54.545
+And you can&#x27;t deploy on every server at the same time, because you&#x27;ve got to take
+
+00:05:54.545 --> 00:05:57.628
+down a server to deploy new software on it.
+
+00:05:57.628 --> 00:05:59.228
+Got to take it out of commission.
+
+00:05:59.228 --> 00:06:03.349
+And so we can&#x27;t just take down all 75,000 servers, because then all the Facebook,
+
+00:06:03.349 --> 00:06:05.588
+and Netflix, and all those sites would stop.
+
+00:06:05.588 --> 00:06:08.018
+That would be bad.
+
+00:06:08.018 --> 00:06:11.238
+And we can&#x27;t do them one at a time, because there&#x27;s 75,000.
+
+00:06:11.238 --> 00:06:16.253
+And it takes a few hours for each one to get the traffic off, stop it, load new
+
+00:06:16.253 --> 00:06:18.158
+software, and turn it back on.
+
+00:06:18.158 --> 00:06:22.648
+And it would take us years to do one software install, which we got
+
+00:06:22.648 --> 00:06:23.788
+to do every week.
+
+00:06:23.788 --> 00:06:27.714
+So we&#x27;ve got to figure out a schedule for how many servers you take down at a given
+
+00:06:27.714 --> 00:06:28.708
+time, and which ones.
+
+00:06:28.708 --> 00:06:32.818
+And it turns out pairs of servers have certain critical functions.
+
+00:06:32.818 --> 00:06:37.928
+So there&#x27;s certain pairs of servers you can&#x27;t take down at the same time.
+
+00:06:37.928 --> 00:06:41.387
+So we have a gigantic 75,000 node coloring problem, where
+
+00:06:41.387 --> 00:06:43.208
+there&#x27;s edges between servers.
+
+00:06:43.208 --> 00:06:48.000
+Nodes are servers, and there&#x27;s an edge between if you can&#x27;t install new software at
+
+00:06:48.000 --> 00:06:48.808
+the same time.
+
+00:06:48.808 --> 00:06:53.428
+And so when it turns out, when you run one of these graph coloring algorithms on it,
+
+00:06:53.428 --> 00:06:55.298
+you could do it with eight colors.
+
+00:06:55.298 --> 00:06:57.338
+It just turns out that way.
+
+00:06:57.338 --> 00:07:02.098
+So that means there&#x27;s eight waves of install that go on to the network.
+
+00:07:02.098 --> 00:07:06.473
+And now eight times a few hours each means that we can do it in a day,
+
+00:07:06.473 --> 00:07:07.833
+and you can manage it.

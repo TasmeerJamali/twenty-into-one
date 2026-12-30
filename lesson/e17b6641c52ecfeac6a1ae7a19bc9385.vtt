@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.006 --> 00:00:02.886
+And in fact here is maybe the better metaphor for what a session is.
+
+00:00:03.056 --> 00:00:06.638
+A session essentially gives you the ability to implement a shopping cart like this,
+
+00:00:06.638 --> 00:00:10.046
+where the shopping cart, of course, in the real world is specific to each user.
+
+00:00:10.256 --> 00:00:14.402
+Like if I&#x27;m on Amazon.com and Kelly&#x27;s on Amazon.com and both logged in, we obviously
+
+00:00:14.402 --> 00:00:18.400
+don&#x27;t see the contents of each other&#x27;s carts, and that&#x27;s because we have separate
+
+00:00:18.400 --> 00:00:22.496
+cookies on our hands and so flask or whatever Amazon is using creates the illusion.
+
+00:00:22.586 --> 00:00:27.332
+In that we each have our own global dictionary called session in which Amazon can
+
+00:00:27.332 --> 00:00:31.316
+store any key value pairs it wants like what&#x27;s in our shopping cart.
+
+00:00:31.500 --> 00:00:33.403
+Well, first, it&#x27;s checking with some logic here.
+
+00:00:33.533 --> 00:00:38.486
+If there is no cart in the session, go ahead and create a key called cart and set it
+
+00:00:38.486 --> 00:00:39.843
+equal to an empty list.
+
+00:00:39.883 --> 00:00:43.533
+In other words, I can put any key value pairs into the session that I want.
+
+00:00:43.753 --> 00:00:47.943
+So if I want my shopping cart to effectively be a list of all of the books that the
+
+00:00:47.943 --> 00:00:51.981
+user has added to their cart, it stands to reason that my cart by default should
+
+00:00:51.981 --> 00:00:54.253
+just be an empty list when they first arrive.
+
+00:00:54.623 --> 00:00:58.528
+However, if the user has clicked submit in order to get here, well, I&#x27;m
+
+00:00:58.528 --> 00:00:59.463
+going to do this.
+
+00:00:59.503 --> 00:01:04.317
+I&#x27;m going to get the ID of the book that they&#x27;ve submitted via that form, and if it
+
+00:01:04.317 --> 00:01:09.132
+indeed exists and it&#x27;s not someone like Kelly messing around and sending me invalid
+
+00:01:09.132 --> 00:01:12.903
+parameters, I am going to append to the cart list in the session.
+
+00:01:13.373 --> 00:01:19.170
+The book ID and then I&#x27;m just going to redirect the user to the cart and anytime you
+
+00:01:19.170 --> 00:01:22.483
+do a redirect that always is using get not post.
+
+00:01:22.667 --> 00:01:28.720
+Let&#x27;s first say if request.method equals equals post, the implication of which is
+
+00:01:28.720 --> 00:01:31.945
+the user clicked a button to submit a form.
+
+00:01:31.945 --> 00:01:35.635
+Then let&#x27;s go ahead and get the ID from that form.
+
+00:01:35.635 --> 00:01:39.315
+I&#x27;m going to get request.form.get quote, unquote ID.
+
+00:01:39.315 --> 00:01:44.217
+Now just to keep myself sane, I&#x27;m going to call it book_id, just so I know it&#x27;s a
+
+00:01:44.217 --> 00:01:47.545
+book&#x27;s ID and not some other identifier here in Python.
+
+00:01:47.545 --> 00:01:49.555
+As always, I&#x27;m going to do some error checking.
+
+00:01:49.555 --> 00:01:58.989
+If the book ID exists, then I&#x27;m going to add that book_id to the shopping cart in my
+
+00:01:58.989 --> 00:02:03.145
+session by appending it to that cart.
+
+00:02:03.145 --> 00:02:05.275
+Now, what&#x27;s going on here?
+
+00:02:05.275 --> 00:02:10.045
+I&#x27;m assuming at the moment that there&#x27;s already a shopping cart in my session.
+
+00:02:10.045 --> 00:02:11.785
+What is the type of that cart?
+
+00:02:11.785 --> 00:02:16.042
+Well, because I&#x27;m using a pen, which we have used in the past, it&#x27;s a method that
+
+00:02:16.042 --> 00:02:18.565
+allows you to append a value to a list of items.
+
+00:02:18.565 --> 00:02:23.318
+Turns out, I&#x27;m assuming at the moment that my shopping cart underneath the hood is
+
+00:02:23.318 --> 00:02:25.405
+implemented as a simple Python list.
+
+00:02:25.405 --> 00:02:27.985
+But to do that, I need to make sure it exists.
+
+00:02:27.985 --> 00:02:29.875
+I don&#x27;t want this to be some global variable.
+
+00:02:29.875 --> 00:02:33.535
+I just need in my route to check that the cart exists for this person.
+
+00:02:33.535 --> 00:02:34.945
+So what I&#x27;m going to do is this.
+
+00:02:34.945 --> 00:02:41.995
+If the cart key does not exist in this user&#x27;s session, then let&#x27;s go ahead and
+
+00:02:41.995 --> 00:02:49.225
+create a shopping cart for this user in their session that equals an empty list.
+
+00:02:49.225 --> 00:02:55.525
+And again, you can think of a session as a global variable for this specific user.
+
+00:02:55.525 --> 00:02:58.765
+And it&#x27;s Flask that handles all the cookie stuff to make
+
+00:02:58.765 --> 00:03:00.385
+sure that abstraction works.

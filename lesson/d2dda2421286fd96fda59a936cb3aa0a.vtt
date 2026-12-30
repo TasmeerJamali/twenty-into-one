@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.705
+So what is a spectrogram?
+
+00:00:04.705 --> 00:00:09.017
+So if we have a sound-- we record a sound with a microphone,
+
+00:00:09.017 --> 00:00:12.035
+microphones pick up pressure fluctuations.
+
+00:00:12.035 --> 00:00:14.135
+So in this case, this is a bird singing.
+
+00:00:14.135 --> 00:00:19.738
+The vocal cords are vibrating with air flowing through them that produce very large
+
+00:00:19.738 --> 00:00:22.505
+pressure fluctuations in the vocal tract.
+
+00:00:22.505 --> 00:00:25.195
+And those are transmitted out through the beak, into the air.
+
+00:00:25.195 --> 00:00:30.294
+And that produces pressure fluctuations that propagate through the air at about a
+
+00:00:30.294 --> 00:00:31.615
+foot per millisecond.
+
+00:00:31.615 --> 00:00:34.225
+They reach your ear, and they vibrate your eardrum.
+
+00:00:36.745 --> 00:00:40.027
+And if you have a microphone there, you can actually
+
+00:00:40.027 --> 00:00:42.235
+record those pressure fluctuations.
+
+00:00:42.235 --> 00:00:46.585
+And if you look at it, it just looks like fast wiggles in the pressure.
+
+00:00:46.585 --> 00:00:55.916
+But somehow your ear is able to magically transform that into this neural
+
+00:00:55.916 --> 00:01:00.645
+representation of what that sound is.
+
+00:01:00.645 --> 00:01:05.695
+And what your ear is actually doing is it&#x27;s doing a spectral analysis of the sound.
+
+00:01:05.695 --> 00:01:10.650
+And then your brain is doing a bunch of processing that helps you identify what that
+
+00:01:10.650 --> 00:01:12.655
+thing is that&#x27;s making that sound.
+
+00:01:12.655 --> 00:01:21.775
+So this is a spectral analysis of this bit of birdsong, canary song.
+
+00:01:21.775 --> 00:01:25.675
+And what it is, it does very much what your eardrum does-- or
+
+00:01:25.675 --> 00:01:27.145
+what your cochlea does.
+
+00:01:27.145 --> 00:01:27.775
+Sorry.
+
+00:01:27.775 --> 00:01:35.548
+It calculates how much power there is at different frequencies of the
+
+00:01:35.548 --> 00:01:38.815
+sound and at different times.
+
+00:01:38.815 --> 00:01:43.713
+So what this says is that there&#x27;s a lot of power in this sound at 5 kilohertz at
+
+00:01:43.713 --> 00:01:48.793
+this time, but at this time, there&#x27;s a lot of power at 3 kilohertz or a 2 kilohertz
+
+00:01:48.793 --> 00:01:49.405
+and so on.
+
+00:01:49.405 --> 00:01:53.635
+So it&#x27;s a graphical way of describing what the sound is.
+
+00:01:53.933 --> 00:02:01.312
+And so we are going to continue today on the topic of understanding-- developing
+
+00:02:01.312 --> 00:02:05.832
+methods for understanding how to characterize and
+
+00:02:05.832 --> 00:02:09.613
+understand temporally structured signals.
+
+00:02:09.613 --> 00:02:14.963
+So that is the microphone recording of my voice saying &quot;good morning, class.&quot;
+
+00:02:14.963 --> 00:02:20.021
+And then this is a spectrogram of that signal where at each moment in time, you can
+
+00:02:20.021 --> 00:02:23.373
+actually extract the spectral structure of that signal.
+
+00:02:23.373 --> 00:02:30.829
+And you can see that the information in speech signals is actually carried in parts
+
+00:02:30.829 --> 00:02:35.410
+of the signal in the way the power in the signal at
+
+00:02:35.410 --> 00:02:39.003
+different frequencies changes over time.
+
+00:02:39.003 --> 00:02:45.469
+And your ears detect these changes in frequency and translate that into information
+
+00:02:45.469 --> 00:02:46.488
+about what I&#x27;m saying.
+
+00:02:46.757 --> 00:02:50.868
+Now you can see that this temporal structure, this spectral
+
+00:02:50.868 --> 00:02:53.167
+structure isn&#x27;t constant in time.
+
+00:02:53.167 --> 00:02:55.957
+It changes-- right-- throughout this word.
+
+00:02:55.957 --> 00:03:01.969
+So what we can do is we can take that signal, and we can compute the spectrum of
+
+00:03:01.969 --> 00:03:03.697
+little parts of it, OK?
+
+00:03:03.697 --> 00:03:09.993
+So we can take that signal and multiply it by a window here, a taper here, and get a
+
+00:03:09.993 --> 00:03:15.014
+little sample of the speech signal and calculate the spectrum of it
+
+00:03:15.014 --> 00:03:17.487
+just by Fourier transforming, OK?
+
+00:03:17.487 --> 00:03:18.597
+We can do the same thing.
+
+00:03:18.597 --> 00:03:23.187
+Shift it over a little bit and compute the spectrum of that signal, all right?
+
+00:03:23.187 --> 00:03:30.104
+So we&#x27;re going to take a little piece of the signal that has width in time, capital
+
+00:03:30.104 --> 00:03:33.437
+T-- OK-- that&#x27;s the width of the window.
+
+00:03:33.437 --> 00:03:35.937
+We&#x27;re going to multiply it by a taper, compute the spectrum.
+
+00:03:35.937 --> 00:03:39.735
+And we&#x27;re going to shift that window by a smaller amount, delta t, so
+
+00:03:39.735 --> 00:03:41.607
+that you have overlapping windows.
+
+00:03:41.607 --> 00:03:49.348
+Compute the spectrum of each one, and then stack all of those up next to each other
+
+00:03:49.348 --> 00:03:54.000
+So now you&#x27;ve got a spectrum that&#x27;s a function of time and frequency, OK?

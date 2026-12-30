@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.717
+The way recursion works is, a recursive function is defined as a function that calls
+
+00:00:06.717 --> 00:00:09.332
+itself as part of its execution.
+
+00:00:09.332 --> 00:00:12.689
+That might seem a little strange, and we&#x27;ll see a little bit about how
+
+00:00:12.689 --> 00:00:13.792
+this works in a moment.
+
+00:00:13.792 --> 00:00:18.059
+But again, these recursive procedures are going to be so elegant because they&#x27;re
+
+00:00:18.059 --> 00:00:21.685
+going to solve this problem without having all these other functions
+
+00:00:21.685 --> 00:00:22.752
+or these long loops.
+
+00:00:22.752 --> 00:00:26.352
+You&#x27;ll see that these recursive procedures are going to look so short.
+
+00:00:26.352 --> 00:00:30.333
+And they really are going to make your code look a lot more beautiful.
+
+00:00:30.333 --> 00:00:33.710
+When you define a function recursively, there&#x27;s two things that need to be
+
+00:00:33.710 --> 00:00:34.316
+a part of it.
+
+00:00:34.316 --> 00:00:38.287
+You need to have something called a base case, which, when you trigger it, will stop
+
+00:00:38.287 --> 00:00:39.326
+the recursive process.
+
+00:00:39.326 --> 00:00:42.671
+Otherwise, a function that calls itself-- as you might imagine--
+
+00:00:42.671 --> 00:00:43.716
+could go on forever.
+
+00:00:43.716 --> 00:00:46.056
+Function calls the function calls the function calls the
+
+00:00:46.056 --> 00:00:47.226
+function calls the function.
+
+00:00:47.226 --> 00:00:50.395
+If you don&#x27;t have a way to stop it, your program will be effectively
+
+00:00:50.395 --> 00:00:51.606
+stuck at an infinite loop.
+
+00:00:51.606 --> 00:00:54.026
+It will crash eventually, because it&#x27;ll run out of memory.
+
+00:00:54.026 --> 00:00:55.836
+But that&#x27;s beside the point.
+
+00:00:55.836 --> 00:00:59.911
+We need to have some other way to stop things besides our program crashing, because
+
+00:00:59.911 --> 00:01:02.856
+a program that crashes is probably not beautiful or elegant.
+
+00:01:02.856 --> 00:01:04.536
+And so we call this the base case.
+
+00:01:04.536 --> 00:01:07.689
+This is a simple solution to a problem which stops the
+
+00:01:07.689 --> 00:01:09.616
+recursive process from occurring.
+
+00:01:09.616 --> 00:01:12.066
+So that&#x27;s one part of a recursive function.
+
+00:01:12.066 --> 00:01:13.666
+The second part is the recursive case.
+
+00:01:13.666 --> 00:01:16.036
+And this is where the recursion will actually take place.
+
+00:01:16.036 --> 00:01:19.046
+This is where the function will call itself.
+
+00:01:19.046 --> 00:01:22.786
+It won&#x27;t call itself in exactly the same way it was called.
+
+00:01:22.786 --> 00:01:27.124
+It&#x27;ll be a slight variation that makes the problem it&#x27;s trying to solve
+
+00:01:27.124 --> 00:01:28.346
+a teeny bit smaller.
+
+00:01:28.346 --> 00:01:33.188
+But it generally passes the buck of solving the bulk of the solution to a different
+
+00:01:33.188 --> 00:01:33.417
+call down the line.
+
+00:01:33.417 --> 00:01:40.479
+Fibonacci, fib n minus 1 plus fib n minus 2, initially, that kind of looks linear.
+
+00:01:40.479 --> 00:01:40.819
+Right?
+
+00:01:40.819 --> 00:01:47.454
+We just went over the recursive factorial, and it made the call to a sub problem the
+
+00:01:47.454 --> 00:01:48.639
+size n minus 1.
+
+00:01:48.639 --> 00:01:51.399
+And that was linear.
+
+00:01:51.399 --> 00:01:53.289
+Fibonacci&#x27;s a little bit different.
+
+00:01:53.289 --> 00:02:01.203
+If you actually draw out in a tree, you start to see like at every level of the
+
+00:02:01.203 --> 00:02:04.209
+tree, we expand the call by 2.
+
+00:02:04.209 --> 00:02:07.809
+Now imagine this is just for Fibonacci of 6.
+
+00:02:07.809 --> 00:02:12.012
+Whenever you&#x27;re doing big O complexity, you want to imagine it
+
+00:02:12.012 --> 00:02:13.639
+and put 100,000, 50,000.
+
+00:02:13.639 --> 00:02:15.709
+And you could imagine how big that tree grows.
+
+00:02:18.829 --> 00:02:28.247
+Intuitively, the point to see here is that they&#x27;re going to be about n levels to get
+
+00:02:28.247 --> 00:02:32.619
+down to 1 from your initial input of 6.
+
+00:02:32.619 --> 00:02:37.379
+So to get down to 1 from an initial input of size n is going to take about n levels.
+
+00:02:37.379 --> 00:02:41.909
+The branching factor of this tree at each level is 2.
+
+00:02:41.909 --> 00:02:47.070
+So if we have n levels, and at each level, we increase our branching factor by
+
+00:02:47.070 --> 00:02:51.636
+another 2, we can say that a loose bound on the complexity of this is
+
+00:02:51.636 --> 00:02:52.959
+actually 2 to the n.
+
+00:02:55.819 --> 00:02:59.736
+This is something that&#x27;s even less intuitive, I think, than what we
+
+00:02:59.736 --> 00:03:01.549
+did before with the logarithms.
+
+00:03:01.549 --> 00:03:03.759
+So try and work through it again.
+
+00:03:03.759 --> 00:03:05.139
+Play with it a little bit.
+
+00:03:05.139 --> 00:03:10.192
+There&#x27;s actually a tighter bound on this, which is like 1.62 to the n, which is a
+
+00:03:10.192 --> 00:03:13.249
+lot more complicated math that you could look up.
+
+00:03:13.249 --> 00:03:18.199
+But for the purposes of this class, it&#x27;s sufficient to say that Fibonacci is order 2
+
+00:03:18.199 --> 00:03:18.729
+to the n.
+
+00:03:19.583 --> 00:03:23.044
+In general, maybe it&#x27;s helpful to think about the recursion tree.
+
+00:03:23.044 --> 00:03:28.538
+So if you want to compute fn in the old algorithm, we compute fn minus 1 and fn
+
+00:03:28.538 --> 00:03:30.764
+minus two completely separately.
+
+00:03:30.764 --> 00:03:36.644
+To compute fn minus 1 we compute fn minus 2 and fn minus 3.
+
+00:03:36.644 --> 00:03:41.544
+To compute fn minus 2 we compute fn minus 3 and fn minus 4.
+
+00:03:41.544 --> 00:03:42.444
+And so on.
+
+00:03:42.444 --> 00:03:46.314
+And you can see why that&#x27;s exponential in n.
+
+00:03:46.314 --> 00:03:51.074
+Because we&#x27;re only decrementing n by one or two each time.
+
+00:03:51.074 --> 00:03:55.024
+But then you observe, hey, these fn minus 3&#x27;s are the same.
+
+00:03:55.024 --> 00:03:57.754
+I should really only have to compute them once.
+
+00:03:57.754 --> 00:03:59.134
+And that&#x27;s what we&#x27;re doing here.
+
+00:03:59.134 --> 00:04:02.484
+The first time you call fn minus 3, you do work.
+
+00:04:02.484 --> 00:04:06.351
+But once it&#x27;s done and you go over to this other recursive call, this
+
+00:04:06.351 --> 00:04:07.584
+will just get cut off.
+
+00:04:07.584 --> 00:04:08.864
+There&#x27;s no tree here.
+
+00:04:08.864 --> 00:04:11.004
+Here we might have some recursive calling.
+
+00:04:11.004 --> 00:04:15.524
+Here we won&#x27;t, because it&#x27;s already in the memo table.
+
+00:04:15.524 --> 00:04:18.754
+In fact, this already happens with fn minus 2.
+
+00:04:18.754 --> 00:04:23.913
+This whole tree disappears because fn minus 2 has already been done.

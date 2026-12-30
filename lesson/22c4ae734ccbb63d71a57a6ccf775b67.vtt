@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.597
+And it turns out that one of the reasons that we have just so many such characters
+
+00:00:06.597 --> 00:00:11.260
+nowadays is because we now use Unicode instead of ASCII.
+
+00:00:11.260 --> 00:00:15.681
+So Unicode is a superset, so to speak, of ASCII, which is to say that we, humans,
+
+00:00:15.681 --> 00:00:19.992
+realized, some time ago, that just using eight bits to represent letters of the
+
+00:00:19.992 --> 00:00:22.721
+alphabet certainly isn&#x27;t very good when we want to
+
+00:00:22.721 --> 00:00:24.850
+represent other, non-English languages.
+
+00:00:24.850 --> 00:00:27.130
+So Unicode doesn&#x27;t just use eight bits.
+
+00:00:27.130 --> 00:00:32.783
+It sometimes uses 16 bits per character, sometimes 24 bits per character, and
+
+00:00:32.783 --> 00:00:35.500
+sometimes even 32 bits per character.
+
+00:00:35.500 --> 00:00:36.580
+Now, why those numbers?
+
+00:00:36.580 --> 00:00:40.570
+That&#x27;s just one byte, two bytes, three bytes, or four bytes.
+
+00:00:40.570 --> 00:00:42.730
+And that gives us-- does anyone know?
+
+00:00:42.730 --> 00:00:48.520
+That gives us the ability to represent as many as 4 billion possible characters.
+
+00:00:48.520 --> 00:00:52.988
+Because if the longest one is 32 bits, that&#x27;s 2 to the 32, which, if you do out the
+
+00:00:52.988 --> 00:00:54.980
+math, trust me, is roughly 4 billion.
+
+00:00:54.980 --> 00:00:56.320
+So that&#x27;s a lot of characters.
+
+00:00:56.320 --> 00:00:58.930
+And we&#x27;ve got a lot of room, then, for these emoji.
+
+00:00:58.930 --> 00:01:02.020
+But it&#x27;s not just about having fun, pictorially, on the screen.
+
+00:01:02.020 --> 00:01:08.074
+Unicode&#x27;s mission really is to represent and to preserve all human languages
+
+00:01:08.074 --> 00:01:11.420
+digitally, both past, present, and future.
+
+00:01:11.420 --> 00:01:15.939
+So it is really about capturing the entirety of human knowledge, as we&#x27;ve expressed
+
+00:01:15.939 --> 00:01:20.296
+it in language, but also giving this newfound ability that&#x27;s been used centuries
+
+00:01:20.296 --> 00:01:24.761
+ago, too-- in writings, on walls, and the like-- pictograms via which we can still
+
+00:01:24.761 --> 00:01:27.920
+communicate, even independently of our own human language.
+
+00:01:27.920 --> 00:01:32.709
+So we&#x27;ll reduce it, today, to just patterns of 0&#x27;s and 1&#x27;s, but the problem being
+
+00:01:32.709 --> 00:01:36.080
+solved is much greater and well-beyond CS, itself, there.
+
+00:01:36.083 --> 00:01:41.544
+Now, as an aside, when it comes to Unicode, it turns out Unicode, years ago,
+
+00:01:41.544 --> 00:01:47.623
+standardized this pattern of 32 zeros and ones to represent just one of those emoji.
+
+00:01:47.623 --> 00:01:50.163
+So emoji tend to use even more bits here.
+
+00:01:50.163 --> 00:01:53.583
+Anyone know what decimal number this is?
+
+00:01:53.583 --> 00:01:55.333
+This is not a fun mathematical exercise.
+
+00:01:55.333 --> 00:02:02.790
+The spoiler is 4,036,991,106 is the decimal number that actually represents, as of
+
+00:02:02.790 --> 00:02:06.883
+present, the most popular emoji in the world.
+
+00:02:06.883 --> 00:02:12.713
+Does anyone want to hazard a guess what emoji this here number represents?
+
+00:02:12.713 --> 00:02:13.373
+Heart.
+
+00:02:13.373 --> 00:02:14.163
+Heart?
+
+00:02:14.163 --> 00:02:14.743
+Hearts?
+
+00:02:14.743 --> 00:02:19.313
+No, but it&#x27;s actually this so-called face with tears of joy.
+
+00:02:19.313 --> 00:02:22.063
+So perhaps think about the frequency with which you send that one.
+
+00:02:22.063 --> 00:02:26.079
+And even though it&#x27;s obviously a picture on the screen, sure, it actually is more
+
+00:02:26.079 --> 00:02:30.096
+like a font, because underneath the hood, it&#x27;s indeed just a pattern of zeros and
+
+00:02:30.096 --> 00:02:32.773
+ones or a decimal number that the computer is storing.
+
+00:02:32.773 --> 00:02:38.318
+But the computer, be it Mac OS or Windows or iOS or Android, know to display that
+
+00:02:38.318 --> 00:02:40.303
+pattern as this here picture.
+
+00:02:40.303 --> 00:02:42.973
+But the pictures might look different depending on the hardware.
+
+00:02:42.973 --> 00:02:43.473
+Why?
+
+00:02:43.473 --> 00:02:48.089
+Because there&#x27;s companies like Google and Microsoft and Meta and others that have
+
+00:02:48.089 --> 00:02:52.193
+their own artists on staff as employees, and those artists interpret the
+
+00:02:52.193 --> 00:02:55.213
+descriptions like face with tears of joy differently.
+
+00:02:55.213 --> 00:02:59.174
+So those of you with an Android phone actually see face with tears of joy looking a
+
+00:02:59.174 --> 00:03:00.463
+little something like this.
+
+00:03:00.463 --> 00:03:04.139
+And if you have Telegram, for instance, installed on your phone, it&#x27;s even more
+
+00:03:04.139 --> 00:03:05.023
+animated than that.
+
+00:03:05.023 --> 00:03:09.373
+It&#x27;s this here emoji using the same pattern of zeros and ones.
+
+00:03:09.373 --> 00:03:14.197
+So different artists render these here emoji in different ways, but all they are
+
+00:03:14.197 --> 00:03:15.283
+here are patterns.
+
+00:03:15.500 --> 00:03:16.777
+Well, what about something like this?
+
+00:03:16.777 --> 00:03:19.321
+There&#x27;s a lot more combinatorics, nowadays, on your keyboard
+
+00:03:19.321 --> 00:03:20.677
+for relationships, for instance.
+
+00:03:20.677 --> 00:03:23.777
+So here is a &quot;couple with heart&quot; here.
+
+00:03:23.777 --> 00:03:27.757
+So the couple, here, of course, is represented with, apparently, this number here.
+
+00:03:27.757 --> 00:03:28.417
+But that&#x27;s it.
+
+00:03:28.417 --> 00:03:32.677
+But if you want to be more specific-- like man and woman, or man-man, woman-woman--
+
+00:03:32.677 --> 00:03:36.166
+it&#x27;s the same idea, but we just need to express ourselves a little--
+
+00:03:36.166 --> 00:03:37.757
+with a little more information.
+
+00:03:37.757 --> 00:03:41.918
+So, for instance, the way the Unicode folks came up with, years ago, to represent,
+
+00:03:41.918 --> 00:03:45.217
+for instance, a woman with a heart and a man, from left to right,
+
+00:03:45.217 --> 00:03:46.637
+would be using these values.
+
+00:03:46.637 --> 00:03:51.243
+So things just escalated quickly, but only in the sense that we&#x27;re using more bits,
+
+00:03:51.243 --> 00:03:55.627
+more 0&#x27;s and 1&#x27;s, to represent, more expressively, this particular combination.
+
+00:03:55.627 --> 00:03:59.947
+So this happens to be the number in Unicode that represents the woman at left.
+
+00:03:59.947 --> 00:04:02.587
+This is the number that represents the man at right.
+
+00:04:02.587 --> 00:04:07.221
+And this is the pair of numbers that represents the heart in the middle, sometimes
+
+00:04:07.221 --> 00:04:09.707
+red, sometimes pink, displayed here as pink.
+
+00:04:09.707 --> 00:04:13.843
+But if we want to change the combination, for instance, to be, say, woman-- if we
+
+00:04:13.843 --> 00:04:18.132
+want to change the combination to be woman-woman, notice that, now, the left and the
+
+00:04:18.132 --> 00:04:19.357
+rightmost numbers match.
+
+00:04:19.357 --> 00:04:22.967
+Or if we flip it back to man-man, it&#x27;s just using different numbers on
+
+00:04:22.967 --> 00:04:23.947
+the tail end again.
+
+00:04:23.947 --> 00:04:28.537
+And meanwhile, if I rewind, there&#x27;s these two identical values here.
+
+00:04:28.537 --> 00:04:31.837
+These are called zero-width joiners or ZWNJ characters.
+
+00:04:31.837 --> 00:04:37.618
+It just is a special number that humans reserve to say, glue the emoji at the left
+
+00:04:37.618 --> 00:04:40.367
+to the emoji on the right and so forth.
+
+00:04:40.367 --> 00:04:42.527
+So it connects ideas in this way.

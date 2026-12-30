@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:01.444 --> 00:00:07.155
+Backing up for a minute, let&#x27;s talk about how sampling is done when you are not
+
+00:00:07.155 --> 00:00:08.674
+running a simulation.
+
+00:00:08.674 --> 00:00:14.257
+You want to do what&#x27;s called probability sampling, in which each member of the
+
+00:00:14.257 --> 00:00:19.124
+population has a non-zero probability of being included in a sample.
+
+00:00:21.654 --> 00:00:25.044
+There are, roughly speaking, two kinds.
+
+00:00:25.044 --> 00:00:30.684
+We&#x27;ll spend, really, all of our time on something called simple random sampling.
+
+00:00:30.684 --> 00:00:39.178
+And the key idea here is that each member of the population has an equal probability
+
+00:00:39.178 --> 00:00:42.955
+of being chosen in the sample so there&#x27;s no bias.
+
+00:00:42.958 --> 00:00:46.434
+This is a picture of a World War II fighter plane.
+
+00:00:46.434 --> 00:00:49.394
+I don&#x27;t know enough about planes to know what kind of plane it is.
+
+00:00:49.394 --> 00:00:50.184
+Anyone here?
+
+00:00:50.184 --> 00:00:55.034
+There must be an Aero student who will be able to tell me what plane this is.
+
+00:00:55.034 --> 00:00:58.834
+Don&#x27;t they teach you guys anything in Aero these days?
+
+00:00:58.834 --> 00:00:59.524
+Shame on them.
+
+00:00:59.524 --> 00:01:00.454
+All right.
+
+00:01:00.454 --> 00:01:01.684
+Anyway, it&#x27;s a plane.
+
+00:01:01.684 --> 00:01:03.064
+That much I know.
+
+00:01:03.064 --> 00:01:04.714
+And it has a propeller.
+
+00:01:04.714 --> 00:01:07.474
+And that&#x27;s all I can tell you about the airplane.
+
+00:01:07.474 --> 00:01:12.354
+So this was a photo taken at a airfield in Britain.
+
+00:01:12.354 --> 00:01:19.470
+And the Allies would send planes over Germany for bombing runs and fighters to
+
+00:01:19.470 --> 00:01:21.294
+protect the bombers.
+
+00:01:21.294 --> 00:01:24.984
+And when they came back, the planes were often damaged.
+
+00:01:24.984 --> 00:01:29.364
+And they would inspect the damage and say look, there&#x27;s a lot of flak there.
+
+00:01:29.364 --> 00:01:33.114
+The Germans shot flak at the planes.
+
+00:01:33.114 --> 00:01:39.364
+And that would be a part of the plane that maybe we should reinforce in the future.
+
+00:01:39.364 --> 00:01:43.114
+So when it gets hit by flak it survives it.
+
+00:01:43.114 --> 00:01:44.794
+It does less damage.
+
+00:01:44.794 --> 00:01:50.413
+So you can analyze where the Germans were hitting the planes, and you would add a
+
+00:01:50.413 --> 00:01:53.534
+little extra armor to that part of the plane.
+
+00:01:53.534 --> 00:01:57.904
+What&#x27;s the flaw in that?
+
+00:01:57.904 --> 00:01:58.864
+Yeah?
+
+00:01:58.864 --> 00:02:02.154
+They didn&#x27;t look at the planes that actually got shot down.
+
+00:02:02.154 --> 00:02:03.454
+Yeah.
+
+00:02:03.454 --> 00:02:07.444
+This is what&#x27;s called, in the jargon, survivor bias.
+
+00:02:14.324 --> 00:02:20.494
+S-U-R-V-I-V-O-R.
+
+00:02:20.494 --> 00:02:25.094
+The planes they really should have been analyzing were the ones that got shot down.
+
+00:02:25.094 --> 00:02:27.374
+But those were hard to analyze.
+
+00:02:27.374 --> 00:02:32.477
+So they analyzed the ones they had and drew conclusions, and
+
+00:02:32.477 --> 00:02:35.624
+perhaps totally the wrong conclusion.
+
+00:02:35.624 --> 00:02:39.804
+Maybe the conclusion they should have drawn is well, it&#x27;s OK if you get hit here.
+
+00:02:39.804 --> 00:02:42.444
+Let&#x27;s reinforce the other places.
+
+00:02:42.444 --> 00:02:44.964
+I don&#x27;t know enough to know what the right answer was.
+
+00:02:45.208 --> 00:02:51.179
+All statistical techniques are based upon the assumption that by sampling a subset
+
+00:02:51.179 --> 00:02:56.374
+of the population we can infer things about the population as a whole.
+
+00:02:56.374 --> 00:02:59.674
+Everything we&#x27;ve done this term has been based on that.
+
+00:02:59.674 --> 00:03:04.684
+When we were fitting curves we were doing that.
+
+00:03:04.684 --> 00:03:09.077
+When we were talking about the empirical rule and Monte Carlo Simulation, we were
+
+00:03:09.077 --> 00:03:13.634
+doing that, when we were building models, with machine learning, we were doing that.
+
+00:03:16.464 --> 00:03:22.807
+And if random sampling is used, you can make meaningful mathematical statements
+
+00:03:22.807 --> 00:03:27.464
+about the relation of the sample to the entire population.
+
+00:03:30.414 --> 00:03:34.164
+And that&#x27;s why so much of what we did works.
+
+00:03:34.164 --> 00:03:38.474
+And when we&#x27;re doing simulations, that&#x27;s really easy.
+
+00:03:38.474 --> 00:03:45.199
+When we were choosing random values of the needles for trying to find pi, or random
+
+00:03:45.199 --> 00:03:47.954
+value if the roulette wheel spins.
+
+00:03:47.954 --> 00:03:50.594
+We could be pretty sure our samples were, indeed, random.
+
+00:03:53.394 --> 00:03:57.754
+In the field, it&#x27;s not so easy.
+
+00:03:57.754 --> 00:03:58.504
+Right?
+
+00:03:58.504 --> 00:04:03.514
+Because some samples are much more convenient to acquire than others.
+
+00:04:03.514 --> 00:04:08.377
+It&#x27;s much easier to acquire a plane on the field in Britain than a plane on the
+
+00:04:08.377 --> 00:04:09.424
+ground in France.
+
+00:04:12.674 --> 00:04:18.754
+Convenient sampling, as it&#x27;s often called, is not usually random.
+
+00:04:18.754 --> 00:04:21.084
+So you have survivor bias.
+
+00:04:21.084 --> 00:04:25.294
+So I asked you to do course evaluations.
+
+00:04:25.294 --> 00:04:27.834
+Well, there&#x27;s survivor bias there.
+
+00:04:27.834 --> 00:04:31.704
+The people who really hated this course have already dropped it.
+
+00:04:31.704 --> 00:04:33.774
+And so we won&#x27;t sample them.
+
+00:04:33.774 --> 00:04:36.864
+That&#x27;s good for me, at least.
+
+00:04:36.864 --> 00:04:39.354
+But we see that.
+
+00:04:39.354 --> 00:04:41.424
+We see that with grades.
+
+00:04:41.424 --> 00:04:45.910
+The people who are really struggling, who were most likely to fail, have probably
+
+00:04:45.910 --> 00:04:46.749
+dropped the course too.

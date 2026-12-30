@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.884
+Now, it turns out there&#x27;s other information that your browser might be sharing
+
+00:00:03.884 --> 00:00:06.530
+without your realizing that it&#x27;s making it available.
+
+00:00:06.530 --> 00:00:10.887
+And that information is enough via which servers can even fingerprint
+
+00:00:10.887 --> 00:00:11.960
+you, so to speak.
+
+00:00:11.960 --> 00:00:16.931
+That is to say there&#x27;s this technique generally called fingerprinting that in the
+
+00:00:16.931 --> 00:00:21.902
+context of the web means to take as input a whole bunch of characteristics of the
+
+00:00:21.902 --> 00:00:26.259
+request from the internet that&#x27;s coming in and see if you can use those
+
+00:00:26.259 --> 00:00:31.414
+characteristics to create a profile of sorts for the user via which you can uniquely
+
+00:00:31.414 --> 00:00:32.580
+identify that user.
+
+00:00:32.580 --> 00:00:35.720
+Now, that doesn&#x27;t mean you&#x27;ll know specifically that user is David Malan.
+
+00:00:35.720 --> 00:00:40.902
+But you will know, according to this system, if it&#x27;s the same user today, as you see
+
+00:00:40.902 --> 00:00:46.083
+tomorrow, as you see the next day because you can use this information to infer with
+
+00:00:46.083 --> 00:00:51.142
+high probability that, OK, we saw that exact same browser configuration again, and
+
+00:00:51.142 --> 00:00:52.190
+again, and again.
+
+00:00:52.190 --> 00:00:56.671
+Odds are it&#x27;s the same person and not some twin on the internet who just happens to
+
+00:00:56.671 --> 00:00:58.290
+have precisely those settings.
+
+00:00:58.384 --> 00:01:02.813
+Well, if the server has the ability to send some code to your computer, for
+
+00:01:02.813 --> 00:01:07.243
+instance, some HTML, some CSS, and some JavaScript, servers can effectively
+
+00:01:07.243 --> 00:01:10.374
+interrogate the browser and ask it certain questions.
+
+00:01:10.374 --> 00:01:15.434
+For instance, a server could figure out what the resolution is of your screen.
+
+00:01:15.434 --> 00:01:18.384
+Now, this might be practically useful, so they know how to render
+
+00:01:18.384 --> 00:01:19.564
+information on the screen.
+
+00:01:19.564 --> 00:01:21.274
+But that alone might be enough.
+
+00:01:21.274 --> 00:01:25.749
+Especially if you&#x27;re in the habit of full screening your browser and you always use
+
+00:01:25.749 --> 00:01:30.224
+the same resolution on your monitor, that might be another ingredient with which to
+
+00:01:30.224 --> 00:01:31.734
+identify or fingerprint you.
+
+00:01:31.734 --> 00:01:36.834
+The server might be able to figure out what fonts you have installed on your system.
+
+00:01:36.834 --> 00:01:41.592
+The server might be able to figure out what time zone you are in because that&#x27;s also
+
+00:01:41.592 --> 00:01:44.424
+a value available within the context of a browser.
+
+00:01:44.424 --> 00:01:49.486
+And there&#x27;s yet other values still that collectively with high probability can be
+
+00:01:49.486 --> 00:01:51.424
+used to fingerprint you and me.
+
+00:01:51.424 --> 00:01:56.102
+So even if you&#x27;re not even logged in, even if you&#x27;re using various privacy enhancing
+
+00:01:56.102 --> 00:02:00.670
+software products to try to remove some of these HTTP headers and the like, you&#x27;re
+
+00:02:00.670 --> 00:02:05.181
+still leaking other information, including the extensions or plug-ins, sometimes,
+
+00:02:05.181 --> 00:02:07.354
+that your browser might have installed.
+
+00:02:07.354 --> 00:02:11.238
+So if you&#x27;re in the habit of using the same computer again and again and you&#x27;re in
+
+00:02:11.238 --> 00:02:15.170
+the habit of not changing a lot of these settings, that alone might be enough for a
+
+00:02:15.170 --> 00:02:16.734
+website to effectively track you.
+
+00:02:16.734 --> 00:02:18.084
+Now, it might be innocuous.
+
+00:02:18.084 --> 00:02:21.668
+They might just use this for statistical purposes to get a sense of how many users
+
+00:02:21.668 --> 00:02:22.674
+or customers they have.
+
+00:02:22.674 --> 00:02:26.749
+But it could be for more invasive purposes, like serving you targeted advertising,
+
+00:02:26.749 --> 00:02:29.333
+based on your behavior of these websites, or really,
+
+00:02:29.333 --> 00:02:30.924
+just tracking you, specifically.
+
+00:02:30.924 --> 00:02:35.626
+And the catch is that if you ever log in to this server just once, if the server has
+
+00:02:35.626 --> 00:02:40.328
+been logging all of your traffic based on that fingerprint for days, for months, for
+
+00:02:40.328 --> 00:02:44.134
+years, at that point, retroactively, with high probability, they can
+
+00:02:44.134 --> 00:02:45.534
+infer, oh, wait a minute.
+
+00:02:45.534 --> 00:02:50.275
+If the user on this day was David and we think it was the same user on all of these
+
+00:02:50.275 --> 00:02:53.817
+previous days, now by transitivity, they know a lot more about
+
+00:02:53.817 --> 00:02:55.474
+your browser history as well.
+
+00:02:55.579 --> 00:02:58.819
+And so note this was done purely from the server side.
+
+00:02:58.819 --> 00:03:00.489
+I just went to this web page.
+
+00:03:00.489 --> 00:03:01.889
+And I just did this.
+
+00:03:01.889 --> 00:03:03.109
+And this is what it got to.
+
+00:03:03.109 --> 00:03:05.119
+One second-- I want to show one more thing.
+
+00:03:05.119 --> 00:03:08.009
+This was done in private browsing mode.
+
+00:03:08.009 --> 00:03:09.459
+And let&#x27;s see here.
+
+00:03:13.329 --> 00:03:18.349
+I will open up a regular version of Firefox.
+
+00:03:21.789 --> 00:03:26.249
+Then I run this up again.
+
+00:03:26.249 --> 00:03:29.889
+So note that now I&#x27;m in a public mode browser.
+
+00:03:29.889 --> 00:03:31.449
+Before I was in private mode.
+
+00:03:31.449 --> 00:03:33.369
+Now I am public mode.
+
+00:03:33.369 --> 00:03:37.742
+So what you&#x27;ll see is that when we look at the browser plugins, the extent to which
+
+00:03:37.742 --> 00:03:40.219
+I can be fingerprinted is essentially the same.
+
+00:03:40.219 --> 00:03:44.186
+So it&#x27;s going to be a few plugins that may or may not load depending on the vagaries
+
+00:03:44.186 --> 00:03:45.839
+of how privacy mode is implemented.
+
+00:03:45.839 --> 00:03:47.909
+But still, look at that.
+
+00:03:47.909 --> 00:03:50.269
+I&#x27;m still very easy to fingerprint.
+
+00:03:50.269 --> 00:03:54.499
+And in fact, if you look back at this guy again-- that screen size and color depth.
+
+00:03:54.499 --> 00:03:57.098
+I didn&#x27;t change that actually between the two-- between public
+
+00:03:57.098 --> 00:03:58.189
+and private browsing mode.
+
+00:03:58.189 --> 00:04:01.129
+So that ability to fingerprint there is basically the same.
+
+00:04:01.129 --> 00:04:05.385
+This is one reason why it&#x27;s so difficult to protect yourself against this web attack
+
+00:04:05.385 --> 00:04:08.628
+because browsers themselves reveal so much information about you
+
+00:04:08.628 --> 00:04:10.149
+just from their configuration.
+
+00:04:12.626 --> 00:04:15.036
+So what is the high-level goal of privacy?
+
+00:04:15.036 --> 00:04:18.926
+And you can think of it as what&#x27;s your anonymity set if you&#x27;re a user?
+
+00:04:18.926 --> 00:04:23.534
+So in other words, how many-- what&#x27;s the size of people-- the number of people that
+
+00:04:23.534 --> 00:04:27.366
+you could be confused for-- you could be mistaken for by an attacker.
+
+00:04:27.366 --> 00:04:32.283
+And so what the browser fingerprinting stuff shows is that oftentimes a web attacker
+
+00:04:32.283 --> 00:04:37.084
+can narrow you down to a very, very tight demographic without controlling anything
+
+00:04:37.084 --> 00:04:39.016
+on your local machine whatsoever.
+
+00:04:39.016 --> 00:04:41.876
+So that&#x27;s actually little bit frightening to know.

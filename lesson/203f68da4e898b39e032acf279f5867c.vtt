@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.094 --> 00:00:05.209
+This code somebody else has written and that we can use is called a package, and we
+
+00:00:05.209 --> 00:00:10.324
+get packages that we can use from the CRAN, or the Comprehensive R Archive Network.
+
+00:00:10.324 --> 00:00:14.224
+You can also download the R code from the CRAN itself.
+
+00:00:14.224 --> 00:00:18.480
+Now we&#x27;ll focus today on the tidyverse, which is a package or really
+
+00:00:18.480 --> 00:00:20.044
+a collection of packages.
+
+00:00:20.044 --> 00:00:24.569
+Among them these-- one called dplyr to transform data, one called ggplot2 to
+
+00:00:24.569 --> 00:00:29.391
+visualize data, one called stringr to work with character strings, and one called
+
+00:00:29.391 --> 00:00:34.094
+tidyr to actually tidy our data in the underlying structure that it might have.
+
+00:00:34.167 --> 00:00:36.976
+Now, together today, we&#x27;ll make a package called ducksay.
+
+00:00:36.976 --> 00:00:41.744
+And the goal of ducksay is take as input some character string and output a textual
+
+00:00:41.744 --> 00:00:44.846
+representation of a duck saying that character string.
+
+00:00:44.846 --> 00:00:50.089
+So for instance, if I typed in &quot;hello, world,&quot; I might see in my console now this
+
+00:00:50.089 --> 00:00:52.096
+duck saying hello to the world.
+
+00:00:52.096 --> 00:00:56.264
+Now, if you&#x27;re familiar with CS50 or with programming more generally, you might have
+
+00:00:56.264 --> 00:00:58.546
+heard of a package or a program called cowsay.
+
+00:00:58.546 --> 00:01:00.616
+And cowsay is very similar in spirit.
+
+00:01:00.616 --> 00:01:05.656
+It takes some piece of text and outputs in your terminal a cow saying that text.
+
+00:01:05.656 --> 00:01:11.556
+Now, cowsay is not an R package, but we will take some inspiration from it to make
+
+00:01:11.556 --> 00:01:14.146
+our own package, one called ducksay.
+
+00:01:14.458 --> 00:01:18.245
+And for that, we saw we could use this folder called R.
+
+00:01:18.245 --> 00:01:19.872
+In general, in working with
+
+00:01:19.872 --> 00:01:25.338
+packages, we&#x27;re going to write all of our dot R files inside of a folder called R.
+
+00:01:25.338 --> 00:01:30.803
+But again, rather than structuring this ourselves, we could rely on devtools to do
+
+00:01:30.803 --> 00:01:31.470
+it for us.
+
+00:01:31.470 --> 00:01:36.755
+I could use a function in devtools called use_r and pass in the function
+
+00:01:36.755 --> 00:01:38.370
+name I hope to create.
+
+00:01:38.370 --> 00:01:42.870
+And then I&#x27;ll get a R file to write my function definition in.
+
+00:01:42.870 --> 00:01:45.960
+So let&#x27;s try this now, now that we&#x27;ve written our unit tests.
+
+00:01:45.960 --> 00:01:51.741
+I&#x27;ll come back now to RStudio, and let&#x27;s see if I can use use_r to create for me the
+
+00:01:51.741 --> 00:01:55.320
+function ducksay and the file I should define it in.
+
+00:01:55.320 --> 00:02:01.092
+I&#x27;ll go to my console now and use use_r, and then go back up in my File Explorer to
+
+00:02:01.092 --> 00:02:02.970
+ducksay as the folder here.
+
+00:02:02.970 --> 00:02:07.260
+And I&#x27;ll try to create now this file to define ducksay in.
+
+00:02:07.260 --> 00:02:11.650
+I&#x27;ll say I want to create this new function, ducksay, and the R file for it.
+
+00:02:11.650 --> 00:02:15.420
+I&#x27;ll hit Enter now and see a few things happening.
+
+00:02:15.420 --> 00:02:20.280
+One, I see I have a folder called R-- brand new thanks to use_r.
+
+00:02:20.280 --> 00:02:26.205
+And I also see I have a new file, ducksay.R, which has been created inside of this R
+
+00:02:26.205 --> 00:02:29.368
+folder to keep things organized in this case.
+
+00:02:29.539 --> 00:02:33.109
+But before I can do this, I have built my package.
+
+00:02:33.109 --> 00:02:35.749
+But what I haven&#x27;t done is installed it.
+
+00:02:35.749 --> 00:02:36.659
+So I&#x27;ve built it.
+
+00:02:36.659 --> 00:02:38.159
+I could share this file with others.
+
+00:02:38.159 --> 00:02:40.249
+But I still need to install it on my own computer.
+
+00:02:40.249 --> 00:02:43.572
+And if anybody wants to use this package as well, they need to install
+
+00:02:43.572 --> 00:02:44.759
+it on their computer too.
+
+00:02:44.759 --> 00:02:49.351
+So thankfully, there are tools we can use to install packages in R.
+
+00:02:49.351 --> 00:02:50.411
+We&#x27;ve seen one
+
+00:02:50.411 --> 00:02:53.029
+already-- one called install.packages.
+
+00:02:53.029 --> 00:02:58.393
+In fact, you can use install.packages to install packages not just from the CRAN but
+
+00:02:58.393 --> 00:03:01.969
+also from an individual file, like the one we have here.
+
+00:03:01.969 --> 00:03:06.079
+You could also use a base R function called R CMD install.
+
+00:03:06.079 --> 00:03:10.576
+You can use that in your terminal, but we&#x27;ll stick now to using install.packages,
+
+00:03:10.576 --> 00:03:13.019
+and it keeps us inside the R console itself.
+
+00:03:13.019 --> 00:03:17.029
+So let&#x27;s now install our package with install.packages.
+
+00:03:17.029 --> 00:03:22.691
+I&#x27;ll come back now to RStudio, and I think I could use this single file I now have--
+
+00:03:22.691 --> 00:03:25.049
+the compiled version of my package.
+
+00:03:25.049 --> 00:03:27.509
+And I can install it now with install.packages.
+
+00:03:27.509 --> 00:03:32.701
+I&#x27;ll say install.packages, and I&#x27;ll now use the
+
+00:03:32.701 --> 00:03:36.899
+file name itself-- ducksay_1.0.tar.gz.
+
+00:03:36.899 --> 00:03:40.091
+This tar ball, this kind of like a zip file, that I can use to
+
+00:03:40.091 --> 00:03:41.429
+store my package contents.
+
+00:03:41.429 --> 00:03:45.839
+I&#x27;ll install this here, and now that it&#x27;s installed, I see done.

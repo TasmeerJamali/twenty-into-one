@@ -1,0 +1,181 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.342
+So in every direction of the two dimensional thing, I can then try to understand how
+
+00:00:03.342 --> 00:00:04.379
+much spread I&#x27;m getting.
+
+00:00:04.379 --> 00:00:07.059
+And the way you measure this is by using covariance, right?
+
+00:00:07.059 --> 00:00:13.456
+So the covariance matrix, sigma-- that&#x27;s a matrix which is d by d.
+
+00:00:13.456 --> 00:00:14.932
+And it records--
+
+00:00:14.932 --> 00:00:22.899
+in the j, k-th entry, it records the covariance between the j-th coordinate of X and
+
+00:00:22.899 --> 00:00:25.649
+the k-th coordinate of X, OK?
+
+00:00:25.649 --> 00:00:26.729
+So with entries--
+
+00:00:33.459 --> 00:00:43.339
+OK, so I have sigma, which is sigma 1,1, sigma dd, sigma 1d, sigma d1.
+
+00:00:46.909 --> 00:00:58.516
+OK, and here I have sigma jk And sigma jk is just the covariance between Xj, the
+
+00:00:58.516 --> 00:01:04.319
+j-th coordinate and the k-th coordinate.
+
+00:01:04.319 --> 00:01:05.029
+OK?
+
+00:01:05.029 --> 00:01:08.606
+So in particular, it&#x27;s symmetric because the covariance between Xj and Xk is the
+
+00:01:08.606 --> 00:01:10.439
+same as the covariance between Xk and Xj.
+
+00:01:10.667 --> 00:01:12.859
+So, I&#x27;m going to define the empirical mean.
+
+00:01:16.089 --> 00:01:20.193
+OK so, really, the idea is take your expectation and replace it by 1
+
+00:01:20.193 --> 00:01:21.279
+over n sum, right?
+
+00:01:21.279 --> 00:01:24.539
+And so the empirical mean is just 1 over n.
+
+00:01:24.539 --> 00:01:30.379
+Some of the Xi&#x27;s-- I&#x27;m guessing everybody knows how to average vectors.
+
+00:01:30.379 --> 00:01:32.419
+It&#x27;s just the average of the coordinates.
+
+00:01:32.419 --> 00:01:36.039
+So I will write this as X bar.
+
+00:01:36.039 --> 00:01:47.651
+And the empirical covariance matrix, often called sample covariance matrix, hence
+
+00:01:47.651 --> 00:01:50.189
+the notation, S.
+
+00:01:50.189 --> 00:01:56.109
+Well, this is my covariance matrix, right?
+
+00:01:56.109 --> 00:01:58.959
+Let&#x27;s just replace the expectations by averages.
+
+00:01:58.959 --> 00:02:07.796
+1 over n, sum from i equal 1 to n, of Xi, Xi transpose, minus-- this is the
+
+00:02:07.796 --> 00:02:09.799
+expectation of X.
+
+00:02:09.799 --> 00:02:18.899
+I will replace it by the average, which I just called X bar, X bar transpose, OK?
+
+00:02:18.899 --> 00:02:24.918
+And that&#x27;s when I want to use the-- that&#x27;s when I want to use the notation-- the
+
+00:02:24.918 --> 00:02:29.357
+second definition, but I could actually do exactly the same
+
+00:02:29.357 --> 00:02:31.839
+thing using this definition here.
+
+00:02:31.839 --> 00:02:35.059
+Sorry, using this definition right here.
+
+00:02:35.059 --> 00:02:47.343
+So this is actually 1 over n, sum from i equal 1 to n, of Xi minus X bar,
+
+00:02:47.343 --> 00:02:51.549
+Xi minus X bar transpose.
+
+00:02:51.549 --> 00:02:55.414
+And those are actually-- I mean, in a way, it looks like I could define two
+
+00:02:55.414 --> 00:02:57.939
+different estimators, but you can actually check.
+
+00:02:57.939 --> 00:03:00.009
+And I do encourage you to do this.
+
+00:03:00.009 --> 00:03:07.078
+If you&#x27;re not comfortable making those manipulations, you can actually check that
+
+00:03:07.078 --> 00:03:11.529
+those two things are actually exactly the same, OK?
+
+00:03:11.542 --> 00:03:19.066
+So if we have m observations of vector z, we put them in matrix form.
+
+00:03:19.066 --> 00:03:21.886
+So we have a big, long data matrix.
+
+00:03:21.886 --> 00:03:23.986
+Like this.
+
+00:03:23.986 --> 00:03:30.128
+There are m observations of this two-dimensional vector z.
+
+00:03:30.128 --> 00:03:32.858
+The data dimension, the
+
+00:03:32.858 --> 00:03:35.996
+data vector has, mentioned 2.
+
+00:03:35.996 --> 00:03:37.616
+Their are m observations.
+
+00:03:37.616 --> 00:03:40.006
+So m is the number of samples.
+
+00:03:40.006 --> 00:03:42.926
+So this is an n-by-m matrix.
+
+00:03:46.806 --> 00:03:54.224
+So if you want to compute the covariance matrix, you just in MATLAB, literally do z.
+
+00:03:54.224 --> 00:03:58.286
+This big matrix z times that matrix transpose.
+
+00:03:58.286 --> 00:04:04.356
+And that automatically finds the covariance matrix for you in one line of MATLAB.
+
+00:04:08.636 --> 00:04:10.916
+There&#x27;s a little trick to subtract the mean easily.
+
+00:04:10.916 --> 00:04:15.406
+So remember, your original observations are x.
+
+00:04:15.406 --> 00:04:18.946
+You compute the mean across the rows.
+
+00:04:18.946 --> 00:04:24.385
+Thus, you&#x27;re going you&#x27;re going to sum across columns to give you a
+
+00:04:24.385 --> 00:04:25.846
+mean for each row.
+
+00:04:25.846 --> 00:04:31.434
+That gives you a mean of that first component of your vector, mean
+
+00:04:31.434 --> 00:04:33.466
+of the second component.
+
+00:04:33.466 --> 00:04:41.286
+That&#x27;s really easy in the lab. mu is the mean of x summing
+
+00:04:41.286 --> 00:04:44.250
+cross the second component.

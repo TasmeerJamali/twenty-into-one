@@ -1,0 +1,313 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:03.500
+HTML is the Hyper Text Markup Language.
+
+00:00:03.500 --> 00:00:07.970
+HTML is a language but it is not a programming language.
+
+00:00:07.970 --> 00:00:09.170
+HTML doesn&#x27;t have variables.
+
+00:00:09.170 --> 00:00:11.700
+It doesn&#x27;t have logic or functions or anything like that.
+
+00:00:11.700 --> 00:00:15.570
+We can&#x27;t do any programming per se in HTML.
+
+00:00:15.570 --> 00:00:18.630
+Sometimes you&#x27;ll hear people describe themselves as HTML
+
+00:00:18.630 --> 00:00:20.980
+programmers, which isn&#x27;t entirely accurate.
+
+00:00:20.980 --> 00:00:23.250
+We can&#x27;t write HTML programs.
+
+00:00:23.250 --> 00:00:26.040
+HTML is just used to mark up text.
+
+00:00:26.040 --> 00:00:27.960
+It&#x27;s called a markup language.
+
+00:00:27.960 --> 00:00:32.837
+And what this does-- this markup-- we use tags in HTML and these tags-- this
+
+00:00:32.837 --> 00:00:38.227
+markup-- semantically defines the structure of a page and causes the plain text that
+
+00:00:38.227 --> 00:00:42.590
+exists between tags to be interpreted by browsers in different ways.
+
+00:00:42.667 --> 00:00:45.218
+And perhaps it&#x27;s best to explain this by way of an illustration.
+
+00:00:45.218 --> 00:00:51.298
+Here&#x27;s a very simple HTML page, not an HTML program, again, an HTML page.
+
+00:00:51.298 --> 00:00:56.328
+And we know it&#x27;s an HTML page because we&#x27;ve bounded everything with HTML tags.
+
+00:00:56.328 --> 00:00:58.698
+So this is what an HTML tag looks like.
+
+00:00:58.698 --> 00:01:00.718
+It&#x27;s between angle brackets.
+
+00:01:00.718 --> 00:01:05.451
+And notice at the top we have HTML and at the very bottom, after we&#x27;ve done what is
+
+00:01:05.451 --> 00:01:09.158
+apparently a lot of other HTML, we have angle bracket slash HTML.
+
+00:01:09.158 --> 00:01:14.108
+So that sort of is the boundary between what is HTML and what is not.
+
+00:01:14.108 --> 00:01:18.805
+And of course, conventionally, just as you wrote all of your C programs with dot C
+
+00:01:18.805 --> 00:01:22.758
+extensions, all of your HTML files will end with dot HTML extensions.
+
+00:01:22.758 --> 00:01:24.048
+But there&#x27;s more going on here.
+
+00:01:24.048 --> 00:01:25.508
+We don&#x27;t just have these HTML tags.
+
+00:01:25.508 --> 00:01:28.858
+We apparently have this thing called a head tag.
+
+00:01:28.858 --> 00:01:30.858
+Well, OK, what&#x27;s that?
+
+00:01:30.858 --> 00:01:34.243
+Well maybe it&#x27;s best to distinguish by way of a body, body being the
+
+00:01:34.243 --> 00:01:35.438
+content of the web page.
+
+00:01:35.438 --> 00:01:40.593
+So maybe the head tag defines stuff that isn&#x27;t in the browser window proper, but is
+
+00:01:40.593 --> 00:01:44.258
+somehow important to our web page being rendered correctly.
+
+00:01:44.258 --> 00:01:47.338
+For example, inside of the head tag we have title tags.
+
+00:01:47.338 --> 00:01:51.461
+So title being hello world, that&#x27;s actually going to be what shows up in the tab in
+
+00:01:51.461 --> 00:01:55.535
+Chrome or in safari or Firefox-- whatever browser you prefer-- that&#x27;s what&#x27;s going
+
+00:01:55.535 --> 00:01:56.728
+to show up in the title.
+
+00:01:56.728 --> 00:02:01.866
+And before tabs it would show up in your entire browser window and you can only have
+
+00:02:01.866 --> 00:02:04.558
+one page open in a browser window at a time.
+
+00:02:04.558 --> 00:02:07.801
+So that&#x27;s going to be the title of my page up in the tab or the
+
+00:02:07.801 --> 00:02:09.448
+browser window bar, hello world.
+
+00:02:09.448 --> 00:02:13.458
+And then the content of my web page will be world, hello.
+
+00:02:13.792 --> 00:02:19.520
+Another couple of common tags here are paragraph tags, P, and header tags, which
+
+00:02:19.520 --> 00:02:21.335
+I&#x27;ve rendered here as HX.
+
+00:02:21.335 --> 00:02:25.875
+These P tags, these paragraph tags, break your text up into paragraphs.
+
+00:02:25.875 --> 00:02:29.559
+It&#x27;s not enough to just hit Enter and leave spaces, because a computer is only going
+
+00:02:29.559 --> 00:02:32.805
+to do what you tell it to do and it ignores white space for the most part.
+
+00:02:32.805 --> 00:02:36.176
+So we can&#x27;t just hit Enter and expect our computer to interpret that we want to
+
+00:02:36.176 --> 00:02:37.115
+start a new paragraph.
+
+00:02:37.115 --> 00:02:41.917
+We have to very explicitly say this is one paragraph-- this is another-- by
+
+00:02:41.917 --> 00:02:44.095
+enclosing each in a set of P tags.
+
+00:02:44.095 --> 00:02:47.915
+And we also have these options for H tags, these header tags.
+
+00:02:47.915 --> 00:02:52.607
+We have six different levels of headers, one, two, three, four, five, and six, which
+
+00:02:52.607 --> 00:02:55.065
+are progressively larger and larger headers.
+
+00:02:55.065 --> 00:02:57.715
+And they get smaller and smaller and smaller and smaller.
+
+00:02:57.715 --> 00:03:01.045
+So we have a top level header, a second level header, and so on, and so on.
+
+00:03:01.045 --> 00:03:06.465
+Let&#x27;s take a look at maybe some P tags and some header tags in action on a web page.
+
+00:03:06.465 --> 00:03:10.506
+So here in my IDE I have a file called PH dot HTML, PH being
+
+00:03:10.506 --> 00:03:12.325
+paragraphs and header tags.
+
+00:03:12.325 --> 00:03:14.065
+Open that up.
+
+00:03:14.065 --> 00:03:16.941
+There&#x27;s a lot going on here because I&#x27;ve put some lorem ipsum, some
+
+00:03:16.941 --> 00:03:18.015
+just random text in here.
+
+00:03:18.015 --> 00:03:20.635
+So I&#x27;ll zoom out a little bit because there&#x27;s so much going on.
+
+00:03:20.635 --> 00:03:26.155
+But notice that I have at the very top here I have an H1, a level one, header tag.
+
+00:03:26.155 --> 00:03:30.376
+Then I have a paragraph, which is just a bunch of random text-- lorem ipsum-- just
+
+00:03:30.376 --> 00:03:32.075
+default standard filling in text.
+
+00:03:32.075 --> 00:03:36.580
+So I have two paragraphs inside of that level one header and then down below I have
+
+00:03:36.580 --> 00:03:39.729
+a level two header here on line 24, a second level header,
+
+00:03:39.729 --> 00:03:41.195
+and another two paragraphs.
+
+00:03:41.195 --> 00:03:45.265
+Well what does this look like if I view it in my preview?
+
+00:03:45.265 --> 00:03:47.145
+Let&#x27;s see.
+
+00:03:47.145 --> 00:03:50.867
+So notice that the first level header here is actually quite a bit bigger than the
+
+00:03:50.867 --> 00:03:51.775
+second level header.
+
+00:03:51.775 --> 00:03:53.295
+So we used H1 tags.
+
+00:03:53.295 --> 00:03:57.175
+And notice that the P tags allow us to break things out into paragraphs.
+
+00:03:57.175 --> 00:04:01.019
+If we had gotten rid of those P tags and actually just put Enters or Returns in
+
+00:04:01.019 --> 00:04:04.961
+between what we hoped would be the different paragraphs, they would all just slam
+
+00:04:04.961 --> 00:04:08.124
+together and it wouldn&#x27;t have this nice paragraph separation with
+
+00:04:08.124 --> 00:04:09.195
+space above and below.
+
+00:04:09.195 --> 00:04:13.962
+And so that&#x27;s what paragraph tags and header tags are commonly used to do to draw
+
+00:04:13.962 --> 00:04:16.905
+attention to portions of our web page in that way.
+
+00:04:17.167 --> 00:04:21.234
+The last rule with HTML that we&#x27;re going to talk about here is that your HTML should
+
+00:04:21.234 --> 00:04:21.968
+be well formed.
+
+00:04:21.968 --> 00:04:25.478
+In C we talked a lot about the various syntax of things.
+
+00:04:25.478 --> 00:04:30.108
+In HTML the syntax really revolves around tags.
+
+00:04:30.108 --> 00:04:32.118
+Every tag you open needs to be closed.
+
+00:04:32.118 --> 00:04:35.088
+And in fact, every tag you open should be closed in reverse order.
+
+00:04:35.088 --> 00:04:39.177
+So if you open a bold tag, an italic tag, and then an underline tag to do all three
+
+00:04:39.177 --> 00:04:42.528
+to a particular set of text, you should close them in reverse order.
+
+00:04:42.528 --> 00:04:47.698
+So if you opened bold, italic, underline, you want to close underline, italic, bold.
+
+00:04:47.698 --> 00:04:52.448
+This sort of encapsulation is what keeps HTML nice and organized.
+
+00:04:52.448 --> 00:04:56.828
+Unlike C, though, syntax errors won&#x27;t actually cripple your HTML possibly.
+
+00:04:56.828 --> 00:05:01.188
+Your HTML may be not well formed but would still work.
+
+00:05:01.188 --> 00:05:03.048
+And so these errors can sort of slide by.
+
+00:05:03.048 --> 00:05:04.588
+It&#x27;s up to you to really be vigilant.
+
+00:05:04.588 --> 00:05:07.218
+Sometimes they will fail but sometimes you can get away with it.
+
+00:05:07.218 --> 00:05:12.196
+It can be a really difficult task, though, to keep track of when you opened a tag,
+
+00:05:12.196 --> 00:05:16.568
+when you closed it, especially as your HTML files get bigger and bigger.
+
+00:05:16.568 --> 00:05:17.948
+You&#x27;ll want some help.
+
+00:05:17.948 --> 00:05:22.002
+And there are online validator tools that you can use to have a look at your web
+
+00:05:22.002 --> 00:05:23.928
+page and see if it&#x27;s well formed HTML.
+
+00:05:23.928 --> 00:05:28.380
+And you should definitely take a look at those and start to use them as you begin
+
+00:05:28.380 --> 00:05:32.723
+doing some work with HTML, writing HTML, just so you get some good habits about
+
+00:05:32.723 --> 00:05:37.176
+organizing your HTML in a good way and good style and making sure that you&#x27;re not
+
+00:05:37.176 --> 00:05:41.518
+doing anything that could create a syntax error that would cause you a bit of a
+
+00:05:41.518 --> 00:05:42.577
+problem down the road.

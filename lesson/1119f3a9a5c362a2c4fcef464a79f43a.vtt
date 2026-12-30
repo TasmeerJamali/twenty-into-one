@@ -1,0 +1,307 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.147
+Before you believe that all sorting algorithms are quadratic, I want to show you the
+
+00:00:04.147 --> 00:00:08.430
+last one, the one that actually is one of the-- I think-- the prettiest algorithms
+
+00:00:08.430 --> 00:00:11.459
+around, and a great example of a more efficient algorithm.
+
+00:00:11.459 --> 00:00:14.459
+It&#x27;s called merge sort.
+
+00:00:14.459 --> 00:00:17.359
+Merge sort takes an approach we&#x27;ve seen before.
+
+00:00:17.359 --> 00:00:19.109
+We talked about divide and conquer.
+
+00:00:19.109 --> 00:00:23.819
+Break the problem down into smaller versions of the same problem.
+
+00:00:23.819 --> 00:00:27.949
+And once you&#x27;ve got those solutions, bring the answer back together.
+
+00:00:27.949 --> 00:00:29.739
+For merge sort, that&#x27;s pretty easy.
+
+00:00:29.739 --> 00:00:33.229
+It says, if I&#x27;ve got a list of 0 or 1 elements, it&#x27;s sorted.
+
+00:00:33.229 --> 00:00:34.219
+Duh.
+
+00:00:34.219 --> 00:00:35.169
+OK.
+
+00:00:35.169 --> 00:00:38.769
+If I got a list of more than 1 element, here&#x27;s my trick.
+
+00:00:38.769 --> 00:00:41.439
+I&#x27;m going to split it into two lists.
+
+00:00:41.439 --> 00:00:43.019
+I&#x27;m going to sort them.
+
+00:00:43.019 --> 00:00:47.789
+And when I&#x27;m done, I&#x27;m just going to merge those two lists into one list.
+
+00:00:47.789 --> 00:00:49.439
+And the merge is easy.
+
+00:00:49.439 --> 00:00:53.205
+Because if I&#x27;ve got two lists that are sorted, I just need to look at the first
+
+00:00:53.205 --> 00:00:55.349
+element of each, take the one that&#x27;s smaller.
+
+00:00:55.349 --> 00:00:56.499
+Add it to my result.
+
+00:00:56.499 --> 00:00:59.069
+And keep doing that until one of the lists is empty.
+
+00:00:59.069 --> 00:01:03.539
+And then just copy the remainder of the other list.
+
+00:01:03.539 --> 00:01:07.883
+You can probably already get a sense of what the cost is going to be here, because
+
+00:01:07.883 --> 00:01:09.789
+this is cutting the problem in half.
+
+00:01:09.789 --> 00:01:11.109
+Now I&#x27;ve got two pieces.
+
+00:01:11.109 --> 00:01:13.379
+So I need to think about both of them.
+
+00:01:13.379 --> 00:01:15.629
+I want to give you a couple of visualizations of this.
+
+00:01:15.629 --> 00:01:16.499
+Here&#x27;s the first one.
+
+00:01:16.499 --> 00:01:19.339
+It says, basically, I&#x27;ve got a big unsorted list.
+
+00:01:19.339 --> 00:01:20.939
+I&#x27;m going to split it.
+
+00:01:20.939 --> 00:01:22.169
+And I&#x27;m going to split it.
+
+00:01:22.169 --> 00:01:23.699
+And I&#x27;m going to split it.
+
+00:01:23.699 --> 00:01:28.930
+Until I get down to just lists that are either 0 or 1, which
+
+00:01:28.930 --> 00:01:31.109
+by definition are sorted.
+
+00:01:31.109 --> 00:01:36.902
+And once I&#x27;m at that level, then I just have to merge them into a sorted list and
+
+00:01:36.902 --> 00:01:40.049
+then merge them pairwise into a sorted list.
+
+00:01:40.049 --> 00:01:42.769
+And you get the idea.
+
+00:01:42.769 --> 00:01:44.059
+So it&#x27;s divide and conquer.
+
+00:01:44.059 --> 00:01:46.639
+The divide is dividing it up into smaller pieces.
+
+00:01:46.639 --> 00:01:48.995
+The conquer is merging them back together.
+
+00:01:49.025 --> 00:01:50.425
+So what do I mean by merging?
+
+00:01:50.425 --> 00:01:56.215
+Just to make this clear, here among these numbers are two lists of size 4.
+
+00:01:56.215 --> 00:02:01.470
+And I&#x27;m going to scooch them over to the left and the right just to make clear that
+
+00:02:01.470 --> 00:02:05.965
+on the left is one half that is sorted-- 1346 from smallest to largest.
+
+00:02:05.965 --> 00:02:11.155
+On the right is a second half that&#x27;s also sorted 0257.
+
+00:02:11.155 --> 00:02:15.713
+So for the sake of discussion, suppose that I&#x27;m partway through this algorithm
+
+00:02:15.713 --> 00:02:16.765
+called merge sort.
+
+00:02:16.765 --> 00:02:19.075
+And I&#x27;ve sorted the left half already, clearly.
+
+00:02:19.075 --> 00:02:21.265
+I&#x27;ve sorted the right half already, clearly.
+
+00:02:21.265 --> 00:02:23.485
+Now I need to merge the sorted halves.
+
+00:02:23.485 --> 00:02:24.965
+What do we mean by that?
+
+00:02:24.965 --> 00:02:30.168
+Well, that means to essentially, conceptually, point your left hand at the first at
+
+00:02:30.168 --> 00:02:31.045
+the left half.
+
+00:02:31.045 --> 00:02:33.235
+Point your right hand at the right half.
+
+00:02:33.235 --> 00:02:37.822
+And then decide which of these numbers should come first in order to merge or kind
+
+00:02:37.822 --> 00:02:40.675
+of stitch these two lists together in sorted order.
+
+00:02:40.675 --> 00:02:41.875
+Well, which is smaller?
+
+00:02:41.875 --> 00:02:43.045
+Obviously, 0.
+
+00:02:43.045 --> 00:02:48.353
+So that last step, merge sorted halves, would have me take this number and put it in
+
+00:02:48.353 --> 00:02:50.185
+an extra empty array up here.
+
+00:02:50.185 --> 00:02:52.945
+Now I move my right hand to the next number in the right half.
+
+00:02:52.945 --> 00:02:54.565
+And I compare the 1 and the 2.
+
+00:02:54.565 --> 00:02:56.135
+Obviously, 1 comes next.
+
+00:02:56.135 --> 00:02:57.835
+So I put this now up here.
+
+00:02:57.835 --> 00:02:59.575
+Now I compare the 3 and the 2.
+
+00:02:59.575 --> 00:03:01.145
+Obviously, the 2 comes next.
+
+00:03:01.145 --> 00:03:11.665
+And so I put this up here-- 3 and 5-- obviously, 3-- 4 and 5-- obviously, 4-- 6 and
+
+00:03:11.665 --> 00:03:17.495
+5-- obviously, 5-- and 6 and 7-- obviously, 6.
+
+00:03:17.495 --> 00:03:21.245
+And I didn&#x27;t leave quite enough room for 7, perhaps, and lastly, 7.
+
+00:03:21.245 --> 00:03:24.535
+So that&#x27;s all we mean by merging two lists together.
+
+00:03:24.535 --> 00:03:28.343
+If they&#x27;re already sorted, you just kind of stitch them together by plucking from
+
+00:03:28.343 --> 00:03:30.975
+one or the other the next number that you actually want.
+
+00:03:30.975 --> 00:03:31.565
+And that&#x27;s it.
+
+00:03:32.499 --> 00:03:37.873
+Basically what I just did there was we split the list that we&#x27;re working with into
+
+00:03:37.873 --> 00:03:43.313
+two halves, sorted the left half using merge sort, so that&#x27;s a recursive call, sort
+
+00:03:43.313 --> 00:03:48.818
+the right half using merge sort, which is another recursive call, and then merge the
+
+00:03:48.818 --> 00:03:52.881
+two halves into a single sorted list, taking the smaller first
+
+00:03:52.881 --> 00:03:54.519
+element from either half.
+
+00:03:55.079 --> 00:03:59.879
+So if we think about the runtime of mergesort, we have 0 of n logn.
+
+00:04:00.199 --> 00:04:05.870
+So we can think about this as I need to do as many as n logn steps to find my
+
+00:04:05.870 --> 00:04:08.079
+solution when I use mergesort.
+
+00:04:08.549 --> 00:04:14.164
+And one way you can think about how n logn is calculated is when we perform merge
+
+00:04:14.164 --> 00:04:19.986
+sort we&#x27;re splitting the list into two lists and we&#x27;re doing that until we get lists
+
+00:04:19.986 --> 00:04:20.679
+of size 1.
+
+00:04:21.059 --> 00:04:24.499
+And so the amount of splits we have to do is log n.
+
+00:04:24.699 --> 00:04:30.885
+So if we look at this example here, we have a list of size 8, and we&#x27;re performing
+
+00:04:30.885 --> 00:04:36.770
+logn, which is 3 splits, and each time you do a split, you also have to do the
+
+00:04:36.770 --> 00:04:38.429
+merging back together.
+
+00:04:38.459 --> 00:04:39.349
+And so that.
+
+00:04:39.909 --> 00:04:42.109
+The amount of work is about 0 of n.
+
+00:04:42.269 --> 00:04:47.419
+You&#x27;re iterating across the list to be able to put it back in the correct order.
+
+00:04:48.299 --> 00:04:54.579
+So that comes out to an upper bound of N log N of runtime.
+
+00:04:55.411 --> 00:04:59.056
+If it helps you to see it in another visual way, let me go back
+
+00:04:59.056 --> 00:05:01.081
+to our previous visualization here.
+
+00:05:01.081 --> 00:05:03.571
+Let me re-randomize the array and click merge sort.
+
+00:05:03.571 --> 00:05:06.451
+And this time, notice that merge sort is using more space.
+
+00:05:06.451 --> 00:05:09.751
+Technically, I was using 1, 2, 3 shelves.
+
+00:05:09.751 --> 00:05:13.101
+But you can actually be slightly more intelligent about it and actually just go back
+
+00:05:13.101 --> 00:05:16.171
+and forth and back and forth between two shelves just to save a little space.
+
+00:05:16.171 --> 00:05:18.101
+So you&#x27;re still using twice as much space.
+
+00:05:18.101 --> 00:05:21.278
+But you don&#x27;t need four times as much space as the diagrams or as
+
+00:05:21.278 --> 00:05:22.440
+the shelves might imply.

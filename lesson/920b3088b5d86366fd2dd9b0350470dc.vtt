@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.515
+Last thing we&#x27;re going to talk about in this class is an idea of-- or in this
+
+00:00:04.515 --> 00:00:07.350
+lecture, is the idea of-- a class variable, OK?
+
+00:00:07.350 --> 00:00:10.959
+So to illustrate this, I&#x27;m going to create yet another subclass of
+
+00:00:10.959 --> 00:00:12.380
+my animal called a rabbit.
+
+00:00:16.000 --> 00:00:21.280
+So class variables-- so so far, we&#x27;ve seen-- sorry, let me back up.
+
+00:00:21.280 --> 00:00:24.670
+So so far, we&#x27;ve seen instance variables, right?
+
+00:00:24.670 --> 00:00:28.930
+So things like self.name, self.age, those are all instance variables.
+
+00:00:28.930 --> 00:00:33.585
+So they&#x27;re variables that are specif-- they are common across all of the instances
+
+00:00:33.585 --> 00:00:34.720
+of the class, right?
+
+00:00:34.720 --> 00:00:38.320
+Every instance of the class has this particular variable.
+
+00:00:38.320 --> 00:00:42.230
+But the value of the variable is going to be different between all
+
+00:00:42.230 --> 00:00:43.830
+of the different instances.
+
+00:00:43.830 --> 00:00:50.115
+So class variables are going to be variables whose values are shared between all of
+
+00:00:50.115 --> 00:00:52.160
+the instances in the class.
+
+00:00:52.160 --> 00:00:57.987
+So if one instance of the class modifies this class variable, then, any other
+
+00:00:57.987 --> 00:01:02.300
+instance of the class is going to see the modified value.
+
+00:01:02.300 --> 00:01:06.125
+So it&#x27;s sort of shared among all of the different instances.
+
+00:01:06.269 --> 00:01:09.868
+Recall that within classes, you can have not just instance
+
+00:01:09.868 --> 00:01:11.729
+variables but class variables.
+
+00:01:11.729 --> 00:01:15.784
+That is variables inside of the class that aren&#x27;t inside of self, per se, but
+
+00:01:15.784 --> 00:01:19.049
+they&#x27;re accessible to all of the methods inside of that class.
+
+00:01:19.049 --> 00:01:24.262
+Here too, there&#x27;s a convention but not enforced by Python of having class constants,
+
+00:01:24.262 --> 00:01:29.414
+whereby inside of the class, you might want to have a variable that should, should,
+
+00:01:29.414 --> 00:01:30.779
+should not be changed.
+
+00:01:30.779 --> 00:01:34.599
+But you just want to indicate that visually by capitalizing its name.
+
+00:01:34.599 --> 00:01:39.514
+So for instance, if the default number of meows for a cat is meant to be three, I
+
+00:01:39.514 --> 00:01:44.247
+can literally inside of my class but outside of any of my defined methods just
+
+00:01:44.247 --> 00:01:47.949
+create a class variable all capitalized with that same value.
+
+00:01:47.949 --> 00:01:52.509
+And then, if I want to create a method, like meow, for instance, which as an
+
+00:01:52.509 --> 00:01:55.269
+instance method might take in self as we know.
+
+00:01:55.269 --> 00:01:59.224
+And then, I might have my loop here for underscore in the range of-- and now I need
+
+00:01:59.224 --> 00:01:59.939
+to access this.
+
+00:01:59.939 --> 00:02:04.764
+The convention would be to say cat.meows to make clear that I want the meows
+
+00:02:04.764 --> 00:02:08.129
+variable that&#x27;s associated with the class called cat.
+
+00:02:08.129 --> 00:02:11.339
+Then I&#x27;m going to go ahead and print out one of these meows.
+
+00:02:11.339 --> 00:02:15.010
+And now, at the bottom of my code, outside of the class, let me go ahead and do
+
+00:02:15.010 --> 00:02:15.939
+something like this.
+
+00:02:15.939 --> 00:02:18.899
+Let me instantiate a cat using the cat constructor.
+
+00:02:18.899 --> 00:02:20.249
+Notice this is important.
+
+00:02:20.249 --> 00:02:24.269
+Per our discussion of OOP, the class is capitalized by convention.
+
+00:02:24.269 --> 00:02:26.919
+But the variable over here is lowercase.
+
+00:02:26.919 --> 00:02:29.589
+And I could call it just C or anything else.
+
+00:02:29.589 --> 00:02:33.465
+But I kind of like the symmetry of calling it little cat here and big cat, so to
+
+00:02:33.465 --> 00:02:34.289
+speak, over here.
+
+00:02:34.289 --> 00:02:39.351
+And now, if I want this particular cat to meow that default number of three times, I
+
+00:02:39.351 --> 00:02:41.219
+can just do cat.meow like this.
+
+00:02:41.219 --> 00:02:47.549
+And that method meow is going to, per line five, access that class constant.
+
+00:02:47.549 --> 00:02:52.584
+But again, it&#x27;s constant only in the fact-- only in the sense that you should not
+
+00:02:52.584 --> 00:02:56.665
+touch that, not that it&#x27;s actually going to be enforced by the language.
+
+00:02:56.667 --> 00:02:59.757
+So we&#x27;re going to use class variables to keep track of rabbits.
+
+00:03:02.377 --> 00:03:06.477
+OK, so we&#x27;re creating this class, Rabbit. tag = 1.
+
+00:03:06.477 --> 00:03:10.407
+We haven&#x27;t seen something like this before.
+
+00:03:10.407 --> 00:03:13.427
+So tag is our class variable.
+
+00:03:13.427 --> 00:03:20.112
+Class variables are typically defined inside the class definition but
+
+00:03:20.112 --> 00:03:22.437
+outside of the __init__.
+
+00:03:22.437 --> 00:03:27.857
+So tag is going to be a class variable, and I&#x27;m initializing it to 1.
+
+00:03:27.857 --> 00:03:31.607
+Inside the __init__, this tells us how to create a Rabbit object.
+
+00:03:31.607 --> 00:03:35.987
+So I&#x27;m going to give it self as usual, an age, and then two parents.
+
+00:03:35.987 --> 00:03:39.437
+Don&#x27;t worry about the two parents for now.
+
+00:03:39.437 --> 00:03:46.186
+Inside the __init__-- sorry, inside the __init__-- I&#x27;m going to call the __init__ of
+
+00:03:46.186 --> 00:03:48.757
+the animal just to do less work.
+
+00:03:48.757 --> 00:03:52.297
+Python already knows how to initialize an animal for me, so let&#x27;s do that.
+
+00:03:52.297 --> 00:03:56.357
+So that&#x27;s going to set the two data attributes, name and age.
+
+00:03:56.357 --> 00:04:00.447
+I&#x27;m going to set the data attributes for parent1, parent2 for a rabbit to be
+
+00:04:00.447 --> 00:04:01.577
+whatever&#x27;s passed in.
+
+00:04:01.577 --> 00:04:05.657
+And then, this is where I&#x27;m going to use this class variable.
+
+00:04:05.657 --> 00:04:14.459
+So I&#x27;m creating this data attribute instance variable particular to a specific
+
+00:04:14.459 --> 00:04:17.167
+instance called rid, OK?
+
+00:04:17.167 --> 00:04:22.327
+And I&#x27;m assigning this instance variable to the class variable.
+
+00:04:22.327 --> 00:04:26.619
+And I access class variables using not self, but the class name-- so
+
+00:04:26.619 --> 00:04:28.197
+in this case, rabbit.tag.
+
+00:04:31.447 --> 00:04:33.727
+So initially, tag is going to be 1.
+
+00:04:33.727 --> 00:04:39.397
+And then, the __init__ is going to increment the tag by 1 here, OK?
+
+00:04:39.397 --> 00:04:43.505
+So that means that, from now on, if I create any other instances, the other
+
+00:04:43.505 --> 00:04:47.833
+instances are going to be accessing the updated value of tag instead of being 1.

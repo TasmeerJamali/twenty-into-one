@@ -1,0 +1,181 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.967
+So the first thing we&#x27;ll talk about is what Lua is.
+
+00:00:01.967 --> 00:00:04.677
+We&#x27;ll be using Lua for about 75% of the course.
+
+00:00:04.677 --> 00:00:06.887
+It&#x27;s a very popular dynamic scripting language.
+
+00:00:06.887 --> 00:00:12.082
+Portuguese for moon, and it was invented in the early 90s as primarily a config
+
+00:00:12.082 --> 00:00:17.541
+language and a runtime language for compiled code bases to save time on adding code
+
+00:00:17.541 --> 00:00:20.237
+to those code bases and recompiling them.
+
+00:00:20.237 --> 00:00:25.726
+A lot faster and a lot easier, especially in the context of the 90s when computers
+
+00:00:25.726 --> 00:00:31.082
+were much slower, to expose the core functionality of your application to Lua so
+
+00:00:31.082 --> 00:00:36.504
+that you can just run it dynamically and then interact with your compiled code on
+
+00:00:36.504 --> 00:00:41.993
+the fly, rather than having to recompile and wait minutes, potentially hours, just
+
+00:00:41.993 --> 00:00:42.708
+to get some new behavior.
+
+00:00:42.708 --> 00:00:47.194
+And note here, this math.random two equal-- is equal to one, and
+
+00:00:47.194 --> 00:00:48.703
+100, or negative 100.
+
+00:00:48.703 --> 00:00:51.543
+It&#x27;s just Lua&#x27;s way of doing a ternary operation.
+
+00:00:51.543 --> 00:00:58.366
+So in C, you will often have like-- you would be something like math.random two
+
+00:00:58.366 --> 00:01:04.583
+equals one, and you would have a question mark, 100 colon, negative 100.
+
+00:01:04.583 --> 00:01:09.582
+It&#x27;s the same exact thing, but Lua doesn&#x27;t have that sort of shorthand for a ternary
+
+00:01:09.582 --> 00:01:11.903
+operation, so we do it with and and or.
+
+00:01:11.903 --> 00:01:14.858
+We use logical operations instead to do the same thing.
+
+00:01:14.875 --> 00:01:19.179
+So in Pong 5, immediately, if you look at the directory structure, you can see that
+
+00:01:19.179 --> 00:01:21.361
+we&#x27;ve added a ball.lua and a paddle.lua.
+
+00:01:21.361 --> 00:01:27.590
+And it&#x27;s tradition in most languages that have object oriented programming, as it&#x27;s
+
+00:01:27.590 --> 00:01:33.293
+called, to capitalize class names just so you can differentiate classes, for
+
+00:01:33.293 --> 00:01:37.571
+example, from concrete objects or variables or functions.
+
+00:01:37.571 --> 00:01:44.918
+So if you go to our main.lua, on line 35, we&#x27;re requiring a library, called class,
+
+00:01:44.918 --> 00:01:50.921
+which is what&#x27;s going to allow us to actually create these classes.
+
+00:01:50.921 --> 00:01:55.978
+Because classes are not native-- they are in a sense a native Lua feature, but Lua&#x27;s
+
+00:01:55.978 --> 00:02:00.071
+way of doing object oriented programming is a little bit convoluted.
+
+00:02:00.071 --> 00:02:05.134
+Some folks have kindly put together a library that makes it a lot simpler, and a lot
+
+00:02:05.134 --> 00:02:09.956
+more closely related to other languages that do object oriented programming more
+
+00:02:09.956 --> 00:02:15.019
+predominantly, like Java or C#, or even Python, allow us to use the keyword class in
+
+00:02:15.019 --> 00:02:17.731
+a way that&#x27;s very similar to those libraries.
+
+00:02:17.731 --> 00:02:23.095
+On line 39 and 43, we&#x27;re acquiring our own code, paddle and ball, and we&#x27;re going to
+
+00:02:23.095 --> 00:02:27.501
+take a look at those right now so we can see what a class looks like.
+
+00:02:28.012 --> 00:02:32.540
+And we can see here all we need to do just to create a ball class is, using our
+
+00:02:32.540 --> 00:02:36.322
+class library, ball gets class, and then curly brackets like that.
+
+00:02:36.322 --> 00:02:41.184
+And so now we have a class object, a class table, effectively, because everything in
+
+00:02:41.184 --> 00:02:42.052
+Lua is a table.
+
+00:02:42.052 --> 00:02:44.302
+But we can think about it in terms of objects.
+
+00:02:44.302 --> 00:02:49.469
+We have a class object called ball, and then we can start to define functions that
+
+00:02:49.469 --> 00:02:50.792
+belong to this class.
+
+00:02:50.792 --> 00:02:55.001
+So we&#x27;re going to define what&#x27;s called a constructor, or an init function in this
+
+00:02:55.001 --> 00:02:56.092
+case, an initializer.
+
+00:02:56.092 --> 00:03:00.472
+And it&#x27;s going to allow us to initialize our ball with whatever we want.
+
+00:03:00.472 --> 00:03:03.908
+In this case, we want to start our ball off with an x and a y and a
+
+00:03:03.908 --> 00:03:04.882
+width and a height.
+
+00:03:04.882 --> 00:03:07.682
+And notice within here we have a word called self.
+
+00:03:07.682 --> 00:03:12.717
+Self and this are common words in object oriented programming languages that mean
+
+00:03:12.717 --> 00:03:16.882
+whatever object we&#x27;re creating with this class is going to be self.
+
+00:03:16.882 --> 00:03:19.342
+So we&#x27;ll see that-- we&#x27;ll see that shortly.
+
+00:03:19.342 --> 00:03:20.522
+Self.x gets x.
+
+00:03:20.522 --> 00:03:25.084
+So whatever concrete object we create using this call, this init call, set its x to
+
+00:03:25.084 --> 00:03:28.272
+this x, set its y to the y, set its width, set its height.
+
+00:03:28.272 --> 00:03:29.512
+That specific object.
+
+00:03:29.512 --> 00:03:31.252
+Self.
+
+00:03:31.252 --> 00:03:35.061
+And then we&#x27;re doing the same thing for delta y and delta x, only that we are
+
+00:03:35.061 --> 00:03:37.732
+setting those two random values just as we did before.
+
+00:03:37.732 --> 00:03:41.182
+Self.dy, self.dx.
+
+00:03:41.182 --> 00:03:47.190
+That belongs to whatever specific object gets instantiated using this init call as
+
+00:03:47.190 --> 00:03:47.703
+we&#x27;ll see in the code.

@@ -1,0 +1,346 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.978
+But ultimately, our web pages should be web pages that don&#x27;t just display
+
+00:00:03.978 --> 00:00:08.370
+information, but that also let users interact with that information in some way.
+
+00:00:08.370 --> 00:00:11.315
+For example, you might imagine that on Google&#x27;s home page, for
+
+00:00:11.315 --> 00:00:12.930
+example, it&#x27;s not just unchanging.
+
+00:00:12.930 --> 00:00:15.320
+There&#x27;s a field where I can type something in.
+
+00:00:15.320 --> 00:00:20.576
+And anytime users can provide input to a web page, we generally call that a form, or
+
+00:00:20.576 --> 00:00:24.518
+some place where a user can fill out a form in order to provide
+
+00:00:24.518 --> 00:00:26.270
+information to the web page.
+
+00:00:26.393 --> 00:00:29.323
+Let&#x27;s talk about the concept of an HTML form.
+
+00:00:29.323 --> 00:00:32.153
+So you may have seen this in the context of logging into a web page.
+
+00:00:32.153 --> 00:00:33.803
+Usually you type in your user name.
+
+00:00:33.803 --> 00:00:36.213
+You type in your password, and you&#x27;re good to go.
+
+00:00:36.213 --> 00:00:38.873
+That would be the beginning of a form.
+
+00:00:38.873 --> 00:00:40.123
+Skipping over div a second.
+
+00:00:40.123 --> 00:00:42.693
+We also have inputs which kind of fit inside of forms.
+
+00:00:42.693 --> 00:00:46.597
+These are the elements that you&#x27;re actually typing into, or the radio buttons you&#x27;re
+
+00:00:46.597 --> 00:00:49.013
+ticking, or the check boxes that you&#x27;re ticking off.
+
+00:00:49.013 --> 00:00:50.473
+So these go inside of forms.
+
+00:00:50.473 --> 00:00:54.593
+And they comprise basically each row of the form if your form is formatted well.
+
+00:00:55.083 --> 00:00:58.707
+Generally, it could look like this, where I have an opening tag and a closing tag
+
+00:00:58.707 --> 00:00:59.234
+for a form.
+
+00:00:59.234 --> 00:01:04.514
+But now it&#x27;s up to me to decide what kinds of text boxes we&#x27;ll give to the user.
+
+00:01:04.514 --> 00:01:08.904
+And as people have been saying, maybe we can have our very own input box.
+
+00:01:08.904 --> 00:01:12.364
+So here, I might make two kinds of inputs.
+
+00:01:12.364 --> 00:01:14.604
+One, is simply of type text.
+
+00:01:14.604 --> 00:01:19.214
+And one is actually a button of type submit, and maybe I would say submit as the
+
+00:01:19.214 --> 00:01:21.404
+kind of text the user would see there.
+
+00:01:21.404 --> 00:01:23.614
+And this would show up on our application as follows.
+
+00:01:23.614 --> 00:01:28.704
+I would see this blank text box for user to type in their text.
+
+00:01:28.704 --> 00:01:32.884
+And I would then see down below a button for them to click Submit on.
+
+00:01:32.884 --> 00:01:38.671
+And because this button has type submit when they click this form, that data will
+
+00:01:38.671 --> 00:01:41.314
+then be submitted to our application.
+
+00:01:41.314 --> 00:01:47.302
+But for those of you who are feeling a little more comfortable with forms, what is
+
+00:01:47.302 --> 00:01:49.054
+this form still missing?
+
+00:01:49.054 --> 00:01:52.744
+Let&#x27;s say we have everything we need in terms of data.
+
+00:01:52.744 --> 00:01:55.444
+What is it missing?
+
+00:01:55.444 --> 00:02:00.724
+So giving a few ideas, well, we need to have a place to submit this data to.
+
+00:02:00.724 --> 00:02:06.831
+So, as we saw before, it&#x27;s important to think about routes and the request method
+
+00:02:06.831 --> 00:02:08.264
+we&#x27;re going to use.
+
+00:02:08.264 --> 00:02:12.794
+So when the user clicks submit, we want this data to be submitted to the site.
+
+00:02:12.794 --> 00:02:14.714
+But we need to specify that in our form.
+
+00:02:14.714 --> 00:02:20.721
+So in the form itself up above, we could specify two attributes, the action
+
+00:02:20.721 --> 00:02:23.524
+attribute and the method attribute.
+
+00:02:23.524 --> 00:02:28.564
+So action says, here is where I want you to request after you click Submit.
+
+00:02:28.564 --> 00:02:33.514
+When the user clicks submit, the next thing we do is request the particular route.
+
+00:02:33.514 --> 00:02:37.719
+And then the method attribute says, which method should we use
+
+00:02:37.719 --> 00:02:39.754
+to actually access that route.
+
+00:02:39.754 --> 00:02:42.724
+Should we POST or should it be GET?
+
+00:02:42.724 --> 00:02:47.409
+Most often for sensitive information, or really most information in general, we
+
+00:02:47.409 --> 00:02:52.212
+would use POST for our form, because POST is most often about sending data to our
+
+00:02:52.212 --> 00:02:55.573
+site and having the site do something with it at the end of the day.
+
+00:02:55.662 --> 00:03:00.489
+So up until now, we&#x27;ve only been using HTTP get requests, whereby any user input,
+
+00:03:00.489 --> 00:03:05.374
+whether it&#x27;s from the form or manually typed in, is indeed being sent from browser
+
+00:03:05.374 --> 00:03:07.102
+to server via the URL itself.
+
+00:03:07.102 --> 00:03:09.972
+But it turns out there are other methods that we can use besides get.
+
+00:03:09.972 --> 00:03:11.342
+Recall that there&#x27;s also post.
+
+00:03:11.342 --> 00:03:15.371
+And post treats your data little more privately in the sense that it still kind of
+
+00:03:15.371 --> 00:03:19.154
+puts it into that virtual envelope, but it shoves it down deeper such that it
+
+00:03:19.154 --> 00:03:20.972
+doesn&#x27;t appear in the user&#x27;s URL bar.
+
+00:03:20.972 --> 00:03:24.421
+This, of course, is compelling if it&#x27;s a password, credit card,
+
+00:03:24.421 --> 00:03:26.172
+or anything personal or private.
+
+00:03:26.172 --> 00:03:30.258
+So how can we switch our own application, for instance, from using get
+
+00:03:30.258 --> 00:03:31.542
+to using post instead?
+
+00:03:31.542 --> 00:03:37.212
+Well, let me propose that we go back first to index.html, because it&#x27;s in index.html
+
+00:03:37.212 --> 00:03:40.722
+that we explicitly specified a method of get before.
+
+00:03:40.722 --> 00:03:45.485
+So it&#x27;s very easy in HTML to change the method that this form is going to use from
+
+00:03:45.485 --> 00:03:46.182
+get to post.
+
+00:03:46.182 --> 00:03:50.846
+Now weirdly, again, in HTML you should lowercase get and post even though when you
+
+00:03:50.846 --> 00:03:55.168
+see them inside the actual virtual envelope or in your developer tools, it&#x27;s
+
+00:03:55.168 --> 00:03:58.182
+capital, it&#x27;s an uppercase GET and an uppercase POST.
+
+00:03:58.608 --> 00:04:03.620
+We can also pass in data via HTML forms, which are transmitted not by get but by
+
+00:04:03.620 --> 00:04:04.998
+something called post.
+
+00:04:04.998 --> 00:04:10.171
+Now, by default, Flask is configured to only accept HTTP get requests or information
+
+00:04:10.171 --> 00:04:15.097
+via the URL so we have to modify a couple of things to make sure that Flask will
+
+00:04:15.097 --> 00:04:20.208
+also respond to HTTP post requests, for example, when data is submitted via a form.
+
+00:04:20.208 --> 00:04:24.976
+So if you get to problem set 7 in CS50, which is CS50 finance, you&#x27;ll see that in
+
+00:04:24.976 --> 00:04:29.508
+our distribution code, we have something that looks a little similar to this.
+
+00:04:29.508 --> 00:04:31.378
+So this is where this is coming from if you want to take a look.
+
+00:04:31.378 --> 00:04:35.534
+I&#x27;ve taken out a couple of things just to fit this four lines of code
+
+00:04:35.534 --> 00:04:36.618
+on the slide here.
+
+00:04:36.618 --> 00:04:42.636
+But this is some of the sample code that we give you that is checking to see whether
+
+00:04:42.636 --> 00:04:46.648
+the user has provided a user name in a particular field.
+
+00:04:46.648 --> 00:04:51.159
+So notice that in addition in my decorator to saying where the function should be
+
+00:04:51.159 --> 00:04:55.837
+associated, so in this case with slash login, I&#x27;m also saying not only that, but you
+
+00:04:55.837 --> 00:04:59.568
+should be accepting data via the get method or via the post method.
+
+00:04:59.568 --> 00:05:01.658
+So that&#x27;s how I explicitly call it out.
+
+00:05:01.658 --> 00:05:03.648
+Then I&#x27;m defining my login function.
+
+00:05:03.648 --> 00:05:10.188
+And I&#x27;m saying if not request.form.get username.
+
+00:05:10.188 --> 00:05:15.318
+Using get here is unfortunately a side effect of Python.
+
+00:05:15.318 --> 00:05:18.048
+That does not mean we&#x27;re using the get method here.
+
+00:05:18.048 --> 00:05:21.803
+Basically what I&#x27;m asking for is go and retrieve, literally using
+
+00:05:21.803 --> 00:05:22.958
+get in that context.
+
+00:05:22.958 --> 00:05:28.128
+Go and retrieve from the form the field called username.
+
+00:05:28.128 --> 00:05:31.568
+And here I&#x27;m saying if it doesn&#x27;t exist, apologize to the user.
+
+00:05:31.568 --> 00:05:32.898
+Say they need supply a username.
+
+00:05:32.898 --> 00:05:38.752
+So basically this is asking the question is the user name field of whatever form the
+
+00:05:38.752 --> 00:05:41.678
+user submitted to get here, is that blank?
+
+00:05:41.678 --> 00:05:44.758
+If it is, we need to apologize to the user and have them return something.
+
+00:05:44.758 --> 00:05:48.912
+If not, we&#x27;ll go to some more lines of code down below and you&#x27;re going to see those
+
+00:05:48.912 --> 00:05:52.768
+lines of code in the distribution code for PSet 7, if you want to take a look.
+
+00:05:52.768 --> 00:05:57.215
+Now, we can also vary the behavior of a function depending on which type of HTTP
+
+00:05:57.215 --> 00:05:58.048
+request we got.
+
+00:05:58.048 --> 00:06:01.595
+We can do one thing if we got a get request and we can do one thing if we
+
+00:06:01.595 --> 00:06:02.518
+got a post request.
+
+00:06:02.708 --> 00:06:08.839
+So one of these things we can do, is actually have an application see whatever we
+
+00:06:08.839 --> 00:06:10.595
+submitted to our form.
+
+00:06:10.595 --> 00:06:16.332
+Now we saw in lecture, we can use a special Flask method, request.form.get, to
+
+00:06:16.332 --> 00:06:21.187
+actually access whatever data is inside our form as it&#x27;s submitted
+
+00:06:21.187 --> 00:06:22.805
+to a particular route.
+
+00:06:22.805 --> 00:06:28.712
+So the catch here is that simply, when we use request.form.get, we need to make sure
+
+00:06:28.712 --> 00:06:34.619
+that the name we&#x27;re requesting, like in this case an email, matches up with the name
+
+00:06:34.619 --> 00:06:35.885
+we give our input.
+
+00:06:35.885 --> 00:06:41.233
+So if the name of this input is email, then we have to use request.form.get, and
+
+00:06:41.233 --> 00:06:45.445
+give as an argument that very same name, email, case-sensitive.
+
+00:06:45.445 --> 00:06:46.895
+Just like that.

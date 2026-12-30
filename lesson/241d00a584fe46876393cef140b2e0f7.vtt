@@ -1,0 +1,283 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.099
+So let&#x27;s look at how caches work.
+
+00:00:05.099 --> 00:00:14.344
+So let&#x27;s say that we have a value in memory at some location, and that value is--
+
+00:00:14.344 --> 00:00:18.339
+let&#x27;s say that value is x equals 3.
+
+00:00:18.339 --> 00:00:24.510
+If one processor says, we want to load x, what happens is that processor reads this
+
+00:00:24.510 --> 00:00:30.606
+value from a main memory, brings it into its own cache, and then it also reads the
+
+00:00:30.606 --> 00:00:33.729
+value, loads it into one of its registers.
+
+00:00:33.729 --> 00:00:38.196
+And it keeps this value in cache so that if it wants to access this value again in
+
+00:00:38.196 --> 00:00:42.009
+the near future, it doesn&#x27;t have to go all the way out to main memory.
+
+00:00:42.009 --> 00:00:45.729
+It can just look at the value in its cache.
+
+00:00:45.729 --> 00:00:51.159
+Now, what happens if another processor wants to load x?
+
+00:00:51.159 --> 00:00:52.579
+Well, it just does the same thing.
+
+00:00:52.579 --> 00:00:58.333
+It reads the value from main memory, brings it into its cache, and then also loads
+
+00:00:58.333 --> 00:01:00.369
+it into one of the registers.
+
+00:01:00.369 --> 00:01:03.809
+And then same thing with another processor.
+
+00:01:03.809 --> 00:01:07.491
+It turns out that you don&#x27;t actually always have to go out to main memory
+
+00:01:07.491 --> 00:01:08.349
+to get the value.
+
+00:01:08.349 --> 00:01:13.624
+If the value resides in one of the other processor&#x27;s caches, you can also get the
+
+00:01:13.624 --> 00:01:16.359
+value through the other processor&#x27;s cache.
+
+00:01:16.359 --> 00:01:20.379
+And sometimes that&#x27;s cheaper than going all the way out to main memory.
+
+00:01:21.000 --> 00:01:22.887
+So the second processor now loads x again.
+
+00:01:22.887 --> 00:01:28.177
+And it&#x27;s in cache, so it doesn&#x27;t have to go to main memory or anybody else&#x27;s cache.
+
+00:01:28.177 --> 00:01:33.965
+So what happens now if we want to store x, if we want to set the value
+
+00:01:33.965 --> 00:01:35.867
+of x to something else?
+
+00:01:35.867 --> 00:01:41.687
+So let&#x27;s say this processor wants to set x equal to 5.
+
+00:01:41.687 --> 00:01:47.337
+So it&#x27;s going to write x equals 5 and store that result in its own cache.
+
+00:01:47.337 --> 00:01:48.717
+So that&#x27;s all well and good.
+
+00:01:52.497 --> 00:01:56.517
+Now what happens when the first processor wants to load x?
+
+00:01:56.517 --> 00:02:03.039
+Well, it seems that the value of x is in its own cache, so it&#x27;s just going to read
+
+00:02:03.039 --> 00:02:06.777
+the value of x there, and it gets a value of 3.
+
+00:02:06.777 --> 00:02:08.097
+So what&#x27;s the problem there?
+
+00:02:15.117 --> 00:02:15.617
+Yes?
+
+00:02:15.617 --> 00:02:17.017
+The path is stale.
+
+00:02:17.017 --> 00:02:17.767
+Yeah.
+
+00:02:17.767 --> 00:02:23.023
+So the problem is that the value of x in the first processor&#x27;s cache is stale,
+
+00:02:23.023 --> 00:02:25.517
+because another processor updated it.
+
+00:02:25.517 --> 00:02:29.777
+So now this value of x in the first processor&#x27;s cache is invalid.
+
+00:02:33.237 --> 00:02:35.217
+So that&#x27;s the problem.
+
+00:02:35.217 --> 00:02:41.105
+And one of the main challenges of multicore hardware is to try to solve this problem
+
+00:02:41.105 --> 00:02:46.994
+of cache coherence-- making sure that the values in different processors&#x27; caches are
+
+00:02:46.994 --> 00:02:48.817
+consistent across updates.
+
+00:02:50.110 --> 00:02:58.120
+So one basic protocol for solving this problem is known as the MSI protocol.
+
+00:02:58.120 --> 00:03:02.490
+And in this protocol, each cache line is labeled with a state.
+
+00:03:02.490 --> 00:03:04.940
+So there are three possible states-- M, S, and I.
+
+00:03:04.940 --> 00:03:08.740
+And this is done on the granularity of cache lines.
+
+00:03:08.740 --> 00:03:12.827
+Because it turns out that storing this information is relatively expensive, so you
+
+00:03:12.827 --> 00:03:15.270
+don&#x27;t want to store it for every memory location.
+
+00:03:15.270 --> 00:03:19.300
+So they do it on a per cache line basis.
+
+00:03:19.300 --> 00:03:23.470
+Does anyone know what the size of a cache line is, on the machines that we&#x27;re using?
+
+00:03:30.570 --> 00:03:31.070
+Yeah?
+
+00:03:31.070 --> 00:03:32.510
+64 bytes.
+
+00:03:32.510 --> 00:03:35.370
+Yeah, so it&#x27;s 64 bytes.
+
+00:03:35.370 --> 00:03:41.190
+And that&#x27;s typically what you see today on most Intel and AMD machines.
+
+00:03:41.190 --> 00:03:45.450
+There&#x27;s some architectures that have different cache lines, like 128 bytes.
+
+00:03:45.450 --> 00:03:49.860
+But for our class, the machines that we&#x27;re using will have 64 byte cache lines.
+
+00:03:49.860 --> 00:03:54.768
+It&#x27;s important to remember that so that when you&#x27;re doing back-of-the-envelope
+
+00:03:54.768 --> 00:03:57.600
+calculations, you can get accurate estimates.
+
+00:03:57.600 --> 00:04:01.530
+So the three states in the MSI protocol are M, S, and I.
+
+00:04:01.530 --> 00:04:04.080
+So M stands for modified.
+
+00:04:04.080 --> 00:04:09.500
+And when a cache block is in the modified state, that means no other caches can
+
+00:04:09.500 --> 00:04:12.520
+contain this block in the M or the S states.
+
+00:04:12.520 --> 00:04:19.172
+The S state means that the block is shared, so other caches can also have this block
+
+00:04:19.172 --> 00:04:20.440
+in shared state.
+
+00:04:20.440 --> 00:04:23.670
+And then finally, I mean the cache block is invalid.
+
+00:04:23.670 --> 00:04:28.247
+So that&#x27;s essentially the same as the cache block not being in the cache.
+
+00:04:28.250 --> 00:04:32.865
+And when you do that-- when a lot of processors try to modify the same value, you
+
+00:04:32.865 --> 00:04:35.586
+get something known as an invalidation storm.
+
+00:04:35.586 --> 00:04:40.776
+So you have a bunch of invalidation messages going throughout the hardware.
+
+00:04:40.776 --> 00:04:43.026
+And that can lead to a big performance bottleneck.
+
+00:04:43.026 --> 00:04:47.121
+Because each processor, when it modifies its value, it has to inform
+
+00:04:47.121 --> 00:04:48.626
+all the other processors.
+
+00:04:48.626 --> 00:04:52.042
+And if all the processors are modifying the same value, you get
+
+00:04:52.042 --> 00:04:53.776
+this sort of quadratic behavior.
+
+00:04:53.776 --> 00:04:57.573
+The hardware is still going to guarantee that one of their processors is going to
+
+00:04:57.573 --> 00:04:59.026
+end up writing the value there.
+
+00:04:59.026 --> 00:05:04.070
+But you should be aware of this performance issue when you&#x27;re writing parallel code.
+
+00:05:04.083 --> 00:05:07.070
+So let me just talk a little bit about false sharing.
+
+00:05:07.070 --> 00:05:12.106
+So true sharing is when two processors are trying to access
+
+00:05:12.106 --> 00:05:14.240
+the same memory location.
+
+00:05:14.240 --> 00:05:18.821
+And false sharing is when multiple processors are accessing different memory
+
+00:05:18.821 --> 00:05:22.860
+locations, but those locations happen to be on the same cache line.
+
+00:05:22.860 --> 00:05:23.760
+So here&#x27;s an example.
+
+00:05:23.760 --> 00:05:27.320
+Let&#x27;s say we have two variables, x and y.
+
+00:05:27.320 --> 00:05:32.850
+And the compiler happens to place x and y on the same cache line.
+
+00:05:32.850 --> 00:05:38.527
+Now, when the first processor writes to x, it&#x27;s going to bring this
+
+00:05:38.527 --> 00:05:40.730
+cache line into its cache.
+
+00:05:40.730 --> 00:05:46.389
+When the other processor writes to y, since it&#x27;s on the same cache line, it&#x27;s going
+
+00:05:46.389 --> 00:05:48.980
+to bring this cache line to y&#x27;s cache.
+
+00:05:48.980 --> 00:05:54.064
+And then now, the first processor writes x, it&#x27;s going to bring this cache line back
+
+00:05:54.064 --> 00:05:55.940
+to the first processor&#x27;s cache.
+
+00:05:55.940 --> 00:06:00.630
+And then you can keep-- you can see this phenomenon keep happening.
+
+00:06:00.630 --> 00:06:05.731
+So here, even though the processors are writing to different memory locations,
+
+00:06:05.731 --> 00:06:10.898
+because they happen to be on the same cache line, the cache line is going to be
+
+00:06:10.898 --> 00:06:16.130
+bouncing back and forth on the machine between the different processors&#x27; caches.
+
+00:06:16.130 --> 00:06:20.930
+And this problem gets worse if more processors are accessing this cache line.

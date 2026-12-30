@@ -1,0 +1,223 @@
+WEBVTT
+
+00:00:00.029 --> 00:00:03.589
+So what is it?
+
+00:00:03.589 --> 00:00:05.449
+I&#x27;m going to make an obnoxious statement.
+
+00:00:05.449 --> 00:00:06.999
+You&#x27;re now used to that.
+
+00:00:06.999 --> 00:00:10.588
+I&#x27;m going to claim that you could argue that almost every
+
+00:00:10.588 --> 00:00:12.729
+computer program learns something.
+
+00:00:12.729 --> 00:00:14.949
+But the level of learning really varies a lot.
+
+00:00:14.949 --> 00:00:20.191
+So if you think back to the first lecture in 60001, we showed you Newton&#x27;s method
+
+00:00:20.191 --> 00:00:21.939
+for computing square roots.
+
+00:00:21.939 --> 00:00:26.046
+And you could argue, you&#x27;d have to stretch it, but you could argue that that method
+
+00:00:26.046 --> 00:00:28.569
+learns something about how to compute square roots.
+
+00:00:28.569 --> 00:00:33.299
+In fact, you could generalize it to roots of any order power.
+
+00:00:33.299 --> 00:00:34.419
+But it really didn&#x27;t learn.
+
+00:00:34.419 --> 00:00:36.749
+I really had to program it.
+
+00:00:36.749 --> 00:00:37.269
+All right.
+
+00:00:37.269 --> 00:00:40.809
+Think about last week when we talked about linear regression.
+
+00:00:40.809 --> 00:00:44.349
+Now it starts to feel a little bit more like a learning algorithm.
+
+00:00:44.349 --> 00:00:45.309
+Because what did we do?
+
+00:00:45.309 --> 00:00:50.509
+We gave you a set of data points, mass displacement data points.
+
+00:00:50.509 --> 00:00:54.500
+And then we showed you how the computer could essentially fit a curve
+
+00:00:54.500 --> 00:00:55.599
+to that data point.
+
+00:00:55.599 --> 00:01:00.335
+And it was, in some sense, learning a model for that data that it could
+
+00:01:00.335 --> 00:01:02.269
+then use to predict behavior.
+
+00:01:02.269 --> 00:01:03.739
+In other situations.
+
+00:01:03.739 --> 00:01:06.198
+And that&#x27;s getting closer to what we would like when we think
+
+00:01:06.198 --> 00:01:07.609
+about a machine learning algorithm.
+
+00:01:07.609 --> 00:01:15.371
+We&#x27;d like to have program that can learn from experience, something that it can then
+
+00:01:15.371 --> 00:01:17.589
+use to deduce new facts.
+
+00:01:17.589 --> 00:01:20.289
+Now it&#x27;s been a problem in AI for a very long time.
+
+00:01:20.289 --> 00:01:21.389
+And I love this quote.
+
+00:01:21.389 --> 00:01:24.839
+It&#x27;s from a gentleman named Art Samuel.
+
+00:01:24.839 --> 00:01:30.172
+1959 is the quote in which he says, his definition of machine learning is the field
+
+00:01:30.172 --> 00:01:33.385
+of study that gives computers the ability to learn
+
+00:01:33.385 --> 00:01:35.699
+without being explicitly programmed.
+
+00:01:35.699 --> 00:01:39.389
+And I think many people would argue, he wrote the first such program.
+
+00:01:39.389 --> 00:01:42.019
+It learned from experience.
+
+00:01:42.019 --> 00:01:43.599
+In his case, it played checkers.
+
+00:01:43.599 --> 00:01:45.559
+Kind of shows you how the field has progressed.
+
+00:01:45.559 --> 00:01:48.919
+But we started with checkers, we got to chess, we now do Go.
+
+00:01:48.919 --> 00:01:49.879
+But it played checkers.
+
+00:01:49.879 --> 00:01:55.086
+It beat national level players, most importantly, it learned to improve its methods
+
+00:01:55.086 --> 00:01:59.979
+by watching how it did in games and then inferring something to change what it
+
+00:01:59.979 --> 00:02:01.292
+thought about as it did that.
+
+00:02:01.292 --> 00:02:05.222
+And one way to think about this is to think about the difference between how we
+
+00:02:05.222 --> 00:02:09.373
+would normally program and what we would like from a machine learning algorithm.
+
+00:02:09.373 --> 00:02:13.605
+Normal programming, I know you&#x27;re not convinced there&#x27;s such a thing as normal
+
+00:02:13.605 --> 00:02:17.783
+programming, but if you think of traditional programming, what&#x27;s the process?
+
+00:02:17.783 --> 00:02:23.718
+I write a program that I input to the computer so that it can then take data and
+
+00:02:23.718 --> 00:02:26.093
+produce some appropriate output.
+
+00:02:26.093 --> 00:02:28.433
+And the square root finder really sits there, right?
+
+00:02:28.433 --> 00:02:32.817
+I wrote code for using Newton method to find a square root, and then it gave me the
+
+00:02:32.817 --> 00:02:35.933
+process of given any number, I&#x27;ll give you the square root.
+
+00:02:38.483 --> 00:02:41.543
+But if you think about what we did last time, it was a little different.
+
+00:02:41.543 --> 00:02:47.094
+And in fact, in a machine learning approach, the idea is that I&#x27;m going
+
+00:02:47.094 --> 00:02:49.283
+to give the computer output.
+
+00:02:49.283 --> 00:02:54.702
+I&#x27;m going to give it examples of what I want the program to do, labels on data,
+
+00:02:54.702 --> 00:02:58.063
+characterizations of different classes of things.
+
+00:02:58.063 --> 00:03:03.232
+And what I want the computer to do is, given that characterization of output and
+
+00:03:03.232 --> 00:03:08.659
+data, I wanted that machine learning algorithm to actually produce for me a program,
+
+00:03:08.659 --> 00:03:13.053
+a program that I can then use to infer new information about things.
+
+00:03:13.053 --> 00:03:18.230
+And that creates, if you like, a really nice loop where I can have the machine
+
+00:03:18.230 --> 00:03:22.213
+learning algorithm learn the program which I can then use to
+
+00:03:22.213 --> 00:03:23.873
+solve some other problem.
+
+00:03:23.873 --> 00:03:25.943
+That would be really great if we could do it.
+
+00:03:25.943 --> 00:03:29.553
+And as I suggested, that curve-fitting algorithm is a simple version of that.
+
+00:03:29.553 --> 00:03:34.353
+It learned a model for the data, which I could then use to label any other instances
+
+00:03:34.353 --> 00:03:38.411
+of the data or predict what I would see in terms of spring displacement
+
+00:03:38.411 --> 00:03:39.125
+as I changed the masses.
+
+00:03:39.125 --> 00:03:43.075
+As Professor Grimson said, you can think of two broad classes.
+
+00:03:43.075 --> 00:03:49.690
+Supervised, where we have a set of examples and some label associated with the
+
+00:03:49.690 --> 00:03:56.474
+example-- Democrat, Republican, smart, dumb, whatever you want to associate with
+
+00:03:56.474 --> 00:04:00.205
+them-- and then we try and infer the labels.
+
+00:04:00.205 --> 00:04:07.861
+Or unsupervised, where we&#x27;re given a set of feature vectors without labels, and then
+
+00:04:07.861 --> 00:04:12.145
+we attempt to group them into natural clusters.
+
+00:04:12.145 --> 00:04:15.755
+That&#x27;s going to be today&#x27;s topic, clustering.

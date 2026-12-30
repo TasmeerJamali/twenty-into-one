@@ -1,0 +1,280 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.459
+And one thing I could do just off the bat is figure out, how much do the chicks
+
+00:00:04.459 --> 00:00:07.579
+weigh on average, across all different kinds of feed?
+
+00:00:07.579 --> 00:00:12.915
+If I wanted to find that out, I could use the mean function, as we saw just a little
+
+00:00:12.915 --> 00:00:16.854
+bit ago, and then give it as input the vector representing the
+
+00:00:16.854 --> 00:00:18.379
+weight column in chicks.
+
+00:00:18.379 --> 00:00:24.525
+And so here, all I&#x27;m doing again is accessing the weight column of chicks, which, as
+
+00:00:24.525 --> 00:00:27.379
+we learned last time, is a vector mean.
+
+00:00:27.379 --> 00:00:31.181
+We&#x27;ll take that vector and hopefully produce for me the average
+
+00:00:31.181 --> 00:00:32.569
+weight of these chicks.
+
+00:00:32.569 --> 00:00:36.259
+I&#x27;ll run line two, and I&#x27;ll see, hm.
+
+00:00:36.259 --> 00:00:39.139
+I&#x27;ll see NA.
+
+00:00:39.139 --> 00:00:43.129
+Well, let me go back to my data table again.
+
+00:00:43.129 --> 00:00:45.529
+I mean, I see NA values.
+
+00:00:45.529 --> 00:00:51.732
+But why do you think I would get an NA now if I try to find the average of the
+
+00:00:51.732 --> 00:00:53.959
+values in the weight column?
+
+00:00:53.959 --> 00:00:56.189
+Let me turn it over to our audience here.
+
+00:00:56.189 --> 00:01:02.239
+Why do you think I would get NA if I have NAs in the vector of weights I&#x27;m trying to
+
+00:01:02.239 --> 00:01:03.679
+find the average of?
+
+00:01:03.679 --> 00:01:07.749
+I think because it&#x27;s interrupting the other values.
+
+00:01:07.749 --> 00:01:08.539
+Yeah.
+
+00:01:08.539 --> 00:01:12.679
+So it&#x27;s kind of you might say corrupting other values in some way.
+
+00:01:12.679 --> 00:01:15.949
+Or it&#x27;s trying to maybe modify them in some way.
+
+00:01:15.949 --> 00:01:18.745
+Now, one thing particularly about these NA values is that
+
+00:01:18.745 --> 00:01:20.119
+they mean something special.
+
+00:01:20.119 --> 00:01:22.819
+There should be data here, but there isn&#x27;t.
+
+00:01:22.819 --> 00:01:26.553
+And if you&#x27;re doing statistics or data science, that&#x27;s actually a really good
+
+00:01:26.553 --> 00:01:29.947
+indicator that you should make a deliberate choice about what you want
+
+00:01:29.947 --> 00:01:31.159
+to do about those values.
+
+00:01:31.159 --> 00:01:32.599
+You could remove them.
+
+00:01:32.599 --> 00:01:35.209
+You could substitute some new value for it.
+
+00:01:35.209 --> 00:01:38.257
+But what you shouldn&#x27;t do is just ignore them and treat them like
+
+00:01:38.257 --> 00:01:39.289
+they don&#x27;t even exist.
+
+00:01:39.289 --> 00:01:43.789
+And so R has a way of telling me now, look, you have NA values here.
+
+00:01:43.789 --> 00:01:48.020
+You need to make a decision of what you want to do in order to actually compute what
+
+00:01:48.020 --> 00:01:49.279
+you&#x27;re trying to compute.
+
+00:01:49.417 --> 00:01:54.596
+There is actually a function called subset that works on data frames and takes both
+
+00:01:54.596 --> 00:01:59.991
+a data frame and a logical vector as input, returning for us all the rows for which
+
+00:01:59.991 --> 00:02:02.071
+that logical expression is true.
+
+00:02:02.071 --> 00:02:04.481
+That logical vector evaluates to TRUE.
+
+00:02:04.481 --> 00:02:06.371
+So let&#x27;s try this.
+
+00:02:06.371 --> 00:02:08.491
+Why don&#x27;t I instead use subset here.
+
+00:02:08.491 --> 00:02:14.278
+I want to subset my data frame to only find those rows where weight is
+
+00:02:14.278 --> 00:02:15.601
+not equal to NA.
+
+00:02:15.601 --> 00:02:17.041
+Well, I could still use subset.
+
+00:02:17.041 --> 00:02:22.097
+I could use subset here, which means the subset function, and I could pass, as the
+
+00:02:22.097 --> 00:02:24.871
+first input to subset, the chicks data frame.
+
+00:02:24.871 --> 00:02:30.255
+And now, as the second input, the second argument, I now need to give it a logical
+
+00:02:30.255 --> 00:02:35.311
+expression to evaluate, to see, which rows to keep and which rows to exclude.
+
+00:02:35.311 --> 00:02:39.991
+Now, one thing is I could say is not not is.na.
+
+00:02:39.991 --> 00:02:43.051
+So this means any row that is not equal to NA.
+
+00:02:43.051 --> 00:02:47.961
+And I could then give the weight column of chicks as input.
+
+00:02:47.961 --> 00:02:50.181
+Notice here the syntax is a little bit different.
+
+00:02:50.181 --> 00:02:56.244
+I no longer need to use the dollar sign notation to actually access the row or the
+
+00:02:56.244 --> 00:02:57.501
+column of chicks.
+
+00:02:57.501 --> 00:02:59.871
+I instead just type in the column itself.
+
+00:02:59.871 --> 00:03:04.131
+And this works because subset takes as input the data frame.
+
+00:03:04.131 --> 00:03:08.400
+It will assume if I say weight, I&#x27;m talking about, in this case,
+
+00:03:08.400 --> 00:03:09.801
+the column in chicks.
+
+00:03:09.801 --> 00:03:12.201
+So this should have the same result.
+
+00:03:12.201 --> 00:03:18.864
+If I run line one and then line two, if I view now chicks, I should see that all of
+
+00:03:18.864 --> 00:03:23.841
+those waits that were previously NA are gone from my data set.
+
+00:03:24.047 --> 00:03:27.017
+Let&#x27;s first handle this white space we don&#x27;t want.
+
+00:03:27.017 --> 00:03:28.937
+See there&#x27;s an extra space in front of Avatar.
+
+00:03:28.937 --> 00:03:33.147
+Let&#x27;s get rid of that on that row and all the rows as well.
+
+00:03:33.147 --> 00:03:37.992
+Now stringr comes with some functions to handle trimming white
+
+00:03:37.992 --> 00:03:40.727
+space around our character strings.
+
+00:03:40.727 --> 00:03:46.150
+Now one of these functions is called str_trim to trim the white space on either
+
+00:03:46.150 --> 00:03:49.307
+side, front or back, of our character strings.
+
+00:03:49.307 --> 00:03:50.597
+Let&#x27;s go ahead and try that.
+
+00:03:50.597 --> 00:03:57.465
+I will take my program here again, and before I count up these shows, why don&#x27;t I
+
+00:03:57.465 --> 00:04:02.298
+take the show column in shows and I will then trim, using
+
+00:04:02.298 --> 00:04:04.757
+str_trim, the values therein.
+
+00:04:04.757 --> 00:04:10.052
+So I&#x27;m now taking that show column and shows, trimming off on the front and back of
+
+00:04:10.052 --> 00:04:15.092
+each character string any extra white space, and I&#x27;ll store that now as the new
+
+00:04:15.092 --> 00:04:18.027
+values for the show column in the shows table.
+
+00:04:18.027 --> 00:04:21.617
+Now let me go ahead and click-- let me go ahead and run top to bottom.
+
+00:04:21.617 --> 00:04:25.767
+I&#x27;ll read shows, run line three, and now run line five.
+
+00:04:25.767 --> 00:04:29.857
+And I think we&#x27;re getting a little bit better.
+
+00:04:29.857 --> 00:04:31.737
+But I think there&#x27;s still something I notice.
+
+00:04:31.737 --> 00:04:37.724
+So no extra white space on the front or the back now thanks to str_trim, but I see
+
+00:04:37.724 --> 00:04:43.857
+Avatar-- the Last Airbender and Avatar colon-- oh, space, space, the Last Airbender.
+
+00:04:43.857 --> 00:04:46.167
+So somebody made a typo inside the character string.
+
+00:04:46.167 --> 00:04:47.457
+And that&#x27;s just so frustrating.
+
+00:04:47.457 --> 00:04:52.265
+But what we could do is use a function called str_squish which looks at all the
+
+00:04:52.265 --> 00:04:56.403
+white space inside of our character strings and tries to reduce them
+
+00:04:56.403 --> 00:04:58.107
+to a single space character.
+
+00:04:58.107 --> 00:05:02.131
+So let&#x27;s use str_squish here. str_squish is spelled exactly
+
+00:05:02.131 --> 00:05:04.927
+like this-- S-T-R underscore S-Q-U-I-S-H.
+
+00:05:04.927 --> 00:05:08.697
+And I&#x27;ll go ahead and go back to my source file here.
+
+00:05:08.697 --> 00:05:13.580
+And why don&#x27;t I, in the same breath as I remove the trim-- the front and back white
+
+00:05:13.580 --> 00:05:17.757
+space from my shows, why don&#x27;t I remove any extra internal white space.
+
+00:05:17.757 --> 00:05:23.262
+So I&#x27;ll take the shows, the show column of shows, and I&#x27;ll pipe that into str_trim,
+
+00:05:23.262 --> 00:05:28.767
+trimming off the front and back white space on either side of my character strings.

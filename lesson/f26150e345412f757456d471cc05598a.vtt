@@ -1,0 +1,337 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.586
+So before I introduce decomposition and abstraction in the context of functions,
+
+00:00:03.586 --> 00:00:07.396
+let&#x27;s first take a look at just sort of a real-life example.
+
+00:00:07.396 --> 00:00:09.076
+So let&#x27;s take a projector.
+
+00:00:09.076 --> 00:00:11.356
+I&#x27;m using one right now.
+
+00:00:11.356 --> 00:00:13.966
+Quick show of hands.
+
+00:00:13.966 --> 00:00:19.231
+If I give you all of the electronic components that are part of a projector--
+
+00:00:19.231 --> 00:00:23.471
+resistors, a fan, a light bulb, a lens, the casing, all of the
+
+00:00:23.471 --> 00:00:24.976
+different parts in it.
+
+00:00:24.976 --> 00:00:31.076
+Who here would be able to build a projector?
+
+00:00:31.076 --> 00:00:31.796
+Do I see a hand?
+
+00:00:31.796 --> 00:00:32.326
+No?
+
+00:00:32.326 --> 00:00:34.556
+Ooh oh yeah nice!
+
+00:00:34.556 --> 00:00:35.606
+You can also lie.
+
+00:00:35.606 --> 00:00:37.256
+I won&#x27;t know the difference.
+
+00:00:37.256 --> 00:00:40.436
+But if you can do that, I&#x27;d be very impressed.
+
+00:00:40.436 --> 00:00:43.946
+All right so you can&#x27;t really put together a projector right?
+
+00:00:43.946 --> 00:00:46.256
+Another show of hands.
+
+00:00:46.256 --> 00:00:50.948
+If I gave you a projector that&#x27;s fully assembled and I gave you a computer, for
+
+00:00:50.948 --> 00:00:55.877
+example, who would be able to maybe figure out within let&#x27;s say an hour how to make
+
+00:00:55.877 --> 00:00:57.006
+them work together?
+
+00:00:57.006 --> 00:00:59.376
+Good, a fair bit of the class.
+
+00:00:59.376 --> 00:01:00.436
+That&#x27;s perfect.
+
+00:01:00.436 --> 00:01:03.576
+That&#x27;s exactly the answers I was trying to get at here.
+
+00:01:03.576 --> 00:01:10.264
+So none of us really know how a projector works-- the internals-- but a lot more of
+
+00:01:10.264 --> 00:01:16.711
+us know how to work a projector, just given maybe a set of basic instructions or
+
+00:01:16.711 --> 00:01:18.806
+just intuitively speaking.
+
+00:01:18.806 --> 00:01:21.326
+So you see the projector as sort of a black box.
+
+00:01:21.326 --> 00:01:24.916
+You don&#x27;t need to know how it works in order to use it.
+
+00:01:24.916 --> 00:01:30.686
+You know maybe what inputs it might take, what&#x27;s it supposed to do at a high level.
+
+00:01:30.686 --> 00:01:35.944
+Take whatever&#x27;s on my screen and put it up on the large screen there, just magnify
+
+00:01:35.944 --> 00:01:40.626
+it, but you don&#x27;t know how it does it-- how the components work together.
+
+00:01:40.626 --> 00:01:42.696
+So that&#x27;s the idea of abstraction.
+
+00:01:42.696 --> 00:01:47.276
+You don&#x27;t need to know how the projector works in order to use it.
+
+00:01:47.276 --> 00:01:49.496
+OK that&#x27;s abstraction.
+
+00:01:49.750 --> 00:01:54.045
+This too we can do in code, be it in Scratch, or C, or other languages too.
+
+00:01:54.045 --> 00:01:59.162
+I&#x27;m going to go down to these pink my blocks here, where I can create
+
+00:01:59.162 --> 00:02:00.645
+my own puzzle piece.
+
+00:02:00.645 --> 00:02:02.475
+And I&#x27;m going to call this literally &quot;meow.&quot;
+
+00:02:02.475 --> 00:02:04.765
+And I&#x27;m going to go ahead and just click OK.
+
+00:02:04.765 --> 00:02:07.855
+And notice that it&#x27;s given me this new type of start connector.
+
+00:02:07.855 --> 00:02:10.065
+It&#x27;s a start puzzle piece that nothing goes above it.
+
+00:02:10.065 --> 00:02:12.045
+But you can put anything you want below it.
+
+00:02:12.045 --> 00:02:13.785
+And I&#x27;m going to go ahead and cheat here.
+
+00:02:13.785 --> 00:02:17.005
+I&#x27;m just going to grab my existing code, so to speak.
+
+00:02:17.005 --> 00:02:19.425
+This is code I&#x27;m writing, even though it&#x27;s puzzle pieces.
+
+00:02:19.425 --> 00:02:22.995
+And now let me just claim, and I&#x27;ll move this aside.
+
+00:02:22.995 --> 00:02:27.997
+Here is now an implementation of my own function, my own block called &quot;meow,&quot; whose
+
+00:02:27.997 --> 00:02:31.795
+purpose in life is to meow until done and then wait one second.
+
+00:02:31.795 --> 00:02:36.858
+But what&#x27;s powerful now is notice at top left, now that I&#x27;ve made the block, I can
+
+00:02:36.858 --> 00:02:38.525
+use it any number of times.
+
+00:02:38.525 --> 00:02:43.135
+So I can grab this meow block, drag it over here, and you know what?
+
+00:02:43.135 --> 00:02:47.205
+Now that &quot;meow&quot; exists as an idea, I can abstract that away.
+
+00:02:47.205 --> 00:02:49.705
+And I&#x27;m just going to arbitrarily drag it way to the bottom.
+
+00:02:49.705 --> 00:02:50.605
+I&#x27;m not deleting it.
+
+00:02:50.605 --> 00:02:54.505
+I&#x27;m just putting it out of sight, out of mind so that we can focus now on this idea.
+
+00:02:54.505 --> 00:02:59.125
+And I claim that this implementation of meowing is sort of better because it&#x27;s more
+
+00:02:59.125 --> 00:03:02.298
+compact, it does what it says, and I don&#x27;t care about the
+
+00:03:02.298 --> 00:03:04.135
+implementation details of &quot;meow.&quot;
+
+00:03:04.135 --> 00:03:07.255
+So this idea of abstraction, something we&#x27;re going to use frequently.
+
+00:03:07.255 --> 00:03:10.385
+To abstract something away is to simplify.
+
+00:03:10.385 --> 00:03:12.715
+Don&#x27;t think about the underlying implementation details.
+
+00:03:12.715 --> 00:03:15.745
+Just care about what it does or what it&#x27;s called.
+
+00:03:15.745 --> 00:03:19.945
+Someone has to care about the implementation details, like me 30 seconds ago.
+
+00:03:19.945 --> 00:03:22.045
+But here on out, I don&#x27;t need to care.
+
+00:03:22.045 --> 00:03:26.233
+And so in fact, you and I are using the abstraction that is Scratch because I don&#x27;t
+
+00:03:26.233 --> 00:03:28.555
+know how to put a speech bubble on the screen.
+
+00:03:28.555 --> 00:03:30.385
+I don&#x27;t know how to create that sound, meow.
+
+00:03:30.385 --> 00:03:35.071
+MIT did that, and they abstracted those pieces of functionality away already for us
+
+00:03:35.071 --> 00:03:37.895
+by just giving us these puzzle pieces we see here.
+
+00:03:37.895 --> 00:03:40.055
+So the code will work the exact same.
+
+00:03:42.945 --> 00:03:47.705
+But it&#x27;s sort of better designed now because now I&#x27;ve abstracted away
+
+00:03:47.705 --> 00:03:49.085
+the idea of meowing.
+
+00:03:49.641 --> 00:03:56.648
+But before we do that, I want to pull back and talk about what it is we hope to
+
+00:03:56.648 --> 00:04:02.501
+accomplish by introducing functions into our programming language.
+
+00:04:02.501 --> 00:04:10.180
+We want to provide a mechanism that provides for two
+
+00:04:10.180 --> 00:04:15.791
+things: decomposition and abstraction.
+
+00:04:26.291 --> 00:04:30.481
+What decomposition does, is it creates structure.
+
+00:04:39.661 --> 00:04:44.881
+It allows us to break our program up into something called modules.
+
+00:04:48.261 --> 00:04:54.148
+And the module we&#x27;ll focus on today is function, but later we&#x27;ll see there&#x27;s another
+
+00:04:54.148 --> 00:04:57.791
+important kind of module in Python called the class.
+
+00:04:57.791 --> 00:05:07.791
+And the advantage of a module is it should be self-contained and reusable.
+
+00:05:09.901 --> 00:05:14.100
+So it&#x27;s a self-contained unit of functionality that can be
+
+00:05:14.100 --> 00:05:15.981
+used in multiple contexts.
+
+00:05:19.571 --> 00:05:23.201
+Abstraction suppresses details.
+
+00:05:32.301 --> 00:05:38.961
+It allows us to use a piece of code as if it were a black box.
+
+00:05:38.961 --> 00:05:45.328
+That is, something whose interior details we can&#x27;t see, don&#x27;t need to see, and
+
+00:05:45.328 --> 00:05:47.531
+shouldn&#x27;t even want to see.
+
+00:05:48.250 --> 00:05:53.989
+Computers only understand this stuff, but what we as programmers will start writing
+
+00:05:53.989 --> 00:05:56.975
+today and beyond is code at a higher level.
+
+00:05:56.975 --> 00:06:00.679
+And indeed, this is going to be-- this is going to be frequent within computer
+
+00:06:00.679 --> 00:06:04.145
+science where there&#x27;s different levels of abstraction that we operate at.
+
+00:06:04.145 --> 00:06:06.930
+And the lowest level, the nittiest gritty, is like the zeros and
+
+00:06:06.930 --> 00:06:08.235
+ones that computer understand.
+
+00:06:08.235 --> 00:06:10.305
+That&#x27;s it in this class for zeros and ones.
+
+00:06:10.305 --> 00:06:15.473
+Hopefully you at least have wrapped your mind around why zeros and ones can be used
+
+00:06:15.473 --> 00:06:19.395
+in triples and as bytes to represent higher and higher numbers.
+
+00:06:19.395 --> 00:06:22.695
+But let&#x27;s just now agree that computers can do that.
+
+00:06:22.695 --> 00:06:27.524
+Let&#x27;s abstract away from that detail and focus on higher level languages than zeros
+
+00:06:27.524 --> 00:06:29.735
+and ones, namely a language like this.
+
+00:06:29.735 --> 00:06:33.791
+So this is an example of the very first programming language I learned back in the
+
+00:06:33.791 --> 00:06:36.165
+day as per that homework in a language called C.
+
+00:06:36.165 --> 00:06:41.092
+It&#x27;s an older language, but it remains one of the most popular languages in
+
+00:06:41.092 --> 00:06:46.413
+omnipresent languages nowadays because it&#x27;s incredibly fast and it&#x27;s particularly
+
+00:06:46.413 --> 00:06:48.975
+good at making devices operate quickly.
+
+00:06:48.975 --> 00:06:53.739
+For us pedagogically, the value of C is not that you&#x27;re probably in Silicon Valley
+
+00:06:53.739 --> 00:06:58.503
+and other such jobs going to be using C yourself that much, but because it&#x27;s going
+
+00:06:58.503 --> 00:07:03.151
+to provide a conceptual foundation on top of which we introduce other languages,
+
+00:07:03.151 --> 00:07:07.974
+like Python, which is newer and improved, so to speak, that gives you more and more
+
+00:07:07.974 --> 00:07:12.680
+functionality for free out of the box by abstracting away some of the stuff we&#x27;ll
+
+00:07:12.680 --> 00:07:14.655
+focus on in the coming days first.
+
+00:07:14.655 --> 00:07:19.604
+So at the end of the day, you should better understand languages like Python and
+
+00:07:19.604 --> 00:07:24.615
+JavaScript and SQL because of your underlying understanding of a language like C.

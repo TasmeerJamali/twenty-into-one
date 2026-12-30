@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.017
+So edit distance, we&#x27;re going to make things a little harder.
+
+00:00:07.017 --> 00:00:11.077
+Now we&#x27;re going to be given two strings instead of just one.
+
+00:00:11.077 --> 00:00:17.017
+And I want to know the cheapest way to convert x into y.
+
+00:00:28.557 --> 00:00:30.637
+I&#x27;m going to define what transform means.
+
+00:00:30.637 --> 00:00:33.087
+We&#x27;re going to allow character edits.
+
+00:00:43.997 --> 00:00:48.915
+We want to transform this string x into string y, so what character
+
+00:00:48.915 --> 00:00:50.457
+edits are we allowed?
+
+00:00:50.457 --> 00:00:56.958
+Very simple, we&#x27;re allowed to insert a character anywhere in the strength, we&#x27;re
+
+00:00:56.958 --> 00:01:03.785
+allowed to delete a character anywhere in the string, and we&#x27;re allowed to replace a
+
+00:01:03.785 --> 00:01:08.417
+character anywhere in the string, replace c with c prime.
+
+00:01:08.417 --> 00:01:13.393
+Now, you could do a replacement by deleting c and inserting c that&#x27;s, one way to do
+
+00:01:13.393 --> 00:01:18.430
+it, but I&#x27;m going to imagine that in general someone tells me how much each of these
+
+00:01:18.430 --> 00:01:23.047
+operations costs, and that cost may depend on the character you&#x27;re inserting.
+
+00:01:23.671 --> 00:01:26.291
+What&#x27;s the running time?
+
+00:01:26.291 --> 00:01:32.674
+Well, the number of subproblems here is x times y, the running
+
+00:01:32.674 --> 00:01:35.041
+time for subproblem is?
+
+00:01:44.381 --> 00:01:49.944
+I&#x27;m assuming that I know these costs in constant time, so what&#x27;s the overall running
+
+00:01:49.944 --> 00:01:51.931
+time of that, evaluating that?
+
+00:01:51.931 --> 00:01:52.431
+Constant.
+
+00:02:00.031 --> 00:02:07.672
+And so the overall running time is the number of subproblems times a constant equals
+
+00:02:07.672 --> 00:02:08.581
+x times y.
+
+00:02:08.581 --> 00:02:11.189
+This is the best known algorithm for edit distance, no one knows how
+
+00:02:11.189 --> 00:02:11.841
+to do any better.
+
+00:02:11.841 --> 00:02:13.721
+It&#x27;s a big open problem whether you can.
+
+00:02:13.721 --> 00:02:17.441
+You can improve the space a little bit, because we really only need to store the
+
+00:02:17.441 --> 00:02:21.021
+last row or the last column, depending on the order you&#x27;re evaluating things.
+
+00:02:21.021 --> 00:02:24.681
+To even get down to linear space, as far as we know, we need quadratic time.

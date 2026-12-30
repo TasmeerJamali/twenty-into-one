@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.652
+So strings are a new object type.
+
+00:00:02.652 --> 00:00:07.937
+We&#x27;ve seen so far integers, which were whole numbers, floats, which were decimal
+
+00:00:07.937 --> 00:00:12.032
+numbers, and we have seen Booleans, which were true and false.
+
+00:00:12.032 --> 00:00:15.912
+So strings are going to be sequences of characters.
+
+00:00:15.912 --> 00:00:17.802
+And these characters can be anything.
+
+00:00:17.802 --> 00:00:23.172
+They can be letters, digits, special characters, and also spaces.
+
+00:00:23.172 --> 00:00:27.352
+And you tell Python that you&#x27;re talking about a string object by
+
+00:00:27.352 --> 00:00:29.442
+enclosing it in quotation marks.
+
+00:00:29.442 --> 00:00:38.792
+So in this case, I&#x27;m creating an object whose value is h-e-l-l-o space t-h-e-r-e.
+
+00:00:38.792 --> 00:00:42.512
+And Python knows it&#x27;s a string object, because we&#x27;re enclosing it in quotations.
+
+00:00:42.512 --> 00:00:46.523
+They can be either double quotes or single quotes, but as long as you&#x27;re consistent,
+
+00:00:46.523 --> 00:00:47.382
+it doesn&#x27;t matter.
+
+00:00:47.382 --> 00:00:52.862
+And this object, we&#x27;re binding it to this variable named hi.
+
+00:00:52.862 --> 00:00:57.662
+And we&#x27;re using that using the equals sign, which is the assignment operator.
+
+00:00:57.662 --> 00:01:03.137
+So from now on, whenever we refer to this variable hi, Python is going to say, oh, I
+
+00:01:03.137 --> 00:01:06.500
+know what the value is, and it&#x27;s that string of characters.
+
+00:01:06.690 --> 00:01:08.380
+Short answer, correct.
+
+00:01:08.380 --> 00:01:09.650
+There are no characters.
+
+00:01:09.650 --> 00:01:14.521
+There are only strings which can be single characters and even 0 characters because,
+
+00:01:14.521 --> 00:01:19.160
+heck, that seems sufficient rather than distinguishing between one or the other.
+
+00:01:19.160 --> 00:01:23.484
+So if you want a character in Python, really, the best you can do is a string with a
+
+00:01:23.484 --> 00:01:24.770
+single character instead.
+
+00:01:25.390 --> 00:01:28.120
+And let me call out one other thing that&#x27;s worth noting here.
+
+00:01:28.120 --> 00:01:32.948
+In the documentation for Python and even in your own code, it turns out that you can
+
+00:01:32.948 --> 00:01:35.650
+use single quotes in ways we have not thus far.
+
+00:01:35.650 --> 00:01:39.564
+Recall that in C double quotes meant it was a string, so typically a phrase, a
+
+00:01:39.564 --> 00:01:41.170
+sentence, a paragraph, whatever.
+
+00:01:41.170 --> 00:01:44.610
+But single quotes in C represented what?
+
+00:01:44.610 --> 00:01:46.380
+So a single character.
+
+00:01:46.380 --> 00:01:47.520
+That is the definition.
+
+00:01:47.520 --> 00:01:52.572
+In Python, this seems to suggest single characters too, but I clearly just did an
+
+00:01:52.572 --> 00:01:56.190
+exclamation point and then backslash n, so two characters.
+
+00:01:56.190 --> 00:01:57.330
+And that&#x27;s in fact allowed.
+
+00:01:57.330 --> 00:02:01.420
+In Python, there&#x27;s no difference between single quotes and double quotes.
+
+00:02:01.420 --> 00:02:06.082
+Stylistically, in CS50 and style50, we&#x27;ll actually nudge you toward using double
+
+00:02:06.082 --> 00:02:10.860
+quotes just for parity with C, but it is perfectly reasonable to use single quotes
+
+00:02:10.860 --> 00:02:14.590
+instead in Python, but, stylistically, you should be consistent.
+
+00:02:14.590 --> 00:02:16.180
+Why are they both tolerated?
+
+00:02:16.180 --> 00:02:19.913
+Well, all these weeks, you&#x27;ve been holding the darn shift key and then hitting the
+
+00:02:19.913 --> 00:02:21.370
+quote mark to get double quotes.
+
+00:02:21.370 --> 00:02:24.827
+Now, you don&#x27;t have to hit the Shift key anymore if you don&#x27;t want to just speed up
+
+00:02:24.827 --> 00:02:25.660
+your code even more.
+
+00:02:25.660 --> 00:02:30.212
+And that, frankly, is probably part of the motivation for even little syntactic
+
+00:02:30.212 --> 00:02:31.480
+differences like that.
+
+00:02:31.759 --> 00:02:35.869
+So it&#x27;s nice to be able to get a single character out of my string.
+
+00:02:35.869 --> 00:02:38.839
+But sometimes, I might want to get a substring.
+
+00:02:38.839 --> 00:02:44.575
+So I want to start at the first character and go halfway into the string, or I want
+
+00:02:44.575 --> 00:02:49.828
+to take a few characters in between, or I want to skip every other letter or
+
+00:02:49.828 --> 00:02:52.109
+something like that in my string.
+
+00:02:52.109 --> 00:02:59.056
+So if I want to do this slightly more complicated interaction with strings, we call
+
+00:02:59.056 --> 00:03:02.069
+that slicing, slicing into a string.
+
+00:03:02.069 --> 00:03:07.100
+And this notation here should seem a little bit familiar, because we saw it last
+
+00:03:07.100 --> 00:03:09.239
+lecture when we did it with range.
+
+00:03:09.239 --> 00:03:12.369
+We had a start, stop, and a step.
+
+00:03:12.369 --> 00:03:16.899
+The notation was a little bit different, because, in range, we had open-close
+
+00:03:16.899 --> 00:03:18.899
+parentheses and commas in between.
+
+00:03:18.899 --> 00:03:23.459
+But except for that, this sort of works the same.
+
+00:03:23.459 --> 00:03:27.986
+The start is the index, starting from 0, from where you want to
+
+00:03:27.986 --> 00:03:29.639
+slice into this string.
+
+00:03:29.639 --> 00:03:32.729
+The stop is the stop index.
+
+00:03:32.729 --> 00:03:36.959
+So you&#x27;re going to go up until stop minus 1 and take that index.
+
+00:03:36.959 --> 00:03:41.559
+And then the step is how many letters you wish to take.
+
+00:03:44.769 --> 00:03:46.929
+So this is the full notation here.
+
+00:03:46.929 --> 00:03:54.079
+But sometimes, you can not give it a third sort of number in here.
+
+00:03:54.079 --> 00:03:58.116
+So if you only give it two numbers, then, to Python, that represents just the start
+
+00:03:58.116 --> 00:03:58.749
+and the stop.
+
+00:03:58.749 --> 00:04:00.329
+And by default, step is going to be 1.
+
+00:04:03.439 --> 00:04:07.029
+And there&#x27;s a lot of other things you can do with strings.
+
+00:04:07.029 --> 00:04:09.879
+You can omit numbers and just leave colons in Python.
+
+00:04:12.689 --> 00:04:19.650
+By definition, the way that whoever wrote slicing had decided, if you omit numbers,
+
+00:04:19.650 --> 00:04:24.179
+then it&#x27;s going to be equivalent to these things here.
+
+00:04:24.179 --> 00:04:27.019
+So we slice using square brackets, just like indexing.

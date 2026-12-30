@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.135
+So these functions do have a name.
+
+00:00:02.135 --> 00:00:03.745
+They are called aggregate functions.
+
+00:00:03.745 --> 00:00:06.845
+And aggregate means to combine, to bring together.
+
+00:00:06.845 --> 00:00:11.447
+So they&#x27;re called aggregate functions because they take some number of rows, like
+
+00:00:11.447 --> 00:00:16.162
+all my ratings for instance, and bring it down to one single cell, like the average
+
+00:00:16.162 --> 00:00:17.525
+or the sum or the count.
+
+00:00:17.525 --> 00:00:22.514
+So if you look up or read more about SQL aggregate functions, you&#x27;ll see all of
+
+00:00:22.514 --> 00:00:25.792
+these and perhaps some more depending on the software you&#x27;re using.
+
+00:00:25.797 --> 00:00:27.347
+So we have aggregating.
+
+00:00:27.597 --> 00:00:34.187
+So this is when I want to get a certain piece of information from the output of my
+
+00:00:34.187 --> 00:00:36.277
+select, not just the rows.
+
+00:00:36.437 --> 00:00:41.896
+And so one keyword we can use is count, which rather than printing out all of my
+
+00:00:41.896 --> 00:00:47.493
+entries, all of my rows, it&#x27;s actually going to just give me the count of how many
+
+00:00:47.493 --> 00:00:49.677
+entries would have been printed.
+
+00:00:50.367 --> 00:00:55.077
+So in this case, select count bracket star.
+
+00:00:55.987 --> 00:00:59.617
+This means for the column&#x27;s star.
+
+00:00:59.867 --> 00:01:02.147
+So it doesn&#x27;t really matter which column I put here.
+
+00:01:02.187 --> 00:01:07.873
+I could put name, I could put tempo, but since it doesn&#x27;t matter what goes into
+
+00:01:07.873 --> 00:01:11.257
+count, it&#x27;s best practice to use the star here.
+
+00:01:12.027 --> 00:01:12.827
+So we count.
+
+00:01:13.757 --> 00:01:20.777
+The number of Ros that pop out from songs where the tempo is greater than 100.
+
+00:01:21.097 --> 00:01:24.837
+So this would give me the number of songs that have a tempo greater than 100.
+
+00:01:27.037 --> 00:01:33.432
+We also have average, which is another keyword here, where if you pass in a column,
+
+00:01:33.432 --> 00:01:39.827
+hopefully a number, so in this case tempo, it will give me the average value of the
+
+00:01:39.827 --> 00:01:42.447
+rows that would have been printed.
+
+00:01:42.958 --> 00:01:48.479
+So using these new keywords, let&#x27;s find the average energy of all of the songs.
+
+00:01:51.199 --> 00:01:53.919
+OK, so I&#x27;m gonna open up now 5.
+
+00:01:57.459 --> 00:01:59.479
+And we want to get the average energy.
+
+00:02:01.439 --> 00:02:03.889
+So what would I put here after the select?
+
+00:02:08.409 --> 00:02:15.322
+Mhm, yes, average here, and then the column that we&#x27;re specifying is energy, since
+
+00:02:15.322 --> 00:02:19.199
+that is the column that I want the average of.
+
+00:02:20.889 --> 00:02:23.009
+From my table songs.
+
+00:02:23.949 --> 00:02:27.109
+And I&#x27;m not gonna add any conditions here.
+
+00:02:27.189 --> 00:02:30.179
+I just want the average of all the songs.
+
+00:02:32.979 --> 00:02:33.649
+OK.
+
+00:02:35.239 --> 00:02:42.970
+So now we can see it gives me a table that specifies the average of the energy
+
+00:02:42.970 --> 00:02:46.339
+column and the average is 0.65906.
+
+00:02:48.429 --> 00:02:48.919
+Cool.
+
+00:02:49.375 --> 00:02:54.895
+Well, groups will allow us to recreate some of what we tried to do a little bit of
+
+00:02:54.895 --> 00:02:59.273
+last week, trying to understand the average rating of some books.
+
+00:02:59.273 --> 00:03:01.583
+So let&#x27;s take a look at groups now.
+
+00:03:01.583 --> 00:03:04.883
+Well, you could imagine that I have my ratings table.
+
+00:03:04.883 --> 00:03:08.543
+And in this ratings table, I have book_ids.
+
+00:03:08.543 --> 00:03:11.183
+And I also have ratings.
+
+00:03:11.183 --> 00:03:15.773
+Here, I see that the book-id of 1 has several ratings from people who
+
+00:03:15.773 --> 00:03:17.303
+gave the book a rating.
+
+00:03:17.303 --> 00:03:19.373
+It has 4, 3, and 4.
+
+00:03:19.373 --> 00:03:25.283
+And similarly, book-id with 2 has two ratings from folks-- 2 and 3.
+
+00:03:25.283 --> 00:03:31.833
+Now, I want to find the average rating across these ratings for each book_id.
+
+00:03:31.833 --> 00:03:34.613
+So let me try that in my terminal.
+
+00:03:34.613 --> 00:03:39.265
+Come back over here and let me, first, try to find the average rating
+
+00:03:39.265 --> 00:03:40.883
+for each of these books.
+
+00:03:40.883 --> 00:03:41.903
+So I&#x27;ll go back.
+
+00:03:41.903 --> 00:03:49.823
+And I&#x27;ll say, why don&#x27;t I SELECT average &quot;rating&quot; FROM my &quot;ratings&quot; table.
+
+00:03:49.823 --> 00:03:52.733
+And I think this should be good enough, so I&#x27;ll hit semicolon.
+
+00:03:52.733 --> 00:03:57.413
+And I&#x27;ll see, well, 3.83644.
+
+00:03:57.413 --> 00:04:00.413
+And this seems to be an average.
+
+00:04:00.413 --> 00:04:03.563
+But I wanted the average of each book.
+
+00:04:03.563 --> 00:04:07.073
+So what did I do wrong here?
+
+00:04:07.073 --> 00:04:09.323
+What am I actually seeing in this case?
+
+00:04:12.153 --> 00:04:16.003
+Isn&#x27;t it an average of all books in the entire table?
+
+00:04:16.003 --> 00:04:17.423
+Yeah, good instinct.
+
+00:04:17.423 --> 00:04:21.533
+So let me try to put back our table here, and we can see what&#x27;s actually going on.
+
+00:04:21.533 --> 00:04:23.213
+I&#x27;ll come back over here.
+
+00:04:23.213 --> 00:04:26.463
+And I will show us, again, this table.
+
+00:04:26.463 --> 00:04:29.333
+So we had a table of ratings.
+
+00:04:29.333 --> 00:04:34.133
+And we had the rating column that has individual ratings inside of it.
+
+00:04:34.133 --> 00:04:39.243
+When I say SELECT the average rating from this table, well, what am I getting?
+
+00:04:39.243 --> 00:04:45.993
+I&#x27;m getting the average of all of these ratings not grouped by book_id.
+
+00:04:45.993 --> 00:04:51.470
+So if I want to find the average rating for each book, I need to employ
+
+00:04:51.470 --> 00:04:53.013
+this idea of groups.

@@ -1,0 +1,247 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.827
+And in Python, we&#x27;re going to come back to this, everything is an object.
+
+00:00:04.827 --> 00:00:09.207
+And Python programs manipulate these data objects.
+
+00:00:09.207 --> 00:00:12.177
+All objects in Python are going to have a type.
+
+00:00:12.177 --> 00:00:17.186
+And the type is going to tell Python the kinds of operations that you
+
+00:00:17.186 --> 00:00:18.927
+can do on these objects.
+
+00:00:18.927 --> 00:00:23.900
+If an object is the number five, for example, you can add the number to another
+
+00:00:23.900 --> 00:00:28.557
+number, subtract the number, take it to the power of something, and so on.
+
+00:00:28.557 --> 00:00:32.817
+As a more general example, for example, I am a human.
+
+00:00:32.817 --> 00:00:34.227
+So that&#x27;s my type.
+
+00:00:34.227 --> 00:00:36.997
+And I can walk, speak English, et cetera.
+
+00:00:36.997 --> 00:00:41.157
+Chewbacca is going to be a type Wookie.
+
+00:00:41.157 --> 00:00:44.127
+He can walk, do that sound that I can&#x27;t do.
+
+00:00:44.127 --> 00:00:45.297
+He can do that, but I can&#x27;t.
+
+00:00:45.297 --> 00:00:47.977
+I&#x27;m not even going to try, and so on.
+
+00:00:48.542 --> 00:00:53.727
+Let&#x27;s introduce one other bit of terminology here it turns out that I can create a
+
+00:00:53.727 --> 00:00:55.807
+class, using that class keyword.
+
+00:00:55.807 --> 00:01:00.187
+But any time you use a class, you&#x27;re creating what are called objects.
+
+00:01:00.187 --> 00:01:04.897
+And here is the word objects, as an object-oriented programming, or OOP.
+
+00:01:04.897 --> 00:01:06.477
+Let me go back to my code here.
+
+00:01:06.477 --> 00:01:10.638
+And even though I haven&#x27;t really implemented much of it at all-- I literally just
+
+00:01:10.638 --> 00:01:14.851
+left it with a dot, dot, dot-- that&#x27;s enough code, lines 1 and 2, to just invent a
+
+00:01:14.851 --> 00:01:18.807
+new data type called Student, capital S, that may or may not have some future
+
+00:01:18.807 --> 00:01:19.937
+functionality as well.
+
+00:01:19.937 --> 00:01:21.607
+That&#x27;s enough to create a class.
+
+00:01:21.607 --> 00:01:24.397
+What, though, am I doing on line 11?
+
+00:01:24.397 --> 00:01:30.307
+On line 11, what I&#x27;m technically doing is creating an object of that class.
+
+00:01:30.307 --> 00:01:32.227
+So this, too, is another term of art.
+
+00:01:32.227 --> 00:01:35.017
+You create objects from classes.
+
+00:01:35.017 --> 00:01:39.903
+So if we go back to that metaphor, that a class is like a blueprint for a house or a
+
+00:01:39.903 --> 00:01:44.672
+class is like a mold, an object is when you use that blueprint to build a specific
+
+00:01:44.672 --> 00:01:49.441
+house or something that comes out of-- in plaster, the mold, when you actually use
+
+00:01:49.441 --> 00:01:51.477
+that mold to create such an object.
+
+00:01:51.477 --> 00:01:55.147
+So a class is, again, the definition of a new data type.
+
+00:01:55.147 --> 00:02:00.347
+The object is the incarnation of, or technically instantiation of.
+
+00:02:00.347 --> 00:02:03.807
+And another term for objects would actually be an instance.
+
+00:02:03.807 --> 00:02:06.437
+You have instances of classes as well.
+
+00:02:07.134 --> 00:02:08.924
+Now objects are not necessarily generic.
+
+00:02:08.924 --> 00:02:13.233
+We can actually create our own specific kinds of objects just like we created our
+
+00:02:13.233 --> 00:02:15.254
+own specific types of structures in C.
+
+00:02:15.254 --> 00:02:18.074
+And the way we do that is using the class keyword.
+
+00:02:18.074 --> 00:02:21.884
+The class keyword introduces a new kind of object.
+
+00:02:21.884 --> 00:02:24.863
+Every class, so every new kind of object you create,
+
+00:02:24.863 --> 00:02:26.924
+requires an initialization function.
+
+00:02:26.924 --> 00:02:28.574
+We didn&#x27;t have to do this in C.
+
+00:02:28.574 --> 00:02:33.219
+But basically what it does-- and you&#x27;ll also hear this term as a constructor, you&#x27;ll
+
+00:02:33.219 --> 00:02:37.698
+hear that commonly used in languages like C++ for example-- and basically what it
+
+00:02:37.698 --> 00:02:41.568
+does is it creates an object for you and it puts some-- it assigns the
+
+00:02:41.568 --> 00:02:43.724
+value of some properties automatically.
+
+00:02:43.724 --> 00:02:50.674
+Remember that in Python we can only declare variables by assigning them a value.
+
+00:02:50.674 --> 00:02:52.914
+So basically, this is the analogous idea.
+
+00:02:52.914 --> 00:02:58.806
+We are creating an object of a particular class, and we are filling in all or many
+
+00:02:58.806 --> 00:03:02.254
+of the properties of that object with some data.
+
+00:03:02.254 --> 00:03:07.429
+Then, in addition to defining the properties of the object, we also have to define
+
+00:03:07.429 --> 00:03:10.584
+functions or methods that can apply to the object.
+
+00:03:10.584 --> 00:03:15.078
+Every method that we define inside of the class has at least one parameter, and that
+
+00:03:15.078 --> 00:03:19.572
+parameter is canonically-- although you don&#x27;t have to call it this-- is called self,
+
+00:03:19.572 --> 00:03:24.066
+and basically all it is is a reference to the object so that we can always know what
+
+00:03:24.066 --> 00:03:25.564
+object we are talking about.
+
+00:03:25.564 --> 00:03:30.576
+So every function that you write, every method that you write in a class to find
+
+00:03:30.576 --> 00:03:35.525
+some new kind of object, will always have one more parameter than you think you
+
+00:03:35.525 --> 00:03:39.284
+need, because the first parameter there will always be self.
+
+00:03:39.542 --> 00:03:40.862
+But I could never say this.
+
+00:03:40.862 --> 00:03:46.851
+Is not valid in C, at least with what we have here, because year and model don&#x27;t
+
+00:03:46.851 --> 00:03:49.472
+just kind of hang out on their own.
+
+00:03:49.472 --> 00:03:53.972
+They&#x27;re attached to what-- they&#x27;re part of what it means to be a struct car.
+
+00:03:53.972 --> 00:03:56.252
+So we always have to associate them with a struct car.
+
+00:03:56.252 --> 00:03:59.312
+So that would not fly.
+
+00:03:59.312 --> 00:04:03.615
+So that&#x27;s sort of the-- that&#x27;s sort of the analogy of object
+
+00:04:03.615 --> 00:04:05.982
+properties to C structure fields.
+
+00:04:05.982 --> 00:04:08.692
+But objects, in addition to having properties, also have methods.
+
+00:04:08.692 --> 00:04:13.612
+And you&#x27;ve heard me use that word a couple of times so far in this video.
+
+00:04:13.612 --> 00:04:18.392
+Methods are basically functions that are inherent to what it means to be an object.
+
+00:04:18.392 --> 00:04:23.102
+You can&#x27;t call that function just kind of out of the blue on anything.
+
+00:04:23.102 --> 00:04:29.470
+You can only call that function on objects of that type, on objects where that
+
+00:04:29.470 --> 00:04:31.512
+function means something.
+
+00:04:31.512 --> 00:04:33.842
+So properties and methods don&#x27;t ever stand on their own.
+
+00:04:33.842 --> 00:04:36.422
+They&#x27;re always part of what it means to be an object.
+
+00:04:36.422 --> 00:04:39.602
+And because of this, objects become a lot more important.
+
+00:04:39.602 --> 00:04:44.172
+If you have these properties and you have these methods and they&#x27;re always dependent
+
+00:04:44.172 --> 00:04:47.492
+on objects, that&#x27;s where the term object oriented comes from.
+
+00:04:47.492 --> 00:04:49.782
+The object is the most important thing.
+
+00:04:49.782 --> 00:04:56.252
+We don&#x27;t pass objects into a function, we call methods on objects.

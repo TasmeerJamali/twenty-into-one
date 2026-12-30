@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.831
+And one approach of doing this, this famous data set called WordNet.
+
+00:00:03.831 --> 00:00:07.916
+And what WordNet is is it&#x27;s a human-curated-- researchers have curated together a
+
+00:00:07.916 --> 00:00:12.000
+whole bunch of words, their definitions, their various different senses-- because
+
+00:00:12.000 --> 00:00:15.429
+the word might have multiple different meanings-- and also how those
+
+00:00:15.429 --> 00:00:16.841
+words relate to one another.
+
+00:00:16.841 --> 00:00:20.241
+And so what we mean by this is-- I can show you an example of WordNet.
+
+00:00:20.241 --> 00:00:22.041
+WordNet comes built into NLTK.
+
+00:00:22.041 --> 00:00:25.551
+Using NLTK, you can download and access WordNet.
+
+00:00:25.551 --> 00:00:30.697
+So let me go into WordNet, and go ahead and run WordNet, and extract information
+
+00:00:30.697 --> 00:00:33.591
+about a word-- a word like city, for example.
+
+00:00:33.591 --> 00:00:35.091
+Go ahead and press Return.
+
+00:00:35.091 --> 00:00:37.701
+And here is the information that I get back about a city.
+
+00:00:37.701 --> 00:00:41.814
+It turns out that city has three different senses, three different meanings,
+
+00:00:41.814 --> 00:00:42.951
+according to WordNet.
+
+00:00:42.951 --> 00:00:47.437
+And it&#x27;s really just kind of like a dictionary, where each sense is associated with
+
+00:00:47.437 --> 00:00:50.301
+its meaning-- just some definition provided by human.
+
+00:00:50.301 --> 00:00:55.363
+And then it&#x27;s also got categories, for example, that a word belongs to-- that a city
+
+00:00:55.363 --> 00:00:59.641
+is a type of municipality, a city is a type of administrative district.
+
+00:00:59.641 --> 00:01:02.001
+And that allows me to relate words to other words.
+
+00:01:02.001 --> 00:01:08.481
+So one of the powers of WordNet is the ability to take one word and connect it to
+
+00:01:08.481 --> 00:01:10.081
+other related words.
+
+00:01:10.081 --> 00:01:14.871
+If I do another example, let me try the word house, for instance.
+
+00:01:14.871 --> 00:01:18.181
+I&#x27;ll type in the word house and see what I get back.
+
+00:01:18.181 --> 00:01:20.241
+Well, all right, the house is a kind of building.
+
+00:01:20.241 --> 00:01:23.651
+The house is somehow related to a family unit.
+
+00:01:23.651 --> 00:01:27.359
+And so you might imagine trying to come up with these various different ways of
+
+00:01:27.359 --> 00:01:28.251
+describing a house.
+
+00:01:28.251 --> 00:01:28.981
+It is a building.
+
+00:01:28.981 --> 00:01:29.991
+It is a dwelling.
+
+00:01:29.991 --> 00:01:34.296
+And researchers have just curated these relationships between these various
+
+00:01:34.296 --> 00:01:39.118
+different words to say that a house is a type of building, that a house is a type of
+
+00:01:39.118 --> 00:01:39.917
+dwelling, for example.
+
+00:01:40.289 --> 00:01:50.326
+So there are, as of the current moment, there are about 3.7 million distinct
+
+00:01:50.326 --> 00:01:54.289
+concepts in this concept base.
+
+00:01:54.289 --> 00:02:01.124
+There are also hierarchies and relationships that are imported from all these
+
+00:02:01.124 --> 00:02:07.339
+different sources of terminology, but those are a pretty jumbled mess.
+
+00:02:07.339 --> 00:02:14.567
+And then over the whole thing, they created a semantic network that says there are
+
+00:02:14.567 --> 00:02:21.972
+54 relations and 127 types, and every concept unique identifier is assigned at least
+
+00:02:21.972 --> 00:02:23.559
+one semantic type.
+
+00:02:23.559 --> 00:02:28.059
+So this is very useful for looking through this stuff.
+
+00:02:28.059 --> 00:02:38.799
+Here are the UMLS semantic concepts of various-- or the semantic types.
+
+00:02:38.799 --> 00:02:45.116
+So you see that the most common semantic type is this T061, which stands for
+
+00:02:45.116 --> 00:02:48.109
+therapeutic or preventive procedure.
+
+00:02:48.109 --> 00:02:55.299
+And there are 260,000 of those concepts in the meta-thesaurus.
+
+00:02:55.299 --> 00:03:03.497
+There are 233,000 findings, 172,000 drugs, organic chemicals, pharmacological
+
+00:03:03.497 --> 00:03:09.459
+substances, amino acid peptide or protein, invertebrate.
+
+00:03:09.459 --> 00:03:15.899
+So the data does not come only from human medicine but also from veterinary medicine
+
+00:03:15.899 --> 00:03:19.809
+and bioinformatics research and all over the place.
+
+00:03:19.809 --> 00:03:29.897
+But you see that these are a useful listing of appropriate semantic types that you
+
+00:03:29.897 --> 00:03:34.449
+can then look for in such a database.
+
+00:03:34.449 --> 00:03:37.917
+And the types are hierarchically organized.

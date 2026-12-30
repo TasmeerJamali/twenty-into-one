@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.327
+So it turns out, on the internet, there&#x27;s another type of server.
+
+00:00:03.327 --> 00:00:08.305
+That, unlike routers, which route information from point A to point B, there&#x27;s
+
+00:00:08.305 --> 00:00:13.219
+another type of server that are all over the place, frankly, in your home, on
+
+00:00:13.219 --> 00:00:17.240
+campus, in a company on the internet more broadly, known as DNS
+
+00:00:17.240 --> 00:00:19.537
+servers, domain name system servers.
+
+00:00:19.537 --> 00:00:20.877
+So what do these things do?
+
+00:00:20.877 --> 00:00:25.166
+This is just a type of server on the internet whose purpose in life is to answer
+
+00:00:25.166 --> 00:00:28.757
+questions of the form, what is the IP address for this domain name.
+
+00:00:28.757 --> 00:00:34.383
+So for instance, if you do pull up your browser on your Mac or PC or your phone, you
+
+00:00:34.383 --> 00:00:40.009
+type in harvard.edu and hit Enter, what your device is designed to do is to ask some
+
+00:00:40.009 --> 00:00:45.500
+local DNS server on campus, on your mobile carrier&#x27;s network, on your apartment or
+
+00:00:45.500 --> 00:00:49.987
+dorm&#x27;s network, what is the IP address of harvard.edu, or yale.edu?
+
+00:00:49.987 --> 00:00:53.587
+Whatever you actually typed in, hopefully there is a nearby DNS server that will
+
+00:00:53.587 --> 00:00:56.557
+respond with a numeric address of the form something dot something
+
+00:00:56.557 --> 00:00:57.817
+dot something dot something.
+
+00:00:57.817 --> 00:01:02.097
+And that&#x27;s the number that your computer, your device will actually use on the
+
+00:01:02.097 --> 00:01:03.907
+outside of that virtual envelope.
+
+00:01:03.907 --> 00:01:09.007
+So you can think of DNS servers, honestly, as fitting the model that we keep coming
+
+00:01:09.007 --> 00:01:13.983
+back to, this notion of a dictionary, or a hash table, more specifically, whereby
+
+00:01:13.983 --> 00:01:18.837
+inside of a DNS server is essentially a dictionary, a two column spreadsheet or
+
+00:01:18.837 --> 00:01:20.557
+database table, if you will.
+
+00:01:20.557 --> 00:01:25.057
+And in one column are domain names, harvard.edu, yale.edu, google.com.
+
+00:01:25.057 --> 00:01:29.257
+On the right-hand side, right-hand column are just the corresponding IP addresses.
+
+00:01:29.257 --> 00:01:30.217
+And that&#x27;s it.
+
+00:01:30.842 --> 00:01:36.072
+So DNS, to recap then, simply converts domain names to IP addresses.
+
+00:01:36.072 --> 00:01:38.492
+And technically, it can go in the other direction as well.
+
+00:01:38.492 --> 00:01:43.848
+And so when you as a human go to a browser on a laptop, desktop, or phone and type
+
+00:01:43.848 --> 00:01:49.334
+in google.com, Enter, or CS50, Enter, what essentially happens is your device checks
+
+00:01:49.334 --> 00:01:53.972
+its local cache to see if it&#x27;s already been asked that question before.
+
+00:01:53.972 --> 00:01:57.406
+And if it has, it just immediately knows the IP address, writes it on the outside of
+
+00:01:57.406 --> 00:01:59.492
+the envelope, so to speak, and sends out your data.
+
+00:01:59.492 --> 00:02:03.238
+If it doesn&#x27;t know the answer, your computer is going to ask the local DNS server,
+
+00:02:03.238 --> 00:02:06.482
+which might ask another DNS server, which might ask another DNS server.
+
+00:02:06.482 --> 00:02:10.198
+But recursively, you will eventually get your answer if that
+
+00:02:10.198 --> 00:02:11.932
+domain name actually exists.
+
+00:02:11.932 --> 00:02:15.824
+And at that point, your computer can indeed write the correct IP address on the
+
+00:02:15.824 --> 00:02:19.372
+outside of the envelope, add any sequence numbers, add any port numbers.
+
+00:02:19.372 --> 00:02:24.758
+And voila, it&#x27;s on its way from point A to point B.
+
+00:02:24.758 --> 00:02:26.750
+So that, then, is DNS.
+
+00:02:26.750 --> 00:02:31.229
+But that&#x27;s OK because the design of DNS is actually to be very hierarchical, so that
+
+00:02:31.229 --> 00:02:35.913
+your internet service provider probably has its own DNS server that can translate
+
+00:02:35.913 --> 00:02:39.961
+many domain names to IP addresses, especially if they&#x27;re popular ones.
+
+00:02:39.961 --> 00:02:43.326
+And therefore, they have looked up the IP address already in the
+
+00:02:43.326 --> 00:02:44.641
+past for their customers.
+
+00:02:44.641 --> 00:02:49.630
+But if you visit a random website that&#x27;s not very popular, and no one has visited at
+
+00:02:49.630 --> 00:02:54.321
+all or recently, your internet service provider can recursively ask another DNS
+
+00:02:54.321 --> 00:02:59.191
+server for the answer to the question, what is the IP address of that domain name.
+
+00:02:59.191 --> 00:03:03.703
+And in fact, around the world, there are what are called root servers, a small
+
+00:03:03.703 --> 00:03:08.330
+number of servers that, for instance, know about all of the .coms and all of the
+
+00:03:08.330 --> 00:03:13.188
+.orgs and all of the .govs, and similarly for other countries as well, whereby those
+
+00:03:13.188 --> 00:03:17.700
+servers-- even if they don&#x27;t know the exact IP address, they might know the IP
+
+00:03:17.700 --> 00:03:20.881
+address of another DNS server who does have the answer.
+
+00:03:21.000 --> 00:03:25.703
+Your own Mac, your PC, your phone might itself cache or remember these answers
+
+00:03:25.703 --> 00:03:30.699
+though, too, because it&#x27;s a little silly in terms of design if your phone or your
+
+00:03:30.699 --> 00:03:34.647
+laptop or desktop has to constantly ask that same question every
+
+00:03:34.647 --> 00:03:36.251
+time you visit google.com.
+
+00:03:36.251 --> 00:03:39.141
+Odds are the IP address is not going to change, or at least it&#x27;s not
+
+00:03:39.141 --> 00:03:40.501
+going to change that frequently.
+
+00:03:40.501 --> 00:03:45.188
+However, again, if you&#x27;ve ever set up your own domain name, if you&#x27;ve ever moved it
+
+00:03:45.188 --> 00:03:49.593
+around or something has changed about it, sometimes you can break a website by
+
+00:03:49.593 --> 00:03:54.055
+changing its IP address, because there&#x27;s lots of servers in the world that have
+
+00:03:54.055 --> 00:03:57.161
+cached-- C-A-C-H-E-D, or remembered the old IP address.
+
+00:03:57.161 --> 00:04:00.941
+But thankfully, the other feature that DNS provides is expiration dates.
+
+00:04:00.941 --> 00:04:05.505
+So essentially, the answer to the question, what is the IP address for this domain
+
+00:04:05.505 --> 00:04:10.181
+name, typically expires after a few seconds, a few minutes, a few hours, a few days.
+
+00:04:10.181 --> 00:04:14.199
+Unless you really mess things up and say, don&#x27;t expire this for a year, then your
+
+00:04:14.199 --> 00:04:16.481
+website could, in fact, be a dead end somehow.

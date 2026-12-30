@@ -1,0 +1,229 @@
+WEBVTT
+
+00:00:00.296 --> 00:00:06.186
+The idea is that all information is-- Information is always partial.
+
+00:00:06.186 --> 00:00:10.620
+And the question is what do we do to probabilities if we have some partial
+
+00:00:10.620 --> 00:00:13.076
+information about the random experiments.
+
+00:00:13.076 --> 00:00:17.266
+We&#x27;re going to introduce the important concept of conditional probability.
+
+00:00:17.266 --> 00:00:22.406
+And then we will see three very useful ways in which it is used.
+
+00:00:22.406 --> 00:00:27.892
+And these ways basically correspond to divide and conquer methods for breaking up
+
+00:00:27.892 --> 00:00:29.856
+problems into simpler pieces.
+
+00:00:29.856 --> 00:00:35.189
+And also one more fundamental tool which allows us to use conditional probabilities
+
+00:00:35.189 --> 00:00:39.943
+to do inference, that is, if we get a little bit of information about some
+
+00:00:39.943 --> 00:00:44.042
+phenomenon, what can we infer about the things that we have not seen?
+
+00:00:44.042 --> 00:00:50.282
+And the starting point is the following-- You know something about the world.
+
+00:00:50.282 --> 00:00:54.983
+And based on what you know when you set up a probability model and you write down
+
+00:00:54.983 --> 00:00:57.362
+probabilities for the different outcomes.
+
+00:00:57.362 --> 00:01:03.218
+Then something happens, and somebody tells you a little more about the world, gives
+
+00:01:03.218 --> 00:01:04.982
+you some new information.
+
+00:01:04.982 --> 00:01:11.371
+This new information, in general, should change your beliefs about what happened or
+
+00:01:11.371 --> 00:01:12.602
+what may happen.
+
+00:01:12.602 --> 00:01:17.994
+So whenever we&#x27;re given new information, some partial information about the outcome
+
+00:01:17.994 --> 00:01:21.112
+of the experiment, we should revise our beliefs.
+
+00:01:21.112 --> 00:01:27.244
+And conditional probabilities are just the probabilities that apply after the
+
+00:01:27.244 --> 00:01:31.942
+revision of our beliefs, when we&#x27;re given some information.
+
+00:01:32.253 --> 00:01:38.804
+Now, in general, you have something like the conditional probability that an event,
+
+00:01:38.804 --> 00:01:44.093
+A, happens given that some other event, B, has already taken place.
+
+00:01:44.093 --> 00:01:53.042
+And you write that down as a probability of A given B.
+
+00:01:53.042 --> 00:01:58.263
+And both A and B are events.
+
+00:02:02.513 --> 00:02:11.868
+Now, the example from Monty Hall-- and actually, we had several-- but you might have
+
+00:02:11.868 --> 00:02:17.993
+B being the event that Carol places the prize in box 1.
+
+00:02:22.143 --> 00:02:35.623
+And A might be the event that the contestant chooses box 1.
+
+00:02:35.623 --> 00:02:44.932
+And we assumed for the Monty Hall game that the probability of A given B in this
+
+00:02:44.932 --> 00:02:53.543
+case was 1/3 third because the contestant didn&#x27;t know where the prize was.
+
+00:02:56.283 --> 00:03:01.586
+Now in general, there&#x27;s a very simple formula to compute the probability of A given
+
+00:03:01.586 --> 00:03:01.891
+B.
+
+00:03:01.891 --> 00:03:04.333
+In fact, we&#x27;ll treat it as a definition.
+
+00:03:07.243 --> 00:03:17.399
+Assuming the probability of B is non-zero than the probability of A given B is just
+
+00:03:17.399 --> 00:03:25.230
+the probability of A and B happening, both happening, divided by
+
+00:03:25.230 --> 00:03:28.125
+the probability of B happening.
+
+00:03:28.160 --> 00:03:34.148
+And you can see why this makes sense when the picture-- say this
+
+00:03:34.148 --> 00:03:36.020
+is our sample space.
+
+00:03:36.020 --> 00:03:43.353
+And let this be the event, A, and this be the event, B.
+
+00:03:43.353 --> 00:03:45.610
+Now we&#x27;re conditioning on
+
+00:03:45.610 --> 00:03:48.570
+the fact that B happened.
+
+00:03:48.570 --> 00:03:53.172
+Now once we&#x27;ve conditioned on that, all this stuff outside of B
+
+00:03:53.172 --> 00:03:54.780
+is no longer possible.
+
+00:03:54.780 --> 00:04:00.390
+All those outcomes are no longer in the space of consideration.
+
+00:04:00.390 --> 00:04:02.840
+The only outcomes left are in B.
+
+00:04:02.840 --> 00:04:06.339
+So in some sense we&#x27;ve shrunk the sample space to
+
+00:04:06.339 --> 00:04:07.044
+be B.
+
+00:04:07.044 --> 00:04:11.273
+And all we care about is the probability that A happens inside
+
+00:04:11.273 --> 00:04:12.870
+this new sample space.
+
+00:04:12.870 --> 00:04:18.683
+And that is, we&#x27;re asking the probability 1 of these outcomes happens given that
+
+00:04:18.683 --> 00:04:20.500
+this is the sample space.
+
+00:04:20.500 --> 00:04:26.745
+Well, this is just A intersect B because you still have to have A happen, but now
+
+00:04:26.745 --> 00:04:28.251
+you&#x27;re inside of B.
+
+00:04:28.251 --> 00:04:31.262
+And then we divide by probability of B.
+
+00:04:31.262 --> 00:04:33.145
+So we normalize this to
+
+00:04:33.145 --> 00:04:34.610
+be probability one.
+
+00:04:34.610 --> 00:04:35.110
+OK.
+
+00:04:35.110 --> 00:04:38.430
+Because we&#x27;re saying B happened-- we&#x27;re conditioning on that.
+
+00:04:38.430 --> 00:04:42.140
+Therefore, the probability of these outcomes must be 1.
+
+00:04:42.140 --> 00:04:45.034
+So we divide by the probability of B.
+
+00:04:45.034 --> 00:04:46.120
+So we normalize.
+
+00:04:46.120 --> 00:04:51.668
+This now becomes-- the probability of A given B is this share of B
+
+00:04:51.668 --> 00:04:53.583
+weighted by the outcomes.
+
+00:04:53.583 --> 00:04:57.451
+The probability of A intersection B is the probability of B
+
+00:04:57.451 --> 00:04:59.834
+times the conditional probability.
+
+00:05:03.404 --> 00:05:08.424
+So this is just consequence of the definition but it has a nice interpretation.
+
+00:05:08.424 --> 00:05:10.984
+Think of probabilities as frequencies.
+
+00:05:10.984 --> 00:05:16.221
+If I do the experiment over and over, what fraction of the time is it going to be
+
+00:05:16.221 --> 00:05:18.354
+the case that both A and B occur?
+
+00:05:18.354 --> 00:05:23.874
+Well, there&#x27;s going to be a certain fraction of the time at which B occurs.
+
+00:05:23.874 --> 00:05:29.916
+And out of those times when B occurs, there&#x27;s going to be a further fraction of the
+
+00:05:29.916 --> 00:05:32.464
+experiments in which A also occurs.
+
+00:05:32.464 --> 00:05:34.984
+So interpret the conditional probability as follows.
+
+00:05:34.984 --> 00:05:39.104
+You only look at those experiments at which B happens to occur.
+
+00:05:39.104 --> 00:05:44.239
+And look at what fraction of those experiments where B already
+
+00:05:44.239 --> 00:05:46.443
+occurred, event A also occurs.

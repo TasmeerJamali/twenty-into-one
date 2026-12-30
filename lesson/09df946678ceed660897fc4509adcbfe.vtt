@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.450
+We know how to do this in log n time.
+
+00:00:02.450 --> 00:00:10.630
+We are going to do it in log log u time.
+
+00:00:10.630 --> 00:00:13.110
+Woah, amazing.
+
+00:00:13.110 --> 00:00:18.395
+So an extra log, but we&#x27;re cheating a little bit, in that we&#x27;re replacing n with u.
+
+00:00:18.395 --> 00:00:23.616
+Now in a lot of applications, u is pretty reasonable, like 2 to the 32 or 2 to the
+
+00:00:23.616 --> 00:00:27.500
+64, depending on what kind of integers you usually work with.
+
+00:00:27.500 --> 00:00:32.510
+So log log of that is usually really tiny, and often smaller than log n.
+
+00:00:32.510 --> 00:00:41.977
+So in particular, on the theory side, for example, if u is a polynomial in n, or
+
+00:00:41.977 --> 00:00:48.840
+even larger than that, you can support n to the polylog n.
+
+00:00:48.840 --> 00:00:58.920
+Then log log u is the same as log log n, up to constant factors.
+
+00:00:58.920 --> 00:01:03.690
+And so this is an exponential improvement over regular balanced binary search trees.
+
+00:01:03.690 --> 00:01:10.460
+OK, so super fast, and it&#x27;s also pretty clean and simple, though it&#x27;ll take us a
+
+00:01:10.460 --> 00:01:12.660
+little while to get there.
+
+00:01:12.660 --> 00:01:17.960
+One application for this, as I mentioned, is in network routers.
+
+00:01:17.960 --> 00:01:24.516
+And I believe most network routers use the van Emde Boas data structure these days,
+
+00:01:24.516 --> 00:01:28.070
+though just changed in the last decade or so.
+
+00:01:28.070 --> 00:01:33.149
+Network router, you have to store a routing table, which looks like, for IP range
+
+00:01:33.149 --> 00:01:36.910
+from this to this, please send your packets along this port.
+
+00:01:36.910 --> 00:01:39.810
+For IP range from this to this, send along this port.
+
+00:01:39.810 --> 00:01:46.001
+So if you mark the beginnings of those ranges as items in your set, and given an
+
+00:01:46.001 --> 00:01:51.032
+actual IP address, you want to know what range it&#x27;s in, that is a
+
+00:01:51.032 --> 00:01:53.740
+predecessor or a successor problem.
+
+00:01:53.740 --> 00:02:01.442
+And so van Emde Boas lets you solve that really fast. u, for IPV4 is only is only 2
+
+00:02:01.442 --> 00:02:02.370
+to the 32.
+
+00:02:02.370 --> 00:02:04.400
+So that&#x27;s super fast and practical.
+
+00:02:05.053 --> 00:02:12.773
+So this will split the universe into clusters.
+
+00:02:15.773 --> 00:02:20.373
+How big should the clusters be to balance out?
+
+00:02:20.373 --> 00:02:21.753
+There&#x27;s three searches I&#x27;m doing.
+
+00:02:21.753 --> 00:02:23.323
+One is within a cluster.
+
+00:02:23.323 --> 00:02:25.193
+One is in the summary vector.
+
+00:02:25.193 --> 00:02:28.913
+And one is within another cluster.
+
+00:02:28.913 --> 00:02:29.413
+Yeah.
+
+00:02:29.413 --> 00:02:30.413
+Square root u.
+
+00:02:30.413 --> 00:02:31.598
+Square root u.
+
+00:02:31.598 --> 00:02:31.993
+Yeah.
+
+00:02:31.993 --> 00:02:33.233
+That will balance out.
+
+00:02:33.233 --> 00:02:36.692
+If there&#x27;s square root of u size, then the number of clusters will be square root of
+
+00:02:36.692 --> 00:02:36.881
+u.
+
+00:02:36.881 --> 00:02:39.903
+So the search in the summary vector will be the same as the cost down here.
+
+00:02:39.903 --> 00:02:43.493
+Also we know that we kind of want to do square root of u recursion somehow.
+
+00:02:43.493 --> 00:02:45.523
+So this is not yet the recursive version.
+
+00:02:45.523 --> 00:02:47.633
+But square root of u is exactly right.
+
+00:02:47.633 --> 00:02:49.843
+And I owe some frisbees, sorry.
+
+00:02:49.843 --> 00:02:52.203
+Here&#x27;s one frisbee.
+
+00:02:52.203 --> 00:02:56.353
+And yeah, cool.
+
+00:02:56.353 --> 00:03:00.043
+And I think also you one.
+
+00:03:00.043 --> 00:03:01.953
+Sorry.
+
+00:03:01.953 --> 00:03:09.753
+So clusters have size square root of u, the square root of u of them.
+
+00:03:09.753 --> 00:03:11.843
+And, cool.
+
+00:03:12.219 --> 00:03:19.942
+So I&#x27;m going to call the overall structure v, or a van Emde Boas structure I&#x27;m
+
+00:03:19.942 --> 00:03:22.241
+trying to represent is v.
+
+00:03:22.241 --> 00:03:26.379
+And v is going to consist of two parts.
+
+00:03:26.379 --> 00:03:30.569
+One is an array of all of the clusters.
+
+00:03:38.859 --> 00:03:41.039
+I&#x27;m going to abbreviate van Emde Boas as VEB.
+
+00:03:43.909 --> 00:03:51.423
+And recursively, each of those clusters is going to be represented by a smaller VEB
+
+00:03:51.423 --> 00:03:55.769
+structure, of size square root of the given one.
+
+00:03:55.769 --> 00:04:03.889
+OK, and i ranges from 0 to square root of u minus 1.
+
+00:04:03.889 --> 00:04:06.489
+OK, so there&#x27;s square root of u of them.
+
+00:04:06.489 --> 00:04:08.265
+Total sizes is u.
+
+00:04:08.265 --> 00:04:13.149
+And then, in addition, we&#x27;re going to have a summary structure.
+
+00:04:13.149 --> 00:04:18.299
+And this is also a size square root of u VEB.

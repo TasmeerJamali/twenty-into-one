@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.139
+So what is computer science?
+
+00:00:01.139 --> 00:00:03.839
+Well, put simply, it&#x27;s the study of information.
+
+00:00:03.839 --> 00:00:06.419
+Like, how do you represent it and how do you process it.
+
+00:00:06.419 --> 00:00:08.852
+But more fundamentally, what we&#x27;ll teach you in this
+
+00:00:08.852 --> 00:00:10.349
+class is computational thinking.
+
+00:00:10.349 --> 00:00:14.439
+That is to say, the application of ideas from computer science to problems of
+
+00:00:14.439 --> 00:00:18.689
+interest to us within the class and problems of interest to you after the class.
+
+00:00:18.689 --> 00:00:23.090
+And so at the end of the day, what computer science really is is about problem
+
+00:00:23.090 --> 00:00:25.799
+solving, ergo that sort of global applicability.
+
+00:00:26.000 --> 00:00:28.803
+And by problem solving, we mean something quite simple.
+
+00:00:28.803 --> 00:00:31.503
+In fact, we can distill it as follows with this mental image.
+
+00:00:31.503 --> 00:00:33.033
+This is problem solving.
+
+00:00:33.033 --> 00:00:36.843
+You&#x27;ve got some problem to solve, thus known as the input that you want to solve.
+
+00:00:36.843 --> 00:00:40.533
+And the goal, of course, to problem solving is to actually produce a solution.
+
+00:00:40.533 --> 00:00:42.983
+So the output in this model would be the solution.
+
+00:00:42.983 --> 00:00:48.164
+The interesting part ultimately is going to be in how you process that input and
+
+00:00:48.164 --> 00:00:51.273
+turn it into that output, ergo solving problems.
+
+00:00:51.273 --> 00:00:55.525
+But before we can do that, we all kind of have to agree how to represent sent these
+
+00:00:55.525 --> 00:00:59.573
+inputs and outputs, especially if we want to do it in a standardized global way
+
+00:00:59.573 --> 00:01:03.876
+using literally computers, be them laptops, desktops, phones, or most any other kind
+
+00:01:03.876 --> 00:01:05.413
+of electronic device nowadays.
+
+00:01:05.642 --> 00:01:09.654
+But if we now have a way to represent all inputs in the world, be it letters,
+
+00:01:09.654 --> 00:01:13.821
+numbers, images, videos, anything else, and get output from some problem solving
+
+00:01:13.821 --> 00:01:16.322
+process, like how do we actually solve problems?
+
+00:01:16.362 --> 00:01:20.354
+Well, the secret sauce in the middle here is another term that you&#x27;ve probably heard
+
+00:01:20.354 --> 00:01:24.204
+in the real world nowadays, which is that of algorithm. step by step instructions
+
+00:01:24.204 --> 00:01:25.392
+for solving some problem.
+
+00:01:25.622 --> 00:01:28.872
+So this ultimately is what computer science really is about too.
+
+00:01:29.042 --> 00:01:32.984
+It&#x27;s not just representing information but somehow processing it, doing something
+
+00:01:32.984 --> 00:01:37.071
+interesting with it to actually solve the problem that you&#x27;ve been provided as input
+
+00:01:37.071 --> 00:01:38.872
+so you can output the correct answer.
+
+00:01:39.122 --> 00:01:43.387
+Now there&#x27;s all sorts of algorithms implemented in our phones and in our Macs and
+
+00:01:43.387 --> 00:01:45.072
+PCs, and that&#x27;s all software is.
+
+00:01:45.242 --> 00:01:46.482
+It&#x27;s an implementation in.
+
+00:01:46.572 --> 00:01:52.452
+Code, be it C++ or Java or anything else, other languages exist too in code that the
+
+00:01:52.452 --> 00:01:57.212
+computer understands, but it&#x27;s still just step by step instructions.
+
+00:01:57.322 --> 00:02:00.990
+And among the things we&#x27;ll learn in CS 50 is how to express yourself in different
+
+00:02:00.990 --> 00:02:04.340
+ways to solve problems not only in different languages but using different
+
+00:02:04.340 --> 00:02:08.053
+methodologies as well, because as we&#x27;ll see, among the reasons we introduced these
+
+00:02:08.053 --> 00:02:11.042
+several languages is you don&#x27;t just learn more and more languages.
+
+00:02:11.122 --> 00:02:13.452
+They allow you to solve the same problems.
+
+00:02:13.552 --> 00:02:17.955
+Different languages will allow you to solve different problems and even save you
+
+00:02:17.955 --> 00:02:20.102
+time by being better tools for the job.
+
+00:02:20.417 --> 00:02:25.538
+And a lot of the difficulty that programmers have with writing programs or new
+
+00:02:25.538 --> 00:02:30.054
+programs is that we don&#x27;t naturally think in computer languages.
+
+00:02:32.574 --> 00:02:34.384
+You think in English.
+
+00:02:34.384 --> 00:02:38.434
+Or well, you think in a human language.
+
+00:02:38.434 --> 00:02:45.074
+So what pseudocode allows us to do is to kind of be in the intermediate.
+
+00:02:45.074 --> 00:02:52.729
+We still want to develop a step by step process for solving a problem, but we want
+
+00:02:52.729 --> 00:02:58.704
+to be able to describe it in words and not variables and syntax.
+
+00:02:58.704 --> 00:03:03.126
+Sometimes what&#x27;ll happen is programmers will get so wrapped around kind of getting
+
+00:03:03.126 --> 00:03:06.416
+the syntax right that they&#x27;ll forget the problem that they&#x27;re
+
+00:03:06.416 --> 00:03:07.500
+actually trying to solve.

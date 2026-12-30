@@ -1,0 +1,238 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.317
+So back to blockchain, the innovation was basically, how do we do this with a chain?
+
+00:00:05.317 --> 00:00:07.597
+How do we do this with a chain set of works?
+
+00:00:07.597 --> 00:00:14.334
+And remember, Stuart Haber, that whole thing about the blockchain and what&#x27;s in the
+
+00:00:14.334 --> 00:00:17.987
+New York Times was that chain of information.
+
+00:00:17.987 --> 00:00:22.177
+But here, why don&#x27;t we do a proof of work between the chain?
+
+00:00:22.177 --> 00:00:25.307
+And I found a little graphic.
+
+00:00:25.307 --> 00:00:35.043
+But the SHA-256, that&#x27;s the formula which is used to hash the header-- the previous
+
+00:00:35.043 --> 00:00:41.377
+hash, the transaction hash, a time stamp, and a nonce.
+
+00:00:44.237 --> 00:00:48.647
+Can you find a hash that has a certain number of leading zeros?
+
+00:00:48.647 --> 00:00:51.167
+This was the key innovation.
+
+00:00:51.167 --> 00:00:57.071
+In a sense, or maybe Satoshi Nakamoto was just taking Adam Back&#x27;s
+
+00:00:57.071 --> 00:00:58.887
+email proof of work.
+
+00:01:03.407 --> 00:01:10.047
+Remember the reading for last week of blocks?
+
+00:01:10.047 --> 00:01:16.442
+This is colored green because each of them have hashes that in this case have
+
+00:01:16.442 --> 00:01:20.677
+leading, if I&#x27;m right-- is this leading four zeros?
+
+00:01:20.677 --> 00:01:21.517
+Leading four zeros.
+
+00:01:22.762 --> 00:01:29.664
+As we said-- just Bitcoin, this is-- Bitcoin adjusts the difficulty
+
+00:01:29.664 --> 00:01:32.342
+of mining every two weeks.
+
+00:01:32.342 --> 00:01:36.302
+So if there&#x27;s fewer people mining, the difficulty will go down.
+
+00:01:36.302 --> 00:01:40.902
+And if you remember, I said you had to have 18 leading zeros.
+
+00:01:40.902 --> 00:01:44.752
+It might go back to 17 leading zeros or 16 leading zeros.
+
+00:01:44.752 --> 00:01:53.962
+And every two weeks, it adjusts based upon the prior 2016 blocks.
+
+00:01:53.962 --> 00:01:55.342
+Did it average 10 minutes?
+
+00:01:55.342 --> 00:02:01.522
+If it averaged, for instance, 14 minutes, then it will lower the difficulty.
+
+00:02:01.522 --> 00:02:04.882
+If it averages six minutes, it will increase the difficulty.
+
+00:02:05.500 --> 00:02:07.281
+So it started with central processing units.
+
+00:02:07.281 --> 00:02:13.295
+And CPUs-- and I&#x27;m not sure my numbers are accurate, because I might be using CPU
+
+00:02:13.295 --> 00:02:16.191
+power today, and not CPU power in 2009.
+
+00:02:16.191 --> 00:02:19.731
+Apologies for those who know CPU power better than mine.
+
+00:02:19.731 --> 00:02:25.762
+You could do about 2 to 20 million hashes a second on a
+
+00:02:25.762 --> 00:02:29.271
+CPU properly geared, apparently.
+
+00:02:29.271 --> 00:02:30.611
+They didn&#x27;t last that long.
+
+00:02:30.611 --> 00:02:37.090
+By 2010, some folks figured out there was something faster, and it was called a
+
+00:02:37.090 --> 00:02:39.141
+graphics processing unit.
+
+00:02:39.141 --> 00:02:45.303
+We all use GPUs all day long, because that&#x27;s what gives us all our quick graphics if
+
+00:02:45.303 --> 00:02:48.311
+you live stream something on your laptop.
+
+00:02:48.311 --> 00:02:52.756
+And graphics processing units, somebody figured out you can use that,
+
+00:02:52.756 --> 00:02:54.431
+and you could hash faster.
+
+00:02:54.431 --> 00:03:00.101
+And then all of a sudden, hobbyists started to wire the GPUs together.
+
+00:03:00.101 --> 00:03:05.157
+And they could figure out a way to get between 20 million hashes to 300 million
+
+00:03:05.157 --> 00:03:06.181
+hashes a second.
+
+00:03:06.181 --> 00:03:13.334
+I&#x27;m told that even today you could maybe get up closer to a thousand million hashes
+
+00:03:13.334 --> 00:03:18.591
+a second, or a billion hashes a second, if you did a GPU rig.
+
+00:03:18.591 --> 00:03:22.061
+But that&#x27;s yesteryear on Bitcoin.
+
+00:03:22.061 --> 00:03:28.061
+Now there&#x27;s something called an application-specific integrated circuit, an ASIC.
+
+00:03:28.061 --> 00:03:35.751
+Just think about a circuit that the only thing the circuit does is create hashes.
+
+00:03:35.751 --> 00:03:40.972
+In fact, the circuit is wired-- I use the word wired, because I&#x27;m
+
+00:03:40.972 --> 00:03:43.301
+old enough to remember wires.
+
+00:03:43.301 --> 00:03:51.885
+But it&#x27;s-- the circuit board is manufactured in a way that all it does is the
+
+00:03:51.885 --> 00:03:56.121
+SHA-256 hash function to Bitcoin mine.
+
+00:03:56.121 --> 00:04:02.126
+And the first ASICs, which are dedicated circuit boards to do this
+
+00:04:02.126 --> 00:04:04.401
+mining, came out in 2013.
+
+00:04:04.401 --> 00:04:07.011
+And even since then, they have moved up the scale.
+
+00:04:07.716 --> 00:04:14.486
+Proof of work and mining has formed mining pools.
+
+00:04:14.486 --> 00:04:20.590
+And these mining pools come together for simple economic reason that it&#x27;s so
+
+00:04:20.590 --> 00:04:27.337
+unlikely to solve the riddle, solve the puzzle of mining, that if you can only solve
+
+00:04:27.337 --> 00:04:32.799
+it once a year, or maybe even once every 10 years, you weren&#x27;t going
+
+00:04:32.799 --> 00:04:34.406
+to invest in mining.
+
+00:04:34.406 --> 00:04:43.826
+So mining pools started around 2010 to smooth out the revenue.
+
+00:04:43.826 --> 00:04:49.128
+So if Amanda doesn&#x27;t want to get it once every 10 years, she might say, well, why
+
+00:04:49.128 --> 00:04:54.561
+doesn&#x27;t all the 80 people in this room-- you might, Amanda, I don&#x27;t know-- say, why
+
+00:04:54.561 --> 00:04:58.816
+don&#x27;t we all form a pool, and we&#x27;ll all going to use our laptops.
+
+00:04:58.816 --> 00:05:05.206
+And now this is still 2009 or 2010, when you could mine Bitcoin on your laptop.
+
+00:05:05.206 --> 00:05:08.216
+But we could say, why don&#x27;t we all do that together?
+
+00:05:08.216 --> 00:05:14.731
+And then all of us could say, well, Amanda, that&#x27;s a bright idea, but could you
+
+00:05:14.731 --> 00:05:17.206
+create the Merkle root for us?
+
+00:05:17.206 --> 00:05:22.068
+Could you do some other things so that our computer doesn&#x27;t have to do all that
+
+00:05:22.068 --> 00:05:23.176
+other fancy stuff?
+
+00:05:23.176 --> 00:05:27.376
+So then Amanda might say, well, I want to charge all of you a little bit.
+
+00:05:27.376 --> 00:05:32.826
+How about if I charge you 1% of the take?
+
+00:05:32.826 --> 00:05:36.996
+And Amanda would call herself a mining pool operator.
+
+00:05:36.996 --> 00:05:44.462
+That&#x27;s what&#x27;s happened, is basically the economics of mining have clumped around
+
+00:05:44.462 --> 00:05:46.516
+mining pool operators.
+
+00:05:46.516 --> 00:05:50.236
+And the standard fees range from 1% to 3%.
+
+00:05:50.236 --> 00:05:55.780
+That the mining pool operator provides a number of services to the miners
+
+00:05:55.780 --> 00:06:02.008
+themselves, and those services are compensated, as I say, somewhere between 1% and
+
+00:06:02.008 --> 00:06:03.376
+3% of the returns.
+
+00:06:03.376 --> 00:06:06.736
+But mostly, it smooths out the economics for all the miners.
+
+00:06:06.736 --> 00:06:11.500
+It does some other things as well, but that&#x27;s the primary.

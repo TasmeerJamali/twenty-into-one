@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.112 --> 00:00:06.372
+And we do have a better solution than both of them, which is called a hash tree or a
+
+00:00:06.372 --> 00:00:09.502
+Merkle tree, which was invented by Merkle.
+
+00:00:12.682 --> 00:00:18.842
+What we will do is so first for every file, we&#x27;re going to create a hash.
+
+00:00:24.982 --> 00:00:29.928
+Let me, again, use sigma because h is unclear whether it&#x27;s a hash value
+
+00:00:29.928 --> 00:00:31.252
+or a hash function.
+
+00:00:31.252 --> 00:00:34.172
+Sigma 2, sigma 3, sigma 4.
+
+00:00:38.032 --> 00:00:39.442
+So I said a hash tree.
+
+00:00:39.442 --> 00:00:43.572
+And guess what&#x27;s the next step to do?
+
+00:00:43.572 --> 00:00:45.092
+Cross the hashes.
+
+00:00:45.092 --> 00:00:45.762
+Yeah.
+
+00:00:45.762 --> 00:00:47.452
+Exactly.
+
+00:00:47.452 --> 00:00:55.276
+We&#x27;re going to create a sigma 5, which is the hash of sigma
+
+00:00:55.276 --> 00:00:59.122
+1, concatenated with sigma 2.
+
+00:00:59.122 --> 00:01:00.502
+So we do the same thing here.
+
+00:01:05.312 --> 00:01:06.972
+And so you all know what it is, right?
+
+00:01:06.972 --> 00:01:08.802
+I don&#x27;t need to write it.
+
+00:01:08.802 --> 00:01:13.872
+And keep going until we got a root hash.
+
+00:01:19.242 --> 00:01:23.522
+And now we&#x27;re going to store this thing locally on the side.
+
+00:01:24.422 --> 00:01:30.932
+So Merkle Roots, which are a binary data tree, looks something like this.
+
+00:01:30.932 --> 00:01:36.172
+If one had 1,000 transactions, I wouldn&#x27;t have a pretty slide.
+
+00:01:36.172 --> 00:01:38.842
+So this only goes to four levels.
+
+00:01:38.842 --> 00:01:42.852
+But think of four transactions at the bottom.
+
+00:01:42.852 --> 00:01:45.482
+They&#x27;re each hashed.
+
+00:01:45.482 --> 00:01:47.962
+And then you concatenate.
+
+00:01:47.962 --> 00:01:49.462
+You put the two hashes together.
+
+00:01:49.462 --> 00:01:50.332
+You hash that.
+
+00:01:50.332 --> 00:01:52.222
+You keep going up the tray.
+
+00:01:52.222 --> 00:02:00.999
+If you had 1,000 transactions, because that&#x27;s 2 to the 10th roughly, then you&#x27;d have
+
+00:02:00.999 --> 00:02:03.402
+10 levels of this tray.
+
+00:02:03.402 --> 00:02:05.052
+And so that&#x27;s what happens.
+
+00:02:05.375 --> 00:02:09.129
+We talked about append-only logs.
+
+00:02:09.129 --> 00:02:14.963
+And recall that in blockchain, in Bitcoin, there is a bunch of information in the
+
+00:02:14.963 --> 00:02:16.259
+head of the block.
+
+00:02:16.259 --> 00:02:20.983
+And that which is in the head of the block is put together like the
+
+00:02:20.983 --> 00:02:23.239
+New York Times crossword puzzle.
+
+00:02:26.179 --> 00:02:29.619
+And we have a chain of blocks.
+
+00:02:29.619 --> 00:02:36.099
+Most of the data, though, is stored efficiently in something called a Merkle tree.
+
+00:02:38.769 --> 00:02:42.039
+Again, it uses a whole lot of hash functions.
+
+00:02:46.479 --> 00:02:52.025
+And so it&#x27;s a way to be efficient, but it&#x27;s also a way to secure the data.

@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.078
+So starting with the idea that we have an array, right?
+
+00:00:03.078 --> 00:00:06.091
+It&#x27;s got to be a 2D array because we have two axes upon
+
+00:00:06.091 --> 00:00:08.008
+which we&#x27;re generating things here.
+
+00:00:08.008 --> 00:00:12.258
+Even though we&#x27;re in a 3D environment, we don&#x27;t need a 3D array.
+
+00:00:12.258 --> 00:00:13.878
+We just need a 2D array.
+
+00:00:13.878 --> 00:00:19.452
+Because if there is a positive value for wherever we want to generate a block in our
+
+00:00:19.452 --> 00:00:22.438
+3D maze, we just generate a column of blocks.
+
+00:00:22.438 --> 00:00:25.428
+We don&#x27;t need to worry about a third dimension, right?
+
+00:00:25.428 --> 00:00:30.616
+Our maze isn&#x27;t taking into consideration multiple levels, at which point we would
+
+00:00:30.616 --> 00:00:33.178
+need to maybe consider three dimensions.
+
+00:00:33.178 --> 00:00:40.048
+And even still, you can still divide those into separate 2D arrays of mazes.
+
+00:00:40.048 --> 00:00:42.000
+We just have an x and a y.
+
+00:00:42.613 --> 00:00:47.027
+And so what the algorithm does is it randomly chooses should I move x
+
+00:00:47.027 --> 00:00:48.243
+or should I move y.
+
+00:00:48.243 --> 00:00:50.383
+And should I move positive or negative.
+
+00:00:50.383 --> 00:00:55.233
+So it&#x27;ll do-- math dot random, equal-- you know, two equals 1.
+
+00:00:55.233 --> 00:01:01.204
+Effectively in the code it&#x27;s random dot value, less than 0.5, because random dot
+
+00:01:01.204 --> 00:01:04.413
+value in Unity gives you 0 to 1 as a float.
+
+00:01:04.413 --> 00:01:11.569
+So you say if random dot value less than 0.5, which is a random chance between true
+
+00:01:11.569 --> 00:01:16.053
+and false, effectively 50%-- move in x or move in y.
+
+00:01:16.053 --> 00:01:22.113
+And then same thing, but should I move in the negative or positive direction?
+
+00:01:22.113 --> 00:01:25.263
+So if I&#x27;m here, I&#x27;m thinking, OK, let&#x27;s see.
+
+00:01:25.263 --> 00:01:26.533
+X move or y move?
+
+00:01:26.533 --> 00:01:29.703
+Again it&#x27;s going to be an x move, so I&#x27;m going to move either left or right.
+
+00:01:29.703 --> 00:01:34.280
+OK, so am I going to move either negative one or one step, one to the
+
+00:01:34.280 --> 00:01:35.673
+right or to the left?
+
+00:01:35.673 --> 00:01:39.833
+So if it&#x27;s negative 1 and that is going to move to the left, right?
+
+00:01:39.833 --> 00:01:44.133
+And if it&#x27;s positive 1 it&#x27;s going to move to the right.
+
+00:01:44.133 --> 00:01:47.613
+So that&#x27;s the essence of the algorithm, just looped over a bunch of times.
+
+00:01:47.875 --> 00:01:52.606
+Whenever I move to another tile, turn that into a zero.
+
+00:01:52.606 --> 00:01:55.906
+So actually, this becomes a zero.
+
+00:01:55.906 --> 00:01:58.766
+Change the color.
+
+00:01:58.766 --> 00:02:00.766
+So this will become a zero.
+
+00:02:00.766 --> 00:02:04.396
+So that&#x27;s now an empty space.
+
+00:02:04.396 --> 00:02:08.866
+And in the code, that instantly teleports the character to that space, too.
+
+00:02:08.866 --> 00:02:13.220
+So we know that our character is always going to be in an empty space, because he
+
+00:02:13.220 --> 00:02:16.876
+gets placed in the first open space that gets generated in the maze.
+
+00:02:16.876 --> 00:02:22.126
+And so let&#x27;s say x move is equal to negative 1 on this iteration.
+
+00:02:22.126 --> 00:02:25.726
+So let&#x27;s say we&#x27;re looping until we&#x27;ve cleared x blocks.
+
+00:02:25.726 --> 00:02:28.246
+So I want to clear-- let&#x27;s say I want to clear five blocks.
+
+00:02:28.246 --> 00:02:33.376
+So to clear equals 5.
+
+00:02:33.376 --> 00:02:36.691
+That&#x27;s how many blocks-- when we&#x27;ve cleared that many blocks, we&#x27;re
+
+00:02:36.691 --> 00:02:37.570
+done with the maze generator.
+
+00:02:37.952 --> 00:02:42.452
+So we&#x27;re going to move two directions in the y-axis by one.
+
+00:02:42.452 --> 00:02:46.862
+So this is a result of us going down here, so we go 0 and then 0.
+
+00:02:49.472 --> 00:02:56.999
+And so the effect of this is that we move-- we can move in more than just one block
+
+00:02:56.999 --> 00:03:04.527
+at a time and avoid the sort of random, like, haphazard, weird, organic, large room
+
+00:03:04.527 --> 00:03:06.612
+aesthetic that we want.
+
+00:03:06.612 --> 00:03:13.942
+If we want like a hallway, grid-like, dungeon looking room generator, right?
+
+00:03:13.942 --> 00:03:20.684
+Now there&#x27;s a caveat to this, and that is if we start here, for example, and then we
+
+00:03:20.684 --> 00:03:23.492
+want to-- let&#x27;s say we flip a coin.
+
+00:03:23.492 --> 00:03:27.302
+It&#x27;s x move, but it&#x27;s positive four.
+
+00:03:27.302 --> 00:03:31.923
+We can&#x27;t obviously move four tiles to the right because one, it will go into our
+
+00:03:31.923 --> 00:03:36.312
+walls on the outside, and two, it&#x27;s actually beyond the bounds of our array.
+
+00:03:36.312 --> 00:03:39.272
+So we need to clamp that value down.
+
+00:03:39.272 --> 00:03:46.532
+When we add 1 to our value, to wherever our x-- we have to basically keep pointers.
+
+00:03:46.532 --> 00:03:49.862
+We keep pointer to whichever tile we&#x27;re currently at.
+
+00:03:49.862 --> 00:03:56.092
+We need to keep-- when we actually go to the next tile in our step, we need to clamp
+
+00:03:56.092 --> 00:03:59.132
+that value within the range of our walls.
+
+00:03:59.132 --> 00:04:06.952
+So we need to clamp between one-- so because we don&#x27;t want to be at zero-- we want
+
+00:04:06.952 --> 00:04:12.482
+to clamp it between one and main size minus two, actually.
+
+00:04:12.482 --> 00:04:16.813
+Because we want to make sure that we don&#x27;t go any farther than this one here.

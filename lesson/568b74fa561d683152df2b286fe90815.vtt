@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.470
+So let&#x27;s consider an increasingly important one, which is the ability to send
+
+00:00:04.470 --> 00:00:08.965
+information securely, whether it is in file format, wirelessly, or any other.
+
+00:00:08.965 --> 00:00:12.625
+Cryptography is the art and the science of encrypting.
+
+00:00:12.625 --> 00:00:13.915
+Scrambling information.
+
+00:00:13.915 --> 00:00:18.263
+So that even if I write a secret message to you and I send it through this open
+
+00:00:18.263 --> 00:00:22.721
+audience with so many nosey eyes who could look at the message, if I&#x27;ve encrypted
+
+00:00:22.721 --> 00:00:27.289
+this message, none of them should be able to read it, only you, whoever you are, to
+
+00:00:27.289 --> 00:00:28.885
+whom I intended that message.
+
+00:00:28.885 --> 00:00:32.783
+In the world of cryptography, then encryption means scrambling the information so
+
+00:00:32.783 --> 00:00:35.045
+that only you and the recipient can receive it.
+
+00:00:35.368 --> 00:00:39.988
+Well, encryption is the process of scrambling information, but in a reversible way.
+
+00:00:39.988 --> 00:00:42.928
+It&#x27;s useless if you just scramble it and can&#x27;t get the original back.
+
+00:00:42.928 --> 00:00:45.358
+So encryption is meant to be reversible.
+
+00:00:45.358 --> 00:00:49.226
+So here is the mental model you might have, whereby your inputs and outputs as
+
+00:00:49.226 --> 00:00:52.499
+always become plaintext, which is the original message in English,
+
+00:00:52.499 --> 00:00:53.838
+or whatever human language.
+
+00:00:53.838 --> 00:00:56.908
+The ciphertext is the scrambled version thereof.
+
+00:00:56.908 --> 00:00:57.898
+What&#x27;s in the middle?
+
+00:00:57.898 --> 00:01:01.828
+The black box this week is always an algorithm, implemented perhaps in code.
+
+00:01:01.828 --> 00:01:06.430
+But a cipher is the type of function that enciphers information
+
+00:01:06.430 --> 00:01:08.548
+from plaintext to ciphertext.
+
+00:01:08.548 --> 00:01:11.018
+So it&#x27;s just some terms of art here.
+
+00:01:11.018 --> 00:01:14.408
+But the catch with the cipher is that it must rely on a secret.
+
+00:01:14.408 --> 00:01:19.102
+And so there&#x27;s a secret value, generally known as a key, that is provided to ciphers
+
+00:01:19.102 --> 00:01:20.108
+as a second input.
+
+00:01:20.108 --> 00:01:25.149
+After all, if all of us were using the exact same cipher in the exact same way, we
+
+00:01:25.149 --> 00:01:30.128
+could all decipher or decrypt each other&#x27;s messages if it all works the same way.
+
+00:01:30.128 --> 00:01:35.537
+But not if we all choose a secret key, like a big random number that only
+
+00:01:35.537 --> 00:01:37.018
+I and the recipient.
+
+00:01:37.018 --> 00:01:39.818
+Then you guys can use the exact same algorithm.
+
+00:01:39.818 --> 00:01:44.526
+But without my key, you&#x27;re going to be trying all day long to figure out what my key
+
+00:01:44.526 --> 00:01:47.875
+was-- at least so long as we pick a big random enough value.
+
+00:01:48.079 --> 00:01:49.779
+So how does that work?
+
+00:01:49.779 --> 00:01:53.428
+Given the plaintext, given a key, we can encipher the information to
+
+00:01:53.428 --> 00:01:54.769
+spit out that ciphertext.
+
+00:01:54.769 --> 00:02:00.880
+So for instance, if the input plaintext is &quot;Hi!&quot; and the key for the sake of
+
+00:02:00.880 --> 00:02:04.819
+discussion is super simple and 1, what can we do?
+
+00:02:04.819 --> 00:02:09.963
+Well, the output would be IJ!, if you are using an encryption algorithm
+
+00:02:09.963 --> 00:02:11.919
+known as the Caesar cipher.
+
+00:02:11.919 --> 00:02:15.555
+So back in the day, when the whole world was not really familiar with encryption
+
+00:02:15.555 --> 00:02:19.371
+algorithms yet-- because we&#x27;re talking hundreds of years ago, they didn&#x27;t have to be
+
+00:02:19.371 --> 00:02:23.007
+that sophisticated, because if no one else was thinking to do this, you might as
+
+00:02:23.007 --> 00:02:25.869
+well just add 1 to all of your letters, or something like that.
+
+00:02:25.869 --> 00:02:31.549
+So generally, it&#x27;s believed that Caesar was among those who used rotational ciphers
+
+00:02:31.549 --> 00:02:34.559
+like this, whereby A becomes B, B becomes C.
+
+00:02:35.125 --> 00:02:36.243
+So is that secure?
+
+00:02:36.243 --> 00:02:40.173
+Well, if one of you kind of nosily looks at this sheet of paper, you won&#x27;t see &quot;HI!&quot;
+
+00:02:40.173 --> 00:02:42.973
+You will see some information leak in this algorithm.
+
+00:02:42.973 --> 00:02:47.510
+You&#x27;ll see an exclamation point, so I&#x27;m enthusiastically saying something, but you
+
+00:02:47.510 --> 00:02:50.443
+won&#x27;t know what the message is unless you decrypt it.
+
+00:02:50.443 --> 00:02:54.453
+Now that said, is this very secure, really, in practice?
+
+00:02:54.453 --> 00:02:55.683
+I mean, not really.
+
+00:02:55.683 --> 00:03:00.028
+Like, if you know I&#x27;m just using a key and I&#x27;m using the English alphabet, you could
+
+00:03:00.028 --> 00:03:04.219
+probably brute force your way to a solution by just trying 1, trying 2, trying 3,
+
+00:03:04.219 --> 00:03:08.513
+trying 25, go through all the possibilities tediously, but eventually it&#x27;s probably
+
+00:03:08.513 --> 00:03:09.393
+going to pop out.
+
+00:03:09.393 --> 00:03:11.823
+This is actually known, though, as the Caesar cipher.
+
+00:03:11.823 --> 00:03:16.127
+And back in the day, before anyone else knew about or had invented encryption,
+
+00:03:16.127 --> 00:03:19.768
+Caesar, Julius Caesar, was known to use a cipher like this using a
+
+00:03:19.768 --> 00:03:21.093
+key of three, literally.
+
+00:03:21.093 --> 00:03:25.609
+And I guess it works OK if you&#x27;re literally the first human in the world by lore to
+
+00:03:25.609 --> 00:03:30.070
+have thought of this idea, but of course, anyone who intercepts it could attack it
+
+00:03:30.070 --> 00:03:33.063
+nonetheless and figure things out a bit mathematically.

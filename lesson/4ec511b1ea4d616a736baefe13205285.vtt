@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.023 --> 00:00:06.720
+Now we did say some time ago that conditional probabilities are just like ordinary
+
+00:00:06.720 --> 00:00:11.948
+probabilities, and whatever we do in probability theory can also
+
+00:00:11.948 --> 00:00:14.643
+be done in conditional universes.
+
+00:00:14.643 --> 00:00:17.973
+Talking about conditional probabilities.
+
+00:00:17.973 --> 00:00:24.313
+So since we have a notion of independence, then there should be also
+
+00:00:24.313 --> 00:00:27.763
+a notion of conditional independence.
+
+00:00:27.763 --> 00:00:36.150
+So independence was defined by the probability that A intersection B is equal to the
+
+00:00:36.150 --> 00:00:40.829
+probability of A times the probability of B.
+
+00:00:40.829 --> 00:00:44.337
+What would be a reasonable definition
+
+00:00:44.337 --> 00:00:47.133
+of conditional independence?
+
+00:00:47.133 --> 00:00:51.918
+Conditional independence would mean that this same property could be true, but in a
+
+00:00:51.918 --> 00:00:55.953
+conditional universe where we are told that the certain event happens.
+
+00:00:55.953 --> 00:01:01.011
+So if we&#x27;re told that the event C has happened, then were transported in a
+
+00:01:01.011 --> 00:01:04.156
+conditional universe where the only thing that
+
+00:01:04.156 --> 00:01:06.753
+matters are conditional probabilities.
+
+00:01:06.753 --> 00:01:13.606
+And this is just the same plain, previous definition of independence, but applied in
+
+00:01:13.606 --> 00:01:15.483
+a conditional universe.
+
+00:01:15.483 --> 00:01:20.313
+So this is the definition of conditional independence.
+
+00:01:23.683 --> 00:01:28.625
+So it&#x27;s independence, but with reference to the conditional probabilities.
+
+00:01:28.659 --> 00:01:34.873
+Well, what happens if we can&#x27;t assume that there&#x27;s just a single disease underlying
+
+00:01:34.873 --> 00:01:36.519
+the person&#x27;s problems?
+
+00:01:36.519 --> 00:01:42.397
+If there are multiple diseases, we can build this kind of bipartite model that says
+
+00:01:42.397 --> 00:01:46.929
+we have a list of diseases and we have a list of manifestations.
+
+00:01:46.929 --> 00:01:52.251
+And some subset of the diseases can cause some subset of the
+
+00:01:52.251 --> 00:01:55.089
+symptoms, of the manifestations.
+
+00:01:55.089 --> 00:01:59.684
+And so the manifestations depend only on the diseases that are present,
+
+00:01:59.684 --> 00:02:00.849
+not on each other.
+
+00:02:00.849 --> 00:02:03.625
+And therefore, we have conditional independence.
+
+00:02:03.625 --> 00:02:07.192
+And let&#x27;s illustrate by another example.
+
+00:02:07.192 --> 00:02:12.992
+So I have two coins, and both of them are badly biased.
+
+00:02:12.992 --> 00:02:16.712
+One coin is much biased in favor of heads.
+
+00:02:16.712 --> 00:02:20.352
+The other coin is much biased in favor of tails.
+
+00:02:20.352 --> 00:02:23.082
+So the probabilities being 90%.
+
+00:02:23.082 --> 00:02:27.012
+Let&#x27;s consider independent flips of coin A.
+
+00:02:27.012 --> 00:02:30.012
+This is the relevant model.
+
+00:02:30.012 --> 00:02:36.272
+This is a model of two independent flips of the first coin.
+
+00:02:36.272 --> 00:02:41.112
+There&#x27;s going to be two flips, and each one has probability 0.9 of being heads.
+
+00:02:41.112 --> 00:02:43.832
+So that&#x27;s a model that describes coin A.
+
+00:02:43.832 --> 00:02:49.014
+You can think of this as a conditional model which is a model of the coin flips
+
+00:02:49.014 --> 00:02:52.492
+conditioned on the fact that they have chosen coin A.
+
+00:02:52.492 --> 00:02:59.003
+Alternatively we could be dealing with coin B In a conditional world where we chose
+
+00:02:59.003 --> 00:03:03.162
+coin B and flip it twice, this is the relevant model.
+
+00:03:03.162 --> 00:03:08.086
+The probability of two heads, for example, is the probability of heads the first
+
+00:03:08.086 --> 00:03:11.102
+time, heads the second time, and each one is 0.1.
+
+00:03:11.102 --> 00:03:17.676
+Now I&#x27;m building this into a bigger experiment in which I first start by choosing
+
+00:03:17.676 --> 00:03:20.192
+one of the two coins at random.
+
+00:03:20.192 --> 00:03:21.652
+So I have these two coins.
+
+00:03:21.652 --> 00:03:23.642
+I blindly pick one of them.
+
+00:03:23.642 --> 00:03:27.642
+And then I start flipping them.
+
+00:03:27.642 --> 00:03:33.744
+So the question now is, are the coin flips, or the coin tosses, are they independent
+
+00:03:33.744 --> 00:03:34.762
+of each other?
+
+00:03:34.762 --> 00:03:42.652
+If we just stay inside this sub-model here, are the coin flips independent?
+
+00:03:47.272 --> 00:03:54.075
+They are independent, because the probability of heads in the second toss is the
+
+00:03:54.075 --> 00:03:58.582
+same, 0.9, no matter what happened in the first toss.
+
+00:03:58.582 --> 00:04:04.060
+So the conditional probabilities of what happens in the second toss are not affected
+
+00:04:04.060 --> 00:04:06.212
+by the outcome of the first toss.

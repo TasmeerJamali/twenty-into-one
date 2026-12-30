@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.016
+Not just putting everyone to sleep, but I thought another way to end might be a
+
+00:00:04.016 --> 00:00:08.209
+little more vocally to try writing one final program together, this one using a
+
+00:00:08.209 --> 00:00:11.022
+library we&#x27;ve seen in the past, as well as one other.
+
+00:00:11.022 --> 00:00:16.542
+I&#x27;ve taken the liberty of installing a text to speech library on my computer here.
+
+00:00:16.542 --> 00:00:21.319
+And I&#x27;m going to go ahead, perhaps, and open a new file here called
+
+00:00:21.319 --> 00:00:22.602
+say.py in VS Code.
+
+00:00:22.602 --> 00:00:28.422
+And I&#x27;m going to go ahead here and first import our own friend, import cowsay.
+
+00:00:28.422 --> 00:00:33.310
+And I&#x27;m going to import this new library here, import pyttsx3, the
+
+00:00:33.310 --> 00:00:35.532
+Python text to speech library.
+
+00:00:35.532 --> 00:00:41.168
+And now, per its documentation, which I read in advance, I&#x27;m going to go ahead and
+
+00:00:41.168 --> 00:00:46.667
+create a variable for myself here, engine equals pyttsx3 init to initialize that
+
+00:00:46.667 --> 00:00:48.522
+library for text to speech.
+
+00:00:48.522 --> 00:00:52.152
+I&#x27;m going to then ask the user, well, what do I want to hear spoken?
+
+00:00:52.152 --> 00:00:53.652
+And I might do something like this.
+
+00:00:53.652 --> 00:00:56.832
+A variable called this equals the return value of input.
+
+00:00:56.832 --> 00:00:58.992
+What&#x27;s this shall be my simple question.
+
+00:00:58.992 --> 00:01:01.302
+And I&#x27;m going to keep it this time as a string.
+
+00:01:01.302 --> 00:01:02.862
+We&#x27;ve seen how to use cowsay.
+
+00:01:02.862 --> 00:01:05.412
+We can do cowsay.cow of this.
+
+00:01:05.412 --> 00:01:10.792
+Turns out this new library can allow me to use its own engine to say this as well.
+
+00:01:10.792 --> 00:01:15.388
+But then, ultimately, I&#x27;m going to have to run the engine.runAndWait, just in case
+
+00:01:15.388 --> 00:01:17.742
+it&#x27;s a long phrase or sentence to be said.
+
+00:01:17.742 --> 00:01:18.822
+But that&#x27;s it.
+
+00:01:19.167 --> 00:01:25.634
+Well, I read some documentation, I&#x27;m going to go ahead and install with PI a library
+
+00:01:25.634 --> 00:01:28.671
+called Pi to Text to Speech version 3.
+
+00:01:28.841 --> 00:01:32.697
+Hitting Enter goes and spines and downloads as needed the library if it&#x27;s not
+
+00:01:32.697 --> 00:01:35.551
+already installed and then brings me back to my terminal.
+
+00:01:35.641 --> 00:01:39.596
+And I&#x27;m going to use an older school program here called Vim or VI to actually
+
+00:01:39.596 --> 00:01:42.891
+implement a Cal program on this computer whereby I&#x27;m going to go.
+
+00:01:42.941 --> 00:01:47.312
+Head and write some code using this library without VS code but with just another
+
+00:01:47.312 --> 00:01:48.391
+text editor instead.
+
+00:01:48.611 --> 00:01:53.709
+To do this at the very top of my file, I&#x27;m going to import this library called
+
+00:01:53.709 --> 00:01:59.133
+Python Text to Speech, so PY TT SX3 for version 3, and then I&#x27;m going to use only 3
+
+00:01:59.133 --> 00:02:01.681
+lines of code to synthesize some voice.
+
+00:02:01.811 --> 00:02:06.538
+I&#x27;m going to say a variable called engine, set it equal to pittsX3. in it because
+
+00:02:06.538 --> 00:02:10.564
+the documentation taught me that I need to initialize the library the
+
+00:02:10.564 --> 00:02:11.731
+first time I use it.
+
+00:02:11.981 --> 00:02:16.643
+I can then use this variable called engine to actually say something quite like
+
+00:02:16.643 --> 00:02:21.481
+scratch, albeit verbally instead of pictorally, like this is CS 50, quote unquote,
+
+00:02:21.481 --> 00:02:26.378
+and then lastly I can use engine.ru and wait similar to some scratch blocks so that
+
+00:02:26.378 --> 00:02:30.921
+the whole Expression is actually verbalized before my program actually quits.
+
+00:02:31.061 --> 00:02:34.485
+Now, the first time I run this, it might take a moment for the library indeed to
+
+00:02:34.485 --> 00:02:37.651
+initialize itself, but on my own Mac here I&#x27;m going to run Pythono cow.ie.
+
+00:02:37.881 --> 00:02:42.377
+If we could raise the volume just a little bit, hopefully we&#x27;ll not see but hear
+
+00:02:42.377 --> 00:02:43.501
+this cow&#x27;s greeting.

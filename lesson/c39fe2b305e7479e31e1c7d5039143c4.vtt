@@ -1,0 +1,265 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.429
+You might imagine that a company might take this approach if it&#x27;s trying to figure
+
+00:00:03.429 --> 00:00:06.025
+out, for instance, what the effect of its advertising is.
+
+00:00:06.025 --> 00:00:10.945
+Like how do advertising dollars spent translate into sales for the company&#x27;s
+
+00:00:10.945 --> 00:00:12.305
+product, for example.
+
+00:00:12.305 --> 00:00:16.241
+And so they might like to try to predict some function that takes as input, the
+
+00:00:16.241 --> 00:00:18.085
+amount of money spent on advertising.
+
+00:00:18.085 --> 00:00:21.471
+And here, we&#x27;re just going to use one input, but again, you could scale this up to
+
+00:00:21.471 --> 00:00:24.114
+many more inputs as well if you have a lot of different kinds of
+
+00:00:24.114 --> 00:00:25.105
+data you have access to.
+
+00:00:25.105 --> 00:00:28.074
+And the goal is to learn to function-- that given this amount of spending on
+
+00:00:28.074 --> 00:00:30.145
+advertising, we&#x27;re going to get this amount in sales.
+
+00:00:30.145 --> 00:00:34.317
+And you might judge it based on having access to a whole bunch of data-- like for
+
+00:00:34.317 --> 00:00:37.716
+every past month, here&#x27;s how much we spent on advertising and here
+
+00:00:37.716 --> 00:00:38.695
+is what sales were.
+
+00:00:38.695 --> 00:00:43.952
+And we would like to predict some sort of hypothesis function that, again, given the
+
+00:00:43.952 --> 00:00:48.959
+amount spent on advertising, can predict in this case, some real number, some no
+
+00:00:48.959 --> 00:00:53.966
+estimate of how much sales we expect that company to do in this month or in this
+
+00:00:53.966 --> 00:00:58.285
+quarter or whatever unit of time we&#x27;re choosing to measure things in.
+
+00:00:58.285 --> 00:01:02.371
+And so again, the approach to solving this type of problem, we could try using a
+
+00:01:02.371 --> 00:01:06.355
+linear regression type approach, where we take this data, and we just plot it.
+
+00:01:06.355 --> 00:01:09.055
+On the x-axis, we have advertising dollars spent.
+
+00:01:09.055 --> 00:01:10.795
+On the y-axis, we have sales.
+
+00:01:10.795 --> 00:01:15.723
+And we might just want to try and draw a line that does a pretty good job of trying
+
+00:01:15.723 --> 00:01:19.285
+to estimate this relationship between advertising and sales.
+
+00:01:19.285 --> 00:01:22.388
+And in this case, unlike before, we&#x27;re not trying to separate the
+
+00:01:22.388 --> 00:01:24.155
+data points into discrete categories.
+
+00:01:24.155 --> 00:01:28.349
+But instead in this case, we&#x27;re just trying to find a line that approximates this
+
+00:01:28.349 --> 00:01:32.698
+relationship between advertising and sales so that if we want to figure out what the
+
+00:01:32.698 --> 00:01:37.048
+estimated sales are for a particular advertising budget, you just look it up in this
+
+00:01:37.048 --> 00:01:41.397
+line, figure out for this amount of advertising, we would have this amount of sales,
+
+00:01:41.397 --> 00:01:43.675
+and just try and make the estimate that way.
+
+00:01:43.675 --> 00:01:48.300
+And so you can try and come up with a line-- again, figuring out how to modify the
+
+00:01:48.300 --> 00:01:53.037
+weights using various different techniques to try and make it so that this line fits
+
+00:01:53.037 --> 00:01:53.290
+as well as possible.
+
+00:01:53.607 --> 00:02:02.577
+Well, I&#x27;m going to find a line that is the best approximation to the points I have.
+
+00:02:02.577 --> 00:02:13.929
+So if, for example, I have two points, a point here and a point here, I know I can
+
+00:02:13.929 --> 00:02:24.727
+quote, fit a line to that curve-- to those points-- it will always be perfect.
+
+00:02:24.727 --> 00:02:27.317
+It will be a line.
+
+00:02:27.317 --> 00:02:29.887
+So this is what&#x27;s called a fit.
+
+00:02:29.887 --> 00:02:39.186
+Now if I have a bunch of points sort of scattered around, I then have to figure out,
+
+00:02:39.186 --> 00:02:44.167
+OK, what line is the closest to those points?
+
+00:02:44.167 --> 00:02:46.097
+What fits it the best?
+
+00:02:46.097 --> 00:02:50.847
+And I might say, OK, it&#x27;s a line like this.
+
+00:02:50.847 --> 00:02:58.287
+But in order to do that, in order to fit a line to more than two points, I need some
+
+00:02:58.287 --> 00:03:01.387
+measure of the goodness of the fit.
+
+00:03:01.387 --> 00:03:06.377
+Because what I want to choose here is the best fit.
+
+00:03:06.377 --> 00:03:13.817
+What line is the best approximation of the data I&#x27;ve actually got?
+
+00:03:13.817 --> 00:03:27.024
+But in order to do that, I need some objective function that tells me how
+
+00:03:27.024 --> 00:03:31.547
+good is a particular fit.
+
+00:03:31.547 --> 00:03:37.107
+It lets me compare two fits so that I can choose the best one.
+
+00:03:37.942 --> 00:03:42.401
+And there is a standard measure that&#x27;s typically used and that&#x27;s
+
+00:03:42.401 --> 00:03:44.422
+called the least squares fit.
+
+00:03:52.592 --> 00:03:58.380
+That&#x27;s the objective function that&#x27;s almost always used in measuring how good any
+
+00:03:58.380 --> 00:04:02.882
+curve-- or how well, excuse me, any curve fits a set of points.
+
+00:04:05.892 --> 00:04:17.347
+What it looks like is the sum from L equals 0 to L equals the len of the observed
+
+00:04:17.347 --> 00:04:26.822
+points minus 1, just because of the way things will work in Python.
+
+00:04:26.822 --> 00:04:42.384
+But the key thing is what we&#x27;re summing is the observed at point L minus the
+
+00:04:42.384 --> 00:04:48.322
+predicted at point L-squared.
+
+00:04:52.182 --> 00:04:59.292
+And since we&#x27;re looking for the least squares fit, we want to minimize that.
+
+00:04:59.292 --> 00:05:02.942
+The smallest difference we can get.
+
+00:05:03.068 --> 00:05:07.458
+So in PyLab there is a built-in function called polyFit.
+
+00:05:07.458 --> 00:05:12.171
+It takes a collection of x values, takes a collection of equal length of y values--
+
+00:05:12.171 --> 00:05:13.988
+they need to be the same length.
+
+00:05:13.988 --> 00:05:15.718
+I&#x27;m going to assume they&#x27;re arrays.
+
+00:05:15.718 --> 00:05:21.688
+And it takes an integer n, which is the degree of fit, that I want to apply.
+
+00:05:21.688 --> 00:05:27.596
+And what polyFit will do is it will find the coefficients of a polynomial of that
+
+00:05:27.596 --> 00:05:31.098
+degree that provides the best least squares fit.
+
+00:05:31.098 --> 00:05:35.857
+So think of it as polyFit walking along that surface to find the best a and b that
+
+00:05:35.857 --> 00:05:36.728
+will come back.
+
+00:05:36.728 --> 00:05:40.149
+So if I give it a value of n equals one, it&#x27;ll give me back the a and b that gives
+
+00:05:40.149 --> 00:05:40.858
+me the best line.
+
+00:05:40.858 --> 00:05:46.306
+If I get a value of n equal two, it gives me back a, b, and c that would fit an ax
+
+00:05:46.306 --> 00:05:49.828
+squared plus bx plus c parabola to best fit the data.
+
+00:05:49.828 --> 00:05:53.194
+And I could pick n to be any non-negative integer, and it would actually come up
+
+00:05:53.194 --> 00:05:53.868
+with a good fit.
+
+00:05:54.250 --> 00:05:59.384
+And then notice what I do, I use polyFit right here to take the inputted x values
+
+00:05:59.384 --> 00:06:04.808
+and y values and a degree one, and it&#x27;s going to give me back a tuple, an a and a b
+
+00:06:04.808 --> 00:06:06.572
+that are the best fit line.
+
+00:06:06.572 --> 00:06:10.002
+Finds that point in the space that best fits it.
+
+00:06:10.002 --> 00:06:15.260
+Once I&#x27;ve got that, I could go ahead and actually compute now what are the estimated
+
+00:06:15.260 --> 00:06:16.512
+or predicted values.
+
+00:06:16.512 --> 00:06:20.126
+The line&#x27;s going to tell me what I should have seen as those values, and I&#x27;m going
+
+00:06:20.126 --> 00:06:21.052
+to do the same thing.
+
+00:06:21.052 --> 00:06:25.367
+I&#x27;m going to take x values, convert it into array, multiply it by a, which says
+
+00:06:25.367 --> 00:06:27.552
+every entry in the array is scaled by a.
+
+00:06:27.552 --> 00:06:29.712
+Add b to every entry.
+
+00:06:29.712 --> 00:06:33.582
+So I&#x27;m just computing ax plus b for all possible x&#x27;s.
+
+00:06:33.582 --> 00:06:38.083
+And that then gives me an estimated set of y values, and I can plot those out.

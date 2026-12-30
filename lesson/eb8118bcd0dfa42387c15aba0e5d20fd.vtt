@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.091 --> 00:00:03.078
+And one big area where JavaScript can be quite powerful
+
+00:00:03.078 --> 00:00:04.871
+is with event-driven programming.
+
+00:00:04.871 --> 00:00:09.453
+And what event-driven programming is all about is thinking about things that happen
+
+00:00:09.453 --> 00:00:11.771
+on the web in terms of events that happen.
+
+00:00:11.771 --> 00:00:13.151
+What are some examples of events?
+
+00:00:13.151 --> 00:00:17.144
+Events are things like the user clicks on a button, or the user selects something
+
+00:00:17.144 --> 00:00:20.891
+from a dropdown list, or the user scrolls through a list, or submits a form.
+
+00:00:20.891 --> 00:00:24.375
+Anything the user does can generally be thought of as an event.
+
+00:00:24.375 --> 00:00:29.162
+And so one way we could do this is by adding an attribute to
+
+00:00:29.162 --> 00:00:31.823
+this HTML element called onclick.
+
+00:00:31.823 --> 00:00:35.993
+What this is going to do is it&#x27;s going to add an onclick handler to this button.
+
+00:00:35.993 --> 00:00:39.623
+It&#x27;s going to say what should happen when the user clicks on this button.
+
+00:00:39.623 --> 00:00:44.763
+And I&#x27;m going to set the onclick attribute equal to running the function hello.
+
+00:00:44.763 --> 00:00:48.399
+And in order to run a function in JavaScript, just as you ran a function with
+
+00:00:48.399 --> 00:00:52.366
+Python, you use the name of the function followed by a set of parentheses to say, go
+
+00:00:52.366 --> 00:00:54.113
+ahead and actually run this function.
+
+00:00:54.113 --> 00:00:57.993
+Using those parentheses calls the function-- another word for running the function.
+
+00:00:58.226 --> 00:01:01.056
+Now, what more can I do with this?
+
+00:01:01.056 --> 00:01:05.158
+Well, this arguably is not the best design, because as before with CSS, I&#x27;m
+
+00:01:05.158 --> 00:01:07.236
+co-mingling one language with another.
+
+00:01:07.236 --> 00:01:11.856
+And I&#x27;ve baked into my HTML some very explicit JavaScript code.
+
+00:01:11.856 --> 00:01:13.386
+Can I get rid of this?
+
+00:01:13.386 --> 00:01:16.716
+Well, I can, in fact, do that in a couple of different ways.
+
+00:01:16.716 --> 00:01:17.916
+Let&#x27;s go ahead and do this.
+
+00:01:17.916 --> 00:01:22.776
+Let me go ahead and get rid of the onSubmit stuff, leaving therefore just the form
+
+00:01:22.776 --> 00:01:25.976
+and the two inputs inside of it that I had previously.
+
+00:01:25.976 --> 00:01:32.509
+Just to avoid a problem, let me go below this now and add a script tag after getting
+
+00:01:32.509 --> 00:01:34.376
+rid of this one up here.
+
+00:01:34.376 --> 00:01:38.104
+So I&#x27;m going to deliberately move everything to the bottom of the page for now, just
+
+00:01:38.104 --> 00:01:40.146
+so that this works without creating a problem.
+
+00:01:40.146 --> 00:01:41.676
+And what am I now going to do?
+
+00:01:41.676 --> 00:01:47.038
+Well, it turns out in JavaScript, you can actually use JavaScript to query the DOM
+
+00:01:47.038 --> 00:01:48.476
+for specific elements.
+
+00:01:48.476 --> 00:01:54.336
+And then listen to events that might happen with those elements.
+
+00:01:54.336 --> 00:01:56.526
+You don&#x27;t need an onsubmit attribute.
+
+00:01:56.526 --> 00:01:58.546
+You can do all of this in code.
+
+00:01:58.834 --> 00:01:59.844
+So how might I do this.
+
+00:01:59.844 --> 00:02:00.724
+Well, let me do this.
+
+00:02:00.724 --> 00:02:03.174
+Let me create a JavaScript variable called form.
+
+00:02:03.174 --> 00:02:06.694
+Set it equal to document.querySelector.
+
+00:02:06.694 --> 00:02:09.746
+And then let me go ahead and select the one and only form in my
+
+00:02:09.746 --> 00:02:11.344
+page with, quote unquote, &quot;form.&quot;
+
+00:02:11.344 --> 00:02:13.174
+I don&#x27;t need a hash symbol.
+
+00:02:13.174 --> 00:02:18.897
+I don&#x27;t need a dot because I&#x27;m selecting that element by its type or its name, which
+
+00:02:18.897 --> 00:02:20.464
+in this case is &quot;form.&quot;
+
+00:02:20.464 --> 00:02:22.624
+All right, what can I now do with this variable.
+
+00:02:22.624 --> 00:02:27.064
+I can now use form., and a new method that we haven&#x27;t yet seen.
+
+00:02:27.064 --> 00:02:31.831
+It turns out in a web page, once you have a variable or some other value that
+
+00:02:31.831 --> 00:02:36.844
+represents an element on the page, you can call a method called addEventListener.
+
+00:02:36.844 --> 00:02:42.057
+And as the name implies, that allows you, after the page has been created, to start
+
+00:02:42.057 --> 00:02:47.333
+listening for some special event on that element, that event being drawn from a list
+
+00:02:47.333 --> 00:02:50.284
+like this one here, including the Submit event.
+
+00:02:50.284 --> 00:02:51.304
+So how can I do this?
+
+00:02:51.304 --> 00:02:55.247
+Well, this function takes one argument, which is, quote unquote, &quot;the type of event
+
+00:02:55.247 --> 00:02:56.624
+that you want to listen for.&quot;
+
+00:02:56.624 --> 00:02:58.454
+And I could listen for any number of things.
+
+00:02:58.454 --> 00:03:02.090
+But the one that&#x27;s relevant for a text box in this case, or one that&#x27;s relevant for
+
+00:03:02.090 --> 00:03:05.024
+a form with this text box, is going to be, quote unquote, &quot;submit.&quot;
+
+00:03:05.024 --> 00:03:09.678
+And then I can call a function that actually gets called whenever
+
+00:03:09.678 --> 00:03:11.324
+that form is submitted.
+
+00:03:11.324 --> 00:03:15.314
+Now, greet, again, does not yet exist, because I deleted it earlier.
+
+00:03:15.314 --> 00:03:19.394
+But notice what&#x27;s happening here, which is not something we&#x27;ve done much before,
+
+00:03:19.394 --> 00:03:20.924
+except a little bit in Python.
+
+00:03:20.924 --> 00:03:26.504
+I am calling the form variables addEventListener function, a.k.a., method.
+
+00:03:26.504 --> 00:03:29.674
+I&#x27;m telling it to please add an event listener on the Submit event.
+
+00:03:29.674 --> 00:03:35.864
+And whenever that event is fired or triggered, please call this function &quot;greet.&quot;
+
+00:03:35.864 --> 00:03:38.054
+So I&#x27;m passing in the name of the function.
+
+00:03:38.054 --> 00:03:41.866
+I am not using parentheses after the name of this function, because I don&#x27;t want to
+
+00:03:41.866 --> 00:03:42.554
+call greet now.
+
+00:03:42.554 --> 00:03:49.194
+I want to register greet as an event listener, so to speak, so it&#x27;s called later by
+
+00:03:49.194 --> 00:03:51.674
+its name by the browser for me.

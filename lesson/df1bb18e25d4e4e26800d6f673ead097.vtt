@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.717
+Well, we can try taking a fundamentally different approach, and this is one
+
+00:00:03.717 --> 00:00:07.954
+technique that you might have encountered in math or even in the real world, even if
+
+00:00:07.954 --> 00:00:10.173
+you haven&#x27;t sort of applied this name to it.
+
+00:00:10.503 --> 00:00:15.227
+Recursion is a technique in mathematics and in programming that allows you to take
+
+00:00:15.227 --> 00:00:19.893
+sort of a fundamentally different approach to a problem and in short, a recursive
+
+00:00:19.893 --> 00:00:22.773
+function is one that&#x27;s defined in terms of itself.
+
+00:00:22.943 --> 00:00:26.343
+So if you had like F of X equals F of something on the right hand side of a
+
+00:00:26.343 --> 00:00:29.063
+mathematical expression, that would be recursive in that the
+
+00:00:29.063 --> 00:00:30.513
+function is dependent on itself.
+
+00:00:30.743 --> 00:00:35.135
+More practically in the world of programming, a recursive function is a function
+
+00:00:35.135 --> 00:00:35.903
+that calls it.
+
+00:00:35.993 --> 00:00:36.373
+Self.
+
+00:00:36.623 --> 00:00:42.213
+So if you are writing some function in C and in that function you call yourself.
+
+00:00:42.263 --> 00:00:46.645
+You actually have a line of code that says call that same function by the same name,
+
+00:00:46.645 --> 00:00:48.053
+that function is recursive.
+
+00:00:48.208 --> 00:00:51.978
+So it&#x27;s a function that calls itself.
+
+00:00:51.978 --> 00:00:56.531
+And it works by one, identifying a base case, which is
+
+00:00:56.531 --> 00:00:59.398
+the smallest sub-problem possible.
+
+00:00:59.398 --> 00:01:04.737
+And then in the other case, the recursive case, it tries to chunk the problem down
+
+00:01:04.737 --> 00:01:08.968
+into a smaller sub-problem that it then solves by calling itself.
+
+00:01:09.518 --> 00:01:12.825
+So if we&#x27;re defining our factorial function, here&#x27;s a skeleton for how
+
+00:01:12.825 --> 00:01:13.628
+we might do that.
+
+00:01:13.628 --> 00:01:18.048
+We need to plug in those two things-- the base case and the recursive case.
+
+00:01:18.048 --> 00:01:19.928
+What&#x27;s the base case?
+
+00:01:19.928 --> 00:01:25.088
+If n is equal to 1, return 1-- that&#x27;s a really simple problem to solve.
+
+00:01:25.088 --> 00:01:26.828
+The factorial of 1 is 1.
+
+00:01:26.828 --> 00:01:28.798
+It&#x27;s not 1 times anything.
+
+00:01:28.798 --> 00:01:29.958
+It&#x27;s just 1.
+
+00:01:29.958 --> 00:01:32.108
+It&#x27;s a very easy fact.
+
+00:01:32.108 --> 00:01:34.558
+And so that can be our base case.
+
+00:01:34.558 --> 00:01:39.668
+If we get passed 1 into this function, we&#x27;ll just return 1.
+
+00:01:39.668 --> 00:01:42.258
+What&#x27;s the recursive case probably look like?
+
+00:01:42.258 --> 00:01:47.378
+For every other number besides 1, what&#x27;s the pattern?
+
+00:01:47.378 --> 00:01:53.098
+Well, if we&#x27;re taking the factorial of n, it&#x27;s n times the factorial of n minus 1.
+
+00:01:53.098 --> 00:01:58.008
+If we&#x27;re taking the factorial of 3, it&#x27;s 3 times the factorial of 3 minus 1, or 2.
+
+00:01:58.008 --> 00:02:05.327
+And so if we&#x27;re not looking at 1, otherwise return n times the factorial
+
+00:02:05.327 --> 00:02:06.648
+of n minus 1.
+
+00:02:06.648 --> 00:02:08.148
+It&#x27;s pretty straightforward.
+
+00:02:08.148 --> 00:02:12.891
+And for the sake of having slightly cleaner and more elegant code, know that if we
+
+00:02:12.891 --> 00:02:17.750
+have single-line loops or single-line conditional branches, we can get rid of all of
+
+00:02:17.750 --> 00:02:19.428
+the curly braces around them.
+
+00:02:19.428 --> 00:02:21.788
+So we can consolidate this to this.
+
+00:02:21.788 --> 00:02:24.578
+This has exactly the same functionality as this.
+
+00:02:24.578 --> 00:02:30.316
+I&#x27;m just taking away the curly braces, because there&#x27;s only one line
+
+00:02:30.316 --> 00:02:33.438
+inside of those conditional branches.
+
+00:02:33.438 --> 00:02:36.098
+So these behave identically.
+
+00:02:36.098 --> 00:02:38.738
+If n is equal to 1, return 1.
+
+00:02:38.738 --> 00:02:43.288
+Otherwise return n times the factorial of n minus 1.
+
+00:02:43.375 --> 00:02:49.424
+So what makes this problem good for a recursive solution?
+
+00:02:49.424 --> 00:02:51.984
+Well, you might notice a bit of a pattern here.
+
+00:02:51.984 --> 00:02:55.997
+And it gets a little more obvious if I do this with these numbers, if
+
+00:02:55.997 --> 00:02:57.044
+I slide them over.
+
+00:02:57.044 --> 00:03:06.314
+So what do you notice in particular about now 2 factorial?
+
+00:03:06.314 --> 00:03:11.384
+Seems like to me that the solution for 1 factorial is part of the
+
+00:03:11.384 --> 00:03:13.334
+solution for 2 factorial.
+
+00:03:13.334 --> 00:03:19.779
+That is, if 1 factorial is 1, we could compute 2 factorial by taking
+
+00:03:19.779 --> 00:03:21.674
+2 times 1 factorial.
+
+00:03:21.674 --> 00:03:27.786
+And similarly, for 3 factorial, looks like to me we could solve that problem by
+
+00:03:27.786 --> 00:03:31.964
+saying, well, 3 factorial is just 3 times 2 factorial.
+
+00:03:31.964 --> 00:03:33.314
+And same thing with 4.
+
+00:03:33.314 --> 00:03:39.774
+We could say, well, 4 factorial is just 4 times 3 factorial, and so on and so forth.
+
+00:03:39.774 --> 00:03:45.623
+So we&#x27;re able to find a solution to this problem in a smaller
+
+00:03:45.623 --> 00:03:47.924
+version of that problem.
+
+00:03:47.924 --> 00:03:53.425
+Until, of course, we get down to 1 factorial, and we just say, well, that is just 1
+
+00:03:53.425 --> 00:03:53.905
+in the end.

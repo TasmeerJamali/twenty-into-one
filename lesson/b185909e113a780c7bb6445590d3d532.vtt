@@ -1,0 +1,325 @@
+WEBVTT
+
+00:00:00.058 --> 00:00:04.018
+So the last concurrency platform that we&#x27;ll be looking at today is Cilk.
+
+00:00:11.588 --> 00:00:13.378
+We&#x27;re going to look at Cilk Plus, actually.
+
+00:00:13.378 --> 00:00:19.068
+And the Cilk part of Cilk Plus is a small set of linguistic extensions to C and C++
+
+00:00:19.068 --> 00:00:21.468
+that support fork-join parallelism.
+
+00:00:21.468 --> 00:00:26.672
+So for example, the Fibonacci example uses fork-join parallelism, so you can use
+
+00:00:26.672 --> 00:00:28.168
+Cilk to implement that.
+
+00:00:28.168 --> 00:00:35.655
+And the Plus part of Cilk Plus supports vector parallelism, which you had experience
+
+00:00:35.655 --> 00:00:38.418
+working with in your homeworks.
+
+00:00:38.418 --> 00:00:45.998
+So Cilk Plus was initially developed by Cilk Arts, which was an MIT spin-off.
+
+00:00:45.998 --> 00:00:51.158
+And Cilk Arts was acquired by Intel in July 2009.
+
+00:00:51.158 --> 00:00:58.472
+And the Cilk Plus implementation was based on the award-winning Cilk multi-threaded
+
+00:00:58.472 --> 00:01:03.319
+language that was developed two decades ago here at MIT
+
+00:01:03.319 --> 00:01:06.668
+by Charles Leiserson&#x27;s research group.
+
+00:01:06.668 --> 00:01:10.538
+And it features a provably efficient work-stealing scheduler.
+
+00:01:10.538 --> 00:01:12.818
+So this scheduler is provably efficient.
+
+00:01:12.818 --> 00:01:15.708
+You can actually prove theoretical bounds on it.
+
+00:01:15.708 --> 00:01:19.624
+And this allows you to implement theoretically efficient algorithms, which we&#x27;ll
+
+00:01:19.624 --> 00:01:22.268
+talk more about in another lecture-- algorithm design.
+
+00:01:22.268 --> 00:01:26.780
+But it provides a provably efficient work-stealing scheduler.
+
+00:01:26.792 --> 00:01:31.261
+So cilk_spawn says that the named child function, which is the function that is
+
+00:01:31.261 --> 00:01:35.473
+right after this cilk_spawn statement, may execute in parallel
+
+00:01:35.473 --> 00:01:37.035
+with the parent caller.
+
+00:01:37.035 --> 00:01:40.905
+The parent caller is the function that is calling cilk_spawn.
+
+00:01:40.905 --> 00:01:45.911
+So this says that fib of n minus 1 can execute in parallel with
+
+00:01:45.911 --> 00:01:48.135
+the function that called it.
+
+00:01:48.135 --> 00:01:51.525
+And then this function is then going to call fib of n minus 2.
+
+00:01:51.525 --> 00:01:57.765
+And fib of n minus 2 and fib of n minus 1 now can be executing in parallel.
+
+00:01:57.765 --> 00:02:04.716
+And then cilk_sync says that control cannot pass this point until all of the spawn
+
+00:02:04.716 --> 00:02:06.665
+children have returned.
+
+00:02:06.665 --> 00:02:12.752
+So this is going to wait for fib of n minus 1 to return before we go to the return
+
+00:02:12.752 --> 00:02:15.275
+statement where we add up x and y.
+
+00:02:20.395 --> 00:02:24.927
+So one important thing to note is that the Cilk keywords grant permission for
+
+00:02:24.927 --> 00:02:29.635
+parallel execution, but they don&#x27;t actually force or command parallel execution.
+
+00:02:29.635 --> 00:02:36.084
+So even though I said cilk_spawn here, the runtime system doesn&#x27;t necessarily have
+
+00:02:36.084 --> 00:02:40.645
+to run fib of n minus 1 in parallel with fib of n minus 2.
+
+00:02:40.645 --> 00:02:46.575
+I&#x27;m just saying that I could run these two things in parallel, and it&#x27;s up to the
+
+00:02:46.575 --> 00:02:52.505
+runtime system to decide whether or not to run these things in parallel, based on
+
+00:02:52.505 --> 00:02:52.625
+its scheduling policy.
+
+00:02:52.625 --> 00:02:57.124
+So let&#x27;s look at another example of Cilk.
+
+00:02:57.124 --> 00:03:00.044
+So let&#x27;s look at loop parallelism.
+
+00:03:00.044 --> 00:03:05.164
+So here we want to do a matrix transpose, and we want to do this in-place.
+
+00:03:05.164 --> 00:03:14.816
+So the idea here is we want to basically swap the elements below the diagonal to its
+
+00:03:14.816 --> 00:03:18.494
+mirror image above the diagonal.
+
+00:03:18.494 --> 00:03:21.034
+And here&#x27;s some code to do this.
+
+00:03:21.034 --> 00:03:23.104
+So we have a cilk_for.
+
+00:03:23.104 --> 00:03:26.674
+So this is basically a parallel for loop.
+
+00:03:26.674 --> 00:03:29.794
+It goes from i equals 1 to n minus 1.
+
+00:03:29.794 --> 00:03:35.674
+And then the inner for loop goes from j equals 0 up to i minus 1.
+
+00:03:35.674 --> 00:03:41.313
+And then we just swap a of i j with a of j i, using these three statements inside
+
+00:03:41.313 --> 00:03:43.054
+the body of the for loop.
+
+00:03:46.194 --> 00:03:51.965
+So to execute a for loop in parallel, you just have to add cilk
+
+00:03:51.965 --> 00:03:54.714
+underscore to the for keyword.
+
+00:03:54.714 --> 00:03:58.244
+And that&#x27;s as simple as it gets.
+
+00:03:58.244 --> 00:04:04.997
+So this code is actually going to run in parallel and get pretty good speed-up for
+
+00:04:04.997 --> 00:04:06.974
+this particular problem.
+
+00:04:06.974 --> 00:04:10.942
+And internally, Cilk for loops are transformed into nested
+
+00:04:10.942 --> 00:04:13.064
+cilk_spawn and cilk_sync calls.
+
+00:04:13.064 --> 00:04:17.743
+So the compiler is going to get rid of the cilk_for and change
+
+00:04:17.743 --> 00:04:20.234
+it into cilk_spawn and cilk_sync.
+
+00:04:20.234 --> 00:04:25.143
+So it&#x27;s going to recursively divide the iteration space into half, and then it&#x27;s
+
+00:04:25.143 --> 00:04:30.175
+going to spawn off one half and then execute the other half in parallel with that,
+
+00:04:30.175 --> 00:04:35.022
+and then recursively do that until the iteration range becomes small enough, at
+
+00:04:35.022 --> 00:04:39.870
+which point it doesn&#x27;t make sense to execute it in parallel anymore, so we just
+
+00:04:39.870 --> 00:04:41.834
+execute that range sequentially.
+
+00:04:42.960 --> 00:04:47.934
+So the idea in Cilk is to allow the programmer to express logical
+
+00:04:47.934 --> 00:04:50.230
+parallelism in an application.
+
+00:04:50.230 --> 00:04:56.774
+So the programmer just has to identify which pieces of the code could be executed in
+
+00:04:56.774 --> 00:05:03.163
+parallel, but doesn&#x27;t necessarily have to determine which pieces of code should be
+
+00:05:03.163 --> 00:05:04.799
+executed in parallel.
+
+00:05:04.799 --> 00:05:11.023
+And then Cilk has a runtime scheduler that will automatically map the executing
+
+00:05:11.023 --> 00:05:15.120
+program onto the available processor cores&#x27; runtime.
+
+00:05:15.120 --> 00:05:20.509
+And it does this dynamically using a work-stealing scheduling algorithm.
+
+00:05:20.509 --> 00:05:24.625
+And the work-stealing scheduler is used to balance the tasks
+
+00:05:24.625 --> 00:05:27.299
+evenly across the different processors.
+
+00:05:27.299 --> 00:05:32.100
+And we&#x27;ll talk more about the work-stealing scheduler in a future lecture.
+
+00:05:32.100 --> 00:05:37.722
+But I want to emphasize that unlike the other concurrency platforms that we looked
+
+00:05:37.722 --> 00:05:43.140
+at today, Cilk&#x27;s work-stealing scheduling algorithm is theoretically efficient,
+
+00:05:43.140 --> 00:05:47.940
+whereas the OpenMP and TBB schedulers are not theoretically efficient.
+
+00:05:47.940 --> 00:05:52.968
+So this is a nice property, because it will guarantee you that the algorithms you
+
+00:05:52.968 --> 00:05:56.570
+write on top of Cilk will also be theoretically efficient.
+
+00:05:57.147 --> 00:06:03.187
+So here&#x27;s a high-level illustration of the Cilk ecosystem.
+
+00:06:03.187 --> 00:06:09.587
+It&#x27;s a very simplified view, but I did this to fit it on a single slide.
+
+00:06:09.587 --> 00:06:16.138
+So what you do is you take the Cilk source code, you pass it to your favorite Cilk
+
+00:06:16.138 --> 00:06:21.970
+compiler-- the Tapir/LLVM compiler-- and this gives you a binary that you
+
+00:06:21.970 --> 00:06:24.447
+can run on multiple processors.
+
+00:06:24.447 --> 00:06:29.373
+And then you pass a program input to the binary, you run it on however many
+
+00:06:29.373 --> 00:06:34.826
+processors you have, and then this allows you to benchmark the parallel performance
+
+00:06:34.826 --> 00:06:35.877
+of your program.
+
+00:06:39.617 --> 00:06:41.737
+You can also do serial testing.
+
+00:06:41.737 --> 00:06:47.373
+And to do this, you just obtain a serial elision of the Cilk program, and you pass
+
+00:06:47.373 --> 00:06:49.847
+it to an ordinary C or C++ compiler.
+
+00:06:49.847 --> 00:06:55.868
+It generates a binary that can only run on a single processor, and you run your
+
+00:06:55.868 --> 00:07:00.747
+suite of serial regression tests on this single threaded binary.
+
+00:07:00.747 --> 00:07:05.496
+And this will allow you to benchmark the performance of your serial code and also
+
+00:07:05.496 --> 00:07:08.603
+debug any issues that might have arised when you were
+
+00:07:08.603 --> 00:07:10.597
+running this program sequentially.
+
+00:07:14.187 --> 00:07:19.402
+Another way to do this is you can actually just compile the original Cilk code but
+
+00:07:19.402 --> 00:07:21.247
+run it on a single processor.
+
+00:07:21.247 --> 00:07:25.808
+So there&#x27;s a command line argument that tells the runtime system how many processors
+
+00:07:25.808 --> 00:07:26.677
+you want to use.
+
+00:07:26.677 --> 00:07:31.417
+And if you set that parameter to 1, then it will only use a single processor.
+
+00:07:31.417 --> 00:07:36.595
+And this allows you to benchmark the single threaded performance of
+
+00:07:36.595 --> 00:07:37.987
+your code as well.
+
+00:07:37.987 --> 00:07:43.551
+And the parallel program executing on a single core should behave exactly the same
+
+00:07:43.551 --> 00:07:46.537
+way as the execution of this serial elision.
+
+00:07:46.537 --> 00:07:51.507
+So that&#x27;s one of the advantages of using Cilk.
+
+00:07:51.507 --> 00:07:56.845
+And because you can easily do serial testing using the Cilk platform, this allows
+
+00:07:56.845 --> 00:08:01.657
+you to separate out the serial correctness from the parallel correctness.

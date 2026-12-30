@@ -1,0 +1,319 @@
+WEBVTT
+
+00:00:00.542 --> 00:00:13.726
+The variance of a random variable R-- we&#x27;ll denote it by var, V-A-R, of R-- is
+
+00:00:13.726 --> 00:00:23.529
+defined as the expected value of the random variable minus
+
+00:00:23.529 --> 00:00:28.262
+this expected value squared.
+
+00:00:28.262 --> 00:00:29.962
+That&#x27;s sort of a mouthful there.
+
+00:00:29.962 --> 00:00:31.082
+So let&#x27;s break it down.
+
+00:00:34.292 --> 00:00:37.489
+This is the expected value of R.
+
+00:00:37.489 --> 00:00:41.142
+This is the deviation from the expected value.
+
+00:00:41.142 --> 00:00:43.642
+So this is the deviation from the mean.
+
+00:00:48.502 --> 00:00:49.782
+Then we square it.
+
+00:00:52.602 --> 00:00:58.812
+So that equals the square of the deviation.
+
+00:00:58.812 --> 00:01:03.822
+And then we take the expected value of the square.
+
+00:01:03.822 --> 00:01:13.172
+So the variance equals the expected value of the square of the deviation.
+
+00:01:17.842 --> 00:01:23.344
+In other words, the variance gives us the average of the squares of the amount by
+
+00:01:23.344 --> 00:01:26.672
+which the random variable deviates from its mean.
+
+00:01:26.672 --> 00:01:33.204
+Now the idea behind this is that if a random variable is likely to deviate from its
+
+00:01:33.204 --> 00:01:35.722
+mean, the variance will be high.
+
+00:01:35.722 --> 00:01:39.192
+And if it&#x27;s likely to be near its mean, the variance will be low.
+
+00:01:39.192 --> 00:01:43.322
+And so variance can tell us something about the expected deviation.
+
+00:01:44.458 --> 00:01:48.516
+Now does anybody have any idea why we square the deviation?
+
+00:01:48.516 --> 00:01:52.526
+Why don&#x27;t we just-- why didn&#x27;t mathematicians when they figured out this stuff I
+
+00:01:52.526 --> 00:01:56.736
+don&#x27;t know how many centuries ago, why didn&#x27;t they just take the expected deviation?
+
+00:01:56.736 --> 00:01:58.316
+Why do the stupid squaring thing?
+
+00:01:58.316 --> 00:02:00.916
+That only is going to complicate it?
+
+00:02:00.916 --> 00:02:12.536
+Why don&#x27;t we instead compute the expected value of R minus the mean?
+
+00:02:12.536 --> 00:02:15.426
+Why didn&#x27;t they do that and call that the variance?
+
+00:02:15.426 --> 00:02:16.976
+Yeah?
+
+00:02:16.976 --> 00:02:18.056
+That&#x27;s zero.
+
+00:02:18.056 --> 00:02:19.296
+Yeah.
+
+00:02:19.296 --> 00:02:25.030
+Because by linearity of expectation, that corollary or whatever, this is just the
+
+00:02:25.030 --> 00:02:30.051
+expected value of R minus the expected value of the expected value of R.
+
+00:02:30.051 --> 00:02:30.409
+The
+
+00:02:30.409 --> 00:02:33.736
+expected value of a scalar is just that scalar.
+
+00:02:37.206 --> 00:02:41.076
+And that is 0.
+
+00:02:41.076 --> 00:02:47.846
+So the expected deviation from the mean is 0 because of how the mean is defined.
+
+00:02:47.846 --> 00:02:49.556
+It&#x27;s the midpoint, the weighted midpoint.
+
+00:02:49.556 --> 00:02:55.756
+The times you&#x27;re high cancel out the times you&#x27;re low if you got the mean right.
+
+00:02:55.756 --> 00:02:57.626
+And so this is a useless definition.
+
+00:02:57.626 --> 00:02:59.956
+It&#x27;s always 0.
+
+00:02:59.956 --> 00:03:04.066
+So mathematicians had to do something to capture this.
+
+00:03:04.066 --> 00:03:07.196
+Now what would have been the more logical thing to do that is the next step.
+
+00:03:07.196 --> 00:03:11.536
+This doesn&#x27;t work, but what would you think the mathematicians would&#x27;ve done?
+
+00:03:11.536 --> 00:03:15.476
+Absolute value would have made a lot of sense here.
+
+00:03:15.476 --> 00:03:18.176
+Why they didn&#x27;t do that?
+
+00:03:18.176 --> 00:03:21.766
+Well, you could do that, but it&#x27;s hard to work with mathematically.
+
+00:03:21.766 --> 00:03:25.276
+You can&#x27;t prove nice theorems, it turns out.
+
+00:03:25.276 --> 00:03:30.428
+If you put the square in there and make that be the variance, you can prove a
+
+00:03:30.428 --> 00:03:32.836
+theorem about linearity of variance.
+
+00:03:32.836 --> 00:03:37.044
+And if the random variables are independent, then the variance of the sum is the sum
+
+00:03:37.044 --> 00:03:37.896
+of the variances.
+
+00:03:37.896 --> 00:03:40.436
+And mathematicians like that kind of thing.
+
+00:03:40.436 --> 00:03:43.118
+It makes it easier to work with and do things with.
+
+00:03:43.211 --> 00:03:48.354
+Now one thing that&#x27;s slightly wrong with the variance is that the units are not
+
+00:03:48.354 --> 00:03:52.521
+right, if you want to talk about the spread a of a distribution.
+
+00:03:52.521 --> 00:03:56.421
+Suppose that X is a random variable measured in meters.
+
+00:03:56.421 --> 00:04:01.761
+The variance will have the units of meters squared.
+
+00:04:01.761 --> 00:04:03.981
+So it&#x27;s a kind of a different thing.
+
+00:04:03.981 --> 00:04:09.225
+If you want to talk about the spread of the distribution using the same units as you
+
+00:04:09.225 --> 00:04:13.471
+have for X, it&#x27;s convenient to take the square root of the variance.
+
+00:04:13.471 --> 00:04:15.171
+And that&#x27;s something that we define.
+
+00:04:15.171 --> 00:04:19.968
+And we call it to the standard deviation of X, or the standard deviation of the
+
+00:04:19.968 --> 00:04:21.061
+distribution of X.
+
+00:04:21.061 --> 00:04:25.101
+So it tells you the amount of spread in your distribution.
+
+00:04:25.101 --> 00:04:29.821
+And it is in the same units as the random variable itself that you are dealing with.
+
+00:04:30.161 --> 00:04:32.988
+And if you look at the standard deviation is, it&#x27;s simply the square
+
+00:04:32.988 --> 00:04:33.861
+root of the variance.
+
+00:04:36.921 --> 00:04:43.711
+Now, let&#x27;s understand this a little bit and first ask, why am I squaring this here,
+
+00:04:43.711 --> 00:04:49.601
+especially because later on I&#x27;m just going to take a square root anyway?
+
+00:04:49.601 --> 00:04:55.896
+Well squaring it has one virtue, which is that it means I don&#x27;t care whether the
+
+00:04:55.896 --> 00:04:58.651
+difference is positive or negative.
+
+00:04:58.651 --> 00:05:00.181
+And I shouldn&#x27;t, right?
+
+00:05:00.181 --> 00:05:05.241
+I don&#x27;t care which side of the mean it&#x27;s on, I just care it&#x27;s not near the mean.
+
+00:05:05.241 --> 00:05:08.531
+But if that&#x27;s all I wanted to do I could take the absolute value.
+
+00:05:12.141 --> 00:05:19.449
+The other thing we see with squaring is it gives the outliers extra emphasis,
+
+00:05:19.449 --> 00:05:22.771
+because I&#x27;m squaring that distance.
+
+00:05:22.771 --> 00:05:27.321
+Now you can think that&#x27;s good or bad, but it&#x27;s worth knowing it&#x27;s a fact.
+
+00:05:30.071 --> 00:05:37.145
+The more important thing to think about is standard deviation all by
+
+00:05:37.145 --> 00:05:40.371
+itself is a meaningless number.
+
+00:05:40.371 --> 00:05:45.091
+You always have to think about it in the context of the mean.
+
+00:05:45.091 --> 00:05:51.976
+If I tell you the standard deviation is 100, you then say, well-- and I ask you
+
+00:05:51.976 --> 00:05:55.811
+whether it&#x27;s big or small, you have no idea.
+
+00:05:55.811 --> 00:06:00.941
+If the mean is 100 and the standard deviation is 100, it&#x27;s pretty big.
+
+00:06:00.941 --> 00:06:05.791
+If the mean is a billion and the standard deviation is 100, it&#x27;s pretty small.
+
+00:06:05.791 --> 00:06:11.167
+So you should never want to look at just the standard deviation.
+
+00:06:11.167 --> 00:06:15.112
+Now, can you add variances is the way we added expectations?
+
+00:06:15.112 --> 00:06:18.192
+Does variance behave linearly?
+
+00:06:18.192 --> 00:06:21.242
+It turns out that not always.
+
+00:06:21.242 --> 00:06:22.702
+Here, we need a condition.
+
+00:06:22.702 --> 00:06:29.187
+It&#x27;s only in special cases-- for example, when the two random variables are
+
+00:06:29.187 --> 00:06:32.732
+independent-- that you can add variances.
+
+00:06:32.732 --> 00:06:38.802
+The variance of the sum is the sum of the variances if X and Y are independent.
+
+00:06:38.802 --> 00:06:42.312
+The derivation of this is, again, very short and simple.
+
+00:06:42.312 --> 00:06:46.022
+We&#x27;ll skip it, but it&#x27;s an important fact to remember.
+
+00:06:46.022 --> 00:06:50.304
+Now, to appreciate why this equality is not true always, we can
+
+00:06:50.304 --> 00:06:52.412
+think of some extreme examples.
+
+00:06:52.412 --> 00:06:54.342
+Suppose that X is the same as Y.
+
+00:06:54.342 --> 00:06:57.952
+What&#x27;s going to be the variance of X plus Y?
+
+00:06:57.952 --> 00:07:05.671
+Well, X plus Y, in this case, is the same as 2X, so we&#x27;re going to get 4 times the
+
+00:07:05.671 --> 00:07:13.202
+variance of X, which is different than the variance of X plus the variance of X.
+
+00:07:13.202 --> 00:07:16.352
+So that expression would give us twice the variance of X.
+
+00:07:16.352 --> 00:07:19.292
+But actually now it&#x27;s 4 times the variance of X.
+
+00:07:19.292 --> 00:07:23.452
+The other extreme would be if X is equal to -Y.
+
+00:07:23.452 --> 00:07:28.952
+Then the variance is the variance of the random variable, which is
+
+00:07:28.952 --> 00:07:30.452
+always equal to 0.
+
+00:07:30.452 --> 00:07:34.132
+Now, a random variable which is always equal to 0 has no uncertainty.
+
+00:07:34.132 --> 00:07:39.630
+It is always equal to its mean value, so the variance, in this case, turns
+
+00:07:39.630 --> 00:07:40.522
+out to be 0.

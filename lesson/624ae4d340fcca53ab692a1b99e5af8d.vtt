@@ -1,0 +1,208 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.557
+But then data structures is really what characterizes a lot of computer science and
+
+00:00:04.557 --> 00:00:09.183
+all of those trees, and tries, and hash tables, and just using this canvas of memory
+
+00:00:09.183 --> 00:00:12.927
+to create things that only exist sort of in memory and in our minds.
+
+00:00:12.927 --> 00:00:17.013
+But if we draw pictures of them, they really do come to life and solve problems all
+
+00:00:17.013 --> 00:00:18.047
+the more efficiently.
+
+00:00:18.458 --> 00:00:20.067
+So we use the term &quot;data structures.&quot;
+
+00:00:20.067 --> 00:00:25.981
+I think we covered it well, and I want to give you a couple of tips for dealing with
+
+00:00:25.981 --> 00:00:27.037
+them on Pset 1.
+
+00:00:27.037 --> 00:00:31.126
+A data structure is a bunch of algorithms that help you store
+
+00:00:31.126 --> 00:00:33.137
+and then retrieve information.
+
+00:00:33.137 --> 00:00:34.717
+You have two types of algorithms.
+
+00:00:34.717 --> 00:00:42.547
+You have queries, and you have updates.
+
+00:00:47.607 --> 00:00:53.023
+You start out with an empty data structure, like an empty binary search tree or an
+
+00:00:53.023 --> 00:00:56.127
+empty list, and then you throw some data at it.
+
+00:00:56.127 --> 00:00:57.597
+That&#x27;s when you update it.
+
+00:00:57.597 --> 00:01:00.887
+Then you ask it some questions, and that&#x27;s when you query it.
+
+00:01:00.887 --> 00:01:04.133
+Then maybe you throw more data at it, so you do more updates, and you ask more
+
+00:01:04.133 --> 00:01:05.547
+questions, so you do more queries.
+
+00:01:06.275 --> 00:01:12.017
+So one thing to keep in mind when choosing a data structure will be what you&#x27;re
+
+00:01:12.017 --> 00:01:17.831
+gonna actually be using this data structure for, what are the primary operations
+
+00:01:17.831 --> 00:01:21.829
+that are gonna be used and so some common ones could be
+
+00:01:21.829 --> 00:01:24.155
+deletion, insertion, and search.
+
+00:01:24.405 --> 00:01:29.770
+So in this case, deleting words from our list, um, inserting new
+
+00:01:29.770 --> 00:01:32.285
+words and searching for words.
+
+00:01:34.455 --> 00:01:40.031
+And so with these operations that you might want to do, you also might have a
+
+00:01:40.031 --> 00:01:46.043
+prioritization for which ones are gonna be used more often and therefore which ones
+
+00:01:46.043 --> 00:01:51.982
+do we want to be faster um and so one way could be that we prioritize search so we
+
+00:01:51.982 --> 00:01:57.848
+want the searching for a certain word to be really fast or it could be that we&#x27;re
+
+00:01:57.848 --> 00:02:03.715
+gonna be inserting a lot of words um very often and so we want that to be faster.
+
+00:02:04.805 --> 00:02:08.135
+So it all depends on the context that you are working on.
+
+00:02:08.278 --> 00:02:14.008
+So in a hash table we&#x27;re going to try combine an array with a linked list.
+
+00:02:14.008 --> 00:02:18.531
+We&#x27;re going to take the advantages of the array, like random access, being able to
+
+00:02:18.531 --> 00:02:22.888
+just go to array element 4 or array element 8 without having to iterate across.
+
+00:02:22.888 --> 00:02:24.588
+That&#x27;s pretty fast, right?
+
+00:02:24.588 --> 00:02:28.038
+But we also want to have our data structure be able to grow and shrink.
+
+00:02:28.038 --> 00:02:29.958
+We don&#x27;t need, we don&#x27;t want to be restricted.
+
+00:02:29.958 --> 00:02:34.348
+And we want to be able to add and remove things very easily, which if you recall, is
+
+00:02:34.348 --> 00:02:35.758
+very complex with an array.
+
+00:02:35.758 --> 00:02:38.978
+And we can call this new thing a hash table.
+
+00:02:38.978 --> 00:02:43.769
+And if implemented correctly, we&#x27;re sort of taking the advantages of both data
+
+00:02:43.769 --> 00:02:47.208
+structures you&#x27;ve already seen, arrays and linked lists.
+
+00:02:47.208 --> 00:02:52.678
+Well an average insertion into a hash table can start to get close to constant time.
+
+00:02:52.678 --> 00:02:54.878
+And deletion can get close to constant time.
+
+00:02:54.878 --> 00:02:57.748
+And lookup can get close to constant time.
+
+00:02:57.748 --> 00:03:02.537
+That&#x27;s-- we don&#x27;t have a data structure yet that can do that, and so this already
+
+00:03:02.537 --> 00:03:04.488
+sounds like a pretty great thing.
+
+00:03:04.488 --> 00:03:10.000
+We&#x27;ve really mitigated the disadvantages of each on its own.
+
+00:03:10.091 --> 00:03:12.851
+OK, so another data structure is that of a dictionary.
+
+00:03:12.851 --> 00:03:16.187
+And a dictionary is actually something with which we&#x27;re all familiar with in the
+
+00:03:16.187 --> 00:03:19.522
+human world, whether it&#x27;s in English or any other human language that associates
+
+00:03:19.522 --> 00:03:20.481
+words with definitions.
+
+00:03:20.481 --> 00:03:24.661
+You can think of a dictionary as being like this two-column chart whereby you&#x27;ve got
+
+00:03:24.661 --> 00:03:27.249
+a word on the left and its definition on the right--
+
+00:03:27.249 --> 00:03:28.941
+word, definition, word definition.
+
+00:03:28.941 --> 00:03:34.576
+Turns out that this is actually a wonderfully useful data structure to have access
+
+00:03:34.576 --> 00:03:40.280
+to beyond lists, beyond arrays, beyond trees, even the ability in code to associate
+
+00:03:40.280 --> 00:03:41.861
+words with definitions.
+
+00:03:41.861 --> 00:03:47.481
+Or more generally, what we&#x27;ll call keys and values is just super useful.
+
+00:03:47.481 --> 00:03:47.981
+Why?
+
+00:03:47.981 --> 00:03:51.221
+You can implement a phonebook as what really is a dictionary.
+
+00:03:51.221 --> 00:03:54.474
+Instead of thinking of it as a Word and a definition, think of it as a
+
+00:03:54.474 --> 00:03:55.311
+name and a number.
+
+00:03:55.311 --> 00:03:59.276
+And throughout the world, there&#x27;s just such a common need for associating something
+
+00:03:59.276 --> 00:04:00.231
+with something else.
+
+00:04:00.231 --> 00:04:03.441
+A dictionary lets you do that-- associate keys with values.
+
+00:04:03.441 --> 00:04:07.911
+The keys are very often strings, like, someone&#x27;s name, for instance, or a word.
+
+00:04:07.911 --> 00:04:11.912
+The values are very often also strings or maybe numbers, phone numbers, or the like,
+
+00:04:11.912 --> 00:04:15.770
+or even structures, like, persons that have not just names and numbers, but email
+
+00:04:15.770 --> 00:04:18.961
+addresses and student IDs and bunches of other information as well.

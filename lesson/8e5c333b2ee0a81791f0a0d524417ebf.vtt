@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.258
+OK, so this is like the typical use of a range function, so something like for I and
+
+00:00:07.258 --> 00:00:10.306
+range 3, you might see that a lot.
+
+00:00:10.996 --> 00:00:15.756
+However, because of these default values, because you can change them.
+
+00:00:16.146 --> 00:00:20.836
+You can also do some funky things, creating different kinds of lists.
+
+00:00:21.286 --> 00:00:29.249
+So to practice, let&#x27;s take a look at this and imagine what each of these range
+
+00:00:29.249 --> 00:00:32.516
+functions will output as a list.
+
+00:00:33.166 --> 00:00:40.716
+So as we just talked about, range 3 is going to equal the list 012.
+
+00:00:40.926 --> 00:00:47.721
+Starting at 0, going up to but not including 3, and the step each time is
+
+00:00:47.721 --> 00:00:49.396
+incrementing by 1.
+
+00:00:50.466 --> 00:00:58.689
+So, if you want to drop in the chat what you think each of these
+
+00:00:58.689 --> 00:01:01.516
+ranges will look like.
+
+00:01:08.456 --> 00:01:08.466
+Mhm.
+
+00:01:13.236 --> 00:01:13.286
+Yeah, so someone put
+
+00:01:24.686 --> 00:01:30.206
+for A, that will be 01234, exactly.
+
+00:01:30.286 --> 00:01:37.916
+So we&#x27;re starting at 0 and then ending at 5 exclusive, so up to 5.
+
+00:01:38.546 --> 00:01:45.093
+And since we didn&#x27;t, we didn&#x27;t specify that start value and the increment, those are
+
+00:01:45.093 --> 00:01:49.500
+by default 0 and 1, so we&#x27;re incrementing by 1 each time.
+
+00:01:49.500 --> 00:01:52.752
+Sometimes you might want to write programs that maybe start at a custom value.
+
+00:01:52.752 --> 00:01:53.462
+Don&#x27;t start at 0.
+
+00:01:53.462 --> 00:01:54.812
+Maybe they start at 5.
+
+00:01:54.812 --> 00:01:57.452
+Maybe they start at minus 10.
+
+00:01:57.452 --> 00:02:01.960
+And sometimes you might want to write programs that don&#x27;t go with-- don&#x27;t expect the
+
+00:02:01.960 --> 00:02:06.200
+numbers by 1, but maybe skip every other number, go every two numbers, or every
+
+00:02:06.200 --> 00:02:07.542
+three numbers, and so on.
+
+00:02:07.542 --> 00:02:12.792
+So you can customize range to your needs.
+
+00:02:12.792 --> 00:02:15.452
+The one thing you do need to give it is the stop.
+
+00:02:15.452 --> 00:02:20.252
+So if you give it only one value in the parentheses that stands for stop.
+
+00:02:20.252 --> 00:02:25.268
+And by default, start is going to have the value 0, and step is going
+
+00:02:25.268 --> 00:02:26.722
+to have the value 1.
+
+00:02:26.722 --> 00:02:31.732
+If you give it two things in the parentheses, you&#x27;re giving it start and stop.
+
+00:02:31.732 --> 00:02:34.072
+So the first being start, the second being stop.
+
+00:02:34.072 --> 00:02:38.132
+And step gets this value of 1 by default.
+
+00:02:38.132 --> 00:02:42.462
+And if you give it three things in the parentheses, you&#x27;re giving it start, stop,
+
+00:02:42.462 --> 00:02:43.692
+and step in that order.
+
+00:02:47.722 --> 00:02:53.125
+And you&#x27;re always going to start at the start value and stop at-- or so you&#x27;re going
+
+00:02:53.125 --> 00:02:57.692
+to start at the start value, and you&#x27;re going to go until stop minus 1.

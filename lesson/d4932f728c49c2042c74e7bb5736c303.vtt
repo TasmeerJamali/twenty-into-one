@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00:00.335 --> 00:00:04.020
+But I&#x27;m going to give you a general approach for making bad
+
+00:00:04.020 --> 00:00:05.645
+algorithms like this good.
+
+00:00:05.645 --> 00:00:07.685
+And that general approach is called memoization.
+
+00:00:10.815 --> 00:00:13.245
+We&#x27;ll go over here.
+
+00:00:16.555 --> 00:00:18.545
+And this is a technique of dynamic programming.
+
+00:00:21.355 --> 00:00:25.515
+So I&#x27;m going to call this the memoized dynamic programming algorithm.
+
+00:00:33.485 --> 00:00:40.915
+So did I settle on using memo in the notes?
+
+00:00:40.915 --> 00:00:41.415
+Yeah.
+
+00:00:45.215 --> 00:00:47.165
+The idea is simple.
+
+00:00:47.165 --> 00:00:51.815
+Whenever we compute a Fibonacci number we put it in a dictionary.
+
+00:00:51.815 --> 00:00:54.402
+And then when we need to compute the nth Fibonacci number we check, is
+
+00:00:54.402 --> 00:00:55.475
+it already in the dictionary?
+
+00:00:55.475 --> 00:00:56.885
+Did we already solve this problem?
+
+00:00:56.885 --> 00:00:59.665
+If so, return that answer.
+
+00:00:59.665 --> 00:01:01.735
+Otherwise, computer it.
+
+00:01:01.735 --> 00:01:03.605
+You&#x27;ll see the transformation is very simple.
+
+00:01:03.921 --> 00:01:12.861
+So this is an implementation of Fib that has an extra parameter called memo.
+
+00:01:12.861 --> 00:01:14.951
+And memo is the brain I&#x27;m talking about.
+
+00:01:14.951 --> 00:01:19.633
+This is where we&#x27;re going to stash those computed values so we don&#x27;t
+
+00:01:19.633 --> 00:01:21.491
+have to compute them again.
+
+00:01:21.491 --> 00:01:28.095
+And when it initially comes in, if memo is none, that is, we haven&#x27;t passed in a
+
+00:01:28.095 --> 00:01:35.030
+dictionary or if it&#x27;s like the first call to this function, then it&#x27;s going to set a
+
+00:01:35.030 --> 00:01:37.671
+key of 0 to 0 and key of 1 to 1.
+
+00:01:37.671 --> 00:01:41.151
+Those correspond to f of 0 and f of 1, right, actually.
+
+00:01:47.591 --> 00:01:51.031
+No one pointed that out?
+
+00:01:51.031 --> 00:01:53.721
+All right.
+
+00:01:53.721 --> 00:02:00.527
+So, now it&#x27;s going to-- after it does that initialization, it&#x27;s going to come down
+
+00:02:00.527 --> 00:02:07.001
+to this if statement, and it&#x27;s going to check for whether or not N is in memo.
+
+00:02:07.001 --> 00:02:12.691
+What this is actually asking is, have we seen this number before?
+
+00:02:12.691 --> 00:02:19.801
+When we&#x27;ve been computing this number, the big Fibonacci number, right?
+
+00:02:19.801 --> 00:02:25.957
+So if it&#x27;s down here, and it&#x27;s looking at f of 2, it&#x27;s asking, have I seen Fibonacci
+
+00:02:25.957 --> 00:02:29.181
+of 2 when I&#x27;ve done this computation before?
+
+00:02:29.181 --> 00:02:33.281
+And if it&#x27;s in this tree, then the answer is yes because it&#x27;s seen it down here.
+
+00:02:35.331 --> 00:02:38.911
+If it hasn&#x27;t seen it though, it&#x27;s got to do the work.
+
+00:02:38.911 --> 00:02:43.081
+So it&#x27;s got to actually do the recursive calls.
+
+00:02:43.081 --> 00:02:48.781
+And this is when it travels down this left branch of the tree.
+
+00:02:48.781 --> 00:02:50.031
+Does that makes sense?
+
+00:02:52.251 --> 00:02:54.161
+And all we&#x27;re going to do is store it off here.
+
+00:02:57.121 --> 00:02:59.735
+And then at the end, we just return whatever&#x27;s in our memory.
+
+00:02:59.750 --> 00:03:02.280
+So you could write down a recurrence for the running time here.
+
+00:03:02.280 --> 00:03:06.798
+But in some sense recurrences aren&#x27;t quite the right way of thinking about this
+
+00:03:06.798 --> 00:03:09.200
+because recursion is kind of a rare thing.
+
+00:03:09.200 --> 00:03:14.156
+If you&#x27;re calling Fibonacci of some value, k, you&#x27;re only going to make recursive
+
+00:03:14.156 --> 00:03:16.910
+calls the first time you call Fibonacci of k.
+
+00:03:16.910 --> 00:03:22.840
+Because henceforth, you&#x27;ve put it in the memo table you will not recurse.
+
+00:03:22.840 --> 00:03:28.620
+So you can think of there being two versions of calling Fibonacci of k.
+
+00:03:28.620 --> 00:03:32.788
+There&#x27;s the first time, which is the non-memoized version that
+
+00:03:32.788 --> 00:03:34.940
+does recursion-- does some work.
+
+00:03:34.940 --> 00:03:41.557
+And then every time henceforth you&#x27;re doing memoized calls of Fibonacci of k, and
+
+00:03:41.557 --> 00:03:43.600
+those cost constant time.
+
+00:03:43.600 --> 00:03:51.800
+So the memoized calls cost constant time.
+
+00:03:51.800 --> 00:03:55.100
+So we can think of them as basically free.
+
+00:03:55.100 --> 00:04:00.671
+That&#x27;s when you call Fibonacci of n minus 2, because that&#x27;s a memoized call, you
+
+00:04:00.671 --> 00:04:02.970
+really don&#x27;t pay anything for it.
+
+00:04:02.970 --> 00:04:06.230
+I mean, you&#x27;re already paying constant time to do addition and whatever.
+
+00:04:06.230 --> 00:04:08.070
+So you don&#x27;t have to worry about the time.
+
+00:04:08.070 --> 00:04:10.880
+There&#x27;s no recursion here.
+
+00:04:10.880 --> 00:04:20.933
+And then what we care about is that the number of non-memorized calls, which is the
+
+00:04:20.933 --> 00:04:25.900
+first time you call Fibonacci of k, is n.
+
+00:04:25.900 --> 00:04:27.620
+No theta is even necessary.
+
+00:04:27.620 --> 00:04:30.970
+We are going to call Fibonacci of 1.
+
+00:04:30.970 --> 00:04:36.445
+At some point we&#x27;re going to call Fibonacci of 2 at some point, and the original
+
+00:04:36.445 --> 00:04:38.020
+call is Fibonacci of n.
+
+00:04:38.020 --> 00:04:40.060
+All of those things will be called at some point.
+
+00:04:40.060 --> 00:04:41.630
+That&#x27;s pretty easy to see.
+
+00:04:41.630 --> 00:04:46.435
+But in particular, certainly at most this, we never call Fibonacci of n plus 1 to
+
+00:04:46.435 --> 00:04:47.800
+compute Fibonacci of n.
+
+00:04:47.800 --> 00:04:49.440
+So it&#x27;s at most n calls.
+
+00:04:49.440 --> 00:04:52.860
+Indeed it will be exactly n calls that are not memoized.
+
+00:04:52.860 --> 00:04:54.110
+Those ones we have to pay for.

@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.271
+So Django is a web framework.
+
+00:00:01.271 --> 00:00:05.568
+It&#x27;s a set of tools that is already built for us that&#x27;s just going to make it easy
+
+00:00:05.568 --> 00:00:09.551
+to get started by writing Python code in order to design a fully fledged web
+
+00:00:09.551 --> 00:00:13.849
+application by taking care of some of the stuff that most web pages all have to do
+
+00:00:13.849 --> 00:00:16.941
+such that we can focus on the interesting logic of building
+
+00:00:16.941 --> 00:00:18.251
+our own web applications.
+
+00:00:18.583 --> 00:00:22.249
+So the first step you&#x27;ll need to do in order to use Django is to install it.
+
+00:00:22.249 --> 00:00:26.252
+If you&#x27;re using Python, you may be familiar with pip, the Python package manager,
+
+00:00:26.252 --> 00:00:28.969
+which makes it easy to be able to install new packages.
+
+00:00:28.969 --> 00:00:31.769
+And the first thing we&#x27;ll probably want to do is install Django.
+
+00:00:31.769 --> 00:00:36.911
+And here we&#x27;re going to be using Python 3, so you might need to specify pip3 install
+
+00:00:36.911 --> 00:00:39.359
+Django to install Django on your system.
+
+00:00:39.359 --> 00:00:43.639
+And after you do, we can run a command to be able to create a Django project.
+
+00:00:43.639 --> 00:00:48.499
+And that command looks something like this, django-admin startproject followed by
+
+00:00:48.499 --> 00:00:51.679
+the name of the project that we would like to create.
+
+00:00:51.679 --> 00:00:56.352
+When we run this command, Django is automatically going to create some starter files
+
+00:00:56.352 --> 00:01:00.417
+for us just to get started with the process of building a web application.
+
+00:01:00.437 --> 00:01:03.917
+And so what we&#x27;ve created here is what we call a Django project.
+
+00:01:03.917 --> 00:01:08.756
+And in terms of the way a Django project is structured, is that every Django project
+
+00:01:08.756 --> 00:01:11.867
+generally consists of one or more Django applications.
+
+00:01:11.867 --> 00:01:15.567
+So one project may have multiple applications within it.
+
+00:01:15.567 --> 00:01:19.798
+And the reason for this division is, if you think about big websites, oftentimes a
+
+00:01:19.798 --> 00:01:23.926
+big website, a big project has multiple different apps that are sort of separate
+
+00:01:23.926 --> 00:01:25.577
+services that operate within it.
+
+00:01:25.577 --> 00:01:29.877
+Google, for example, has Google search, but also Google Images, and Google News, and
+
+00:01:29.877 --> 00:01:34.127
+Google Maps, where you can think of each of those individual services as a separate
+
+00:01:34.127 --> 00:01:37.097
+app all under one larger project like Google, for example.
+
+00:01:37.097 --> 00:01:40.931
+Or Amazon&#x27;s website, for instance, might be one big project that has a couple of
+
+00:01:40.931 --> 00:01:44.621
+different apps within it, one app for shopping maybe, and one application for
+
+00:01:44.621 --> 00:01:46.347
+Amazon&#x27;s video service, for example.
+
+00:01:46.347 --> 00:01:50.598
+And so Django comes preloaded with its ability to take a project and divide it into
+
+00:01:50.598 --> 00:01:51.777
+multiple distinct apps.
+
+00:01:51.777 --> 00:01:55.596
+Maybe for simpler apps, we&#x27;re only going to have a project that has one app inside
+
+00:01:55.596 --> 00:01:56.807
+of it instead of multiple.
+
+00:01:56.807 --> 00:02:00.438
+But it has the ability to allow us to create these separate apps
+
+00:02:00.438 --> 00:02:01.997
+that have different capacities.
+
+00:02:02.125 --> 00:02:06.715
+So we&#x27;ve now created this hello app that we would like to install into this project.
+
+00:02:06.715 --> 00:02:09.671
+And in order to install it, we need to go into the settings
+
+00:02:09.671 --> 00:02:11.425
+for this particular Django project.
+
+00:02:11.425 --> 00:02:16.358
+So if I go into the lecture3 directory and open up settings.py, what I&#x27;ll see here
+
+00:02:16.358 --> 00:02:18.945
+is a big file all created for me by Django.
+
+00:02:18.945 --> 00:02:20.785
+I didn&#x27;t write any of this code.
+
+00:02:20.785 --> 00:02:24.555
+But this is all just the default configuration for a Django project.
+
+00:02:24.555 --> 00:02:29.290
+And if you scroll down, somewhere there you&#x27;ll see a variable called INSTALLED_APPS,
+
+00:02:29.290 --> 00:02:33.405
+which is where Django configures what apps are installed on this project.
+
+00:02:33.405 --> 00:02:36.862
+And there are a whole bunch of individual apps that are installed by default that
+
+00:02:36.862 --> 00:02:38.015
+are just created by Django.
+
+00:02:38.015 --> 00:02:42.295
+One, for example, manages sessions, which we&#x27;ll take a look at a little bit later.
+
+00:02:42.295 --> 00:02:46.623
+But if I want to add my new app that I&#x27;ve just created called hello to these
+
+00:02:46.623 --> 00:02:50.723
+installed apps, I&#x27;ll go ahead and just add to this list of strings, this
+
+00:02:50.723 --> 00:02:53.285
+INSTALLED_APPS variable, I&#x27;ll just add hello.
+
+00:02:53.285 --> 00:02:59.000
+And so now hello is going to be an installed app on this particular Django project.

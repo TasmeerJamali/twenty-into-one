@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.834
+So this is generally, for jargon sake, a graphical user interface, which means
+
+00:00:03.834 --> 00:00:05.998
+buttons and icons and menus and all of that.
+
+00:00:05.998 --> 00:00:08.868
+We all take that for granted on most any device nowadays.
+
+00:00:08.868 --> 00:00:12.128
+That&#x27;s abbreviated, just so you know, as GUI, G-U-I.
+
+00:00:12.128 --> 00:00:17.118
+But built into VS Code, again, is what&#x27;s not only the terminal window by name, but
+
+00:00:17.118 --> 00:00:19.918
+conceptually this is a command line interface.
+
+00:00:19.918 --> 00:00:24.598
+So not a graphical user interface, but a command line interface, whereby there
+
+00:00:24.598 --> 00:00:27.238
+aren&#x27;t icons to click on or double click on.
+
+00:00:27.238 --> 00:00:32.052
+Rather, if you want to run a program, you use the command line interface, or CLI, to
+
+00:00:32.052 --> 00:00:34.918
+type the name of the program that you want to run.
+
+00:00:34.918 --> 00:00:39.220
+And so this will feel like a step backwards initially today, because we all tap and
+
+00:00:39.220 --> 00:00:41.398
+point and double click on things nowadays.
+
+00:00:41.398 --> 00:00:46.378
+But again, it&#x27;s going to give us more power, more efficiency ultimately beyond this.
+
+00:00:46.417 --> 00:00:51.033
+For instance, if I want to list the files in my current folder, I can type LS and
+
+00:00:51.033 --> 00:00:52.243
+hit enter for short.
+
+00:00:52.413 --> 00:00:57.761
+If I want to create a new folder, otherwise known as a directory, I can use MKDIR to
+
+00:00:57.761 --> 00:00:58.843
+make a directory.
+
+00:00:59.013 --> 00:01:01.253
+If I want to remove a directory, I can use RM.
+
+00:01:01.563 --> 00:01:01.923
+Director.
+
+00:01:02.043 --> 00:01:03.803
+If I want to remove a file, I can use RM.
+
+00:01:03.883 --> 00:01:07.043
+If I want to rename a file, I can use MV for move.
+
+00:01:07.323 --> 00:01:12.000
+If I want to copy a file, CP, if I want to change directories, change into a folder,
+
+00:01:12.000 --> 00:01:12.723
+I can use CD.
+
+00:01:12.803 --> 00:01:16.697
+Now these two just take a little bit of time and practice to memorize them, and
+
+00:01:16.697 --> 00:01:20.788
+they&#x27;re all very terse insofar as the whole point of a command line interface is to
+
+00:01:20.788 --> 00:01:22.513
+let people navigate things quickly.
+
+00:01:23.399 --> 00:01:26.843
+As an aside, if you&#x27;re wondering how I type so darn fast, sometimes it&#x27;s just
+
+00:01:26.843 --> 00:01:28.319
+because I&#x27;m hitting the up arrow.
+
+00:01:28.319 --> 00:01:31.760
+It turns out that Linux will remember, if you configure it this way,
+
+00:01:31.760 --> 00:01:33.279
+all of your previous commands.
+
+00:01:33.279 --> 00:01:37.336
+So if you hit up, up, up, I can go through the past couple of hours of commands that
+
+00:01:37.336 --> 00:01:41.393
+I&#x27;ve typed, which is useful sometimes-- not for hours of commands but the past few--
+
+00:01:41.393 --> 00:01:43.229
+just to save yourself some keystrokes.
+
+00:01:43.229 --> 00:01:46.529
+And another trick in a terminal window is to do this.
+
+00:01:46.529 --> 00:01:52.254
+If I do ./ma and I get bored and I don&#x27;t want to type out &quot;rio,&quot; I can also just hit
+
+00:01:52.254 --> 00:01:56.889
+Tab, and it will autocomplete based on the characters that do match.
+
+00:01:56.889 --> 00:02:01.409
+So those kinds of tricks, too, will save you time over time.
+
+00:02:01.417 --> 00:02:04.329
+And there&#x27;s this feature generally known as command line arguments.
+
+00:02:04.329 --> 00:02:09.336
+This is a feature, not just of Python, but of languages more generally that allow
+
+00:02:09.336 --> 00:02:14.342
+you to provide input not when prompted inside of a program as happens whenever we
+
+00:02:14.342 --> 00:02:16.259
+call the Python function input.
+
+00:02:16.259 --> 00:02:20.621
+But rather, there&#x27;s this feature, command line arguments of programs, that allows
+
+00:02:20.621 --> 00:02:25.091
+you to provide arguments that is input to the program of just when you&#x27;re executing
+
+00:02:25.091 --> 00:02:26.169
+at the command line.
+
+00:02:26.169 --> 00:02:29.253
+So up until now, for instance, recall that we&#x27;ve generally
+
+00:02:29.253 --> 00:02:30.689
+run Python of something.py.
+
+00:02:30.689 --> 00:02:33.059
+For instance, Python of hello.py.
+
+00:02:33.059 --> 00:02:39.201
+And I&#x27;ve never once really executed any words or phrases after the name of the file,
+
+00:02:39.201 --> 00:02:40.079
+but I could.
+
+00:02:40.079 --> 00:02:45.307
+In fact, when you&#x27;re running programs in a command-like environment like we are, you
+
+00:02:45.307 --> 00:02:49.228
+can provide any number of words or numbers or phrases after the
+
+00:02:49.228 --> 00:02:50.909
+command that you&#x27;re typing.
+
+00:02:50.909 --> 00:02:55.719
+And all of those will somehow be passed in as inputs to the program itself.
+
+00:02:55.719 --> 00:02:59.560
+You don&#x27;t have to prompt the user for one thing at a time by
+
+00:02:59.560 --> 00:03:01.929
+manually calling that input function.

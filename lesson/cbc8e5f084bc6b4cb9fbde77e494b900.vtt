@@ -1,0 +1,208 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.636
+But there actually are real applications, and you might imagine this in the context
+
+00:00:03.636 --> 00:00:07.280
+of websites that allow for things like infinite scroll-- that if you&#x27;re on a social
+
+00:00:07.280 --> 00:00:10.924
+networking website that has a whole bunch of posts, you scroll to the bottom of the
+
+00:00:10.924 --> 00:00:13.822
+list of posts, and then it generates the new set of posts as well.
+
+00:00:13.822 --> 00:00:17.616
+Or you&#x27;re looking at news articles and you&#x27;re scrolling through news articles, and
+
+00:00:17.616 --> 00:00:21.410
+once you reach the bottom, it&#x27;ll load a whole new set of news articles without you
+
+00:00:21.410 --> 00:00:22.752
+having to go to another page.
+
+00:00:22.752 --> 00:00:23.982
+How is it doing that?
+
+00:00:23.982 --> 00:00:27.362
+Well, it&#x27;s a combination of the same types of ideas that we&#x27;ve been talking about.
+
+00:00:27.362 --> 00:00:31.443
+Number 1, the ability to detect when you&#x27;ve reached the end of the page using
+
+00:00:31.443 --> 00:00:35.895
+JavaScript to detect that you&#x27;re at the bottom of the page, and number 2, to be able
+
+00:00:35.895 --> 00:00:40.348
+to asynchronously load, using JavaScript, additional content-- fetch some additional
+
+00:00:40.348 --> 00:00:44.270
+page that has some additional content, some additional news articles, some
+
+00:00:44.270 --> 00:00:48.563
+additional posts, and whatnot-- and then take that information and manipulate the
+
+00:00:48.563 --> 00:00:51.372
+DOM to add that information to the existing web page.
+
+00:00:51.372 --> 00:00:56.145
+And that, ultimately, is what&#x27;s going to give us this power to be able to support
+
+00:00:56.145 --> 00:00:57.870
+something like infinite scroll.
+
+00:00:57.875 --> 00:01:01.967
+We start with the first post, so counter is going to keep track of what post we need
+
+00:01:01.967 --> 00:01:02.601
+to load next.
+
+00:01:02.601 --> 00:01:05.541
+By default, we&#x27;re just going to start by loading post number 1.
+
+00:01:05.541 --> 00:01:08.549
+We have a variable called quantity that&#x27;s going to tell us how many posts are we
+
+00:01:08.549 --> 00:01:09.451
+going to load at a time.
+
+00:01:09.451 --> 00:01:11.071
+Let&#x27;s just say load 20 posts at a time.
+
+00:01:11.071 --> 00:01:16.531
+So start with 1 to 20, then 21 to 40, 41 to 60, so on and so forth.
+
+00:01:16.531 --> 00:01:20.799
+And when DOM content has loaded, go ahead and just call this
+
+00:01:20.799 --> 00:01:22.791
+function that&#x27;s called load.
+
+00:01:22.791 --> 00:01:27.950
+And what the load function does is it figures out what the start and end should be,
+
+00:01:27.950 --> 00:01:33.110
+it fetches all the new posts, and then for each of the posts that comes back, is it
+
+00:01:33.110 --> 00:01:34.291
+figures out what ..
+
+00:01:34.291 --> 00:01:36.831
+So we&#x27;re asynchronously asking for new posts.
+
+00:01:36.831 --> 00:01:41.837
+And what the add_post function does is it creates a new div, populates the post
+
+00:01:41.837 --> 00:01:44.181
+inside of it, and adds it to the DOM.
+
+00:01:44.181 --> 00:01:48.712
+So now that we have these parts, the ability to load new posts as by fetching from
+
+00:01:48.712 --> 00:01:53.299
+some URL all of the posts that we care about, and then for each of those posts that
+
+00:01:53.299 --> 00:01:57.609
+comes back, add something new to the DOM as by creating a new HTML element and
+
+00:01:57.609 --> 00:02:01.311
+inserting it into the page, we have the ability to dynamically load
+
+00:02:01.311 --> 00:02:02.361
+all of these posts.
+
+00:02:02.361 --> 00:02:09.116
+So if I go not to /posts, but just to this default route, I&#x27;ll see that we have
+
+00:02:09.116 --> 00:02:12.621
+something like 20 posts that all show up.
+
+00:02:12.621 --> 00:02:14.031
+But just 20 posts.
+
+00:02:14.031 --> 00:02:20.128
+Because every time I call the load function, that is going to load the next set of
+
+00:02:20.128 --> 00:02:21.541
+posts, for example.
+
+00:02:21.541 --> 00:02:26.584
+And so what I can do is in the console, if I try running the load function just by
+
+00:02:26.584 --> 00:02:31.565
+calling it myself, press Return, after a second or so, the next set of posts show
+
+00:02:31.565 --> 00:02:33.471
+up-- 21 all the way through 40.
+
+00:02:33.471 --> 00:02:34.771
+I call load again.
+
+00:02:34.771 --> 00:02:38.271
+The next set of posts show up-- 41 through 60.
+
+00:02:38.271 --> 00:02:42.115
+20 posts at a time, all using that asynchronous JavaScript.
+
+00:02:42.266 --> 00:02:46.046
+But now what I&#x27;d like to happen is for all of this to happen on its own, without me
+
+00:02:46.046 --> 00:02:48.596
+having to intervene and manually write JavaScript calls.
+
+00:02:48.596 --> 00:02:54.236
+I would just like to say, well, the same type of logic as before-- window.onscroll.
+
+00:02:54.236 --> 00:03:00.068
+Lets go ahead and say if window.innerHeight plus window.scrollY is at least
+
+00:03:00.068 --> 00:03:06.599
+document.body.offsetHeight, meaning if I have scrolled to the end of the page, well,
+
+00:03:06.599 --> 00:03:10.176
+then just go ahead and call the load function.
+
+00:03:10.176 --> 00:03:11.546
+That&#x27;s all these lines are doing.
+
+00:03:11.546 --> 00:03:12.956
+Every time I scroll, we check.
+
+00:03:12.956 --> 00:03:14.706
+Did we scroll to the end of the page?
+
+00:03:14.706 --> 00:03:19.261
+And if we did scroll to the end of the page, then go ahead and load the
+
+00:03:19.261 --> 00:03:20.416
+next set of posts.
+
+00:03:20.416 --> 00:03:26.846
+So now I refresh the page, I see Post #1 all the way up through Post #20.
+
+00:03:26.846 --> 00:03:28.766
+Now watch what happens when I get to Post #20.
+
+00:03:28.766 --> 00:03:33.026
+If I scroll to the bottom, after a second, the next set of posts appears.
+
+00:03:33.026 --> 00:03:34.916
+I scroll to the bottom again, I&#x27;m at 40.
+
+00:03:34.916 --> 00:03:36.836
+And then after a second, the next set appears.
+
+00:03:36.836 --> 00:03:41.283
+Every time I scroll to the bottom, more posts are going to load after that, allowing
+
+00:03:41.283 --> 00:03:45.624
+me to effectively implement this idea of infinite scrolling by taking advantage of
+
+00:03:45.624 --> 00:03:49.912
+some JavaScript techniques, where I can check for when I&#x27;ve got to the end of the
+
+00:03:49.912 --> 00:03:54.359
+page and then dynamically do something as a result of that, something like load some
+
+00:03:54.359 --> 00:03:55.955
+additional pages onto the screen.

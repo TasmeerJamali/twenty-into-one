@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.108 --> 00:00:03.414
+We&#x27;ve used these a few times already, but let&#x27;s focus in a little more detail on
+
+00:00:03.414 --> 00:00:06.678
+what&#x27;s actually different in Scratch, if you wanted to create a variable called
+
+00:00:06.678 --> 00:00:09.778
+counter and set it equal to 0, you would use this orange puzzle piece here.
+
+00:00:09.988 --> 00:00:13.719
+In C, you would do something like this the type of the variable, the name of the
+
+00:00:13.719 --> 00:00:16.658
+variable, and then set it equal to the initial value semicolon.
+
+00:00:16.788 --> 00:00:20.584
+In Python, it&#x27;s going to be a little similar, but you can probably guess where we&#x27;re
+
+00:00:20.584 --> 00:00:21.308
+going with this.
+
+00:00:21.388 --> 00:00:23.828
+How is this line of code probably about to change?
+
+00:00:24.598 --> 00:00:28.979
+Yeah, Good, we&#x27;re not going to bother with in or the data type more generally, we&#x27;re
+
+00:00:28.979 --> 00:00:33.360
+just gonna say counter because obviously like a smart interpreter can just figure it
+
+00:00:33.360 --> 00:00:35.968
+out from context that you&#x27;re putting a 0 in there.
+
+00:00:35.978 --> 00:00:38.578
+It&#x27;s obviously an integer, and what else is about to go away?
+
+00:00:39.518 --> 00:00:40.508
+The semicolon.
+
+00:00:40.588 --> 00:00:44.227
+So this is the C version and voila, this now is the Python version and this is as
+
+00:00:44.227 --> 00:00:47.910
+silly as this example is, it&#x27;s kind of representative of how languages like Python
+
+00:00:47.910 --> 00:00:51.684
+just tend to be a little more programmer friendly because you just type less and get
+
+00:00:51.684 --> 00:00:52.538
+the same work done.
+
+00:00:52.542 --> 00:00:55.241
+I didn&#x27;t have to declare the type of the variable.
+
+00:00:55.241 --> 00:00:57.811
+So this too, for better or for worse, is a feature of Python.
+
+00:00:57.811 --> 00:00:59.911
+We&#x27;ll see that Python has data types.
+
+00:00:59.911 --> 00:01:04.424
+There are strings, there are ints, there are floats, but you don&#x27;t need to tell the
+
+00:01:04.424 --> 00:01:06.381
+interpreter what your variables are.
+
+00:01:06.381 --> 00:01:10.291
+Rather, Python as an interpreter will just figure it out from context.
+
+00:01:10.291 --> 00:01:14.743
+So if you&#x27;re assigning a variable called answer to what clearly is going to be a
+
+00:01:14.743 --> 00:01:17.971
+string, the type of that variable answer will be a string.
+
+00:01:17.971 --> 00:01:22.063
+If, though, you used get_int or something similar, the type of that variable might
+
+00:01:22.063 --> 00:01:23.011
+be an int, instead.
+
+00:01:23.011 --> 00:01:27.608
+So here too, a lot of the things that, why doesn&#x27;t the computer just figure it out?
+
+00:01:27.608 --> 00:01:29.491
+are baked into Python as features.
+
+00:01:30.148 --> 00:01:38.306
+In Python, I can have a list that contains ints, and floats, and strings, and other
+
+00:01:38.306 --> 00:01:41.648
+lists, and dicts, almost anything.
+
+00:01:41.648 --> 00:01:49.458
+So, in Python, it&#x27;s not this nice picture where the lists are all homogeneous.
+
+00:01:49.458 --> 00:01:53.678
+In many languages they are, by the way.
+
+00:01:53.678 --> 00:01:58.368
+And those languages would implement it exactly as I&#x27;ve outlined it
+
+00:01:58.368 --> 00:01:59.648
+on the board here.
+
+00:01:59.648 --> 00:02:03.068
+But what about languages where they&#x27;re not, like Python?
+
+00:02:04.669 --> 00:02:06.289
+So it&#x27;s completely heterogeneous types.
+
+00:02:12.259 --> 00:02:15.629
+So, of course, a particular list like in this case can be homogeneous.
+
+00:02:15.629 --> 00:02:18.982
+But the data structure has to be heterogeneous because, in fact, I
+
+00:02:18.982 --> 00:02:20.609
+can take that homogeneous thing.
+
+00:02:20.609 --> 00:02:23.619
+At any point, I can assign the third element to a string, right?
+
+00:02:23.619 --> 00:02:25.509
+And it has to support that.
+
+00:02:25.509 --> 00:02:30.899
+So think about what that means for how it has to be implemented in memory.
+
+00:02:30.899 --> 00:02:39.539
+So what this has to do-- so this is a list of-- in this case, three items.
+
+00:02:39.539 --> 00:02:41.849
+But what are those items?
+
+00:02:41.849 --> 00:02:46.268
+So if they can be an item of any type, they could be things that-- they could be
+
+00:02:46.268 --> 00:02:47.429
+another array, right?
+
+00:02:47.429 --> 00:02:50.469
+It could be of different sizes and so forth.
+
+00:02:50.469 --> 00:02:53.879
+You don&#x27;t want to have an array where everything is a different size, first of all.
+
+00:02:53.879 --> 00:03:02.297
+So it has to be this an array of pointers where the first pointer is 3, turned out
+
+00:03:02.297 --> 00:03:03.119
+to be 3.
+
+00:03:03.119 --> 00:03:04.619
+The next one is four.
+
+00:03:04.619 --> 00:03:09.509
+The next one is 2, all right?
+
+00:03:09.509 --> 00:03:10.589
+But it can&#x27;t just be that.
+
+00:03:10.589 --> 00:03:16.318
+It can&#x27;t just be pointer to-- if this is a you 64-bit number, it&#x27;s can&#x27;t just be
+
+00:03:16.318 --> 00:03:20.759
+pointer to one 64-bit value in memory, because it has to know.
+
+00:03:20.759 --> 00:03:23.189
+It has to somehow store what type the subject is.
+
+00:03:23.189 --> 00:03:26.819
+So there has to be a type tag this says this is an integer.
+
+00:03:32.199 --> 00:03:36.799
+And this one has to have a type tag that says it&#x27;s a string.
+
+00:03:36.799 --> 00:03:39.249
+So this is sometimes called the box.
+
+00:03:39.249 --> 00:03:45.919
+So you have a value, you have a type tag plus a value.
+
+00:03:46.551 --> 00:03:50.650
+Python was designed to be a little more versatile and flexible when it comes to some
+
+00:03:50.650 --> 00:03:54.554
+of these details, partly for writeability, to make it easier and faster to write
+
+00:03:54.554 --> 00:03:58.604
+code, partly for performance so that the program like Python doesn&#x27;t have to bother
+
+00:03:58.604 --> 00:04:01.971
+checking these kinds of details, we can just get right into the code.
+
+00:04:01.971 --> 00:04:07.106
+The reality, though, is that strong type checks do tend to be a good thing for the
+
+00:04:07.106 --> 00:04:08.671
+correctness of your code.
+
+00:04:08.671 --> 00:04:09.171
+Why?
+
+00:04:09.171 --> 00:04:14.118
+Because programs like mypy can find, before your code is even run, if there&#x27;s
+
+00:04:14.118 --> 00:04:15.981
+already known to be an error.
+
+00:04:15.981 --> 00:04:18.831
+And it tends to be good for defensive programming.
+
+00:04:18.831 --> 00:04:25.063
+So the situation essentially is that within the Python ecosystem, you can annotate
+
+00:04:25.063 --> 00:04:26.811
+your types in this way.
+
+00:04:26.811 --> 00:04:29.451
+You can use tools to use those type hints.
+
+00:04:29.451 --> 00:04:34.792
+But to date, Python itself does not enforce or expect to enforce these conventions.

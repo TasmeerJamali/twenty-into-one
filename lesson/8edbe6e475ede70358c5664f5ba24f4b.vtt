@@ -1,0 +1,316 @@
+WEBVTT
+
+00:00:00.437 --> 00:00:04.631
+All right, so now we&#x27;re setting out to measure these
+
+00:00:04.631 --> 00:00:07.697
+sodium and potassium conductances, OK?
+
+00:00:07.697 --> 00:00:10.207
+So how do we do that?
+
+00:00:10.207 --> 00:00:15.903
+So what we really want to do is to set-- we want to measure conductance, which is
+
+00:00:15.903 --> 00:00:18.787
+the relation between voltage and current.
+
+00:00:18.787 --> 00:00:24.860
+So we&#x27;d like to do is to be able to set the voltage at a certain level and measure
+
+00:00:24.860 --> 00:00:28.267
+the current that flows through these channels.
+
+00:00:28.267 --> 00:00:31.807
+So you really want to plot the IV curve, right?
+
+00:00:31.807 --> 00:00:35.014
+You want to set the voltage, measure the current, and do that at
+
+00:00:35.014 --> 00:00:36.517
+a bunch of different voltages.
+
+00:00:36.517 --> 00:00:44.875
+And you recall that the conductance is basically just the slope of that curve,
+
+00:00:44.875 --> 00:00:46.697
+right, that line.
+
+00:00:46.697 --> 00:00:51.570
+So the job is set voltage, measure current, extract conductance.
+
+00:00:51.922 --> 00:00:58.398
+Now, the problem with that is that as soon as you set the voltage of the axon
+
+00:00:58.398 --> 00:01:04.202
+somewhere up here in an interesting range, the thing begins to spike.
+
+00:01:04.202 --> 00:01:08.572
+And then the voltage is no longer constant, right?
+
+00:01:08.572 --> 00:01:13.644
+So it becomes really hard to make measurements like this if you depolarize the cell
+
+00:01:13.644 --> 00:01:17.922
+a little bit to set try to set the voltage and all of a sudden, it&#x27;s .
+
+00:01:17.922 --> 00:01:20.362
+It&#x27;s generating spikes.
+
+00:01:20.362 --> 00:01:21.692
+So what do you do?
+
+00:01:21.692 --> 00:01:25.852
+So the trick is to develop a device called a voltage clamp.
+
+00:01:25.852 --> 00:01:31.364
+This thing basically holds the-- so, look, if the action potential were really,
+
+00:01:31.364 --> 00:01:35.062
+really slow, then you could actually set the voltage.
+
+00:01:35.062 --> 00:01:39.292
+You could change the current being injected into the cell by hand.
+
+00:01:39.292 --> 00:01:41.922
+You say, OK, I&#x27;m trying to set the voltage at zero.
+
+00:01:41.922 --> 00:01:44.632
+Oh, it got a little bit too high, so I turn the current down.
+
+00:01:44.632 --> 00:01:48.262
+Now the voltage has gone too low, so now I turn the current up.
+
+00:01:48.262 --> 00:01:54.036
+You could do it by hand if the action potential were super slow, if it took a minute
+
+00:01:54.036 --> 00:01:55.342
+to generate, right?
+
+00:01:55.342 --> 00:01:57.682
+But the action potential takes a millisecond.
+
+00:01:57.682 --> 00:01:59.902
+So that&#x27;s just too fast for you to follow.
+
+00:01:59.902 --> 00:02:04.732
+So you just make a little electrical circuit that does that job for you.
+
+00:02:04.732 --> 00:02:07.873
+It uses feedback to set the voltage where you want.
+
+00:02:07.875 --> 00:02:09.112
+So don&#x27;t get confused here.
+
+00:02:09.112 --> 00:02:16.432
+That G is gain, not conductance, just for the next few slides.
+
+00:02:16.432 --> 00:02:17.672
+So how does this work?
+
+00:02:17.672 --> 00:02:24.092
+You can see that if the membrane potential is less than the command voltage, then
+
+00:02:24.092 --> 00:02:27.182
+the output voltage is positive and big.
+
+00:02:27.182 --> 00:02:32.711
+That drives current into the cell, which increases the membrane potential and makes
+
+00:02:32.711 --> 00:02:34.842
+it approach the command voltage.
+
+00:02:34.842 --> 00:02:40.714
+If the membrane potential is larger than the command voltage, then this thing-- this
+
+00:02:40.714 --> 00:02:42.112
+is bigger than this.
+
+00:02:42.112 --> 00:02:43.782
+So this is negative.
+
+00:02:43.782 --> 00:02:48.582
+And that pulls current out of the neuron and decreases the membrane potential.
+
+00:02:48.582 --> 00:02:52.226
+And in both cases, the membrane potential is being pulled
+
+00:02:52.226 --> 00:02:53.952
+toward the command voltage.
+
+00:02:53.952 --> 00:03:00.512
+And you can show, if you just plug in these variables into a couple of equations,
+
+00:03:00.512 --> 00:03:07.234
+that as long as the gain is big enough, the membrane potential is forced to be very
+
+00:03:07.234 --> 00:03:09.582
+close to the command voltage.
+
+00:03:09.582 --> 00:03:12.012
+All right, so that&#x27;s the voltage clamp.
+
+00:03:12.012 --> 00:03:16.836
+It drives whatever current is necessary to clamp the voltage of the
+
+00:03:16.836 --> 00:03:18.852
+cell at the command voltage.
+
+00:03:18.852 --> 00:03:24.612
+And then what we do is during an experiment, we step the command voltage around.
+
+00:03:24.612 --> 00:03:26.292
+The cell tries to spike.
+
+00:03:26.292 --> 00:03:27.432
+Those currents turn on.
+
+00:03:27.432 --> 00:03:33.388
+The cell tries to spike, but this thing keeps the voltage locked at whatever it is
+
+00:03:33.388 --> 00:03:35.712
+that you want the voltage to be.
+
+00:03:35.712 --> 00:03:38.622
+And then you measure the amount of current required.
+
+00:03:38.622 --> 00:03:44.811
+You just measure the amount of current flowing through this resistor here that&#x27;s
+
+00:03:44.811 --> 00:03:47.982
+required to hold the cell at any voltage.
+
+00:03:48.267 --> 00:03:52.151
+OK, so now let&#x27;s get to the actual voltage clamp experiment that
+
+00:03:52.151 --> 00:03:53.547
+Hodgkin and Huxley did.
+
+00:03:53.547 --> 00:03:56.798
+Here, we have two wires in our cell-- one to measure voltage and the
+
+00:03:56.798 --> 00:03:58.137
+other one to inject current.
+
+00:03:58.137 --> 00:03:59.797
+That&#x27;s exactly what they did.
+
+00:03:59.797 --> 00:04:01.057
+There&#x27;s one wire here.
+
+00:04:01.057 --> 00:04:02.307
+That&#x27;s a little piece of axon.
+
+00:04:02.307 --> 00:04:05.607
+You can literally cut the squid open, find that axon.
+
+00:04:05.607 --> 00:04:09.297
+It&#x27;s a big, white-looking tube about a millimeter across.
+
+00:04:09.297 --> 00:04:14.037
+Cut two pieces of it, take two wires, stick one in each end.
+
+00:04:14.037 --> 00:04:18.397
+I drew it like this, but if you did it that way, they&#x27;d probably short together.
+
+00:04:18.397 --> 00:04:20.697
+So then one of those measures the voltage.
+
+00:04:20.697 --> 00:04:25.737
+You set a command, and the other wire allows you to inject current inside the axon.
+
+00:04:25.737 --> 00:04:29.787
+And then you seal the ends with a little bit of Vaseline.
+
+00:04:29.787 --> 00:04:30.287
+Yes?
+
+00:04:30.287 --> 00:04:32.107
+Sorry, what is the command VC?
+
+00:04:32.107 --> 00:04:38.197
+VC is the command voltage that you&#x27;re trying to set the inside of the cell to.
+
+00:04:38.197 --> 00:04:43.435
+Remember, here, we&#x27;re setting the-- VC is what you&#x27;re
+
+00:04:43.435 --> 00:04:46.597
+controlling as the experimenter.
+
+00:04:46.597 --> 00:04:49.317
+You&#x27;re setting the voltage with that command.
+
+00:04:53.577 --> 00:05:00.044
+So the voltage clamp then holds the inside of the cell at that command voltage, and
+
+00:05:00.044 --> 00:05:04.017
+then you&#x27;re measuring the current with this device.
+
+00:05:04.017 --> 00:05:08.402
+There&#x27;s a readout that tells you how much current it&#x27;s putting into the cell, or it
+
+00:05:08.402 --> 00:05:11.307
+goes onto an oscilloscope, because it&#x27;s time dependent.
+
+00:05:12.667 --> 00:05:14.815
+Now we&#x27;re going to turn to time dependence.
+
+00:05:17.665 --> 00:05:21.469
+So you can see that the time dependence-- so this driving
+
+00:05:21.469 --> 00:05:23.605
+potential, that&#x27;s just constant.
+
+00:05:23.605 --> 00:05:26.975
+That just depends on the voltage and the reversal potential.
+
+00:05:26.975 --> 00:05:32.585
+And so we can separate out-- this thing is just any time dependence this has is
+
+00:05:32.585 --> 00:05:35.995
+dependent on the time dependence of the voltage.
+
+00:05:35.995 --> 00:05:39.805
+But in our voltage clamp experiments, the voltage is constant.
+
+00:05:39.805 --> 00:05:41.455
+So this thing is constant.
+
+00:05:41.455 --> 00:05:46.608
+So any time dependence current has to be due to time dependence
+
+00:05:46.608 --> 00:05:48.735
+of the conductance, right?
+
+00:05:48.735 --> 00:05:53.771
+And what that means is we can just look at the shape of this potassium current--
+
+00:05:53.771 --> 00:05:56.605
+remember, this is the potassium current here.
+
+00:05:56.605 --> 00:06:01.225
+That time dependence is just due to time dependence of the conductance.
+
+00:06:01.225 --> 00:06:02.505
+Does that make sense?
+
+00:06:02.505 --> 00:06:06.745
+So what&#x27;s happening is the potassium conductance is starting at zero.
+
+00:06:06.745 --> 00:06:12.690
+The moment you step the voltage up, that thing begins to grow gradually and then
+
+00:06:12.690 --> 00:06:16.555
+runs up to a constant potassium conductance in time.
+
+00:06:16.555 --> 00:06:21.175
+It starts off, ramps up, and then becomes constant, all right?
+
+00:06:21.175 --> 00:06:24.955
+So that&#x27;s the time dependence.
+
+00:06:24.955 --> 00:06:29.175
+Sort of gracefully turns on.
+
+00:06:29.175 --> 00:06:33.077
+That process of turning on is called activation.

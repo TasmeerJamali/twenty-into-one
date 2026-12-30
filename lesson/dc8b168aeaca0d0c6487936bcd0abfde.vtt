@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.798
+Now, if you ever used programs like Microsoft Excel or Google Sheets or Numbers,
+
+00:00:05.798 --> 00:00:10.077
+you&#x27;re probably familiar with the basic idea of a database.
+
+00:00:10.077 --> 00:00:12.827
+A database consists of a couple of different levels of hierarchy.
+
+00:00:12.827 --> 00:00:14.247
+Within a database, we have tables.
+
+00:00:14.247 --> 00:00:17.377
+And within each of those tables, we have rows and columns.
+
+00:00:17.377 --> 00:00:21.624
+And if you are familiar with Excel, or perhaps even if you&#x27;re not, let&#x27;s take a
+
+00:00:21.624 --> 00:00:26.033
+quick second and I can draw this analogy for you about what a database, a table, a
+
+00:00:26.033 --> 00:00:26.947
+row, a column is.
+
+00:00:26.947 --> 00:00:31.947
+And then we can translate that in just a moment to the same idea in SQL.
+
+00:00:31.947 --> 00:00:36.017
+So on my screen here, I&#x27;ve opened up an Excel file.
+
+00:00:36.017 --> 00:00:40.895
+And across the top here, you see I have these letters-- A, B, C, D, E.
+
+00:00:40.895 --> 00:00:41.505
+These would
+
+00:00:41.505 --> 00:00:43.647
+be different columns in my file.
+
+00:00:43.647 --> 00:00:47.047
+Down the left side, I have numbered rows, where I might put information.
+
+00:00:47.047 --> 00:00:50.377
+So, for example, I might just put my name here in cell A1.
+
+00:00:50.377 --> 00:00:52.917
+So it&#x27;s in the A column in the first row.
+
+00:00:52.917 --> 00:00:56.654
+Now, down at the bottom left is a feature that you may not have used too much if you
+
+00:00:56.654 --> 00:00:58.077
+don&#x27;t use Excel very frequently.
+
+00:00:58.077 --> 00:00:59.907
+But there&#x27;s these notions of sheets.
+
+00:00:59.907 --> 00:01:02.307
+Sheets are sort of akin to different tables.
+
+00:01:02.307 --> 00:01:05.851
+Notice that when I switch to sheet 2, the data that was in sheet 1, my
+
+00:01:05.851 --> 00:01:07.117
+name, is no longer there.
+
+00:01:07.117 --> 00:01:11.247
+So each sheet has its own unique set of rows and columns.
+
+00:01:11.247 --> 00:01:15.727
+But all of these sheets are still bound up in one single file called Book 1.
+
+00:01:15.727 --> 00:01:20.092
+So the analogy here is that Book 1 is our database, which contains a different
+
+00:01:20.092 --> 00:01:23.337
+number of tables, which in Excel parlance is just a sheet.
+
+00:01:23.337 --> 00:01:27.906
+And each sheet has columns that we can put data in and rows that we can
+
+00:01:27.906 --> 00:01:29.120
+put data in, as well.
+
+00:01:29.125 --> 00:01:31.722
+Now one of these is this idea of scale.
+
+00:01:31.722 --> 00:01:35.022
+So let&#x27;s say you are a Google or an Instagram.
+
+00:01:35.022 --> 00:01:39.306
+You&#x27;re trying to store not just tens of thousands of users or hundreds of thousands
+
+00:01:39.306 --> 00:01:42.042
+but literally millions of users or billions of users.
+
+00:01:42.042 --> 00:01:46.515
+And with that kind of scale may be better served by a database to
+
+00:01:46.515 --> 00:01:48.442
+store that much information.
+
+00:01:48.442 --> 00:01:53.601
+Another reason to move from spreadsheets to databases is the idea of being able to
+
+00:01:53.601 --> 00:01:55.362
+update data more frequently.
+
+00:01:55.362 --> 00:01:59.429
+Maybe you&#x27;re a Twitter of the world, and you&#x27;re trying to have others tweet multiple
+
+00:01:59.429 --> 00:02:00.252
+times per second.
+
+00:02:00.252 --> 00:02:04.230
+Well, a database can handle that kind of capacity much better
+
+00:02:04.230 --> 00:02:06.252
+than a spreadsheet could alone.
+
+00:02:06.252 --> 00:02:10.372
+And a third reason to move beyond this might be speed.
+
+00:02:10.372 --> 00:02:14.002
+Let&#x27;s say I&#x27;m trying to look up some piece of information in my database.
+
+00:02:14.002 --> 00:02:17.862
+Well, I could do that much faster with a database than I could with a spreadsheet.
+
+00:02:17.862 --> 00:02:21.380
+You could think of yourself using Command-F or Control-F to find a piece of
+
+00:02:21.380 --> 00:02:24.522
+information in your spreadsheet, going one by one through the rows.
+
+00:02:24.522 --> 00:02:29.138
+A database gives you access to more kinds of algorithms you could use to search this
+
+00:02:29.138 --> 00:02:30.732
+data much faster, ultimately.
+
+00:02:30.792 --> 00:02:34.710
+It turns out that one of the other values of a relational database vis a vis
+
+00:02:34.710 --> 00:02:39.026
+something like a spreadsheet is that you can actually tell the database in advance
+
+00:02:39.026 --> 00:02:40.920
+how to optimize for certain queries.
+
+00:02:41.070 --> 00:02:42.820
+This is not the case for spreadsheets if you.
+
+00:02:42.880 --> 00:02:47.161
+Have a lot of data in Google spreadsheets or Microsoft Excel or Apple Numbers, tens
+
+00:02:47.161 --> 00:02:50.770
+of thousands of rows, hundreds of thousands of rows, millions of rows.
+
+00:02:50.830 --> 00:02:54.278
+Your computer&#x27;s going to slow to a crawl, and at some point those software packages
+
+00:02:54.278 --> 00:02:57.685
+are just going to say sorry file is too big, and they&#x27;re certainly not going to be
+
+00:02:57.685 --> 00:02:59.180
+terribly fast at searching the data.
+
+00:02:59.390 --> 00:03:04.146
+But with a SQL database and relational databases more generally, you are as much the
+
+00:03:04.146 --> 00:03:07.260
+architect of it as you are the user of it in this case.
+
+00:03:07.390 --> 00:03:10.260
+And so you can tell the database in advance if you want to.
+
+00:03:10.970 --> 00:03:13.910
+Optimize for certain queries like select statements.
+
+00:03:13.990 --> 00:03:18.706
+So for instance, let me go back to VS code here and just for the sake of discussion,
+
+00:03:18.706 --> 00:03:23.140
+let&#x27;s time how long it takes to find all of the shows whose name is the Office.
+
+00:03:23.310 --> 00:03:27.551
+I&#x27;m gonna use a SQL like command called Timer and I&#x27;m gonna set it to on, and this
+
+00:03:27.551 --> 00:03:31.170
+is just now going to tell me for every command I run how long it took.
+
+00:03:31.430 --> 00:03:35.731
+I&#x27;m gonna now select everything from the show&#x27;s table where the title of the show
+
+00:03:35.731 --> 00:03:37.430
+equals quote unquote the office.
+
+00:03:37.910 --> 00:03:44.860
+Semicolon Enter and that query took, let&#x27;s say in real terms 0.042 seconds.
+
+00:03:45.030 --> 00:03:45.950
+That&#x27;s crazy fast.
+
+00:03:46.070 --> 00:03:47.110
+Like it&#x27;s less than a second.
+
+00:03:47.190 --> 00:03:51.180
+I mean it&#x27;s truly a split second, so no big deal, but it&#x27;s a fairly simple query.
+
+00:03:51.390 --> 00:03:53.600
+But I bet we could optimize even this.
+
+00:03:53.710 --> 00:03:56.820
+Now why would you want to optimize even queries that are already pretty fast?
+
+00:03:56.950 --> 00:04:00.441
+Well, if they&#x27;re very commonly being executed, and I dare say someone going to
+
+00:04:00.441 --> 00:04:04.110
+IMDb.com and searching for The Office or any TV show, like that&#x27;s the common case.
+
+00:04:04.190 --> 00:04:05.070
+People are looking for TV.
+
+00:04:05.210 --> 00:04:09.184
+Shows, movies, actors, and so forth, it&#x27;d be nice to use as little amount of time to
+
+00:04:09.184 --> 00:04:10.840
+answer those questions as possible.
+
+00:04:10.870 --> 00:04:11.260
+Why?
+
+00:04:11.510 --> 00:04:14.313
+One, it makes for happier customers and users because you&#x27;re getting
+
+00:04:14.313 --> 00:04:15.260
+them the answer faster.
+
+00:04:15.470 --> 00:04:20.306
+Two, it saves you money because presumably if you&#x27;ve spent $1000 for a server and
+
+00:04:20.306 --> 00:04:25.202
+that server has a certain amount of RAM, a certain speed CPU or brain, it can only
+
+00:04:25.202 --> 00:04:29.500
+do so many searches per unit of time per second, per minute or the like.
+
+00:04:29.670 --> 00:04:32.362
+So wouldn&#x27;t it be nice if all of those searches is faster.

@@ -1,0 +1,334 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.660
+And it turns out that the strategy for doing this, inspired by the domain of
+
+00:00:03.660 --> 00:00:06.122
+calculus, is a technique called gradient descent.
+
+00:00:06.122 --> 00:00:10.899
+And what gradient descent is, it is an algorithm for minimizing loss when you&#x27;re
+
+00:00:10.899 --> 00:00:12.452
+training a neural network.
+
+00:00:12.452 --> 00:00:17.165
+And recall that loss refers to how bad our hypothesis function happens to be, that
+
+00:00:17.165 --> 00:00:21.764
+we can define certain loss functions, and we saw some examples of loss functions
+
+00:00:21.764 --> 00:00:26.248
+last time that just give us a number for any particular hypothesis, saying how
+
+00:00:26.248 --> 00:00:27.972
+poorly does it model the data?
+
+00:00:27.972 --> 00:00:30.212
+How many examples does it get wrong?
+
+00:00:30.212 --> 00:00:33.832
+How are they worse or less bad as compared to other hypothesis
+
+00:00:33.832 --> 00:00:35.642
+functions that we might define?
+
+00:00:35.642 --> 00:00:39.223
+And this loss function is just a mathematical function, and when you have a
+
+00:00:39.223 --> 00:00:43.138
+mathematical function, in calculus, what you could do is calculate something known
+
+00:00:43.138 --> 00:00:45.812
+as the gradient, which you can think of is like a slope.
+
+00:00:45.812 --> 00:00:49.502
+It&#x27;s the direction the loss function is moving at any particular point.
+
+00:00:49.502 --> 00:00:54.553
+And what it&#x27;s going to tell us is in which direction should we be moving these
+
+00:00:54.553 --> 00:00:57.662
+weights in order to minimize the amount of loss?
+
+00:00:57.662 --> 00:01:01.022
+And so generally speaking-- we won&#x27;t get into the calculus of it-- but the
+
+00:01:01.022 --> 00:01:04.382
+high-level idea for gradient descent is going to look something like this.
+
+00:01:04.382 --> 00:01:07.719
+If we want to train a neural network, we&#x27;ll go ahead and start just
+
+00:01:07.719 --> 00:01:09.362
+by choosing the weights randomly.
+
+00:01:09.362 --> 00:01:12.722
+Just pick random weights for all of the weights in the neural network.
+
+00:01:12.722 --> 00:01:16.305
+And then we&#x27;ll use the input data that we have access to in order to train the
+
+00:01:16.305 --> 00:01:19.382
+network in order to figure out what the weights should actually be.
+
+00:01:19.382 --> 00:01:22.002
+So we&#x27;ll repeat this process again and again.
+
+00:01:22.002 --> 00:01:25.058
+The first step is we&#x27;re going to calculate the gradient based on all
+
+00:01:25.058 --> 00:01:25.912
+of the data points.
+
+00:01:25.912 --> 00:01:30.299
+So we&#x27;ll look at all the data and figure out what the gradient is at the place where
+
+00:01:30.299 --> 00:01:34.424
+we currently are-- for the current setting of the weights-- which means that in
+
+00:01:34.424 --> 00:01:38.759
+which direction should we move the weights in order to minimize the total amount of
+
+00:01:38.759 --> 00:01:40.952
+loss in order to make our solution better?
+
+00:01:40.952 --> 00:01:45.063
+And once we&#x27;ve calculated that gradient-- which direction we should move in the loss
+
+00:01:45.063 --> 00:01:49.027
+function-- well, then we can just update those weights according to the gradient,
+
+00:01:49.027 --> 00:01:52.893
+take a small step in the direction of those weights in order to try to make our
+
+00:01:52.893 --> 00:01:54.312
+solution a little bit better.
+
+00:01:54.312 --> 00:01:57.824
+And the size of the step that we take, that&#x27;s going to vary, and you can choose that
+
+00:01:57.824 --> 00:01:59.660
+when you&#x27;re training a particular neural network.
+
+00:01:59.667 --> 00:02:07.720
+So from the basic gradient descent formula, which we all know-- let me just write
+
+00:02:07.720 --> 00:02:12.277
+that down-- the new point is the old point.
+
+00:02:12.277 --> 00:02:17.647
+We&#x27;re going downwards, so with a minus sign that&#x27;s the step size.
+
+00:02:17.647 --> 00:02:22.387
+And we compute the gradient at XK.
+
+00:02:22.387 --> 00:02:27.937
+So we&#x27;re descending in the direction of the negative gradient.
+
+00:02:27.937 --> 00:02:34.597
+And that&#x27;s the basic formula, and is in every book studied.
+
+00:02:35.292 --> 00:02:42.563
+And then you know, looking ahead, that for problems of machine learning, they&#x27;re so
+
+00:02:42.563 --> 00:02:47.764
+large that the gradient-- we have so many variables-- all
+
+00:02:47.764 --> 00:02:50.319
+those weights are variables.
+
+00:02:50.319 --> 00:02:55.999
+And that could-- hundreds of thousands is not uncommon.
+
+00:02:55.999 --> 00:03:02.478
+So then the gradient becomes a pretty big calculation, and we just don&#x27;t have to do
+
+00:03:02.478 --> 00:03:03.649
+it all at once.
+
+00:03:03.649 --> 00:03:13.202
+We don&#x27;t have to change-- so XK is a vector of all the weights, or-- and using-- and
+
+00:03:13.202 --> 00:03:18.319
+our equations are matching the training data.
+
+00:03:18.319 --> 00:03:22.869
+So we don&#x27;t have to use all the training data at once, and we don&#x27;t.
+
+00:03:22.869 --> 00:03:27.549
+We take a batch of training data, like one.
+
+00:03:27.549 --> 00:03:32.499
+But that&#x27;s sort of inefficient in the opposite direction, to do them one at a time.
+
+00:03:32.499 --> 00:03:37.667
+So we don&#x27;t know want to do them one at a time, but we don&#x27;t want to do all million
+
+00:03:37.667 --> 00:03:38.289
+at a time.
+
+00:03:38.289 --> 00:03:42.159
+So the compromise is a mini batch.
+
+00:03:42.159 --> 00:03:51.675
+So stochastic gradient descent does a mini batch at a time-- a mini batch of
+
+00:03:51.675 --> 00:03:57.309
+training, of samples training data each step.
+
+00:04:01.199 --> 00:04:09.079
+And it can choose them stochastically-- meaning randomly, or more systematically--
+
+00:04:09.079 --> 00:04:11.769
+but we do a batch at a time.
+
+00:04:12.292 --> 00:04:18.398
+But maybe let&#x27;s first just look at a comparison of SGD with gradient
+
+00:04:18.398 --> 00:04:21.469
+descent in this guy&#x27;s simulation.
+
+00:04:24.529 --> 00:04:31.076
+So this is that MATLAB code of gradient descent, and this is just
+
+00:04:31.076 --> 00:04:34.399
+a simulation of gradient descent.
+
+00:04:34.399 --> 00:04:38.171
+As you pick a different step size, that gamma in there, you
+
+00:04:38.171 --> 00:04:39.769
+move towards the optimum.
+
+00:04:39.769 --> 00:04:46.609
+If the step size is small, you make many small steps, and you keep making slow
+
+00:04:46.609 --> 00:04:49.239
+progress, and you reach there.
+
+00:04:49.239 --> 00:04:52.819
+That&#x27;s for a well-conditioned problem and an ill-conditioned problem.
+
+00:04:52.819 --> 00:04:54.589
+It takes you even larger.
+
+00:04:54.589 --> 00:04:59.719
+In a neural network type problem which is nonconvex, you have to typically work with
+
+00:04:59.719 --> 00:05:00.879
+smaller step sizes.
+
+00:05:00.879 --> 00:05:03.379
+And if you take bigger ones, you can get crazy oscillations.
+
+00:05:03.379 --> 00:05:06.319
+But that&#x27;s gradient descent.
+
+00:05:06.319 --> 00:05:12.759
+In comparison, let&#x27;s hope that this loads correctly.
+
+00:05:12.759 --> 00:05:16.527
+Well, there&#x27;s even a picture of Robbins, who was a co-discoverer
+
+00:05:16.527 --> 00:05:18.529
+of the stochastic gradient method.
+
+00:05:18.529 --> 00:05:24.684
+There&#x27;s a nice simulation, that instead of making that kind of deterministic
+
+00:05:24.684 --> 00:05:30.109
+descent-- after all, gradient descent is called &quot;gradient descent.&quot;
+
+00:05:30.109 --> 00:05:35.389
+At every step it descends-- it decreases the cost function.
+
+00:05:35.389 --> 00:05:39.049
+Stochastic gradient descent is actually a misnomer.
+
+00:05:39.049 --> 00:05:41.419
+At every step it doesn&#x27;t do any descent.
+
+00:05:41.419 --> 00:05:43.199
+It does not decrease the cost function.
+
+00:05:43.199 --> 00:05:46.969
+So you see, at every step, those are the contours of the cost function.
+
+00:05:46.969 --> 00:05:49.189
+Sometimes it goes up, sometimes it goes down.
+
+00:05:49.189 --> 00:05:54.994
+It fluctuates around, but it kind of stochastically still seems to be making
+
+00:05:54.994 --> 00:05:55.747
+progress towards the optimum.
+
+00:05:56.265 --> 00:06:03.015
+So what&#x27;s the problem with this gradient descent idea?
+
+00:06:03.015 --> 00:06:08.380
+It turns out, if you&#x27;re going down a narrow valley-- I don&#x27;t know, if you can sort
+
+00:06:08.380 --> 00:06:11.325
+of imagine a narrow valley toward the bottom.
+
+00:06:11.325 --> 00:06:15.405
+So here&#x27;s the bottom.
+
+00:06:15.405 --> 00:06:17.305
+Here&#x27;s your starting point.
+
+00:06:17.305 --> 00:06:22.935
+And this is-- you have to have think of this as a bowl.
+
+00:06:22.935 --> 00:06:29.220
+So the bowl is-- or the two eigenvalues, you could say-- are 1 and
+
+00:06:29.220 --> 00:06:31.125
+a very small number.
+
+00:06:31.125 --> 00:06:34.035
+The bowl is long and thin.
+
+00:06:34.035 --> 00:06:35.175
+Are you with me?
+
+00:06:35.175 --> 00:06:37.665
+Imagine a long, thin bowl.
+
+00:06:37.665 --> 00:06:40.655
+Then what happens for that case?
+
+00:06:40.655 --> 00:06:43.545
+You take the steepest descent.
+
+00:06:43.545 --> 00:06:48.225
+But you cross the valley, and very soon, you&#x27;re climbing again.
+
+00:06:48.225 --> 00:06:56.996
+So you take very, very small steps, just staggering back and forth across this and
+
+00:06:56.996 --> 00:07:02.345
+getting slowly, but too slowly, toward the bottom.
+
+00:07:02.345 --> 00:07:08.165
+So that&#x27;s why things have got to be improved.
+
+00:07:08.165 --> 00:07:17.369
+If you have a very small eigenvalue and a very large eigenvalue, those tell you the
+
+00:07:17.369 --> 00:07:20.585
+shape of the bowl, of course.
+
+00:07:20.585 --> 00:07:27.935
+And many cases will be like that-- have a small and a large eigenvalue.
+
+00:07:27.935 --> 00:07:30.065
+And then you&#x27;re spending all your time.
+
+00:07:30.065 --> 00:07:35.015
+You&#x27;re quickly going up the other side, down, up, down, up, down.
+
+00:07:35.015 --> 00:07:38.325
+And you need a new idea.

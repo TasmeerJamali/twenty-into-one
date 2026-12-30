@@ -1,0 +1,274 @@
+WEBVTT
+
+00:00:00.055 --> 00:00:03.725
+And the last thing we&#x27;ll take a look at is this idea of authentication.
+
+00:00:03.725 --> 00:00:06.265
+That on many websites, we want some method of authentication.
+
+00:00:06.265 --> 00:00:09.415
+Some ability for users to be able to log in and log out.
+
+00:00:09.415 --> 00:00:12.985
+For Django to remember who a particular user happens to be.
+
+00:00:12.985 --> 00:00:16.935
+And what we&#x27;re going to do now is introduce an application that lets us interact
+
+00:00:16.935 --> 00:00:18.515
+with this authentication method.
+
+00:00:18.515 --> 00:00:22.196
+Because Django has a whole bunch of authentication features built right into the
+
+00:00:22.196 --> 00:00:25.878
+framework that we can take advantage of so that we don&#x27;t need to rewrite all the
+
+00:00:25.878 --> 00:00:29.605
+logic for how do you log someone in, and what does it mean to represent the user.
+
+00:00:29.605 --> 00:00:32.305
+Django has done a whole lot of that for us.
+
+00:00:32.542 --> 00:00:37.226
+So if the user is not authenticated, then we&#x27;re going to redirect them to the log in
+
+00:00:37.226 --> 00:00:39.954
+view, where what is the log in view going to do?
+
+00:00:39.954 --> 00:00:47.654
+Well, the log in view for now, let&#x27;s just go ahead and render users/login.html.
+
+00:00:47.654 --> 00:00:50.764
+Some form where the user can log themselves in.
+
+00:00:50.764 --> 00:00:52.334
+We&#x27;ll need to create some templates.
+
+00:00:52.334 --> 00:00:56.474
+I&#x27;ll create a templates folder inside of which is a user&#x27;s folder.
+
+00:00:56.474 --> 00:01:02.184
+Inside of which we&#x27;ll just create a basic layout, as we&#x27;ve done multiple times now.
+
+00:01:02.184 --> 00:01:05.994
+This is, again, going to be the general structure for pages in this app.
+
+00:01:05.994 --> 00:01:11.919
+Title will be users, and the body will just have a block called body that I can
+
+00:01:11.919 --> 00:01:14.394
+later fill in with other content.
+
+00:01:14.394 --> 00:01:21.188
+And now that I have this HTML layout, I can go ahead and create a new file called
+
+00:01:21.188 --> 00:01:26.054
+login.html, where login.html will extend user/layout.html.
+
+00:01:26.054 --> 00:01:32.604
+And inside the body block, I can just display in HTML form.
+
+00:01:32.604 --> 00:01:37.439
+So I can say something like, I would like for there to be a form, whose action, when
+
+00:01:37.439 --> 00:01:42.217
+I submit the forum-- let&#x27;s go ahead and still go to the log in URL, but let&#x27;s do so
+
+00:01:42.217 --> 00:01:43.944
+using the post request method.
+
+00:01:43.944 --> 00:01:46.104
+Again, I&#x27;m logging in, I&#x27;m submitting a form.
+
+00:01:46.104 --> 00:01:49.718
+Generally, when you&#x27;re doing that, you want to submit form data via post, especially
+
+00:01:49.718 --> 00:01:51.354
+in the case of user name and password.
+
+00:01:51.354 --> 00:01:55.414
+Because if you do this sort of thing, you don&#x27;t want the user name and password to
+
+00:01:55.414 --> 00:01:58.584
+be passed in as get parameters because those show up in the URL.
+
+00:01:58.584 --> 00:02:02.514
+Our form will have our CSRF token for security as before.
+
+00:02:02.514 --> 00:02:06.785
+And input whose type is text, whose name is username, and just for user
+
+00:02:06.785 --> 00:02:11.599
+friendliness, let&#x27;s give it a placeholder also of user name so the user knows to
+
+00:02:11.599 --> 00:02:13.344
+type in their user name here.
+
+00:02:13.344 --> 00:02:17.970
+We&#x27;ll also have an input whose type is password, whose name is also password, and
+
+00:02:17.970 --> 00:02:22.711
+when an input&#x27;s type is password, that just means our HTML will know in the browser
+
+00:02:22.711 --> 00:02:26.480
+that chrome or Safari or whatnot will know to show the password as
+
+00:02:26.480 --> 00:02:28.194
+dots instead of as characters.
+
+00:02:28.194 --> 00:02:31.674
+And we&#x27;ll give that a placeholder of password.
+
+00:02:31.674 --> 00:02:35.994
+And then an input of type submit whose value is log in.
+
+00:02:36.405 --> 00:02:39.735
+In the log in view, there are two ways the log in view function could be called.
+
+00:02:39.735 --> 00:02:43.395
+One is via the get request method, meaning just show me the log in form.
+
+00:02:43.395 --> 00:02:46.975
+And one is via post, submit data to the log in form as well.
+
+00:02:46.975 --> 00:02:52.656
+So if the request method is post, well then, let me first get the user name which
+
+00:02:52.656 --> 00:02:56.865
+will be inside of the post data in a field called user name.
+
+00:02:56.865 --> 00:03:01.417
+And let me get the password, which will be in a field in the
+
+00:03:01.417 --> 00:03:03.845
+request.post inside of password.
+
+00:03:03.845 --> 00:03:07.785
+And now what I&#x27;d like to do is try to authenticate this user.
+
+00:03:07.785 --> 00:03:09.305
+And how do I go about doing that?
+
+00:03:09.305 --> 00:03:12.556
+Well, it turns out there are a couple of functions that Django has given to me that
+
+00:03:12.556 --> 00:03:13.065
+I can import.
+
+00:03:13.065 --> 00:03:17.335
+So from django.contrib.auth, auth for authentication.
+
+00:03:17.335 --> 00:03:20.125
+I&#x27;m going to import three functions we&#x27;re ultimately going to use.
+
+00:03:20.125 --> 00:03:23.795
+One is authenticate that checks if user name and password are correct.
+
+00:03:23.795 --> 00:03:28.545
+One is called log in, one is called log out.
+
+00:03:28.545 --> 00:03:32.065
+And I can now use those functions inside of this log in view here.
+
+00:03:32.065 --> 00:03:35.545
+After I&#x27;ve gotten the username and password, I&#x27;d like to authenticate the user.
+
+00:03:35.545 --> 00:03:38.195
+Check if the user name and password are correct.
+
+00:03:38.195 --> 00:03:43.920
+So I&#x27;ll go ahead and say user is equal to authenticate request username is the
+
+00:03:43.920 --> 00:03:46.415
+username password equals password.
+
+00:03:46.415 --> 00:03:47.965
+And so authenticate is a function.
+
+00:03:47.965 --> 00:03:53.060
+Just takes the request, takes a user name, takes a password, and if the user name
+
+00:03:53.060 --> 00:03:57.275
+and password are valid, they give me back who the user actually is.
+
+00:03:57.275 --> 00:04:02.981
+And as long as the user is not none, that means the authentication was successful,
+
+00:04:02.981 --> 00:04:05.695
+and I can go ahead and log the user in.
+
+00:04:05.695 --> 00:04:07.195
+How do I log the user in?
+
+00:04:07.195 --> 00:04:09.625
+I use the log in function the Django gives me.
+
+00:04:09.625 --> 00:04:13.055
+Logging in with this request, this user.
+
+00:04:13.055 --> 00:04:15.475
+And now I can go ahead and redirect them.
+
+00:04:15.475 --> 00:04:19.675
+HttpResponseRedirect the user back to the index route.
+
+00:04:19.675 --> 00:04:22.445
+Back to the original route that the user started out as.
+
+00:04:22.445 --> 00:04:24.025
+And so that&#x27;s if the user is not none.
+
+00:04:24.025 --> 00:04:26.065
+If the authentication was successful.
+
+00:04:26.065 --> 00:04:29.755
+But otherwise, if the authentication failed, what should I do?
+
+00:04:29.755 --> 00:04:34.885
+Well, let me go ahead and render the same users login page again.
+
+00:04:35.444 --> 00:04:40.059
+Now, last thing we need to add, which still doesn&#x27;t yet exist, is a way to actually
+
+00:04:40.059 --> 00:04:41.004
+log the user out.
+
+00:04:41.004 --> 00:04:45.388
+And it turns out that just as Django has a log in function, Django also has a log
+
+00:04:45.388 --> 00:04:49.934
+out function that handles log out for us so we don&#x27;t need to implement it ourselves.
+
+00:04:49.934 --> 00:04:55.184
+So all our log out view needs to do is make a call to this log out function.
+
+00:04:55.184 --> 00:04:58.394
+And then, figure out where should the user go after they&#x27;ve been logged out.
+
+00:04:58.394 --> 00:05:04.337
+And you know what, let&#x27;s go ahead and take them back to the login page with a
+
+00:05:04.337 --> 00:05:09.894
+message of logged out to indicate that the user has now been logged out.
+
+00:05:09.894 --> 00:05:19.197
+Then in user.html, we&#x27;ll go ahead and add a link that will go to the log out route
+
+00:05:19.197 --> 00:05:23.394
+that just says, log out, for example.
+
+00:05:23.394 --> 00:05:27.644
+So now, when Harry goes back to Harry&#x27;s page, Harry sees a URL that says log out.
+
+00:05:27.644 --> 00:05:32.721
+If Harry clicks log out, Harry gets logged out is brought back to this page because
+
+00:05:32.721 --> 00:05:36.024
+now request.user.isauthenticated is going to be false.
+
+00:05:36.024 --> 00:05:37.904
+There is no authenticated user.
+
+00:05:37.904 --> 00:05:40.964
+And so they now see just the default login page.

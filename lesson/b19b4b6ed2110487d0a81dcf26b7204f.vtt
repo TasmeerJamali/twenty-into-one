@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.714
+Well, for that, we could use this next SQL keyword, this one called WHERE.
+
+00:00:04.714 --> 00:00:11.726
+So WHERE allows me to get back not all rows, but only some rows
+
+00:00:11.726 --> 00:00:14.954
+where some condition is true.
+
+00:00:14.954 --> 00:00:21.093
+So WHERE is often combined with other conditions to make sure I only get back some
+
+00:00:21.093 --> 00:00:23.714
+rows, where that condition is true.
+
+00:00:23.714 --> 00:00:28.154
+Let&#x27;s try looking at that in SQLite to get a feel for what it can do for us here.
+
+00:00:28.154 --> 00:00:31.534
+So I&#x27;ll go back to my WHERE.
+
+00:00:31.534 --> 00:00:34.594
+And I will then go back to SQLite here.
+
+00:00:34.594 --> 00:00:37.474
+Hit Control-L to clear my terminal.
+
+00:00:37.474 --> 00:00:39.514
+And I&#x27;ll then try this query.
+
+00:00:39.514 --> 00:00:42.784
+I&#x27;ll say SELECT &quot;title.&quot;
+
+00:00:42.784 --> 00:00:43.774
+SELECT &quot;title.&quot;
+
+00:00:43.774 --> 00:00:46.444
+And why don&#x27;t we also select author along the way?
+
+00:00:46.444 --> 00:00:48.274
+Two columns here.
+
+00:00:48.274 --> 00:00:51.364
+And I&#x27;ll select them from my longlist table.
+
+00:00:51.364 --> 00:00:53.434
+But I don&#x27;t want all rows.
+
+00:00:53.434 --> 00:00:59.224
+I only want, let&#x27;s say, those titles and authors that were longlisted in 2023.
+
+00:00:59.224 --> 00:01:00.244
+So I&#x27;ll do this.
+
+00:01:00.244 --> 00:01:07.054
+I&#x27;ll say WHERE the &quot;year&quot; column is equal to 2023.
+
+00:01:07.054 --> 00:01:11.224
+And notice here how 2023 is not in quotes because it is an
+
+00:01:11.224 --> 00:01:13.094
+actual number, an integer.
+
+00:01:13.094 --> 00:01:18.374
+So I don&#x27;t need to quote it like I would a string some collection of characters or a
+
+00:01:18.374 --> 00:01:19.694
+table or column name.
+
+00:01:19.694 --> 00:01:21.464
+So I&#x27;ll hit Enter here.
+
+00:01:21.464 --> 00:01:22.354
+And what do I see?
+
+00:01:22.354 --> 00:01:26.854
+Well, I see only those books that were nominated in 2023.
+
+00:01:26.854 --> 00:01:28.184
+Let&#x27;s try this again.
+
+00:01:28.184 --> 00:01:34.504
+I might try not just 2023-- I might try 2022 like this.
+
+00:01:34.504 --> 00:01:35.854
+Hit Semicolon.
+
+00:01:35.854 --> 00:01:39.155
+Now, I&#x27;ll see those books nominated in 2022.
+
+00:01:39.167 --> 00:01:46.262
+Let me do this-- let me go ahead and SELECT the number of people who FROM favorites
+
+00:01:46.262 --> 00:01:51.356
+WHERE the language they gave us an answer to their form was
+
+00:01:51.356 --> 00:01:53.946
+equal to, quote, unquote, &#x27;C&#x27;.
+
+00:01:53.946 --> 00:01:56.696
+And you&#x27;ll notice this is the first time I&#x27;m using literal quotes.
+
+00:01:56.696 --> 00:02:01.687
+In SQLite, when you want to quote a string value, a textual value, a literal, you
+
+00:02:01.687 --> 00:02:02.796
+use single quotes.
+
+00:02:02.796 --> 00:02:07.054
+And I realize all of these languages have their own conventions, but, in SQLite, you
+
+00:02:07.054 --> 00:02:09.336
+would use single quotes around values like C.
+
+00:02:09.336 --> 00:02:10.596
+So what is this asking?
+
+00:02:10.596 --> 00:02:16.135
+This is saying SELECT the COUNT of all of the rows FROM favorites, where the
+
+00:02:16.135 --> 00:02:20.436
+language in that row happens to equal, quote, unquote, &#x27;C&#x27;.
+
+00:02:20.436 --> 00:02:23.646
+So this should give me the same number as earlier in code.
+
+00:02:23.646 --> 00:02:26.826
+And, indeed, there&#x27;s that same count, 59.
+
+00:02:26.985 --> 00:02:29.605
+Now I can begin to run additional SELECT queries.
+
+00:02:29.605 --> 00:02:34.931
+If I want to do something like SELECT * from flights where origin= &quot;New York,&quot; well
+
+00:02:34.931 --> 00:02:40.001
+then instead of getting back all of the flights, I&#x27;m only going to get back the
+
+00:02:40.001 --> 00:02:42.375
+flights where the origin is New York.
+
+00:02:42.375 --> 00:02:46.587
+So I can very quickly filter down on this data, only getting the information that I
+
+00:02:46.587 --> 00:02:48.465
+actually care about taking a look at.
+
+00:02:48.465 --> 00:02:52.928
+There are other ways of interacting with SQLite as well, but this SQLite prompt is a
+
+00:02:52.928 --> 00:02:57.391
+very direct way of just being able to write a query very quickly and see the results
+
+00:02:57.391 --> 00:02:58.135
+of that query.
+
+00:02:58.135 --> 00:03:01.015
+So it turns out, there are other types of queries we can run as well.
+
+00:03:01.015 --> 00:03:02.515
+So we&#x27;ll take a look at some others.
+
+00:03:02.515 --> 00:03:05.805
+We don&#x27;t just need to say where something equals something else.
+
+00:03:05.805 --> 00:03:08.565
+Other types of Boolean expressions are allowed as well.
+
+00:03:08.565 --> 00:03:12.648
+So I could say something like SELECT * from flights where duration
+
+00:03:12.648 --> 00:03:13.885
+is greater than 500.
+
+00:03:13.885 --> 00:03:16.695
+Where the idea here is let&#x27;s look at the duration column.
+
+00:03:16.695 --> 00:03:20.805
+It&#x27;s an integer, so we can do arithmetic expressions on these values.
+
+00:03:20.805 --> 00:03:24.305
+I can take a value and see if it&#x27;s greater than 500 or not.
+
+00:03:24.305 --> 00:03:28.377
+When I do that, what I get back is all of the rows that have a duration that&#x27;s
+
+00:03:28.377 --> 00:03:29.265
+greater than 500.
+
+00:03:29.265 --> 00:03:34.104
+I can begin to query not just on whether one value equals another value, but also
+
+00:03:34.104 --> 00:03:36.125
+other types of comparisons as well.
+
+00:03:36.125 --> 00:03:40.442
+So often, when you want to filter the rows, you&#x27;re going to use where.
+
+00:03:40.442 --> 00:03:45.462
+Where often comes immediately after you use a select and a from.
+
+00:03:45.462 --> 00:03:47.762
+So I&#x27;ll say select name from songs.
+
+00:03:47.762 --> 00:03:50.402
+And now I&#x27;ll have my condition.
+
+00:03:50.402 --> 00:03:55.280
+Well, where, first part of my condition is the danceability should
+
+00:03:55.280 --> 00:03:56.832
+be greater than 0.75.
+
+00:03:56.832 --> 00:03:58.982
+So it should be a pretty danceable song.
+
+00:03:58.982 --> 00:04:05.192
+I&#x27;ll go and say where, danceability is greater than 0.75.
+
+00:04:05.192 --> 00:04:07.892
+But that&#x27;s not the only condition here.
+
+00:04:07.892 --> 00:04:12.880
+I also want to make sure that the energy and the valence are similarly
+
+00:04:12.880 --> 00:04:14.162
+at least that big.
+
+00:04:14.162 --> 00:04:18.122
+So if I want to add on more conditions, I can use and.
+
+00:04:18.122 --> 00:04:22.352
+I could say and the energy is greater than 0.75.
+
+00:04:22.352 --> 00:04:26.922
+And let&#x27;s say, the valence is greater than 0.75.
+
+00:04:26.922 --> 00:04:33.432
+I could also use or, capital O, capital R to say either this or that as well.
+
+00:04:33.432 --> 00:04:34.512
+But I&#x27;ll take this.
+
+00:04:34.512 --> 00:04:36.792
+And I think this should satisfy my query.
+
+00:04:36.792 --> 00:04:41.500
+Any songs that danceability, energy, and valence greater than 0.75.

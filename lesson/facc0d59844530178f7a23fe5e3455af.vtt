@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.306
+OK, so it turns out that this method of doing things in R, this kind of analysis--
+
+00:00:04.306 --> 00:00:09.795
+applying some function for every row and for every column-- is so common in R that
+
+00:00:09.795 --> 00:00:15.017
+we actually have some family of functions we can use to do that same analysis.
+
+00:00:15.017 --> 00:00:19.891
+And as we move from this world of writing procedures-- that is, specifying a loop
+
+00:00:19.891 --> 00:00:24.886
+like this and specifying everything we should do inside that loop-- to relying more
+
+00:00:24.886 --> 00:00:29.761
+on functions, we&#x27;ll enter into this world called functional programming, where in
+
+00:00:29.761 --> 00:00:33.793
+functional programming we can actually use functions to do the work
+
+00:00:33.793 --> 00:00:34.997
+of iteration for us.
+
+00:00:34.997 --> 00:00:40.197
+Now, one common hallmark of functional programming is applying some function across
+
+00:00:40.197 --> 00:00:43.017
+these individual rows and individual columns.
+
+00:00:43.017 --> 00:00:46.007
+So R gives us this function called apply.
+
+00:00:46.007 --> 00:00:50.987
+And if I wanted to have the same result we just saw with our for loop but now using
+
+00:00:50.987 --> 00:00:53.867
+this function, I could use the following syntax.
+
+00:00:53.867 --> 00:00:57.947
+I could use this function called apply and give it three arguments.
+
+00:00:57.947 --> 00:01:00.777
+The first one is the data frame to work with.
+
+00:01:00.777 --> 00:01:03.147
+In this case, votes, as we see here.
+
+00:01:03.147 --> 00:01:05.727
+The next one is one called MARGIN.
+
+00:01:05.727 --> 00:01:11.884
+And MARGIN stands for-- if I want to apply this function across all of the rows or
+
+00:01:11.884 --> 00:01:17.965
+all of the columns here-- when MARGIN is 1, that means apply some function across
+
+00:01:17.965 --> 00:01:19.167
+all of the rows.
+
+00:01:19.167 --> 00:01:24.327
+When MARGIN is 2, that means apply this function across all of the columns here.
+
+00:01:24.327 --> 00:01:29.157
+And then, finally, the third argument to apply is a function itself.
+
+00:01:29.157 --> 00:01:31.197
+And this is a hallmark of functional programming.
+
+00:01:31.197 --> 00:01:34.887
+We can pass functions as input to other functions.
+
+00:01:34.887 --> 00:01:39.639
+In this case, we&#x27;re telling apply, here is the function I want you to use to
+
+00:01:39.639 --> 00:01:43.990
+basically work across all of these rows and all of these columns here.
+
+00:01:44.000 --> 00:01:46.950
+So when MARGIN is equal to 1, what will happen?
+
+00:01:46.950 --> 00:01:52.989
+When I apply the function sum, well, for every row I will get back a sum of every
+
+00:01:52.989 --> 00:01:54.480
+element in that row.
+
+00:01:54.480 --> 00:01:57.720
+When MARGIN, though, is 2, what will I get?
+
+00:01:57.720 --> 00:02:02.459
+I&#x27;ll get back the sum of every element inside each of these columns here, storing
+
+00:02:02.459 --> 00:02:05.500
+it, let&#x27;s say, at the bottom of our data frame here.
+
+00:02:05.500 --> 00:02:07.590
+So let&#x27;s see this in action.
+
+00:02:07.590 --> 00:02:11.989
+I&#x27;ll come back to RStudio here, and let&#x27;s try to use these apply functions instead
+
+00:02:11.989 --> 00:02:16.388
+of doing things more procedurally, typing a loop and then everything we want to do
+
+00:02:16.388 --> 00:02:17.460
+inside of that loop.
+
+00:02:17.460 --> 00:02:21.189
+I argue I could actually write all this code in terms of a
+
+00:02:21.189 --> 00:02:23.310
+single function call using apply.
+
+00:02:23.310 --> 00:02:30.030
+Well, I want to apply this function on a given data frame, votes, as we just saw.
+
+00:02:30.030 --> 00:02:35.199
+I want to apply it across all of my rows, that is, for every candidate that I have
+
+00:02:35.199 --> 00:02:36.270
+in my data frame.
+
+00:02:36.270 --> 00:02:39.900
+And the function I want to apply is the sum function.
+
+00:02:39.900 --> 00:02:44.769
+I want to take all of these rows and, for each row, I want to sum up
+
+00:02:44.769 --> 00:02:46.200
+all of those values.
+
+00:02:46.200 --> 00:02:51.240
+Now, if I run this line of code on line two, what will I get?
+
+00:02:51.240 --> 00:02:52.770
+The same exact result.
+
+00:02:52.770 --> 00:02:58.335
+I&#x27;ll get, now, a named vector-- Mario, Peach, and Bowser, these three elements here,
+
+00:02:58.335 --> 00:03:02.310
+with Mario being 100, Peach being 150, and Bowser being 120.
+
+00:03:02.310 --> 00:03:07.825
+Notice how, if I go back to my data frame, this is the same thing we had, where for
+
+00:03:07.825 --> 00:03:13.339
+every row I&#x27;ve now found the sum, and apply has returned to me the name of that row
+
+00:03:13.339 --> 00:03:16.860
+and the result of summing all the values in that row.
+
+00:03:16.860 --> 00:03:18.180
+Let&#x27;s think about this too.
+
+00:03:18.180 --> 00:03:20.550
+What if I changed MARGIN to 2?
+
+00:03:20.550 --> 00:03:25.562
+Well, this would find me the sum of every individual column, all the values within
+
+00:03:25.562 --> 00:03:27.090
+those individual columns.
+
+00:03:27.090 --> 00:03:32.162
+Whereas before we had to change row names to column names and change various other
+
+00:03:32.162 --> 00:03:35.990
+objects, now I can simply change 1 to 2 to work on columns here.

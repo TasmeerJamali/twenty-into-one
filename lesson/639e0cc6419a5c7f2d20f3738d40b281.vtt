@@ -1,0 +1,271 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.398
+The CSV module is going to do a lot of this for me, so I&#x27;m going to go ahead and say
+
+00:00:05.398 --> 00:00:09.796
+with open, quote, unquote, favorites.csv comma, quote, unquote, &quot;r&#x27;.
+
+00:00:09.796 --> 00:00:13.479
+And this is going to allow me to open a file called favorites.csv, which is the
+
+00:00:13.479 --> 00:00:15.716
+shorter name I gave that same file a moment ago.
+
+00:00:15.716 --> 00:00:18.326
+Quote, unquote, &quot;r&quot; means open it in read mode.
+
+00:00:18.326 --> 00:00:22.750
+And I&#x27;m going to give this a variable name of file just so that I know how to refer
+
+00:00:22.750 --> 00:00:24.776
+to this file once it&#x27;s open in memory.
+
+00:00:24.776 --> 00:00:29.072
+Then if I want to read this file line by line, it turns out, thanks to this Python
+
+00:00:29.072 --> 00:00:31.586
+package called csv, I can do this pretty easily.
+
+00:00:31.586 --> 00:00:34.196
+For instance, I&#x27;m going to create a variable called reader.
+
+00:00:34.196 --> 00:00:39.236
+I&#x27;m going to set that equal to the return value of csv.reader.
+
+00:00:39.236 --> 00:00:43.921
+So, inside of the csv package, there is a function called reader that is going to
+
+00:00:43.921 --> 00:00:48.547
+give me exactly that, conceptually, some kind of object in the computer&#x27;s memory
+
+00:00:48.547 --> 00:00:50.456
+that knows how to read CSV files.
+
+00:00:50.456 --> 00:00:52.406
+I have to tell it what file to read.
+
+00:00:52.406 --> 00:00:56.486
+So I&#x27;m going to pass in that same variable that I just got back from
+
+00:00:56.486 --> 00:00:58.166
+opening the CSV file itself.
+
+00:00:58.166 --> 00:01:04.014
+Now, for the moment, I want to go ahead and iterate over all of these rows, so for
+
+00:01:04.014 --> 00:01:05.726
+each row in that reader.
+
+00:01:05.726 --> 00:01:10.091
+And this is wonderfully useful Python syntax for just iterating line by line over
+
+00:01:10.091 --> 00:01:11.276
+this so-called reader.
+
+00:01:11.276 --> 00:01:17.245
+Let&#x27;s just go ahead and do something simple print out the second column
+
+00:01:17.245 --> 00:01:18.926
+we see in that file.
+
+00:01:18.926 --> 00:01:22.856
+So recall that these columns are going to be 0-indexed as our Python lists.
+
+00:01:22.856 --> 00:01:25.946
+So 0 would be the timestamp, and I don&#x27;t really care about that.
+
+00:01:25.946 --> 00:01:28.676
+1 is going to be the favorite language.
+
+00:01:28.676 --> 00:01:32.726
+And 2 is going to be the favorite problem among our problem sets.
+
+00:01:32.726 --> 00:01:38.147
+Let me go down now into my terminal window, run python of favorites.py, cross my
+
+00:01:38.147 --> 00:01:43.703
+fingers as always, and, voila, I seem to get out very quickly on the screen a list
+
+00:01:43.703 --> 00:01:46.292
+of all of the languages in that column.
+
+00:01:46.292 --> 00:01:50.986
+So, in fact, instead of having, for instance, three separate variables just to keep
+
+00:01:50.986 --> 00:01:55.601
+track of all of those counts, why don&#x27;t I draw some inspiration from the world of
+
+00:01:55.601 --> 00:01:59.133
+dictionaries and maybe use one dictionary to keep track of all
+
+00:01:59.133 --> 00:02:00.558
+three of those languages.
+
+00:02:00.558 --> 00:02:04.687
+And this has been the thematic, Way back in C, recall that we initially would often
+
+00:02:04.687 --> 00:02:06.428
+create one, two, or more variables.
+
+00:02:06.428 --> 00:02:09.588
+And then we realized, no, no, no, there must be a better way, and there was.
+
+00:02:09.588 --> 00:02:14.063
+In week two, we introduced arrays, which allowed us to have one variable containing
+
+00:02:14.063 --> 00:02:15.358
+multiple similar values.
+
+00:02:15.358 --> 00:02:19.854
+And now, with Python, because we have these full-fledged dictionary objects that
+
+00:02:19.854 --> 00:02:24.462
+just allow us to associate arbitrary keys with arbitrary values, we can use that a
+
+00:02:24.462 --> 00:02:27.778
+little more readily and keep our code a little cleaner too.
+
+00:02:27.778 --> 00:02:32.506
+So, back here in VS Code, let me go ahead and propose that, instead of having all
+
+00:02:32.506 --> 00:02:37.234
+three of these variables here and, in fact, all of these conditionals here, let&#x27;s
+
+00:02:37.234 --> 00:02:39.628
+get rid of most of that code in the loop.
+
+00:02:39.628 --> 00:02:44.224
+And, instead, let&#x27;s just create a new variable, for instance, called counts that&#x27;s
+
+00:02:44.224 --> 00:02:46.018
+going to be an empty dictionary.
+
+00:02:46.018 --> 00:02:50.790
+And recall that two curly braces, open and closed together with nothing inside, in
+
+00:02:50.790 --> 00:02:55.038
+Python, gives me an empty dictionary, sort of a table that&#x27;s ready to go.
+
+00:02:55.038 --> 00:02:59.297
+Looks a little something like this, but with nothing in it initially, but it&#x27;s now
+
+00:02:59.297 --> 00:03:00.648
+one and only one variable.
+
+00:03:00.648 --> 00:03:06.648
+All right, now let&#x27;s go ahead and iterate for each row in that reader.
+
+00:03:06.648 --> 00:03:11.105
+Just as before, let&#x27;s go ahead and grab the current rows favorite by using the
+
+00:03:11.105 --> 00:03:14.819
+dictionary we just got back from the reader, indexing into it via
+
+00:03:14.819 --> 00:03:16.248
+the column name language.
+
+00:03:16.248 --> 00:03:20.674
+And now, instead of having those three conditionals using three different variables,
+
+00:03:20.674 --> 00:03:22.308
+let&#x27;s be a little more elegant.
+
+00:03:22.308 --> 00:03:28.033
+Let&#x27;s just say that we should go into the counts dictionary, index into it at
+
+00:03:28.033 --> 00:03:32.718
+whatever this name of the language is, and increment that by 1.
+
+00:03:32.718 --> 00:03:39.509
+In other words, use the current language Scratch or C or Python as a key into the
+
+00:03:39.509 --> 00:03:45.378
+counts dictionary and whatever its value already is increment it by 1.
+
+00:03:45.542 --> 00:03:49.619
+Well, in my same code here, let me hide my terminal window for a moment and let me
+
+00:03:49.619 --> 00:03:52.377
+add a bit more syntax to the sorted function in Python.
+
+00:03:52.377 --> 00:03:58.041
+It turns out if you want to do this, you can actually specify what key to use to
+
+00:03:58.041 --> 00:03:59.457
+sort the dictionary.
+
+00:03:59.457 --> 00:04:03.887
+And I&#x27;m going to use a clever trick here whereby I write key equals counts.get.
+
+00:04:03.887 --> 00:04:09.514
+And that&#x27;s going to tell the sorted function that I actually want you to get the
+
+00:04:09.514 --> 00:04:14.157
+value from the counts dictionary and use that as your sorting key.
+
+00:04:14.157 --> 00:04:18.777
+So don&#x27;t use the actual key in the dictionary as per our slide here.
+
+00:04:18.777 --> 00:04:27.566
+Instead, use as your key whatever the value is of the counts dictionary itself, so
+
+00:04:27.566 --> 00:04:29.067
+sort by count.
+
+00:04:29.067 --> 00:04:31.557
+Let&#x27;s go now and open my terminal window again.
+
+00:04:31.557 --> 00:04:36.575
+Let me rerun favorites.py, and I&#x27;m going to leave the previous run on the screen so
+
+00:04:36.575 --> 00:04:39.357
+we can see now that this one-- argh, so close.
+
+00:04:39.357 --> 00:04:41.877
+So it&#x27;s clearly not alphabetically sorted anymore.
+
+00:04:41.877 --> 00:04:46.089
+So that&#x27;s good because I didn&#x27;t care about alphabetization, but it
+
+00:04:46.089 --> 00:04:47.557
+seems to be sorted how?
+
+00:04:47.557 --> 00:04:51.527
+From smallest to largest, so from least favorite to most favorite.
+
+00:04:51.527 --> 00:04:53.537
+So that&#x27;s kind of backwards, but not to worry.
+
+00:04:53.537 --> 00:04:57.706
+If you consult the documentation for Python sorted function, you&#x27;ll see actually
+
+00:04:57.706 --> 00:05:00.417
+that there&#x27;s another argument we can provide sorted.
+
+00:05:00.417 --> 00:05:02.747
+Let me clear my terminal here and close it for a moment.
+
+00:05:02.747 --> 00:05:04.217
+And let me say that, you know what?
+
+00:05:04.217 --> 00:05:08.027
+Whatever you do with sorting, go ahead ultimately and reverse it.
+
+00:05:08.027 --> 00:05:09.587
+So set reverse equal to true.
+
+00:05:09.587 --> 00:05:12.377
+Clearly, the default value must be implicitly false.
+
+00:05:12.377 --> 00:05:18.582
+But if I reverse that order by getting each count, now if I run python, or pythoon,
+
+00:05:18.582 --> 00:05:21.797
+now if I run python of favorites.py, Enter.
+
+00:05:21.797 --> 00:05:27.449
+Now, finally, all these minutes later, I have a proper analysis of everyone&#x27;s
+
+00:05:27.449 --> 00:05:32.147
+favorite language, ordered from most favorite to least favorite.

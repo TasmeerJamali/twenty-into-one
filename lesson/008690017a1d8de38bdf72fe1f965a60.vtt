@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.096 --> 00:00:01.266
+So why do you want a leader?
+
+00:00:01.266 --> 00:00:06.626
+Well in practice, leaders can coordinate things.
+
+00:00:06.626 --> 00:00:11.016
+They can take charge of communication, and inform other nodes when they&#x27;re allowed
+
+00:00:11.016 --> 00:00:11.926
+to send messages.
+
+00:00:11.926 --> 00:00:13.986
+They can coordinate the processing of data.
+
+00:00:13.986 --> 00:00:17.736
+Basically it allows you to centralize some of the computation.
+
+00:00:17.736 --> 00:00:19.946
+It can schedule the other processes.
+
+00:00:19.946 --> 00:00:22.226
+It can allocate the resources.
+
+00:00:22.226 --> 00:00:25.503
+It could help to reach agreement among the processes, if they start out with
+
+00:00:25.503 --> 00:00:27.746
+different opinions about what is supposed to happen.
+
+00:00:28.235 --> 00:00:31.455
+So this theorem says that in general, that&#x27;s impossible.
+
+00:00:31.455 --> 00:00:35.565
+Or it&#x27;s not possible, in the most general case.
+
+00:00:35.565 --> 00:00:40.483
+If you have, no matter what n is, let&#x27;s just say we have an n vertex
+
+00:00:40.483 --> 00:00:41.785
+clique for some n.
+
+00:00:41.785 --> 00:00:48.037
+It&#x27;s not possible to have any algorithm that you can have all the processes run, if
+
+00:00:48.037 --> 00:00:53.235
+it&#x27;s deterministic and the processes start out all indistinguishable.
+
+00:00:53.235 --> 00:00:58.115
+There&#x27;s no way that they can elect a single node as a leader.
+
+00:00:58.357 --> 00:00:59.697
+Now the problem becomes easy.
+
+00:00:59.697 --> 00:01:01.757
+Let&#x27;s look at the clique again.
+
+00:01:01.757 --> 00:01:08.336
+Suppose there&#x27;s an algorithm-- well, let&#x27;s construct an algorithm that consists of
+
+00:01:08.336 --> 00:01:12.187
+deterministic processes with unique identifiers.
+
+00:01:12.187 --> 00:01:15.677
+And we&#x27;re going to guarantee to elect a leader in the graph.
+
+00:01:15.677 --> 00:01:19.607
+And moreover, it&#x27;s just going to take one round of communication.
+
+00:01:19.607 --> 00:01:23.637
+And it&#x27;s only going to use n squared messages.
+
+00:01:23.637 --> 00:01:24.617
+How could that work?
+
+00:01:30.587 --> 00:01:33.767
+Everybody in this click has a unique identifier.
+
+00:01:33.767 --> 00:01:35.967
+What would they do?
+
+00:01:35.967 --> 00:01:36.827
+Send it out, right?
+
+00:01:36.827 --> 00:01:39.287
+So you can just send it on all your ports.
+
+00:01:39.287 --> 00:01:43.167
+Everybody would send its unique identifier on all its output ports.
+
+00:01:43.167 --> 00:01:46.967
+And then they collect the unique identifiers from everyone else.
+
+00:01:46.967 --> 00:01:50.787
+So everybody sees the same set of identifiers.
+
+00:01:50.787 --> 00:01:55.604
+And so the process with the maximum unique identifier knows that it&#x27;s the only one
+
+00:01:55.604 --> 00:01:56.837
+with that identifier.
+
+00:01:56.837 --> 00:01:57.877
+And it&#x27;s the biggest one.
+
+00:01:57.877 --> 00:01:59.547
+So it can elect itself the leader.
+
+00:02:02.677 --> 00:02:07.497
+So all you is unique identifiers and the ability to exchange them reliably.
+
+00:02:07.497 --> 00:02:09.357
+And you can elect somebody easily.
+
+00:02:09.875 --> 00:02:16.515
+So one obvious thing we can do is that so we actually don&#x27;t care what
+
+00:02:16.515 --> 00:02:18.763
+all the IDs are, right.
+
+00:02:18.763 --> 00:02:22.943
+We only care whether a certain ID&#x27;s the largest.
+
+00:02:22.943 --> 00:02:30.050
+So for example, in this case, when A send its ID 5 to B, B knows this 5
+
+00:02:30.050 --> 00:02:32.053
+won&#x27;t be the leader.
+
+00:02:32.053 --> 00:02:32.553
+All right.
+
+00:02:32.553 --> 00:02:33.813
+Because 5 is too small.
+
+00:02:33.813 --> 00:02:36.063
+It&#x27;s even smaller than his ID.
+
+00:02:36.063 --> 00:02:40.033
+So we can choose to drop this message.
+
+00:02:40.033 --> 00:02:44.563
+There&#x27;s no point in passing that message further.
+
+00:02:44.563 --> 00:02:46.653
+Same thing for this message.
+
+00:02:46.653 --> 00:02:49.263
+C knows that 10 is too small.
+
+00:02:49.263 --> 00:02:51.875
+And it doesn&#x27;t have to pass it along.

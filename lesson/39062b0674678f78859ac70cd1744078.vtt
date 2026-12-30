@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.045 --> 00:00:06.075
+Second question is how do we find the probability of a mildly complicated event?
+
+00:00:06.075 --> 00:00:11.821
+So the event of interest here that I wrote down is the probability that in the three
+
+00:00:11.821 --> 00:00:14.215
+tosses, we had a total of one head.
+
+00:00:14.215 --> 00:00:16.035
+Exactly one head.
+
+00:00:16.035 --> 00:00:19.015
+This is an event that can happen in multiple ways.
+
+00:00:19.015 --> 00:00:21.505
+It happens here.
+
+00:00:21.505 --> 00:00:23.765
+It happens here.
+
+00:00:23.765 --> 00:00:26.945
+And it also happens here.
+
+00:00:26.945 --> 00:00:30.516
+So we want to find the total probability of the event consisting
+
+00:00:30.516 --> 00:00:31.855
+of these three outcomes.
+
+00:00:31.855 --> 00:00:32.935
+What do we do?
+
+00:00:32.935 --> 00:00:36.665
+We just add the probabilities of each individual outcome.
+
+00:00:36.665 --> 00:00:39.415
+How do we find the probability of an individual outcome?
+
+00:00:39.415 --> 00:00:41.815
+Well, that&#x27;s what we just did.
+
+00:00:41.815 --> 00:00:47.115
+Now notice that this outcome has probability P times (1 minus P) squared.
+
+00:00:49.825 --> 00:00:52.565
+That one should not be there.
+
+00:00:52.565 --> 00:00:54.545
+So where is it?
+
+00:00:54.545 --> 00:00:55.315
+Ah.
+
+00:00:55.315 --> 00:00:56.565
+It&#x27;s this one.
+
+00:00:59.395 --> 00:01:04.343
+OK, so the probability of this outcome is (1 minus P times P) times (1
+
+00:01:04.343 --> 00:01:06.535
+minus P), the same probability.
+
+00:01:06.535 --> 00:01:10.780
+And finally, this one is again (1 minus P) squared times P.
+
+00:01:10.780 --> 00:01:12.549
+So this event of one
+
+00:01:12.549 --> 00:01:14.805
+head can happen in three ways.
+
+00:01:14.805 --> 00:01:18.945
+And each one of those three ways has the same probability of occurring.
+
+00:01:18.945 --> 00:01:20.620
+And this is the answer.
+
+00:01:20.625 --> 00:01:25.447
+It&#x27;s the event that consists of this outcome.
+
+00:01:25.447 --> 00:01:31.901
+There is a plane and the radar registers something together with this outcome, there
+
+00:01:31.901 --> 00:01:35.897
+is no plane but the radar still registers something.
+
+00:01:35.897 --> 00:01:42.898
+So to find the probability of this event, we need the individual probabilities of
+
+00:01:42.898 --> 00:01:44.367
+the two outcomes.
+
+00:01:44.367 --> 00:01:48.207
+For the first outcome, we already calculated it.
+
+00:01:48.207 --> 00:01:53.575
+For the second outcome, the probability that this happens is going to be this
+
+00:01:53.575 --> 00:01:59.151
+probability 95% times 0.10, which is the conditional probability for taking this
+
+00:01:59.151 --> 00:02:02.497
+branch, given that there was no plane out there.
+
+00:02:02.497 --> 00:02:05.507
+So we just add the numbers.
+
+00:02:05.507 --> 00:02:18.285
+0.05 times 0.99 plus 0.95 times 0.1 and the final answer is 0.1445.

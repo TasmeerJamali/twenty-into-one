@@ -1,0 +1,301 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.492
+The first thing I want to do is dispel some myths about debugging.
+
+00:00:04.492 --> 00:00:10.532
+There is this myth that bugs crawl unbidden into our programs.
+
+00:00:10.532 --> 00:00:15.939
+That we write perfect programs and somehow a bug just sneaks
+
+00:00:15.939 --> 00:00:18.192
+in, and ruins perfection.
+
+00:00:18.192 --> 00:00:19.482
+That&#x27;s not true.
+
+00:00:19.482 --> 00:00:24.092
+In fact, if there&#x27;s a bug in your program, you put it there.
+
+00:00:24.092 --> 00:00:29.363
+So it would be almost better not to call it a bug, which sort of sounds like it&#x27;s
+
+00:00:29.363 --> 00:00:32.682
+not our fault, but it&#x27;s a mistake, it&#x27;s a screw up.
+
+00:00:32.682 --> 00:00:34.462
+So get that through your head.
+
+00:00:34.462 --> 00:00:38.082
+Similarly bugs do not breed in programs.
+
+00:00:38.082 --> 00:00:42.742
+If there are multiple bugs in your program, it&#x27;s not because a couple of them got
+
+00:00:42.742 --> 00:00:46.482
+together and procreated, it&#x27;s because you made a lot of mistakes.
+
+00:00:49.422 --> 00:00:50.612
+Keep that in mind.
+
+00:00:51.250 --> 00:01:06.103
+With that in mind, we should think about what the goal of debugging-- and it&#x27;s not
+
+00:01:06.103 --> 00:01:19.231
+to eliminate one bug quickly, it is to move towards a bug-free program.
+
+00:01:24.891 --> 00:01:36.367
+And I say this because they&#x27;re not always the same strategy that you would follow
+
+00:01:36.367 --> 00:01:40.051
+for these different goals.
+
+00:01:40.051 --> 00:01:47.197
+And I also carefully say to move towards a bug-free program because in truth be told
+
+00:01:47.197 --> 00:01:51.451
+we are hardly ever sure that we have no bugs left.
+
+00:01:51.451 --> 00:01:54.001
+Debugging is a learned skill.
+
+00:01:54.001 --> 00:01:54.851
+Don&#x27;t despair.
+
+00:01:54.851 --> 00:01:58.381
+Nobody does it well instinctively.
+
+00:01:58.381 --> 00:02:02.331
+Evolution did not train us to be debuggers.
+
+00:02:02.331 --> 00:02:07.836
+So a large part, probably the largest part in many ways, of learning to be a good
+
+00:02:07.836 --> 00:02:10.011
+programmer is learning to debug.
+
+00:02:10.011 --> 00:02:17.684
+And what that has to do is thinking systematically and efficiently about how to move
+
+00:02:17.684 --> 00:02:20.151
+towards a bug-free program.
+
+00:02:20.151 --> 00:02:24.852
+The good news is that it&#x27;s not hard to learn, and it is
+
+00:02:24.852 --> 00:02:27.331
+a largely transferable skill.
+
+00:02:27.331 --> 00:02:31.959
+The same skills you use to debug software, can be used
+
+00:02:31.959 --> 00:02:34.701
+to debug laboratory experiments.
+
+00:02:34.701 --> 00:02:41.391
+I actually give lectures sometimes to physicians about how to debug patients.
+
+00:02:41.391 --> 00:02:44.313
+How to use debugging techniques to find out what&#x27;s wrong with
+
+00:02:44.313 --> 00:02:45.511
+people when they&#x27;re sick.
+
+00:02:45.511 --> 00:02:48.870
+It&#x27;s a very good and useful life skill.
+
+00:02:48.875 --> 00:02:54.965
+So when you&#x27;re debugging, your goal is not to move quickly.
+
+00:02:54.965 --> 00:03:02.335
+This is an instance where the maxim fast is slow and slow is fast comes into play.
+
+00:03:02.335 --> 00:03:07.825
+You want to be very deliberate and systematic when you&#x27;re trying to debug code.
+
+00:03:07.825 --> 00:03:12.055
+You want to ask the question why your code is doing what it does.
+
+00:03:12.055 --> 00:03:17.243
+And remember, the first recitation I said, that your computer&#x27;s not going to do
+
+00:03:17.243 --> 00:03:19.805
+anything that you do not tell it to do.
+
+00:03:20.300 --> 00:03:27.606
+Now for four decades, maybe five decades, people have been building
+
+00:03:27.606 --> 00:03:30.550
+tools called the debuggers.
+
+00:03:30.550 --> 00:03:37.451
+And you&#x27;ll find that built into IDOL there is a debugger that are designed to help
+
+00:03:37.451 --> 00:03:42.500
+people find out why their programs don&#x27;t work, and fix them.
+
+00:03:42.500 --> 00:03:47.400
+Personally, I almost never use one.
+
+00:03:47.400 --> 00:03:50.810
+The tools are not that important.
+
+00:03:50.810 --> 00:03:56.270
+What&#x27;s important is the skill of the craftsman, in this case.
+
+00:03:56.270 --> 00:04:01.470
+And in fact, most of the experienced programmers I know rely on print statements.
+
+00:04:04.040 --> 00:04:11.130
+So it&#x27;s OK to use a debugger but I think the best debugging tool is print.
+
+00:04:11.130 --> 00:04:19.503
+And I have to say I&#x27;ve been surprised-- that&#x27;s a mild word here-- at how few print
+
+00:04:19.503 --> 00:04:22.770
+statements you guys seem to use.
+
+00:04:22.770 --> 00:04:29.322
+I get these emails, or the staff gets these emails, kind of plaintiff, why doesn&#x27;t
+
+00:04:29.322 --> 00:04:30.600
+my program work?
+
+00:04:30.600 --> 00:04:33.150
+And then there&#x27;s a little piece of code.
+
+00:04:33.150 --> 00:04:38.074
+And the answer I send back-- when I reply before one of the TA&#x27;s do, and they
+
+00:04:38.074 --> 00:04:42.357
+usually get there first-- is usually, put in a print statement here
+
+00:04:42.357 --> 00:04:43.700
+and see what happens.
+
+00:04:43.700 --> 00:04:47.996
+And I&#x27;m just amazed that when the code arrives it doesn&#x27;t have
+
+00:04:47.996 --> 00:04:49.590
+these statements in it.
+
+00:04:49.590 --> 00:04:54.577
+My favorite response, was I sent an email to a student, who shall go nameless, and
+
+00:04:54.577 --> 00:04:58.833
+he-- or maybe it was a she-- and I said, insert a print statement here
+
+00:04:58.833 --> 00:05:00.110
+and see what happens.
+
+00:05:00.110 --> 00:05:06.121
+And I got back to reply saying, no I don&#x27;t need a print statement here I know what
+
+00:05:06.121 --> 00:05:08.320
+the value of this variable is.
+
+00:05:08.320 --> 00:05:13.239
+Well, you know, my reply was that if all the values were what you thought they were,
+
+00:05:13.239 --> 00:05:17.280
+you wouldn&#x27;t be sending an email saying, why doesn&#x27;t my program work.
+
+00:05:17.280 --> 00:05:20.400
+Put the darn print statement and see what happens.
+
+00:05:20.448 --> 00:05:25.108
+I will mention that you can use the bisection method when you&#x27;re debugging.
+
+00:05:25.108 --> 00:05:27.848
+Which is interesting.
+
+00:05:27.848 --> 00:05:33.128
+So if you take a print statement, find approximately the halfway point in your code.
+
+00:05:33.128 --> 00:05:36.338
+Print out what values you-- print out some relevant values.
+
+00:05:36.338 --> 00:05:41.828
+All of the possible-- print out some values at that point in your code.
+
+00:05:44.338 --> 00:05:46.952
+If everything is as you expect it to be at that point in your
+
+00:05:46.952 --> 00:05:47.938
+code, then you&#x27;re good.
+
+00:05:47.938 --> 00:05:51.898
+That means the code so far is bug free.
+
+00:05:51.898 --> 00:05:57.478
+That means that-- however, that means that the code beyond it has a bug, right?
+
+00:05:57.478 --> 00:06:02.103
+So since you&#x27;ve put a print statement halfway in your code and you think that gave
+
+00:06:02.103 --> 00:06:05.938
+good results, then put a print statement 3/4 of the way in the code.
+
+00:06:05.938 --> 00:06:08.338
+And see if the values are as you expect at that point.
+
+00:06:08.338 --> 00:06:09.298
+And if they are, great.
+
+00:06:09.298 --> 00:06:13.438
+Then put a print statement further down.
+
+00:06:13.438 --> 00:06:18.799
+So in this way you could use the bisection method to pinpoint a line, or a set of
+
+00:06:18.799 --> 00:06:23.168
+lines, or maybe a function that that&#x27;s giving you the bad results.
+
+00:06:23.784 --> 00:06:28.374
+So the persona that CS50&#x27;s own AI takes is in fact that of a rubber duck, because it
+
+00:06:28.374 --> 00:06:32.910
+turns out in programming circles-- and this is true long before CS50-- it has often
+
+00:06:32.910 --> 00:06:37.226
+been recommended to students and aspiring programmers that you keep literally a
+
+00:06:37.226 --> 00:06:39.084
+physical rubber duck on your desk.
+
+00:06:39.084 --> 00:06:43.854
+The idea being, in the absence of a friend, family member, colleague, TA who could
+
+00:06:43.854 --> 00:06:48.740
+answer technical questions for you, if you&#x27;re alone in your room in Mather at night,
+
+00:06:48.740 --> 00:06:53.451
+you can talk to the duck, maybe door closed, and ask the duck your questions, or,
+
+00:06:53.451 --> 00:06:57.464
+more importantly, talk the duck through what confusion you&#x27;re having.
+
+00:06:57.464 --> 00:07:01.768
+And the mere act of talking through the problem, explaining logically what you&#x27;re
+
+00:07:01.768 --> 00:07:05.646
+trying to do, what you&#x27;re actually doing, and what the error actually is,
+
+00:07:05.646 --> 00:07:09.471
+invariably, that sort of proverbial light bulb goes off and you realize,
+
+00:07:09.471 --> 00:07:10.374
+oh, I&#x27;m an idiot.
+
+00:07:10.374 --> 00:07:13.194
+I hear in my own words where I&#x27;ve gone awry.
+
+00:07:13.194 --> 00:07:17.818
+And even though this duck will never say anything back to you, that alone, rubber
+
+00:07:17.818 --> 00:07:22.327
+duck debugging or rubber ducking, tends to be a valuable programming technique,
+
+00:07:22.327 --> 00:07:23.354
+believe it or not.

@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.599 --> 00:00:06.877
+So to talk about this convention, let&#x27;s first take a look at how a program gets laid
+
+00:00:06.877 --> 00:00:09.119
+out in memory when you run it.
+
+00:00:09.119 --> 00:00:13.764
+So when a program executes, virtually memory gets organized into a whole bunch of
+
+00:00:13.764 --> 00:00:16.229
+different chunks which are called segments.
+
+00:00:16.229 --> 00:00:20.669
+There&#x27;s a segment that corresponds to the stack that&#x27;s actually located near the top
+
+00:00:20.669 --> 00:00:22.889
+of virtual memory, and it grows downwards.
+
+00:00:22.889 --> 00:00:24.269
+The stack grows down.
+
+00:00:24.269 --> 00:00:25.899
+Remember this.
+
+00:00:25.899 --> 00:00:31.769
+There is a heap segment, which grows upwards from a middle location in memory.
+
+00:00:31.769 --> 00:00:37.871
+And those two dynamically-allocated segments live at the top of
+
+00:00:37.871 --> 00:00:40.389
+the virtual address space.
+
+00:00:40.389 --> 00:00:46.446
+There are then two additional segments-- the bss segment for uninitialized data and
+
+00:00:46.446 --> 00:00:49.219
+the data segment for initialized data.
+
+00:00:49.219 --> 00:00:52.459
+And finally, at the bottom of virtual address space, there&#x27;s a tech segment.
+
+00:00:52.459 --> 00:00:54.629
+And that just stores the code of the program itself.
+
+00:00:55.583 --> 00:01:01.888
+So how it works is, when you access memory location, you access it
+
+00:01:01.888 --> 00:01:04.232
+via the virtual address.
+
+00:01:04.232 --> 00:01:09.129
+And the virtual address can be divided into two parts, where the lower order bits
+
+00:01:09.129 --> 00:01:13.602
+store the offset, and the higher order bits store the virtual page number.
+
+00:01:13.602 --> 00:01:19.936
+And in order to get the physical address associated with this virtual address, the
+
+00:01:19.936 --> 00:01:24.803
+hardware is going to look up this virtual page number in what&#x27;s
+
+00:01:24.803 --> 00:01:26.502
+called the page table.
+
+00:01:26.502 --> 00:01:31.712
+And then if it finds a corresponding entry for the virtual page number in the page
+
+00:01:31.712 --> 00:01:34.952
+table, that will tell us the physical frame number.
+
+00:01:34.952 --> 00:01:41.612
+And then the physical frame number corresponds to where this fiscal memory
+
+00:01:41.612 --> 00:01:42.692
+is in d ram.
+
+00:01:42.692 --> 00:01:48.664
+So you can just take the frame number, and then use the same offset as before to get
+
+00:01:48.664 --> 00:01:52.502
+the appropriate offset into the physical memory frame.
+
+00:01:53.287 --> 00:01:57.967
+So how this architecture works is that the processor is first going to check whether
+
+00:01:57.967 --> 00:02:00.697
+the virtual address you&#x27;re looking for is in TLB.
+
+00:02:00.697 --> 00:02:04.387
+If it&#x27;s not, it&#x27;s going to go to the page table and look it up.
+
+00:02:04.387 --> 00:02:08.707
+And then if it finds that there, then it&#x27;s going to store that entry into the TLB.
+
+00:02:08.707 --> 00:02:14.552
+And then next it&#x27;s going to go get this physical address that it found from the TLB
+
+00:02:14.552 --> 00:02:16.947
+and look it up into the CPU cache.
+
+00:02:16.947 --> 00:02:18.487
+And if it finds it there, it gets it.
+
+00:02:18.487 --> 00:02:22.327
+If it doesn&#x27;t, then it goes to d ram to satisfy the request.
+
+00:02:22.327 --> 00:02:27.784
+Most modern machines actually have an optimization that allow you to do TLB access
+
+00:02:27.784 --> 00:02:30.247
+in parallel with the L1 cache access.
+
+00:02:30.247 --> 00:02:37.176
+So the L1 cache actually uses virtual addresses instead of fiscal addresses, and
+
+00:02:37.176 --> 00:02:39.980
+this reduces the latency of a memory access.

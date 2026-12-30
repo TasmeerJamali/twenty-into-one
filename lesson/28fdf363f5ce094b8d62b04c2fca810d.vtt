@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.179
+What we really want to be able to say, given this data, how can you generalize this
+
+00:00:04.179 --> 00:00:08.313
+out as best as possible, is to come up with a line like this that seems like the
+
+00:00:08.313 --> 00:00:09.501
+intuitive line to draw.
+
+00:00:09.501 --> 00:00:14.100
+And the reason why it&#x27;s intuitive is because it seems to be as far apart as possible
+
+00:00:14.100 --> 00:00:18.699
+from the red data and the blue data so that if we generalize a little bit and assume
+
+00:00:18.699 --> 00:00:23.244
+that maybe we have some points that are different from the input but still slightly
+
+00:00:23.244 --> 00:00:27.788
+further away, we can still say that something on this side, probably red, something
+
+00:00:27.788 --> 00:00:29.321
+on that side, probably blue.
+
+00:00:29.321 --> 00:00:31.631
+And we can make those judgments that way.
+
+00:00:31.631 --> 00:00:35.915
+And that is what support vector machines are designed to do-- they&#x27;re designed to
+
+00:00:35.915 --> 00:00:40.147
+try and find what we call the maximum margin separator, where the maximum margin
+
+00:00:40.147 --> 00:00:43.690
+separator is just some boundary that maximizes the distance between
+
+00:00:43.690 --> 00:00:44.801
+the groups of points.
+
+00:00:44.801 --> 00:00:48.988
+Rather than come up with some boundary that&#x27;s very close to one side or the other,
+
+00:00:48.988 --> 00:00:53.277
+where in the case before, we wouldn&#x27;t have cared-- as long as we&#x27;re categorizing the
+
+00:00:53.277 --> 00:00:57.464
+input well, that seems all we need to do-- the support vector machine will try and
+
+00:00:57.464 --> 00:01:00.375
+find this maximum margin separator, some way of trying to
+
+00:01:00.375 --> 00:01:02.111
+maximize that particular distance.
+
+00:01:02.111 --> 00:01:06.741
+And it does so by finding what we call the support vectors, which are the vectors
+
+00:01:06.741 --> 00:01:11.371
+that are closest to the line and trying to maximize the distance between the line
+
+00:01:11.371 --> 00:01:12.830
+and those particular points.
+
+00:01:12.833 --> 00:01:16.838
+And what support vector machines can do is they can begin to operate in higher
+
+00:01:16.838 --> 00:01:21.220
+dimensions and be able to find some other decision boundary, like the circle in this
+
+00:01:21.220 --> 00:01:25.602
+case, that actually is able to separate one of these sets of data from the other set
+
+00:01:25.602 --> 00:01:26.749
+of data, a lot better.
+
+00:01:26.749 --> 00:01:31.229
+So oftentimes, in data sets where the data is not linearly separable, support vector
+
+00:01:31.229 --> 00:01:35.549
+machines, by working in higher dimensions, can actually figure out a way to solve
+
+00:01:35.549 --> 00:01:37.000
+that kind of problem effectively.

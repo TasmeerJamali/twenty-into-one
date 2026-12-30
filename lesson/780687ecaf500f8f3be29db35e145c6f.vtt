@@ -1,0 +1,292 @@
+WEBVTT
+
+00:00:00.139 --> 00:00:05.399
+Notice what&#x27;s important here is that indentation mattered as a result.
+
+00:00:05.399 --> 00:00:10.545
+Notice that on line four when I first asked if the person is on page question mark,
+
+00:00:10.545 --> 00:00:15.691
+so to speak, I should only do line five per its indentation if the answer is yes or
+
+00:00:15.691 --> 00:00:20.775
+true, I should only open to the middle of the left half of the book and go back to
+
+00:00:20.775 --> 00:00:23.999
+line three if person is instead earlier in the book.
+
+00:00:23.999 --> 00:00:27.083
+So indentation in pseudocode and in many programming
+
+00:00:27.083 --> 00:00:29.159
+languages has logical significance.
+
+00:00:29.159 --> 00:00:31.649
+It tells you whether to do things or not.
+
+00:00:31.807 --> 00:00:33.327
+So here we are with conditionals.
+
+00:00:33.327 --> 00:00:38.085
+In Scratch, if you wanted to compare x and y as variables and say conditionally x is
+
+00:00:38.085 --> 00:00:40.747
+less than y, we converted that to C as follows.
+
+00:00:40.747 --> 00:00:44.329
+The curly braces are about to go away, the semicolon&#x27;s about to go away, and there&#x27;s
+
+00:00:44.329 --> 00:00:46.077
+going to be one new piece of syntax here.
+
+00:00:46.077 --> 00:00:49.077
+In Python, the same idea looks like this.
+
+00:00:49.077 --> 00:00:55.007
+What is the one piece of syntax that did get added, though, in this case?
+
+00:00:55.007 --> 00:00:56.127
+Feel free to shout it out.
+
+00:00:56.127 --> 00:00:56.797
+Colon.
+
+00:00:56.797 --> 00:00:59.907
+There&#x27;s a colon suddenly, which we did not have in C.
+
+00:00:59.907 --> 00:01:04.727
+It turns out, in Python, though, this is both a plus and a minus depending on your
+
+00:01:04.727 --> 00:01:07.607
+religion when it comes to whitespace in programs.
+
+00:01:07.607 --> 00:01:12.451
+So, in C, if you were not in the habit of clicking style50 and letting it guide you
+
+00:01:12.451 --> 00:01:17.295
+toward better formatted code, frankly, you could just left align everything in your
+
+00:01:17.295 --> 00:01:21.905
+C programs, and, even though it would be a mess to read, difficult to grade, it
+
+00:01:21.905 --> 00:01:22.897
+would still work.
+
+00:01:22.897 --> 00:01:25.497
+It would still be correct, but just stylistically bad.
+
+00:01:25.497 --> 00:01:30.313
+In Python, it seems that humans over the years were just so darn frustrated by
+
+00:01:30.313 --> 00:01:35.128
+students and presumably colleagues alike formatting their code poorly that, in
+
+00:01:35.128 --> 00:01:36.857
+Python, indentation matters.
+
+00:01:36.857 --> 00:01:42.223
+So if you want to execute print conditional on x being less than y, you can&#x27;t just
+
+00:01:42.223 --> 00:01:46.543
+put print right below if and expect the reader and the interpreter
+
+00:01:46.543 --> 00:01:47.917
+to figure things out.
+
+00:01:47.917 --> 00:01:51.237
+You must indent by convention four spaces instead.
+
+00:01:51.237 --> 00:01:54.095
+You can override that, and you can adopt different paradigms within
+
+00:01:54.095 --> 00:01:55.247
+your own company or school.
+
+00:01:55.247 --> 00:01:58.437
+But four is what style50 would now expect.
+
+00:01:58.437 --> 00:02:02.971
+So this is to say, the colon means execute conditionally everything that&#x27;s indented
+
+00:02:02.971 --> 00:02:05.867
+below that as though there were curly braces instead.
+
+00:02:06.267 --> 00:02:08.817
+So the invitation is deliberate logically.
+
+00:02:08.817 --> 00:02:12.357
+Some languages don&#x27;t require as rigorous indentation.
+
+00:02:12.357 --> 00:02:15.558
+You can use curly braces or other symbology to make clear what
+
+00:02:15.558 --> 00:02:16.797
+is associated with what.
+
+00:02:16.797 --> 00:02:21.619
+In general, any time you indent something in Python on this line-- rather, anytime
+
+00:02:21.619 --> 00:02:26.324
+you write a code a line of code in Python that&#x27;s here and the lines below it are
+
+00:02:26.324 --> 00:02:30.322
+somehow indented, that means that those lines are somehow associated
+
+00:02:30.322 --> 00:02:31.557
+with that first line.
+
+00:02:31.557 --> 00:02:38.166
+And, presumably, those indented lines should only be executed if the first line told
+
+00:02:38.166 --> 00:02:39.897
+the computer to do so.
+
+00:02:39.897 --> 00:02:41.757
+So, concretely, what does this mean?
+
+00:02:41.757 --> 00:02:45.816
+On line six here, we&#x27;re defining a function called get in that
+
+00:02:45.816 --> 00:02:47.517
+takes no arguments, colon.
+
+00:02:47.517 --> 00:02:51.594
+Everything that&#x27;s indented by at least four spaces hereafter is
+
+00:02:51.594 --> 00:02:53.017
+part of that function.
+
+00:02:53.017 --> 00:02:53.517
+Why?
+
+00:02:53.517 --> 00:02:56.307
+That&#x27;s just the design of the Python language.
+
+00:02:56.307 --> 00:03:02.001
+Frankly, I think the designers got tired of seeing really ugly code in languages
+
+00:03:02.001 --> 00:03:07.837
+like C and C++ and Java that don&#x27;t necessarily enforce indentation to this extent.
+
+00:03:07.837 --> 00:03:09.627
+So now it&#x27;s baked into the language.
+
+00:03:09.627 --> 00:03:11.247
+And my chronology might be a little off there.
+
+00:03:11.247 --> 00:03:14.586
+But there&#x27;s been many languages that are looser than Python when
+
+00:03:14.586 --> 00:03:15.837
+it comes to indentation.
+
+00:03:15.837 --> 00:03:18.627
+The indentation is meaningful on line seven too.
+
+00:03:18.627 --> 00:03:21.957
+Notice that because the while true is indented by four spaces.
+
+00:03:21.957 --> 00:03:24.127
+That just means it&#x27;s part of the get int function.
+
+00:03:24.127 --> 00:03:28.576
+But notice below the while true statement, there is eight, there&#x27;s 12, there&#x27;s
+
+00:03:28.576 --> 00:03:30.287
+eight, there&#x27;s 12 spaces here.
+
+00:03:30.287 --> 00:03:31.917
+And I&#x27;m just quickly counting the dots.
+
+00:03:31.917 --> 00:03:35.423
+That means that all of the lines I&#x27;ve just highlighted are inside
+
+00:03:35.423 --> 00:03:36.447
+of that while loop.
+
+00:03:36.447 --> 00:03:40.367
+While true means to execute lines eight through 11, potentially, again
+
+00:03:40.367 --> 00:03:41.487
+and again and again.
+
+00:03:41.487 --> 00:03:47.023
+And now, lastly, on line eight, because we have try and indented below it is line
+
+00:03:47.023 --> 00:03:51.807
+nine, that just means that what you should try is what&#x27;s on line nine.
+
+00:03:51.807 --> 00:03:55.887
+And similarly, on line 10, below it, we have indented line 11.
+
+00:03:55.887 --> 00:04:00.697
+You should only pass when there is an exception of a value error.
+
+00:04:00.697 --> 00:04:03.897
+So the indentation just means what is associated with what.
+
+00:04:03.897 --> 00:04:08.601
+And once you get comfortable with that, you&#x27;ll see that the indentation alone helps
+
+00:04:08.601 --> 00:04:10.527
+explain the logic of your program.
+
+00:04:10.796 --> 00:04:18.286
+So the indentation actually affects the meaning of the program.
+
+00:04:18.286 --> 00:04:23.036
+Now a lot of other languages, almost all other languages, don&#x27;t do that.
+
+00:04:23.036 --> 00:04:25.366
+They have some punctuation.
+
+00:04:25.366 --> 00:04:30.966
+For example, c uses set braces to designate what&#x27;s called a block of code.
+
+00:04:36.386 --> 00:04:43.568
+If you look, however, at a well-written piece of C code, or Java code, or any other
+
+00:04:43.568 --> 00:04:50.143
+language that I know, programmers are trained to use indentation to show the
+
+00:04:50.143 --> 00:04:52.306
+structure of the program.
+
+00:04:52.306 --> 00:04:57.891
+Even though you don&#x27;t need, it you could line up everything right at the left edge
+
+00:04:57.891 --> 00:04:59.866
+and just use the punctuation.
+
+00:04:59.866 --> 00:05:01.106
+People don&#x27;t do that.
+
+00:05:01.106 --> 00:05:13.397
+And the reason they don&#x27;t do that is programs are intended to be
+
+00:05:13.397 --> 00:05:18.006
+read, not just executed.
+
+00:05:18.006 --> 00:05:21.166
+Why are they intended to be read?
+
+00:05:21.166 --> 00:05:25.544
+Because the only reason, the only way you can debug a program is reading
+
+00:05:25.544 --> 00:05:26.456
+the code in it.
+
+00:05:30.456 --> 00:05:36.725
+Typically, you want to write your program so that if you look at it from a distance,
+
+00:05:36.725 --> 00:05:42.246
+the visual structure of the program reflects the semantics of the program.
+
+00:05:42.246 --> 00:05:48.733
+And that&#x27;s why people use indentation when they don&#x27;t need to, so that you can see
+
+00:05:48.733 --> 00:05:54.112
+the structure of the program by looking at it on your screen and not
+
+00:05:54.112 --> 00:05:55.075
+having to parse each symbol.

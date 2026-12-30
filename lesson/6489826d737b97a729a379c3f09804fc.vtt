@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.649
+I keep saying this, but what is it?
+
+00:00:01.649 --> 00:00:06.232
+Well, it&#x27;s really just all these individual networks at my house, and at your house,
+
+00:00:06.232 --> 00:00:09.179
+and at every other house, that are connected together.
+
+00:00:09.179 --> 00:00:13.749
+It&#x27;s an interconnected network, an inter-net.
+
+00:00:13.749 --> 00:00:19.001
+So instead of thinking about the internet as this giant cloud, this ethereal thing
+
+00:00:19.001 --> 00:00:24.189
+that exists out there, it&#x27;s really just a connection among all of these networks.
+
+00:00:24.189 --> 00:00:25.219
+So here we go.
+
+00:00:25.219 --> 00:00:26.469
+We have our local network.
+
+00:00:26.469 --> 00:00:29.224
+And we&#x27;re not the only person probably on our local network trying
+
+00:00:29.224 --> 00:00:30.059
+to use the internet.
+
+00:00:30.059 --> 00:00:32.659
+There&#x27;s probably several of us trying to get in.
+
+00:00:32.659 --> 00:00:35.589
+And we&#x27;re not the only network that exists in the world, right?
+
+00:00:35.589 --> 00:00:40.019
+There are other networks, too, that are trying to connect to the internet.
+
+00:00:40.019 --> 00:00:43.119
+But the internet is not, again, a separate entity.
+
+00:00:43.119 --> 00:00:47.258
+It&#x27;s just a set of rules that allow these networks, these small networks, the blue,
+
+00:00:47.258 --> 00:00:50.699
+the purple, and the red network here, to communicate with each other.
+
+00:00:50.699 --> 00:00:52.949
+So there&#x27;s no thing they&#x27;re all connecting to.
+
+00:00:52.949 --> 00:00:56.495
+They&#x27;re all just connected to each other, right?
+
+00:00:56.500 --> 00:01:00.177
+And it&#x27;s perhaps simplest to think of the internet as the underlying plumbing that
+
+00:01:00.177 --> 00:01:02.499
+allows us to get data from point A to point B.
+
+00:01:02.499 --> 00:01:03.343
+So there&#x27;s lots of
+
+00:01:03.343 --> 00:01:04.902
+computers in the world nowadays.
+
+00:01:04.902 --> 00:01:08.506
+They are all physically connected somehow or virtually connected,
+
+00:01:08.506 --> 00:01:09.892
+with wires or wirelessly.
+
+00:01:09.892 --> 00:01:14.297
+And if you can imagine, each of those computers somehow being able to talk to one
+
+00:01:14.297 --> 00:01:17.559
+another, that then is our internet, an internetworked set of
+
+00:01:17.559 --> 00:01:19.952
+computers that can somehow intercommunicate.
+
+00:01:20.292 --> 00:01:24.336
+So long story short, all of those routers and indeed all the device. is on the
+
+00:01:24.336 --> 00:01:28.804
+internet, including the ones in your pocket or on your laps, speak a language, more
+
+00:01:28.804 --> 00:01:33.057
+technically a protocol nowadays known as TCP IP, and this is actually a pair of
+
+00:01:33.057 --> 00:01:36.610
+protocols which is a set of conventions that governs how computers
+
+00:01:36.610 --> 00:01:37.848
+behave on the internet.
+
+00:01:37.858 --> 00:01:39.808
+In the human world we have protocols as well.
+
+00:01:39.978 --> 00:01:43.450
+For instance, when I meet someone for the first time, I very often instinctively
+
+00:01:43.450 --> 00:01:47.052
+sort of extend my hand just sort of hoping that they too will extend their hand and
+
+00:01:47.052 --> 00:01:50.568
+shake, and that&#x27;s a human protocol in that it governs how to people in that case.
+
+00:01:50.988 --> 00:01:51.558
+Communicate.
+
+00:01:51.708 --> 00:01:55.842
+Well, servers have the same kinds of protocols, but it&#x27;s all text-based or bit-based
+
+00:01:55.842 --> 00:01:57.418
+instead of, of course, physical.
+
+00:01:57.585 --> 00:02:01.125
+So back in the late &#x27;60s and 1970s, it wasn&#x27;t much of anything.
+
+00:02:01.125 --> 00:02:04.789
+This is an early diagram depicting a few access points on the West Coast of the
+
+00:02:04.789 --> 00:02:07.895
+United States, which represents what was originally called ARPANET.
+
+00:02:07.895 --> 00:02:12.365
+And this was a project from the US Department of Defense to begin to internetwork
+
+00:02:12.365 --> 00:02:16.669
+computers by enabling them to exchange data using what&#x27;s now known as packets,
+
+00:02:16.669 --> 00:02:18.765
+packets of information back and forth.
+
+00:02:18.765 --> 00:02:22.088
+It wasn&#x27;t too long before East Coast was eventually connected
+
+00:02:22.088 --> 00:02:23.885
+through MIT, Harvard, and others.
+
+00:02:23.885 --> 00:02:28.461
+And nowadays, fast forward to present day, just a few decades later, everything, it
+
+00:02:28.461 --> 00:02:32.375
+would seem, is somehow interconnected, either with wires or wirelessly.

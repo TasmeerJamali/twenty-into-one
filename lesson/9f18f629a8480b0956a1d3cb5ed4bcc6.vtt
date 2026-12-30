@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.132 --> 00:00:04.976
+So one of the more common paradigms, especially nowadays, in web programming is the
+
+00:00:04.976 --> 00:00:06.902
+idea of single-page applications.
+
+00:00:06.902 --> 00:00:10.997
+Thus far, if we&#x27;ve wanted to create a web application that has multiple different
+
+00:00:10.997 --> 00:00:15.041
+pages, we&#x27;ve generally done that via multiple different routes in our Django web
+
+00:00:15.041 --> 00:00:19.238
+application, for example, where you go to slash something to get one page and slash
+
+00:00:19.238 --> 00:00:21.462
+something else in order to get another page.
+
+00:00:21.462 --> 00:00:25.225
+But commonly, using JavaScript, we have the ability to create single-page
+
+00:00:25.225 --> 00:00:29.554
+applications where the entire web page is really just a single page, and then we use
+
+00:00:29.554 --> 00:00:33.677
+JavaScript to manipulate the DOM, to replace portions of the page with things we
+
+00:00:33.677 --> 00:00:34.502
+want to replace.
+
+00:00:34.502 --> 00:00:38.341
+And this has a number of advantages, one of them being that we only need to make
+
+00:00:38.341 --> 00:00:41.412
+modifications to the part of the page that is actually changing.
+
+00:00:41.412 --> 00:00:45.355
+If, for example, you have five different pages, but the general layout and structure
+
+00:00:45.355 --> 00:00:49.111
+of the page is pretty similar, when you switch between pages rather than load an
+
+00:00:49.111 --> 00:00:52.632
+entirely new page, you can just load the part of the page that is changing.
+
+00:00:52.632 --> 00:00:56.772
+And this is especially helpful for applications that are changing quite frequently.
+
+00:00:56.792 --> 00:01:01.024
+And now the interesting thing here is that we now have the ability to just, in a
+
+00:01:01.024 --> 00:01:05.128
+single page, allow myself to simulate the idea of having multiple pages, all
+
+00:01:05.128 --> 00:01:09.339
+enclosed in a single HTML file but not needing to consistently make additional
+
+00:01:09.339 --> 00:01:12.795
+requests to a server in order to get access to that information.
+
+00:01:12.795 --> 00:01:16.737
+Now, sometimes, though, it might be reasonable to want to reach out to a server--
+
+00:01:16.737 --> 00:01:19.365
+when you need new information for a page, for example.
+
+00:01:19.365 --> 00:01:22.535
+You might imagine that each of these pages contains a lot of text.
+
+00:01:22.535 --> 00:01:26.498
+It&#x27;s going to be inefficient if immediately, we&#x27;re loading all of that data into
+
+00:01:26.498 --> 00:01:30.560
+HTML and just showing and hiding them when we need to, because maybe we&#x27;re loading
+
+00:01:30.560 --> 00:01:34.473
+more information than the user is ever going to actually care about, if they&#x27;re
+
+00:01:34.473 --> 00:01:36.455
+never going to look at page 2 or page 3.
+
+00:01:36.455 --> 00:01:40.205
+So one thing we might imagine doing is loading this data dynamically.
+
+00:01:40.205 --> 00:01:44.230
+Last time when we were talking about JavaScript, we saw how we could use fetch to
+
+00:01:44.230 --> 00:01:48.354
+say go ahead and request some additional information from a web server-- last time,
+
+00:01:48.354 --> 00:01:49.895
+it was currency exchange rates.
+
+00:01:49.895 --> 00:01:53.339
+But then we used that data that came back in order to fill in
+
+00:01:53.339 --> 00:01:54.695
+something onto our page.
+
+00:01:54.695 --> 00:01:59.362
+And likewise, we could do a similar thing here-- that if we have the general
+
+00:01:59.362 --> 00:02:04.030
+structure of a single page and we want to load new content, rather than load
+
+00:02:04.030 --> 00:02:09.004
+entirely new HTML content and reload the entire page, we can just ask our own web
+
+00:02:09.004 --> 00:02:13.304
+server for what part of the page needs to change and then just replace
+
+00:02:13.304 --> 00:02:14.655
+that part of the page.

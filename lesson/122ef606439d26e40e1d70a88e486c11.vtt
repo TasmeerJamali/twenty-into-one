@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.120
+So object-oriented programming also gives us something called inheritance, right?
+
+00:00:05.120 --> 00:00:13.903
+So I could think of-- if I&#x27;m going along with my person analogy-- I could think of
+
+00:00:13.903 --> 00:00:21.400
+sub-classing person if I&#x27;m willing to draw hard binary on the genders.
+
+00:00:23.970 --> 00:00:28.220
+You have males and you have females, right?
+
+00:00:28.220 --> 00:00:30.640
+And in this column, I might have Tracy.
+
+00:00:33.170 --> 00:00:35.140
+I&#x27;m just picking on people who come to office hours.
+
+00:00:39.470 --> 00:00:43.950
+And then, Garthi, et cetera.
+
+00:00:43.950 --> 00:00:50.324
+Now, the inheritance portion of it is important because I&#x27;ve already said that one
+
+00:00:50.324 --> 00:00:54.210
+of my methods on a person is I can talk to people.
+
+00:00:54.210 --> 00:00:55.990
+I can talk to other people.
+
+00:00:55.990 --> 00:01:00.710
+It shouldn&#x27;t matter if I&#x27;m talking to Garthi, as a male, versus Tracy, as a female.
+
+00:01:00.710 --> 00:01:02.950
+I talk to people basically the same.
+
+00:01:02.950 --> 00:01:10.969
+So that gets into something called polymorphism, which is we treat objects with a
+
+00:01:10.969 --> 00:01:15.820
+common super class the same as their sub-classes.
+
+00:01:15.820 --> 00:01:25.818
+So as another example, let&#x27;s say that I have dogs and--
+
+00:01:25.818 --> 00:01:31.090
+what&#x27;s another canine, foxes?
+
+00:01:31.090 --> 00:01:35.050
+I&#x27;m not going to necessarily talk to canines the way that I talk to a person.
+
+00:01:35.050 --> 00:01:38.320
+So they would exist with a different super-class.
+
+00:01:38.320 --> 00:01:39.740
+And then, we could all be animals.
+
+00:01:42.490 --> 00:01:48.641
+So really, what object-oriented programming gives you is a different way of thinking
+
+00:01:48.641 --> 00:01:49.910
+about how you&#x27;re modeling your world.
+
+00:01:49.917 --> 00:01:58.265
+Now, to answer your question, what polymorphism allows me to do is, it allows me to
+
+00:01:58.265 --> 00:02:06.612
+treat subclasses that share a particular superclass, or a parent class, the same.
+
+00:02:06.612 --> 00:02:13.252
+So I&#x27;ve defined an area method on the shape class.
+
+00:02:13.252 --> 00:02:18.441
+And all of my subclasses, rectangle, ellipse, circle and square,
+
+00:02:18.441 --> 00:02:20.792
+inherit from this superclass.
+
+00:02:20.792 --> 00:02:23.572
+And some of them override area, some of them don&#x27;t.
+
+00:02:23.572 --> 00:02:26.902
+It doesn&#x27;t really matter to me.
+
+00:02:26.902 --> 00:02:31.697
+What matters to me is that if I have a bag of these shapes, I know that
+
+00:02:31.697 --> 00:02:33.182
+I have an area method.
+
+00:02:33.182 --> 00:02:41.066
+And I don&#x27;t need to know the particular or the type of the object that I&#x27;m calling
+
+00:02:41.066 --> 00:02:42.892
+the area method on.
+
+00:02:42.892 --> 00:02:44.452
+Right?
+
+00:02:44.452 --> 00:02:46.962
+Python is going to take care of that for me.
+
+00:02:46.962 --> 00:02:52.518
+I can just iterate through this bag of shapes, call the area method, and I can get a
+
+00:02:52.518 --> 00:02:53.642
+sum of the areas.
+
+00:02:56.472 --> 00:03:01.972
+That&#x27;s what polymorphism gives to me, is it allows me to treat objects uniformly.
+
+00:03:01.972 --> 00:03:07.190
+It allows the objects to change their behavior based on the particular type of
+
+00:03:07.190 --> 00:03:08.662
+object that I&#x27;m using.
+
+00:03:08.662 --> 00:03:11.497
+But I don&#x27;t need to know the particular details.
+
+00:03:12.636 --> 00:03:19.760
+The reason why this is useful, and the big idea, is if I have a list of shapes--
+
+00:03:19.760 --> 00:03:27.240
+circle, square, and a rectangle-- then I can treat them all exactly the same because
+
+00:03:27.240 --> 00:03:32.406
+they all have an area method, which is defined on a shape.
+
+00:03:32.406 --> 00:03:35.146
+They all sub-class from shape.
+
+00:03:35.146 --> 00:03:41.726
+So it&#x27;ll print all those areas.
+
+00:03:41.726 --> 00:03:47.384
+And then, if I wanted to, I could even-- because I have a list, I can
+
+00:03:47.384 --> 00:03:49.106
+call the sort method.
+
+00:03:49.106 --> 00:03:54.958
+And because I&#x27;ve defined the less than operator, it&#x27;ll sort the shapes in descending

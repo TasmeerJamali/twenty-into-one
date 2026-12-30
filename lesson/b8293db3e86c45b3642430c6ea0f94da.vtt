@@ -1,0 +1,277 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.930
+So for all-pairs shortest paths, we have a similar set-up.
+
+00:00:06.930 --> 00:00:08.740
+We have a directed graph, V,E.
+
+00:00:08.740 --> 00:00:14.320
+And we have an edge weight function w-- in general, could have negative weights.
+
+00:00:14.320 --> 00:00:25.944
+And our goal is to find delta of u comma v for all u and v.
+
+00:00:25.944 --> 00:00:26.670
+OK.
+
+00:00:26.670 --> 00:00:31.283
+Single-source shortest paths is the sort of thing that you might want to do a few--
+
+00:00:31.283 --> 00:00:35.120
+just given a graph, and you want to find a shortest path from A to B.
+
+00:00:35.120 --> 00:00:35.839
+I said, this
+
+00:00:35.839 --> 00:00:38.840
+is the best way we know how to do A to B, essentially.
+
+00:00:38.840 --> 00:00:42.730
+But all-pairs shortest paths is what you might want to do if you&#x27;re pre-processing.
+
+00:00:42.730 --> 00:00:48.185
+If you&#x27;re Google Maps, and you want to be able to very quickly support shortest path
+
+00:00:48.185 --> 00:00:53.510
+queries between major cities, then you may want to first compute all-pair shortest
+
+00:00:53.510 --> 00:00:57.861
+paths for all major cities, because road networks don&#x27;t change very
+
+00:00:57.861 --> 00:00:59.290
+much, the large scale.
+
+00:00:59.290 --> 00:01:01.240
+This is ignoring traffic and so on.
+
+00:01:01.240 --> 00:01:05.913
+Pre-compute this, and then given a query of two vertices, come in-- probably get a
+
+00:01:05.913 --> 00:01:10.130
+million queries a second-- you could very quickly know what the answer is.
+
+00:01:10.130 --> 00:01:13.080
+And this is the basis for real world shortest paths.
+
+00:01:13.080 --> 00:01:16.820
+Typically, you don&#x27;t compute shortest paths from A to B every single time.
+
+00:01:16.820 --> 00:01:19.110
+You use waypoints along the way.
+
+00:01:19.110 --> 00:01:21.990
+And you have pre-computed all-pair shortest paths between waypoints.
+
+00:01:21.990 --> 00:01:23.030
+So that&#x27;s the motivation.
+
+00:01:23.625 --> 00:01:27.000
+Right, shortest path-- it uses at most a given number of edges.
+
+00:01:27.000 --> 00:01:28.790
+Let&#x27;s parameterize by how many edges.
+
+00:01:28.790 --> 00:01:32.540
+I think I&#x27;ll use m.
+
+00:01:32.540 --> 00:01:37.040
+So using at most m edges.
+
+00:01:39.990 --> 00:01:42.490
+Very good.
+
+00:01:42.490 --> 00:01:46.230
+So good, I think it deserves a purple Frisbee.
+
+00:01:46.230 --> 00:01:48.870
+All right, I&#x27;m getting better, slowly.
+
+00:01:48.870 --> 00:01:50.930
+By the end the semester, I&#x27;ll be pro at frisbee.
+
+00:01:50.930 --> 00:01:54.090
+I should enter a competition.
+
+00:01:54.090 --> 00:01:58.280
+So this is, of course, an additional restriction.
+
+00:01:58.280 --> 00:02:06.789
+But at the end of the day, the problem I want to solve is going to be essentially
+
+00:02:06.789 --> 00:02:09.520
+duv, let&#x27;s say, n minus 1.
+
+00:02:12.630 --> 00:02:18.448
+If I want a shortest path that does not repeat any vertices, then certainly it has
+
+00:02:18.448 --> 00:02:20.150
+at most n minus 1 edges.
+
+00:02:20.150 --> 00:02:25.570
+So in fact, the claim would be that duv equals duv n.
+
+00:02:25.570 --> 00:02:26.930
+I mean, and so on.
+
+00:02:26.930 --> 00:02:29.940
+If you go larger than n minus 1, it shouldn&#x27;t help you.
+
+00:02:29.940 --> 00:02:33.542
+If you know that your shortest paths are simple-- if you know that shortest paths
+
+00:02:33.542 --> 00:02:34.520
+don&#x27;t repeat vertices.
+
+00:02:34.520 --> 00:02:38.570
+So this would be if there are no negative weight cycles.
+
+00:02:42.560 --> 00:02:46.298
+If there are no negative weight cycles, then we know it never
+
+00:02:46.298 --> 00:02:47.485
+helps to repeat vertices.
+
+00:02:47.500 --> 00:02:50.528
+So I&#x27;ll call the last edge x comma v.
+
+00:02:50.528 --> 00:02:53.295
+We know we end by going into v.
+
+00:02:53.295 --> 00:02:54.333
+So let&#x27;s guess
+
+00:02:54.333 --> 00:02:58.204
+the vertex previous to it in the shortest path.
+
+00:02:58.204 --> 00:03:00.164
+Now of course, we don&#x27;t know what that edge is.
+
+00:03:00.164 --> 00:03:04.324
+The guessing just means try them all as you saw last time.
+
+00:03:04.324 --> 00:03:08.349
+So now, it&#x27;s really easy to write the recurrence-- see if I can do it without
+
+00:03:08.349 --> 00:03:09.394
+looking at my notes.
+
+00:03:09.394 --> 00:03:11.603
+So we&#x27;ve got duv of m.
+
+00:03:11.603 --> 00:03:16.388
+We want to write-- we want to find the shortest path, so it&#x27;s
+
+00:03:16.388 --> 00:03:19.884
+probably going to be a min on the outside.
+
+00:03:19.884 --> 00:03:27.328
+And we&#x27;re going to consider the paths of the form-- d go from u to
+
+00:03:27.328 --> 00:03:29.584
+x using fewer edges.
+
+00:03:29.584 --> 00:03:34.194
+Right, if this is the last edge, then we use m minus 1 edges to get to x.
+
+00:03:34.194 --> 00:03:37.481
+And then, we follow the edge x comma v.
+
+00:03:37.481 --> 00:03:41.133
+So I&#x27;ll just add on the weight of the edge,
+
+00:03:41.133 --> 00:03:42.124
+x comma v.
+
+00:03:42.124 --> 00:03:48.072
+If x was the right answer, this would be the cost to get from u to v via
+
+00:03:48.072 --> 00:03:51.834
+x, where xv is a single edge at the very end.
+
+00:03:51.834 --> 00:03:58.346
+We don&#x27;t know what x should be, so we&#x27;re just going to do for loop over x for x in
+
+00:03:58.346 --> 00:03:58.754
+v.
+
+00:03:58.754 --> 00:04:01.204
+So this is using Python notation.
+
+00:04:01.204 --> 00:04:03.375
+And that will find the best answer.
+
+00:04:03.375 --> 00:04:08.265
+So then, I can actually express things in a matrix, namely the weight matrix.
+
+00:04:08.265 --> 00:04:12.642
+This kind of defines the graph, especially if I say wij is infinity if
+
+00:04:12.642 --> 00:04:13.705
+there is no edge.
+
+00:04:13.705 --> 00:04:18.075
+Then, this is the matrix of all pairwise edge weights.
+
+00:04:18.075 --> 00:04:21.015
+For every i and j, I have a weight of ij.
+
+00:04:21.015 --> 00:04:24.835
+That gives me a matrix, once I set V to be 1 through n.
+
+00:04:24.835 --> 00:04:28.205
+Now, I&#x27;m also defining this distance estimate matrix.
+
+00:04:28.205 --> 00:04:32.770
+So remember, we defined duvm-- I&#x27;m going to now call it dijm,
+
+00:04:32.770 --> 00:04:35.315
+because the vertices are integers.
+
+00:04:35.315 --> 00:04:38.695
+That is, the weight of the shortest path using, at most, m edges.
+
+00:04:38.695 --> 00:04:43.094
+If I define it that way, then I can put it into a matrix, which is for
+
+00:04:43.094 --> 00:04:44.665
+all pairs of vertices ij.
+
+00:04:44.665 --> 00:04:48.325
+What is the distance, shortest pathways that uses it at most m edges?
+
+00:04:48.325 --> 00:04:52.204
+That gives me a matrix, d parenthesis m.
+
+00:04:52.204 --> 00:04:56.569
+Then, I claim that if I take circle product
+
+00:04:56.569 --> 00:05:04.813
+between d of m minus 1 and w, that is exactly what&#x27;s happening here, if you stare at
+
+00:05:04.813 --> 00:05:06.285
+it long enough.
+
+00:05:06.285 --> 00:05:13.839
+This is the inner product between row u of d to the m minus 1, and column v of w.
+
+00:05:13.839 --> 00:05:19.155
+And that&#x27;s exactly what this circle product will compute.
+
+00:05:19.155 --> 00:05:23.305
+So this is dp.
+
+00:05:23.305 --> 00:05:29.669
+But when you look at that statement, that&#x27;s saying that d to the parentheses m is
+
+00:05:29.669 --> 00:05:32.655
+really w to the circle power m, right?
+
+00:05:32.655 --> 00:05:36.420
+This is a definition in some sense of power, of
+
+00:05:36.420 --> 00:05:39.385
+exponentiation, using circle product.
+
+00:05:39.385 --> 00:05:44.205
+So when I circle the exponent, that means I&#x27;m doing circle

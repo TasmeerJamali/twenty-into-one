@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.032 --> 00:00:08.763
+If I add up the two eigenvalues in this-- if I add up the two eigenvalues for any
+
+00:00:08.763 --> 00:00:15.662
+matrix, and I&#x27;m going to do it for this one-- I get what answer?
+
+00:00:15.662 --> 00:00:16.742
+The trace?
+
+00:00:16.742 --> 00:00:28.588
+I get the same answer from the adding-- add the lambdas gives me the same answer as
+
+00:00:28.588 --> 00:00:36.152
+add the diagonal of the matrix-- which I&#x27;m calling A.
+
+00:00:36.152 --> 00:00:40.372
+So if I add the diagonal I get 0 and 0.
+
+00:00:40.372 --> 00:00:41.152
+So it&#x27;s 0 plus 0.
+
+00:00:45.032 --> 00:00:48.402
+And this number adding the diagonal is called the trace.
+
+00:00:51.032 --> 00:00:56.372
+And we&#x27;ll see it again because it&#x27;s so simple.
+
+00:00:56.372 --> 00:01:02.612
+Just adding the diagonal entries gives you a key bit of information.
+
+00:01:02.612 --> 00:01:08.308
+When you add down the diagonal it tells you the sum of the eigenvalue--
+
+00:01:08.308 --> 00:01:09.912
+some of the lambdas.
+
+00:01:09.912 --> 00:01:15.132
+Doesn&#x27;t tell you each lambda separately, but it tells you the sum.
+
+00:01:15.386 --> 00:01:19.276
+So that means that this whole thing here is actually equal to the trace.
+
+00:01:19.276 --> 00:01:21.736
+Oh, did I forget again a sigma squared?
+
+00:01:21.736 --> 00:01:25.166
+Yeah, I forgot it only here, which is good news.
+
+00:01:25.166 --> 00:01:29.666
+So I should assume that sigma squared is equal to 1.
+
+00:01:29.666 --> 00:01:31.276
+So sigma squared&#x27;s here.
+
+00:01:31.276 --> 00:01:36.926
+And then what I&#x27;m left with is sigma squared times the trace of p prime.
+
+00:01:42.786 --> 00:01:50.568
+At some point, I mentioned that the eigenvalues of a projection matrix were actually
+
+00:01:50.568 --> 00:01:51.216
+0 or 1.
+
+00:01:51.216 --> 00:01:53.696
+The trace is the sum of the eigenvalues.
+
+00:01:53.696 --> 00:01:58.676
+So that means that the trace is going to be an integer number as the
+
+00:01:58.676 --> 00:02:00.726
+number of non-0 eigenvalues.
+
+00:02:00.726 --> 00:02:03.573
+And the non-0 eigenvalues are just the dimension of the space
+
+00:02:03.573 --> 00:02:04.786
+onto which I&#x27;m projecting.
+
+00:02:07.496 --> 00:02:14.228
+Now, I&#x27;m projecting from something of dimension n onto the orthogonal of a space of
+
+00:02:14.228 --> 00:02:15.070
+dimension p.
+
+00:02:15.070 --> 00:02:20.960
+What is the dimension of the orthogonal of a space of dimension p when
+
+00:02:20.960 --> 00:02:23.556
+thought of space in dimension n?
+
+00:02:24.306 --> 00:02:29.986
+N minus p-- that&#x27;s the so-called rank theorem, I guess, as a name.
+
+00:02:29.986 --> 00:02:32.716
+And so that&#x27;s how I get this n minus p here.
+
+00:02:32.716 --> 00:02:37.090
+This is really just equal to n minus p.
+
+00:02:37.090 --> 00:02:37.576
+Yeah?

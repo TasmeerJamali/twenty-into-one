@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.101
+The question was, this string here between the quotation marks,
+
+00:00:04.101 --> 00:00:05.755
+this doesn&#x27;t do anything.
+
+00:00:05.755 --> 00:00:06.825
+No, this is a comment.
+
+00:00:06.825 --> 00:00:10.260
+This is so that you can tell yourself, six months down the road,
+
+00:00:10.260 --> 00:00:11.495
+what you were thinking.
+
+00:00:11.495 --> 00:00:15.345
+Or so that you could tell another programmer what this function does.
+
+00:00:15.345 --> 00:00:18.042
+It&#x27;s a way of documenting your code.
+
+00:00:18.042 --> 00:00:24.148
+The way that we define a function in Python is like so.
+
+00:00:24.148 --> 00:00:29.008
+Let&#x27;s say I have a function cube.
+
+00:00:29.008 --> 00:00:30.828
+It consists of a few parts.
+
+00:00:30.828 --> 00:00:34.238
+We&#x27;ve got the DEF keyword.
+
+00:00:34.238 --> 00:00:36.078
+We&#x27;ve got a name, cube.
+
+00:00:36.078 --> 00:00:37.858
+The name should be meaningful for functions.
+
+00:00:37.858 --> 00:00:43.706
+Like variables, the name should mean something So, this would be a bad
+
+00:00:43.706 --> 00:00:45.628
+name for this function.
+
+00:00:45.628 --> 00:00:47.378
+You want it to be meaningful.
+
+00:00:47.378 --> 00:00:49.428
+It has a set of parameters.
+
+00:00:49.428 --> 00:00:52.178
+In this case, it only has one parameter.
+
+00:00:52.178 --> 00:00:58.628
+This is what we pass to the function when we call it.
+
+00:00:58.628 --> 00:01:00.838
+We&#x27;ll talk about that in another second.
+
+00:01:00.838 --> 00:01:02.618
+It has this string.
+
+00:01:02.618 --> 00:01:05.898
+This is called a doc string.
+
+00:01:05.898 --> 00:01:08.848
+It&#x27;s the specification for this function.
+
+00:01:08.848 --> 00:01:13.188
+When you write functions, it&#x27;s good to have this string here.
+
+00:01:13.188 --> 00:01:19.440
+What it allows you to do is describe what the function does, what it expects for
+
+00:01:19.440 --> 00:01:22.488
+input, and what it gives you as output.
+
+00:01:24.618 --> 00:01:27.048
+In this case, it&#x27;s very simple.
+
+00:01:27.048 --> 00:01:29.008
+This is the body of the function.
+
+00:01:29.008 --> 00:01:33.938
+Again we denote the block by indenting.
+
+00:01:33.938 --> 00:01:40.131
+All it does is it takes a number, which is passed into it and raises it
+
+00:01:40.131 --> 00:01:41.788
+to the third power.
+
+00:01:41.788 --> 00:01:46.778
+This RETURN statement tells Python to send that back to whoever called the function.
+
+00:01:47.383 --> 00:01:50.533
+And abstraction is the idea of suppressing details.
+
+00:01:50.533 --> 00:01:54.265
+So in the projector example, remember, abstraction was you didn&#x27;t need to know
+
+00:01:54.265 --> 00:01:56.753
+exactly how the projector worked in order to use it.
+
+00:01:56.753 --> 00:01:59.403
+And it&#x27;s going to be the same idea in programming.
+
+00:01:59.403 --> 00:02:04.046
+So once you write a piece of code that does a little task, you don&#x27;t need to rewrite
+
+00:02:04.046 --> 00:02:05.703
+that piece of code many times.
+
+00:02:05.703 --> 00:02:10.588
+You&#x27;ve written it once, and you write this thing called a function specification for
+
+00:02:10.588 --> 00:02:11.693
+it, or a docstring.
+
+00:02:11.693 --> 00:02:16.522
+And this is a piece of text that tells anyone else who would want to use it in the
+
+00:02:16.522 --> 00:02:21.173
+future-- other people, maybe yourself-- it tells them how to use this function.
+
+00:02:21.173 --> 00:02:23.233
+What inputs does it take?
+
+00:02:23.233 --> 00:02:24.483
+What&#x27;s the type of the inputs?
+
+00:02:24.483 --> 00:02:26.453
+What is the function supposed to do?
+
+00:02:26.453 --> 00:02:29.703
+And what is the output that you&#x27;re going to get out of it?
+
+00:02:29.703 --> 00:02:32.613
+So they don&#x27;t need to know exactly how you implemented the function.
+
+00:02:32.613 --> 00:02:35.523
+They just need to know inputs, what it does, what&#x27;s the output.
+
+00:02:35.523 --> 00:02:37.208
+Those three things.

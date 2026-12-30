@@ -1,0 +1,316 @@
+WEBVTT
+
+00:00:00.254 --> 00:00:03.584
+Well, what&#x27;s really going on inside the computer&#x27;s memory, then, is indeed this.
+
+00:00:03.584 --> 00:00:07.514
+You&#x27;ve just got one variable called s, but it&#x27;s got indeed three locations.
+
+00:00:07.514 --> 00:00:11.839
+But the difference here between strings now and what we were playing with
+
+00:00:11.839 --> 00:00:16.757
+previously, scores, where we had one, two, three scores and we had to keep track of
+
+00:00:16.757 --> 00:00:20.845
+the number of scores with a variable-- like n, or by literally typing
+
+00:00:20.845 --> 00:00:21.734
+3 into my code.
+
+00:00:21.734 --> 00:00:28.027
+If I only have one variable in this program s, and yet it&#x27;s somehow working, how
+
+00:00:28.027 --> 00:00:32.354
+does the computer know where s starts and where s ends.
+
+00:00:32.354 --> 00:00:38.103
+Like when I print out s as a placeholder, why is printf not just printing out
+
+00:00:38.103 --> 00:00:41.314
+everything that&#x27;s in the computer&#x27;s memory?
+
+00:00:41.314 --> 00:00:43.244
+How could we solve this.
+
+00:00:43.244 --> 00:00:46.304
+Well, at the end of the day, there&#x27;s no magic.
+
+00:00:46.304 --> 00:00:48.374
+All we have is this canvas of zeros and ones.
+
+00:00:48.374 --> 00:00:51.494
+And if you want to keep track of something, you have to spend some of these bits.
+
+00:00:51.494 --> 00:00:53.024
+You have to use some of these bytes.
+
+00:00:53.024 --> 00:00:58.610
+So it turns out that the way a computer keeps track of where the end of a string is,
+
+00:00:58.610 --> 00:01:03.997
+even if that string is three characters, the length of the string-- the length of
+
+00:01:03.997 --> 00:01:08.054
+the array really that&#x27;s storing the string, is technically 4.
+
+00:01:08.054 --> 00:01:11.754
+It&#x27;s 1 plus whatever the actual length of the phrase is.
+
+00:01:11.754 --> 00:01:17.274
+So if s begins here, it&#x27;s obvious to our human eye that s ends here.
+
+00:01:17.274 --> 00:01:18.824
+But how does the computer know that?
+
+00:01:18.824 --> 00:01:24.589
+It spends one extra byte always for strings, unbeknownst to you, and it fills them
+
+00:01:24.589 --> 00:01:25.644
+with all zeros.
+
+00:01:25.644 --> 00:01:30.924
+And so technically, s is, yes, length 3-- H-I exclamation point.
+
+00:01:30.924 --> 00:01:35.420
+But it uses 4 bytes because of this special value-- this sentinel value, this
+
+00:01:35.420 --> 00:01:39.274
+terminating character that indicates, hey, the string stops there.
+
+00:01:39.667 --> 00:01:40.370
+But that&#x27;s OK.
+
+00:01:40.370 --> 00:01:40.870
+Why?
+
+00:01:40.870 --> 00:01:46.299
+Because how does the computer, functions like printf, know where the strings end
+
+00:01:46.299 --> 00:01:47.860
+just to be super clear?
+
+00:01:47.860 --> 00:01:49.670
+The backslash 0.
+
+00:01:49.670 --> 00:01:54.861
+That&#x27;s why we&#x27;re wasting an extra byte all these weeks because someone needs to know
+
+00:01:54.861 --> 00:01:57.890
+or tell everyone else where strings actually end.
+
+00:01:57.890 --> 00:02:02.397
+Those of you who do have some prior programming experience in Java or in Python or
+
+00:02:02.397 --> 00:02:06.410
+other languages, you can generally just ask a string, what is its length?
+
+00:02:06.410 --> 00:02:07.820
+You can call a length function.
+
+00:02:07.820 --> 00:02:10.760
+You can do .length or similar, those of you who&#x27;ve done this before.
+
+00:02:10.760 --> 00:02:15.252
+That&#x27;s because in higher-level languages like Java and Python, there is more memory
+
+00:02:15.252 --> 00:02:18.230
+being used than just the address of the variable alone.
+
+00:02:18.230 --> 00:02:23.845
+Someone somewhere is keeping track of the length of that chunk of memory, but C is
+
+00:02:23.845 --> 00:02:25.010
+much lower level.
+
+00:02:25.010 --> 00:02:26.270
+It&#x27;s much more efficient.
+
+00:02:26.270 --> 00:02:30.990
+It&#x27;s much more complicated in that it leaves it to someone else, something else to
+
+00:02:30.990 --> 00:02:33.350
+keep track of where strings actually end.
+
+00:02:33.458 --> 00:02:38.123
+OK, so how do we actually leverage this idea and figure out dynamically how long
+
+00:02:38.123 --> 00:02:39.197
+these strings are?
+
+00:02:39.197 --> 00:02:43.127
+Because I bet any time we want to start iterating over the length of text, maybe to
+
+00:02:43.127 --> 00:02:46.962
+determine the reading level of a chunk of text, we&#x27;re going to have to be able to
+
+00:02:46.962 --> 00:02:49.850
+read the thing from left to right, and stop when the sentence
+
+00:02:49.850 --> 00:02:51.317
+or the paragraph actually ends.
+
+00:02:51.317 --> 00:02:52.487
+So how might we do this?
+
+00:02:52.487 --> 00:02:54.887
+Well, let me actually go back over to VS Code.
+
+00:02:54.887 --> 00:02:58.507
+Let&#x27;s create a new file called length, and let&#x27;s write a program that figures out
+
+00:02:58.507 --> 00:02:59.847
+the length of a string for us.
+
+00:02:59.847 --> 00:03:03.087
+So length.c shall be the name of this file.
+
+00:03:03.087 --> 00:03:05.997
+Let&#x27;s go ahead and include cs50.h at the top.
+
+00:03:05.997 --> 00:03:10.017
+Let&#x27;s include stdio.h at the top, int main void.
+
+00:03:10.017 --> 00:03:12.597
+And then inside of main, let&#x27;s do this.
+
+00:03:12.597 --> 00:03:16.037
+Let&#x27;s ask the user for their name-- string name equals get_string.
+
+00:03:16.037 --> 00:03:19.767
+And then prompt them for their name with name colon, quote unquote.
+
+00:03:19.767 --> 00:03:23.997
+Then let&#x27;s go ahead and figure out the length of this string.
+
+00:03:23.997 --> 00:03:25.557
+So how can I figure out the length?
+
+00:03:25.557 --> 00:03:28.982
+Well, bunches of ways, but loops come to mind if I want to iterate
+
+00:03:28.982 --> 00:03:29.967
+from left to right.
+
+00:03:29.967 --> 00:03:33.597
+So let me propose that we first initialize any variable to 0.
+
+00:03:33.597 --> 00:03:37.317
+I&#x27;ll call it n for number, but I could call it length or count or whatever.
+
+00:03:37.317 --> 00:03:38.837
+Then let&#x27;s do a for loop.
+
+00:03:38.837 --> 00:03:48.614
+Or no, let&#x27;s do let&#x27;s do a while loop actually, like this-- while the name array at
+
+00:03:48.614 --> 00:03:53.797
+location n does not equal the nul character.
+
+00:03:53.797 --> 00:03:57.367
+Go ahead and increment n.
+
+00:03:57.367 --> 00:04:02.333
+And then at the very bottom here, let&#x27;s just print it out-- printf
+
+00:04:02.333 --> 00:04:03.488
+of %i backslash n.
+
+00:04:03.511 --> 00:04:07.893
+You do not need to reinvent this wheel yourself because it turns out in addition to
+
+00:04:07.893 --> 00:04:09.161
+standard IO.H and CS 50.
+
+00:04:09.351 --> 00:04:12.041
+H and as you probably saw on Problemset one, math.
+
+00:04:12.431 --> 00:04:16.424
+H and perhaps others, there are other libraries out there, namely
+
+00:04:16.424 --> 00:04:18.021
+the string library itself.
+
+00:04:18.031 --> 00:04:22.532
+In fact, if you go into the CS50 manual, you can look up the documentation for a
+
+00:04:22.532 --> 00:04:27.259
+header file called string.H which contains. for that is prototypes for a whole bunch
+
+00:04:27.259 --> 00:04:28.441
+of helpful functions.
+
+00:04:28.481 --> 00:04:31.871
+In fact, the manual pages for it are at this URL here.
+
+00:04:32.091 --> 00:04:36.268
+The most important function, and the one we&#x27;re going to use so often for the next
+
+00:04:36.268 --> 00:04:39.311
+few weeks is wonderfully called Stirlang for string length.
+
+00:04:39.601 --> 00:04:44.137
+Someone else literally decades ago wrote the code that essentially looks quite like
+
+00:04:44.137 --> 00:04:48.509
+this but packaged it up in a function that you and I can use so we don&#x27;t have to
+
+00:04:48.509 --> 00:04:52.281
+jump through these stupid hoops just to count the length of a string.
+
+00:04:52.371 --> 00:04:54.271
+We can just ask the string length function.
+
+00:04:54.801 --> 00:04:59.311
+What the length of a string is, but odds are, if we looked at the C code that
+
+00:04:59.311 --> 00:05:03.061
+someone wrote decades ago, it would look indeed quite like this.
+
+00:05:03.201 --> 00:05:05.151
+So how can I simplify this program?
+
+00:05:05.481 --> 00:05:07.751
+Well, I can get rid of all of this code here.
+
+00:05:08.041 --> 00:05:10.011
+I can include string.
+
+00:05:10.441 --> 00:05:13.921
+H at the top of my file, and then I quite simply.
+
+00:05:14.101 --> 00:05:19.401
+Do something like this in length equals stir lang of name.
+
+00:05:19.651 --> 00:05:23.669
+That&#x27;s going to put in the variable length, actually, let&#x27;s be consistent in N
+
+00:05:23.669 --> 00:05:27.121
+equals stir length of name, and then on line 9, let&#x27;s print it out.
+
+00:05:27.371 --> 00:05:28.121
+Let&#x27;s try this.
+
+00:05:28.221 --> 00:05:31.801
+Make length length David.
+
+00:05:32.051 --> 00:05:35.451
+OK, Kelly, OK, and no one.
+
+00:05:35.781 --> 00:05:37.931
+And 0, it seems to now be working.
+
+00:05:38.011 --> 00:05:42.707
+So this is a wheel we do not need to reinvent and frankly now in a matter of design
+
+00:05:42.707 --> 00:05:45.141
+I don&#x27;t really need the variable N anymore.
+
+00:05:45.211 --> 00:05:48.481
+Recall that we can nest our functions just like we did with average before.
+
+00:05:48.601 --> 00:05:52.274
+So let me get rid of that line and just say sterling of name
+
+00:05:52.274 --> 00:05:54.601
+is actually perfectly reasonable here.

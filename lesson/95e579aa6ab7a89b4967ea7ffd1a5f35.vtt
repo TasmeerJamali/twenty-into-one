@@ -1,0 +1,250 @@
+WEBVTT
+
+00:00:00.092 --> 00:00:05.123
+Even though I didn&#x27;t call it this earlier, it turns out that this algorithm, as we
+
+00:00:05.123 --> 00:00:09.602
+used earlier today, is an example of what&#x27;s called a recursive algorithm.
+
+00:00:09.602 --> 00:00:15.777
+A recursive algorithm is one that calls itself or, put more plainly, in the world of
+
+00:00:15.777 --> 00:00:20.776
+C and, frankly, in the world of mathematics, a function is recursive
+
+00:00:20.776 --> 00:00:22.172
+if it calls itself.
+
+00:00:22.172 --> 00:00:24.992
+Now, we&#x27;ve used main in C code, and we&#x27;ve called get_int.
+
+00:00:24.992 --> 00:00:26.822
+We&#x27;ve used main and we&#x27;ve called get_string.
+
+00:00:26.822 --> 00:00:29.192
+What if main called main, for instance?
+
+00:00:29.192 --> 00:00:30.802
+That would be an example of recursion.
+
+00:00:30.802 --> 00:00:33.092
+But generally frowned upon to have main called main.
+
+00:00:33.092 --> 00:00:37.408
+But we could certainly have another function that we write that maybe does call
+
+00:00:37.408 --> 00:00:38.882
+itself toward a useful end.
+
+00:00:38.882 --> 00:00:40.052
+So why is that?
+
+00:00:40.052 --> 00:00:44.990
+Well, notice that in this algorithm from earlier, binary search, it&#x27;s already
+
+00:00:44.990 --> 00:00:49.544
+implicit that this search algorithm is using a search algorithm because
+
+00:00:49.544 --> 00:00:50.762
+I left it unstated.
+
+00:00:50.762 --> 00:00:52.832
+Well, what does it mean to search the left half?
+
+00:00:52.832 --> 00:00:57.592
+Well, implicitly to search the left half means shorten the list by half and then do
+
+00:00:57.592 --> 00:01:01.892
+all this again, logically, just apply the same logic to a smaller data set.
+
+00:01:01.892 --> 00:01:05.763
+And because when we went left or right or left or right, both this week and in week
+
+00:01:05.763 --> 00:01:09.260
+0 because we kept shrinking the problem, it&#x27;s OK if you keep doing the same
+
+00:01:09.260 --> 00:01:10.472
+algorithm again and again.
+
+00:01:10.472 --> 00:01:11.762
+The problem is getting smaller.
+
+00:01:11.762 --> 00:01:15.765
+So, eventually, you&#x27;re going to have no doors left, or, eventually, you&#x27;re going to
+
+00:01:15.765 --> 00:01:17.452
+find the number you&#x27;re looking for.
+
+00:01:17.452 --> 00:01:21.699
+So these cases here, where you have very specific cases, like there are zero doors
+
+00:01:21.699 --> 00:01:25.738
+left or if I&#x27;ve found the number I&#x27;m looking for, those are generally what are
+
+00:01:25.738 --> 00:01:30.088
+called base cases, where the thing sort of bottoms out logically and you get back an
+
+00:01:30.088 --> 00:01:31.952
+answer at that point no matter what.
+
+00:01:31.952 --> 00:01:36.057
+These two lines that I&#x27;ve highlighted are generally called recursive cases, whereby
+
+00:01:36.057 --> 00:01:37.442
+you don&#x27;t get an answer yet.
+
+00:01:37.442 --> 00:01:42.326
+You have to do more work by generally shrinking the size of the problem and doing
+
+00:01:42.326 --> 00:01:43.592
+the same logic again.
+
+00:01:43.592 --> 00:01:49.752
+So a recursive algorithm or a recursive function is one that calls itself, that uses
+
+00:01:49.752 --> 00:01:53.458
+itself, but hopefully on a smaller and smaller size problem.
+
+00:01:53.458 --> 00:01:59.507
+So what makes this problem good for a recursive solution?
+
+00:01:59.507 --> 00:02:02.067
+Well, you might notice a bit of a pattern here.
+
+00:02:02.067 --> 00:02:06.080
+And it gets a little more obvious if I do this with these numbers, if
+
+00:02:06.080 --> 00:02:07.127
+I slide them over.
+
+00:02:07.127 --> 00:02:16.397
+So what do you notice in particular about now 2 factorial?
+
+00:02:16.397 --> 00:02:21.467
+Seems like to me that the solution for 1 factorial is part of the
+
+00:02:21.467 --> 00:02:23.417
+solution for 2 factorial.
+
+00:02:23.417 --> 00:02:29.862
+That is, if 1 factorial is 1, we could compute 2 factorial by taking
+
+00:02:29.862 --> 00:02:31.757
+2 times 1 factorial.
+
+00:02:31.757 --> 00:02:37.869
+And similarly, for 3 factorial, looks like to me we could solve that problem by
+
+00:02:37.869 --> 00:02:42.047
+saying, well, 3 factorial is just 3 times 2 factorial.
+
+00:02:42.047 --> 00:02:43.397
+And same thing with 4.
+
+00:02:43.397 --> 00:02:49.857
+We could say, well, 4 factorial is just 4 times 3 factorial, and so on and so forth.
+
+00:02:49.857 --> 00:02:55.706
+So we&#x27;re able to find a solution to this problem in a smaller
+
+00:02:55.706 --> 00:02:58.007
+version of that problem.
+
+00:02:58.007 --> 00:03:03.508
+Until, of course, we get down to 1 factorial, and we just say, well, that is just 1
+
+00:03:03.508 --> 00:03:03.988
+in the end.
+
+00:03:04.727 --> 00:03:11.067
+So let&#x27;s actually define this factorial function using recursion.
+
+00:03:11.067 --> 00:03:16.547
+So again, I have my prototype here up top that I already pre-wrote.
+
+00:03:16.547 --> 00:03:18.767
+So this is what I&#x27;m going to start with.
+
+00:03:18.767 --> 00:03:22.967
+As I said, there is this base case.
+
+00:03:22.967 --> 00:03:25.617
+And then there is the recursive case.
+
+00:03:29.587 --> 00:03:34.557
+And let&#x27;s go back to the slides for just a second.
+
+00:03:34.557 --> 00:03:38.357
+My base case here is 0.
+
+00:03:38.357 --> 00:03:42.777
+If the number-- and I subtract by 1 every time.
+
+00:03:42.777 --> 00:03:43.277
+I do.
+
+00:03:43.277 --> 00:03:45.047
+4, 3, 2 1, 0.
+
+00:03:45.047 --> 00:03:46.967
+By the time I hit 0, I want to stop.
+
+00:03:46.967 --> 00:03:48.467
+That&#x27;s my base case.
+
+00:03:48.467 --> 00:03:53.827
+I just want to return because I cannot call the factorial function anymore.
+
+00:03:53.827 --> 00:03:58.987
+So how could we translate this into code?
+
+00:03:58.987 --> 00:04:07.803
+If I know that my base case is 0 and that&#x27;s what I want to return, I can say
+
+00:04:07.803 --> 00:04:12.907
+something like if n is equal to 0, return 1.
+
+00:04:12.907 --> 00:04:13.697
+This is it.
+
+00:04:13.697 --> 00:04:15.227
+This is when I reach my base case.
+
+00:04:15.227 --> 00:04:17.527
+And I want to return 1.
+
+00:04:17.527 --> 00:04:21.110
+When n is equal to 0, which is the number that I get.
+
+00:04:21.228 --> 00:04:23.638
+And here comes the magical part.
+
+00:04:23.638 --> 00:04:25.368
+Recursive case.
+
+00:04:25.368 --> 00:04:30.901
+Something that we keep doing over and over and over again until we
+
+00:04:30.901 --> 00:04:33.248
+indeed reach that base case.
+
+00:04:33.248 --> 00:04:36.558
+So I&#x27;m going to say else.
+
+00:04:39.488 --> 00:04:43.388
+I want to have this recursive case.
+
+00:04:43.388 --> 00:04:46.518
+And what would my recursive case be?
+
+00:04:51.398 --> 00:04:55.268
+How can I write my recursive case here?
+
+00:04:55.268 --> 00:04:57.828
+What is this recursive case indeed?
+
+00:05:05.158 --> 00:05:06.068
+Exactly.
+
+00:05:06.068 --> 00:05:14.678
+So whatever number I have times factorial function of n minus 1.

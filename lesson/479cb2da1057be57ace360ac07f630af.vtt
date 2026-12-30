@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.239
+So I know that if you give me some random variable-- let&#x27;s call it x, which is N mu
+
+00:00:08.239 --> 00:00:14.648
+sigma squared-- then I can do this. x minus mu divided by sigma.
+
+00:00:14.648 --> 00:00:18.349
+I&#x27;m going to call this thing z, because this thing actually
+
+00:00:18.349 --> 00:00:20.858
+has some standard Gaussian distribution.
+
+00:00:20.858 --> 00:00:26.125
+I have standardized x into something that I can read the quintiles at
+
+00:00:26.125 --> 00:00:27.728
+the back of the book.
+
+00:00:27.728 --> 00:00:30.068
+So that&#x27;s this process that I want to do.
+
+00:00:30.068 --> 00:00:33.851
+Now, to be able to do this, I need to know what mu is, and I need to
+
+00:00:33.851 --> 00:00:34.908
+know what sigma is.
+
+00:00:34.908 --> 00:00:40.941
+Otherwise I&#x27;m not going to be able to make this operation. mu I can sort of get away
+
+00:00:40.941 --> 00:00:45.323
+with, because remember, when we&#x27;re doing confidence intervals
+
+00:00:45.323 --> 00:00:47.478
+we&#x27;re actually solving for mu.
+
+00:00:47.478 --> 00:00:49.898
+So it was good that mu was there.
+
+00:00:49.898 --> 00:00:55.312
+When we&#x27;re doing hypothesis testing, we&#x27;re actually plugging in here the mu that
+
+00:00:55.312 --> 00:00:56.328
+shows up in h0.
+
+00:00:56.328 --> 00:00:57.358
+So that was good.
+
+00:00:57.358 --> 00:00:58.128
+We had this thing.
+
+00:00:58.128 --> 00:01:00.888
+Think of mu as being p, for example.
+
+00:01:00.888 --> 00:01:06.368
+But this guy here, we don&#x27;t necessarily know what it is.
+
+00:01:06.368 --> 00:01:10.991
+I just had to tell you for the entire first chapter, assume you have Gaussian random
+
+00:01:10.991 --> 00:01:13.688
+variables and that you know what the variance is.
+
+00:01:13.688 --> 00:01:18.632
+And the reason why I said assume you know it-- and I said sometimes you can read it
+
+00:01:18.632 --> 00:01:22.028
+on the side of the box of measuring equipment in the lab.
+
+00:01:22.028 --> 00:01:26.905
+That was just the way I justified it, but the real reason why I did this is because
+
+00:01:26.905 --> 00:01:30.842
+I would not be able to perform this operation if I actually did not
+
+00:01:30.842 --> 00:01:32.018
+know what sigma was.
+
+00:01:32.018 --> 00:01:40.212
+But from data, we know that we can form this estimator Sn, which is 1 over n, sum
+
+00:01:40.212 --> 00:01:45.068
+from i equals 1 to n of Xi, minus X bar squared.
+
+00:01:45.068 --> 00:01:48.428
+And this thing is approximately equal to sigma squared.
+
+00:01:48.428 --> 00:01:53.763
+That&#x27;s the sample variance, and it&#x27;s actually a good estimator just by the law of
+
+00:01:53.763 --> 00:01:55.278
+large number, actually.
+
+00:01:55.500 --> 00:01:59.407
+Now that I actually have a pivotal distribution, what I do is that
+
+00:01:59.407 --> 00:02:00.679
+I form the statistic.
+
+00:02:00.679 --> 00:02:02.929
+Here I called it Tn tilde.
+
+00:02:12.629 --> 00:02:13.709
+OK.
+
+00:02:13.709 --> 00:02:14.799
+And what is this thing?
+
+00:02:14.799 --> 00:02:16.699
+I know that this has a pivotal distribution.
+
+00:02:16.699 --> 00:02:25.023
+So for example, I know that the probability that Tn tilde in absolute value exceeds
+
+00:02:25.023 --> 00:02:32.043
+some number that I&#x27;m going to call q alpha over 2 for the t n minus 1,
+
+00:02:32.043 --> 00:02:33.849
+is equal to alpha.
+
+00:02:33.849 --> 00:02:38.246
+So that&#x27;s basically, remember the t distribution has the same shape
+
+00:02:38.246 --> 00:02:40.149
+as the Gaussian distribution.
+
+00:02:40.149 --> 00:02:46.260
+What I&#x27;m finding is, for this t distribution, some number q alpha over 2 of t n
+
+00:02:46.260 --> 00:02:49.819
+minus 1 and minus q alpha over 2 of t minus 1.
+
+00:02:49.819 --> 00:02:52.059
+So those are different from the Gaussian one.
+
+00:02:52.059 --> 00:02:58.427
+Such that the area under the curve here is alpha over 2 on each side so that the
+
+00:02:58.427 --> 00:03:04.239
+probability that my absolute value exceeds this number is equal to alpha.
+
+00:03:04.239 --> 00:03:06.489
+And that&#x27;s what I&#x27;m going to use to reject the test.
+
+00:03:06.489 --> 00:03:22.701
+So now my test becomes, for H0, say mu is equal to some mu 0, versus H1, mu is not
+
+00:03:22.701 --> 00:03:25.469
+equal to mu 0.
+
+00:03:28.689 --> 00:03:37.251
+The rejection region is going to be equal to the set on which square root of n minus
+
+00:03:37.251 --> 00:03:45.099
+1 times xn bar minus mu 0 this time, divided by square root of Sn exceeds, in
+
+00:03:45.099 --> 00:03:53.559
+absolute value, exceeds q-- sorry that&#x27;s already here-- exceeds q alpha over 2 of t
+
+00:03:53.559 --> 00:03:54.579
+n minus 1.
+
+00:03:54.579 --> 00:03:56.649
+So I reject when this thing increases.
+
+00:03:57.474 --> 00:04:01.004
+So of course Student&#x27;s test is used everywhere.
+
+00:04:01.004 --> 00:04:04.004
+People use only t tests, right?
+
+00:04:04.004 --> 00:04:09.287
+If you look at any data point, any output, even if you had 500 observations, if you
+
+00:04:09.287 --> 00:04:13.424
+look at the statistical software output it&#x27;s going to say t test.
+
+00:04:13.424 --> 00:04:16.417
+And the reason why you see t test is because somehow it&#x27;s felt
+
+00:04:16.417 --> 00:04:17.624
+like it&#x27;s not asymptotic.
+
+00:04:17.624 --> 00:04:21.884
+You don&#x27;t need to actually do, you know, to be particularly careful.
+
+00:04:21.884 --> 00:04:25.953
+And anyway, if n is equal to 500, since the two curves are above each other it&#x27;s
+
+00:04:25.953 --> 00:04:27.224
+basically the same thing.
+
+00:04:27.224 --> 00:04:28.764
+So it doesn&#x27;t really change anything.
+
+00:04:28.764 --> 00:04:31.524
+So why not use the t test?
+
+00:04:31.524 --> 00:04:32.664
+So it&#x27;s not asymptotic.
+
+00:04:32.664 --> 00:04:35.244
+It doesn&#x27;t require Central Limit Theorem to kick in.
+
+00:04:35.244 --> 00:04:39.144
+And so in particular it be run if you have 15 observations.
+
+00:04:39.144 --> 00:04:42.782
+Of course, the drawback of the Student test is that it relies on the assumption that
+
+00:04:42.782 --> 00:04:46.074
+the sample is Gaussian, and that&#x27;s something we really need to keep in mind.
+
+00:04:46.074 --> 00:04:49.914
+If you have a small sample size, there is no magic going on.
+
+00:04:49.914 --> 00:04:54.924
+It&#x27;s not like Student t test allows you to get rid of this asymptotic normality.
+
+00:04:54.924 --> 00:04:56.724
+It sort of assumes that it&#x27;s built in.
+
+00:04:56.724 --> 00:05:00.492
+It assumes that your data has a Gaussian distribution.

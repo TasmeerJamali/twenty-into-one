@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:01.060 --> 00:00:04.280
+What map does is it&#x27;s an operation that can be done to an array.
+
+00:00:04.280 --> 00:00:09.586
+And what it does is it maps a particular function, any function to every single
+
+00:00:09.586 --> 00:00:15.160
+value in the array and then you get back an array where the values in the array are
+
+00:00:15.160 --> 00:00:19.660
+the result of passing the original values into some given function.
+
+00:00:19.660 --> 00:00:20.960
+What the heck does that mean?
+
+00:00:20.960 --> 00:00:26.070
+Well, it just happens to be that map is already built into the array class.
+
+00:00:26.070 --> 00:00:32.320
+So if we create an array like const x equals an array with 0, 1, 2, 3.
+
+00:00:35.950 --> 00:00:42.860
+And say we create some function called add 1.
+
+00:00:42.860 --> 00:00:46.620
+And takes in a number, let&#x27;s actually do this in node.
+
+00:00:51.190 --> 00:00:58.210
+So say we had an array with 0, 1, 2, 3.
+
+00:00:58.210 --> 00:01:08.036
+And we had a function called add 1 which takes some number, and it returns the
+
+00:01:08.036 --> 00:01:09.800
+number plus 1.
+
+00:01:09.800 --> 00:01:15.490
+And so if we do add 1 to 1, what do we expect to be returned?
+
+00:01:18.230 --> 00:01:19.490
+Two.
+
+00:01:19.490 --> 00:01:21.200
+And how about if we did zero?
+
+00:01:24.170 --> 00:01:25.490
+We expect 1.
+
+00:01:25.490 --> 00:01:26.280
+1 returns 2.
+
+00:01:26.280 --> 00:01:27.210
+2 returns 3.
+
+00:01:27.210 --> 00:01:28.320
+3 returns 4.
+
+00:01:28.320 --> 00:01:32.889
+And so if we were to map that function to each of the values in that array, we
+
+00:01:32.889 --> 00:01:36.110
+should expect to have an array that has 1, 2, 3, and 4.
+
+00:01:36.110 --> 00:01:42.722
+And so if we do x dot map, which is built into the array, if we passed in that
+
+00:01:42.722 --> 00:01:49.674
+function called add 1, it basically maps that function to each value in that array
+
+00:01:49.674 --> 00:01:52.980
+and returns the new one, the new value.
+
+00:01:52.980 --> 00:01:57.042
+And so as we expected 0, 1, 2, 3 returns 1, 2, 3, 4.
+
+00:01:57.042 --> 00:02:01.649
+And so one handy built in function to all arrays is this thing called
+
+00:02:01.649 --> 00:02:02.722
+a for each loop.
+
+00:02:02.722 --> 00:02:06.562
+So we could actually clean up our code by using a for each loop.
+
+00:02:06.562 --> 00:02:10.152
+And so we could do the original array dot for each.
+
+00:02:10.152 --> 00:02:14.778
+And what that does is it&#x27;s a higher order function itself that allows us
+
+00:02:14.778 --> 00:02:16.192
+to pass it a function.
+
+00:02:16.192 --> 00:02:18.982
+And it will invoke that function on each of the values.
+
+00:02:18.982 --> 00:02:23.988
+So it&#x27;s basically like map but instead of returning a new array with those values,
+
+00:02:23.988 --> 00:02:29.117
+it just invokes that function on those values without taking the return function and
+
+00:02:29.117 --> 00:02:30.522
+putting it in an array.
+
+00:02:30.522 --> 00:02:43.084
+And so we can say for each value here we just push onto that new array the value
+
+00:02:43.084 --> 00:02:48.500
+after we run it through that function.
+
+00:02:48.575 --> 00:02:52.886
+So what map does is it takes an array, and for every single value in the array it
+
+00:02:52.886 --> 00:02:56.558
+runs it through a function and takes the return value of the function
+
+00:02:56.558 --> 00:02:57.835
+and returns a new array.
+
+00:02:57.835 --> 00:03:05.679
+And so right now, we have imported contacts from contacts, which as we saw, is just
+
+00:03:05.679 --> 00:03:07.475
+an array of people.
+
+00:03:07.475 --> 00:03:11.644
+And if we are able to turn that into an array of elements, we can actually use React
+
+00:03:11.644 --> 00:03:12.885
+to render those elements.
+
+00:03:12.885 --> 00:03:15.325
+And so let&#x27;s actually do that here.
+
+00:03:18.655 --> 00:03:25.615
+So we can do contacts dot map and what do we want to do for each of these contacts?
+
+00:03:33.215 --> 00:03:36.235
+Well, maybe we should render some text to the screen.
+
+00:03:36.235 --> 00:03:40.935
+And so let&#x27;s just start with this, where the text is the contact&#x27;s name.
+
+00:03:50.415 --> 00:03:51.655
+And we see that it&#x27;s rendering.

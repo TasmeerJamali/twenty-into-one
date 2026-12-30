@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.097 --> 00:00:05.318
+Well, this is a system that you and I are increasingly being able to turn on, but
+
+00:00:05.318 --> 00:00:10.344
+also increasingly are being required to turn on as well, which is, in general,
+
+00:00:10.344 --> 00:00:15.371
+probably a good thing, 2-Factor Authentication, or 2FA more generally known as
+
+00:00:15.371 --> 00:00:20.785
+multifactor authentication, is a technology whereby in addition to having one factor
+
+00:00:20.785 --> 00:00:26.134
+that you use to log in, like your password, as is tradition, you also have a second
+
+00:00:26.134 --> 00:00:30.967
+or maybe more factors that you additionally have to use in order to log in.
+
+00:00:30.967 --> 00:00:34.883
+But these factors don&#x27;t just generally mean one password, two passwords, three
+
+00:00:34.883 --> 00:00:36.037
+passwords, or the like.
+
+00:00:36.037 --> 00:00:38.917
+They&#x27;re fundamentally different types of factors.
+
+00:00:38.917 --> 00:00:42.017
+And in general, they&#x27;re broken down into these three categories.
+
+00:00:42.017 --> 00:00:44.407
+One is a knowledge category.
+
+00:00:44.407 --> 00:00:48.947
+A knowledge factor is just something like your password that ideally you keep
+
+00:00:48.947 --> 00:00:53.782
+secret, no one else knows, and that&#x27;s why it enables you to authenticate yourself,
+
+00:00:53.782 --> 00:00:58.027
+prove that you because you and only you, hopefully, have that knowledge.
+
+00:00:58.027 --> 00:01:01.094
+But a second type of factor would be a possession factor,
+
+00:01:01.094 --> 00:01:02.977
+something that you physically have.
+
+00:01:02.977 --> 00:01:06.904
+So you might be in the habit at work of carrying around one of those little key fobs
+
+00:01:06.904 --> 00:01:08.867
+that has a little code on it that changes.
+
+00:01:08.867 --> 00:01:10.327
+Now, those things can be expensive.
+
+00:01:10.327 --> 00:01:15.557
+So increasingly the world is just using our own phones, your own Android phone, your
+
+00:01:15.557 --> 00:01:20.599
+own iPhone, that maybe has SMS support on it, text messaging, or maybe a specific
+
+00:01:20.599 --> 00:01:23.587
+app that displays a short code that you type in.
+
+00:01:23.587 --> 00:01:28.421
+The presumption is if that you challenge the user not only for a knowledge factor,
+
+00:01:28.421 --> 00:01:32.783
+like their password, but a second factor, like something they possess, you
+
+00:01:32.783 --> 00:01:37.676
+significantly decrease the probability that an adversary is going to be able to get
+
+00:01:37.676 --> 00:01:38.737
+into that account.
+
+00:01:38.737 --> 00:01:43.575
+Because whereas anyone on the internet, millions of people can be a threat to you by
+
+00:01:43.575 --> 00:01:48.298
+just figuring out or finding your password, a possession factor really narrows the
+
+00:01:48.298 --> 00:01:52.906
+scope of the threat to only the other customers in Starbucks or the coffee shop,
+
+00:01:52.906 --> 00:01:57.456
+only the other people physically near you because they would have to physically
+
+00:01:57.456 --> 00:01:59.542
+obtain that second possession factor.
+
+00:01:59.556 --> 00:02:04.928
+But even in this space of one-time passwords and possession factors, it&#x27;s worth
+
+00:02:04.928 --> 00:02:10.096
+keeping in mind that some of these technologies are more secure than others.
+
+00:02:10.096 --> 00:02:14.453
+Now, it&#x27;s very common for websites or apps nowadays to want to send you one of these
+
+00:02:14.453 --> 00:02:17.046
+one-time passwords via text message, for instance.
+
+00:02:17.046 --> 00:02:18.846
+And you receive it via SMS.
+
+00:02:18.846 --> 00:02:22.866
+And then you can type in that six-digit code, as is often the case.
+
+00:02:22.866 --> 00:02:27.637
+More secure, though, would be something like an actual app that you install from the
+
+00:02:27.637 --> 00:02:32.294
+App Store or the Google Play store that actually talks directly to some server and
+
+00:02:32.294 --> 00:02:35.076
+does not just go over the cellular phone network.
+
+00:02:35.076 --> 00:02:35.956
+Why is that?
+
+00:02:35.956 --> 00:02:40.401
+Well, as you might know, in your phone is typically a SIM card, either a physical
+
+00:02:40.401 --> 00:02:44.956
+card, a little chip, or nowadays it might actually be built into the phone as well.
+
+00:02:44.956 --> 00:02:47.566
+But that SIM card has a unique identifier.
+
+00:02:47.566 --> 00:02:52.122
+And when you sign up for phone service, typically, with a company, they need to know
+
+00:02:52.122 --> 00:02:56.190
+what the unique identifier is of your SIM card, be it something physical or
+
+00:02:56.190 --> 00:02:58.576
+something wired, hardwired into your device.
+
+00:02:58.576 --> 00:02:59.076
+Why?
+
+00:02:59.076 --> 00:03:02.976
+Because that&#x27;s how they associate your phone number with that specific device.
+
+00:03:02.976 --> 00:03:08.554
+The catch is that it&#x27;s all too possible, and in some cases, all too easy, to trick,
+
+00:03:08.554 --> 00:03:14.199
+even the phone companies, into swapping your SIM not necessarily doing it physically
+
+00:03:14.199 --> 00:03:19.777
+per se, but convincing the mobile phone carriers to update their system to say, oh,
+
+00:03:19.777 --> 00:03:23.406
+David now has this SIM card and not that original one.
+
+00:03:23.406 --> 00:03:28.534
+That is to say, if I&#x27;m an adversary and I just have any old phone with any old SIM
+
+00:03:28.534 --> 00:03:33.537
+card, and I figure out what the unique ID is, and maybe I call up David&#x27;s mobile
+
+00:03:33.537 --> 00:03:38.602
+phone provider, and I somehow convince them that I am David by tricking them into
+
+00:03:38.602 --> 00:03:43.855
+believing it&#x27;s me, as by telling them all of that personal information about myself,
+
+00:03:43.855 --> 00:03:49.046
+I might be able to convince them to swap my SIM card, the adversary&#x27;s, with what is
+
+00:03:49.046 --> 00:03:50.046
+already on file.
+
+00:03:50.046 --> 00:03:55.086
+The implication of that is that when David subsequently gets text messages, they
+
+00:03:55.086 --> 00:03:57.606
+don&#x27;t actually go to me, the real David.
+
+00:03:57.606 --> 00:04:02.686
+They go to the adversary&#x27;s phone as well because they&#x27;re tied to that SIM card.
+
+00:04:03.157 --> 00:04:05.617
+Better yet, don&#x27;t just enable two-factor authentication.
+
+00:04:05.617 --> 00:04:07.597
+Don&#x27;t use SMS if you can.
+
+00:04:07.597 --> 00:04:12.188
+Instead use like a native application on your phone or even a physical key fob just
+
+00:04:12.188 --> 00:04:14.677
+to decrease the probability of those threats.
+
+00:04:14.677 --> 00:04:17.999
+And I would encourage you, too, because it&#x27;s one thing to sit in on a class like
+
+00:04:17.999 --> 00:04:19.867
+this and be like, oh, yeah, I should do that.
+
+00:04:19.867 --> 00:04:24.771
+But then it just feels like so much work to go and change all hundreds or thousands
+
+00:04:24.771 --> 00:04:25.657
+of my accounts.
+
+00:04:25.657 --> 00:04:27.037
+Again, take baby steps.
+
+00:04:27.037 --> 00:04:30.307
+Bite off the easiest, most important accounts first.
+
+00:04:30.307 --> 00:04:34.382
+And over time, the next time you log in to that other website, OK, go ahead and
+
+00:04:34.382 --> 00:04:38.095
+change the password to something better, put it in the password manager,
+
+00:04:38.095 --> 00:04:39.127
+and be done with it.

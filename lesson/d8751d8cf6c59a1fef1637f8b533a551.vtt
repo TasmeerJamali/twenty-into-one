@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.086 --> 00:00:05.671
+So given this matrix A, we&#x27;re asked to find its eigenvalue matrix lambda, and its
+
+00:00:05.671 --> 00:00:06.668
+eigenvector matrix S.
+
+00:00:06.668 --> 00:00:11.324
+And one thing to note about this matrix A is that if we take
+
+00:00:11.324 --> 00:00:15.116
+its conjugate transpose, it&#x27;s actually equal to itself.
+
+00:00:15.116 --> 00:00:21.200
+So in Professor Strang&#x27;s book, he combines this notation to be superscript
+
+00:00:21.200 --> 00:00:23.666
+H to mean conjugate transpose.
+
+00:00:23.666 --> 00:00:27.971
+So if you were to take the transpose of this matrix and then conjugate all the
+
+00:00:27.971 --> 00:00:31.670
+elements, you would find that A equals its conjugate transpose, and
+
+00:00:31.670 --> 00:00:33.292
+we call this property Hermitian.
+
+00:00:33.292 --> 00:00:37.613
+But somebody mentioned that this isn&#x27;t right.
+
+00:00:37.613 --> 00:00:45.200
+It&#x27;s true that that came out zero, but when I have imaginary numbers anywhere
+
+00:00:45.200 --> 00:00:51.113
+around, this isn&#x27;t a correct dot product to test orthogonal.
+
+00:00:51.113 --> 00:00:59.409
+If I have imaginary-- complex vectors-- if I have complex numbers, complex vectors,
+
+00:00:59.409 --> 00:01:07.405
+I should test column one conjugate dotted with column two-- column I conjugate--
+
+00:01:07.405 --> 00:01:12.803
+well, let me take column see, which ones shall I take?
+
+00:01:12.803 --> 00:01:15.233
+Maybe that guy and that guy.
+
+00:01:15.233 --> 00:01:19.603
+Many of them, you luck out here.
+
+00:01:19.603 --> 00:01:25.573
+But really, I should be taking that conjugate.
+
+00:01:25.573 --> 00:01:31.543
+So these ones-- But the thing is, the complex conjugate of one is one.
+
+00:01:31.543 --> 00:01:34.273
+So that was OK.
+
+00:01:34.273 --> 00:01:44.159
+But in general, if I wanted to take column two dotted with column maybe four would
+
+00:01:44.159 --> 00:01:47.173
+be a little dodgy-- yeah.
+
+00:01:47.173 --> 00:01:48.553
+Look what happens.
+
+00:01:48.553 --> 00:01:52.333
+Take that column and that column.
+
+00:01:52.333 --> 00:01:55.023
+Take their dot product.
+
+00:01:55.023 --> 00:01:57.943
+Do it the wrong way.
+
+00:01:57.943 --> 00:02:00.073
+So what&#x27;s the wrong way?
+
+00:02:00.073 --> 00:02:04.773
+Forget about the complex conjugate and just do it the usual way.
+
+00:02:04.773 --> 00:02:06.523
+So one times one is one.
+
+00:02:06.523 --> 00:02:08.143
+I times I cube is?
+
+00:02:11.503 --> 00:02:13.003
+One.
+
+00:02:13.003 --> 00:02:15.683
+I squared times I6 is?
+
+00:02:15.683 --> 00:02:16.183
+One.
+
+00:02:16.183 --> 00:02:17.953
+I&#x27;m getting all ones.
+
+00:02:17.953 --> 00:02:20.833
+I&#x27;m not getting orthogonality there.
+
+00:02:20.833 --> 00:02:26.693
+And that&#x27;s because I forgot that I should take the complex conjugate-- well, of
+
+00:02:26.693 --> 00:02:30.996
+these guys-- one-- I should take minus I, minus I, minus I
+
+00:02:30.996 --> 00:02:33.073
+squared-- well, that&#x27;s real.
+
+00:02:33.073 --> 00:02:34.333
+So it&#x27;s OK.
+
+00:02:34.333 --> 00:02:36.242
+Minus there.
+
+00:02:36.250 --> 00:02:41.290
+So when one curious point to note is that the eigenvalues are real in this case.
+
+00:02:41.290 --> 00:02:45.130
+1 and 4 are real, whereas the matrix that we started with was complex.
+
+00:02:45.130 --> 00:02:48.420
+And this is a general property of Hermitian matrices.
+
+00:02:48.420 --> 00:02:52.963
+So even though they might be complex matrices, Hermitian matrices
+
+00:02:52.963 --> 00:02:54.990
+always have real eigenvalues.
+
+00:02:54.990 --> 00:02:59.350
+So this is the first step when asked to diagonalize a matrix.
+
+00:02:59.350 --> 00:03:01.730
+The second step is to find the eigenvectors.
+
+00:03:02.917 --> 00:03:07.326
+But if you actually take a look at this eigenvector, it will be orthogonal to this
+
+00:03:07.326 --> 00:03:11.583
+eigenvector when we conjugate the elements and dot the two vectors together.
+
+00:03:11.583 --> 00:03:16.843
+So this is another very special property of complex Hermitian matrices.
+
+00:03:19.543 --> 00:03:24.139
+OK, so the last step now is to construct these matrices lambda and S.
+
+00:03:24.139 --> 00:03:25.124
+Now we already
+
+00:03:25.124 --> 00:03:30.573
+know what lambda is because it&#x27;s the diagonal matrix with the eigenvalues 1 and 4.
+
+00:03:30.573 --> 00:03:32.613
+So we have 1, 0; 0 and 4.

@@ -1,0 +1,259 @@
+WEBVTT
+
+00:00:00.512 --> 00:00:07.046
+So as I said, the cumulative distribution function for any distribution, for any
+
+00:00:07.046 --> 00:00:08.762
+random variable, is--
+
+00:00:12.832 --> 00:00:19.676
+so F of t is the probability that X is less than or equal to t, which is equal to
+
+00:00:19.676 --> 00:00:25.442
+the expectation of the indicator that X is less than or equal to t.
+
+00:00:25.442 --> 00:00:26.266
+That&#x27;s the
+
+00:00:26.266 --> 00:00:28.632
+definition of a probability.
+
+00:00:28.632 --> 00:00:34.712
+And so here I&#x27;m just going to replace expectation by the average.
+
+00:00:34.712 --> 00:00:37.802
+That&#x27;s my usual statistical trick.
+
+00:00:37.802 --> 00:00:45.547
+And so my estimator Fn for-- the distribution is going to be 1 over n sum from i
+
+00:00:45.547 --> 00:00:48.742
+equal 1 to n of these indicators.
+
+00:00:53.742 --> 00:00:59.102
+And this is called the empirical CDF.
+
+00:00:59.102 --> 00:01:01.372
+It&#x27;s just the data version of the CDF.
+
+00:01:05.122 --> 00:01:08.742
+So I just replaced this expectation here by an average.
+
+00:01:13.952 --> 00:01:18.733
+Now when I sum indicators, I&#x27;m actually counting the number of
+
+00:01:18.733 --> 00:01:20.892
+them that satisfy something.
+
+00:01:20.892 --> 00:01:30.556
+So if you look at what this guy is, this is the number of X i&#x27;s that is
+
+00:01:30.556 --> 00:01:33.142
+less than t, right?
+
+00:01:33.142 --> 00:01:36.202
+And so if I divide by n, it&#x27;s the proportion of observations I have
+
+00:01:36.202 --> 00:01:37.162
+that are less than t.
+
+00:01:42.142 --> 00:01:43.892
+That&#x27;s what the empirical distribution is.
+
+00:01:44.208 --> 00:01:48.126
+So what it means is that when t is between two observations, then this guy is
+
+00:01:48.126 --> 00:01:49.908
+actually keeping the same value.
+
+00:01:49.908 --> 00:01:53.728
+So if I put my observations on the real line here.
+
+00:01:53.728 --> 00:01:57.497
+So let&#x27;s say I have one observation here, one observation here, one observation
+
+00:01:57.497 --> 00:02:00.788
+here, one observation here, and one observation here, for simplicity.
+
+00:02:00.788 --> 00:02:07.046
+Then this guy is basically, up to this normalization, counting how many observations
+
+00:02:07.046 --> 00:02:09.451
+they have that are less than t.
+
+00:02:09.451 --> 00:02:13.230
+So since I normalize by n, I know that the smallest
+
+00:02:13.230 --> 00:02:18.818
+number here is going to be 0, and the largest number here is going to be 1.
+
+00:02:18.818 --> 00:02:20.498
+So let&#x27;s say this looks like this.
+
+00:02:20.498 --> 00:02:23.808
+This is the value 1.
+
+00:02:23.808 --> 00:02:28.102
+At the value, since I take it less than or equal to, when I&#x27;m at
+
+00:02:28.102 --> 00:02:30.048
+Xi, I&#x27;m actually counting it.
+
+00:02:30.048 --> 00:02:32.088
+So the jump happens at Xi.
+
+00:02:32.088 --> 00:02:34.518
+So that&#x27;s the first observation, and then I jump.
+
+00:02:34.518 --> 00:02:36.378
+By how much do I jump?
+
+00:02:39.168 --> 00:02:41.028
+Yeah?
+
+00:02:41.028 --> 00:02:44.188
+One over n, right?
+
+00:02:44.188 --> 00:02:47.248
+And then this value belongs to the right.
+
+00:02:47.248 --> 00:02:48.208
+And then I do it again.
+
+00:02:48.958 --> 00:02:55.461
+The true normal distribution that I have hypothesized, the density that I&#x27;m
+
+00:02:55.461 --> 00:03:01.837
+hypothesizing-- my null hypothesis-- has a certain CDF that I can plot.
+
+00:03:01.837 --> 00:03:10.248
+So supposed that my hypothesis H0 is that the X&#x27;s are normal with our standard
+
+00:03:10.248 --> 00:03:19.198
+normals, and I plot the CDF of the standard normal, which is the sort of continuous
+
+00:03:19.198 --> 00:03:21.247
+looking curve here.
+
+00:03:21.247 --> 00:03:28.197
+Now I get my data, and I plot the empirical CDF.
+
+00:03:28.197 --> 00:03:29.817
+What&#x27;s the empirical CDF?
+
+00:03:29.817 --> 00:03:37.827
+In the empirical CDF you ask the question what fraction of the data fell below 0?
+
+00:03:37.827 --> 00:03:39.337
+You get a number.
+
+00:03:39.337 --> 00:03:42.807
+What fraction of my data fell below 1?
+
+00:03:42.807 --> 00:03:43.617
+I get a number.
+
+00:03:43.617 --> 00:03:47.477
+What fraction of my data fell below 2, and so on.
+
+00:03:47.477 --> 00:03:51.517
+So you&#x27;re talking about fractions of the data that fell
+
+00:03:51.517 --> 00:03:53.647
+below each particular number.
+
+00:03:53.647 --> 00:04:00.270
+And by plotting those fractions as a function of this number you get something that
+
+00:04:00.270 --> 00:04:01.627
+looks like a CDF.
+
+00:04:01.627 --> 00:04:06.557
+And it&#x27;s the CDF suggested by the data.
+
+00:04:06.557 --> 00:04:15.998
+Now the fraction of the data that fall below 0 in my experiment is-- if my
+
+00:04:15.998 --> 00:04:21.357
+hypothesis were true-- expected to be 1/2.
+
+00:04:21.357 --> 00:04:24.167
+1/2 is the value of the true CDF.
+
+00:04:24.167 --> 00:04:29.357
+I look at the fraction that I got, it&#x27;s expected to be that number.
+
+00:04:29.357 --> 00:04:33.187
+But there&#x27;s randomness, so it&#x27;s might be a little different than that.
+
+00:04:33.187 --> 00:04:40.563
+For any particular value, the fraction that I got below a certain number-- the
+
+00:04:40.563 --> 00:04:48.412
+fraction of data that we&#x27;re below, 2, its expectation is the probability of falling
+
+00:04:48.412 --> 00:04:51.627
+below 2, which is the correct CDF.
+
+00:04:51.958 --> 00:04:55.566
+It turns out that this is still true uniformly, and this is actually a much more
+
+00:04:55.566 --> 00:04:57.903
+complicated result than the law of large number.
+
+00:04:57.903 --> 00:05:00.303
+It&#x27;s called Glivenko-Cantelli Theorem.
+
+00:05:00.303 --> 00:05:08.440
+And the Glivenko-Cantelli Theorem tells me that, for all t&#x27;s at once, Fn converges
+
+00:05:08.440 --> 00:05:09.333
+to F.
+
+00:05:09.333 --> 00:05:16.478
+So let me just show you quickly why this is just a little bit stronger than
+
+00:05:16.478 --> 00:05:18.463
+the one that we had.
+
+00:05:18.463 --> 00:05:21.683
+If sup is confusing you, think of max.
+
+00:05:21.683 --> 00:05:24.443
+It&#x27;s just the max over an infinite set.
+
+00:05:24.443 --> 00:05:35.833
+And so what we know is that Fn of t goes to F of t as n goes to infinity.
+
+00:05:35.833 --> 00:05:38.123
+And that&#x27;s almost surely.
+
+00:05:38.123 --> 00:05:40.923
+And that&#x27;s the law of large numbers.
+
+00:05:40.923 --> 00:05:48.650
+Which is equivalent to saying that Fn of t minus F of t as n goes to infinity
+
+00:05:48.650 --> 00:05:52.263
+converges almost surely to 0, right?
+
+00:05:52.263 --> 00:05:54.383
+This is the same thing.
+
+00:05:54.383 --> 00:05:59.783
+Now I want this to happen for all t&#x27;s at once.
+
+00:05:59.783 --> 00:06:03.733
+So what I&#x27;m going to do-- oh, and this is actually equivalent to this.
+
+00:06:03.733 --> 00:06:07.153
+And so what I&#x27;m going to do is I&#x27;m going to make it a little stronger.
+
+00:06:07.153 --> 00:06:09.553
+So here the arrow only goes one way.
+
+00:06:09.553 --> 00:06:13.223
+And this is where the sup for t in R of Fn of t.
+
+00:06:19.413 --> 00:06:22.073
+And you could actually show that this happens also almost surely.

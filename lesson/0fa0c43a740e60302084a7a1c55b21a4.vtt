@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.012 --> 00:00:02.993
+With all the frameworks out there, should you bother learning HTML and writing it
+
+00:00:02.993 --> 00:00:05.422
+from scratch or using frameworks, like something called Bootstrap.
+
+00:00:05.422 --> 00:00:08.442
+Well, we spent a few minutes today talking about that very framework.
+
+00:00:08.442 --> 00:00:12.769
+But even frameworks like Bootstrap absolutely assume that something about HTML,
+
+00:00:12.769 --> 00:00:17.314
+something also about something called CSS, more on that in a bit, and better still,
+
+00:00:17.314 --> 00:00:18.792
+something about JavaScript.
+
+00:00:18.792 --> 00:00:23.007
+If you really don&#x27;t want to know and understand these things, that&#x27;s when you reach
+
+00:00:23.007 --> 00:00:27.171
+for like a third party service, like Squarespace nowadays or Wix, where you really
+
+00:00:27.171 --> 00:00:30.674
+just click and drag and drop and create websites that are, at the end
+
+00:00:30.674 --> 00:00:31.842
+of the day, still HTML.
+
+00:00:31.842 --> 00:00:36.087
+But the developers at Wix and Squarespace have automated the process with a
+
+00:00:36.087 --> 00:00:39.312
+graphical user interface or GUI of letting you create it.
+
+00:00:39.312 --> 00:00:43.619
+But even then, most web developers, or even just business people who want to create
+
+00:00:43.619 --> 00:00:47.821
+their own website and they&#x27;re not programmers themselves or technical folks, they
+
+00:00:47.821 --> 00:00:52.128
+might still like to know a little something about HTML, CSS, and JavaScript because
+
+00:00:52.128 --> 00:00:55.552
+then you can open like the advanced settings and configure things.
+
+00:00:55.552 --> 00:00:59.989
+And indeed, that&#x27;s a frustration that you&#x27;ll tend to feel if you can&#x27;t quite drop
+
+00:00:59.989 --> 00:01:01.625
+down conceptually to that level.
+
+00:01:01.941 --> 00:01:06.428
+In order for us to build websites that are sort of more complex than just a page
+
+00:01:06.428 --> 00:01:10.859
+where they just go and see news, for example, we might need a database to store
+
+00:01:10.859 --> 00:01:14.505
+information, such as username and password combinations so that a
+
+00:01:14.505 --> 00:01:15.851
+user attempts to log in.
+
+00:01:15.851 --> 00:01:17.851
+That log-in information is sent to the database.
+
+00:01:17.851 --> 00:01:20.688
+It is checked against information in the database to see whether that
+
+00:01:20.688 --> 00:01:22.251
+username-password combination matches.
+
+00:01:22.251 --> 00:01:24.421
+And if so, it lets the user in.
+
+00:01:24.421 --> 00:01:29.622
+We might also store other stuff for users, like their shopping history or really any
+
+00:01:29.622 --> 00:01:33.485
+other information that you might want to keep long-term for a user.
+
+00:01:33.634 --> 00:01:35.464
+There&#x27;s a lot more to Python than just that.
+
+00:01:35.464 --> 00:01:39.184
+We can also use it to write web applications.
+
+00:01:39.184 --> 00:01:43.746
+It is a really common use case to have website back ends that are written in Python
+
+00:01:43.746 --> 00:01:48.033
+because Python contains a lot more native functionality to support things like
+
+00:01:48.033 --> 00:01:52.155
+networking, opening socket connections, maintaining connections between two
+
+00:01:52.155 --> 00:01:54.134
+different locations on the internet.
+
+00:01:54.134 --> 00:01:59.865
+And C can do these things too, but in C, it&#x27;s really, really difficult and really a
+
+00:01:59.865 --> 00:02:00.694
+lot of code.
+
+00:02:00.694 --> 00:02:05.932
+In Python, because it is a more modern language that abstracts away some of these
+
+00:02:05.932 --> 00:02:11.365
+kind of boring, tedious details of C, it thus becomes a lot more straightforward and
+
+00:02:11.365 --> 00:02:16.474
+a lot more tenable to write more complex web apps in Python instead of using C.
+
+00:02:16.474 --> 00:02:20.737
+In addition, there are a lot of what are called web frameworks that make this even
+
+00:02:20.737 --> 00:02:24.844
+easier because they take some of the Python things that we would have to do and
+
+00:02:24.844 --> 00:02:25.884
+abstract those away.
+
+00:02:25.884 --> 00:02:30.336
+So basically you can think of a web framework sort of like a library that&#x27;s written
+
+00:02:30.336 --> 00:02:34.735
+in Python, that is specialized in taking advantage and doing some of the things in
+
+00:02:34.735 --> 00:02:37.954
+Python for you that you would otherwise have to do yourself.
+
+00:02:37.954 --> 00:02:42.550
+Creating a web server in Python is not all that many lines of code to do
+
+00:02:42.550 --> 00:02:43.954
+it in just raw Python.
+
+00:02:43.954 --> 00:02:45.124
+But it&#x27;s a little tedious.
+
+00:02:45.124 --> 00:02:46.884
+Not nearly as tedious as C.
+
+00:02:46.884 --> 00:02:49.954
+But using one of these different web frameworks.
+
+00:02:49.954 --> 00:02:54.899
+For example, Django, Pyramid, or what we use in CS50, which is Flask, makes
+
+00:02:54.899 --> 00:02:55.954
+it a lot easier.
+
+00:02:55.954 --> 00:02:58.264
+Now, those frameworks are all great.
+
+00:02:58.264 --> 00:03:03.497
+We&#x27;re talking about Flask in CS50 specifically because it is very lightweight and
+
+00:03:03.497 --> 00:03:08.795
+still quite feature-rich, which means that it will work well on CS50 IDE where you
+
+00:03:08.795 --> 00:03:14.157
+are using a cloud-based infrastructure, and the amount of space and memory you have
+
+00:03:14.157 --> 00:03:15.514
+is limited by design.
+
+00:03:15.514 --> 00:03:20.110
+Using the lightest weight web framework possible was really important.
+
+00:03:20.125 --> 00:03:24.511
+So if you&#x27;re thinking of having a portfolio website or your resume or just something
+
+00:03:24.511 --> 00:03:27.805
+fun or personal or professional online statically, there&#x27;s some
+
+00:03:27.805 --> 00:03:29.059
+good websites out there.
+
+00:03:29.059 --> 00:03:33.523
+For instance, GitHub has its own service, which is free, called GitHub Pages, which
+
+00:03:33.523 --> 00:03:38.040
+allows you to use your existing GitHub account, write some HTML files or even things
+
+00:03:38.040 --> 00:03:40.729
+called markdown files, some CSS files, JavaScript.
+
+00:03:40.729 --> 00:03:45.209
+And with the right commands, you can post it to the internet at a domain name either
+
+00:03:45.209 --> 00:03:48.409
+from GitHub itself or one that you buy and use for the same.
+
+00:03:48.409 --> 00:03:52.517
+So these are two such websites via which you can host static
+
+00:03:52.517 --> 00:03:54.639
+websites pretty easily as well.

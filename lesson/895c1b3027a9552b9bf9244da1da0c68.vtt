@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:10.551
+In general, the idea is that we really want an exact solution to an NP-hard problem,
+
+00:00:10.551 --> 00:00:18.080
+which means it has to take exponential time in the worst case.
+
+00:00:18.080 --> 00:00:37.320
+But we want to confine the exponential dependence to something called a parameter.
+
+00:00:44.200 --> 00:00:44.700
+OK.
+
+00:00:44.700 --> 00:00:47.230
+We actually use parameters all the time.
+
+00:00:47.230 --> 00:00:51.178
+For example, on a graph, there&#x27;s two typical parameters you think about-- the number
+
+00:00:51.178 --> 00:00:52.870
+of vertices and the number of edges.
+
+00:00:52.870 --> 00:00:57.205
+If you&#x27;re sorting an array, the usual parameter you think about is the
+
+00:00:57.205 --> 00:00:58.320
+size of the array.
+
+00:00:58.320 --> 00:00:58.820
+OK.
+
+00:00:58.820 --> 00:00:59.570
+That&#x27;s all I mean.
+
+00:00:59.570 --> 00:01:08.270
+A parameter, in general, is just some kind of size or complexity measure.
+
+00:01:08.270 --> 00:01:23.748
+So in general, a parameter is going to be-- we&#x27;re going to call it k of x-- should
+
+00:01:23.748 --> 00:01:32.620
+be a non-negative integer-- and x is the input.
+
+00:01:32.620 --> 00:01:38.672
+So you&#x27;re thinking about some problem, like a problem we&#x27;ll be looking at today is
+
+00:01:38.672 --> 00:01:42.140
+vertex cover, which we saw in the last lecture.
+
+00:01:42.140 --> 00:01:44.820
+Vertex cover-- you&#x27;re given a graph.
+
+00:01:44.820 --> 00:01:52.350
+And based on that graph, we&#x27;re going to define some function of that graph.
+
+00:01:52.350 --> 00:01:56.077
+So this is the input to the problem, and k is just going to be some non-negative
+
+00:01:56.077 --> 00:01:58.080
+integer, which is a function of that input.
+
+00:01:58.080 --> 00:02:01.458
+Just some measure of how tough your problem is.
+
+00:02:01.867 --> 00:02:12.566
+So that&#x27;s the general goal is-- polynomial in the problem size-- which we usually
+
+00:02:12.566 --> 00:02:23.397
+call n-- and exponential in the parameter-- which I&#x27;m calling-- just going to call
+
+00:02:23.397 --> 00:02:34.492
+k-- in general, you could consider more parameters, but we&#x27;re just going to think of
+
+00:02:34.492 --> 00:02:44.135
+two-- the overall size of the problem, and some particular parameter that
+
+00:02:44.135 --> 00:02:46.776
+we look at called k.
+
+00:02:46.776 --> 00:02:50.585
+So if you can achieve this, which we&#x27;ll call fixed parameter tractability-- I&#x27;ll
+
+00:02:50.585 --> 00:02:54.347
+define it formally in a little bit, because there&#x27;s more than one way you might
+
+00:02:54.347 --> 00:02:55.346
+think of defining it.
+
+00:02:55.346 --> 00:02:55.966
+Some are right.
+
+00:02:55.966 --> 00:02:57.927
+Some are wrong.
+
+00:02:57.927 --> 00:03:04.132
+If you can achieve this, what you get is an exact algorithm for your problem that
+
+00:03:04.132 --> 00:03:06.966
+runs really fast provided k is small.
+
+00:03:06.966 --> 00:03:11.151
+So this is sort of a way of saying, well, you know the problem is NP-hard in
+
+00:03:11.151 --> 00:03:15.721
+general, but as long as this measure k is reasonably small, I&#x27;m still able to solve
+
+00:03:15.721 --> 00:03:16.546
+it really fast.
+
+00:03:16.546 --> 00:03:23.828
+So it&#x27;s a way of characterizing a wide family of-- a big subset of the problem that
+
+00:03:23.828 --> 00:03:25.057
+you can solve.
+
+00:03:25.057 --> 00:03:30.061
+You know that in general you&#x27;re going to need exponential time, but this gives you a
+
+00:03:30.061 --> 00:03:32.086
+measure of how hard your input is.
+
+00:03:32.086 --> 00:03:33.576
+May not be the only measure.
+
+00:03:33.576 --> 00:03:35.826
+May not be the best one, in any sense.
+
+00:03:35.826 --> 00:03:40.955
+But if you can define a parameter, and you know that in your practical scenarios
+
+00:03:40.955 --> 00:03:44.096
+that parameter will be small, then you&#x27;re golden.
+
+00:03:44.096 --> 00:03:47.144
+Then you can actually solve the problem in a reasonable amount of time
+
+00:03:47.144 --> 00:03:48.276
+and get an exact solution.
+
+00:03:48.276 --> 00:03:51.296
+No approximation here.
+
+00:03:51.296 --> 00:03:53.458
+So that&#x27;s the idea.

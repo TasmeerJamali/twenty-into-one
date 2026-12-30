@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.199 --> 00:00:07.482
+So let&#x27;s say that I want to write a function that tests a number to
+
+00:00:07.482 --> 00:00:09.439
+see if it&#x27;s prime.
+
+00:00:09.439 --> 00:00:15.169
+First question is, what is a prime number?
+
+00:00:15.169 --> 00:00:18.669
+One where the only factors are 1 and itself.
+
+00:00:18.669 --> 00:00:19.319
+Right.
+
+00:00:19.319 --> 00:00:24.339
+So a number that is only divisible by itself and 1.
+
+00:00:27.989 --> 00:00:29.939
+Are even numbers prime?
+
+00:00:29.939 --> 00:00:31.989
+Can they ever be prime?
+
+00:00:31.989 --> 00:00:33.049
+Really?
+
+00:00:33.049 --> 00:00:34.169
+What about 2?
+
+00:00:34.169 --> 00:00:35.199
+Right.
+
+00:00:35.199 --> 00:00:37.579
+So 2 is one of our special cases.
+
+00:00:37.953 --> 00:00:43.725
+So let&#x27;s imagine writing a new file-- and then I&#x27;m going to call prime.py-- where
+
+00:00:43.725 --> 00:00:47.786
+here, I&#x27;ll go ahead and say that I would like prime.py to
+
+00:00:47.786 --> 00:00:50.423
+implement a function called is_prime.
+
+00:00:50.423 --> 00:00:54.333
+And what the is_prime function should do is check to see if a number
+
+00:00:54.333 --> 00:00:55.253
+is prime or not.
+
+00:00:55.253 --> 00:00:58.023
+The prime number only has factors of 1 and itself.
+
+00:00:58.023 --> 00:01:00.943
+And I would like to write a function that verifies that fact.
+
+00:01:00.943 --> 00:01:03.483
+And so how might I go about doing that?
+
+00:01:03.483 --> 00:01:10.947
+Well, if n is less than 2, then it is definitely not prime because we say 0 and 1
+
+00:01:10.947 --> 00:01:13.343
+are not going to be prime.
+
+00:01:13.343 --> 00:01:15.923
+And we&#x27;ll only deal with numbers that are 0 or greater.
+
+00:01:15.923 --> 00:01:18.003
+And we&#x27;ll deal with that for now.
+
+00:01:18.003 --> 00:01:22.313
+But let&#x27;s start then with other numbers, numbers that are 2 or greater.
+
+00:01:22.313 --> 00:01:23.443
+Well, what do I want to do?
+
+00:01:23.443 --> 00:01:25.733
+I really want to check each of the possible factors.
+
+00:01:25.733 --> 00:01:30.053
+Like if I want to check whether or not 100 is prime or not, then I want to loop over
+
+00:01:30.053 --> 00:01:34.013
+all of the possible numbers that could be factors of 100, like 2, 3, 4, 5, 6.
+
+00:01:34.013 --> 00:01:38.465
+And when I get to a number like 2 or a number like 5 that do go into 100 cleanly,
+
+00:01:38.465 --> 00:01:41.213
+well, then I&#x27;ll know that the number is not prime.
+
+00:01:41.213 --> 00:01:50.752
+So I could say for i in range from 2 all the way up through n, for example, let me
+
+00:01:50.752 --> 00:01:57.383
+go ahead and say, if n mod i equals 0, then return false.
+
+00:01:57.383 --> 00:01:58.423
+So what am I saying here?
+
+00:01:58.423 --> 00:02:00.433
+I&#x27;m saying go ahead and start at 2.
+
+00:02:00.433 --> 00:02:02.443
+Go up through but not including n.
+
+00:02:02.443 --> 00:02:07.457
+So if I&#x27;m checking to see if 10 is prime, for example, I&#x27;m going to check for i is
+
+00:02:07.457 --> 00:02:08.863
+2, 3, 4, 5, 6, 7, 8, 9.
+
+00:02:08.863 --> 00:02:14.221
+And for each of those numbers, check if n, my input to this function, mod i, the
+
+00:02:14.221 --> 00:02:17.503
+factor that I would like to check, is equal to 0.
+
+00:02:17.503 --> 00:02:21.468
+This mod operator, this percent, if you don&#x27;t recall, gives us the remainder when
+
+00:02:21.468 --> 00:02:23.083
+you divide one number by another.
+
+00:02:23.083 --> 00:02:28.884
+And so if n mod i equals 0, that means the remainder when you divide n by i equals
+
+00:02:28.884 --> 00:02:32.563
+0-- meaning i goes into n cleanly with no remainder.
+
+00:02:32.563 --> 00:02:35.683
+And that means that it&#x27;s not prime because it does have a factor.
+
+00:02:35.683 --> 00:02:38.353
+Whatever i is is going to be that factor.
+
+00:02:38.353 --> 00:02:41.715
+And if I get to the end of this for loop, then I can go ahead and
+
+00:02:41.715 --> 00:02:42.853
+just say, return true.
+
+00:02:43.167 --> 00:02:46.943
+But if I&#x27;m trying to optimize, I&#x27;m trying to make my function more efficient, I
+
+00:02:46.943 --> 00:02:51.165
+might realize that you really don&#x27;t need to check every number from 2 all the way up
+
+00:02:51.165 --> 00:02:52.422
+to the number and itself.
+
+00:02:52.422 --> 00:02:57.142
+I could really just check up to the square root of that number, for example.
+
+00:02:57.142 --> 00:03:02.662
+That for a number like 25, I want to check 2, 3, 4, 5 because 5 squared
+
+00:03:02.662 --> 00:03:04.062
+is going to be 25.
+
+00:03:04.062 --> 00:03:07.692
+But after 5, I don&#x27;t need to check any more numbers beyond that.
+
+00:03:07.692 --> 00:03:11.232
+That after you get to a number, after a number-- the square root of that number is
+
+00:03:11.232 --> 00:03:14.728
+multiplied by itself, there&#x27;s never going to be a case where a number bigger than
+
+00:03:14.728 --> 00:03:17.362
+that could be a factor that I won&#x27;t have already known about.
+
+00:03:17.362 --> 00:03:22.890
+So just thinking about things a little bit mathematically, we might be able to make
+
+00:03:22.890 --> 00:03:28.484
+some sort of optimizations where instead of going from 2 all the way up through n, I
+
+00:03:28.484 --> 00:03:30.882
+might go up to the square root of n.
+
+00:03:30.882 --> 00:03:34.862
+And I&#x27;ll go ahead and import math to be able to use math dot square root.
+
+00:03:34.862 --> 00:03:39.018
+And I&#x27;ll convert that number to an integer just in case the square root doesn&#x27;t
+
+00:03:39.018 --> 00:03:40.702
+already happen to be an integer.

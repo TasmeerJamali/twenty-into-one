@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.551
+And, in fact, before we look at, today, one actual programming language, albeit a
+
+00:00:03.551 --> 00:00:06.318
+graphical one, let&#x27;s consider something called pseudocode.
+
+00:00:06.318 --> 00:00:08.098
+So pseudocode has no formal meaning.
+
+00:00:08.098 --> 00:00:11.178
+Generally, you write it in English or whatever your own human language is.
+
+00:00:11.178 --> 00:00:17.198
+But you write your thoughts down tersely, succinct, but precisely.
+
+00:00:17.198 --> 00:00:21.630
+You try to really convey your thoughts, not with a wave of the hand, metaphorically,
+
+00:00:21.630 --> 00:00:23.108
+but step by step, precisely.
+
+00:00:23.108 --> 00:00:24.248
+So what do I mean by this?
+
+00:00:24.248 --> 00:00:28.715
+Here might be some representative pseudocode via which I describe that third and
+
+00:00:28.715 --> 00:00:32.568
+final algorithm in a way that I could hand it to you and you could do
+
+00:00:32.568 --> 00:00:33.518
+the same at home.
+
+00:00:33.518 --> 00:00:37.028
+Or I could hand it to someone at Google, and they could implement it in Android.
+
+00:00:37.028 --> 00:00:40.110
+Or I could hand it to someone at Apple, and they could implement it in iOS.
+
+00:00:40.125 --> 00:00:45.246
+And a lot of the difficulty that programmers have with writing programs or new
+
+00:00:45.246 --> 00:00:49.762
+programs is that we don&#x27;t naturally think in computer languages.
+
+00:00:52.282 --> 00:00:54.092
+You think in English.
+
+00:00:54.092 --> 00:00:58.142
+Or well, you think in a human language.
+
+00:00:58.142 --> 00:01:04.782
+So what pseudocode allows us to do is to kind of be in the intermediate.
+
+00:01:04.782 --> 00:01:12.438
+We still want to develop a step by step process for solving a problem, but we want
+
+00:01:12.438 --> 00:01:18.412
+to be able to describe it in words and not variables and syntax.
+
+00:01:18.412 --> 00:01:22.834
+Sometimes what&#x27;ll happen is programmers will get so wrapped around kind of getting
+
+00:01:22.834 --> 00:01:26.124
+the syntax right that they&#x27;ll forget the problem that they&#x27;re
+
+00:01:26.124 --> 00:01:27.208
+actually trying to solve.
+
+00:01:27.857 --> 00:01:32.591
+So, a good tactic to think about when you&#x27;re like starting out
+
+00:01:32.591 --> 00:01:34.347
+with writing a program.
+
+00:01:35.377 --> 00:01:39.773
+Could be to like outline what are the like step by step things that are going to
+
+00:01:39.773 --> 00:01:41.037
+happen in this program.
+
+00:01:41.357 --> 00:01:44.905
+When you&#x27;re first looking at this empty code space, it can be a little bit daunting,
+
+00:01:44.905 --> 00:01:46.467
+like, what am I supposed to do first?
+
+00:01:46.817 --> 00:01:50.587
+Um, so sometimes writing that out step by step is helpful.
+
+00:01:51.157 --> 00:01:55.517
+So I know that first I&#x27;m gonna be like prompting the user.
+
+00:01:57.547 --> 00:01:58.687
+For a height.
+
+00:02:00.257 --> 00:02:02.077
+And that&#x27;s gonna be like an integer.
+
+00:02:04.077 --> 00:02:09.757
+Once I get that height, I know that I want to print out the pyramid.
+
+00:02:11.817 --> 00:02:12.667
+Of that height.
+
+00:02:13.657 --> 00:02:13.667
+OK.
+
+00:02:15.287 --> 00:02:17.327
+So that&#x27;s kind of how we&#x27;re breaking it down.
+
+00:02:17.407 --> 00:02:18.407
+We have two big steps.
+
+00:02:18.567 --> 00:02:22.594
+First, we&#x27;re going to prompt the user for the height, then using that height, we&#x27;re
+
+00:02:22.594 --> 00:02:23.807
+going to print a pyramid.
+
+00:02:24.229 --> 00:02:28.409
+Pseudocode, your steps before you even get to writing code.
+
+00:02:28.409 --> 00:02:30.509
+So this is exactly what I&#x27;m going to do here.
+
+00:02:30.509 --> 00:02:33.829
+I&#x27;m first going to get users input.
+
+00:02:33.829 --> 00:02:37.819
+I want to get the word that I need to check from them.
+
+00:02:37.819 --> 00:02:45.129
+I&#x27;m then going to iterate through each element in the string.
+
+00:02:47.799 --> 00:02:53.269
+And then I&#x27;m going to, maybe, have some if statement that decides where it&#x27;s
+
+00:02:53.269 --> 00:02:54.709
+alphabetical or not.
+
+00:02:54.709 --> 00:03:01.606
+Check if it is alphabetical, and we&#x27;ll talk about it in just a second of how exactly
+
+00:03:01.606 --> 00:03:02.509
+to do that.
+
+00:03:02.509 --> 00:03:12.865
+And then I&#x27;m going to print out &quot;Yes&quot; or &quot;No.&quot; So first let&#x27;s get user input.

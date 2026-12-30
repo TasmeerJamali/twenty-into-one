@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.007 --> 00:00:04.527
+It turns out in Python, and in other languages, too, there&#x27;s a keyword called while.
+
+00:00:04.527 --> 00:00:09.411
+And while is one way that we can express what&#x27;s called a loop, a block of code
+
+00:00:09.411 --> 00:00:14.545
+that&#x27;s going to do something again and again and again-- 0 times, 1 time, 2 times,
+
+00:00:14.545 --> 00:00:16.737
+50 times, as many times as we want.
+
+00:00:16.737 --> 00:00:23.154
+But while rather leaves to us the particulars of how we express ourselves to do
+
+00:00:23.154 --> 00:00:25.267
+something again and again.
+
+00:00:25.267 --> 00:00:29.517
+So let me go back over to VS Code here and let me propose that I do this.
+
+00:00:29.517 --> 00:00:35.017
+While is a construct that allows me to ask a question again and again.
+
+00:00:35.017 --> 00:00:39.630
+And any time we&#x27;ve seen a question, it&#x27;s been in the form of a Boolean expression, a
+
+00:00:39.630 --> 00:00:42.157
+question to which the answer is true or false.
+
+00:00:42.458 --> 00:00:46.577
+And with a while loop, it&#x27;s going to do what we tell it to do inside the loop, and
+
+00:00:46.577 --> 00:00:50.876
+then it&#x27;s going to check the condition again, and then it&#x27;s going to do what we say
+
+00:00:50.876 --> 00:00:55.020
+it should do inside the code block, and it&#x27;s going to check the condition again.
+
+00:00:55.020 --> 00:00:59.167
+And then when the condition-- as long as a condition is true, it&#x27;s going to keep
+
+00:00:59.167 --> 00:01:00.670
+doing that little loop there.
+
+00:01:00.670 --> 00:01:05.760
+And as soon as the condition becomes false, it&#x27;s going to stop doing the loop and do
+
+00:01:05.760 --> 00:01:07.760
+whatever&#x27;s right after the while.
+
+00:01:07.760 --> 00:01:08.890
+OK.
+
+00:01:08.890 --> 00:01:12.850
+So that&#x27;s basically how a while loop works.
+
+00:01:12.850 --> 00:01:13.900
+We have while.
+
+00:01:13.900 --> 00:01:15.490
+That&#x27;s the key word.
+
+00:01:15.490 --> 00:01:19.250
+The condition is something that gets evaluated to true or false.
+
+00:01:19.250 --> 00:01:23.502
+And once again, we have a code block that&#x27;s indented, and it tells Python, these are
+
+00:01:23.502 --> 00:01:26.640
+the expressions I want to do as long as the condition is true.
+
+00:01:31.690 --> 00:01:34.920
+So the condition is true, you evaluate every expression in the code block.
+
+00:01:34.920 --> 00:01:38.061
+When you reach the end of the expression-- end of the code block,
+
+00:01:38.061 --> 00:01:39.510
+you check the condition again.
+
+00:01:39.510 --> 00:01:42.570
+If it&#x27;s true still, you keep doing the expressions.
+
+00:01:42.570 --> 00:01:44.330
+Check it again, and so on.
+
+00:01:45.433 --> 00:01:48.480
+Last thing I want to say is just a little bit of a comparison between
+
+00:01:48.480 --> 00:01:49.363
+for and while loops.
+
+00:01:49.363 --> 00:01:52.153
+So when would you use one or the other.
+
+00:01:52.153 --> 00:01:54.063
+This might be useful in your problem sets.
+
+00:01:54.063 --> 00:01:58.483
+So for loops you usually use when you know the number of iterations.
+
+00:01:58.483 --> 00:02:02.271
+While loops are very useful when, for example, you&#x27;re getting user input, and user
+
+00:02:02.271 --> 00:02:03.333
+input is unpredictable.
+
+00:02:03.333 --> 00:02:07.633
+You don&#x27;t know how many times they&#x27;re going to do a certain task.
+
+00:02:07.633 --> 00:02:11.653
+For both for and while loops, you can end out of the loop early using the break.
+
+00:02:11.653 --> 00:02:13.423
+The for loop uses this counter.
+
+00:02:13.423 --> 00:02:16.333
+It&#x27;s inherent inside the for loop.
+
+00:02:16.333 --> 00:02:20.460
+A while loop you can use a counter in order-- you can use a while
+
+00:02:20.460 --> 00:02:21.793
+loop to count things.
+
+00:02:21.793 --> 00:02:24.723
+But you must initialize the counter before the while loop.
+
+00:02:24.723 --> 00:02:27.093
+And you have to remember to increment it within the loop.
+
+00:02:27.093 --> 00:02:31.663
+Otherwise, you maybe lead to an infinite loop.
+
+00:02:31.663 --> 00:02:36.921
+We&#x27;ve seen as the very first example of a for loop that the while-- the for loop
+
+00:02:36.921 --> 00:02:42.113
+could be rewritten as a while loop, but the vice versa is not necessarily true.
+
+00:02:42.113 --> 00:02:45.403
+And the counterexample to that is just user input.
+
+00:02:45.403 --> 00:02:48.985
+So you might not know how many times you might do a certain task.
+
+00:02:49.000 --> 00:02:54.514
+It turns out, in Python especially, it&#x27;s actually pretty common to deliberately
+
+00:02:54.514 --> 00:02:59.805
+induce infinite loops if only because Python does not have do-while loops.
+
+00:02:59.805 --> 00:03:03.802
+Recall that do-while loops and C were super useful because they guarantee that you
+
+00:03:03.802 --> 00:03:05.995
+do something while a condition is still true.
+
+00:03:05.995 --> 00:03:10.655
+And that allowed us to get user input at least once and maybe again and again and
+
+00:03:10.655 --> 00:03:11.575
+again and again.
+
+00:03:11.575 --> 00:03:13.335
+Python does not have a do-while.
+
+00:03:13.335 --> 00:03:17.627
+But you can implement the idea of it by just saying start an infinite loop that I&#x27;m
+
+00:03:17.627 --> 00:03:20.005
+going to plan to break out of when I am ready.
+
+00:03:20.005 --> 00:03:25.397
+And I can do something like this-- n equals get_int, prompting the user for height
+
+00:03:25.397 --> 00:03:26.515
+here as a prompt.
+
+00:03:26.515 --> 00:03:32.519
+Then, if n is what I want it to be, a value greater than 0 as in problem set 1, go
+
+00:03:32.519 --> 00:03:34.935
+ahead and break out of this loop.
+
+00:03:34.935 --> 00:03:38.924
+So even though I don&#x27;t have a do-while, I can certainly deliberately get myself into
+
+00:03:38.924 --> 00:03:42.295
+an infinite loop and break out of it when I&#x27;m logically ready to do so.

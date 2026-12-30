@@ -1,0 +1,130 @@
+WEBVTT
+
+00:00:00.001 --> 00:00:04.582
+We have conditionals in JavaScript, whereby such as in Scratch, when we had x less
+
+00:00:04.582 --> 00:00:09.107
+than y is a Boolean expression, in JavaScript here at right, that kind of code is
+
+00:00:09.107 --> 00:00:10.671
+now going to look like this.
+
+00:00:10.671 --> 00:00:12.601
+Unfortunately, the parentheses are back.
+
+00:00:12.601 --> 00:00:14.471
+The curly braces are sometimes back.
+
+00:00:14.471 --> 00:00:18.452
+But this is perhaps the simplest way to think about the structure of a JavaScript
+
+00:00:18.452 --> 00:00:19.681
+version of a conditional.
+
+00:00:19.681 --> 00:00:23.101
+It actually looks, at a glance, exactly C.
+
+00:00:23.101 --> 00:00:28.250
+If we consider an if else in Scratch here, right now in JavaScript would be exactly
+
+00:00:28.250 --> 00:00:30.731
+the same, just as we saw, in fact, in C.
+
+00:00:30.731 --> 00:00:34.320
+And similarly, if we have an if else if else if that too might
+
+00:00:34.320 --> 00:00:35.651
+look exactly like this.
+
+00:00:35.651 --> 00:00:41.922
+But unlike Python which rather abbreviated else if in JavaScript and in C, it is
+
+00:00:41.922 --> 00:00:44.330
+else if with a space in-between.
+
+00:00:44.671 --> 00:00:48.528
+So maybe what I&#x27;d really like then is the ability to toggle back and forth-- to
+
+00:00:48.528 --> 00:00:52.630
+toggle back and forth between hello and goodbye, rather than just change it from one
+
+00:00:52.630 --> 00:00:53.801
+thing to something else.
+
+00:00:53.801 --> 00:00:56.811
+Every time I click the button, I&#x27;d like it to alternate back and forth.
+
+00:00:56.811 --> 00:01:00.540
+And there are a number of ways you could imagine doing this, but one way is by
+
+00:01:00.540 --> 00:01:02.021
+taking advantage of conditions.
+
+00:01:02.021 --> 00:01:06.946
+So much in the same way that a language like Python has conditions-- if&#x27;s, and
+
+00:01:06.946 --> 00:01:12.123
+elif&#x27;s, and else&#x27;s-- JavaScript too has if, and else if, and else that allow us to
+
+00:01:12.123 --> 00:01:16.921
+describe conditions, such that we can only run certain blocks of code when a
+
+00:01:16.921 --> 00:01:20.141
+particular Boolean expression is true, for example.
+
+00:01:20.141 --> 00:01:21.551
+So what would that look like?
+
+00:01:21.551 --> 00:01:26.611
+Well, let&#x27;s go ahead and say inside of this hello function, I can ask a question.
+
+00:01:26.611 --> 00:01:36.782
+If document.querySelector h1 innerHTML is equal to hello, we&#x27;ll then go ahead and
+
+00:01:36.782 --> 00:01:46.325
+set it to goodbye and else then go ahead and update the innerHTML of this h1
+
+00:01:46.325 --> 00:01:52.101
+element, go ahead and set it to hello instead.
+
+00:01:52.101 --> 00:01:53.641
+So what is this hello function doing?
+
+00:01:53.641 --> 00:01:55.351
+It&#x27;s now a little bit more sophisticated.
+
+00:01:55.351 --> 00:01:59.941
+It now has a condition where I say if-- the keyword if-- followed by in parentheses,
+
+00:01:59.941 --> 00:02:04.531
+the condition that I want to check for, the thing I want to see is this true or not.
+
+00:02:04.531 --> 00:02:09.811
+And what I&#x27;m checking for is let me run document.querySelector h1-- which again,
+
+00:02:09.811 --> 00:02:15.090
+looks through the page, finds me the h1 tag, and gets that element for me-- if I
+
+00:02:15.090 --> 00:02:20.171
+look at that innerHTML, if it is equal to hello, then I want to do something.
+
+00:02:20.171 --> 00:02:24.466
+And this triple equal sign here is JavaScript&#x27;s way of checking for strict equality,
+
+00:02:24.466 --> 00:02:28.557
+checking to make sure the two values are equal and also that their types are the
+
+00:02:28.557 --> 00:02:31.931
+same thing-- that if this is a string, this must also be a string.
+
+00:02:31.931 --> 00:02:36.105
+It turns out in JavaScript, there&#x27;s also a weaker way to check for equality that
+
+00:02:36.105 --> 00:02:37.461
+just uses two equal signs.
+
+00:02:37.461 --> 00:02:42.314
+And that is going to check that values are the same, but it&#x27;s going to allow for a
+
+00:02:42.314 --> 00:02:43.911
+bit of differences in type.

@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.230
+So how can we fix this?
+
+00:00:01.230 --> 00:00:06.598
+Well, it turns out there&#x27;s another technique in the world of data that we can use to
+
+00:00:06.598 --> 00:00:07.940
+perturb this process.
+
+00:00:07.940 --> 00:00:12.419
+And you can think of it metaphorically as like sprinkling a little bit of salt on
+
+00:00:12.419 --> 00:00:15.350
+the hash function so as to change what its output is.
+
+00:00:15.350 --> 00:00:19.920
+It&#x27;s not random, per se, but you are perturbing the output so that it&#x27;s much less
+
+00:00:19.920 --> 00:00:23.532
+likely that two people with the same passwords are going to have
+
+00:00:23.532 --> 00:00:24.660
+the same hash value.
+
+00:00:24.660 --> 00:00:25.880
+So how does this work?
+
+00:00:25.880 --> 00:00:32.088
+In this case before, when we passed in cherry as our input, we got the same hash
+
+00:00:32.088 --> 00:00:33.330
+again and again.
+
+00:00:33.330 --> 00:00:37.910
+But let me propose that we modify our hash function to take two inputs now.
+
+00:00:37.910 --> 00:00:42.950
+Not just the password, but also a salt value, so to speak.
+
+00:00:42.950 --> 00:00:47.327
+A little bit of a sprinkling of, in this case, just two characters-- two numbers,
+
+00:00:47.327 --> 00:00:49.380
+two letters, or a combination thereof.
+
+00:00:49.380 --> 00:00:53.511
+Now this hash function that I&#x27;m describing is still going to output a hash value,
+
+00:00:53.511 --> 00:00:57.794
+but notice, it&#x27;s different from the one before, and even if you don&#x27;t quite remember
+
+00:00:57.794 --> 00:00:59.630
+what it was before, it was not this.
+
+00:00:59.630 --> 00:01:05.820
+But worth noting is that in the output of this hash function now is the salt itself.
+
+00:01:05.820 --> 00:01:10.649
+So the salt isn&#x27;t something that&#x27;s meant to be private or secret or secure, it&#x27;s
+
+00:01:10.649 --> 00:01:15.418
+just sprinkled in there to make sure that whatever hash value comes out of this
+
+00:01:15.418 --> 00:01:18.859
+black box is a little bit different than if you had put a
+
+00:01:18.859 --> 00:01:20.610
+different salt value instead.
+
+00:01:20.610 --> 00:01:27.560
+So for instance, suppose that for Carol and for Charlie, we use different salts.
+
+00:01:27.560 --> 00:01:28.610
+And that&#x27;s the idea.
+
+00:01:28.610 --> 00:01:31.938
+Different users should have different salt values just in case they
+
+00:01:31.938 --> 00:01:33.230
+choose the same passwords.
+
+00:01:33.230 --> 00:01:39.620
+So instead of 50 and cherry, suppose that Charlie uses a salt value of, say, 49.
+
+00:01:39.620 --> 00:01:42.830
+49 is not a number that Charlie or you or me have to pick.
+
+00:01:42.830 --> 00:01:47.944
+This is all done by the server automatically, picking a random two characters like
+
+00:01:47.944 --> 00:01:48.630
+4-9 or 5-0.
+
+00:01:48.630 --> 00:01:49.880
+But notice what just happened.
+
+00:01:49.880 --> 00:01:55.368
+If I rewind to cherry with a salt of 5, this was the hash value, the first two
+
+00:01:55.368 --> 00:01:57.690
+characters of which are the salt.
+
+00:01:57.875 --> 00:01:59.557
+So where do you store the salt?
+
+00:01:59.557 --> 00:02:04.827
+The salt is actually stored in the hash value itself, according to this algorithm,
+
+00:02:04.827 --> 00:02:06.627
+in the first two characters.
+
+00:02:06.627 --> 00:02:10.503
+And the value of storing the salt in the first two characters of the
+
+00:02:10.503 --> 00:02:11.587
+hash is as follows.
+
+00:02:11.587 --> 00:02:16.347
+The next time Carol logs in, she types in her username, Carol, and hits Enter.
+
+00:02:16.347 --> 00:02:20.132
+The server now knows, OK, I&#x27;m expecting a password from Carol, let&#x27;s
+
+00:02:20.132 --> 00:02:21.357
+see what she types in.
+
+00:02:21.357 --> 00:02:24.117
+Suppose that she types in correctly cherry.
+
+00:02:24.117 --> 00:02:29.034
+Now the system is not storing cherry, so it&#x27;s not going to compare literally what
+
+00:02:29.034 --> 00:02:33.951
+Carol typed in, but it is going to hash cherry, but first, the system is going to
+
+00:02:33.951 --> 00:02:37.047
+check, what is Carol&#x27;s hash-- what is Carol&#x27;s salt?
+
+00:02:37.047 --> 00:02:41.827
+And it&#x27;s going to infer as much by looking at Carol&#x27;s hash value and looking only at
+
+00:02:41.827 --> 00:02:44.047
+the first two characters by convention.
+
+00:02:44.047 --> 00:02:49.146
+Then what the server is going to do, it&#x27;s going to take whatever Carol typed in,
+
+00:02:49.146 --> 00:02:54.373
+cherry, C-H-E-R-R-Y, it&#x27;s going to pass in 50, 5-0, and then hopefully, it&#x27;s going
+
+00:02:54.373 --> 00:02:58.517
+to get back to this same value here, this whole string in yellow.
+
+00:02:58.517 --> 00:03:03.217
+And if those are correct, then Carol will be considered authenticated.
+
+00:03:03.217 --> 00:03:08.445
+By contrast, if the username happens to be Charlie and Charlie hits Enter, then what
+
+00:03:08.445 --> 00:03:13.237
+the server is going to do is look at Charlie&#x27;s hash value, grab the first two
+
+00:03:13.237 --> 00:03:18.217
+characters for Charlie&#x27;s salt, use that salt and cherry as the input to the hash
+
+00:03:18.217 --> 00:03:22.387
+function, and hope that the result is Charlie&#x27;s value, not Carol&#x27;s.

@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.076 --> 00:00:04.666
+So the persona that CS50&#x27;s own AI takes is in fact that of a rubber duck, because it
+
+00:00:04.666 --> 00:00:09.201
+turns out in programming circles-- and this is true long before CS50-- it has often
+
+00:00:09.201 --> 00:00:13.518
+been recommended to students and aspiring programmers that you keep literally a
+
+00:00:13.518 --> 00:00:15.376
+physical rubber duck on your desk.
+
+00:00:15.376 --> 00:00:20.145
+The idea being, in the absence of a friend, family member, colleague, TA who could
+
+00:00:20.145 --> 00:00:25.031
+answer technical questions for you, if you&#x27;re alone in your room in Mather at night,
+
+00:00:25.031 --> 00:00:29.743
+you can talk to the duck, maybe door closed, and ask the duck your questions, or,
+
+00:00:29.743 --> 00:00:33.756
+more importantly, talk the duck through what confusion you&#x27;re having.
+
+00:00:33.756 --> 00:00:38.059
+And the mere act of talking through the problem, explaining logically what you&#x27;re
+
+00:00:38.059 --> 00:00:41.938
+trying to do, what you&#x27;re actually doing, and what the error actually is,
+
+00:00:41.938 --> 00:00:45.763
+invariably, that sort of proverbial light bulb goes off and you realize,
+
+00:00:45.763 --> 00:00:46.666
+oh, I&#x27;m an idiot.
+
+00:00:46.666 --> 00:00:49.486
+I hear in my own words where I&#x27;ve gone awry.
+
+00:00:49.486 --> 00:00:54.109
+And even though this duck will never say anything back to you, that alone, rubber
+
+00:00:54.109 --> 00:00:58.619
+duck debugging or rubber ducking, tends to be a valuable programming technique,
+
+00:00:58.619 --> 00:00:59.646
+believe it or not.
+
+00:00:59.802 --> 00:01:06.486
+And if you look up the term rubber ducky-- a lot of heads went up on that one--
+
+00:01:06.486 --> 00:01:08.432
+rubber ducky debugging.
+
+00:01:08.432 --> 00:01:11.982
+That is an actual term in Wikipedia.
+
+00:01:11.982 --> 00:01:15.612
+And it&#x27;s when a programmer explains their code to a rubber ducky.
+
+00:01:15.612 --> 00:01:18.192
+That&#x27;s me on the left explaining code to my rubber ducky.
+
+00:01:18.192 --> 00:01:21.642
+You should always-- you should go buy one.
+
+00:01:21.642 --> 00:01:26.922
+Or code to anyone else, preferably someone who doesn&#x27;t really understand anything.
+
+00:01:26.922 --> 00:01:31.062
+Because that&#x27;ll force you to explain everything really, really closely.
+
+00:01:31.062 --> 00:01:33.432
+And as you&#x27;re doing that, you&#x27;ll figure out your problem.
+
+00:01:33.432 --> 00:01:35.622
+And I figured out my problem in both of these cases.
+
+00:01:36.596 --> 00:01:42.547
+And when your program behaves badly-- and the sad news is no matter how many years
+
+00:01:42.547 --> 00:01:48.280
+you spend at it, you will write programs that don&#x27;t work the way you think they
+
+00:01:48.280 --> 00:01:54.159
+should the first time-- ask yourself why it did what it did, not why didn&#x27;t it do
+
+00:01:54.159 --> 00:01:55.756
+what you wanted to do.
+
+00:01:55.756 --> 00:02:00.495
+It&#x27;s a lot easier to debug from the how come it&#x27;s behaving the way it is then why
+
+00:02:00.495 --> 00:02:03.186
+isn&#x27;t it behaving the way I want it to behave.

@@ -1,0 +1,301 @@
+WEBVTT
+
+00:00:00.391 --> 00:00:04.701
+So let me start by defining what a graph is.
+
+00:00:04.701 --> 00:00:10.420
+Informally graph is just a bunch of dots and lines connecting the dots, it&#x27;s
+
+00:00:10.420 --> 00:00:12.001
+actually very simple.
+
+00:00:12.001 --> 00:00:12.791
+So here&#x27;s to graph.
+
+00:00:18.461 --> 00:00:22.851
+These are the nodes, and they&#x27;re connected with these lines, called edges.
+
+00:00:27.111 --> 00:00:30.401
+And often the nodes, and sometimes the edges, are labeled.
+
+00:00:30.401 --> 00:00:41.951
+For example, we might call this x1, x2, x3, x4, x5, x6, and x7.
+
+00:00:41.951 --> 00:00:44.721
+So that&#x27;s an example of a graph.
+
+00:00:44.750 --> 00:00:48.593
+So, obvious question is, what&#x27;s a graph?
+
+00:00:48.593 --> 00:00:52.173
+And a graph has two elements, two components.
+
+00:00:52.173 --> 00:00:56.663
+It has a set of nodes, sometimes called vertices.
+
+00:00:56.663 --> 00:01:00.103
+Those nodes probably are going to have some information associated with them.
+
+00:01:00.103 --> 00:01:01.973
+It could be as simple as it&#x27;s a name.
+
+00:01:01.973 --> 00:01:03.293
+It could be more complicated.
+
+00:01:03.293 --> 00:01:06.353
+A node might represent a student record-- the grades.
+
+00:01:06.353 --> 00:01:11.043
+And a graph might talk about putting together all of the grades for a class.
+
+00:01:11.043 --> 00:01:14.348
+Associated with that, we can&#x27;t just-- well, I should say, we could just have nodes,
+
+00:01:14.348 --> 00:01:15.383
+but that&#x27;s kind of boring.
+
+00:01:15.383 --> 00:01:19.983
+We want to know what are the connections between the elements in my system?
+
+00:01:19.983 --> 00:01:23.516
+And so the second thing we&#x27;re going to have is what we call
+
+00:01:23.516 --> 00:01:25.253
+edges, sometimes called arcs.
+
+00:01:25.253 --> 00:01:28.853
+And an edge will connect a pair of nodes.
+
+00:01:28.853 --> 00:01:34.703
+We&#x27;re going to see two different ways in which we could build graphs using edges.
+
+00:01:34.703 --> 00:01:38.153
+The first one, the simple one, is an edge is going to be undirected.
+
+00:01:38.153 --> 00:01:39.823
+And actually, I should show this to you.
+
+00:01:39.823 --> 00:01:41.903
+So there is the idea of just nodes.
+
+00:01:41.903 --> 00:01:45.833
+Those nodes, as I said, might have information in them, just labels or names.
+
+00:01:45.833 --> 00:01:48.083
+They might have other information in them.
+
+00:01:48.083 --> 00:01:53.263
+When I want to connect them up, the connections could be undirected.
+
+00:01:53.263 --> 00:01:55.553
+If you want to think of it this way, it goes both ways.
+
+00:01:55.553 --> 00:02:00.447
+An edge connects two nodes together, and that allows sharing of information between
+
+00:02:00.447 --> 00:02:01.213
+both of them.
+
+00:02:01.213 --> 00:02:06.260
+In some cases, we&#x27;re going to see that we actually want to use what we call a
+
+00:02:06.260 --> 00:02:11.635
+directed graph, sometimes called a digraph, in which case the edge has a direction
+
+00:02:11.635 --> 00:02:16.223
+from a source to a destination, or sometimes from a parent to a child.
+
+00:02:16.223 --> 00:02:21.933
+And in this case, the information can only flow from the source to the child.
+
+00:02:21.933 --> 00:02:26.358
+Now in the case I&#x27;ve drawn here, it looks like there&#x27;s only ever a single directed
+
+00:02:26.358 --> 00:02:27.383
+edge between nodes.
+
+00:02:27.383 --> 00:02:31.354
+I could, in fact, have them going both directions, from source to destination and a
+
+00:02:31.354 --> 00:02:34.703
+separate directed edge coming from the destination back to the source.
+
+00:02:34.703 --> 00:02:37.023
+And we&#x27;ll see some examples of that.
+
+00:02:37.023 --> 00:02:39.393
+But I&#x27;m going to have edges.
+
+00:02:39.393 --> 00:02:42.723
+Final thing is, those edges could just be connections.
+
+00:02:42.723 --> 00:02:47.256
+But in some cases, we&#x27;re going to put information on the
+
+00:02:47.256 --> 00:02:48.040
+edges, for example, weights.
+
+00:02:48.042 --> 00:02:52.141
+So there&#x27;s a directed graph, and there&#x27;s an undirected graph.
+
+00:02:52.141 --> 00:02:55.531
+So up on the screen here, is a directed graph, right?
+
+00:02:55.531 --> 00:03:00.481
+And so-- I&#x27;m not a sports fan.
+
+00:03:00.481 --> 00:03:04.251
+I think those are the Bruins, and I don&#x27;t know what the other team is.
+
+00:03:04.251 --> 00:03:06.171
+Do you know?
+
+00:03:06.171 --> 00:03:07.141
+OK.
+
+00:03:07.141 --> 00:03:12.121
+Yes, I think it&#x27;s a hockey team somewhere up in Montreal.
+
+00:03:12.121 --> 00:03:18.901
+So this is a representation or a graph representation of cities, which are the nodes
+
+00:03:18.901 --> 00:03:23.421
+and vertices and then the roads that connect the cities.
+
+00:03:23.421 --> 00:03:28.910
+And, obviously, it&#x27;s not to scale or accurate, but it&#x27;s an abstraction,
+
+00:03:28.910 --> 00:03:30.611
+so we&#x27;re OK with that.
+
+00:03:30.611 --> 00:03:37.661
+And the question here is what&#x27;s the path to get from Boston to Montreal.
+
+00:03:37.661 --> 00:03:43.445
+So in this case, it&#x27;s a directed graph, so that means that we can only go this
+
+00:03:43.445 --> 00:03:47.821
+direction from node to node, in the direction of the arrow.
+
+00:03:47.821 --> 00:03:54.001
+So, really, there&#x27;s only one way to go, right?-- two hops.
+
+00:03:57.871 --> 00:04:02.803
+So that&#x27;s a directed graph, and then an undirected graph is basically the same
+
+00:04:02.803 --> 00:04:06.661
+thing, except we can go either direction on the edges, right?
+
+00:04:06.661 --> 00:04:13.363
+So on the directed graph in the previous slide, you could only go in this direction,
+
+00:04:13.363 --> 00:04:17.831
+so you had to make two hops in order to get to Montreal.
+
+00:04:17.831 --> 00:04:25.007
+In this undirected graph, you can just make one hop to get to Montreal-- so really
+
+00:04:25.007 --> 00:04:27.021
+conceptually very easy.
+
+00:04:27.417 --> 00:04:33.233
+So a graph contains vertices and edges, where vertices represent certain objects of
+
+00:04:33.233 --> 00:04:39.466
+interest, and edges between objects model relationships between the two objects.
+
+00:04:39.466 --> 00:04:44.491
+For example, you can have a social network, where the people are represented as
+
+00:04:44.491 --> 00:04:49.326
+vertices and edges between people mean that they&#x27;re friends with each other.
+
+00:04:49.326 --> 00:04:54.036
+The edges in this graph don&#x27;t have to be bi-directional.
+
+00:04:54.036 --> 00:04:56.196
+So you could have a one-way relationship.
+
+00:04:56.196 --> 00:05:00.874
+For example, if you&#x27;re looking at the Twitter network, Alice could follow Bob, but
+
+00:05:00.874 --> 00:05:03.272
+Bob doesn&#x27;t necessarily have to follow Alice back.
+
+00:05:03.292 --> 00:05:07.759
+Thinking about navigation through systems actually gives us a little bit of history
+
+00:05:07.759 --> 00:05:11.137
+because, in fact, the very first reported use of graph theory
+
+00:05:11.137 --> 00:05:12.522
+was exactly this problem.
+
+00:05:12.522 --> 00:05:15.612
+Early 1700s, it&#x27;s called the Bridges of Koenigsberg.
+
+00:05:15.612 --> 00:05:18.882
+Koenigsberg is a city that has a set of islands and rivers in it.
+
+00:05:18.882 --> 00:05:21.712
+There are seven bridges that connect up those islands.
+
+00:05:21.712 --> 00:05:27.715
+And the question that was posed is, is it possible to take a walk that traverses
+
+00:05:27.715 --> 00:05:30.642
+each of the seven bridges exactly once?
+
+00:05:30.642 --> 00:05:34.812
+So could you take a walk where you go over each bridge exactly once?
+
+00:05:34.812 --> 00:05:38.966
+I&#x27;m showing you this because it lets us think about how to in fact
+
+00:05:38.966 --> 00:05:40.602
+capture things in a model.
+
+00:05:40.602 --> 00:05:46.232
+This problem was solved by a great Swiss mathematician, Leonhard Euler.
+
+00:05:46.232 --> 00:05:48.002
+And here&#x27;s what he said.
+
+00:05:48.002 --> 00:05:50.342
+Make each island a node.
+
+00:05:50.342 --> 00:05:53.582
+Each bridge is just an undirected edge.
+
+00:05:53.582 --> 00:05:59.702
+And notice in doing that, he&#x27;s abstracted away irrelevant details.
+
+00:05:59.702 --> 00:06:02.352
+You don&#x27;t care what the size of the island is.
+
+00:06:02.352 --> 00:06:04.022
+You don&#x27;t care how long the bridges are.
+
+00:06:04.022 --> 00:06:07.942
+You simply want to think about what are the connections here?
+
+00:06:07.942 --> 00:06:09.272
+And then you can ask a question.
+
+00:06:09.272 --> 00:06:14.983
+In this graph, is it possible to find a way to walk through it so that you go
+
+00:06:14.983 --> 00:06:17.282
+through each edge exactly once?
+
+00:06:17.282 --> 00:06:19.428
+And as Euler showed, the answer is no.
+
+00:06:19.428 --> 00:06:21.038
+And if you&#x27;re curious, go look
+
+00:06:21.038 --> 00:06:22.072
+it up on Wikipedia.
+
+00:06:22.072 --> 00:06:24.502
+There&#x27;s a nice, elegant solution to why that&#x27;s the case.

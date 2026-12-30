@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.097 --> 00:00:04.764
+So a library in the world of programming is just code that someone else wrote that
+
+00:00:04.764 --> 00:00:05.447
+you can use.
+
+00:00:05.447 --> 00:00:09.188
+It&#x27;s usually free and open source, which means you can literally see the code that
+
+00:00:09.188 --> 00:00:11.377
+someone else wrote, or sometimes you pay for it.
+
+00:00:11.377 --> 00:00:14.077
+Sometimes it&#x27;s closed source, which maybe Microsoft wrote it.
+
+00:00:14.077 --> 00:00:17.557
+They won&#x27;t show you the code, but they will let you use the zeros and ones.
+
+00:00:17.557 --> 00:00:21.945
+So libraries are super useful because honestly even I don&#x27;t really
+
+00:00:21.945 --> 00:00:23.407
+know how printf works.
+
+00:00:23.407 --> 00:00:26.467
+I&#x27;ve taken for granted for 25 years that if I use printf, stuff
+
+00:00:26.467 --> 00:00:27.487
+prints on the screen.
+
+00:00:27.487 --> 00:00:32.544
+But someone smarter than me had to actually write the code in C that figures out how
+
+00:00:32.544 --> 00:00:37.601
+to get the H, the E, the L-L-O, and so forth onto the Mac screen, the PC screen, the
+
+00:00:37.601 --> 00:00:39.527
+phone screen, or somewhere else.
+
+00:00:39.527 --> 00:00:43.764
+So libraries allow us to stand on each other&#x27;s shoulders and so that someone else
+
+00:00:43.764 --> 00:00:48.158
+can do the hard work, and we can now solve problems that are more interesting to us,
+
+00:00:48.158 --> 00:00:51.750
+not the basic commodity stuff that everyone might want in their code.
+
+00:00:51.750 --> 00:00:57.235
+So in CS50, and actually in C in general, we have this idea of a library or some
+
+00:00:57.235 --> 00:01:02.950
+code somebody else has written for us that we could then use in our own program.
+
+00:01:02.950 --> 00:01:06.970
+And it turns out that somebody else wrote this function called printf.
+
+00:01:06.970 --> 00:01:12.052
+And because they wrote it and included it in this library, we can then actually use
+
+00:01:12.052 --> 00:01:15.970
+that function in our own code without worrying how they made it.
+
+00:01:15.970 --> 00:01:18.320
+We just kind of know that it just works.
+
+00:01:18.320 --> 00:01:22.940
+So to get access to functions like printf, I can type this special
+
+00:01:22.940 --> 00:01:24.550
+piece of syntax up top.
+
+00:01:24.550 --> 00:01:31.190
+I can say, #include stdio.h and hit Enter here.
+
+00:01:31.190 --> 00:01:38.548
+So this is allowing me to include this file called stdio.h, a header file that has
+
+00:01:38.548 --> 00:01:41.060
+printf defined inside of it.
+
+00:01:41.060 --> 00:01:45.460
+And now, what&#x27;s the next step I might need to do here?
+
+00:01:45.460 --> 00:01:49.050
+I have Standard I/O included.
+
+00:01:49.050 --> 00:01:54.500
+But how I might start off my program as we usually do in C?
+
+00:01:54.500 --> 00:01:56.880
+So I&#x27;m seeing we need to make a main function.
+
+00:01:56.880 --> 00:02:03.200
+So by convention, in C, when we want to make a new program, we always include that
+
+00:02:03.200 --> 00:02:08.210
+entire program inside this function we call main, int main(void).
+
+00:02:08.458 --> 00:02:12.148
+What is the difference between a library and a header file?
+
+00:02:12.148 --> 00:02:15.408
+So that&#x27;s two pieces of vocabulary we&#x27;ve used here.
+
+00:02:15.408 --> 00:02:19.504
+We often say we&#x27;re going to include a header file or,
+
+00:02:19.504 --> 00:02:22.518
+conversationally, include some library.
+
+00:02:22.518 --> 00:02:25.378
+But there&#x27;s a difference between these two things.
+
+00:02:25.378 --> 00:02:32.698
+So notice how this, stdio.h, that is an actual file we&#x27;re calling a header file.
+
+00:02:32.698 --> 00:02:38.595
+And in this particular file, we&#x27;ve defined all the functions that are included in
+
+00:02:38.595 --> 00:02:41.508
+this library, like, for example, printf.
+
+00:02:41.508 --> 00:02:45.740
+But in that header file, we haven&#x27;t actually defined the entirety
+
+00:02:45.740 --> 00:02:47.238
+of the printf function.
+
+00:02:47.238 --> 00:02:52.518
+We&#x27;ve just defined a few particular things, like what inputs printf takes or what
+
+00:02:52.518 --> 00:02:54.018
+outputs it gives to us.
+
+00:02:54.018 --> 00:02:59.247
+Now, the entire library likely has more files than just this header file under which
+
+00:02:59.247 --> 00:03:03.045
+those functions are actually defined under which they tell us
+
+00:03:03.045 --> 00:03:04.788
+what exactly does printf do.
+
+00:03:04.788 --> 00:03:09.487
+So the library, in general, you can think of it as including all kinds of functions,
+
+00:03:09.487 --> 00:03:10.438
+some like printf.
+
+00:03:10.438 --> 00:03:16.021
+But the header file is our way of defining what functions are inside
+
+00:03:16.021 --> 00:03:17.663
+this library to begin with.
+
+00:03:17.708 --> 00:03:25.034
+Compiling, if I rewind, is the process of taking your source code, which looks like
+
+00:03:25.034 --> 00:03:30.858
+this, recall-- whoops, this, and converting it into assembly code.
+
+00:03:30.858 --> 00:03:35.081
+So preprocessing just converts all of those hash include lines and a
+
+00:03:35.081 --> 00:03:37.068
+few others to their equivalents.
+
+00:03:37.068 --> 00:03:37.808
+So that&#x27;s step 1.
+
+00:03:37.808 --> 00:03:42.518
+Compiling converts the C code into the underlying assembly code.
+
+00:03:42.518 --> 00:03:47.348
+The assembling step, step 3, converts the assembly code to 0&#x27;s and 1&#x27;s.
+
+00:03:47.348 --> 00:03:51.968
+And then the fourth step, linking, combines all of the 0&#x27;s and 1&#x27;s from the one, the
+
+00:03:51.968 --> 00:03:56.423
+two, the three or more files that are involved in your project and links them all
+
+00:03:56.423 --> 00:03:57.908
+together for you magically.

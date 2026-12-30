@@ -1,0 +1,175 @@
+WEBVTT
+
+00:00:00.454 --> 00:00:05.153
+So the goal of regression is to try to predict one variable
+
+00:00:05.153 --> 00:00:07.224
+based on another variable.
+
+00:00:07.224 --> 00:00:10.294
+All right, so here the notation is very important.
+
+00:00:10.294 --> 00:00:13.224
+It&#x27;s extremely standard.
+
+00:00:13.224 --> 00:00:18.675
+It goes everywhere essentially, and essentially you&#x27;re trying to explain why as a
+
+00:00:18.675 --> 00:00:24.260
+function of x, which is the usual y equals f of x question-- except that, you know,
+
+00:00:24.260 --> 00:00:29.846
+if you look at a calculus class, people tell you y equals f of x, and they give you
+
+00:00:29.846 --> 00:00:33.144
+a specific form for f, and then you do something.
+
+00:00:33.144 --> 00:00:37.044
+Here, we&#x27;re just going to try to estimate what this length function is.
+
+00:00:37.044 --> 00:00:41.656
+And this is why we often call y the explained variable and
+
+00:00:41.656 --> 00:00:43.200
+x the explanatory variable.
+
+00:00:43.208 --> 00:00:49.522
+Now, the functions we&#x27;re going to be interested in are often function of the form y
+
+00:00:49.522 --> 00:00:52.130
+equals a plus b times x, OK.
+
+00:00:52.130 --> 00:00:54.830
+And that means that this function looks like this.
+
+00:00:58.270 --> 00:01:03.225
+So if I do x and y, this function looks exactly like a line, and clearly those
+
+00:01:03.225 --> 00:01:04.940
+points are not on the line.
+
+00:01:04.940 --> 00:01:07.870
+And it will basically never happen that those points are on a line.
+
+00:01:07.870 --> 00:01:10.574
+There&#x27;s a famous T-shirt from, I think, U.C.
+
+00:01:10.574 --> 00:01:12.264
+Berkeley&#x27;s staff department, that shows
+
+00:01:12.264 --> 00:01:15.820
+this picture and put a line between them like we&#x27;re going to see it.
+
+00:01:15.820 --> 00:01:20.456
+And it says, oh, statisticians, so many points, and you still managed to
+
+00:01:20.456 --> 00:01:21.550
+miss all of them.
+
+00:01:21.550 --> 00:01:28.051
+And so essentially, we don&#x27;t believe that this relationship y is equal to a plus bx
+
+00:01:28.051 --> 00:01:30.870
+is true, but maybe up to some noise.
+
+00:01:30.870 --> 00:01:33.330
+And that&#x27;s where the statistics is going to come into play.
+
+00:01:33.330 --> 00:01:37.868
+There&#x27;s going to be some random noise that&#x27;s going to play out, and hopefully the
+
+00:01:37.868 --> 00:01:41.678
+noise is going to be spread out evenly, so that we can average it if
+
+00:01:41.678 --> 00:01:42.910
+we have enough points.
+
+00:01:43.096 --> 00:01:47.624
+All right, so indeed, the picture was the one that we said, so visually, this is
+
+00:01:47.624 --> 00:01:48.586
+what we&#x27;re doing.
+
+00:01:48.586 --> 00:01:50.986
+We&#x27;re looking among all the lines.
+
+00:01:50.986 --> 00:01:54.026
+For each line, we compute this distance.
+
+00:01:54.026 --> 00:01:56.966
+So if I give you another line there would be another set of arrows.
+
+00:01:56.966 --> 00:01:58.006
+You look at their length.
+
+00:01:58.006 --> 00:01:58.816
+You square it.
+
+00:01:58.816 --> 00:02:03.350
+And then you sum it all, and you find the line that has the minimum sum of squared
+
+00:02:03.350 --> 00:02:04.566
+lengths of the arrows.
+
+00:02:04.566 --> 00:02:06.986
+All right, and those are the arrows that we&#x27;re looking at.
+
+00:02:06.986 --> 00:02:11.320
+But again, you could actually think of other distances, and you would actually get
+
+00:02:11.320 --> 00:02:14.596
+different-- you could actually get different solutions, right.
+
+00:02:14.596 --> 00:02:20.956
+So there&#x27;s something called, mean absolute deviation, which rather than minimizing
+
+00:02:20.956 --> 00:02:27.470
+this thing, is actually minimizing the sum from i to co 1 to n of the absolute value
+
+00:02:27.470 --> 00:02:29.176
+of y minus a plus bXi.
+
+00:02:29.176 --> 00:02:33.282
+And that&#x27;s not something for which you&#x27;re going to have a closed form,
+
+00:02:33.282 --> 00:02:33.898
+as you can imagine.
+
+00:02:33.917 --> 00:02:39.051
+And then notice what I do, I use polyFit right here to take the inputted x values
+
+00:02:39.051 --> 00:02:44.474
+and y values and a degree one, and it&#x27;s going to give me back a tuple, an a and a b
+
+00:02:44.474 --> 00:02:46.238
+that are the best fit line.
+
+00:02:46.238 --> 00:02:49.668
+Finds that point in the space that best fits it.
+
+00:02:49.668 --> 00:02:54.926
+Once I&#x27;ve got that, I could go ahead and actually compute now what are the estimated
+
+00:02:54.926 --> 00:02:56.178
+or predicted values.
+
+00:02:56.178 --> 00:02:59.793
+The line&#x27;s going to tell me what I should have seen as those values, and I&#x27;m going
+
+00:02:59.793 --> 00:03:00.718
+to do the same thing.
+
+00:03:00.718 --> 00:03:05.033
+I&#x27;m going to take x values, convert it into array, multiply it by a, which says
+
+00:03:05.033 --> 00:03:07.218
+every entry in the array is scaled by a.
+
+00:03:07.218 --> 00:03:09.378
+Add b to every entry.
+
+00:03:09.378 --> 00:03:13.248
+So I&#x27;m just computing ax plus b for all possible x&#x27;s.
+
+00:03:13.248 --> 00:03:17.750
+And that then gives me an estimated set of y values, and I can plot those out.

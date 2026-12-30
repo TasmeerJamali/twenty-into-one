@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.186 --> 00:00:05.887
+As you recall, there are two conductances, iron conductances, that
+
+00:00:05.887 --> 00:00:08.996
+lead to action potential generation.
+
+00:00:08.996 --> 00:00:15.154
+There is sodium conductance that is connected to a sodium battery that
+
+00:00:15.154 --> 00:00:18.056
+has a high equilibrium potential.
+
+00:00:18.056 --> 00:00:23.242
+There is a potassium conductance that is connected to a potassium battery that has a
+
+00:00:23.242 --> 00:00:28.427
+negative equilibrium potential, and those two conductances together have voltage and
+
+00:00:28.427 --> 00:00:33.242
+time dependence that lead to the generation of a positive going, followed by a
+
+00:00:33.242 --> 00:00:37.686
+negative going, fluctuation in the voltage that is the action potential.
+
+00:00:37.686 --> 00:00:42.131
+And as you recall, the way that happens, there is a time dependence to these
+
+00:00:42.131 --> 00:00:47.044
+conductances so that when the sodium conductance turns on, this resistor gets really
+
+00:00:47.044 --> 00:00:51.606
+small, and basically connects the inside of the cell to that positive battery.
+
+00:00:51.606 --> 00:00:56.477
+When the sodium conductance turns off and the potassium conductance turns on, we&#x27;re
+
+00:00:56.477 --> 00:01:00.585
+disconnecting the sodium battery and connecting the potassium battery,
+
+00:01:00.585 --> 00:01:02.286
+which has a negative voltage.
+
+00:01:02.286 --> 00:01:06.616
+And the voltage of the cell, then, is driven toward
+
+00:01:06.616 --> 00:01:09.110
+the negative potassium equilibrium potential.
+
+00:01:09.125 --> 00:01:13.554
+So this is the injected current through the electrode, and can see it starts to
+
+00:01:13.554 --> 00:01:15.569
+depolarize the cell a little bit.
+
+00:01:15.569 --> 00:01:21.149
+And at some point, what happens is-- this is just a copy over here so you can line
+
+00:01:21.149 --> 00:01:25.709
+things up-- when you inject current, the cell starts to depolarize.
+
+00:01:25.709 --> 00:01:28.479
+And you can see that m starts to grow.
+
+00:01:28.479 --> 00:01:31.599
+The sodium current is starting to turn on.
+
+00:01:31.599 --> 00:01:39.471
+And at some point, m gets big enough that it&#x27;s turning on a substantial amount of
+
+00:01:39.471 --> 00:01:42.289
+sodium current into the cell.
+
+00:01:42.289 --> 00:01:43.209
+And what does that do?
+
+00:01:43.209 --> 00:01:48.002
+It depolarizes to cell more, which causes m to grow faster, which causes more
+
+00:01:48.002 --> 00:01:50.679
+current, which depolarizes the cell faster.
+
+00:01:50.679 --> 00:01:56.146
+And it just runs away-- bam-- until you reach essentially
+
+00:01:56.146 --> 00:01:59.599
+the equilibrium potential of sodium.
+
+00:01:59.599 --> 00:02:01.309
+And then what does the sodium current do?
+
+00:02:01.309 --> 00:02:08.789
+The sodium current actually stops even though the channel&#x27;s open.
+
+00:02:08.789 --> 00:02:16.168
+Then what happens is, during that whole time, n has, in this hyperpolarized
+
+00:02:16.168 --> 00:02:24.040
+voltage-- the potassium channel is starting to open and grows, potassium current
+
+00:02:24.040 --> 00:02:30.239
+conductance turns on, and that starts hyperpolerizing the cell.
+
+00:02:30.239 --> 00:02:36.995
+During that whole time, the inactivation gate-- this cell is
+
+00:02:36.995 --> 00:02:40.599
+very depolarized, very positive.
+
+00:02:40.599 --> 00:02:47.979
+That little bit of goo falls in, h drops.
+
+00:02:47.979 --> 00:02:51.417
+That shuts off the sodium conductance.

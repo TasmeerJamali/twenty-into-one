@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.050
+So now let&#x27;s make this button actually do something, because right now, the number
+
+00:00:04.050 --> 00:00:04.950
+is never changing.
+
+00:00:04.950 --> 00:00:07.830
+To do that, I can add an onClick handler.
+
+00:00:07.830 --> 00:00:12.502
+And notice one difference between onClick in React and onclick as we traditionally
+
+00:00:12.502 --> 00:00:17.059
+used it in JavaScript-- I&#x27;m using this capital C, and that&#x27;s just a common React
+
+00:00:17.059 --> 00:00:19.680
+convention when we&#x27;re defining event handlers.
+
+00:00:19.680 --> 00:00:24.090
+And here, I&#x27;m going to say onClick, and then in curly braces the name of a
+
+00:00:24.090 --> 00:00:28.560
+function-- a function that I would like to run when this button is clicked.
+
+00:00:28.560 --> 00:00:30.810
+And I can call that function whatever I&#x27;d like.
+
+00:00:30.810 --> 00:00:34.780
+I&#x27;ll call it updateCount, for example.
+
+00:00:34.780 --> 00:00:39.600
+And now what I need to do is define a function called updateCount.
+
+00:00:39.600 --> 00:00:43.544
+And I&#x27;m going to define that function inside of this React component,
+
+00:00:43.544 --> 00:00:45.030
+inside of my app function.
+
+00:00:45.030 --> 00:00:48.733
+It turns out in JavaScript, you can have functions that are defined
+
+00:00:48.733 --> 00:00:50.170
+inside of other functions.
+
+00:00:50.170 --> 00:00:55.643
+So I&#x27;ll define this function, called updateCount, and what do I want the updateCount
+
+00:00:55.643 --> 00:00:56.620
+function to do?
+
+00:00:56.620 --> 00:00:58.940
+Well, what I&#x27;d like to do is just increase count by 1.
+
+00:00:58.940 --> 00:01:03.531
+And you might think that I could do that just by saying count equals count plus 1,
+
+00:01:03.531 --> 00:01:06.330
+but it turns out you can&#x27;t quite do that in React.
+
+00:01:06.330 --> 00:01:11.963
+In React, whenever I&#x27;m using this useState, if I want to change the state, I have to
+
+00:01:11.963 --> 00:01:17.396
+use this function that useState provides to me for whenever I want to set the new
+
+00:01:17.396 --> 00:01:18.670
+value of the state.
+
+00:01:18.670 --> 00:01:24.185
+So rather than count equals count plus 1, I have to use the setCount function, and
+
+00:01:24.185 --> 00:01:27.750
+the argument to setCount is going to be count plus 1.
+
+00:01:27.750 --> 00:01:32.542
+So setCount is this function that is going to change the underlying state inside of
+
+00:01:32.542 --> 00:01:36.180
+my component, and the argument is what should the new state be.
+
+00:01:36.180 --> 00:01:41.706
+And in this case, it&#x27;s just going to be count plus 1, one more than whatever the
+
+00:01:41.706 --> 00:01:42.880
+count was before.
+
+00:01:42.880 --> 00:01:44.590
+So I can save that.
+
+00:01:44.590 --> 00:01:46.290
+And I&#x27;ll go ahead and refresh the page.
+
+00:01:46.290 --> 00:01:52.302
+It starts at a 0, but every time I click on this Count button, you&#x27;ll notice the
+
+00:01:52.302 --> 00:01:53.660
+count increases by one.
+
+00:01:53.667 --> 00:01:58.164
+But now what I&#x27;d like to do is add the ability to keep track of what the user typed
+
+00:01:58.164 --> 00:02:01.414
+in so we can tell if the user correctly typed in the answer
+
+00:02:01.414 --> 00:02:03.012
+to this mathematical problem.
+
+00:02:03.012 --> 00:02:04.482
+And how would I do that?
+
+00:02:04.482 --> 00:02:08.558
+Well, the state represents any information that we need to keep track
+
+00:02:08.558 --> 00:02:10.212
+of inside of this component.
+
+00:02:10.212 --> 00:02:15.059
+And so in addition to storing the two numbers inside of the state, I likely also
+
+00:02:15.059 --> 00:02:20.149
+need to keep track of a third piece of information, which is the response-- what did
+
+00:02:20.149 --> 00:02:22.452
+the user type in into this text field?
+
+00:02:22.452 --> 00:02:26.803
+And so we&#x27;ll add a third part of the state called response that initially will just
+
+00:02:26.803 --> 00:02:27.852
+be the empty string.
+
+00:02:27.852 --> 00:02:29.562
+It will just be nothing.
+
+00:02:29.562 --> 00:02:34.644
+And then this input field, I&#x27;m going to give it a value, and the value
+
+00:02:34.644 --> 00:02:36.822
+is going to be state.response.
+
+00:02:36.822 --> 00:02:41.420
+Whatever the user typed in as the response, that&#x27;s stored inside of the state, and
+
+00:02:41.420 --> 00:02:45.122
+that is going to be the value of what shows up in the input field.
+
+00:02:45.122 --> 00:02:49.224
+And so that way, whatever is in the input field will have access to it inside of
+
+00:02:49.224 --> 00:02:50.712
+this state.response variable.
+
+00:02:50.712 --> 00:02:53.322
+But there is a problem, and here&#x27;s the problem.
+
+00:02:53.322 --> 00:02:55.892
+I&#x27;ll try refreshing the page, I&#x27;ll go into this text field.
+
+00:02:55.892 --> 00:02:57.222
+And let&#x27;s say I know the answer.
+
+00:02:57.222 --> 00:02:58.992
+I know 2 plus 4 is equal to 6.
+
+00:02:58.992 --> 00:03:02.352
+I&#x27;m now going to press 6 on my keyboard.
+
+00:03:02.352 --> 00:03:05.112
+But as I press 6 on the keyboard, nothing&#x27;s happening.
+
+00:03:05.112 --> 00:03:09.853
+No 6 is appearing inside of the text field, even though I am pressing the
+
+00:03:09.853 --> 00:03:11.152
+key on the keyboard.
+
+00:03:11.152 --> 00:03:11.862
+So why is that?
+
+00:03:11.862 --> 00:03:14.142
+Why is the text field not updating?
+
+00:03:14.142 --> 00:03:19.557
+Well, the reason is the value of the input field, whatever appears in the input
+
+00:03:19.557 --> 00:03:25.316
+field, is this value, state.response, and state.response is always this empty string
+
+00:03:25.316 --> 00:03:28.812
+and never changing what state.response is equal to.
+
+00:03:28.812 --> 00:03:31.272
+And so I need to change this a little bit.
+
+00:03:31.272 --> 00:03:36.417
+I need to add as an attribute to this input field onChange, meaning when the input
+
+00:03:36.417 --> 00:03:38.708
+field changes, I need to do something.

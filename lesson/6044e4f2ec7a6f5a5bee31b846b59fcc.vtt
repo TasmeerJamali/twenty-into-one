@@ -1,0 +1,334 @@
+WEBVTT
+
+00:00:00.070 --> 00:00:05.800
+So in a hash table we&#x27;re going to try combine an array with a linked list.
+
+00:00:05.800 --> 00:00:10.323
+We&#x27;re going to take the advantages of the array, like random access, being able to
+
+00:00:10.323 --> 00:00:14.680
+just go to array element 4 or array element 8 without having to iterate across.
+
+00:00:14.680 --> 00:00:16.380
+That&#x27;s pretty fast, right?
+
+00:00:16.380 --> 00:00:19.830
+But we also want to have our data structure be able to grow and shrink.
+
+00:00:19.830 --> 00:00:21.750
+We don&#x27;t need, we don&#x27;t want to be restricted.
+
+00:00:21.750 --> 00:00:26.139
+And we want to be able to add and remove things very easily, which if you recall, is
+
+00:00:26.139 --> 00:00:27.550
+very complex with an array.
+
+00:00:27.550 --> 00:00:30.770
+And we can call this new thing a hash table.
+
+00:00:30.770 --> 00:00:35.561
+And if implemented correctly, we&#x27;re sort of taking the advantages of both data
+
+00:00:35.561 --> 00:00:39.000
+structures you&#x27;ve already seen, arrays and linked lists.
+
+00:00:39.000 --> 00:00:44.470
+Well an average insertion into a hash table can start to get close to constant time.
+
+00:00:44.470 --> 00:00:46.670
+And deletion can get close to constant time.
+
+00:00:46.670 --> 00:00:49.540
+And lookup can get close to constant time.
+
+00:00:49.540 --> 00:00:54.329
+That&#x27;s-- we don&#x27;t have a data structure yet that can do that, and so this already
+
+00:00:54.329 --> 00:00:56.280
+sounds like a pretty great thing.
+
+00:00:56.280 --> 00:01:01.792
+We&#x27;ve really mitigated the disadvantages of each on its own.
+
+00:01:01.816 --> 00:01:07.896
+So a hash table is a combination of two distinct pieces with which we&#x27;re familiar.
+
+00:01:07.896 --> 00:01:10.846
+The first is a function, which we usually call a hash function.
+
+00:01:10.846 --> 00:01:15.935
+And that hash function is going to return some non-negative integer, which we
+
+00:01:15.935 --> 00:01:17.786
+usually call a hashcode, OK?
+
+00:01:17.786 --> 00:01:23.005
+The second piece is an array, which is capable of storing data of the type we want
+
+00:01:23.005 --> 00:01:25.106
+to place into the data structure.
+
+00:01:25.106 --> 00:01:29.172
+We&#x27;ll hold off on the linked list element for now and just start with the basics of
+
+00:01:29.172 --> 00:01:32.994
+a hash table to get your head around it, and then we&#x27;ll maybe blow your mind a
+
+00:01:32.994 --> 00:01:35.836
+little bit when we combine arrays and link lists together.
+
+00:01:35.836 --> 00:01:38.506
+The basic idea though is we take some data.
+
+00:01:38.506 --> 00:01:40.776
+We run that data through the hash function.
+
+00:01:40.776 --> 00:01:44.896
+And so the data is processed and it spits out a number, OK?
+
+00:01:44.896 --> 00:01:49.870
+And then with that number we just store the data we want to store in
+
+00:01:49.870 --> 00:01:51.417
+the array at that location.
+
+00:01:51.527 --> 00:01:56.587
+So for example we have maybe this hash table of strings.
+
+00:01:56.587 --> 00:01:59.947
+It&#x27;s got 10 elements in it, so we can fit 10 strings in it.
+
+00:01:59.947 --> 00:02:01.917
+Let&#x27;s say we want to hash John.
+
+00:02:01.917 --> 00:02:05.567
+So John as the data we want to insert into this hash table somewhere.
+
+00:02:05.567 --> 00:02:06.367
+Where do we put it?
+
+00:02:06.367 --> 00:02:10.207
+Well typically with an array so far we probably would put it in array location 0.
+
+00:02:10.207 --> 00:02:12.557
+But now we have this new hash function.
+
+00:02:12.557 --> 00:02:18.007
+And let&#x27;s say that we run John through this hash function and it&#x27;s spits out 4.
+
+00:02:18.007 --> 00:02:20.097
+Well that&#x27;s where we&#x27;re going to want to put John.
+
+00:02:20.097 --> 00:02:24.756
+We want to put John in array location 4, because if we hash John again-- let&#x27;s say
+
+00:02:24.756 --> 00:02:29.415
+later we want to search and see if John exists in this hash table-- all we need to
+
+00:02:29.415 --> 00:02:34.017
+do is run it through the same hash function, get the number 4 out, and be able to
+
+00:02:34.017 --> 00:02:36.517
+find John immediately in our data structure.
+
+00:02:36.517 --> 00:02:37.317
+That&#x27;s pretty good.
+
+00:02:37.317 --> 00:02:39.517
+Let&#x27;s say we now do this again, we want to hash Paul.
+
+00:02:39.517 --> 00:02:42.037
+We want to add Paul into this hash table.
+
+00:02:42.037 --> 00:02:46.415
+Let&#x27;s say that this time we run Paul through the hash function, the hashcode that is
+
+00:02:46.415 --> 00:02:47.197
+generated is 6.
+
+00:02:47.197 --> 00:02:49.937
+Well now we can put Paul in the array location 6.
+
+00:02:49.937 --> 00:02:54.343
+And if we need to look up whether Paul is in this hash table, all we need to do is
+
+00:02:54.343 --> 00:02:58.427
+run Paul through the hash function again and we&#x27;re going to get 6 out again.
+
+00:02:58.427 --> 00:03:00.187
+And then we just look at array location 6.
+
+00:03:00.187 --> 00:03:01.507
+Is Paul there?
+
+00:03:01.507 --> 00:03:02.757
+If so, he&#x27;s in the hash table.
+
+00:03:02.757 --> 00:03:04.467
+Is Paul not there?
+
+00:03:04.467 --> 00:03:05.597
+He&#x27;s not in the hash table.
+
+00:03:05.917 --> 00:03:08.090
+There&#x27;s a whole bunch of characters in the Nintendo universe.
+
+00:03:08.170 --> 00:03:09.290
+Here&#x27;s a lot of them.
+
+00:03:09.500 --> 00:03:13.695
+Unfortunately, especially if you&#x27;re a fan, there&#x27;s also other names that do start
+
+00:03:13.695 --> 00:03:16.130
+with M and L and other letters of the alphabet.
+
+00:03:16.420 --> 00:03:20.080
+So we&#x27;re poised to have what we&#x27;re going to call collisions, which is a downside of
+
+00:03:20.080 --> 00:03:21.050
+using a hash function.
+
+00:03:21.130 --> 00:03:25.294
+If you&#x27;re going from something infinite to something finite, by definition you&#x27;re
+
+00:03:25.294 --> 00:03:29.406
+going to have a heck of a lot of potential collisions somehow, multiple M names,
+
+00:03:29.406 --> 00:03:31.000
+multiple L names, and so forth.
+
+00:03:31.250 --> 00:03:31.840
+So we&#x27;ve got a mini.
+
+00:03:32.000 --> 00:03:32.670
+This somehow.
+
+00:03:32.790 --> 00:03:36.051
+Well, if you meet someone in the real world whose name happens to start with M and
+
+00:03:36.051 --> 00:03:39.391
+you already are friends with Mario, well, you could delete Mario from your phone and
+
+00:03:39.391 --> 00:03:41.420
+put that new person there, but that&#x27;s kind of dumb.
+
+00:03:41.590 --> 00:03:45.449
+You could clobber the value, that is, or maybe you put the M friend here, and when
+
+00:03:45.449 --> 00:03:49.355
+that fills up, you put the M friend here, and then when you meet someone else whose
+
+00:03:49.355 --> 00:03:51.050
+name starts with M, you put it here.
+
+00:03:51.210 --> 00:03:54.525
+But then it just evolves into this mess at which point now there&#x27;s no rhyme or
+
+00:03:54.525 --> 00:03:55.630
+reason as to who is where.
+
+00:03:55.710 --> 00:03:57.170
+It devolves back into something linear.
+
+00:03:57.210 --> 00:04:00.407
+If you have to search the whole darn thing looking for M friends just because you
+
+00:04:00.407 --> 00:04:01.670
+ran out of space where you want.
+
+00:04:02.050 --> 00:04:05.710
+So here&#x27;s the beauty of mashing together in array with a linked list.
+
+00:04:06.000 --> 00:04:10.361
+You hash the name to the intended location like box 12 here, and then you just start
+
+00:04:10.361 --> 00:04:14.566
+stringing them together in a linked list and hopefully you don&#x27;t have too many of
+
+00:04:14.566 --> 00:04:18.148
+those collisions, but at least now you don&#x27;t have to delete or make a
+
+00:04:18.148 --> 00:04:19.550
+mess of the data structure.
+
+00:04:19.670 --> 00:04:22.732
+So here&#x27;s another bunch of names, 3 starting with L.
+
+00:04:22.732 --> 00:04:24.569
+Here&#x27;s a bunch for the other
+
+00:04:24.569 --> 00:04:29.590
+letters of the alphabet, and it&#x27;s just a linked, it&#x27;s an array now of linked lists.
+
+00:04:29.750 --> 00:04:31.420
+This then is a hash table.
+
+00:04:31.750 --> 00:04:34.174
+Insertion into a hash table is fairly straightforward.
+
+00:04:34.174 --> 00:04:35.304
+It&#x27;s a two-step process.
+
+00:04:35.304 --> 00:04:41.044
+First we need to run our data through a hash function to get a hash code, and then
+
+00:04:41.044 --> 00:04:45.874
+we insert the element into the hash table at that hash code location.
+
+00:04:45.874 --> 00:04:49.204
+Deletion, similar to linked list, is easy once you find the element.
+
+00:04:49.204 --> 00:04:53.063
+You have to find it first, but then when you delete it, you just need to exchange a
+
+00:04:53.063 --> 00:04:55.574
+couple of pointers, if you&#x27;re using separate chaining.
+
+00:04:55.574 --> 00:04:59.717
+If you&#x27;re using probing, or if you&#x27;re not using chaining at all in your hash table,
+
+00:04:59.717 --> 00:05:01.364
+deletion is actually really easy.
+
+00:05:01.364 --> 00:05:05.454
+All you need to do is hash the data, and then go to that location.
+
+00:05:05.454 --> 00:05:09.974
+And assuming you don&#x27;t have any collisions, you&#x27;ll be able to delete very quickly.
+
+00:05:09.974 --> 00:05:13.254
+Now, lookup is where things get a little more complicated.
+
+00:05:13.254 --> 00:05:15.234
+It&#x27;s on average better than linked lists.
+
+00:05:15.234 --> 00:05:19.621
+If you&#x27;re using chaining, you still have a linked list, which means you still have
+
+00:05:19.621 --> 00:05:21.494
+the search detriment a linked list.
+
+00:05:21.494 --> 00:05:27.912
+But because you&#x27;re taking your linked list and splitting it over 100 or 1,000 or n
+
+00:05:27.912 --> 00:05:33.704
+elements in your hash table, you&#x27;re linked lists are all one nth the size.
+
+00:05:33.704 --> 00:05:35.974
+They&#x27;re all substantially smaller.
+
+00:05:35.974 --> 00:05:40.404
+You have n linked lists instead of one linked list of size n.
+
+00:05:40.404 --> 00:05:45.107
+And so this real-world constant factor, which we generally don&#x27;t talk about in time
+
+00:05:45.107 --> 00:05:48.054
+complexity, it does actually make a difference here.
+
+00:05:48.054 --> 00:05:53.804
+So lookup is still linear search if you&#x27;re using chaining, but the length of the
+
+00:05:53.804 --> 00:05:57.700
+list you&#x27;re searching through is very, very short by comparison.

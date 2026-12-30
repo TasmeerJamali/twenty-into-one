@@ -1,0 +1,271 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.989
+So more commonly, as is commonly known, is to use a byte of bits instead.
+
+00:00:05.989 --> 00:00:08.639
+How many bits is in a byte, for those familiar?
+
+00:00:08.639 --> 00:00:09.449
+So it&#x27;s just eight.
+
+00:00:09.449 --> 00:00:10.079
+Why eight?
+
+00:00:10.079 --> 00:00:14.129
+It&#x27;s just more useful than one or two or three or some other number.
+
+00:00:14.129 --> 00:00:17.584
+And as an aside, it happens to be a power of two, which is just useful
+
+00:00:17.584 --> 00:00:18.719
+electronically as well.
+
+00:00:18.719 --> 00:00:20.939
+So a byte then is just 8 bits.
+
+00:00:20.939 --> 00:00:24.269
+And here are those columns I rattled off off the top of my head.
+
+00:00:24.269 --> 00:00:29.813
+Here is how a computer would represent zero in decimal, but using eight binary
+
+00:00:29.813 --> 00:00:30.879
+digits or bits.
+
+00:00:30.879 --> 00:00:31.829
+Little trivia.
+
+00:00:31.829 --> 00:00:35.590
+And again, this is not what computer science is about, but it helps to know the
+
+00:00:35.590 --> 00:00:38.399
+lower bounds and the upper bounds of these kinds of values.
+
+00:00:38.399 --> 00:00:45.129
+How high can you count with 8 bits or 1 byte if this is zero?
+
+00:00:45.129 --> 00:00:45.759
+Yeah.
+
+00:00:45.759 --> 00:00:47.929
+So it&#x27;s actually 255.
+
+00:00:47.929 --> 00:00:54.081
+So if I were to change all of these zeros to ones and then do some quick mental or
+
+00:00:54.081 --> 00:00:59.408
+calculator math, 128 plus 64 plus 32, 16, 8, 4, 2, and 1 would actually
+
+00:00:59.408 --> 00:01:00.759
+give me 255 total.
+
+00:01:00.759 --> 00:01:05.479
+Plus 0, which gives me 256 total possibilities.
+
+00:01:05.756 --> 00:01:09.246
+So chars are used for variables that will store single characters.
+
+00:01:09.246 --> 00:01:10.476
+Char is short for character.
+
+00:01:10.476 --> 00:01:13.496
+And sometimes you might hear people pronounce it as car.
+
+00:01:13.496 --> 00:01:17.646
+So characters always take up one byte of memory, which is just 8 bits.
+
+00:01:17.646 --> 00:01:23.099
+So this means that they can only fit values in the range of negative 2 to the
+
+00:01:23.099 --> 00:01:28.056
+seventh power, or negative 128, to 2 to the 7th power minus 1, or 127.
+
+00:01:28.056 --> 00:01:33.715
+Thanks to ASCII, it was long ago decided a way to map those positive numbers from 0
+
+00:01:33.715 --> 00:01:37.806
+to 127 to various characters that all exist on our keyboard.
+
+00:01:37.806 --> 00:01:42.186
+So as we&#x27;ll see later on in the course, and you&#x27;ll probably come to memorize at some
+
+00:01:42.186 --> 00:01:46.356
+point, capital A, for example-- the character capital A-- maps to the number 65.
+
+00:01:46.356 --> 00:01:49.940
+And the reason for that is because that&#x27;s what&#x27;s it&#x27;s been assigned
+
+00:01:49.940 --> 00:01:51.116
+by the ASCII standard.
+
+00:01:51.116 --> 00:01:53.476
+Lowercase A is 97.
+
+00:01:53.476 --> 00:01:58.044
+The character 0 for when you actually type the character, not representing the
+
+00:01:58.044 --> 00:01:59.156
+number zero, is 48.
+
+00:01:59.156 --> 00:02:00.866
+You&#x27;ll learn a couple of these as you go.
+
+00:02:00.866 --> 00:02:03.616
+And you&#x27;ll certainly come to need them a little bit later in CS50.
+
+00:02:04.472 --> 00:02:09.688
+Well, suppose you were to receive an email or a text message or like a Google Doc
+
+00:02:09.688 --> 00:02:12.392
+containing this pattern of zeros and ones.
+
+00:02:12.392 --> 00:02:16.772
+So 01001000 and so forth and so forth.
+
+00:02:16.772 --> 00:02:18.562
+So 3 bytes worth.
+
+00:02:18.562 --> 00:02:20.522
+Three sets of 8 bits.
+
+00:02:20.522 --> 00:02:27.112
+That is to say 3 bytes, each of which represents a single letter in ASCII.
+
+00:02:27.112 --> 00:02:29.552
+What message have you received?
+
+00:02:29.552 --> 00:02:31.762
+Well, I&#x27;ll do the math this time so we don&#x27;t have to.
+
+00:02:31.762 --> 00:02:37.402
+Suppose what you really received was decimal 72, 73, 33.
+
+00:02:37.402 --> 00:02:40.462
+What message did you just receive?
+
+00:02:40.462 --> 00:02:42.562
+If you recall the previous chart.
+
+00:02:42.562 --> 00:02:44.372
+Hi was in fact correct.
+
+00:02:44.372 --> 00:02:44.872
+Why?
+
+00:02:44.872 --> 00:02:47.252
+Because H is 72, I is 73.
+
+00:02:47.252 --> 00:02:48.412
+And wait a minute, 33.
+
+00:02:48.412 --> 00:02:49.534
+So here&#x27;s H.
+
+00:02:49.534 --> 00:02:50.282
+Here&#x27;s I.
+
+00:02:50.282 --> 00:02:54.722
+33, if we highlight it instead, happens to be an exclamation point.
+
+00:02:54.722 --> 00:02:59.049
+So that is literally what is going on underneath the hood, so to speak, when you get
+
+00:02:59.049 --> 00:03:03.272
+a text message today that literally says in all caps and an exclamation point, HI!
+
+00:03:03.272 --> 00:03:07.199
+Your phone has received at least three bytes, each of which represents
+
+00:03:07.199 --> 00:03:08.602
+a letter of the alphabet.
+
+00:03:08.602 --> 00:03:13.059
+Your computer is quickly doing the mental math to figure out exactly what numbers
+
+00:03:13.059 --> 00:03:17.626
+those are and then looking up in the so-called ASCII chart in its memories, in some
+
+00:03:17.626 --> 00:03:21.092
+sense, what letter should you actually see on the screen there.
+
+00:03:21.092 --> 00:03:27.361
+And so if you were to then display that message, you would see it indeed in English
+
+00:03:27.361 --> 00:03:29.792
+as opposed to those numeric equivalents.
+
+00:03:29.792 --> 00:03:34.081
+If I kind of zoom in on that and maybe zoom in again, you can start to see if you
+
+00:03:34.081 --> 00:03:38.614
+blow it up enough or if you put your eyes close enough to the device sometimes, you
+
+00:03:38.614 --> 00:03:41.017
+can actually see individual dots or squares.
+
+00:03:41.137 --> 00:03:45.851
+These are generally known as pixels, and they&#x27;re just the individual dots that
+
+00:03:45.851 --> 00:03:50.928
+collectively compose in which is to say that if each of these dots, which is part of
+
+00:03:50.928 --> 00:03:56.005
+the image, is going to be a distinct color like this one&#x27;s yellow, this one&#x27;s brown,
+
+00:03:56.005 --> 00:04:00.719
+and then there&#x27;s a bunch in between, well, you&#x27;re using some number of bits to
+
+00:04:00.719 --> 00:04:03.077
+represent each of those pixels&#x27; colors.
+
+00:04:03.197 --> 00:04:10.735
+So if you imagine using the RGB system, that&#x27;s 8 + 8 + 8 bits, so that&#x27;s 24 bits or
+
+00:04:10.735 --> 00:04:12.007
+3 bytes, just.
+
+00:04:12.057 --> 00:04:16.357
+To keep track of the color of each and every one of these dots.
+
+00:04:16.487 --> 00:04:21.422
+So now if you think about having downloaded a GIF at some point, a ping, PNG file, a
+
+00:04:21.422 --> 00:04:25.888
+JPEG, or any other file format, it&#x27;s usually measured in what file size like
+
+00:04:25.888 --> 00:04:28.767
+megabytes typically that means millions of bytes.
+
+00:04:28.807 --> 00:04:29.277
+Why?
+
+00:04:29.567 --> 00:04:34.096
+Because if it&#x27;s a pretty big photograph or pretty big image, each of those dots
+
+00:04:34.096 --> 00:04:36.447
+takes up at least 3 bytes, it would seem.
+
+00:04:36.687 --> 00:04:40.750
+And if you do out the math, if you&#x27;ve got thousands of dots, each of which uses 3
+
+00:04:40.750 --> 00:04:44.714
+bytes, you&#x27;re going to quickly get to megabytes, if not even larger, for things
+
+00:04:44.714 --> 00:04:45.617
+like, say, videos.
+
+00:04:45.667 --> 00:04:50.286
+But again, it&#x27;s just patterns of zeros and ones and so long as the programmer knows
+
+00:04:50.286 --> 00:04:54.906
+what they&#x27;re doing and tells the computer how to interpret those zeros and ones and
+
+00:04:54.906 --> 00:04:59.192
+equivalently, so long as the software knows, look at these zeros and ones and
+
+00:04:59.192 --> 00:05:02.865
+interpret them as numbers or letters or colors, we should see what
+
+00:05:02.865 --> 00:05:04.257
+we intended to represent.

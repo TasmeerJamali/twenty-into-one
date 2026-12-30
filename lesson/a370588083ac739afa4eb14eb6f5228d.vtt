@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.499 --> 00:00:07.411
+From the time of conception until death, human beings find themselves all too often
+
+00:00:07.411 --> 00:00:13.407
+waiting for things-- waiting for events, waiting for conditions, waiting
+
+00:00:13.407 --> 00:00:14.989
+for TAs, et cetera.
+
+00:00:14.989 --> 00:00:21.269
+Queuing networks give us a formal way to study systems in which
+
+00:00:21.269 --> 00:00:24.559
+waiting plays a fundamental role.
+
+00:00:24.559 --> 00:00:29.759
+Some typical examples might be in a supermarket, waiting to check out.
+
+00:00:29.759 --> 00:00:33.409
+You get in a queue, wait your turn.
+
+00:00:33.409 --> 00:00:39.181
+Computers all the time -- you may wonder sometimes why when you hit your computer,
+
+00:00:39.181 --> 00:00:44.039
+and ask it to do something, sometimes it&#x27;s fast, sometimes it&#x27;s slow.
+
+00:00:44.039 --> 00:00:48.930
+Well, it&#x27;s because there are tasks running in the background that are ahead of your
+
+00:00:48.930 --> 00:00:52.289
+task in the queue, and you&#x27;re waiting for them to finish.
+
+00:00:52.289 --> 00:00:57.099
+Computer networks, waiting for arrivals and things like that.
+
+00:00:57.099 --> 00:01:02.469
+If you look at the internal structure of the internet, as, say, an email hops from
+
+00:01:02.469 --> 00:01:07.840
+hither to yon between two sites, along the way, it enters queues and waits for its
+
+00:01:07.840 --> 00:01:10.329
+turn to get forwarded to the next hop.
+
+00:01:12.869 --> 00:01:19.129
+A few of you have experienced this when you go to office hours, where there&#x27;s a wait
+
+00:01:19.129 --> 00:01:21.589
+for a TA, and you get in a queue.
+
+00:01:21.589 --> 00:01:26.009
+Public transit, analysis of highway systems.
+
+00:01:26.009 --> 00:01:32.069
+All of these things depend upon understanding queues to understand how they work.
+
+00:01:33.167 --> 00:01:39.872
+If we think about how to model a system with queues, they&#x27;re are all modeled
+
+00:01:39.872 --> 00:01:42.077
+essentially the same way.
+
+00:01:42.077 --> 00:01:48.887
+You start with some jobs, work to be done.
+
+00:01:48.887 --> 00:01:50.557
+Those jobs enter a queue.
+
+00:01:58.797 --> 00:02:01.787
+They wait around for a while.
+
+00:02:01.787 --> 00:02:06.587
+They leave the queue one at a time and enter a server.
+
+00:02:09.667 --> 00:02:10.917
+And then they depart.
+
+00:02:16.287 --> 00:02:17.657
+So that&#x27;s what it looks like.
+
+00:02:17.657 --> 00:02:21.307
+And of course, it can be much more complicated than this.
+
+00:02:21.307 --> 00:02:23.777
+You can have multiple streams of jobs.
+
+00:02:23.777 --> 00:02:24.937
+You can have multiple queues.
+
+00:02:24.937 --> 00:02:27.477
+You can have multiple servers.
+
+00:02:27.477 --> 00:02:33.679
+But when we build an analysis of it, when we build a simulation, we typically break
+
+00:02:33.679 --> 00:02:38.833
+it down into components that look exactly like this and use that as the key.
+
+00:02:39.526 --> 00:02:42.286
+You might wonder why we have queues.
+
+00:02:42.286 --> 00:02:48.226
+The answer is pretty simple, in that it typically makes economic sense.
+
+00:02:53.256 --> 00:03:00.619
+As we&#x27;ll see in our analysis, when resources are limited-- particularly, say,
+
+00:03:00.619 --> 00:03:07.026
+servers-- it makes economic sense to have jobs line up for service.
+
+00:03:07.026 --> 00:03:11.737
+So if you think about a supermarket, ideally, when you go to check out, you&#x27;d like
+
+00:03:11.737 --> 00:03:12.886
+there to be no line.
+
+00:03:12.886 --> 00:03:19.015
+But think about how many cash registers they would need to ensure that all the time
+
+00:03:19.015 --> 00:03:22.116
+when someone was ready, there was no line.
+
+00:03:22.116 --> 00:03:26.686
+And the problem is if they did that, they would have idle servers.
+
+00:03:26.686 --> 00:03:33.123
+And so they would not get very good resource utilization of the people they would be
+
+00:03:33.123 --> 00:03:35.116
+hiring to do the checkout.
+
+00:03:35.116 --> 00:03:47.130
+In designing a system with queues-- and that&#x27;s what the simulations help us do--
+
+00:03:47.130 --> 00:03:55.690
+we&#x27;re aiming for a balance between, essentially, customer
+
+00:03:55.690 --> 00:04:00.646
+service and resource utilization.
+
+00:04:12.356 --> 00:04:18.540
+The organization paying for the resources would like them to be working a 100% of
+
+00:04:18.540 --> 00:04:22.816
+the time at full capacity, so there&#x27;s no wasted expense.
+
+00:04:22.816 --> 00:04:28.110
+On the other hand, it&#x27;s easy to show in any reasonable system that if you have a
+
+00:04:28.110 --> 00:04:33.536
+100% resource utilization, you&#x27;re going to be providing terrible customer service.
+
+00:04:33.536 --> 00:04:40.061
+There is always a need for excess capacity in a complex system in order to provide
+
+00:04:40.061 --> 00:04:42.766
+adequate service most of the time.
+
+00:04:42.875 --> 00:04:48.610
+When we talk about queuing networks, what we&#x27;re going to see-- and I hope I&#x27;ve
+
+00:04:48.610 --> 00:04:54.384
+implied this already-- is that probability has to play a fundamental role in
+
+00:04:54.384 --> 00:04:57.955
+understanding them, because there&#x27;s randomness.
+
+00:04:57.955 --> 00:05:05.494
+There&#x27;s randomness in the inter-arrival time, and there&#x27;s typically randomness in
+
+00:05:05.494 --> 00:05:09.125
+how long each job will take to process.
+
+00:05:09.125 --> 00:05:15.605
+What are the questions we might want to ask about a queuing system to see whether
+
+00:05:15.605 --> 00:05:17.765
+we&#x27;ve designed it properly?
+
+00:05:17.765 --> 00:05:21.255
+An important question is the average waiting time.
+
+00:05:27.585 --> 00:05:35.241
+On average, how long does a job wait between the time it enters the queue and the
+
+00:05:35.241 --> 00:05:37.605
+time it leaves the queue?
+
+00:05:37.605 --> 00:05:41.205
+Now, imagine that you&#x27;re waiting for the MIT Shuttle Bus.
+
+00:05:41.205 --> 00:05:45.985
+How long you wait before you get on the bus, on average?
+
+00:05:45.985 --> 00:05:49.915
+You can also ask, once the job starts, how long to complete?
+
+00:05:55.825 --> 00:05:59.375
+We can also ask, is the waiting time bounded?

@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.222 --> 00:00:05.220
+We can also write down what&#x27;s known as the transpose of a matrix that just flips the
+
+00:00:05.220 --> 00:00:06.232
+rows and columns.
+
+00:00:06.232 --> 00:00:11.285
+So we can write transpose, which is indicated by this capital super scripted t.
+
+00:00:11.285 --> 00:00:11.646
+And
+
+00:00:11.646 --> 00:00:14.712
+here, we&#x27;re just flipping the rows and columns.
+
+00:00:14.712 --> 00:00:21.792
+So the first row of this matrix becomes the first column of the transposed matrix.
+
+00:00:21.792 --> 00:00:24.417
+So we have three rows and two columns.
+
+00:00:24.429 --> 00:00:28.859
+Now, can we figure out what its inverse is?
+
+00:00:28.859 --> 00:00:34.149
+Well, what does the transpose do?
+
+00:00:34.149 --> 00:00:40.369
+It takes a column and flips it into a row.
+
+00:00:40.369 --> 00:00:43.479
+So what happens if we apply the operation once again?
+
+00:00:43.479 --> 00:00:48.489
+Well, it&#x27;s going to take the row and turn it back down to the column.
+
+00:00:48.489 --> 00:00:58.479
+So applying the transformation twice, we come back to the original situation.
+
+00:00:58.479 --> 00:01:05.539
+So therefore, T squared is the identity.
+
+00:01:05.539 --> 00:01:10.429
+And from this, we infer that the inverse is the transformation itself.
+
+00:01:11.125 --> 00:01:15.666
+So the first question we need to ask ourselves is, indeed, why is
+
+00:01:15.666 --> 00:01:17.099
+T a linear operator?
+
+00:01:17.099 --> 00:01:23.729
+So what are the abstract properties that a linear operator satisfies?
+
+00:01:23.729 --> 00:01:34.689
+Well, what happens when T acts on the sum of two matrices, A and B?
+
+00:01:34.689 --> 00:01:40.430
+So it produces the matrix the transpose of A plus B.
+
+00:01:40.430 --> 00:01:44.084
+But we know that this is A
+
+00:01:44.084 --> 00:01:46.819
+transpose, B transpose.
+
+00:01:46.819 --> 00:01:54.319
+And so, this is exactly T(A) plus T(B).
+
+00:01:54.319 --> 00:02:04.797
+So the transformation that we&#x27;re analyzing takes the sum of two matrices into the
+
+00:02:04.797 --> 00:02:08.549
+sum of their transformations.
+
+00:02:08.549 --> 00:02:09.829
+OK.
+
+00:02:09.829 --> 00:02:18.556
+Similarly, it takes a multiple of a transformation into the
+
+00:02:18.556 --> 00:02:23.289
+multiple of the transformations.
+
+00:02:26.579 --> 00:02:36.019
+So it takes the matrix c times A to c times A transpose, which is c T of A.
+
+00:02:36.019 --> 00:02:36.779
+OK.
+
+00:02:36.779 --> 00:02:39.905
+So it is a linear operator.

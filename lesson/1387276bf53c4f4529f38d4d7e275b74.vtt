@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.479 --> 00:00:03.839
+Now, CSV files are pretty popular.
+
+00:00:03.839 --> 00:00:09.419
+And it doesn&#x27;t make sense to me to always be writing sep = comma, header = TRUE.
+
+00:00:09.419 --> 00:00:15.066
+And in fact, people who work with R, they come up with their own function called
+
+00:00:15.066 --> 00:00:19.019
+read.csv to make this much easier for us as programmers.
+
+00:00:19.019 --> 00:00:25.575
+So instead of read.table, which can work on a variety of actual data files, I might
+
+00:00:25.575 --> 00:00:30.789
+instead use read.csv because, of course, I have simply a CSV here.
+
+00:00:30.789 --> 00:00:32.349
+So let&#x27;s try this.
+
+00:00:32.349 --> 00:00:35.879
+I&#x27;ll run just read.csv, given the file name.
+
+00:00:35.879 --> 00:00:37.529
+Hit Enter here and Enter here.
+
+00:00:37.529 --> 00:00:43.483
+And it&#x27;s the same result but now with much less typing, much fewer arguments.
+
+00:00:43.483 --> 00:00:49.458
+read.csv just seems to know more naturally how to read these files called CSV files.
+
+00:00:49.458 --> 00:00:53.880
+So here I have the URL that actually includes this data file online,
+
+00:00:53.880 --> 00:00:56.087
+on the internet somewhere else.
+
+00:00:56.087 --> 00:01:02.357
+And if you look at the end here, you&#x27;ll see the file name nonvoters_data.csv.
+
+00:01:02.357 --> 00:01:08.172
+So this tells me that this data, even though it is online, is still stored in that
+
+00:01:08.172 --> 00:01:10.937
+same familiar file format called a CSV.
+
+00:01:10.937 --> 00:01:15.527
+And now, on the second line of code, I can still use read.csv.
+
+00:01:15.527 --> 00:01:20.993
+All I&#x27;m doing now, though, is telling read.csv where to look, where to go find this
+
+00:01:20.993 --> 00:01:26.327
+data file on the internet, and bring it down for me here in my own R environment.
+
+00:01:26.327 --> 00:01:31.457
+And I&#x27;m storing the result now, that data frame, as a data frame called voters.
+
+00:01:31.750 --> 00:01:37.200
+But we also have write.csv, to actually save this file as a CSV.
+
+00:01:37.200 --> 00:01:38.110
+Let me try it.
+
+00:01:38.110 --> 00:01:40.170
+I&#x27;ll say write.csv.
+
+00:01:40.170 --> 00:01:46.470
+And I&#x27;ll call this one, let&#x27;s say, totals.csv, for the total number of votes.
+
+00:01:46.470 --> 00:01:50.640
+Now, write.csv actually needs two arguments.
+
+00:01:50.640 --> 00:01:53.310
+One is the file name, like we just said here.
+
+00:01:53.310 --> 00:01:58.830
+But even before that, it needs to know what data frame to write to the file.
+
+00:01:58.830 --> 00:02:01.470
+So in this case, it&#x27;s our votes data frame.
+
+00:02:01.470 --> 00:02:07.758
+Now, by convention, in its documentation, we see the first argument to write.csv is
+
+00:02:07.758 --> 00:02:08.970
+that data frame.
+
+00:02:08.970 --> 00:02:12.010
+The second is the name of the file itself.
+
+00:02:12.010 --> 00:02:13.530
+So let me clear my console.
+
+00:02:13.530 --> 00:02:15.780
+Let me run write.csv.
+
+00:02:15.780 --> 00:02:22.530
+And now, if I go to my file explorer, I should see down below-- oops-- totals.csv.
+
+00:02:22.530 --> 00:02:25.440
+And now let me View File.
+
+00:02:25.440 --> 00:02:28.620
+And I should see something a bit like my data frame.
+
+00:02:28.620 --> 00:02:30.630
+There&#x27;s a few other features here, though.
+
+00:02:30.630 --> 00:02:37.881
+I see that there&#x27;s these numbers here, 1, 2, 3, and this empty number, or this empty
+
+00:02:37.881 --> 00:02:39.090
+value up here.
+
+00:02:39.090 --> 00:02:43.470
+These are, in fact, the row names of this data frame.
+
+00:02:43.470 --> 00:02:47.880
+So not only do data frames have column names, like we saw here.
+
+00:02:47.880 --> 00:02:49.590
+They also have row names.
+
+00:02:49.590 --> 00:02:53.926
+And by default, they start counting at one and going to 2, then 3, then
+
+00:02:53.926 --> 00:02:54.720
+4, and so on.
+
+00:02:54.720 --> 00:02:59.890
+And I can actually tell write.csv whether or not I want those row
+
+00:02:59.890 --> 00:03:01.800
+names printed in my CSV.
+
+00:03:01.800 --> 00:03:05.900
+You often won&#x27;t, because it kind of makes a wacky format where you have this empty
+
+00:03:05.900 --> 00:03:06.600
+value up here.
+
+00:03:06.600 --> 00:03:08.550
+And it&#x27;s probably just not worth it for you.
+
+00:03:08.550 --> 00:03:10.470
+So you could specify the following.
+
+00:03:10.470 --> 00:03:17.846
+You could say row.names, row.names = FALSE, meaning that write.csv should not write
+
+00:03:17.846 --> 00:03:23.800
+any row names to the CSV, even though they exist in the data frame.
+
+00:03:23.800 --> 00:03:25.600
+So let me go ahead and clear my console.
+
+00:03:25.600 --> 00:03:27.250
+I&#x27;ll do Command-Enter here.
+
+00:03:27.250 --> 00:03:32.780
+And now I should see, if I go back to totals.csv, I now have a much cleaner CSV
+
+00:03:32.780 --> 00:03:35.230
+without those particular row names.

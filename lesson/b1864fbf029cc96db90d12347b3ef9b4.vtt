@@ -1,0 +1,298 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.238
+So horizontal scaling is increasing your application&#x27;s capacity not by increasing a
+
+00:00:05.238 --> 00:00:10.579
+single server&#x27;s computing power, but by spreading it out, buying more servers to
+
+00:00:10.579 --> 00:00:15.319
+handle that load across more, in this case, individuals, people who can
+
+00:00:15.319 --> 00:00:16.988
+do work on those queries.
+
+00:00:16.988 --> 00:00:20.408
+So horizontal scaling might look a bit more like this.
+
+00:00:20.408 --> 00:00:25.358
+We have not just one server, but now three overall.
+
+00:00:25.358 --> 00:00:30.399
+So this process of having not just one server, but multiple, it&#x27;s
+
+00:00:30.399 --> 00:00:32.648
+a process called replication.
+
+00:00:32.648 --> 00:00:38.600
+So replication is keeping copies of your database not just on one
+
+00:00:38.600 --> 00:00:40.798
+server, but on multiple.
+
+00:00:41.084 --> 00:00:45.603
+Rather than just have a single database in our web application, in order to guard
+
+00:00:45.603 --> 00:00:50.289
+against potential failure, we might replicate our database-- have multiple different
+
+00:00:50.289 --> 00:00:54.974
+databases and, therefore, reduce the likelihood that our application entirely fails.
+
+00:00:54.974 --> 00:00:58.694
+And there are a couple of approaches that we can use for database replication.
+
+00:00:58.694 --> 00:01:01.382
+Two of the most common are what are known as
+
+00:01:01.382 --> 00:01:04.864
+single-primary replication and multi-primary replication.
+
+00:01:04.864 --> 00:01:09.714
+And in single-primary database replication, we have multiple different databases.
+
+00:01:09.714 --> 00:01:13.604
+But one of those databases is considered to be the primary database.
+
+00:01:13.604 --> 00:01:18.374
+And what we mean by a primary database is a database to which we can both read
+
+00:01:18.374 --> 00:01:23.205
+data-- meaning select rows from the table-- but also write data, meaning insert
+
+00:01:23.205 --> 00:01:26.874
+rows, or update rows, or delete rows to any of those tables.
+
+00:01:26.874 --> 00:01:30.614
+So in single-primary replication, we have a single database where we
+
+00:01:30.614 --> 00:01:31.934
+can both read and write.
+
+00:01:31.934 --> 00:01:35.927
+And we have some number of other databases-- in this case, two other databases--
+
+00:01:35.927 --> 00:01:37.574
+from which we can only read data.
+
+00:01:37.574 --> 00:01:39.894
+So we can get data from those databases.
+
+00:01:39.894 --> 00:01:44.234
+But we can&#x27;t update, or insert, or delete from those databases.
+
+00:01:44.234 --> 00:01:48.422
+And now we need some mechanism to make sure that all of these databases
+
+00:01:48.422 --> 00:01:49.424
+are kept in sync.
+
+00:01:49.424 --> 00:01:54.040
+And ultimately, what that means is that, any time the database changes, all of the
+
+00:01:54.040 --> 00:01:55.334
+databases are informed.
+
+00:01:55.334 --> 00:01:58.064
+Now, the only database that can change is our primary one.
+
+00:01:58.064 --> 00:02:01.327
+This is the only one that can be written to, the only one that allows
+
+00:02:01.327 --> 00:02:02.414
+for the data to change.
+
+00:02:02.414 --> 00:02:03.854
+The others are read only.
+
+00:02:03.854 --> 00:02:09.735
+So anytime this primary database updates or changes in some way, it needs to inform
+
+00:02:09.735 --> 00:02:12.214
+the other databases of that update.
+
+00:02:12.214 --> 00:02:14.594
+And so it informs the other databases of that update.
+
+00:02:14.594 --> 00:02:19.009
+And now all of the databases are kept in sync where, if you try and run a query on
+
+00:02:19.009 --> 00:02:23.207
+any of these databases to select and get some information, you&#x27;ll get the same
+
+00:02:23.207 --> 00:02:26.114
+results from all of these various different databases.
+
+00:02:26.125 --> 00:02:28.618
+Now, the single-primary approach has some drawbacks.
+
+00:02:28.618 --> 00:02:32.578
+It has the drawback of only one of these databases can be written to.
+
+00:02:32.578 --> 00:02:36.914
+So if you have a lot of users that are all trying to write data to the database at
+
+00:02:36.914 --> 00:02:41.249
+the exact same time, well, there might be some issues here where this one database
+
+00:02:41.249 --> 00:02:45.637
+is going to be carrying all of that load for all of the people that might be trying
+
+00:02:45.637 --> 00:02:47.488
+to update and change that database.
+
+00:02:47.488 --> 00:02:51.375
+And it also has a slightly smaller version of the same problem of a
+
+00:02:51.375 --> 00:02:52.768
+single point of failure.
+
+00:02:52.768 --> 00:02:56.398
+There is no longer a single point of failure for reading from that data.
+
+00:02:56.398 --> 00:03:00.063
+If you want to read from the data, and one of the databases goes out, you can read
+
+00:03:00.063 --> 00:03:02.968
+data from any of the other databases, and they&#x27;ll work just fine.
+
+00:03:02.968 --> 00:03:07.490
+But it does have the drawback that, if this database fails, if our primary database
+
+00:03:07.490 --> 00:03:10.378
+fails, well, then we&#x27;re no longer able to write data.
+
+00:03:10.378 --> 00:03:14.347
+If we want to update data inside of our database, this one database is no longer
+
+00:03:14.347 --> 00:03:15.538
+going to be operational.
+
+00:03:15.538 --> 00:03:19.915
+And none of the other databases are going to allow us to write new changes.
+
+00:03:20.030 --> 00:03:23.200
+So there are a couple of approaches we can use to try to solve this problem.
+
+00:03:23.200 --> 00:03:27.700
+One approach though is, instead of having a single-primary database-- a single
+
+00:03:27.700 --> 00:03:31.970
+database to which we can read and write-- to use a multi-primary approach.
+
+00:03:31.970 --> 00:03:36.234
+And in the multi-primary approach, we have multiple databases, all of which we can
+
+00:03:36.234 --> 00:03:37.170
+read and write to.
+
+00:03:37.170 --> 00:03:39.590
+We can select rows from all the databases.
+
+00:03:39.590 --> 00:03:44.140
+And we can insert an update and delete rows to all of these databases as well.
+
+00:03:44.140 --> 00:03:47.410
+But now the synchronization process becomes a little bit trickier.
+
+00:03:47.410 --> 00:03:51.320
+And here, now, is the trade off-- that now we&#x27;ve replicated the number of reads and
+
+00:03:51.320 --> 00:03:55.230
+writes we can do by having many databases to which we can read data and write data.
+
+00:03:55.230 --> 00:04:00.598
+But anytime any of these databases changes, every database needs to inform all of
+
+00:04:00.598 --> 00:04:03.050
+the other databases of those updates.
+
+00:04:03.050 --> 00:04:05.430
+And that&#x27;s, certainly, going to take some amount of time.
+
+00:04:05.430 --> 00:04:08.520
+It introduces some complexity into our system as well.
+
+00:04:08.828 --> 00:04:12.841
+You might imagine situations where, if two people are editing similar data at the
+
+00:04:12.841 --> 00:04:16.358
+same time, you might run into a number of different types of conflicts.
+
+00:04:16.358 --> 00:04:19.838
+So one type of conflict, for example, would be an update conflict.
+
+00:04:19.838 --> 00:04:24.372
+If I tried to edit one row in one database, and someone else tries to edit the same
+
+00:04:24.372 --> 00:04:28.906
+row in another database, when they sync up with each other via this update process,
+
+00:04:28.906 --> 00:04:32.293
+our database system needs some way to decide how it&#x27;s going to
+
+00:04:32.293 --> 00:04:34.478
+resolve those various different updates.
+
+00:04:34.478 --> 00:04:37.158
+Another conflict might be a uniqueness conflict.
+
+00:04:37.158 --> 00:04:41.548
+We&#x27;ve seen, in the case of databases in SQL that, when we&#x27;re designing our tables, I
+
+00:04:41.548 --> 00:04:45.832
+can specify that this particular field should be a unique field-- common one being
+
+00:04:45.832 --> 00:04:49.281
+the ID field, for example, where every single row is going to have
+
+00:04:49.281 --> 00:04:50.378
+its own unique ideas.
+
+00:04:50.378 --> 00:04:53.788
+Well, what happens if two people try to insert data at the same
+
+00:04:53.788 --> 00:04:55.628
+time into two different databases?
+
+00:04:55.628 --> 00:04:59.598
+They&#x27;re each given a unique ID, but it&#x27;s the same idea on both of the databases,
+
+00:04:59.598 --> 00:05:03.518
+because neither database knows that the other database has added a new row yet.
+
+00:05:03.518 --> 00:05:07.602
+So when they sync back up, we might run into a uniqueness conflict where two
+
+00:05:07.602 --> 00:05:12.008
+different databases have assigned the same exact ID to multiple different entries.
+
+00:05:12.008 --> 00:05:15.398
+So we need some way to be able to resolve those conflicts as well.
+
+00:05:15.398 --> 00:05:19.389
+And there are many other conflicts you might imagine trying to deal with-- one
+
+00:05:19.389 --> 00:05:23.533
+example being, for instance, delete conflicts, where one person tries to delete a
+
+00:05:23.533 --> 00:05:25.988
+row and another person tries to update that row.
+
+00:05:25.988 --> 00:05:27.558
+Well, which should take precedence?
+
+00:05:27.558 --> 00:05:28.598
+Should we update the row?
+
+00:05:28.598 --> 00:05:29.888
+Should we delete the row?
+
+00:05:29.888 --> 00:05:34.525
+We need some way to be able to make those decisions because there is some latency
+
+00:05:34.525 --> 00:05:38.932
+between when a change is made to a database and when that database is able to
+
+00:05:38.932 --> 00:05:40.833
+communicate with another database.

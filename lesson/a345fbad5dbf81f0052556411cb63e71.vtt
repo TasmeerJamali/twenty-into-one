@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.416
+We&#x27;re going to be creating software that&#x27;s going to run on a web server such that
+
+00:00:03.416 --> 00:00:06.863
+clients, running in their web browser, can make requests to our web server.
+
+00:00:06.863 --> 00:00:10.193
+And our server is going to respond back with some sort of response.
+
+00:00:10.193 --> 00:00:12.203
+And so how does this process actually happen?
+
+00:00:12.203 --> 00:00:16.189
+Well ultimately, it boils down to this protocol, HTTP, otherwise known as the
+
+00:00:16.189 --> 00:00:20.486
+HyperText Transfer Protocol, which is the protocol for how messages are going to be
+
+00:00:20.486 --> 00:00:22.453
+sent back and forth over the internet.
+
+00:00:22.453 --> 00:00:26.657
+In this case, you can think about this as a computer, some user, which we might call
+
+00:00:26.657 --> 00:00:30.712
+the client, and then our server, which is going to be the server that is going to
+
+00:00:30.712 --> 00:00:32.113
+contain our web application.
+
+00:00:32.113 --> 00:00:36.013
+We are going to write a Django web application that is going to run on this server.
+
+00:00:36.013 --> 00:00:38.293
+And clients are going to make requests to that server.
+
+00:00:38.293 --> 00:00:43.167
+The server is going to process that request and then return some sort of response.
+
+00:00:43.434 --> 00:00:47.934
+So looking at HTTP first, what does it stand for?
+
+00:00:47.934 --> 00:00:52.314
+And HTTP stands for Hypertext Transfer Protocol.
+
+00:00:52.314 --> 00:00:58.456
+And this is the protocol that allows your computer to interact with the server and
+
+00:00:58.456 --> 00:01:03.924
+actually render those web pages output, what you&#x27;re seeing on the screen.
+
+00:01:03.924 --> 00:01:08.811
+And in particular, what is really helpful about it is http-server, which is the
+
+00:01:08.811 --> 00:01:13.637
+command that we&#x27;re going to run quite frequently this week just so that we can
+
+00:01:13.637 --> 00:01:17.040
+actually see the output, the product of those web pages
+
+00:01:17.040 --> 00:01:18.834
+that we&#x27;re building together.
+
+00:01:18.834 --> 00:01:26.262
+And what http-server does is just sending-- like setting up a local server where you
+
+00:01:26.262 --> 00:01:33.513
+can test your files, your web pages, instead of having to connect it to the bigger
+
+00:01:33.513 --> 00:01:39.880
+server like the big websites do, so a very helpful tool that we will use
+
+00:01:39.880 --> 00:01:41.384
+all of this week.
+
+00:01:41.384 --> 00:01:46.767
+And probably, if you&#x27;re developing any sort of website, this would be really in
+
+00:01:46.767 --> 00:01:51.647
+handy to test things locally before you push it into the big, big world.
+
+00:01:51.716 --> 00:01:55.713
+So we&#x27;ve talked about HTML in the past and we know that we can use
+
+00:01:55.713 --> 00:01:57.106
+HTML to build websites.
+
+00:01:57.106 --> 00:02:02.141
+But there is one major limitation that HTML websites suffer from and that is that
+
+00:02:02.141 --> 00:02:03.136
+they are static.
+
+00:02:03.136 --> 00:02:08.130
+So imagine we want to create a website, for example, that displays the current time,
+
+00:02:08.130 --> 00:02:12.886
+just the time in Cambridge, Mass, displaying it to the latest minute, let&#x27;s say.
+
+00:02:12.886 --> 00:02:16.046
+This is some HTML that would do exactly that.
+
+00:02:16.046 --> 00:02:19.276
+So the current time in Cambridge is 14:08.
+
+00:02:19.276 --> 00:02:21.106
+So 2:08 PM.
+
+00:02:21.106 --> 00:02:24.626
+This is great for a minute.
+
+00:02:24.626 --> 00:02:28.346
+But at 2:09, it becomes not accurate anymore.
+
+00:02:28.346 --> 00:02:33.162
+So if you&#x27;re the webmaster and you have a page that&#x27;s written entirely in HTML and
+
+00:02:33.162 --> 00:02:37.626
+your job is to present an accurate website that reflects the current time in
+
+00:02:37.626 --> 00:02:42.384
+Cambridge, every minute you have to go through and update this page so that it is
+
+00:02:42.384 --> 00:02:47.201
+always consistent and so that whenever a user visits the site, they&#x27;re getting the
+
+00:02:47.201 --> 00:02:48.376
+actual correct time.
+
+00:02:48.376 --> 00:02:50.186
+This is awful.
+
+00:02:50.186 --> 00:02:51.436
+You would not want to do this.
+
+00:02:51.436 --> 00:02:54.579
+And if you were actually a webmaster and this was your job, you probably wouldn&#x27;t
+
+00:02:54.579 --> 00:02:56.986
+last too long because you&#x27;d be literally just changing things.
+
+00:02:56.986 --> 00:03:01.039
+And imagine if we were going to the nearest second or the nearest millisecond, you
+
+00:03:01.039 --> 00:03:03.016
+wouldn&#x27;t be able to actually even do it.
+
+00:03:03.016 --> 00:03:08.326
+The only way to update our source in HTML is to literally go in and edit our HTML.
+
+00:03:08.326 --> 00:03:13.453
+If we incorporate Python into our code, though, we can be a lot more flexible and we
+
+00:03:13.453 --> 00:03:18.276
+can allow our pages to become dynamic without requiring any human intervention.
+
+00:03:18.276 --> 00:03:23.619
+And that&#x27;s ultimately our goal here, is to automate these processes for us so that
+
+00:03:23.619 --> 00:03:28.583
+we don&#x27;t have to think about them day to day, getting buried in that minutia.

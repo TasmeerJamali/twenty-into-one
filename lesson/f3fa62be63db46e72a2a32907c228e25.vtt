@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.016
+But as we do this, you might imagine that we could run into some sort of problem.
+
+00:00:04.016 --> 00:00:08.541
+In particular, we might run into a problem if I&#x27;ve been making changes to my code,
+
+00:00:08.541 --> 00:00:12.072
+and someone else working on my same project has also been making
+
+00:00:12.072 --> 00:00:13.176
+changes to the code.
+
+00:00:13.176 --> 00:00:17.597
+What happens if we both make changes to the same part of the code and then try to
+
+00:00:17.597 --> 00:00:19.016
+sync up our work together?
+
+00:00:19.016 --> 00:00:20.236
+What&#x27;s going to happen?
+
+00:00:20.236 --> 00:00:24.217
+Well, we&#x27;re going to run into some sort of conflict, because I&#x27;ve made changes to
+
+00:00:24.217 --> 00:00:27.952
+the same line that my colleague has been making changes to, and that type of
+
+00:00:27.952 --> 00:00:31.983
+conflict is called a merge conflict, that when trying to merge my changes with the
+
+00:00:31.983 --> 00:00:35.816
+changes that someone else has made, we run into a situation where suddenly Git
+
+00:00:35.816 --> 00:00:36.996
+doesn&#x27;t know what to do.
+
+00:00:36.996 --> 00:00:41.299
+They&#x27;re two different sets of changes, and we need to figure out how to resolve them
+
+00:00:41.299 --> 00:00:44.030
+and what to do when we run into this sort of conflict.
+
+00:00:44.085 --> 00:00:48.315
+Git is automatically going to add some metadata to the file to describe the things
+
+00:00:48.315 --> 00:00:52.545
+that it can&#x27;t quite figure out, and it&#x27;s a lot of cryptic looking information, but
+
+00:00:52.545 --> 00:00:55.125
+we can distill it down into a couple of key parts.
+
+00:00:55.125 --> 00:01:00.480
+Everything in between these arrows at the top and equal signs here are your changes,
+
+00:01:00.480 --> 00:01:05.835
+the changes I have made on my version of the repository that are somehow conflicting
+
+00:01:05.835 --> 00:01:07.365
+with some other changes.
+
+00:01:07.365 --> 00:01:11.517
+Everything between these equal signs and these arrows down here are the remote
+
+00:01:11.517 --> 00:01:15.563
+changes, the changes from GitHub that I&#x27;m trying to pull in that somehow are
+
+00:01:15.563 --> 00:01:18.385
+conflicting with what I&#x27;ve currently been working on.
+
+00:01:18.385 --> 00:01:22.556
+And then this sequence of numbers and characters here is the hash
+
+00:01:22.556 --> 00:01:24.225
+of the conflicting commit.
+
+00:01:24.225 --> 00:01:28.729
+So every comment gets a hash, just some sequence of numbers and characters that is
+
+00:01:28.729 --> 00:01:33.014
+likely to be unique that helps to identify any particular commit, and Git will
+
+00:01:33.014 --> 00:01:37.354
+automatically generate a hash every time you make a comment, and we&#x27;ll see in a
+
+00:01:37.354 --> 00:01:40.485
+moment how you can look at all of those possible commits.
+
+00:01:40.485 --> 00:01:45.025
+But here again, it&#x27;s just helpfully telling us, this is the commit that is causing
+
+00:01:45.025 --> 00:01:46.982
+the conflict, just for our own reference.
+
+00:01:47.000 --> 00:01:51.633
+In order to address this merge conflict, the way we do it is we first need to remove
+
+00:01:51.633 --> 00:01:56.253
+all of these merge conflict markers that exist in the text file and decide what we
+
+00:01:56.253 --> 00:01:58.450
+want as the resolution of the conflict.
+
+00:01:58.450 --> 00:02:02.336
+So maybe I want to keep my version of the changes; maybe I want to keep the remote
+
+00:02:02.336 --> 00:02:06.128
+version of the changes, the changes that were already on GitHub, for example; or
+
+00:02:06.128 --> 00:02:08.640
+maybe I want to combine them in some intelligent way.
+
+00:02:08.640 --> 00:02:10.480
+I, the programmer get to make that decision.
+
+00:02:10.480 --> 00:02:15.327
+I get to look at my version and the conflicting version and decide how I want to
+
+00:02:15.327 --> 00:02:16.660
+resolve that conflict.
+
+00:02:16.660 --> 00:02:21.682
+I&#x27;ll remove any of the blank lines and then commit the changes to say, this is what
+
+00:02:21.682 --> 00:02:24.500
+I want the merged version of this program to look like.
+
+00:02:24.883 --> 00:02:28.634
+So now what I&#x27;d like to do is merge in those changes that I made
+
+00:02:28.634 --> 00:02:29.923
+from the other branch.
+
+00:02:29.923 --> 00:02:34.417
+I&#x27;d like to take what I was working on in the style branch and merge it into this
+
+00:02:34.417 --> 00:02:37.413
+current version of the repository on my master branch.
+
+00:02:37.413 --> 00:02:41.293
+And in order to do that, the command we&#x27;ll use is called git merge.
+
+00:02:41.293 --> 00:02:42.823
+So git merge.
+
+00:02:42.823 --> 00:02:48.252
+Notice that I am currently on the master branch, but if I run git merge and then
+
+00:02:48.252 --> 00:02:53.952
+style, that is going to take whatever is on the style branch and attempt to merge it
+
+00:02:53.952 --> 00:02:55.513
+into my current branch.
+
+00:02:55.513 --> 00:02:59.315
+And what we&#x27;ll find is we&#x27;re able to get most of the way there, but
+
+00:02:59.315 --> 00:03:00.733
+there&#x27;s a merge conflict.
+
+00:03:00.733 --> 00:03:02.813
+Now this won&#x27;t happen all the time when you merge.
+
+00:03:02.813 --> 00:03:06.508
+Sometimes, Git will be smart enough to know that if one change has been made to one
+
+00:03:06.508 --> 00:03:10.070
+part of a file, and one change has been made to another part of a file, when you
+
+00:03:10.070 --> 00:03:12.340
+merge those changes back together, Git will resolve
+
+00:03:12.340 --> 00:03:13.943
+those merge conflicts automatically.
+
+00:03:13.943 --> 00:03:19.203
+But in this case, that wasn&#x27;t the case, because both my style branch and my master
+
+00:03:19.203 --> 00:03:24.463
+branch made changes to the same line of code, and we&#x27;ll see why if I go back here.
+
+00:03:24.463 --> 00:03:28.718
+You&#x27;ll notice that in the merged version, we do see this style tag at
+
+00:03:28.718 --> 00:03:30.013
+the head of the page.
+
+00:03:30.013 --> 00:03:34.344
+No problems, no conflict there, because that was just lines that have been added to
+
+00:03:34.344 --> 00:03:36.223
+this page, so there was no conflict.
+
+00:03:36.223 --> 00:03:41.595
+The conflict comes up here, which is where, in my version on the master branch, I
+
+00:03:41.595 --> 00:03:47.099
+removed this punctuation mark, whereas in the version on the style branch, which we
+
+00:03:47.099 --> 00:03:51.343
+can see here by the word &quot;style,&quot; we removed the inline styling.
+
+00:03:51.343 --> 00:03:53.243
+So we need to resolve these somehow.
+
+00:03:53.243 --> 00:03:58.221
+And what I&#x27;ll ultimately do is just get rid of these style markers or the conflict
+
+00:03:58.221 --> 00:04:00.163
+markers, and say, you know what?
+
+00:04:00.163 --> 00:04:04.421
+I would like for the updated version not to have either, not to have the inline
+
+00:04:04.421 --> 00:04:07.223
+styling, and not to have the additional punctuation.
+
+00:04:07.223 --> 00:04:11.692
+So I have now made those changes, I have resolved the merge conflict, and
+
+00:04:11.692 --> 00:04:12.733
+now I can commit.
+
+00:04:12.733 --> 00:04:14.667
+I fixed the merge conflicts.

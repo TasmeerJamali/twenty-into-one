@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:05.569
+And so there&#x27;s a bit of a debate that goes on in the React community, more so React
+
+00:00:05.569 --> 00:00:10.972
+Web and less so React Native, should we use controlled or uncontrolled components
+
+00:00:10.972 --> 00:00:12.973
+and what do these things mean?
+
+00:00:12.973 --> 00:00:17.223
+Well, it&#x27;s where exactly is the source of truth for the value of an input.
+
+00:00:17.223 --> 00:00:24.633
+And so if you imagine just in HTML form, you have an input where you can type into.
+
+00:00:24.633 --> 00:00:28.713
+That input now how has a value, and who&#x27;s keeping track of that value?
+
+00:00:28.713 --> 00:00:32.903
+And so controlled versus uncontrolled component is actually that debate.
+
+00:00:32.903 --> 00:00:38.274
+So in a controlled component to react to controls, what&#x27;s in that value, whereas in
+
+00:00:38.274 --> 00:00:42.803
+an uncontrolled component, it&#x27;s actually controlled by the Dom itself.
+
+00:00:42.803 --> 00:00:47.271
+And so if you&#x27;re writing some static HTML and you have something like an input tag,
+
+00:00:47.271 --> 00:00:50.393
+when you type into it, it retains the value that you type.
+
+00:00:50.393 --> 00:00:54.473
+That&#x27;s because the Dom tracks exactly what you&#x27;re typing.
+
+00:00:54.473 --> 00:00:57.883
+But in a controlled component, React is the one that controls that.
+
+00:00:57.883 --> 00:01:03.164
+And so if you imagine now, in the React world if you have an input, every single
+
+00:01:03.164 --> 00:01:07.983
+time you change that, React is going to have a variable that tracks that.
+
+00:01:07.983 --> 00:01:10.023
+And then what determines the value of that input?
+
+00:01:10.023 --> 00:01:16.222
+Well, it&#x27;s whatever value React says that input should have, and that should
+
+00:01:16.222 --> 00:01:22.503
+correspond with whatever the value of the variable that React is tracking is.
+
+00:01:22.503 --> 00:01:26.263
+And so this goes back into the whole like, who keeps track of the Dom debate?
+
+00:01:26.263 --> 00:01:28.133
+And so in React, you actually have no choice.
+
+00:01:28.133 --> 00:01:34.583
+You have to use the React virtual Dom, which will then write to the actual Dom.
+
+00:01:34.583 --> 00:01:35.583
+And the same thing here.
+
+00:01:35.583 --> 00:01:38.973
+So who keeps track of the value of the user input?
+
+00:01:38.973 --> 00:01:43.693
+And so in a controlled environment, React does, you do as the person writing React.
+
+00:01:43.693 --> 00:01:47.732
+You say, every time this input changes I&#x27;m going to update a value
+
+00:01:47.732 --> 00:01:49.323
+that I&#x27;m keeping track of.
+
+00:01:49.323 --> 00:01:55.243
+And what dictates what&#x27;s inside that value, well, it&#x27;s what I say it is.
+
+00:01:55.243 --> 00:02:00.080
+And obviously, you just set that to whatever value you&#x27;re keeping track of.
+
+00:02:00.083 --> 00:02:03.789
+So, as you recall, when you press a button the on press handler gets
+
+00:02:03.789 --> 00:02:05.307
+invoked with no arguments.
+
+00:02:05.307 --> 00:02:09.777
+And so we&#x27;re going to actually have to decide what to do here with no arguments.
+
+00:02:09.777 --> 00:02:15.328
+And so we should go ahead and do this dot props because since this is just generic
+
+00:02:15.328 --> 00:02:20.337
+add contact form, we&#x27;re not defining the logic on adding the contact here.
+
+00:02:20.337 --> 00:02:22.567
+We&#x27;re just going to define the form here.
+
+00:02:22.567 --> 00:02:28.944
+And so we&#x27;re going to assume that a prop called, let&#x27;s just call
+
+00:02:28.944 --> 00:02:30.937
+it on submit exists.
+
+00:02:30.937 --> 00:02:36.007
+And we&#x27;re going to pass in an object with the state fields that are necessary.
+
+00:02:36.007 --> 00:02:41.907
+And so we could do something like name is this dot state dot name.
+
+00:02:41.907 --> 00:02:44.627
+And phone is this dot state dot phone.
+
+00:02:48.597 --> 00:02:56.333
+Or the shorthand for here, since we&#x27;re using every single key value pair of this dot
+
+00:02:56.333 --> 00:03:02.227
+state, we can actually just do this dot dot dot, this dot state.
+
+00:03:02.227 --> 00:03:07.610
+Which means, take all of the key value pairs of this dot state, and create a new
+
+00:03:07.610 --> 00:03:09.897
+object with those key value pairs.
+
+00:03:09.897 --> 00:03:17.107
+Or simply, we could just pass this dot state.
+
+00:03:17.107 --> 00:03:20.697
+And so we&#x27;re going to invoke this dot props to on submit with this dot state.

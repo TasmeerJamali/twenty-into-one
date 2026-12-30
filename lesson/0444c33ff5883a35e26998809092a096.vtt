@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.598
+An argument is an input to a function that somehow influences its behavior.
+
+00:00:04.598 --> 00:00:09.033
+The people who invented Python, of course, didn&#x27;t necessarily know what it is you
+
+00:00:09.033 --> 00:00:13.632
+and I are going to want to print to the screen, so they designed this print function
+
+00:00:13.632 --> 00:00:18.231
+using these parentheses with the ability to take as input some string of text, be it
+
+00:00:18.231 --> 00:00:22.337
+in English or any other human language, that is what you want this function
+
+00:00:22.337 --> 00:00:24.308
+ultimately to print onto the screen.
+
+00:00:25.208 --> 00:00:29.830
+However, when we&#x27;re looking at these arguments in the documentation like this,
+
+00:00:29.830 --> 00:00:33.088
+there&#x27;s technically a different term that we would use.
+
+00:00:33.088 --> 00:00:35.858
+These are technically the parameters to the function.
+
+00:00:35.858 --> 00:00:41.392
+So when you&#x27;re talking about what you can pass to a function and what those inputs
+
+00:00:41.392 --> 00:00:43.618
+are called, those are parameters.
+
+00:00:43.618 --> 00:00:48.885
+When you actually use the function and pass in values inside of those parentheses,
+
+00:00:48.885 --> 00:00:51.518
+those inputs, those values are arguments.
+
+00:00:51.518 --> 00:00:54.838
+So we&#x27;re talking about the exact same thing-- parameters and arguments are
+
+00:00:54.838 --> 00:00:57.754
+effectively the same thing, but the terms you use from looking at
+
+00:00:57.754 --> 00:00:59.458
+the problem from different directions.
+
+00:00:59.625 --> 00:01:03.078
+It turns out that some functions, print among them,
+
+00:01:03.078 --> 00:01:05.349
+actually take multiple arguments.
+
+00:01:05.349 --> 00:01:10.355
+And it turns out that if you separate the inputs to a function-- the so-called
+
+00:01:10.355 --> 00:01:15.360
+arguments to a function-- with a comma, you can pass in not just one, but two,
+
+00:01:15.360 --> 00:01:17.029
+three, four, five, onward.
+
+00:01:17.029 --> 00:01:21.799
+So let me go ahead and pass in not just hello, comma, space, but
+
+00:01:21.799 --> 00:01:23.439
+that followed by name.
+
+00:01:23.439 --> 00:01:28.006
+And this is a little confusing potentially at first glance because now I&#x27;ve got two
+
+00:01:28.006 --> 00:01:32.408
+commas but it&#x27;s important to note that the first comma is inside of my quotation
+
+00:01:32.408 --> 00:01:35.269
+marks, which is simply an English grammatical thing.
+
+00:01:35.269 --> 00:01:40.151
+The second comma here is outside of the quotes, but between what are now two
+
+00:01:40.151 --> 00:01:41.949
+separate arguments to print.
+
+00:01:41.949 --> 00:01:44.049
+The first argument is hello, comma, space.
+
+00:01:44.049 --> 00:01:47.269
+The second argument is the name variable itself.
+
+00:01:47.269 --> 00:01:49.419
+So let&#x27;s see how this looks.
+
+00:01:49.419 --> 00:01:51.399
+Python of Hello.py, Enter.
+
+00:01:51.399 --> 00:01:52.239
+What&#x27;s your name?
+
+00:01:52.239 --> 00:01:52.839
+David.
+
+00:01:52.839 --> 00:01:53.829
+Enter.
+
+00:01:53.829 --> 00:01:55.689
+OK, I&#x27;ve kind of over-corrected.
+
+00:01:55.689 --> 00:01:57.819
+Now I&#x27;ve got two spaces for some reason.
+
+00:01:57.819 --> 00:02:03.099
+Well, it turns out, and this is subtle, when you pass multiple arguments to print,
+
+00:02:03.099 --> 00:02:05.739
+it automatically inserts a space for you.
+
+00:02:05.739 --> 00:02:11.877
+This was not relevant earlier because I was passing in one big argument to print all
+
+00:02:11.877 --> 00:02:14.289
+at once by using that + operator.
+
+00:02:14.289 --> 00:02:16.849
+This time I&#x27;m passing in two because of the comma.
+
+00:02:16.849 --> 00:02:21.870
+So if I don&#x27;t want that extra space, I don&#x27;t need to pass in one myself, I can just
+
+00:02:21.870 --> 00:02:26.951
+do this and now notice, if I run this program again-- Python of Hello.py, type in my
+
+00:02:26.951 --> 00:02:30.399
+name David, now it looks grammatically like I might want.
+
+00:02:30.708 --> 00:02:34.592
+Well, this gives us a brief opportunity to talk about one piece of jargon in the
+
+00:02:34.592 --> 00:02:38.678
+world of Python and certain other languages, which is that all of these parameters
+
+00:02:38.678 --> 00:02:42.763
+or arguments we&#x27;ve been using for weeks, where you just put a comma-separated list
+
+00:02:42.763 --> 00:02:46.848
+of arguments or values inside of parentheses when calling a function to give those
+
+00:02:46.848 --> 00:02:50.684
+functions input, those have, all this time, been called positional parameters
+
+00:02:50.684 --> 00:02:52.577
+because the order has always mattered.
+
+00:02:52.577 --> 00:02:56.505
+The first thing, the second thing, the third thing influences what the function does
+
+00:02:56.505 --> 00:02:57.487
+with those arguments.
+
+00:02:57.487 --> 00:03:01.833
+But, in Python and certain other languages, there&#x27;s also what we&#x27;re going to call
+
+00:03:01.833 --> 00:03:06.340
+named parameters whereby you can actually specify not just a generic comma-separated
+
+00:03:06.340 --> 00:03:08.647
+list of values for which the order matters.
+
+00:03:08.647 --> 00:03:13.227
+You can instead provide the name of a variable and its value, the name of a variable
+
+00:03:13.227 --> 00:03:17.098
+and its value, specifically, the name of a parameter and its value as a
+
+00:03:17.098 --> 00:03:21.623
+comma-separated list, the upside of which is that it&#x27;s a little clearer to you, the
+
+00:03:21.623 --> 00:03:23.967
+reader, you the programmer, what does what?
+
+00:03:23.967 --> 00:03:28.158
+And it&#x27;s also not nearly as vulnerable to you just screwing up the order and getting
+
+00:03:28.158 --> 00:03:32.200
+them slightly out of order and constantly having to check the documentation as to
+
+00:03:32.200 --> 00:03:33.397
+what goes in what order.
+
+00:03:33.397 --> 00:03:37.085
+If you recall using fread or fwrite, for instance, which takes a few arguments, I
+
+00:03:37.085 --> 00:03:38.997
+mean, those two are particularly annoying.
+
+00:03:38.997 --> 00:03:41.497
+And even I always forget which comes first.
+
+00:03:41.497 --> 00:03:44.532
+If I could just use the names of those parameters, it
+
+00:03:44.532 --> 00:03:46.533
+might&#x27;ve eliminated some ambiguity.

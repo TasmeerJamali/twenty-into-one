@@ -1,0 +1,313 @@
+WEBVTT
+
+00:00:00.315 --> 00:00:06.705
+So this question that calls for a yes or no answer is a hypothesis testing problem.
+
+00:00:06.705 --> 00:00:08.955
+I am testing a hypothesis.
+
+00:00:08.955 --> 00:00:14.355
+And this is the basis of basically all of data-driven scientific inquiry.
+
+00:00:14.355 --> 00:00:15.435
+You just ask questions.
+
+00:00:15.435 --> 00:00:18.795
+You formulate a scientific hypothesis.
+
+00:00:18.795 --> 00:00:23.685
+Knocking down this gene is going to cure melanoma, is this true?
+
+00:00:23.685 --> 00:00:24.555
+I&#x27;m going to collect.
+
+00:00:24.555 --> 00:00:25.295
+I&#x27;m going to try.
+
+00:00:25.295 --> 00:00:27.855
+I&#x27;m to observe some patients on which I knock down this gene.
+
+00:00:27.855 --> 00:00:29.485
+I&#x27;m going to collect some measurements.
+
+00:00:29.485 --> 00:00:35.055
+And I&#x27;m going to try to answer this yes/no question, OK?
+
+00:00:35.055 --> 00:00:43.015
+It&#x27;s different from the question, what is the mean running time for this year?
+
+00:00:43.015 --> 00:00:45.075
+OK.
+
+00:00:45.075 --> 00:00:48.635
+So this hypothesis testing is testing if this hypothesis is true.
+
+00:00:48.635 --> 00:00:56.975
+The hypothesis in common English we just said, were runners running faster?
+
+00:00:56.975 --> 00:00:57.475
+All right?
+
+00:00:57.475 --> 00:00:59.315
+Anybody could formulate this hypothesis.
+
+00:00:59.315 --> 00:01:00.565
+Now, you go to a statistician.
+
+00:01:00.565 --> 00:01:06.705
+And he&#x27;s like, oh, what you&#x27;re really asking me is x1 has a Gaussian distribution
+
+00:01:06.705 --> 00:01:10.495
+with mean less than 103.5 and variance 373, right?
+
+00:01:10.495 --> 00:01:13.160
+That&#x27;s really the question that you ask in statistical terms.
+
+00:01:14.280 --> 00:01:20.307
+So the sad thing in simple hypothesis testing problems is the following-- we have
+
+00:01:20.307 --> 00:01:26.261
+two possible models, and this is the classical world so we do not have any prior
+
+00:01:26.261 --> 00:01:28.940
+probabilities on the two hypotheses.
+
+00:01:28.940 --> 00:01:34.423
+Usually we want to think of these hypotheses as not being completely symmetrical,
+
+00:01:34.423 --> 00:01:39.162
+but rather one is the default hypothesis, and usually it&#x27;s referred to
+
+00:01:39.162 --> 00:01:40.720
+as the null hypothesis.
+
+00:01:40.720 --> 00:01:46.211
+And you want to check whether the null hypothesis is true, whether things are normal
+
+00:01:46.211 --> 00:01:51.702
+as you would have expected them to be, or whether it turns out to be false, in which
+
+00:01:51.702 --> 00:01:54.208
+case an alternative hypothesis would be correct.
+
+00:01:54.208 --> 00:02:00.504
+If in a US court, the defendant is found either say, let&#x27;s just say for the sake of
+
+00:02:00.504 --> 00:02:02.995
+discussion, innocent or guilty.
+
+00:02:02.995 --> 00:02:03.495
+All right?
+
+00:02:03.495 --> 00:02:07.295
+It&#x27;s really guilty for not guilty, but let&#x27;s say innocent or guilty.
+
+00:02:07.295 --> 00:02:09.505
+When does the jury make a type 1 error?
+
+00:02:16.805 --> 00:02:17.305
+Yep?
+
+00:02:21.235 --> 00:02:23.575
+And he&#x27;s guilty?
+
+00:02:23.575 --> 00:02:24.955
+And he&#x27;s innocent, right?
+
+00:02:24.955 --> 00:02:27.955
+The status quo, everybody is innocent until proven guilty.
+
+00:02:27.955 --> 00:02:31.895
+So that&#x27;s our h0 is that the person is innocent.
+
+00:02:31.895 --> 00:02:34.905
+And so, that means that h0 is innocent.
+
+00:02:34.905 --> 00:02:38.047
+And so, we&#x27;re looking at the probably of type 1 error, so that&#x27;s when we reject the
+
+00:02:38.047 --> 00:02:38.955
+fact that it&#x27;s innocent.
+
+00:02:38.955 --> 00:02:41.145
+So conclude that this person is guilty, OK?
+
+00:02:41.145 --> 00:02:44.485
+So type 1 error is when this person is innocent and we conclude it&#x27;s guilty.
+
+00:02:44.485 --> 00:02:45.525
+What is the type 2 error?
+
+00:02:49.785 --> 00:02:54.449
+Letting a guilty person go free, which actually according to the constitution, is
+
+00:02:54.449 --> 00:02:55.715
+the better of the two.
+
+00:02:55.715 --> 00:02:56.215
+All right?
+
+00:02:56.215 --> 00:03:00.325
+So what we&#x27;re going to try to do is to control the first one, and hope for the best
+
+00:03:00.325 --> 00:03:00.398
+for the second one.
+
+00:03:00.773 --> 00:03:05.403
+How could the jury make sure that they make no type 1 error ever?
+
+00:03:10.773 --> 00:03:14.313
+Always let the guy go free, right?
+
+00:03:14.313 --> 00:03:15.933
+What is the effect on the type 2 error?
+
+00:03:19.503 --> 00:03:21.333
+Yeah, it&#x27;s the worst possible, right?
+
+00:03:21.333 --> 00:03:25.453
+I mean, basically, for every guy that&#x27;s guilty, you let them go.
+
+00:03:25.453 --> 00:03:27.873
+That&#x27;s the worst you can do.
+
+00:03:27.873 --> 00:03:28.833
+And same thing, right?
+
+00:03:28.833 --> 00:03:33.373
+How can the jury make sure that there&#x27;s no type 2 error?
+
+00:03:33.373 --> 00:03:34.043
+Always convict.
+
+00:03:34.043 --> 00:03:35.793
+What is the effect on the American budget?
+
+00:03:35.793 --> 00:03:38.043
+What is the effect on the type 1 error?
+
+00:03:41.083 --> 00:03:41.583
+Right.
+
+00:03:41.583 --> 00:03:44.613
+So the effect is that basically the type 1 error is maximized.
+
+00:03:44.613 --> 00:03:48.333
+So there&#x27;s this trade off between type 1 and type 2 error that&#x27;s inherent.
+
+00:03:48.333 --> 00:03:51.933
+And that&#x27;s why we have this sort of multi objective thing.
+
+00:03:51.933 --> 00:03:54.433
+We&#x27;re trying to minimize two things at the same time.
+
+00:03:54.433 --> 00:03:57.243
+And I can&#x27;t find many ad hoc ways, right?
+
+00:03:57.243 --> 00:04:01.628
+So if you&#x27;ve taken any optimization, trying to optimize two things when one is going
+
+00:04:01.628 --> 00:04:05.073
+up while the other one is going down, the only thing you can do is
+
+00:04:05.073 --> 00:04:06.273
+make ad hoc heuristics.
+
+00:04:06.273 --> 00:04:08.643
+Maybe you try to minimize the sum of those two guys.
+
+00:04:08.643 --> 00:04:13.843
+Maybe you try to minimize 1/3 of the first guy plus 2/3 of the second guy.
+
+00:04:13.843 --> 00:04:17.043
+Maybe you try to minimize the first guy plus the square of the second guy.
+
+00:04:17.043 --> 00:04:20.373
+You can think of many ways, but none of them is more justified than the other.
+
+00:04:20.373 --> 00:04:25.310
+However, for statistical hypothesis testing, there&#x27;s one that&#x27;s very well justified,
+
+00:04:25.310 --> 00:04:30.188
+which is just constrain your type 1 error to be the smallest, to be at a level that
+
+00:04:30.188 --> 00:04:31.363
+you deem acceptable.
+
+00:04:32.066 --> 00:04:33.416
+Here&#x27;s the golden rule.
+
+00:04:33.416 --> 00:04:38.937
+So one thing that I like to show is this thing, just so you know how you apply the
+
+00:04:38.937 --> 00:04:42.236
+golden rule and how you apply the standard tests.
+
+00:04:42.236 --> 00:04:51.636
+So the standard paradigm is the following.
+
+00:04:51.636 --> 00:04:55.616
+You have a black box, which is your test.
+
+00:04:55.616 --> 00:04:58.416
+For my wife, this is the 4th floor of the building.
+
+00:04:58.416 --> 00:05:00.026
+That&#x27;s where the statisticians sit.
+
+00:05:00.026 --> 00:05:07.326
+What she sends there is data-- let&#x27;s say x1 xn.
+
+00:05:07.326 --> 00:05:13.406
+And she says, well, this one is about toothpaste, so here&#x27;s a level-- let&#x27;s say 5%.
+
+00:05:13.406 --> 00:05:19.476
+What the 4th floor brings back is that answer-- yes, no, green, red, just an answer.
+
+00:05:24.236 --> 00:05:25.856
+So that&#x27;s the standard testing.
+
+00:05:25.856 --> 00:05:30.321
+You just feed it the data and the level at which you want to perform the test, maybe
+
+00:05:30.321 --> 00:05:32.766
+asymptotic, and it spits out a yes, no answer.
+
+00:05:32.766 --> 00:05:41.526
+What p-value does, you just feed it the data itself.
+
+00:05:44.566 --> 00:05:48.396
+And what it spits out is the p-value.
+
+00:05:48.396 --> 00:05:50.056
+And now it&#x27;s just up to you.
+
+00:05:50.056 --> 00:05:54.862
+I mean, hopefully your brain has the computational power of deciding whether a
+
+00:05:54.862 --> 00:05:59.976
+number is larger or smaller than 5% without having to call a statistician for this.
+
+00:05:59.976 --> 00:06:01.546
+And that&#x27;s what it does.
+
+00:06:01.546 --> 00:06:03.786
+So now we&#x27;re on 1 scale.
+
+00:06:03.786 --> 00:06:07.407
+Now, I see some of you nodding when I talk about p-hacking, so
+
+00:06:07.407 --> 00:06:09.276
+that means you&#x27;ve seen p-values.
+
+00:06:09.276 --> 00:06:13.516
+If you&#x27;ve seen more than 100 p-values in your life, you have an entire scale.
+
+00:06:13.516 --> 00:06:16.956
+A good p-value is less than 10 to the minus 4.
+
+00:06:16.956 --> 00:06:19.626
+That&#x27;s the ultimate sweet spot.
+
+00:06:19.626 --> 00:06:25.623
+Actually, statistical software spits out an output which says less than

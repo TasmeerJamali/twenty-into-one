@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.135
+So these functions do have a name.
+
+00:00:02.135 --> 00:00:03.745
+They are called aggregate functions.
+
+00:00:03.745 --> 00:00:06.845
+And aggregate means to combine, to bring together.
+
+00:00:06.845 --> 00:00:11.447
+So they&#x27;re called aggregate functions because they take some number of rows, like
+
+00:00:11.447 --> 00:00:16.162
+all my ratings for instance, and bring it down to one single cell, like the average
+
+00:00:16.162 --> 00:00:17.525
+or the sum or the count.
+
+00:00:17.525 --> 00:00:22.514
+So if you look up or read more about SQL aggregate functions, you&#x27;ll see all of
+
+00:00:22.514 --> 00:00:25.792
+these and perhaps some more depending on the software you&#x27;re using.
+
+00:00:25.792 --> 00:00:28.501
+And so the way I can use that in SQL is like this.
+
+00:00:28.501 --> 00:00:34.411
+Select count of star-- so pass star in as an argument to the count function.
+
+00:00:34.411 --> 00:00:37.081
+You don&#x27;t care what columns you&#x27;re counting just count them all.
+
+00:00:37.081 --> 00:00:39.741
+From favorites semicolon.
+
+00:00:39.741 --> 00:00:44.665
+And now, you&#x27;re actually going to get back like a little baby table that has just
+
+00:00:44.665 --> 00:00:49.711
+one row, one column inside of which-- one cell of which has the total actual count.
+
+00:00:49.711 --> 00:00:55.781
+And it&#x27;s 398 because 399, recall, included the actual header row from the file.
+
+00:00:55.781 --> 00:00:56.281
+All right.
+
+00:00:56.281 --> 00:01:01.391
+So suppose you want to-- actually, note that this is the exact same thing as
+
+00:01:01.391 --> 00:01:06.971
+counting a specific column because every row has the same number of columns, three.
+
+00:01:06.971 --> 00:01:14.021
+We could just say select the count of languages, or select the count of problems.
+
+00:01:14.021 --> 00:01:16.321
+All of those are going to give me back the same answer.
+
+00:01:16.321 --> 00:01:19.695
+It is, therefore, conventional in SQL if you&#x27;re just trying to count the number of
+
+00:01:19.695 --> 00:01:21.711
+rows, don&#x27;t even worry about what they&#x27;re called.
+
+00:01:21.711 --> 00:01:25.021
+Just do count star to get back everything more simply.
+
+00:01:25.292 --> 00:01:31.140
+I&#x27;m going to select all of the languages in the table, but I&#x27;m also going to select
+
+00:01:31.140 --> 00:01:32.469
+the count thereof.
+
+00:01:32.469 --> 00:01:37.159
+And then I&#x27;m going to do that from the favorites table, but I&#x27;m going to group by
+
+00:01:37.159 --> 00:01:41.732
+language because I claimed a moment ago that group by is another one of our key
+
+00:01:41.732 --> 00:01:44.569
+phrases in SQL that&#x27;s going to let us group data.
+
+00:01:44.569 --> 00:01:49.212
+And what this effectively means is that if you&#x27;ve got this table with a lot of
+
+00:01:49.212 --> 00:01:54.213
+duplicate languages, again, and again, and again, you can group by that column, and,
+
+00:01:54.213 --> 00:01:58.677
+essentially, smush all of the Python rows together, all of the Scratch rows
+
+00:01:58.677 --> 00:02:02.844
+together, all of the C rows together, but figure out how many of those
+
+00:02:02.844 --> 00:02:04.689
+rows just got smushed together.
+
+00:02:04.689 --> 00:02:10.055
+Effectively, doing all of that dictionary legwork, or the counter legwork, that I
+
+00:02:10.055 --> 00:02:12.439
+did in 13-- 15 lines of Python code.

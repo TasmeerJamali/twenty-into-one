@@ -1,0 +1,238 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.417
+Text classification is the problem where we have some text, and we want to put that
+
+00:00:04.417 --> 00:00:06.137
+text into some kind of category.
+
+00:00:06.137 --> 00:00:08.867
+We want to apply some sort of label to that text.
+
+00:00:08.867 --> 00:00:12.017
+And this kind of problem shows up in a wide variety of places.
+
+00:00:12.017 --> 00:00:14.597
+A common place might be your email inbox, for example.
+
+00:00:14.597 --> 00:00:18.672
+You get an email and you want your computer to be able to identify whether the email
+
+00:00:18.672 --> 00:00:22.067
+belongs in your inbox, or whether it should be filtered out into spam.
+
+00:00:22.067 --> 00:00:24.107
+So we need to classify the text.
+
+00:00:24.107 --> 00:00:26.747
+Is it a good email or is it spam?
+
+00:00:26.747 --> 00:00:29.507
+Another common use case is sentiment analysis.
+
+00:00:29.507 --> 00:00:34.757
+We might want to know whether the sentiment of some text is positive or negative.
+
+00:00:34.958 --> 00:00:37.213
+And here is where we need to make one more assumption.
+
+00:00:37.213 --> 00:00:40.393
+And this is where the Naive part of Naive Bayes comes in.
+
+00:00:40.393 --> 00:00:43.616
+We&#x27;re going to make the assumption that all of the words are
+
+00:00:43.616 --> 00:00:45.013
+independent of each other.
+
+00:00:45.013 --> 00:00:48.900
+And by that, I mean that if the word, grandson, is in the review, that doesn&#x27;t
+
+00:00:48.900 --> 00:00:53.087
+change the probability that the word, loved, is in the review or that the word it is
+
+00:00:53.087 --> 00:00:54.433
+in the review, for example.
+
+00:00:54.433 --> 00:00:56.983
+And in practice, this assumption might not be true.
+
+00:00:56.983 --> 00:00:59.953
+It&#x27;s almost certainly the case that the probability of words do
+
+00:00:59.953 --> 00:01:00.943
+depend on each other.
+
+00:01:00.943 --> 00:01:05.562
+But it&#x27;s going to simplify our analysis, and still give us reasonably good results,
+
+00:01:05.562 --> 00:01:10.181
+just to assume that the words are independent of each other and they only depend on
+
+00:01:10.181 --> 00:01:12.073
+whether it&#x27;s positive or negative.
+
+00:01:12.313 --> 00:01:15.853
+And it turns out that these are numbers that we can calculate.
+
+00:01:15.853 --> 00:01:20.288
+The reason we&#x27;ve done all of this math is to get to this point, to be able to
+
+00:01:20.288 --> 00:01:24.897
+calculate this probability of distribution that we care about, given these terms
+
+00:01:24.897 --> 00:01:26.683
+that we can actually calculate.
+
+00:01:26.683 --> 00:01:30.523
+And we can calculate then, given some data available to us.
+
+00:01:30.523 --> 00:01:33.863
+And this is what a lot of natural language processing is about these days.
+
+00:01:33.863 --> 00:01:35.603
+It&#x27;s about analyzing data.
+
+00:01:35.603 --> 00:01:40.533
+If I give you a whole bunch of data with a whole bunch of reviews, and I&#x27;ve labeled
+
+00:01:40.533 --> 00:01:43.562
+them as positive or negative, then you can begin to
+
+00:01:43.562 --> 00:01:45.523
+calculate these particular terms.
+
+00:01:45.523 --> 00:01:49.501
+I can calculate the probability that a message is positive just by looking at my
+
+00:01:49.501 --> 00:01:53.677
+data and saying, how many positive samples were there, and divide that by the number
+
+00:01:53.677 --> 00:01:54.523
+of total samples.
+
+00:01:54.523 --> 00:01:57.753
+That is my probability that a message is positive.
+
+00:01:57.753 --> 00:02:00.496
+What is the probability that the word loved is in the message,
+
+00:02:00.496 --> 00:02:01.603
+given that it&#x27;s positive?
+
+00:02:01.603 --> 00:02:03.763
+Well, I can calculate that based on my data too.
+
+00:02:03.763 --> 00:02:07.824
+Let me just look at how many positive samples have the word loved in it and divide
+
+00:02:07.824 --> 00:02:10.003
+that by my total number of positive samples.
+
+00:02:10.003 --> 00:02:14.804
+And that will give me an approximation for, what is the probability that loved is
+
+00:02:14.804 --> 00:02:18.479
+going to show up inside of the review, given that we know that
+
+00:02:18.479 --> 00:02:19.208
+the review is positive.
+
+00:02:19.298 --> 00:02:24.274
+Now, one potential drawback-- something that you&#x27;ll notice pretty quickly if you
+
+00:02:24.274 --> 00:02:29.249
+start applying this room exactly as is-- is what happens depending on if 0&#x27;s are
+
+00:02:29.249 --> 00:02:30.928
+inside this data somewhere.
+
+00:02:30.928 --> 00:02:36.509
+Let&#x27;s imagine, for example, this same sentence-- my grandson loved it-- but let&#x27;s
+
+00:02:36.509 --> 00:02:42.159
+instead imagine that this value here, instead of being 0.01, was 0, meaning inside
+
+00:02:42.159 --> 00:02:47.739
+of our data set, it has never before happened that in a positive message the word
+
+00:02:47.739 --> 00:02:49.048
+grandson showed up.
+
+00:02:49.048 --> 00:02:50.878
+And that&#x27;s certainly possible.
+
+00:02:50.878 --> 00:02:54.305
+If I have a pretty small data set, it&#x27;s probably likely that not all the messages
+
+00:02:54.305 --> 00:02:55.828
+are going to have the word grandson.
+
+00:02:55.828 --> 00:03:00.265
+Maybe it is the case that no positive messages have ever had the word grandson in
+
+00:03:00.265 --> 00:03:01.798
+it, at least in my data set.
+
+00:03:01.798 --> 00:03:06.364
+But if it is the case that 2% of the negative messages have still had the word
+
+00:03:06.364 --> 00:03:09.758
+grandson in it, then we run into an interesting challenge.
+
+00:03:09.758 --> 00:03:14.630
+And the challenge is this-- when I multiply all of the positive numbers together and
+
+00:03:14.630 --> 00:03:19.270
+multiply all the negative numbers together to calculate these two probabilities,
+
+00:03:19.270 --> 00:03:22.228
+what I end up getting is a positive value of 0.000.
+
+00:03:22.228 --> 00:03:26.249
+I get pure 0&#x27;s, because when I multiply all of these numbers together-- when I
+
+00:03:26.249 --> 00:03:30.477
+multiply something by 0, doesn&#x27;t matter what the other numbers are-- the result is
+
+00:03:30.477 --> 00:03:31.198
+going to be 0.
+
+00:03:31.198 --> 00:03:35.138
+And the same thing can be said of negative numbers as well.
+
+00:03:35.138 --> 00:03:39.814
+So this then would seem to be a problem that, because grandson has never showed up
+
+00:03:39.814 --> 00:03:44.604
+in any of the positive messages inside of our sample, we&#x27;re able to say-- we seem to
+
+00:03:44.604 --> 00:03:48.538
+be concluding that there is a 0% chance that the message is positive.
+
+00:03:48.538 --> 00:03:52.877
+And therefore, it must be negative, because the only cases where we&#x27;ve seen the word
+
+00:03:52.877 --> 00:03:55.408
+grandson come up is inside of a negative message.
+
+00:03:55.408 --> 00:03:59.604
+And in doing so, we&#x27;ve totally ignored all of the other probabilities that a
+
+00:03:59.604 --> 00:04:04.020
+positive message is much more likely to have the word loved in it, because we&#x27;ve
+
+00:04:04.020 --> 00:04:08.326
+multiplied by 0, which just means none of the other probabilities can possibly
+
+00:04:08.326 --> 00:04:09.098
+matter at all.
+
+00:04:09.098 --> 00:04:11.348
+So this then is a challenge that we need to deal with.
+
+00:04:11.348 --> 00:04:14.476
+It means that we&#x27;re likely not going to be able to get the correct results if we
+
+00:04:14.476 --> 00:04:15.648
+just purely use this approach.

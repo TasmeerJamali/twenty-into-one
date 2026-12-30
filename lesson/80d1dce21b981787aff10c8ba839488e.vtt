@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00:00.365 --> 00:00:04.321
+So &quot;large language models&quot; is a term you might have heard bandied about over the
+
+00:00:04.321 --> 00:00:05.755
+past several months, or LLMs.
+
+00:00:05.755 --> 00:00:10.901
+And a large language model really is an implementation, in software, of code that
+
+00:00:10.901 --> 00:00:16.238
+actually takes, as input, lots and lots of language-- like the text of lots and lots
+
+00:00:16.238 --> 00:00:21.384
+of web pages, dictionaries, encyclopedias, Wikipedias, and the like-- and infers,
+
+00:00:21.384 --> 00:00:26.721
+from the patterns of English words or any human language, what a typical human might
+
+00:00:26.721 --> 00:00:28.945
+actually say when asked a question.
+
+00:00:28.945 --> 00:00:30.775
+And some of these questions are easy, right?
+
+00:00:30.775 --> 00:00:34.453
+Probably, on the internet, alone, not to mention everyday life, if someone extends
+
+00:00:34.453 --> 00:00:35.575
+their hand and says, &quot;Hi.
+
+00:00:35.575 --> 00:00:39.535
+How are you,&quot; odds are, with 90% probability, you&#x27;re going to say, &quot;Good.
+
+00:00:39.535 --> 00:00:40.035
+Thanks.
+
+00:00:40.035 --> 00:00:40.735
+How are you?&quot;
+
+00:00:40.735 --> 00:00:44.773
+So I bet we could write software that just infers what it should say,
+
+00:00:44.773 --> 00:00:49.105
+probabilistically, statistically, based on those kinds of patterns online.
+
+00:00:49.105 --> 00:00:52.958
+And that&#x27;s, indeed, where the world is starting to go, when it comes to the most
+
+00:00:52.958 --> 00:00:57.003
+sophisticated of algorithms, where you and I, the humans, we don&#x27;t try to anticipate
+
+00:00:57.003 --> 00:00:58.015
+every possible input.
+
+00:00:58.015 --> 00:01:02.251
+Rather, we give it a more general purpose input, like all human knowledge, and
+
+00:01:02.251 --> 00:01:04.315
+ideally just let it figure things out.
+
+00:01:04.333 --> 00:01:09.983
+And so indeed, this is not how you implement AI, but rather how you implement an AI
+
+00:01:09.983 --> 00:01:14.980
+like a chat bot is you typically train it based on lots and lots of data.
+
+00:01:14.980 --> 00:01:19.889
+You give it lots of inputs, lots of inputs, training data, and let it figure out
+
+00:01:19.889 --> 00:01:23.080
+what it should say in response to certain questions.
+
+00:01:23.080 --> 00:01:27.111
+And it boils down to a lot of probability, a lot of statistics, otherwise known now
+
+00:01:27.111 --> 00:01:30.947
+as large language models, which, if we really peek under the hood, are actually
+
+00:01:30.947 --> 00:01:34.977
+typically implemented with what are called neural networks inspired by the world of
+
+00:01:34.977 --> 00:01:38.716
+biology, whereby we humans have all of these neurons that transmit electrical
+
+00:01:38.716 --> 00:01:42.018
+signals such that my brain tells my hand to move this way, this way,
+
+00:01:42.018 --> 00:01:42.940
+and this other way.
+
+00:01:42.940 --> 00:01:47.181
+And so what computer scientists have been doing over the past many years is
+
+00:01:47.181 --> 00:01:51.873
+implementing in software using literally zeros and ones, graphs or networks, neural
+
+00:01:51.873 --> 00:01:56.113
+networks, that look a little something like this, where each of the circles
+
+00:01:56.113 --> 00:02:00.523
+represents a neuron, each of the arrows represents a pathway between them, and
+
+00:02:00.523 --> 00:02:05.159
+provides as input to these networks huge amounts of data like all of the internet,
+
+00:02:05.159 --> 00:02:08.890
+all of Wikipedia, all of the books that it might consume as input.
+
+00:02:08.890 --> 00:02:13.784
+And then the goal of this neural network, as per this single final neuron right
+
+00:02:13.784 --> 00:02:16.510
+here, is to produce an answer to a question.
+
+00:02:16.510 --> 00:02:21.992
+Maybe it&#x27;s simple like, yes, no, or maybe it&#x27;s something like the answer to the 111
+
+00:02:21.992 --> 00:02:25.690
+question or how are you or goodbye or hello or the like.
+
+00:02:25.690 --> 00:02:30.803
+And what these neural networks do is use statistics and probability and try to
+
+00:02:30.803 --> 00:02:36.178
+output the most probabilistically likely answer to this question that&#x27;s been asked
+
+00:02:36.178 --> 00:02:38.800
+and really just hope that it is correct.
+
+00:02:38.800 --> 00:02:43.540
+There is no programmer at OpenAI or Google or Microsoft that&#x27;s trying to anticipate
+
+00:02:43.540 --> 00:02:47.822
+every one of these questions we might ask, not only in English but in other
+
+00:02:47.822 --> 00:02:48.850
+languages as well.

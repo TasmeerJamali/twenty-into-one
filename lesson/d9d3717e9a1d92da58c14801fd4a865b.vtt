@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.027 --> 00:00:03.536
+So there&#x27;s three types of questions that we hope to answer
+
+00:00:03.536 --> 00:00:06.137
+when studying disease progression modeling.
+
+00:00:06.137 --> 00:00:10.683
+At a high level, I want you to think about this type of picture and have this in the
+
+00:00:10.683 --> 00:00:13.767
+back of your head throughout today and Tuesday&#x27;s lecture.
+
+00:00:13.767 --> 00:00:18.017
+What you&#x27;re seeing here is a single patient&#x27;s disease trajectory across time.
+
+00:00:18.017 --> 00:00:20.087
+On the x-axis is time.
+
+00:00:20.087 --> 00:00:23.787
+On the y-axis is some measure of disease burden.
+
+00:00:23.787 --> 00:00:29.573
+So for example, you could think about that y-axis as summarizing the amount of
+
+00:00:29.573 --> 00:00:35.656
+symptoms that a patient is reporting or the amount of pain medication that they&#x27;re
+
+00:00:35.656 --> 00:00:39.587
+taking, or some measure of what&#x27;s going on with them.
+
+00:00:39.587 --> 00:00:44.756
+And initially, that disease burden might be somewhat low, and maybe even the
+
+00:00:44.756 --> 00:00:48.497
+patient&#x27;s in an undiagnosed disease state at that time.
+
+00:00:48.497 --> 00:00:52.087
+As the symptoms get worse and worse, at some point the patient might be diagnosed.
+
+00:00:52.087 --> 00:00:54.407
+And that&#x27;s what I&#x27;m illustrating by this gray curve.
+
+00:00:54.407 --> 00:00:59.267
+This is the point in time which the patient is diagnosed with their disease.
+
+00:00:59.267 --> 00:01:02.327
+At the time of diagnosis, a variety of things might happen.
+
+00:01:02.327 --> 00:01:04.097
+The patient might begin treatment.
+
+00:01:04.097 --> 00:01:08.357
+And that treatment might, for example, start to influence the disease burden.
+
+00:01:08.357 --> 00:01:11.027
+And you might see a drop in disease burden initially.
+
+00:01:11.027 --> 00:01:12.767
+This is a cancer.
+
+00:01:12.767 --> 00:01:16.827
+Unfortunately, often we&#x27;ll see recurrences of the cancer.
+
+00:01:16.827 --> 00:01:23.567
+And that might manifest by a uphill peak again, where it is burden grows.
+
+00:01:23.567 --> 00:01:27.421
+And once you start second-line treatment, that might succeed in lowering it again
+
+00:01:27.421 --> 00:01:27.897
+and so on.
+
+00:01:27.897 --> 00:01:31.037
+And this might be a cycle that repeats over and over again.
+
+00:01:31.037 --> 00:01:36.212
+For other diseases for which have no cure, for example, but which are managed on a
+
+00:01:36.212 --> 00:01:41.261
+day-to-day basis-- and we&#x27;ll talk about some of those-- you might see, even on a
+
+00:01:41.261 --> 00:01:43.217
+day-by-day basis, fluctuations.
+
+00:01:43.217 --> 00:01:45.457
+Or you might see nothing happening for a while.
+
+00:01:45.457 --> 00:01:49.189
+And then, for example, in autoimmune diseases, you&#x27;ll see these flare-ups where the
+
+00:01:49.189 --> 00:01:51.437
+disease burden grows a lot, then comes down again.
+
+00:01:51.437 --> 00:01:54.927
+It&#x27;s really inexplicable why that happens.
+
+00:01:54.927 --> 00:02:00.159
+So the types of questions that we&#x27;d like to really understand here are, first, where
+
+00:02:00.159 --> 00:02:02.837
+is the patient in their disease trajectory?
+
+00:02:03.000 --> 00:02:09.265
+And prognosis, from my perspective, is really a supervised machine-learning problem.
+
+00:02:09.265 --> 00:02:15.125
+So we can think about prognosis from the following perspective.
+
+00:02:20.125 --> 00:02:22.375
+Patient walks in at time zero.
+
+00:02:25.735 --> 00:02:30.147
+And you want to know something about what will that patient&#x27;s disease
+
+00:02:30.147 --> 00:02:31.745
+status be like over time.
+
+00:02:31.745 --> 00:02:39.105
+So for example, you could ask, at six months, what is their disease status?
+
+00:02:39.105 --> 00:02:43.085
+And for this patient, it might be, let&#x27;s say, 6 out of 10.
+
+00:02:43.085 --> 00:02:47.795
+And where these numbers are coming from will become clear in a few minutes.
+
+00:02:47.795 --> 00:02:55.815
+12 months down the line, their disease status might be 7 out of 10.
+
+00:02:55.815 --> 00:03:01.835
+18 months, it might be 9 out of 10.
+
+00:03:01.835 --> 00:03:08.028
+And the goal that we&#x27;re going to try to tackle for the first half of today&#x27;s lecture
+
+00:03:08.028 --> 00:03:14.220
+is this question of, how do we take the data, what I&#x27;ll call the x vector, available
+
+00:03:14.220 --> 00:03:19.012
+for the patient at baseline and predict what will be these values
+
+00:03:19.012 --> 00:03:20.855
+at different time points?
+
+00:03:20.855 --> 00:03:24.512
+So you could think about that as actually drawing out this curve that
+
+00:03:24.512 --> 00:03:25.625
+I showed you earlier.
+
+00:03:25.625 --> 00:03:30.275
+So what we want to do is take the initial information we have about the patient and
+
+00:03:30.275 --> 00:03:34.869
+say, oh, the patient&#x27;s disease status, or their disease burden, over time is going
+
+00:03:34.869 --> 00:03:36.605
+to look a little bit like this.
+
+00:03:36.605 --> 00:03:41.069
+And for a different patient, based on their initial covariance, you might say that
+
+00:03:41.069 --> 00:03:43.355
+their disease burden might look like that.
+
+00:03:43.355 --> 00:03:47.464
+So we want to be able to predict these curves in this-- for this presentation, there
+
+00:03:47.464 --> 00:03:50.105
+are going to actually be sort of discrete time points.
+
+00:03:50.105 --> 00:03:53.210
+We want to be able to predict that curve from the baseline
+
+00:03:53.210 --> 00:03:54.815
+information we have available.
+
+00:03:54.815 --> 00:03:58.501
+And that will give us some idea of how this patient&#x27;s going
+
+00:03:58.501 --> 00:03:59.570
+to progress through their disease.
+
+00:03:59.606 --> 00:04:08.206
+Now, a different type of understanding question is that of disease subtyping.
+
+00:04:08.206 --> 00:04:14.469
+Here, again, you might be interested in identifying, for a single patient, are they
+
+00:04:14.469 --> 00:04:18.166
+likely to progress quickly through their disease?
+
+00:04:18.166 --> 00:04:20.546
+Are they likely to progress slowly through their disease?
+
+00:04:20.546 --> 00:04:22.536
+Are they likely to respond to treatment?
+
+00:04:22.536 --> 00:04:24.826
+Are they not likely to respond to treatment?
+
+00:04:24.826 --> 00:04:29.163
+But we&#x27;d like to be able to characterize that heterogeneity across the whole
+
+00:04:29.163 --> 00:04:32.586
+population and summarize it into a small number of subtypes.
+
+00:04:32.586 --> 00:04:35.956
+And you might think about this as redefining disease altogether.
+
+00:04:35.956 --> 00:04:42.374
+So today, we might say patients who have a particular blood abnormality, we will say
+
+00:04:42.374 --> 00:04:44.666
+are multiple myeloma patients.
+
+00:04:44.666 --> 00:04:49.920
+But as we learn more and more about cancer, we increasingly understand that, in
+
+00:04:49.920 --> 00:04:52.846
+fact, every patient&#x27;s cancer is very unique.
+
+00:04:52.846 --> 00:04:57.552
+And so over time, we&#x27;re going to be subdividing diseases, and in other cases
+
+00:04:57.552 --> 00:05:01.082
+combining things that we thought were different diseases,
+
+00:05:01.082 --> 00:05:02.816
+into new disease categories.
+
+00:05:02.816 --> 00:05:08.638
+And in doing so it will allow us to better take care of patients by, first of all,
+
+00:05:08.638 --> 00:05:14.176
+coming up with guidelines that are specific to each of these disease subtypes.
+
+00:05:14.176 --> 00:05:19.606
+And it will allow us to make better predictions based on these guidelines.
+
+00:05:19.606 --> 00:05:22.790
+So we can say a patient like this, in subtype A, is likely to
+
+00:05:22.790 --> 00:05:24.826
+have the following disease progression.
+
+00:05:24.826 --> 00:05:29.575
+A patient like this, in subtype B, is likely to have a different disease progression
+
+00:05:29.575 --> 00:05:30.333
+or be a responder or a non-responder.

@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.492
+The first thing I want to do is dispel some myths about debugging.
+
+00:00:04.492 --> 00:00:10.532
+There is this myth that bugs crawl unbidden into our programs.
+
+00:00:10.532 --> 00:00:15.939
+That we write perfect programs and somehow a bug just sneaks
+
+00:00:15.939 --> 00:00:18.192
+in, and ruins perfection.
+
+00:00:18.192 --> 00:00:19.482
+That&#x27;s not true.
+
+00:00:19.482 --> 00:00:24.092
+In fact, if there&#x27;s a bug in your program, you put it there.
+
+00:00:24.092 --> 00:00:29.363
+So it would be almost better not to call it a bug, which sort of sounds like it&#x27;s
+
+00:00:29.363 --> 00:00:32.682
+not our fault, but it&#x27;s a mistake, it&#x27;s a screw up.
+
+00:00:32.682 --> 00:00:34.462
+So get that through your head.
+
+00:00:34.462 --> 00:00:38.082
+Similarly bugs do not breed in programs.
+
+00:00:38.082 --> 00:00:42.742
+If there are multiple bugs in your program, it&#x27;s not because a couple of them got
+
+00:00:42.742 --> 00:00:46.482
+together and procreated, it&#x27;s because you made a lot of mistakes.
+
+00:00:49.422 --> 00:00:50.612
+Keep that in mind.
+
+00:00:51.250 --> 00:01:06.103
+With that in mind, we should think about what the goal of debugging-- and it&#x27;s not
+
+00:01:06.103 --> 00:01:19.231
+to eliminate one bug quickly, it is to move towards a bug-free program.
+
+00:01:24.891 --> 00:01:36.367
+And I say this because they&#x27;re not always the same strategy that you would follow
+
+00:01:36.367 --> 00:01:40.051
+for these different goals.
+
+00:01:40.051 --> 00:01:47.197
+And I also carefully say to move towards a bug-free program because in truth be told
+
+00:01:47.197 --> 00:01:51.451
+we are hardly ever sure that we have no bugs left.
+
+00:01:51.451 --> 00:01:54.001
+Debugging is a learned skill.
+
+00:01:54.001 --> 00:01:54.851
+Don&#x27;t despair.
+
+00:01:54.851 --> 00:01:58.381
+Nobody does it well instinctively.
+
+00:01:58.381 --> 00:02:02.331
+Evolution did not train us to be debuggers.
+
+00:02:02.331 --> 00:02:07.836
+So a large part, probably the largest part in many ways, of learning to be a good
+
+00:02:07.836 --> 00:02:10.011
+programmer is learning to debug.
+
+00:02:10.011 --> 00:02:17.684
+And what that has to do is thinking systematically and efficiently about how to move
+
+00:02:17.684 --> 00:02:20.151
+towards a bug-free program.
+
+00:02:20.151 --> 00:02:24.852
+The good news is that it&#x27;s not hard to learn, and it is
+
+00:02:24.852 --> 00:02:27.331
+a largely transferable skill.
+
+00:02:27.331 --> 00:02:31.959
+The same skills you use to debug software, can be used
+
+00:02:31.959 --> 00:02:34.701
+to debug laboratory experiments.
+
+00:02:34.701 --> 00:02:41.391
+I actually give lectures sometimes to physicians about how to debug patients.
+
+00:02:41.391 --> 00:02:44.313
+How to use debugging techniques to find out what&#x27;s wrong with
+
+00:02:44.313 --> 00:02:45.511
+people when they&#x27;re sick.
+
+00:02:45.511 --> 00:02:48.870
+It&#x27;s a very good and useful life skill.
+
+00:02:49.179 --> 00:02:55.130
+And when your program behaves badly-- and the sad news is no matter how many years
+
+00:02:55.130 --> 00:03:00.864
+you spend at it, you will write programs that don&#x27;t work the way you think they
+
+00:03:00.864 --> 00:03:06.742
+should the first time-- ask yourself why it did what it did, not why didn&#x27;t it do
+
+00:03:06.742 --> 00:03:08.339
+what you wanted to do.
+
+00:03:08.339 --> 00:03:13.078
+It&#x27;s a lot easier to debug from the how come it&#x27;s behaving the way it is then why
+
+00:03:13.078 --> 00:03:15.769
+isn&#x27;t it behaving the way I want it to behave.
+
+00:03:15.792 --> 00:03:20.848
+The main thing in writing, testing, and bugging programs, I hope you&#x27;ve learned, is
+
+00:03:20.848 --> 00:03:22.573
+to take it a step at a time.
+
+00:03:22.573 --> 00:03:24.493
+Understand the problem.
+
+00:03:24.493 --> 00:03:30.416
+Think about the overall structure and algorithms separately of how you express them
+
+00:03:30.416 --> 00:03:32.913
+in the programming language, right.
+
+00:03:32.913 --> 00:03:38.452
+We can talk about dynamic programming conceptually without worrying about how to
+
+00:03:38.452 --> 00:03:39.213
+code it up.
+
+00:03:39.213 --> 00:03:42.093
+Always break the problem into small parts.
+
+00:03:42.093 --> 00:03:45.093
+Identify useful abstractions.
+
+00:03:45.093 --> 00:03:49.563
+Code and test each unit independently.
+
+00:03:49.563 --> 00:03:52.193
+Worry about functionality first.
+
+00:03:52.193 --> 00:03:53.203
+Get it to work.
+
+00:03:53.203 --> 00:03:54.473
+Get it to give you the right answer.
+
+00:03:54.473 --> 00:03:57.913
+Then worry about making it do that more quickly.
+
+00:03:57.913 --> 00:04:00.813
+But separate those things.
+
+00:04:00.813 --> 00:04:02.163
+Start with some pseudo code.
+
+00:04:05.083 --> 00:04:09.153
+Then above all, be systematic.
+
+00:04:09.153 --> 00:04:15.303
+When debugging, think about the scientific method of forming hypotheses, forming
+
+00:04:15.303 --> 00:04:19.376
+experiments that can test the hypotheses, running the
+
+00:04:19.376 --> 00:04:21.913
+experiment, checking the results.
+
+00:04:21.913 --> 00:04:24.183
+Don&#x27;t try and do it too quickly.
+
+00:04:24.183 --> 00:04:25.823
+Just be slow and careful.
+
+00:04:25.823 --> 00:04:28.792
+Slow and steady will win the race in debugging.

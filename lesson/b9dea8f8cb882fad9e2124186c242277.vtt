@@ -1,0 +1,235 @@
+WEBVTT
+
+00:00:00.059 --> 00:00:02.804
+But as I just mentioned, all this can, potentially, come from
+
+00:00:02.804 --> 00:00:04.199
+all these different principles.
+
+00:00:04.199 --> 00:00:09.303
+So there&#x27;s a bunch of interesting questions that we can ask about a application that
+
+00:00:09.303 --> 00:00:14.165
+looks like this So for example, can this analytics code from google.com actually
+
+00:00:14.165 --> 00:00:17.569
+access JavaScript state that resides in the jQuery code.
+
+00:00:17.569 --> 00:00:21.592
+So to first approximation, maybe that seems like a bad idea because these two pieces
+
+00:00:21.592 --> 00:00:23.269
+of code came from different places.
+
+00:00:23.269 --> 00:00:27.828
+But then again, maybe it&#x27;s actually OK because, presumably, foo.com brought both of
+
+00:00:27.828 --> 00:00:30.959
+these libraries in so that they can work with each other.
+
+00:00:30.959 --> 00:00:31.969
+So who knows.
+
+00:00:31.969 --> 00:00:36.950
+Another question you might have is can the analytics code here actually interact
+
+00:00:36.950 --> 00:00:38.569
+with the text inputs here.
+
+00:00:38.569 --> 00:00:43.149
+So for example, can the analytics code define event handlers?
+
+00:00:43.149 --> 00:00:45.409
+So a little bit of background in JavaScript.
+
+00:00:45.409 --> 00:00:48.409
+JavaScript is single threaded vent driven model.
+
+00:00:48.409 --> 00:00:50.922
+So basically, in each frame, there&#x27;s just an event loop
+
+00:00:50.922 --> 00:00:52.659
+that&#x27;s just constantly pulling events.
+
+00:00:52.659 --> 00:00:55.259
+Key presses, network events timers, and stuff like that.
+
+00:00:55.259 --> 00:00:57.699
+And then, seeing if there are any handlers associated with those events.
+
+00:00:57.699 --> 00:00:59.149
+And if so, it fires them.
+
+00:00:59.149 --> 00:01:02.489
+So who should be able to define event handlers for this HTML.
+
+00:01:02.489 --> 00:01:04.199
+Should google.com be able to do it.
+
+00:01:04.199 --> 00:01:08.209
+It&#x27;s not from foo.com so maybe, maybe not.
+
+00:01:08.209 --> 00:01:12.516
+Another question, too, is what&#x27;s the relationship between this Facebook frame here
+
+00:01:12.516 --> 00:01:13.619
+and the larger frame?
+
+00:01:13.619 --> 00:01:20.149
+The Facebook frame is an HTTPS, secure. foo.com is an HTTP, nonsecure.
+
+00:01:20.149 --> 00:01:22.779
+So how should these two things be able to interact?
+
+00:01:22.779 --> 00:01:28.487
+So basically, to answer these questions, browsers use a security
+
+00:01:28.487 --> 00:01:31.699
+model called the same-origin policy.
+
+00:01:37.599 --> 00:01:41.663
+So there&#x27;s, sort of, this vague goal because a lot of things with respect to web
+
+00:01:41.663 --> 00:01:45.169
+security are, kind of, vague because nobody knows what they&#x27;re doing.
+
+00:01:45.169 --> 00:01:56.201
+But the basic idea is two websites should not be able to tamper with each other,
+
+00:01:56.201 --> 00:01:58.959
+unless they want to.
+
+00:02:00.043 --> 00:02:14.853
+And then, the second big idea is that each frame gets the origin of its URL.
+
+00:02:20.813 --> 00:02:26.603
+So as I mentioned before, a frame is, roughly, analogous to a process in Unix.
+
+00:02:26.603 --> 00:02:30.457
+It&#x27;s, kind of, like a name space that aggregates a bunch
+
+00:02:30.457 --> 00:02:32.453
+of other different resources.
+
+00:02:32.453 --> 00:02:51.653
+So third idea is that scripts, so JavaScript code, execute with the authority of
+
+00:02:51.653 --> 00:02:56.453
+it&#x27;s frame&#x27;s origin.
+
+00:03:05.263 --> 00:03:10.883
+OK, so what that means is that foo.com imports a JavaScript file from bar.com.
+
+00:03:10.883 --> 00:03:17.533
+Well, that JavaScript file is going to be able to act with the authority of foo.com.
+
+00:03:17.533 --> 00:03:22.172
+So loosely speaking, this is, sort of, similar to if you were in the Unix world to
+
+00:03:22.172 --> 00:03:26.133
+run a binary that, sort of, belonged in someone else&#x27;s home directory.
+
+00:03:26.133 --> 00:03:30.403
+That thing would sort of, execute, with your privileged there.
+
+00:03:30.403 --> 00:03:36.773
+And the fourth thing is there&#x27;s passive content.
+
+00:03:36.773 --> 00:03:44.243
+So by passive content I mean things like that images, for example.
+
+00:03:44.243 --> 00:03:46.973
+Or CSS file or things like that.
+
+00:03:46.973 --> 00:03:50.503
+These are things, which we don&#x27;t think of as having executable code.
+
+00:03:50.503 --> 00:03:55.553
+So passive content gets zero authority from the browser.
+
+00:03:56.125 --> 00:04:02.910
+JavaScript is actually my favorite example of how this same origin policy struggles
+
+00:04:02.910 --> 00:04:06.923
+to maintain any type of intellectual consistency.
+
+00:04:06.923 --> 00:04:11.283
+So the idea here is that, if you do a cross origin fetch of
+
+00:04:11.283 --> 00:04:13.353
+JavaScript, that is allowed.
+
+00:04:13.353 --> 00:04:18.183
+You can allow that external JavaScript to execute in the context of your own page.
+
+00:04:18.183 --> 00:04:21.673
+You cannot, however, look at the source code for it.
+
+00:04:21.673 --> 00:04:26.326
+So if you have a script tag source equals something outside your domain, then when
+
+00:04:26.326 --> 00:04:29.503
+that source gets executed, you can call functions in it.
+
+00:04:29.503 --> 00:04:32.843
+But you can&#x27;t actually look at the JavaScript source code in it.
+
+00:04:32.843 --> 00:04:33.743
+OK, fine.
+
+00:04:33.743 --> 00:04:34.883
+So that seems very nice.
+
+00:04:34.883 --> 00:04:36.713
+However, there are a bunch of holes in this.
+
+00:04:36.713 --> 00:04:40.413
+So for example, JavaScript is dynamic scripting language.
+
+00:04:40.413 --> 00:04:43.293
+And functions are first class objects.
+
+00:04:43.293 --> 00:04:49.463
+So for any function f, you can just call f.tostring.
+
+00:04:49.463 --> 00:04:52.323
+And that will give you the source code for the function.
+
+00:04:52.323 --> 00:04:53.963
+And people do this all the time.
+
+00:04:53.963 --> 00:04:57.023
+Do things like dynamic rewriting and stuff like that.
+
+00:04:57.023 --> 00:05:00.816
+So you know the same origin policy doesn&#x27;t allow you to directly look at the
+
+00:05:00.816 --> 00:05:02.513
+contents of the script tag itself?
+
+00:05:02.513 --> 00:05:05.831
+You can just call this for any public function that that external
+
+00:05:05.831 --> 00:05:06.903
+script has given you.
+
+00:05:06.903 --> 00:05:08.973
+And just get the source code like that.
+
+00:05:08.973 --> 00:05:13.536
+Another thing you could imagine doing is you could just get your home server from
+
+00:05:13.536 --> 00:05:16.353
+your domain to just fetch the source code for you.
+
+00:05:16.353 --> 00:05:19.003
+And then, just send it back to you.
+
+00:05:19.003 --> 00:05:19.653
+So oops.
+
+00:05:19.653 --> 00:05:22.983
+I mean, you essentially just asked your home server to run Wget.
+
+00:05:22.983 --> 00:05:24.553
+And you get the source code that way.

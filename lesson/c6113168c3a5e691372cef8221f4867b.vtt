@@ -1,0 +1,199 @@
+WEBVTT
+
+00:00:00.034 --> 00:00:02.554
+So up until now in the semester, we&#x27;ve been talking
+
+00:00:02.554 --> 00:00:04.234
+about purely predictive questions.
+
+00:00:04.234 --> 00:00:07.899
+And for purely predictive questions, one could argue that
+
+00:00:07.899 --> 00:00:09.634
+correlation is good enough.
+
+00:00:09.634 --> 00:00:13.554
+If we have some signs in our data that are predictive of some outcome of interest,
+
+00:00:13.554 --> 00:00:15.704
+we want to be able to take advantage of that.
+
+00:00:15.704 --> 00:00:21.097
+Whether it&#x27;s upstream, downstream, the causal directionality is
+
+00:00:21.097 --> 00:00:23.494
+irrelevant for that purpose.
+
+00:00:23.494 --> 00:00:28.810
+Although even that isn&#x27;t quite true, right, because Pete and I have been hinting
+
+00:00:28.810 --> 00:00:33.993
+throughout the semester that there are times when the data changes on you, for
+
+00:00:33.993 --> 00:00:37.647
+example, when you go from one institution to another or
+
+00:00:37.647 --> 00:00:39.574
+when you have non-stationary.
+
+00:00:39.574 --> 00:00:44.807
+And in those situations, having a deeper understanding about the data might allow
+
+00:00:44.807 --> 00:00:49.264
+one to build an additional robustness to that type of data set shift.
+
+00:00:49.264 --> 00:00:52.559
+But there are other reasons as well why understanding something about your
+
+00:00:52.559 --> 00:00:55.274
+underlying data generating processes can be really important.
+
+00:00:55.274 --> 00:00:59.182
+It&#x27;s because often, the questions that we want to answer when it comes to health
+
+00:00:59.182 --> 00:01:02.014
+care are not predictive questions, their causal questions.
+
+00:01:02.417 --> 00:01:11.383
+Rather than having inputs and outputs, we need to be thinking of inputs,
+
+00:01:11.383 --> 00:01:16.748
+interventions, and outcomes or outputs.
+
+00:01:16.748 --> 00:01:21.078
+So we now need be having three quantities in mind.
+
+00:01:21.078 --> 00:01:24.071
+And we have to start thinking about, well, what is the
+
+00:01:24.071 --> 00:01:26.167
+causal relationship between these three?
+
+00:01:27.268 --> 00:01:31.722
+So one concrete example of how that type of prediction could be used would be in a
+
+00:01:31.722 --> 00:01:33.188
+type of precision medicine.
+
+00:01:33.188 --> 00:01:38.967
+So returning back to the example that I mentioned in the very beginning of today&#x27;s
+
+00:01:38.967 --> 00:01:44.464
+lecture of multiple myeloma, which I said my mother died of, there are a large
+
+00:01:44.464 --> 00:01:48.058
+number of existing treatments for multiple myeloma.
+
+00:01:48.058 --> 00:01:52.218
+And we don&#x27;t really know which treatments work best for whom.
+
+00:01:52.218 --> 00:01:56.181
+But imagine a day where we have algorithms that could take what you know about a
+
+00:01:56.181 --> 00:01:57.618
+patient at one point in time.
+
+00:01:57.618 --> 00:02:00.288
+That might include, for example, blood test results.
+
+00:02:00.288 --> 00:02:05.695
+It might include RNA seq, which gives you some sense of the gene expression for the
+
+00:02:05.695 --> 00:02:09.799
+patient, that in this case would be derived from a sample taken
+
+00:02:09.799 --> 00:02:11.818
+from the patient&#x27;s bone marrow.
+
+00:02:11.818 --> 00:02:15.467
+You could take that data and try to predict what would happen to a
+
+00:02:15.467 --> 00:02:17.568
+patient under two different scenarios.
+
+00:02:17.568 --> 00:02:21.643
+The blue scenario that I&#x27;m showing you here, if you give them treatment A, or this
+
+00:02:21.643 --> 00:02:24.089
+red scenario here, where you give them treatment B.
+
+00:02:24.089 --> 00:02:25.719
+And of course, treatment A and
+
+00:02:25.719 --> 00:02:29.098
+treatment B aren&#x27;t just one-time treatments, but they&#x27;re strategies.
+
+00:02:29.098 --> 00:02:34.038
+So they&#x27;re repeated treatments across time, with some intervals.
+
+00:02:34.038 --> 00:02:39.810
+And if your algorithm says that under treatment B, this is what&#x27;s going to happen,
+
+00:02:39.810 --> 00:02:43.118
+then you might-- the clinician might think, OK.
+
+00:02:43.118 --> 00:02:44.938
+Treatment B is probably the way to go here.
+
+00:02:44.938 --> 00:02:50.418
+It&#x27;s going to long-term control the patient&#x27;s disease burden the best.
+
+00:02:50.418 --> 00:02:52.818
+And this is an example of a causal question.
+
+00:02:52.818 --> 00:02:57.080
+Because we want to know how do we cause a change in
+
+00:02:57.080 --> 00:02:59.838
+the patient&#x27;s disease trajectory.
+
+00:02:59.838 --> 00:03:01.798
+And we can try to answer this now using data.
+
+00:03:02.443 --> 00:03:08.518
+Now, in the data that you observe for an individual, all you see is what happened
+
+00:03:08.518 --> 00:03:10.843
+under one of the interventions.
+
+00:03:10.843 --> 00:03:17.435
+So, for example, if the i&#x27;th individual in your data set received treatment Ti
+
+00:03:17.435 --> 00:03:22.843
+equals 1, then what you observe, Yi is the potential outcome Y1.
+
+00:03:22.843 --> 00:03:28.326
+On the other hand, if the individual in your data set received treatment Ti equals
+
+00:03:28.326 --> 00:03:33.273
+0, then what you observed for that individual is the potential outcome Y0.
+
+00:03:33.273 --> 00:03:37.893
+So that&#x27;s the observed factual outcome.
+
+00:03:37.893 --> 00:03:43.068
+But one could also talk about the counterfactual of what would have happened to this
+
+00:03:43.068 --> 00:03:46.333
+person had the opposite treatment been done for them.
+
+00:03:46.333 --> 00:03:51.603
+Notice that I just swapped each Ti for 1 minus Ti, and so on.
+
+00:03:51.603 --> 00:03:56.206
+Now, the key challenge in the field is that in your data set, you
+
+00:03:56.206 --> 00:03:58.613
+only observe the factual outcomes.
+
+00:03:58.613 --> 00:04:04.432
+And when you want to reason about the counterfactual, that&#x27;s where you have to
+
+00:04:04.432 --> 00:04:07.863
+impute this unobserved counterfactual outcome.
+
+00:04:07.863 --> 00:04:11.962
+And that is known as the fundamental problem of causal inference, that we only
+
+00:04:11.962 --> 00:04:15.150
+observe one of the two outcomes for any individual in the data set.

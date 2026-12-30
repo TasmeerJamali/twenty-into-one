@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.836
+And one way I can do that is as follows.
+
+00:00:01.836 --> 00:00:06.726
+Let me delete that temporarily, and let me do UL for unordered list, which means I&#x27;m
+
+00:00:06.726 --> 00:00:10.626
+going to get a bulleted list with little circles next to each word.
+
+00:00:10.626 --> 00:00:15.606
+Let me then use an li tag for list item and type &quot;foo&quot; inside of the first.
+
+00:00:15.606 --> 00:00:20.736
+Let me type another li tag and &quot;bar&quot; for the next one, and then a third with &quot;baz.&quot;
+
+00:00:20.736 --> 00:00:24.221
+And again VS Code is autocompleting, which is why I&#x27;m able to type the
+
+00:00:24.221 --> 00:00:25.266
+close tag so quickly.
+
+00:00:25.266 --> 00:00:29.686
+But I&#x27;ve got now foo, bar, and baz inside of li tags, which in turn are inside of.
+
+00:00:29.686 --> 00:00:30.976
+A UL tag.
+
+00:00:30.976 --> 00:00:33.986
+Now let me go back to my other tab.
+
+00:00:33.986 --> 00:00:35.096
+Click Reload.
+
+00:00:35.096 --> 00:00:39.500
+And now we have a bulleted list of items, one at a time.
+
+00:00:39.500 --> 00:00:44.202
+If I want to move from an unordered list, which is just bullets by default, to an
+
+00:00:44.202 --> 00:00:49.053
+ordered list, which is numbered, I can change the ul to an ol in both places, so
+
+00:00:49.053 --> 00:00:51.600
+that my start tag and end tag still match.
+
+00:00:51.600 --> 00:00:54.110
+I can go back to my other tab, click Reload.
+
+00:00:54.110 --> 00:00:59.220
+And what&#x27;s going to happen by default now is, ah, I get 1 and 2 and 3.
+
+00:00:59.220 --> 00:01:03.092
+And long story short, there are actually techniques whereby you can change this
+
+00:01:03.092 --> 00:01:06.180
+behavior using attributes to not just be these Arabic numerals.
+
+00:01:06.180 --> 00:01:09.352
+But you can use Roman numerals or other symbols that browsers
+
+00:01:09.352 --> 00:01:10.600
+are designed to support.
+
+00:01:10.600 --> 00:01:14.132
+And it all just happens for you, which is great, because if you&#x27;re writing something
+
+00:01:14.132 --> 00:01:17.455
+like an outline for a paper or the like, you don&#x27;t really want to have to think
+
+00:01:17.455 --> 00:01:18.590
+about all of those numbers.
+
+00:01:18.590 --> 00:01:22.062
+Just like Google Docs and Microsoft Word, the software should figure
+
+00:01:22.062 --> 00:01:22.930
+that out for you.
+
+00:01:22.930 --> 00:01:25.870
+And indeed, HTML can do just that.

@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.054 --> 00:00:05.654
+To do this with HTML we can have a table definition beginning open bracket table.
+
+00:00:05.654 --> 00:00:10.069
+And then inside of that table we might have a set of rows, TR tags
+
+00:00:10.069 --> 00:00:11.474
+to indicate each row.
+
+00:00:11.474 --> 00:00:18.004
+And then TD tags go inside of TR tags to specify a column within a row.
+
+00:00:18.004 --> 00:00:19.834
+Why is it called TD and not TC?
+
+00:00:19.834 --> 00:00:21.434
+Well, TD stands for table data.
+
+00:00:21.434 --> 00:00:23.394
+Usually you&#x27;re putting your information there.
+
+00:00:23.394 --> 00:00:24.934
+So that&#x27;s why it&#x27;s TD and not TC.
+
+00:00:24.934 --> 00:00:26.634
+It&#x27;s a little bit confusing.
+
+00:00:26.634 --> 00:00:31.094
+So you have table tags and inside of your table tags you have a number of rows, TRs.
+
+00:00:31.094 --> 00:00:36.960
+And inside each row you have TDs for the number of columns that you want to have in
+
+00:00:36.960 --> 00:00:38.374
+that particular row.
+
+00:00:38.815 --> 00:00:43.072
+And inside the body of this page now, there are a number of different HTML elements
+
+00:00:43.072 --> 00:00:47.381
+that we&#x27;ll need in order to create a table, because as you might imagine, a table is
+
+00:00:47.381 --> 00:00:49.125
+really composed of multiple parts.
+
+00:00:49.125 --> 00:00:50.355
+We have our big table.
+
+00:00:50.355 --> 00:00:54.675
+But each table is really just a sequence of individual table rows.
+
+00:00:54.675 --> 00:00:58.776
+And each of those rows is really just a sequence of individual cells
+
+00:00:58.776 --> 00:01:00.345
+of data within that table.
+
+00:01:00.345 --> 00:01:04.870
+And so that structure that we&#x27;re imagining, a table that consists of individual
+
+00:01:04.870 --> 00:01:09.453
+rows, where each row consists of individual cells, is exactly how we&#x27;re going to
+
+00:01:09.453 --> 00:01:11.115
+represent this table in HTML.
+
+00:01:11.115 --> 00:01:14.355
+We&#x27;re going to start with just a table tag.
+
+00:01:14.355 --> 00:01:17.685
+That&#x27;s going to represent the entirety of this table.
+
+00:01:17.685 --> 00:01:20.505
+But inside of the table, we might have different parts.
+
+00:01:20.505 --> 00:01:22.725
+We might have the heading of the table.
+
+00:01:22.725 --> 00:01:24.415
+We might have the body of the table.
+
+00:01:24.415 --> 00:01:27.555
+So in order to represent that, I&#x27;ll add thead.
+
+00:01:27.555 --> 00:01:31.233
+That&#x27;s going to stand for the heading of the table, the stuff at the top of the
+
+00:01:31.233 --> 00:01:34.725
+table that might indicate what each column of the table means, for example.
+
+00:01:34.725 --> 00:01:36.905
+And let&#x27;s see, what columns do I want?
+
+00:01:36.905 --> 00:01:42.222
+Well, let&#x27;s go ahead and add some table headings, which I can represent using the th
+
+00:01:42.222 --> 00:01:43.425
+tag, h for heading.
+
+00:01:43.425 --> 00:01:47.577
+And maybe I want in this web page to display information about various different
+
+00:01:47.577 --> 00:01:48.615
+oceans, for example.
+
+00:01:48.615 --> 00:01:54.984
+So maybe I have one column for the ocean and another column, another table heading,
+
+00:01:54.984 --> 00:02:01.430
+for the average depth of that ocean, and another table heading for the maximum depth
+
+00:02:01.430 --> 00:02:02.505
+of that ocean.
+
+00:02:02.505 --> 00:02:05.745
+And that&#x27;ll be the very first row of that table, the heading of the table.

@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.976
+So again, even though the code feels like it&#x27;s-- sorry-- even though the code is
+
+00:00:03.976 --> 00:00:07.162
+growing and growing and growing, it&#x27;s the exact same program we
+
+00:00:07.162 --> 00:00:08.780
+wrote super simply before break.
+
+00:00:08.780 --> 00:00:10.820
+But now we&#x27;re sort of modularizing it.
+
+00:00:10.820 --> 00:00:12.800
+We&#x27;re creating reusable functions.
+
+00:00:12.800 --> 00:00:15.520
+And this is why functions like get_string exists, get_int exists.
+
+00:00:15.520 --> 00:00:17.200
+Like, CS50 wrote those years ago.
+
+00:00:17.200 --> 00:00:21.119
+And we realized, why are we copying and pasting these functions in all of these
+
+00:00:21.119 --> 00:00:22.310
+different CS50 programs?
+
+00:00:22.310 --> 00:00:25.569
+Let&#x27;s factor out that functionality into a function of
+
+00:00:25.569 --> 00:00:27.380
+our own-- get_int, get_string.
+
+00:00:27.380 --> 00:00:31.812
+Just like here, I&#x27;m proposing to factor out this functionality, get a positive
+
+00:00:31.812 --> 00:00:36.414
+integer that gives you even more precise functionality so theoretically you could
+
+00:00:36.414 --> 00:00:38.630
+use and reuse it in other programs too.
+
+00:00:38.630 --> 00:00:43.692
+By not even just putting it here, we could go put it in a file of your own name and
+
+00:00:43.692 --> 00:00:46.010
+include it in future programs as well.
+
+00:00:46.010 --> 00:00:47.460
+That&#x27;s all a library is.
+
+00:00:47.460 --> 00:00:51.701
+Someone realized, jeez, other people, including myself, might find this function
+
+00:00:51.701 --> 00:00:52.920
+useful again and again.
+
+00:00:52.920 --> 00:00:58.079
+Let&#x27;s package it up in our own custom functions, just like our custom meow puzzle
+
+00:00:58.079 --> 00:01:01.710
+piece last week, so we can indeed use it again and again.
+
+00:01:02.011 --> 00:01:05.857
+But recall that in Scratch, we also had this ability to create some
+
+00:01:05.857 --> 00:01:07.291
+of our own puzzle pieces.
+
+00:01:07.291 --> 00:01:10.291
+And this, too, is something that we&#x27;re going to be able to do here in C.
+
+00:01:10.291 --> 00:01:17.681
+And let me propose that we do exactly that by introducing the C analog of this.
+
+00:01:17.681 --> 00:01:22.568
+So here, for instance, is, in Scratch, our definition of a function called meow
+
+00:01:22.568 --> 00:01:27.331
+whose sole purpose in life was to just play the sound &quot;meow&quot; until it&#x27;s done.
+
+00:01:27.331 --> 00:01:29.591
+This is going to look a little weird at first.
+
+00:01:29.591 --> 00:01:32.131
+But you&#x27;ll notice some similarities with main.
+
+00:01:32.131 --> 00:01:35.821
+So recall this thing I keep typing with main, int main(void), int main(void).
+
+00:01:35.821 --> 00:01:39.671
+That&#x27;s just the &quot;when green flag clicked&quot; equivalent for today.
+
+00:01:39.671 --> 00:01:44.456
+But if you want to create your own puzzle piece or your own function in C, you, for
+
+00:01:44.456 --> 00:01:45.781
+now, literally do this.
+
+00:01:45.781 --> 00:01:49.132
+You say, void, the name of the function you want to create, and
+
+00:01:49.132 --> 00:01:50.461
+then void in parentheses.
+
+00:01:50.461 --> 00:01:54.511
+And technically what this means is that this function has no return value.
+
+00:01:54.511 --> 00:01:57.391
+It doesn&#x27;t hand you anything back like get_string or get_int.
+
+00:01:57.391 --> 00:02:00.091
+And the &quot;void&quot; in parentheses means it takes no inputs.
+
+00:02:00.091 --> 00:02:01.031
+It only meows.
+
+00:02:01.031 --> 00:02:02.611
+You don&#x27;t have to tell it how to meow.
+
+00:02:02.611 --> 00:02:03.811
+It&#x27;s just going to meow.
+
+00:02:03.811 --> 00:02:06.331
+So no arguments, so to speak.
+
+00:02:06.658 --> 00:02:10.414
+I could edit the new function and I can say it actually does take an input,
+
+00:02:10.414 --> 00:02:12.468
+otherwise known as an argument, called N.
+
+00:02:12.758 --> 00:02:17.844
+And I clarified that this means to me meow some number of times and then inside of
+
+00:02:17.844 --> 00:02:21.318
+those scratch blocks I repeated N times the meowing act.
+
+00:02:21.538 --> 00:02:25.612
+Well, in C I can achieve the exact same thing even though it&#x27;s going to look a
+
+00:02:25.612 --> 00:02:28.328
+little more cryptic, but meow still returns nothing.
+
+00:02:28.418 --> 00:02:31.968
+It has an audible or visual side effect, but it doesn&#x27;t return a value.
+
+00:02:32.178 --> 00:02:36.303
+But this version does take an input, and this might look a little weird, but just
+
+00:02:36.303 --> 00:02:40.378
+like before, when you create a variable in C, you specify the type and the name.
+
+00:02:40.958 --> 00:02:46.339
+When you invent your own function in C and it takes one or more inputs, AKA
+
+00:02:46.339 --> 00:02:50.788
+arguments, you specify the type and the name of those as well.
+
+00:02:50.958 --> 00:02:55.194
+No semicolons up there, just inside of the parentheses, and you&#x27;ll get used to with
+
+00:02:55.194 --> 00:02:59.175
+practice this convention, but the rest of this code is exactly the same except
+
+00:02:59.175 --> 00:02:59.838
+instead of 3.
+
+00:03:00.188 --> 00:03:01.648
+I&#x27;m now using N.
+
+00:03:02.084 --> 00:03:06.578
+So the other solution here would be to leave meow at the bottom and
+
+00:03:06.578 --> 00:03:08.054
+leave main at the top.
+
+00:03:08.054 --> 00:03:12.254
+But this is the only time, if I may, that copy/paste is OK.
+
+00:03:12.254 --> 00:03:16.734
+What I&#x27;ve highlighted here in line 11 is what&#x27;s called the function&#x27;s prototype.
+
+00:03:16.734 --> 00:03:23.138
+It is enough information to give you the return type, the name of the function, and
+
+00:03:23.138 --> 00:03:25.994
+the return value-- and any arguments.
+
+00:03:25.994 --> 00:03:31.664
+And so if you just copy/paste that one line and end it with a semicolon up there,
+
+00:03:31.664 --> 00:03:37.544
+that&#x27;s enough of a hint to the compiler that, OK, it doesn&#x27;t exist yet, but it will.
+
+00:03:37.544 --> 00:03:39.824
+And it will look like that.
+
+00:03:39.824 --> 00:03:45.009
+That&#x27;s the only time it&#x27;s OK to copy/paste the very first line of a function you&#x27;ve
+
+00:03:45.009 --> 00:03:48.944
+written to the top of the file with a semicolon so that you can
+
+00:03:48.944 --> 00:03:50.444
+make the compiler happy.
+
+00:03:50.444 --> 00:03:54.254
+So if I do make meow now, still no errors.
+
+00:03:54.254 --> 00:03:56.083
+./meow, and it now works.

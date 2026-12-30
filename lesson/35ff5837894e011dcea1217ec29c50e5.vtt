@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00:00.019 --> 00:00:04.099
+Problem solving programming is really about input becoming output.
+
+00:00:04.099 --> 00:00:07.369
+And we&#x27;ll focus today then on a certain type of input becoming output.
+
+00:00:07.369 --> 00:00:11.451
+Someone has to get the source code, that&#x27;s written in a language like C, into the
+
+00:00:11.451 --> 00:00:15.079
+machine code, the zeros and ones that the computer actually understands.
+
+00:00:15.079 --> 00:00:17.349
+So source code today is going to be our input.
+
+00:00:17.349 --> 00:00:19.129
+Machine code is going to be our output.
+
+00:00:19.129 --> 00:00:24.048
+And we&#x27;re going to give you today a special program called a compiler, whose purpose
+
+00:00:24.048 --> 00:00:26.449
+in life is to translate one to the other.
+
+00:00:26.449 --> 00:00:28.909
+And there&#x27;s compilers for different languages in the world.
+
+00:00:28.909 --> 00:00:32.479
+We&#x27;re going to focus on one that supports today&#x27;s language, known as C.
+
+00:00:32.754 --> 00:00:37.468
+But unfortunately, computers only speak this, binary-- zeros and ones-- more
+
+00:00:37.468 --> 00:00:42.430
+properly known as machine code, in other words, those same patterns of zeros and
+
+00:00:42.430 --> 00:00:47.578
+ones last week, someone guessed, print out &quot;hello, world&quot; on the screen because one
+
+00:00:47.578 --> 00:00:49.132
+of those patterns is an H.
+
+00:00:49.132 --> 00:00:51.982
+Another pattern is an E, an L, and L, and an
+
+00:00:51.982 --> 00:00:52.974
+O, and so forth.
+
+00:00:52.974 --> 00:00:58.174
+And then other patterns of those zeros and ones are commands or instructions to the
+
+00:00:58.174 --> 00:01:02.684
+computer that literally say, show H-E-L-L-O comma &quot;world&quot; on the screen.
+
+00:01:02.684 --> 00:01:06.918
+But machine code would not be nearly as much fun to write if it were
+
+00:01:06.918 --> 00:01:08.474
+indeed in zeros and ones.
+
+00:01:08.474 --> 00:01:12.236
+Entirely for us, ideally, you and I are going to write source code, which
+
+00:01:12.236 --> 00:01:14.504
+conceptually is sort of up here, high level.
+
+00:01:14.504 --> 00:01:18.435
+But we&#x27;re going to need a program to convert it to the lower-level machine code so
+
+00:01:18.435 --> 00:01:22.222
+that we don&#x27;t spend our lives actually having to read and write zeros and ones,
+
+00:01:22.222 --> 00:01:26.057
+which back in the day, kind of in yesteryear, you kind of did with things called
+
+00:01:26.057 --> 00:01:28.454
+punch cards and holes on physical sheets of paper.
+
+00:01:28.454 --> 00:01:33.106
+We&#x27;re beyond that because after years and years of innovation, folks have given us
+
+00:01:33.106 --> 00:01:34.864
+higher-level languages instead.
+
+00:01:34.864 --> 00:01:36.824
+So here&#x27;s what we&#x27;re going to need to do today.
+
+00:01:36.824 --> 00:01:41.603
+If at the end of the day you and I are writing source code but we want machine code
+
+00:01:41.603 --> 00:01:46.383
+as output, we need something in the middle that&#x27;s going to convert that source code
+
+00:01:46.383 --> 00:01:47.304
+to machine code.
+
+00:01:47.304 --> 00:01:50.187
+You and I are not going to have to learn or talk about really any
+
+00:01:50.187 --> 00:01:51.074
+more zeros and ones.
+
+00:01:51.074 --> 00:01:54.674
+And the type of program we&#x27;re going to start using today and introduce you to is
+
+00:01:54.674 --> 00:01:55.484
+called a compiler.
+
+00:01:55.484 --> 00:01:59.534
+So a compiler is a program that translates one language to another.
+
+00:01:59.534 --> 00:02:01.124
+And it can be any two languages.
+
+00:02:01.124 --> 00:02:05.046
+But today, and often, we&#x27;ll talk about it in the context of source
+
+00:02:05.046 --> 00:02:06.272
+code to machine code.
+
+00:02:06.292 --> 00:02:09.690
+So let me talk a little bit about these things.
+
+00:02:09.690 --> 00:02:15.640
+So interpreters, such as in Python, are versatile but slow.
+
+00:02:18.000 --> 00:02:21.365
+It&#x27;s one of these things where they said, we&#x27;re going to take some of our
+
+00:02:21.365 --> 00:02:24.960
+performance and use it to make a more flexible, easier-to-program environment.
+
+00:02:24.960 --> 00:02:26.280
+OK?
+
+00:02:26.280 --> 00:02:31.495
+The interpreter basically reads, interprets, and performs each program statement and
+
+00:02:31.495 --> 00:02:33.420
+then updates the machine state.
+
+00:02:33.420 --> 00:02:38.920
+So it&#x27;s not just-- it&#x27;s actually going through and, each time, reading your code,
+
+00:02:38.920 --> 00:02:42.450
+figuring out what it does, and then implementing it.
+
+00:02:42.450 --> 00:02:48.150
+So there&#x27;s like all this overhead compared to just doing its operations.
+
+00:02:48.150 --> 00:02:52.838
+So interpreters can easily support high-level programming features, and they can do
+
+00:02:52.838 --> 00:02:57.130
+things like dynamic code alteration and so forth at the cost of performance.
+
+00:02:57.130 --> 00:03:01.542
+So that, you know, typically the cycle for an interpreter is, you read the next
+
+00:03:01.542 --> 00:03:03.720
+statement, you interpret the statement.
+
+00:03:03.720 --> 00:03:08.234
+You then perform the statement, and then you update the state of the machine, and
+
+00:03:08.234 --> 00:03:10.240
+then you fetch the next instruction.
+
+00:03:10.240 --> 00:03:10.740
+OK?
+
+00:03:10.740 --> 00:03:14.870
+And you&#x27;re going through that each time, and that&#x27;s done in software.
+
+00:03:14.870 --> 00:03:15.510
+OK?
+
+00:03:15.510 --> 00:03:20.574
+When you have things compiled to machine code, it goes through a similar thing, but
+
+00:03:20.574 --> 00:03:24.540
+it&#x27;s highly optimized just for the things that machines are done.
+
+00:03:24.540 --> 00:03:25.440
+OK?
+
+00:03:25.440 --> 00:03:30.116
+And so when you compile, you&#x27;re able to take advantage of the hardware and
+
+00:03:30.116 --> 00:03:35.296
+interpreter of machine instructions, and that&#x27;s much, much lower overhead than the
+
+00:03:35.296 --> 00:03:37.950
+big software overhead you get with Python.

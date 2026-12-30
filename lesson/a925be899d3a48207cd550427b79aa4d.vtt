@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.134 --> 00:00:04.233
+Python was designed to be a little more versatile and flexible when it comes to some
+
+00:00:04.233 --> 00:00:08.137
+of these details, partly for writeability, to make it easier and faster to write
+
+00:00:08.137 --> 00:00:12.187
+code, partly for performance so that the program like Python doesn&#x27;t have to bother
+
+00:00:12.187 --> 00:00:15.554
+checking these kinds of details, we can just get right into the code.
+
+00:00:15.554 --> 00:00:20.689
+The reality, though, is that strong type checks do tend to be a good thing for the
+
+00:00:20.689 --> 00:00:22.254
+correctness of your code.
+
+00:00:22.254 --> 00:00:22.754
+Why?
+
+00:00:22.754 --> 00:00:27.701
+Because programs like mypy can find, before your code is even run, if there&#x27;s
+
+00:00:27.701 --> 00:00:29.564
+already known to be an error.
+
+00:00:29.564 --> 00:00:32.414
+And it tends to be good for defensive programming.
+
+00:00:32.414 --> 00:00:38.646
+So the situation essentially is that within the Python ecosystem, you can annotate
+
+00:00:38.646 --> 00:00:40.394
+your types in this way.
+
+00:00:40.394 --> 00:00:43.034
+You can use tools to use those type hints.
+
+00:00:43.034 --> 00:00:48.375
+But to date, Python itself does not enforce or expect to enforce these conventions.
+
+00:00:48.402 --> 00:00:50.222
+What you can do here is this.
+
+00:00:50.222 --> 00:00:52.762
+Let me clear my terminal window to get rid of that artifact.
+
+00:00:52.762 --> 00:00:59.334
+And up here, let me additionally specify with some funny looking syntax that my meow
+
+00:00:59.334 --> 00:01:02.542
+function actually by design returns none.
+
+00:01:02.542 --> 00:01:05.002
+So you literally use this arrow notation.
+
+00:01:05.002 --> 00:01:11.452
+In Python when hinting what the return value of a function is, you would do this.
+
+00:01:11.452 --> 00:01:16.467
+After the parentheses, a space, a hyphen, a greater than symbol, like an arrow, and
+
+00:01:16.467 --> 00:01:19.972
+then another space, and then the type of the return value.
+
+00:01:19.972 --> 00:01:23.782
+For now, it&#x27;s indeed going to-- excuse me, return none.
+
+00:01:23.782 --> 00:01:26.692
+But now, at least I can catch it like this.
+
+00:01:26.692 --> 00:01:31.280
+If I now run not Python but mypy on my code, which would be a habit I&#x27;m now getting
+
+00:01:31.280 --> 00:01:32.662
+into if using type hints.
+
+00:01:32.662 --> 00:01:36.472
+Check that I&#x27;m using all of my types correctly before I even run my program.
+
+00:01:36.472 --> 00:01:42.378
+We&#x27;ll see that now mypy has found online seven that meow, quote unquote, does not
+
+00:01:42.378 --> 00:01:43.472
+return a value.
+
+00:01:43.472 --> 00:01:49.674
+And mypy knows that because I have proactively annotated my meow function as having
+
+00:01:49.674 --> 00:01:51.542
+none as its return value.
+
+00:01:51.542 --> 00:01:53.422
+So now, mypy can detect that.
+
+00:01:53.422 --> 00:01:55.312
+I should now realize, oh, wait a minute.
+
+00:01:55.312 --> 00:01:57.922
+I&#x27;m being foolish here.
+
+00:01:57.922 --> 00:01:59.932
+Meow clearly does not return a value.
+
+00:01:59.932 --> 00:02:03.052
+I should not be treating it like it does on line seven.

@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.105 --> 00:00:04.617
+So libraries are generally files of code that other people have written that you can
+
+00:00:04.617 --> 00:00:09.128
+use in your own programs or a library&#x27;s code that you&#x27;ve written that you can use in
+
+00:00:09.128 --> 00:00:13.585
+your own program, but maybe not just this program, but another and another as well.
+
+00:00:13.585 --> 00:00:16.095
+So Python supports exactly this idea.
+
+00:00:16.095 --> 00:00:20.325
+This ability to share code with others, share code across your own projects.
+
+00:00:20.325 --> 00:00:22.785
+And it does so by way of what it calls module.
+
+00:00:22.785 --> 00:00:27.982
+A module in Python is just a library that typically has one or more functions or
+
+00:00:27.982 --> 00:00:29.865
+other features built into it.
+
+00:00:29.865 --> 00:00:34.065
+Generally, the purpose of a library or a module specifically is to encourage
+
+00:00:34.065 --> 00:00:38.707
+reusability of code if you find yourself using the same types of functions again and
+
+00:00:38.707 --> 00:00:40.365
+again, the same functionality.
+
+00:00:40.365 --> 00:00:45.072
+If you find yourself copying and pasting from an old project into your new project,
+
+00:00:45.072 --> 00:00:49.780
+odds are there&#x27;s an opportunity there to factor out that code that you keep copying
+
+00:00:49.780 --> 00:00:54.430
+and pasting that you keep reusing and put it into a library that you can then load
+
+00:00:54.430 --> 00:00:59.081
+into your programs moving forward so as to not just copy and paste it and have all
+
+00:00:59.081 --> 00:01:00.650
+these different copies all over.
+
+00:01:00.864 --> 00:01:04.678
+So in C, we had the notion of including files if we needed to get additional
+
+00:01:04.678 --> 00:01:07.931
+information from libraries, for example like standard IO or CS50 dot h.
+
+00:01:07.931 --> 00:01:08.744
+We can do
+
+00:01:08.744 --> 00:01:11.354
+the same thing in Python and C it was pound include.
+
+00:01:11.354 --> 00:01:15.629
+In Python, we import, and instead of being called header files or libraries, we
+
+00:01:15.629 --> 00:01:17.144
+generally call them modules.
+
+00:01:17.144 --> 00:01:21.596
+But we could import CD50, and if we do we could then call some of the CD50 functions
+
+00:01:21.596 --> 00:01:22.974
+we might be familiar with.
+
+00:01:22.974 --> 00:01:26.594
+We can do that by saying for example, CD50 dot get int parentheses.
+
+00:01:26.594 --> 00:01:31.734
+And that would, just like get int does in C, get an integer from the user.
+
+00:01:31.734 --> 00:01:34.484
+CS50 dot get float, dot get string, dot get char.
+
+00:01:34.484 --> 00:01:39.254
+All those things that you&#x27;ve used in C, we can still use them in Python.
+
+00:01:39.254 --> 00:01:40.874
+They just take a little longer to type.
+
+00:01:40.874 --> 00:01:47.472
+We have to specify CS50 dot, because CS50 is basically, not exactly, but it&#x27;s
+
+00:01:47.472 --> 00:01:54.457
+basically a class where we&#x27;re defining a couple of different methods within it that
+
+00:01:54.520 --> 00:01:59.926
+Well, in order to do that, you can import functions from other Python modules or
+
+00:01:59.926 --> 00:02:01.210
+files, so to speak.
+
+00:02:01.210 --> 00:02:06.660
+So let me create a new file called squares.py, for example.
+
+00:02:06.660 --> 00:02:11.825
+So that instead of running this loop here, let&#x27;s instead run this loop in
+
+00:02:11.825 --> 00:02:16.140
+squares.py, again, separating out different parts of my code.
+
+00:02:16.140 --> 00:02:21.786
+I have one file that defines the square function inside of functions.py and then
+
+00:02:21.786 --> 00:02:27.360
+another file called squares.py, where I&#x27;m actually calling the square function.
+
+00:02:27.360 --> 00:02:31.740
+Now if I try to run Python squares.py, you&#x27;ll notice I&#x27;ll run into an error.
+
+00:02:31.740 --> 00:02:33.780
+Here&#x27;s another error you&#x27;ll see quite frequently.
+
+00:02:33.780 --> 00:02:36.060
+It&#x27;s a name error, another type of exception.
+
+00:02:36.060 --> 00:02:40.338
+Which here says the name square is not defined, meaning I&#x27;m trying to use a
+
+00:02:40.338 --> 00:02:43.760
+variable, or a function name, or something else that doesn&#x27;t
+
+00:02:43.760 --> 00:02:45.300
+actually have a definition.
+
+00:02:45.300 --> 00:02:47.820
+I&#x27;ve never said what square is.
+
+00:02:47.820 --> 00:02:51.390
+And that&#x27;s because by default, Python files don&#x27;t know about each other.
+
+00:02:51.390 --> 00:02:56.229
+If I want to use a function that was defined inside of another file, I need to
+
+00:02:56.229 --> 00:02:57.780
+import it from that file.
+
+00:02:57.780 --> 00:02:59.820
+And I can do so like so.
+
+00:02:59.820 --> 00:03:05.290
+I can say, from functions import square.
+
+00:03:05.290 --> 00:03:08.230
+Functions was the name of this file, functions.py.
+
+00:03:08.230 --> 00:03:13.428
+And I&#x27;m saying from that Python module, I would like to import the square function
+
+00:03:13.428 --> 00:03:15.900
+as a function that I would like to use.
+
+00:03:15.900 --> 00:03:19.960
+Now I can run Python squares.py.
+
+00:03:19.960 --> 00:03:23.290
+And we get the output that we expect-- no more exception.
+
+00:03:23.290 --> 00:03:29.550
+I&#x27;ve now been able to import something from another module and access it this way.
+
+00:03:29.550 --> 00:03:34.028
+So this is one way to import, to literally say from functions import a square
+
+00:03:34.028 --> 00:03:38.330
+function, import a particular name that is defined inside of functions.py.
+
+00:03:38.330 --> 00:03:42.468
+Another way I could have done this is just to say import functions,
+
+00:03:42.468 --> 00:03:44.320
+just import that whole module.
+
+00:03:44.320 --> 00:03:48.943
+But then I would need to say-- instead of just square, I would need to say
+
+00:03:48.943 --> 00:03:53.691
+functions.square, to mean go inside the functions module, and get the square
+
+00:03:53.691 --> 00:03:55.690
+function, and run that function.
+
+00:03:55.940 --> 00:04:00.400
+I&#x27;ll cut and paste this, and I&#x27;ll put it now in Artwork.py.
+
+00:04:00.400 --> 00:04:06.681
+I&#x27;ll again import requests just like this because requests is needed for get
+
+00:04:06.681 --> 00:04:09.160
+artworks to function properly.
+
+00:04:09.160 --> 00:04:15.739
+In Search.py now, instead of importing requests, what I could do is actually import
+
+00:04:15.739 --> 00:04:19.940
+the get artworks function from my now artwork module.
+
+00:04:19.940 --> 00:04:21.170
+How could I do that?
+
+00:04:21.170 --> 00:04:23.950
+Well, the same way I import other modules.
+
+00:04:23.950 --> 00:04:32.480
+I could say from artwork, the module name, import get artworks, the function name.
+
+00:04:32.480 --> 00:04:38.614
+And in this case, I could run Search.py, go down below, and search for waterlilies,
+
+00:04:38.614 --> 00:04:41.570
+and now I see those same three artworks.
+
+00:04:41.570 --> 00:04:48.620
+Same functionality but in this case, I&#x27;m introducing a module for me to reuse get
+
+00:04:48.620 --> 00:04:52.245
+artworks across multiple programs, not just Search.py.

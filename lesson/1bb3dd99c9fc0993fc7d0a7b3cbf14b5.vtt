@@ -1,0 +1,346 @@
+WEBVTT
+
+00:00:00.055 --> 00:00:05.035
+You can join them together, literally using a keyword called join.
+
+00:00:05.035 --> 00:00:06.875
+And you can do this as follows.
+
+00:00:06.875 --> 00:00:09.585
+Let me propose, with a sample data set, these two tables.
+
+00:00:09.585 --> 00:00:12.505
+And dot, dot, dot just means we don&#x27;t really care about the specifics.
+
+00:00:12.505 --> 00:00:14.135
+We just care about the structure.
+
+00:00:14.135 --> 00:00:19.413
+So on the left here is a simplified version of my shows table that has a show ID and
+
+00:00:19.413 --> 00:00:24.629
+a show title, but I&#x27;ve omitted year and episodes as just intellectually distracting
+
+00:00:24.629 --> 00:00:26.515
+from the basic structure here.
+
+00:00:26.515 --> 00:00:28.075
+But they&#x27;re there in the real table.
+
+00:00:28.075 --> 00:00:31.956
+On the right hand side here, we have the ratings table with just two of its columns,
+
+00:00:31.956 --> 00:00:35.837
+the show ID and the rating, but I&#x27;ve omitted the votes because it doesn&#x27;t really add
+
+00:00:35.837 --> 00:00:37.085
+anything to the discussion.
+
+00:00:37.085 --> 00:00:38.935
+But let me propose this.
+
+00:00:38.935 --> 00:00:41.804
+Notice that these two tables and these two rows
+
+00:00:41.804 --> 00:00:44.125
+therein definitely have commonalities.
+
+00:00:44.125 --> 00:00:46.705
+Like, they both have the same ID.
+
+00:00:46.705 --> 00:00:49.661
+In the left table it&#x27;s 386676, a.k.a.
+
+00:00:49.661 --> 00:00:52.195
+The primary key of that row.
+
+00:00:52.195 --> 00:00:57.535
+But it&#x27;s also appearing in duplicate in the right hand table, 386676, and in that
+
+00:00:57.535 --> 00:00:59.315
+context it&#x27;s a foreign key.
+
+00:00:59.315 --> 00:01:01.145
+The point, though, is that they&#x27;re the same.
+
+00:01:01.145 --> 00:01:05.211
+So wouldn&#x27;t it be nice if I could treat one table here, one table here, and if my
+
+00:01:05.211 --> 00:01:09.277
+fingertips represent these identical values, kind of like glue them together so I
+
+00:01:09.277 --> 00:01:13.343
+get one wider table with all of the information together to satisfy your concern,
+
+00:01:13.343 --> 00:01:16.355
+that we don&#x27;t even know what the ratings are of those shows.
+
+00:01:16.355 --> 00:01:17.725
+Well let me go ahead and do this.
+
+00:01:17.725 --> 00:01:20.823
+Just for artist&#x27;s rendition, let me flip title and ID, which
+
+00:01:20.823 --> 00:01:22.115
+has no functional effect.
+
+00:01:22.115 --> 00:01:24.825
+It&#x27;s just going to put the numbers closer together on the screen.
+
+00:01:24.825 --> 00:01:29.443
+Let me then literally highlight the fact that these two numbers are identical, and
+
+00:01:29.443 --> 00:01:34.062
+let me propose that we do the equivalent of this, we somehow join these two tables
+
+00:01:34.062 --> 00:01:35.245
+on that common value.
+
+00:01:35.245 --> 00:01:38.876
+Strictly speaking, I don&#x27;t need both values because they&#x27;re duplicates, so I don&#x27;t
+
+00:01:38.876 --> 00:01:40.205
+care if one of them goes away.
+
+00:01:40.205 --> 00:01:45.898
+But what I&#x27;d really like to do is select, indeed, a temporary table that is the
+
+00:01:45.898 --> 00:01:48.565
+joined version of that original data.
+
+00:01:48.565 --> 00:01:51.175
+And frankly, I don&#x27;t really care as the user what the ID is.
+
+00:01:51.175 --> 00:01:54.025
+Heck, all I care about is what show to watch and what its rating is.
+
+00:01:54.025 --> 00:01:55.705
+Give me the title and the rating.
+
+00:01:55.705 --> 00:02:00.378
+All of these numbers are, again, metadata, things that the computer cares about, but
+
+00:02:00.378 --> 00:02:01.650
+we humans probably do not.
+
+00:02:01.770 --> 00:02:06.840
+SELECT * FROM shows JOIN ratings.
+
+00:02:06.840 --> 00:02:10.290
+How do I want to join those two tables left and right?
+
+00:02:10.290 --> 00:02:16.292
+Well, please join them on the shows table&#x27;s ID column equaling
+
+00:02:16.292 --> 00:02:19.680
+the ratings table&#x27;s show_id column.
+
+00:02:19.680 --> 00:02:24.595
+And, just for good measure, WHERE the rating is greater than or equal
+
+00:02:24.595 --> 00:02:26.020
+to 6.0 and LIMIT 10.
+
+00:02:26.020 --> 00:02:27.790
+So the last part there is not that useful.
+
+00:02:27.790 --> 00:02:29.920
+It&#x27;s just borrowing some of the ideas from earlier.
+
+00:02:29.920 --> 00:02:33.990
+What is useful here is I&#x27;m not just SELECTing from one table, now.
+
+00:02:33.990 --> 00:02:37.350
+I&#x27;m SELECTing from two tables being JOINed together.
+
+00:02:37.350 --> 00:02:40.350
+But I have to tell the database, how do you want to JOIN those together?
+
+00:02:40.350 --> 00:02:42.430
+How should those two tables be lined up?
+
+00:02:42.430 --> 00:02:47.948
+Well, I want the show ID column in one to line up with the show-- sorry, I want the
+
+00:02:47.948 --> 00:02:52.270
+ID column in one to line up with the show ID column in the other.
+
+00:02:52.270 --> 00:02:55.570
+So you have full control over what values are being lined up.
+
+00:02:55.570 --> 00:03:00.078
+And if I hit Enter, I will see everything together here, the ID column, the title
+
+00:03:00.078 --> 00:03:04.363
+column, the year, the episodes, and also the duplicate show ID column, rating
+
+00:03:04.363 --> 00:03:07.980
+columns, and vote columns, which is pretty much what we just saw.
+
+00:03:07.980 --> 00:03:10.600
+But my own visualization, I was keeping it simple, dot dot dot.
+
+00:03:10.600 --> 00:03:13.800
+I don&#x27;t care about most of those columns, but this is what we have done.
+
+00:03:13.800 --> 00:03:19.540
+With this JOIN keyword, we have created in memory a temporary table that has all of
+
+00:03:19.540 --> 00:03:22.860
+that data I care about and, in fact, a bit more.
+
+00:03:23.150 --> 00:03:29.015
+So in doing this kind of JOIN, just a regular old JOIN, what we&#x27;re really doing is
+
+00:03:29.015 --> 00:03:31.090
+part of this family of JOINs.
+
+00:03:31.090 --> 00:03:33.400
+They&#x27;re called an INNER JOIN.
+
+00:03:33.400 --> 00:03:37.480
+You may have seen this idea of an INNER JOIN or an OUTER JOIN.
+
+00:03:37.480 --> 00:03:42.700
+The usual JOIN, at least in SQLite, is going to be an INNER JOIN.
+
+00:03:42.700 --> 00:03:45.550
+And what do we mean by INNER JOIN?
+
+00:03:45.550 --> 00:03:50.452
+Well let&#x27;s visualize it a little more slowly here and see the process of which we
+
+00:03:50.452 --> 00:03:52.510
+might use to understand this JOIN.
+
+00:03:52.510 --> 00:03:56.440
+I&#x27;ll have, again, my two tables but now simplified.
+
+00:03:56.440 --> 00:04:00.760
+I have name and id, and just distance and id.
+
+00:04:00.760 --> 00:04:06.048
+And to JOIN these, I could literally kind of nudge them together and draw a line
+
+00:04:06.048 --> 00:04:08.230
+down the middle, a bit like this.
+
+00:04:08.230 --> 00:04:10.420
+But what do you notice?
+
+00:04:10.420 --> 00:04:12.970
+This one seems to match this id.
+
+00:04:12.970 --> 00:04:15.610
+And this id seems to match this id.
+
+00:04:15.610 --> 00:04:18.100
+But these two-- well, they don&#x27;t match.
+
+00:04:18.100 --> 00:04:22.120
+I mean poor Jolee down here-- we don&#x27;t know how far Jolee went.
+
+00:04:22.120 --> 00:04:27.977
+And if we don&#x27;t know this data-- if these ids don&#x27;t match-- is if we can not find a
+
+00:04:27.977 --> 00:04:33.340
+match for this id or for this id, well, let&#x27;s sadly just get rid of the row.
+
+00:04:33.340 --> 00:04:35.690
+It&#x27;s not part of our joined table anymore.
+
+00:04:35.690 --> 00:04:37.360
+It&#x27;s gone from our memory.
+
+00:04:37.360 --> 00:04:43.892
+We now have only these tables-- or these rows that we could actually JOIN together
+
+00:04:43.892 --> 00:04:46.920
+with the row and the other table here.
+
+00:04:46.920 --> 00:04:51.170
+So, this is our example, then, of an INNER JOIN.
+
+00:04:51.418 --> 00:04:54.266
+Well, let me propose that we join these two tables and ask the question in a
+
+00:04:54.266 --> 00:04:55.128
+slightly different way.
+
+00:04:55.258 --> 00:04:56.928
+So here&#x27;s an excerpt from the show&#x27;s table.
+
+00:04:57.098 --> 00:05:01.093
+Here&#x27;s an excerpt from the genre&#x27;s table, and clearly we could do something like we
+
+00:05:01.093 --> 00:05:04.799
+did before for ratings where we could line these two up and kind of join them
+
+00:05:04.799 --> 00:05:08.697
+together just for the sake of discussion, let me flip these columns around though
+
+00:05:08.697 --> 00:05:12.018
+that has no technical significance, and now we can clearly see 63881.
+
+00:05:12.178 --> 00:05:13.638
+There and here.
+
+00:05:13.768 --> 00:05:17.688
+The difference though, because now this is a one to many relationship, is that it&#x27;s
+
+00:05:17.688 --> 00:05:20.238
+not quite as simple as just joining the rows together.
+
+00:05:20.488 --> 00:05:25.367
+I need to kind of join it here and here and here, and the database can do this for
+
+00:05:25.367 --> 00:05:27.688
+you, albeit at some cost in redundancy.
+
+00:05:27.768 --> 00:05:32.527
+So what I&#x27;m going to observe is that these IDs are all the same primary key in this
+
+00:05:32.527 --> 00:05:34.648
+context, foreign key in this context.
+
+00:05:34.928 --> 00:05:37.728
+Well, I&#x27;m going to start to join them together here.
+
+00:05:37.888 --> 00:05:43.108
+But it&#x27;s not possible to return a temporary table that&#x27;s just outright missing data.
+
+00:05:43.278 --> 00:05:46.708
+You have to get the same number of rows and columns everywhere in a grid.
+
+00:05:46.998 --> 00:05:50.959
+So what the database is going to do if I do join these two tables together and they
+
+00:05:50.959 --> 00:05:54.681
+are participating in a one to many relationship with each other, it&#x27;s going to
+
+00:05:54.681 --> 00:05:58.308
+duplicate the data that&#x27;s necessary to sort of make every row look the same.
+
+00:05:58.478 --> 00:06:01.608
+Downside is it might indeed be taking up some additional space unless the database
+
+00:06:01.608 --> 00:06:03.478
+is smart and somehow using pointers or something.
+
+00:06:03.598 --> 00:06:07.946
+That underneath the hood to avoid the redundancy, but for my purposes this is
+
+00:06:07.946 --> 00:06:12.521
+actually quite nice because if I iterate over these rows as I could in Python, as
+
+00:06:12.521 --> 00:06:17.265
+we&#x27;ll eventually see, it&#x27;s just nice to have all the data you care about in each and
+
+00:06:17.265 --> 00:06:21.669
+every row even though it&#x27;s clearly redundant, but the data is not being stored
+
+00:06:21.669 --> 00:06:25.510
+redundantly in the data, it&#x27;s just temporarily being presented to me
+
+00:06:25.510 --> 00:06:26.978
+with this here redundancy.

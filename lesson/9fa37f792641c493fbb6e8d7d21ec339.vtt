@@ -1,0 +1,340 @@
+WEBVTT
+
+00:00:00.015 --> 00:00:02.701
+But there are other problems with this approach of using a
+
+00:00:02.701 --> 00:00:04.275
+recurrent neural network, as well.
+
+00:00:04.275 --> 00:00:08.861
+In particular, notice that every run of the neural network depends on the output of
+
+00:00:08.861 --> 00:00:09.855
+the previous step.
+
+00:00:09.855 --> 00:00:13.183
+And that was important for getting a sense for the sequence of words and the
+
+00:00:13.183 --> 00:00:14.715
+ordering of those particular words.
+
+00:00:14.715 --> 00:00:19.575
+But we can&#x27;t run this unit of the neural network until after we&#x27;ve calculated the
+
+00:00:19.575 --> 00:00:23.595
+hidden state from the run before it, from the previous input token.
+
+00:00:23.595 --> 00:00:27.885
+And what that means, is that it&#x27;s very difficult to parallelize this process.
+
+00:00:27.885 --> 00:00:32.032
+That as the input sequence get longer and longer, we might want to use parallelism
+
+00:00:32.032 --> 00:00:36.230
+to try and speed up this process of training the neural network and making sense of
+
+00:00:36.230 --> 00:00:37.545
+all of this language data.
+
+00:00:37.545 --> 00:00:41.383
+But it&#x27;s difficult to do that and it&#x27;s slow to do that with a recurrent neural
+
+00:00:41.383 --> 00:00:44.385
+network, because all of it needs to be performed in sequence.
+
+00:00:44.385 --> 00:00:47.970
+And that&#x27;s become an increasing challenge as we&#x27;ve started to get
+
+00:00:47.970 --> 00:00:49.845
+larger and larger language models.
+
+00:00:49.845 --> 00:00:53.675
+The more language data that we have available to us to use to train our machine
+
+00:00:53.675 --> 00:00:57.700
+learning models, the more accurate it can be, the better representation of language
+
+00:00:57.700 --> 00:01:00.851
+it can have, the better understanding it can have, and the better
+
+00:01:00.851 --> 00:01:02.015
+results that we can see.
+
+00:01:02.015 --> 00:01:06.227
+And so we&#x27;ve seen this growth of large language models that are using larger and
+
+00:01:06.227 --> 00:01:09.965
+larger datasets, but as a result, they take longer and longer to train.
+
+00:01:09.965 --> 00:01:15.183
+And so this problem, that recurrent neural networks are not easy to parallelize, has
+
+00:01:15.183 --> 00:01:16.985
+become an increasing problem.
+
+00:01:16.985 --> 00:01:21.007
+And as a result of that, that was one of the main motivations for a different
+
+00:01:21.007 --> 00:01:24.455
+architecture for thinking about how to deal with natural language.
+
+00:01:24.455 --> 00:01:27.065
+And that&#x27;s known as the Transformer architecture.
+
+00:01:27.375 --> 00:01:35.207
+And then last year, these guys, Vaswani et al. came along and said, you know, we now
+
+00:01:35.207 --> 00:01:42.838
+have this complicated architecture, where we are doing the old-style translation
+
+00:01:42.838 --> 00:01:50.278
+where we summarize everything into one vector, and then use that to generate a
+
+00:01:50.278 --> 00:01:52.185
+sequence of outputs.
+
+00:01:52.185 --> 00:01:59.141
+And we have this attention mechanism that tells us how much of various inputs to use
+
+00:01:59.141 --> 00:02:02.535
+in generating each element of the output.
+
+00:02:02.535 --> 00:02:05.545
+Is the first of those actually necessary?
+
+00:02:05.545 --> 00:02:11.147
+And so they published this lovely paper saying attention is all you need, that says,
+
+00:02:11.147 --> 00:02:16.215
+hey, you know that thing that you guys have added to this translation model.
+
+00:02:16.215 --> 00:02:21.542
+Not only is it a useful addition, but in fact, it can take the place
+
+00:02:21.542 --> 00:02:22.945
+of the original model.
+
+00:02:22.958 --> 00:02:26.719
+Well, what it&#x27;s going to need to do, is decide which values it&#x27;s
+
+00:02:26.719 --> 00:02:28.323
+going to pay attention to.
+
+00:02:28.323 --> 00:02:33.836
+And so the Attention mechanism will allow us to calculate some Attention scores for
+
+00:02:33.836 --> 00:02:39.416
+each word, some value corresponding to each word, determining how relevant is it for
+
+00:02:39.416 --> 00:02:42.273
+us to pay attention to that word right now.
+
+00:02:42.273 --> 00:02:47.070
+And in this case, when generating the fourth word of the output sequence, the most
+
+00:02:47.070 --> 00:02:51.985
+important words to pay attention to might be capital and Massachusetts, for example,
+
+00:02:51.985 --> 00:02:55.203
+that those words are going to be particularly relevant.
+
+00:02:55.203 --> 00:02:58.519
+And there are a number of different mechanisms that have been used in order to
+
+00:02:58.519 --> 00:02:59.923
+calculate these attention scores.
+
+00:02:59.923 --> 00:03:04.159
+It could be something as simple as a dot product to see how similar two vectors are,
+
+00:03:04.159 --> 00:03:08.143
+or we could train an entire neural network to calculate these Attention scores.
+
+00:03:08.143 --> 00:03:12.672
+But the key idea, is that during the training process for our neural network, we&#x27;re
+
+00:03:12.672 --> 00:03:15.673
+going to learn how to calculate these Attention scores.
+
+00:03:15.673 --> 00:03:21.292
+Our model is going to learn what is important to pay attention to in order to decide
+
+00:03:21.292 --> 00:03:23.233
+what the next word should be.
+
+00:03:23.233 --> 00:03:27.977
+So the result of all of this, calculating these Attention scores, is that we can
+
+00:03:27.977 --> 00:03:32.839
+calculate some value, some value for each input word, determining how important is
+
+00:03:32.839 --> 00:03:35.923
+it for us to pay attention to that particular value.
+
+00:03:35.923 --> 00:03:40.907
+And recall that each of these input words is also associated with one of these
+
+00:03:40.907 --> 00:03:46.084
+hidden state context vectors, capturing information about the sentence up to that
+
+00:03:46.084 --> 00:03:49.663
+point, but primarily focused on that word in particular.
+
+00:03:49.663 --> 00:03:53.992
+And so what we can now do, is if we have all of these vectors and we have values
+
+00:03:53.992 --> 00:03:58.105
+representing how important is it for us to pay attention to those particular
+
+00:03:58.105 --> 00:04:00.433
+vectors, is we can take a weighted average.
+
+00:04:00.433 --> 00:04:05.324
+We can take all of these vectors, multiply them by their Attention scores, and add
+
+00:04:05.324 --> 00:04:10.215
+them up to get some new vector value, which is going to represent the context from
+
+00:04:10.215 --> 00:04:14.092
+the input, but specifically paying attention to the words that we
+
+00:04:14.092 --> 00:04:15.583
+think are most important.
+
+00:04:15.833 --> 00:04:18.755
+And one of the first places this was really used, was in the
+
+00:04:18.755 --> 00:04:20.241
+field of machine translation.
+
+00:04:20.241 --> 00:04:24.518
+Here&#x27;s an example of a diagram from the paper that introduced this idea, which was
+
+00:04:24.518 --> 00:04:28.221
+focused on trying to translate English sentences into French sentences.
+
+00:04:28.221 --> 00:04:32.384
+So we have an input English sentence up along the top, and then along the left side,
+
+00:04:32.384 --> 00:04:34.911
+the output French equivalent of that same sentence.
+
+00:04:34.911 --> 00:04:40.223
+And what you see in all of these squares are the Attention scores visualized, where
+
+00:04:40.223 --> 00:04:43.551
+a lighter square indicates a higher Attention score.
+
+00:04:43.551 --> 00:04:47.913
+And what you&#x27;ll notice, is that there&#x27;s a strong correspondence between the French
+
+00:04:47.913 --> 00:04:49.881
+word and the equivalent English word.
+
+00:04:49.881 --> 00:04:54.388
+That the French word for agreement is really paying attention to the English word
+
+00:04:54.388 --> 00:04:58.227
+for agreement in order to decide what French word should be generated
+
+00:04:58.227 --> 00:04:59.451
+at that point in time.
+
+00:04:59.451 --> 00:05:01.791
+And sometimes you might pay attention to multiple words.
+
+00:05:01.791 --> 00:05:06.484
+If you look at the French word for economic, that&#x27;s primarily paying attention to
+
+00:05:06.484 --> 00:05:11.119
+the English word for economic, but also paying attention to the English word for
+
+00:05:11.119 --> 00:05:12.741
+European, in this case, too.
+
+00:05:12.741 --> 00:05:17.546
+And so Attention scores are very easy to visualize to get a sense for what is our
+
+00:05:17.546 --> 00:05:20.511
+machine learning model really paying attention to.
+
+00:05:20.511 --> 00:05:25.414
+What information is it using in order to determine what&#x27;s important and what&#x27;s not
+
+00:05:25.414 --> 00:05:28.863
+in order to determine what the ultimate output token should be.
+
+00:05:28.875 --> 00:05:32.830
+But what did we lose in this process by trying to parallelize this whole thing?
+
+00:05:32.830 --> 00:05:35.680
+Well, we&#x27;ve lost all notion of word ordering.
+
+00:05:35.680 --> 00:05:37.540
+The order of words is important.
+
+00:05:37.540 --> 00:05:41.589
+The sentence, Sherlock Holmes gave the book to Watson, has a different meaning than
+
+00:05:41.589 --> 00:05:43.540
+Watson gave the book to Sherlock Holmes.
+
+00:05:43.540 --> 00:05:47.380
+And so we want to keep track of that information about word position.
+
+00:05:47.380 --> 00:05:51.233
+In the recurrent neural network, that happened for us automatically, because we
+
+00:05:51.233 --> 00:05:55.280
+could run each word one at a time through the neural network, get the hidden state,
+
+00:05:55.280 --> 00:05:57.670
+pass it on to the next run of the neural network.
+
+00:05:57.670 --> 00:06:02.225
+But that&#x27;s not the case here with the Transformer, where each word is being
+
+00:06:02.225 --> 00:06:05.080
+processed independent of all of the other ones.
+
+00:06:05.080 --> 00:06:07.420
+So what are we going to do to try to solve that problem?
+
+00:06:07.420 --> 00:06:13.060
+One thing we can do, is add some kind of positional encoding to the input word.
+
+00:06:13.060 --> 00:06:16.943
+The positional encoding is some vector that represents the position of
+
+00:06:16.943 --> 00:06:18.330
+the word in the sentence.
+
+00:06:18.330 --> 00:06:21.250
+This is the first word, the second word, the third word, and so forth.
+
+00:06:21.250 --> 00:06:24.040
+We&#x27;re going to add that to the input word.
+
+00:06:24.040 --> 00:06:27.244
+And the result of that is going to be a vector that captures
+
+00:06:27.244 --> 00:06:28.900
+multiple pieces of information.
+
+00:06:28.900 --> 00:06:33.340
+It captures the input word itself, as well as where in the sentence it appears.
+
+00:06:33.340 --> 00:06:37.676
+The result of that, is we can pass the output of that addition, the addition of the
+
+00:06:37.676 --> 00:06:41.020
+input word and the positional encoding, into the neural network.
+
+00:06:41.020 --> 00:06:45.737
+That way the neural network knows the word and where it appears in the sentence, and
+
+00:06:45.737 --> 00:06:50.342
+can use both of those pieces of information to determine how best to represent the
+
+00:06:50.342 --> 00:06:53.785
+meaning of that word in the encoded representation at the end of it.

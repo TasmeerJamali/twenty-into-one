@@ -1,0 +1,232 @@
+WEBVTT
+
+00:00:00.024 --> 00:00:05.935
+So, as we said before, a variable is simply some way of storing information inside
+
+00:00:05.935 --> 00:00:06.944
+of a computer.
+
+00:00:06.944 --> 00:00:13.145
+But I&#x27;m curious, for those of you who are here, how would you describe a variable in
+
+00:00:13.145 --> 00:00:14.474
+a single sentence?
+
+00:00:14.474 --> 00:00:17.144
+Let&#x27;s say we have a contact application.
+
+00:00:17.144 --> 00:00:20.418
+We&#x27;re trying to store information about, let&#x27;s say, different
+
+00:00:20.418 --> 00:00:21.974
+people we&#x27;re in contact with.
+
+00:00:21.974 --> 00:00:27.874
+How would you describe what a variable is in a single sentence?
+
+00:00:27.874 --> 00:00:29.654
+I&#x27;m seeing a container.
+
+00:00:29.654 --> 00:00:30.904
+Certainly, that&#x27;s a good idea.
+
+00:00:30.904 --> 00:00:33.034
+A variable is a container for some value.
+
+00:00:33.034 --> 00:00:37.984
+It could hold some piece of information, like a number or a character.
+
+00:00:37.984 --> 00:00:40.054
+Any other ideas too?
+
+00:00:40.054 --> 00:00:43.534
+Containers, something like a group.
+
+00:00:43.534 --> 00:00:45.574
+I think that idea could work.
+
+00:00:45.574 --> 00:00:50.349
+It&#x27;s something like trying to put some piece of data, like a number or a character
+
+00:00:50.349 --> 00:00:54.949
+or even some word, into a particular container, maybe something we could call a
+
+00:00:54.949 --> 00:00:59.084
+group and often, if I could add on to the idea, is giving it some name.
+
+00:00:59.084 --> 00:01:02.564
+So I see someone else in the chat has said, it&#x27;s a name given to some value.
+
+00:01:02.564 --> 00:01:06.754
+So often we&#x27;ll have these containers that will have some values inside of them.
+
+00:01:06.754 --> 00:01:10.604
+And a variable allows us to give that value a name.
+
+00:01:10.604 --> 00:01:13.424
+So visually, you could think of a variable a bit like this.
+
+00:01:13.424 --> 00:01:16.864
+Let&#x27;s say we have a container represented by this black box here.
+
+00:01:16.864 --> 00:01:21.034
+And inside is some value, like this value 0.
+
+00:01:21.034 --> 00:01:25.897
+But it&#x27;s not quite a variable yet, really any place in our computer
+
+00:01:25.897 --> 00:01:27.494
+could have some value.
+
+00:01:27.494 --> 00:01:31.814
+But what makes this piece special is that it has a particular name.
+
+00:01:31.814 --> 00:01:36.717
+In this case, if we&#x27;re building a contacts application, we could say, this
+
+00:01:36.717 --> 00:01:38.374
+variable&#x27;s name is calls.
+
+00:01:38.374 --> 00:01:44.074
+So this variable, this container for some value, now has this name called calls.
+
+00:01:44.074 --> 00:01:46.754
+And calls could store really any particular value.
+
+00:01:46.754 --> 00:01:47.974
+That&#x27;s why it&#x27;s a variable.
+
+00:01:47.974 --> 00:01:50.054
+This value could change over time.
+
+00:01:50.250 --> 00:01:54.344
+If you want to create a variable, all you need to do is two things.
+
+00:01:54.344 --> 00:01:55.824
+First, you need to give it a type.
+
+00:01:55.824 --> 00:01:57.904
+The second thing you need to do is give it a name.
+
+00:01:57.904 --> 00:02:00.792
+Once you&#x27;ve done that and slapped a semicolon at the end of that line, you&#x27;ve
+
+00:02:00.792 --> 00:02:01.504
+created a variable.
+
+00:02:01.504 --> 00:02:04.044
+So here&#x27;s two examples.
+
+00:02:04.044 --> 00:02:07.414
+Int number; char letter;.
+
+00:02:07.414 --> 00:02:08.334
+What have I done here?
+
+00:02:08.334 --> 00:02:09.784
+I&#x27;ve created two variables.
+
+00:02:09.784 --> 00:02:11.864
+The first, the variable&#x27;s name is number.
+
+00:02:11.864 --> 00:02:16.504
+And number is capable of holding integer type values, because its type is int.
+
+00:02:16.504 --> 00:02:21.914
+Letter is another variable that can hold characters because its data type is char.
+
+00:02:21.914 --> 00:02:23.444
+Pretty straightforward, right?
+
+00:02:23.444 --> 00:02:27.497
+If you find yourself in a situation where you need to create multiple variables of
+
+00:02:27.497 --> 00:02:30.414
+the same type, you only need to specify the type name once.
+
+00:02:30.414 --> 00:02:33.274
+Then just list as many variables of that type as you need.
+
+00:02:33.274 --> 00:02:39.094
+So I could for example, here in this third line of code, say int height;, new line.
+
+00:02:39.094 --> 00:02:39.964
+Int width;.
+
+00:02:39.964 --> 00:02:40.964
+And that would work too.
+
+00:02:40.964 --> 00:02:44.404
+I&#x27;d still get two variables called height and width, each of which is an integer.
+
+00:02:44.404 --> 00:02:48.644
+But I&#x27;m allowed to, things to C syntax, consolidate it into a single line.
+
+00:02:48.644 --> 00:02:51.904
+Int height, width; It&#x27;s the same thing.
+
+00:02:51.904 --> 00:02:56.292
+I&#x27;ve created two variables, one called height one called width, both of which are
+
+00:02:56.292 --> 00:02:58.150
+capable of holding integer type values.
+
+00:02:58.447 --> 00:03:00.737
+Now this process might seem kind of silly.
+
+00:03:00.737 --> 00:03:02.527
+Why are we doing this in two lines of code?
+
+00:03:02.527 --> 00:03:03.817
+Is there a better way to do it?
+
+00:03:03.817 --> 00:03:04.667
+In fact, there is.
+
+00:03:04.667 --> 00:03:06.797
+Sometimes you might see this called initialization.
+
+00:03:06.797 --> 00:03:10.867
+It&#x27;s when you declare a variable and assign a value at the same time.
+
+00:03:10.867 --> 00:03:12.737
+This is actually a pretty common thing to do.
+
+00:03:12.737 --> 00:03:15.287
+When you create a variable, you usually want it to have some basic value.
+
+00:03:15.287 --> 00:03:16.747
+Even if it&#x27;s 0 or something.
+
+00:03:16.747 --> 00:03:18.597
+You just you give it a value.
+
+00:03:18.597 --> 00:03:20.777
+You can initialize a variable.
+
+00:03:20.777 --> 00:03:24.737
+Int number equals 17 is the same as the first two lines of code up above.
+
+00:03:24.737 --> 00:03:29.247
+Char letter equals h is the same as the third and fourth lines of code above.
+
+00:03:29.247 --> 00:03:33.011
+The most important takeaway here when we&#x27;re declaring and assigning variables is
+
+00:03:33.011 --> 00:03:36.117
+after we&#x27;ve declared it, notice I&#x27;m not using the data type again.
+
+00:03:36.117 --> 00:03:40.337
+I&#x27;m not saying int number equals 17 on the second line of code, for example.
+
+00:03:40.337 --> 00:03:41.707
+I&#x27;m just saying number equals 17.
+
+00:03:41.707 --> 00:03:44.681
+Again , re-declaring a variable after you&#x27;ve already declared it can
+
+00:03:44.681 --> 00:03:46.037
+lead to some weird consequence.
+
+00:03:46.037 --> 00:03:47.417
+So just be careful of that.

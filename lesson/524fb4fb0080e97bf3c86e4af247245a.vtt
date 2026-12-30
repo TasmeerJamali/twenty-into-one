@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.133 --> 00:00:01.373
+So for 6.
+
+00:00:01.833 --> 00:00:05.483
+SQL we want to list the names of the songs that are by Post Malone.
+
+00:00:06.013 --> 00:00:07.563
+So Post Malone is some artist.
+
+00:00:08.323 --> 00:00:11.073
+I&#x27;m going to go to 6.
+
+00:00:13.843 --> 00:00:17.103
+And so I know that I want the names of these songs.
+
+00:00:18.913 --> 00:00:20.923
+So I&#x27;m gonna select name from songs.
+
+00:00:22.363 --> 00:00:27.563
+But then I know that I want only songs that are by this artist.
+
+00:00:28.823 --> 00:00:36.023
+And so what column might I be looking for uh to filter by?
+
+00:00:37.223 --> 00:00:38.263
+And songs.
+
+00:00:46.213 --> 00:00:49.663
+Yeah, so I&#x27;m gonna be paying attention to this artist ID.
+
+00:00:50.803 --> 00:00:56.543
+I only want songs where the artist ID is equal to.
+
+00:00:57.873 --> 00:00:59.913
+The idea of whatever Post Malone is, right?
+
+00:00:59.993 --> 00:01:06.052
+So I don&#x27;t know that information right now, but I can do a nested select here to get
+
+00:01:06.052 --> 00:01:07.783
+that information for me.
+
+00:01:09.103 --> 00:01:12.413
+So how do I get the idea of Post Malone?
+
+00:01:14.233 --> 00:01:15.563
+Do you select ID?
+
+00:01:16.923 --> 00:01:20.763
+This time from artists, so the artist&#x27;s table.
+
+00:01:22.043 --> 00:01:25.213
+And then what is my wear condition here?
+
+00:01:29.533 --> 00:01:30.283
+Yeah, name?
+
+00:01:32.473 --> 00:01:34.703
+Equals and then the name of my artist.
+
+00:01:39.103 --> 00:01:43.053
+OK, and then my semicolon goes at the end of my statement here.
+
+00:01:44.318 --> 00:01:51.498
+So do 7 And so how would I go about getting the average energy?
+
+00:01:52.638 --> 00:01:53.218
+Here.
+
+00:02:01.368 --> 00:02:06.981
+Yeah, so I&#x27;m gonna use my keyword average here, ABG, and then the column that I
+
+00:02:06.981 --> 00:02:08.118
+want, so energy.
+
+00:02:09.388 --> 00:02:10.468
+From songs.
+
+00:02:11.698 --> 00:02:15.758
+And then I only want songs that are by Drake.
+
+00:02:17.398 --> 00:02:24.211
+So sort of like what we just did here with Post Malone, I&#x27;m gonna do where artist ID
+
+00:02:24.211 --> 00:02:29.808
+is equal to and then I want this to be whatever Drake&#x27;s artist ID is.
+
+00:02:30.468 --> 00:02:31.778
+Right, so.
+
+00:02:32.558 --> 00:02:34.818
+I&#x27;ll do something similar where I&#x27;m going to select.
+
+00:02:35.798 --> 00:02:38.068
+ID from artists.
+
+00:02:39.088 --> 00:02:43.288
+Where the name of the artist equals Drake.
+
+00:02:45.768 --> 00:02:53.284
+OK, so then hopefully that should give me the average energy of all the songs where
+
+00:02:53.284 --> 00:02:57.268
+the artist ID is equal to Drake&#x27;s artist ID.
+
+00:02:59.858 --> 00:02:59.868
+OK.
+
+00:03:01.958 --> 00:03:04.288
+And then it seems like we got 0.599.
+
+00:03:05.758 --> 00:03:05.768
+Great.
+
+00:03:07.208 --> 00:03:09.776
+So we saw an example using equals.
+
+00:03:09.776 --> 00:03:12.436
+And we all saw an example using IN.
+
+00:03:12.436 --> 00:03:18.283
+In general-- if you want just a rule of thumb to follow-- if you&#x27;re looking to see
+
+00:03:18.283 --> 00:03:24.202
+if some id is part of a list of ids, or part of a set of ids that is more than one,
+
+00:03:24.202 --> 00:03:25.486
+you should use IN.
+
+00:03:25.486 --> 00:03:31.346
+IN is good for checking if something is inside of more than one item, let&#x27;s say.
+
+00:03:31.346 --> 00:03:35.276
+Equals, though, is good if you know you have only one id.
+
+00:03:35.276 --> 00:03:40.016
+Let&#x27;s say I have an id equal to 23 or equal to 25.
+
+00:03:40.016 --> 00:03:42.056
+That&#x27;s a good place for equals.

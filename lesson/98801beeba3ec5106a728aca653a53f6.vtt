@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.921
+I want to talk about speculative parallelism for a little bit, because that&#x27;s kind
+
+00:00:04.921 --> 00:00:07.553
+of what you need to make the code go fast.
+
+00:00:07.553 --> 00:00:14.603
+So if you look at code like alpha beta, it turns out that it&#x27;s inherently serial.
+
+00:00:14.603 --> 00:00:23.093
+That is, if you try to do things in parallel, then you missed the cutoffs.
+
+00:00:23.093 --> 00:00:29.783
+And if you missed the cutoffs, then you start doing work that you wouldn&#x27;t
+
+00:00:29.783 --> 00:00:31.863
+necessarily need to do.
+
+00:00:31.863 --> 00:00:37.989
+And so the only way to sort of make this type of code run fast
+
+00:00:37.989 --> 00:00:40.163
+is to use speculation.
+
+00:00:40.163 --> 00:00:46.133
+Which is to say, that you&#x27;re going to guess that you can do stuff in parallel and
+
+00:00:46.133 --> 00:00:51.293
+it&#x27;ll be worthwhile, and then, occasionally, you&#x27;re going to be wrong.
+
+00:00:51.293 --> 00:00:57.333
+But the trick is, well, how do you minimize the wasted effort when things go wrong?
+
+00:00:57.333 --> 00:01:06.383
+So let&#x27;s just take a look at a very simple example of speculative parallelism, which
+
+00:01:06.383 --> 00:01:08.208
+is thresholding a sum.
+
+00:01:08.208 --> 00:01:13.254
+So that&#x27;s a classic instance of speculative parallelism.
+
+00:01:13.254 --> 00:01:18.722
+It occurs when our program spawns some parallel work that might not be performed in
+
+00:01:18.722 --> 00:01:19.974
+a serial execution.
+
+00:01:19.974 --> 00:01:25.754
+So you&#x27;re performing it, anticipating that you&#x27;re probably going to need to do it.
+
+00:01:25.754 --> 00:01:32.211
+And then, typically, what you want to do is have some way of backing out if you
+
+00:01:32.211 --> 00:01:36.134
+discover that you didn&#x27;t need to do it that way.
+
+00:01:36.134 --> 00:01:40.274
+Have some way of making sure that you don&#x27;t do any more.
+
+00:01:40.274 --> 00:01:47.352
+So basic rule of speculation is, don&#x27;t spawn speculative work unless there&#x27;s little
+
+00:01:47.352 --> 00:01:54.004
+other opportunity for parallelism and there&#x27;s a good chance it will be needed.
+
+00:01:54.004 --> 00:02:01.581
+So one of the things I&#x27;ve seen, in research papers, no less, is people who say, oh,
+
+00:02:01.581 --> 00:02:08.793
+I&#x27;m going to have a calculation where I&#x27;m trying to find, say, the minimum of a
+
+00:02:08.793 --> 00:02:10.254
+bunch of values.
+
+00:02:10.254 --> 00:02:18.174
+And so I&#x27;m going to spawn off n things, each of which is looking for the minimum.
+
+00:02:18.174 --> 00:02:22.619
+As soon as the minimum one comes back, I&#x27;m going to retract
+
+00:02:22.619 --> 00:02:24.654
+all the other computations.
+
+00:02:24.654 --> 00:02:27.834
+And I&#x27;m going to get super linear speed up that way.
+
+00:02:27.834 --> 00:02:33.924
+Because in the serial execution, I might have done the longer one first.
+
+00:02:33.924 --> 00:02:38.574
+And maybe the minimum is not the first one or whatever.
+
+00:02:38.574 --> 00:02:43.314
+And so they claim super linear speedup by doing speculative parallelism.
+
+00:02:43.314 --> 00:02:50.754
+But that&#x27;s not really a good example, because there was a better serial code.
+
+00:02:50.754 --> 00:02:54.930
+If that was really a good way of doing it, they should have been doing what&#x27;s called
+
+00:02:54.930 --> 00:02:59.056
+dovetailing, which is doing a little bit of this computation, a little bit of this,
+
+00:02:59.056 --> 00:03:02.784
+a little bit of this, a little bit of this, et cetera, and then going back.
+
+00:03:02.784 --> 00:03:07.044
+That would have been a better algorithm for which you would then use it.

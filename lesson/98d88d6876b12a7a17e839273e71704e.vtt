@@ -1,0 +1,262 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.845
+First one is to look at what&#x27;s called the confusion matrix.
+
+00:00:03.845 --> 00:00:04.675
+What does that mean?
+
+00:00:04.675 --> 00:00:08.855
+It says for this, one of these classifiers for example, the solid line.
+
+00:00:08.855 --> 00:00:12.825
+Here are the predictions, based on the solid line of whether they would be more
+
+00:00:12.825 --> 00:00:14.635
+likely to be Democrat or Republican.
+
+00:00:14.635 --> 00:00:17.185
+And here is the actual label.
+
+00:00:17.185 --> 00:00:18.505
+Same thing for the dashed line.
+
+00:00:18.505 --> 00:00:24.835
+And that diagonal is important because those are the correctly labeled results.
+
+00:00:24.835 --> 00:00:25.635
+Right?
+
+00:00:25.635 --> 00:00:29.697
+It correctly, in the solid line case, gets all of the correct
+
+00:00:29.697 --> 00:00:31.495
+labelings of the Democrats.
+
+00:00:31.495 --> 00:00:33.175
+It gets half of the Republicans right.
+
+00:00:33.175 --> 00:00:38.795
+But it has some where it&#x27;s actually Republican, but it labels it as a Democrat.
+
+00:00:38.795 --> 00:00:41.675
+That, we&#x27;d like to be really large.
+
+00:00:41.675 --> 00:00:45.975
+And in fact, it leads to a natural measure called the accuracy.
+
+00:00:45.975 --> 00:00:49.745
+Which is, just to go back to that, we say that these are true positives.
+
+00:00:49.745 --> 00:00:53.165
+Meaning, I labeled it as being an instance, and it really is.
+
+00:00:53.165 --> 00:00:54.425
+These are true negatives.
+
+00:00:54.425 --> 00:00:57.425
+I label it as not being an instance, and it really isn&#x27;t.
+
+00:00:57.425 --> 00:01:00.545
+And then these are the false positives.
+
+00:01:00.545 --> 00:01:03.935
+I labeled it as being an instance and it&#x27;s not, and these are the false negatives.
+
+00:01:03.935 --> 00:01:06.775
+I labeled it as not being an instance, and it is.
+
+00:01:06.775 --> 00:01:11.197
+And an easy way to measure it is to look at the correct labels over
+
+00:01:11.197 --> 00:01:12.385
+all of the labels.
+
+00:01:12.385 --> 00:01:15.915
+The true positives and the true negatives, the ones I got right.
+
+00:01:15.915 --> 00:01:20.500
+And in that case, both models come up with a value of 0.7.
+
+00:01:20.500 --> 00:01:25.230
+And finally, two other examples are called sensitivity and specificity.
+
+00:01:25.230 --> 00:01:29.990
+Sensitivity basically tells you what percentage did I correctly find.
+
+00:01:29.990 --> 00:01:34.080
+And specificity said what percentage did I correctly reject.
+
+00:01:34.080 --> 00:01:38.620
+And I show you this because this is where the trade-off comes in.
+
+00:01:38.620 --> 00:01:43.517
+If sensitivity is how many did I correctly label out of those that I both correctly
+
+00:01:43.517 --> 00:01:48.236
+labeled and incorrectly labeled as being negative, how many them did I correctly
+
+00:01:48.236 --> 00:01:50.360
+label as being the kind that I want?
+
+00:01:50.360 --> 00:01:53.690
+I can make sensitivity 1.
+
+00:01:53.690 --> 00:01:56.470
+Label everything is the thing I&#x27;m looking for.
+
+00:01:56.470 --> 00:01:57.090
+Great.
+
+00:01:57.090 --> 00:01:58.520
+Everything is correct.
+
+00:01:58.520 --> 00:02:02.120
+But the specificity will be 0.
+
+00:02:02.120 --> 00:02:05.400
+Because I&#x27;ll have a bunch of things incorrectly labeled.
+
+00:02:05.400 --> 00:02:09.840
+I could make the specificity 1, reject everything.
+
+00:02:09.840 --> 00:02:11.790
+Say nothing as an instance.
+
+00:02:11.790 --> 00:02:19.053
+True negatives goes to 1, and I&#x27;m in a great place there, but my
+
+00:02:19.053 --> 00:02:21.550
+sensitivity goes to 0.
+
+00:02:21.550 --> 00:02:22.510
+I&#x27;ve got a trade-off.
+
+00:02:22.510 --> 00:02:27.496
+As I think about the machine learning algorithm I&#x27;m using and my choice of that
+
+00:02:27.496 --> 00:02:32.544
+classifier, I&#x27;m going to see a trade off where I can increase specificity at the
+
+00:02:32.544 --> 00:02:34.690
+cost of sensitivity or vice versa.
+
+00:02:34.912 --> 00:02:39.342
+So we can change the cutoff.
+
+00:02:39.342 --> 00:02:46.303
+That leads to a really important concept of something called
+
+00:02:46.303 --> 00:02:50.712
+the Receiver Operating Characteristic.
+
+00:02:50.712 --> 00:02:54.755
+And it&#x27;s a funny name, having to do with it originally going
+
+00:02:54.755 --> 00:02:56.372
+back to radio receivers.
+
+00:02:56.372 --> 00:02:57.432
+But we can ignore that.
+
+00:02:59.962 --> 00:03:06.922
+The goal here is to say, suppose I don&#x27;t want to make a decision about where the
+
+00:03:06.922 --> 00:03:13.970
+cutoff is, but I want to look at, in some sense, all possible cutoffs and look at
+
+00:03:13.970 --> 00:03:15.362
+the shape of it.
+
+00:03:17.882 --> 00:03:21.572
+And that&#x27;s what this code is designed to do.
+
+00:03:21.572 --> 00:03:31.832
+So the way it works is I&#x27;ll take a training set and a test set, usual thing.
+
+00:03:31.832 --> 00:03:34.372
+I&#x27;ll build one model.
+
+00:03:34.372 --> 00:03:38.662
+And that&#x27;s an important thing, that there&#x27;s only one model getting built.
+
+00:03:38.662 --> 00:03:42.612
+And then I&#x27;m going to vary p.
+
+00:03:42.612 --> 00:03:48.820
+And I&#x27;m going to call apply model with the same model
+
+00:03:48.820 --> 00:03:58.612
+and the same test set, but different p&#x27;s and keep track of all of those results.
+
+00:04:03.372 --> 00:04:08.432
+I&#x27;m then going to plot a two-dimensional plot.
+
+00:04:08.432 --> 00:04:11.972
+The y-axis will have sensitivity.
+
+00:04:15.212 --> 00:04:19.322
+And the x-axis will have one minus specificity.
+
+00:04:30.642 --> 00:04:33.072
+So I am accumulating a bunch of results.
+
+00:04:34.310 --> 00:04:36.890
+What does this green line represent, do you think?
+
+00:04:44.370 --> 00:04:49.830
+The green line represents a random classifier.
+
+00:04:54.280 --> 00:05:00.278
+I flip a coin and I just classify something positive or negative, depending on the
+
+00:05:00.278 --> 00:05:02.400
+heads or tails, in this case.
+
+00:05:07.220 --> 00:05:18.542
+So now we can look at an interesting region, which is this region, the area between
+
+00:05:18.542 --> 00:05:23.180
+the curve and a random classifier.
+
+00:05:23.180 --> 00:05:26.050
+And that sort of tells me how much better I am than random.
+
+00:05:29.800 --> 00:05:36.210
+I can look at the whole area, the area under the curve.
+
+00:05:38.730 --> 00:05:43.680
+And that&#x27;s this, the area under the Receiver Operating Curve.
+
+00:05:48.700 --> 00:05:56.560
+In the best of all worlds, the curve would be 1.
+
+00:05:56.560 --> 00:05:58.690
+That would be a perfect classifier.
+
+00:06:01.450 --> 00:06:03.510
+In the worst of all worlds, it would be 0.
+
+00:06:03.510 --> 00:06:08.590
+But it&#x27;s never 0 because we don&#x27;t do worse than 0.5.
+
+00:06:08.590 --> 00:06:10.570
+We hope not to do worse than random.
+
+00:06:10.570 --> 00:06:13.720
+If so, we just reverse our predictions.
+
+00:06:13.720 --> 00:06:16.240
+And then we&#x27;re better than random.
+
+00:06:16.240 --> 00:06:20.150
+So random is as bad as you can do, really.
+
+00:06:20.150 --> 00:06:23.000
+And so this is a very important concept.
+
+00:06:23.000 --> 00:06:29.332
+And it lets us evaluate how good a classifier is independently of what we choose to
+
+00:06:29.332 --> 00:06:30.400
+be the cutoff.

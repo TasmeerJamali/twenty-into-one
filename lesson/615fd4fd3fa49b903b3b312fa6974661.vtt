@@ -1,0 +1,346 @@
+WEBVTT
+
+00:00:01.738 --> 00:00:05.468
+Distributed algorithms, OK, so what are they?
+
+00:00:05.468 --> 00:00:11.179
+So now instead of having algorithms that run on a typical computer, you&#x27;re going to
+
+00:00:11.179 --> 00:00:14.758
+have algorithms that run on a network of processors.
+
+00:00:14.758 --> 00:00:18.733
+Or it could be on one machine that has multiple processors,
+
+00:00:18.733 --> 00:00:20.688
+multi processors that memory.
+
+00:00:25.328 --> 00:00:28.728
+Much of computing is distributed algorithms now.
+
+00:00:28.728 --> 00:00:36.157
+They solve problems like communication on the internet, data management over a
+
+00:00:36.157 --> 00:00:43.300
+network, allocating resources in a network setting, synchronizing, reaching
+
+00:00:43.300 --> 00:00:48.348
+agreement among different agents at remote locations.
+
+00:00:48.348 --> 00:00:52.513
+So these are all distributed problems, not things that you just
+
+00:00:52.513 --> 00:00:53.968
+solve on one computer.
+
+00:00:53.968 --> 00:01:00.690
+The kinds of algorithms you design for these settings have to work under extremely
+
+00:01:00.690 --> 00:01:07.495
+difficult platforms because what you have is concurrent activity that&#x27;s going on at
+
+00:01:07.495 --> 00:01:12.578
+many locations, many processors doing things at the same time.
+
+00:01:12.578 --> 00:01:17.328
+And you don&#x27;t know exactly when everybody&#x27;s going to perform their activities.
+
+00:01:17.328 --> 00:01:21.448
+You can have different sorts of timing uncertainty.
+
+00:01:21.448 --> 00:01:24.368
+The order of events isn&#x27;t clear.
+
+00:01:24.368 --> 00:01:28.188
+There could be inputs that arrive at different locations.
+
+00:01:28.188 --> 00:01:32.893
+And then you also have to deal with failure and recovery of some of the processors
+
+00:01:32.893 --> 00:01:35.878
+or some of the channels involved in the computation.
+
+00:01:35.878 --> 00:01:38.573
+You don&#x27;t think of any of this when you&#x27;re just trying to run an
+
+00:01:38.573 --> 00:01:39.668
+algorithm on one computer.
+
+00:01:42.278 --> 00:01:45.348
+So distributed algorithms can be pretty complicated.
+
+00:01:45.348 --> 00:01:47.568
+It&#x27;s not easy to design them.
+
+00:01:47.568 --> 00:01:51.428
+And after you design them, you still have to make sure they&#x27;re correct.
+
+00:01:51.428 --> 00:01:55.088
+So there are issues involved in proving them correct and analyzing them.
+
+00:01:55.208 --> 00:01:59.249
+OK so you have processes at the nodes of a graph, like I just said.
+
+00:01:59.249 --> 00:02:02.809
+They communicate using messages.
+
+00:02:02.809 --> 00:02:07.923
+So think of each process as not knowing who his neighbors are, not knowing anything
+
+00:02:07.923 --> 00:02:08.909
+about the graph.
+
+00:02:08.909 --> 00:02:10.059
+So what do they have?
+
+00:02:10.059 --> 00:02:10.969
+They have ports.
+
+00:02:10.969 --> 00:02:16.633
+You could say they have output ports, on which they could send a message, and then
+
+00:02:16.633 --> 00:02:19.879
+some input ports on which messages can come in.
+
+00:02:19.879 --> 00:02:25.639
+So in general, the process doesn&#x27;t know who the ports are connected to.
+
+00:02:25.639 --> 00:02:30.779
+It just has local names for the ports, like one, two, three, up to the degree.
+
+00:02:30.779 --> 00:02:36.169
+If you have any questions just stop me and ask, if something&#x27;s not clear.
+
+00:02:36.169 --> 00:02:37.779
+Otherwise I&#x27;ll go pretty fast.
+
+00:02:37.779 --> 00:02:39.489
+And I know that none of this is familiar.
+
+00:02:42.599 --> 00:02:48.049
+So in general, the processes don&#x27;t have to be distinguishable at all.
+
+00:02:48.049 --> 00:02:51.768
+So they don&#x27;t have to have special unique identifiers so you
+
+00:02:51.768 --> 00:02:53.689
+could tell the processes apart.
+
+00:02:53.689 --> 00:02:55.979
+They could be completely identical.
+
+00:02:55.979 --> 00:03:00.349
+Well if they have different numbers of ports, they&#x27;re not exactly identical.
+
+00:03:00.349 --> 00:03:03.560
+They certainly know how many ports they have, and release the local
+
+00:03:03.560 --> 00:03:04.519
+names for the ports.
+
+00:03:08.299 --> 00:03:10.879
+Good so these are processes sitting at the nodes of the graph.
+
+00:03:10.879 --> 00:03:12.329
+What do they do?
+
+00:03:12.329 --> 00:03:13.469
+So they execute.
+
+00:03:13.469 --> 00:03:17.879
+And we talk about an execution of this network.
+
+00:03:17.879 --> 00:03:24.292
+It goes in synchronous rounds, and every round, every process looks at its state,
+
+00:03:24.292 --> 00:03:29.439
+and decides what messages it&#x27;s going to send on all of the ports.
+
+00:03:29.439 --> 00:03:32.399
+So it could send different messages on different ports.
+
+00:03:35.089 --> 00:03:39.691
+So then what happens is all the messages that the processes decide to send get put
+
+00:03:39.691 --> 00:03:43.789
+onto the channels and they get delivered to the process at the other end.
+
+00:03:43.789 --> 00:03:47.499
+So the process of the other end is in some state.
+
+00:03:47.499 --> 00:03:49.069
+All these messages come in.
+
+00:03:49.069 --> 00:03:51.819
+It updates its state, based on the arriving messages.
+
+00:03:51.819 --> 00:03:54.729
+So it changes state in response to whatever comes in.
+
+00:03:55.333 --> 00:03:59.281
+OK the two models here are synchronous distributed
+
+00:03:59.281 --> 00:04:03.096
+networks, and asynchronous distributed networks.
+
+00:04:03.096 --> 00:04:08.147
+The problems I&#x27;ll look at in the synchronous setting are a simple problem of leader
+
+00:04:08.147 --> 00:04:11.676
+election, which is a symmetry breaking problem, basically.
+
+00:04:11.676 --> 00:04:17.348
+Maximal independence set problem, and then a couple of problems that should look
+
+00:04:17.348 --> 00:04:22.808
+familiar to you from the settings of this class, establishing structures like
+
+00:04:22.808 --> 00:04:26.636
+breadth-first spanning trees and shortest paths trees.
+
+00:04:26.636 --> 00:04:31.069
+In the asynchronous case I&#x27;ll revisit these last two problems, setting up
+
+00:04:31.069 --> 00:04:33.376
+breadth-first and shortest path trees.
+
+00:04:33.376 --> 00:04:37.706
+OK so I mentioned something about modeling in proofs and analysis.
+
+00:04:37.706 --> 00:04:42.855
+Turns out, getting the formal models right and getting real proofs tends to be
+
+00:04:42.855 --> 00:04:47.080
+pretty important for distributed algorithms because with all the
+
+00:04:47.080 --> 00:04:49.456
+stuff going on, they&#x27;re complicated.
+
+00:04:49.456 --> 00:04:52.306
+And it&#x27;s easy to make mistakes.
+
+00:04:52.306 --> 00:04:57.596
+The kinds of models that we use are interacting state machines, inputs and outputs.
+
+00:04:57.596 --> 00:04:59.916
+They send each other messages.
+
+00:04:59.916 --> 00:05:04.118
+But the kinds of proofs you do typically use invariants, a technique that you&#x27;re
+
+00:05:04.118 --> 00:05:05.956
+very familiar with from this class.
+
+00:05:05.956 --> 00:05:08.946
+You can still use them in a distributed setting.
+
+00:05:08.946 --> 00:05:12.186
+And you still prove them the same way, by induction.
+
+00:05:12.186 --> 00:05:17.271
+Something else that comes up a lot in the distributed setting is modeling and proofs
+
+00:05:17.271 --> 00:05:18.966
+using levels of abstraction.
+
+00:05:18.966 --> 00:05:22.094
+You might want to give an abstract description of an algorithm and
+
+00:05:22.094 --> 00:05:23.136
+prove that that works.
+
+00:05:23.136 --> 00:05:28.583
+And then you have a very detailed, complicated, lower level description that you can
+
+00:05:28.583 --> 00:05:31.566
+prove implements the higher level description.
+
+00:05:31.566 --> 00:05:33.736
+That&#x27;s another popular technique.
+
+00:05:33.736 --> 00:05:35.946
+You use different kinds of complexity measures.
+
+00:05:35.946 --> 00:05:42.402
+For time complexity, you would measure rounds if it&#x27;s the synchronous model, or some
+
+00:05:42.402 --> 00:05:46.936
+approximation to real time, if it&#x27;s the asynchronous model.
+
+00:05:46.936 --> 00:05:51.301
+You also count communication, either the number of messages you send, or the total
+
+00:05:51.301 --> 00:05:53.696
+number of bits that you send in an algorithm.
+
+00:05:53.996 --> 00:05:57.886
+Applications, well suppose you construct a tree like this.
+
+00:05:57.886 --> 00:06:01.196
+And process i0 now wants to use it to communicate.
+
+00:06:01.196 --> 00:06:04.556
+It wants to send a whole batch of messages to all the other nodes.
+
+00:06:04.556 --> 00:06:06.726
+It can just send them now on the tree.
+
+00:06:06.726 --> 00:06:10.976
+It&#x27;s an easy way to make sure messages reach everybody else in the network.
+
+00:06:10.976 --> 00:06:16.316
+Just send them on the edges of the breadth-first spanning tree.
+
+00:06:16.316 --> 00:06:22.772
+So now the messages, each individual message takes at most n message instances along
+
+00:06:22.772 --> 00:06:28.306
+the edges of the tree, because you only have to traverse the tree edges.
+
+00:06:28.306 --> 00:06:32.656
+No more dependence on the total number of edges in the network.
+
+00:06:32.656 --> 00:06:37.016
+And in fact, you can save time by pipelining a series of messages.
+
+00:06:37.016 --> 00:06:40.146
+So you can send them one round after the other.
+
+00:06:44.916 --> 00:06:48.476
+The other way, suppose you want to compute something globally.
+
+00:06:48.476 --> 00:06:51.606
+Suppose everybody starts with some initial value.
+
+00:06:51.606 --> 00:06:57.243
+And process i0 is going to try to determine the value of some function of
+
+00:06:57.243 --> 00:07:03.266
+everybody&#x27;s initial value, like the minimum or maximum or the sum or anything.
+
+00:07:03.266 --> 00:07:09.646
+Well you can do this while convergecasting on an already built BFS tree.
+
+00:07:09.646 --> 00:07:15.026
+So everybody can just send their information up the tree, and i0 can collect it all.
+
+00:07:15.026 --> 00:07:20.540
+In general, you can accumulate, you can do data aggregation as you go up the paths
+
+00:07:20.540 --> 00:07:21.346
+of the tree.
+
+00:07:21.346 --> 00:07:26.646
+So the message size doesn&#x27;t blow up.
+
+00:07:26.646 --> 00:07:31.102
+So if you want, for example, the sum of everybody&#x27;s values, everybody just sends
+
+00:07:31.102 --> 00:07:32.996
+their values up in a convergecast.
+
+00:07:32.996 --> 00:07:38.286
+And each node computes the sum of all the values in its sub-tree.
+
+00:07:38.286 --> 00:07:39.907
+So this is pretty efficient.

@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.933
+But you might be asking, what is a programming language, actually, anyway?
+
+00:00:02.933 --> 00:00:06.723
+Well, it turns out a programming language is something that we humans have created
+
+00:00:06.723 --> 00:00:09.773
+to actually talk to computers and have them solve problems for us.
+
+00:00:09.773 --> 00:00:12.597
+And you might have heard of lines of code, things that actually
+
+00:00:12.597 --> 00:00:13.763
+tell computers what to do.
+
+00:00:13.763 --> 00:00:17.400
+And you may have heard of programs being lines and lines and lines of code, telling
+
+00:00:17.400 --> 00:00:19.723
+computers step by step what it is we want them to do.
+
+00:00:19.723 --> 00:00:24.834
+And you might have heard as well there are other languages you could learn, like C,
+
+00:00:24.834 --> 00:00:27.113
+like Python, like R, like JavaScript.
+
+00:00:27.113 --> 00:00:30.383
+And so you could be asking yourself, why would I learn R?
+
+00:00:30.383 --> 00:00:35.543
+Well, R, it turns out, is this language built from the ground up to work with data.
+
+00:00:35.543 --> 00:00:40.297
+And so, if you are interested in data or some of these fields here, like data
+
+00:00:40.297 --> 00:00:45.483
+science, data visualization, research, or statistics, R could be a language for you.
+
+00:00:45.483 --> 00:00:50.507
+And although this course won&#x27;t actually teach data science or statistics or the math
+
+00:00:50.507 --> 00:00:54.753
+behind them, you will emerge being able to use R for these disciplines.
+
+00:00:54.958 --> 00:00:58.958
+Also, a question about why would you use R instead of Python-- well, Python tends to
+
+00:00:58.958 --> 00:01:02.725
+be this really big language that can be used for lots and lots of things.
+
+00:01:02.725 --> 00:01:07.686
+When you think of libraries in Python, like NumPy, you can certainly do work like
+
+00:01:07.686 --> 00:01:10.075
+you would do in R with those libraries.
+
+00:01:10.075 --> 00:01:13.525
+RStudio, though, is more of a precise tool.
+
+00:01:13.525 --> 00:01:17.403
+It&#x27;s built from the ground up to work with data, whereas Python is more of a general
+
+00:01:17.403 --> 00:01:19.435
+tool for solving lots of different problems.
+
+00:01:19.435 --> 00:01:22.532
+R then comes with some optimizations that make working with
+
+00:01:22.532 --> 00:01:24.055
+data little more efficiently.
+
+00:01:24.055 --> 00:01:29.434
+But in general, you could use either Python, with NumPy or other libraries, or R to
+
+00:01:29.434 --> 00:01:30.688
+work with data overall.
+
+00:01:30.719 --> 00:01:35.245
+Now data frames are a convenient way in R to store data in terms
+
+00:01:35.245 --> 00:01:36.659
+of rows and columns.
+
+00:01:36.659 --> 00:01:43.019
+So I have here a table-- really a data frame that stores data in rows and columns.
+
+00:01:43.019 --> 00:01:47.459
+I have here two columns, one called name and one called distance.
+
+00:01:47.459 --> 00:01:52.642
+And each of my rows represents, in this case, a man-made spacecraft exploring the
+
+00:01:52.642 --> 00:01:54.689
+furthest reaches of outer space.
+
+00:01:54.689 --> 00:02:00.516
+So I have here Voyager 1, which is a probe that is currently about 163 astronomical
+
+00:02:00.516 --> 00:02:06.273
+units away from Earth, Voyager 2, which is 136 astronomical units away from Earth,
+
+00:02:06.273 --> 00:02:11.833
+and Pioneer 10, which is, right now, about 80 astronomical units away from Earth.
+
+00:02:11.928 --> 00:02:17.043
+This code somebody else has written and that we can use is called a package, and we
+
+00:02:17.043 --> 00:02:22.158
+get packages that we can use from the CRAN, or the Comprehensive R Archive Network.
+
+00:02:22.158 --> 00:02:26.058
+You can also download the R code from the CRAN itself.
+
+00:02:26.058 --> 00:02:30.313
+Now we&#x27;ll focus today on the tidyverse, which is a package or really
+
+00:02:30.313 --> 00:02:31.878
+a collection of packages.
+
+00:02:31.878 --> 00:02:36.402
+Among them these-- one called dplyr to transform data, one called ggplot2 to
+
+00:02:36.402 --> 00:02:41.224
+visualize data, one called stringr to work with character strings, and one called
+
+00:02:41.224 --> 00:02:45.928
+tidyr to actually tidy our data in the underlying structure that it might have.
+
+00:02:46.029 --> 00:02:49.949
+Now, we just talked about the idea of making our code more readable.
+
+00:02:49.949 --> 00:02:54.869
+And it turns out that R comes with a feature that can let me do just that.
+
+00:02:54.869 --> 00:03:00.088
+I can actually leave myself some notes to self called comments that will help me
+
+00:03:00.088 --> 00:03:03.089
+understand my code using the English language.
+
+00:03:03.089 --> 00:03:07.908
+So if I want to write a comment, or a note to myself, in my code, I can do so by
+
+00:03:07.908 --> 00:03:10.679
+typing this hashtag here, followed by a space.
+
+00:03:10.679 --> 00:03:12.749
+And I can then type the comment I want to type.
+
+00:03:12.749 --> 00:03:19.668
+I could say maybe this line asks user, this line asks user for, asks user for name,
+
+00:03:19.668 --> 00:03:20.919
+just like this.
+
+00:03:20.919 --> 00:03:24.329
+And the next line, well, what does this line of code do?
+
+00:03:24.329 --> 00:03:29.099
+This line of code says hello to user, just like that.
+
+00:03:29.099 --> 00:03:33.259
+Now, comments, by convention, go on the line above, the line of
+
+00:03:33.259 --> 00:03:35.109
+code they are talking about.
+
+00:03:35.109 --> 00:03:40.469
+So in this case, I know this comment on line 1 refers to the code on line 2.
+
+00:03:40.469 --> 00:03:45.359
+And this comment on line 4 refers to the line of code on line 5.
+
+00:03:45.359 --> 00:03:48.719
+But comments are very helpful when you actually are working on a larger project.
+
+00:03:48.719 --> 00:03:49.619
+You come back later.
+
+00:03:49.619 --> 00:03:50.699
+Don&#x27;t know what you did.
+
+00:03:50.699 --> 00:03:56.900
+Comments can then help you understand exactly what to do, and what you had done
+
+00:03:56.900 --> 00:03:57.250
+prior as well.

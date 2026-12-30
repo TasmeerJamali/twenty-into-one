@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.016 --> 00:00:04.515
+But here we have this three randomly hardcoded, that is, typed
+
+00:00:04.515 --> 00:00:06.256
+explicitly into my code.
+
+00:00:06.256 --> 00:00:09.976
+And it&#x27;s totally not a big deal when your code is only two lines.
+
+00:00:09.976 --> 00:00:13.070
+But imagine that this is a much bigger program with dozens or
+
+00:00:13.070 --> 00:00:14.236
+even hundreds of lines.
+
+00:00:14.236 --> 00:00:18.196
+And imagine that one of those lines just has a three in there somewhere.
+
+00:00:18.196 --> 00:00:20.356
+You&#x27;re never going to find that three very easily.
+
+00:00:20.356 --> 00:00:24.756
+And it&#x27;s going to be very easily overlooked by you or colleagues or others that
+
+00:00:24.756 --> 00:00:28.766
+you&#x27;ve hardcoded some magic value like a three right there in your code.
+
+00:00:28.766 --> 00:00:33.108
+So it tends to be best practice, not just in Python but other languages as well, any
+
+00:00:33.108 --> 00:00:37.243
+time you have what is essentially a constant, like a number three that shouldn&#x27;t
+
+00:00:37.243 --> 00:00:41.585
+ever change, is to at least let it bubble up, surface it to the top of your code, so
+
+00:00:41.585 --> 00:00:44.686
+that it&#x27;s just obvious what your code&#x27;s constant values are.
+
+00:00:44.686 --> 00:00:46.216
+And so, by that I mean this.
+
+00:00:46.216 --> 00:00:50.610
+At the top of this file, it would probably be a little clearer to colleagues, and
+
+00:00:50.610 --> 00:00:54.949
+frankly, me tomorrow after I&#x27;ve forgotten what I did today, to define a variable
+
+00:00:54.949 --> 00:00:56.956
+like meows and set it equal to three.
+
+00:00:56.956 --> 00:01:01.898
+And then, instead of hardcoding three here or even lower in a much bigger program,
+
+00:01:01.898 --> 00:01:05.876
+let me just go ahead and pass in that variable&#x27;s value to my loop.
+
+00:01:05.876 --> 00:01:09.609
+So that now it&#x27;s just kind of obvious to me that meows is apparently the number of
+
+00:01:09.609 --> 00:01:10.246
+times to meow.
+
+00:01:10.246 --> 00:01:14.390
+And if I ever want to change it, the only code I have to change is at the very top
+
+00:01:14.390 --> 00:01:14.946
+of my file.
+
+00:01:14.946 --> 00:01:18.289
+I don&#x27;t need to go fishing around or figure out what&#x27;s going to break, what do I
+
+00:01:18.289 --> 00:01:18.916
+need to change.
+
+00:01:18.916 --> 00:01:22.500
+I just know that I can change these constants up at the top.
+
+00:01:22.500 --> 00:01:26.672
+It&#x27;s indeed a convention in Python and some other languages to at least capitalize
+
+00:01:26.672 --> 00:01:29.933
+your variables when you want to indicate to the world that you
+
+00:01:29.933 --> 00:01:31.090
+should not touch this.
+
+00:01:31.090 --> 00:01:32.440
+It is constant.
+
+00:01:32.440 --> 00:01:36.370
+But there is literally nothing in my code preventing me from saying, you know what?
+
+00:01:36.370 --> 00:01:39.160
+Today I feel like four meows instead.
+
+00:01:39.160 --> 00:01:40.180
+That would work.
+
+00:01:40.180 --> 00:01:44.771
+In other languages though there&#x27;s typically a keyword or some other mechanism
+
+00:01:44.771 --> 00:01:49.660
+syntactically that would allow you to prevent line three currently from executing.
+
+00:01:49.660 --> 00:01:53.580
+So that when you try to run your code, you would actually get an error message
+
+00:01:53.580 --> 00:01:55.490
+explicitly saying, you cannot do that.
+
+00:01:55.490 --> 00:01:58.572
+So Python, again, is a bit more on the honor system when it
+
+00:01:58.572 --> 00:02:00.400
+comes to these conventions instead.

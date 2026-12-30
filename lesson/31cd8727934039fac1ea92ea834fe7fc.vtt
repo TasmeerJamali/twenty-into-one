@@ -1,0 +1,199 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.584
+Now the random module is a module you can use to add an element of randomness or
+
+00:00:04.584 --> 00:00:05.999
+chance to your programs.
+
+00:00:05.999 --> 00:00:11.366
+And we&#x27;ll see here, I have a program called cards.py, which I&#x27;ve created by typing
+
+00:00:11.366 --> 00:00:16.799
+code cards.py, and adding in these lines of code on lines 1, 3, 4, and 7 down here.
+
+00:00:16.799 --> 00:00:22.581
+So the goal of cards.py is to simulate kind of dealing from this deck of cards that
+
+00:00:22.581 --> 00:00:28.014
+I have here in the form of this list, one called cards with three cards, jack,
+
+00:00:28.014 --> 00:00:29.129
+queen, and king.
+
+00:00:29.129 --> 00:00:33.771
+But if I want to deal cards, I could think of this element of randomness, shuffling
+
+00:00:33.771 --> 00:00:36.959
+the cards, and dealing them, and seeing what cards I get.
+
+00:00:36.959 --> 00:00:40.769
+And to get somewhat of randomness, we&#x27;ll need to use the random module.
+
+00:00:40.958 --> 00:00:46.233
+Now one we&#x27;ve seen is the choice function, which I can get access
+
+00:00:46.233 --> 00:00:48.554
+to by calling random.choice.
+
+00:00:48.554 --> 00:00:54.453
+And .choice here, this function, takes as input some list and returns to me some
+
+00:00:54.453 --> 00:00:56.664
+random element from that list.
+
+00:00:56.664 --> 00:01:01.498
+So I think I could give as input here cards, my list, my deck of cards here, and
+
+00:01:01.498 --> 00:01:05.364
+have it choose for me one card randomly from this deck of three.
+
+00:01:05.364 --> 00:01:08.244
+I could then print the result just like this.
+
+00:01:08.244 --> 00:01:12.932
+If I go down below and type Python of cards.py, we&#x27;ll see I got
+
+00:01:12.932 --> 00:01:15.164
+back queen from random.choice.
+
+00:01:15.164 --> 00:01:19.692
+Just to prove this is a bit random here, I&#x27;ll do Python of cards.py, and I get queen
+
+00:01:19.692 --> 00:01:20.554
+again by chance.
+
+00:01:20.554 --> 00:01:21.474
+But let&#x27;s keep trying.
+
+00:01:21.474 --> 00:01:23.544
+I&#x27;ll get queen again.
+
+00:01:23.544 --> 00:01:26.214
+I&#x27;ll do Python of cards.py, and there we go.
+
+00:01:26.214 --> 00:01:30.794
+Now we have a new card again, each one being chosen randomly by chance.
+
+00:01:30.958 --> 00:01:34.178
+Well, let me propose that we transition to another function that
+
+00:01:34.178 --> 00:01:35.888
+comes with Python&#x27;s random module.
+
+00:01:35.888 --> 00:01:39.178
+And that&#x27;s this here from the documentation randint.
+
+00:01:39.178 --> 00:01:42.388
+It&#x27;s a bit hard to say, but it implies get back a random int.
+
+00:01:42.388 --> 00:01:46.605
+And if you read the documentation, it&#x27;s a random int that&#x27;s between
+
+00:01:46.605 --> 00:01:47.738
+A and B inclusive.
+
+00:01:47.738 --> 00:01:52.664
+So if you were to pass in 1 for A and 10 for B, you would get back a number between
+
+00:01:52.664 --> 00:01:56.758
+1 and 10 inclusive, including the 1 and including the 10 potentially.
+
+00:01:56.758 --> 00:01:59.018
+Each with a 10% probability.
+
+00:01:59.018 --> 00:02:01.498
+So how might I go about using a program like this?
+
+00:02:01.498 --> 00:02:04.138
+Well, let me come back to my generate the py file.
+
+00:02:04.138 --> 00:02:07.738
+And why don&#x27;t we go ahead and try generating a random number between 1 and 10?
+
+00:02:07.738 --> 00:02:09.328
+You might do this frequently in the real world.
+
+00:02:09.328 --> 00:02:11.776
+When you just want someone to pick a random number, you tell them as
+
+00:02:11.776 --> 00:02:12.748
+much in the human response.
+
+00:02:12.748 --> 00:02:14.998
+Let&#x27;s get the computer to do the same here.
+
+00:02:14.998 --> 00:02:18.293
+Let me go ahead and delete my two lines of code at the bottom but
+
+00:02:18.293 --> 00:02:19.408
+keep my import random.
+
+00:02:19.408 --> 00:02:24.982
+And let&#x27;s go ahead and define a variable this time called number, set it equal to
+
+00:02:24.982 --> 00:02:30.005
+the return value of random.randint and now passing A, a value of 1 and B,
+
+00:02:30.005 --> 00:02:30.968
+a value of 10.
+
+00:02:30.968 --> 00:02:33.578
+And now, let&#x27;s go ahead and print the number.
+
+00:02:34.156 --> 00:02:39.952
+Now randomness is really fun, really cool, but it&#x27;s not so fun and not so cool when
+
+00:02:39.952 --> 00:02:42.536
+you&#x27;re trying to debug your programs.
+
+00:02:42.536 --> 00:02:47.084
+In fact, randomness can get in the way of debugging because really, you want to
+
+00:02:47.084 --> 00:02:51.056
+think of debugging as thinking of defined inputs and defined outputs.
+
+00:02:51.056 --> 00:02:54.266
+And if everything happens randomly, it&#x27;s hard to debug your program.
+
+00:02:54.266 --> 00:02:59.366
+So thankfully, there are ways to have your programs work with randomness, but to
+
+00:02:59.366 --> 00:03:03.956
+guarantee certain outcomes when you want to do something like debugging.
+
+00:03:03.956 --> 00:03:11.546
+Now in the random module, there is, in this case, a function called seed.
+
+00:03:11.546 --> 00:03:14.805
+And a seed is something that goes into this thing called
+
+00:03:14.805 --> 00:03:16.666
+a pseudorandom number generator.
+
+00:03:16.666 --> 00:03:22.289
+It actually underlies the random choices that go into functions like choices, and
+
+00:03:22.289 --> 00:03:25.066
+sample, and choice that we&#x27;ve seen here.
+
+00:03:25.066 --> 00:03:30.089
+Now it turns out when you initialize a Python program like this one, or call a
+
+00:03:30.089 --> 00:03:35.176
+function like random.choices, you are using that pseudorandom number generator.
+
+00:03:35.176 --> 00:03:40.138
+And it takes as input something like a seed that might change on different runs of
+
+00:03:40.138 --> 00:03:42.316
+your program, like your system time.
+
+00:03:42.316 --> 00:03:48.193
+But if we give a seed that is a specific number that always stays the same, well,
+
+00:03:48.193 --> 00:03:54.143
+we&#x27;ll always get the same choices from, let&#x27;s say, a function like random.choices,
+
+00:03:54.143 --> 00:03:55.666
+or sample, or choice.

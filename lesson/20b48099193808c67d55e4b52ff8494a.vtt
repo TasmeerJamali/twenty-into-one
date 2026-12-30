@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.708
+Now, APIs are not something that&#x27;s Python-specific.
+
+00:00:02.708 --> 00:00:06.518
+More generally, an API is an application programming interface.
+
+00:00:06.518 --> 00:00:10.058
+And it can refer to Python files and functions.
+
+00:00:10.058 --> 00:00:15.859
+But often, APIs really refer to third-party services that you and I can write code
+
+00:00:15.859 --> 00:00:16.778
+that talk to.
+
+00:00:16.778 --> 00:00:21.697
+Many APIs, but not all, live on the internet these days so that so long as you have
+
+00:00:21.697 --> 00:00:26.142
+a browser or so long as you have some experience with Python programming or
+
+00:00:26.142 --> 00:00:30.823
+programming in any language, you can write code that in effect pretends to be a
+
+00:00:30.823 --> 00:00:35.683
+browser, connects to that third-party API on a server, and download some data that
+
+00:00:35.683 --> 00:00:38.468
+you can then incorporate into your own program.
+
+00:00:38.702 --> 00:00:40.092
+Now, how do you do this?
+
+00:00:40.092 --> 00:00:44.092
+Well, Python has a very popular package that you can install
+
+00:00:44.092 --> 00:00:45.692
+via pip called requests.
+
+00:00:45.692 --> 00:00:51.653
+The requests library allows you to make web request, internet request using Python
+
+00:00:51.653 --> 00:00:55.652
+code essentially as though you were a browser yourself.
+
+00:00:55.652 --> 00:01:01.472
+You can automate, therefore, the retrieval of URLs that start with HTTP or HTTPS.
+
+00:01:01.472 --> 00:01:04.933
+The documentation for this library is that a URL like this, but it too can be
+
+00:01:04.933 --> 00:01:06.282
+installed at the command line.
+
+00:01:06.282 --> 00:01:09.996
+And even though it&#x27;s third party, it&#x27;s one of the most popular and commonly used
+
+00:01:09.996 --> 00:01:11.342
+packages out there in Python.
+
+00:01:11.342 --> 00:01:15.752
+And this too is one of the reasons again that Python is so popular.
+
+00:01:15.752 --> 00:01:19.990
+There&#x27;s just so many solutions to problems that you and I have or are invariably
+
+00:01:19.990 --> 00:01:22.532
+going to have when we write projects of our own.
+
+00:01:22.667 --> 00:01:27.197
+I&#x27;ll go back to my program, and if I wanted to send a request there,
+
+00:01:27.197 --> 00:01:28.902
+I could use requests.get.
+
+00:01:28.902 --> 00:01:33.322
+And notice how .get here is the same way that the Art Institute said
+
+00:01:33.322 --> 00:01:34.882
+I should use this route.
+
+00:01:34.882 --> 00:01:40.214
+I should use a get request, HTTP get request to access whatever data they have at
+
+00:01:40.214 --> 00:01:41.662
+this particular route.
+
+00:01:41.662 --> 00:01:46.928
+So I&#x27;ll use get in my code, and I&#x27;ll then type in the URL that they have asked me to
+
+00:01:46.928 --> 00:01:49.122
+use elsewhere in the documentation.
+
+00:01:49.122 --> 00:02:00.742
+They asked me to use this URL here https://api.artic.edu/api/v1.
+
+00:02:00.742 --> 00:02:05.270
+This is the route to their API, the place they make their
+
+00:02:05.270 --> 00:02:07.812
+information available to access.
+
+00:02:07.812 --> 00:02:12.722
+But I want to use one particular route of their API, in this case, the
+
+00:02:12.722 --> 00:02:17.002
+/artworks/search route to search artwork in their collection.
+
+00:02:17.002 --> 00:02:25.192
+So I&#x27;ll go ahead and append here /artworks/search and let&#x27;s see what we get.
+
+00:02:25.192 --> 00:02:29.182
+I&#x27;ll store the results of this in a variable called response.
+
+00:02:29.182 --> 00:02:33.192
+And why don&#x27;t we just print response to see if everything went OK.
+
+00:02:33.192 --> 00:02:35.062
+I&#x27;ll come down below to my terminal.
+
+00:02:35.062 --> 00:02:42.618
+I&#x27;ll type Python of api.py and I&#x27;ll see response 200, meaning everything in this
+
+00:02:42.618 --> 00:02:43.752
+case was OK.
+
+00:02:43.752 --> 00:02:48.857
+200, of course, referring to that HTTP status code that means everything went OK
+
+00:02:48.857 --> 00:02:49.942
+with our request.
+
+00:02:49.942 --> 00:02:54.319
+So it seems like the Art Institute has acknowledged our request to
+
+00:02:54.319 --> 00:02:56.242
+search some of their artwork.
+
+00:02:56.242 --> 00:02:57.772
+And this is what an API is.
+
+00:02:57.772 --> 00:03:02.429
+It&#x27;s me sending a request to, in this case, the Art Institute, and them responding
+
+00:03:02.429 --> 00:03:05.212
+back to me with some info I might have requested.
+
+00:03:05.212 --> 00:03:09.813
+Allowing me to access their data and include it in my own program without worrying
+
+00:03:09.813 --> 00:03:14.189
+how I can directly search their collections myself or have it stored on my own
+
+00:03:14.189 --> 00:03:14.827
+computer, let&#x27;s say.

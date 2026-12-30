@@ -1,0 +1,220 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.194
+Well, Cilk is a parallel programming language that allows you to make your software
+
+00:00:05.194 --> 00:00:07.657
+run faster using parallel processors.
+
+00:00:07.657 --> 00:00:10.507
+And to use Cilk, it&#x27;s pretty straightforward.
+
+00:00:10.507 --> 00:00:15.756
+You may start with some serial code that runs in some running time-- we&#x27;ll denote
+
+00:00:15.756 --> 00:00:18.607
+that as Ts for certain parts of the lecture.
+
+00:00:18.607 --> 00:00:23.088
+If you wanted to run in parallel using Cilk, you just insert Cilk
+
+00:00:23.088 --> 00:00:25.087
+keywords in choice locations.
+
+00:00:25.087 --> 00:00:31.138
+For example, you can parallelize the outer loop in this matrix multiply kernel, and
+
+00:00:31.138 --> 00:00:35.147
+that will let your code run in time Tp on P processors.
+
+00:00:35.147 --> 00:00:39.277
+And ideally, Tp should be less than Ts.
+
+00:00:39.277 --> 00:00:44.845
+Now, just adding keywords is all you need to do to tell Cilk to execute the
+
+00:00:44.845 --> 00:00:46.627
+computation in parallel.
+
+00:00:46.627 --> 00:00:49.327
+What does Cilk do in light of those keywords?
+
+00:00:49.327 --> 00:00:55.349
+At a very high level, Cilk and specifically its runtime system takes care of the
+
+00:00:55.349 --> 00:01:01.673
+task of scheduling and load balancing the computation on the parallel processors and
+
+00:01:01.673 --> 00:01:04.307
+on the multicore system in general.
+
+00:01:04.307 --> 00:01:08.799
+So after you&#x27;ve denoted logical parallel in the program using spawn, Cilk spawn,
+
+00:01:08.799 --> 00:01:11.831
+Cilk sync, and Cilk four, the Cilk scheduler maps that
+
+00:01:11.831 --> 00:01:13.627
+computation onto the processors.
+
+00:01:13.627 --> 00:01:19.611
+And it does so dynamically at runtime, based on whatever processing resources happen
+
+00:01:19.611 --> 00:01:24.882
+to be available, and still uses a randomized work stealing scheduler which
+
+00:01:24.882 --> 00:01:29.410
+guarantees that that mapping is efficient and the execution runs efficiently.
+
+00:01:29.543 --> 00:01:33.883
+So let&#x27;s talk a little bit about how the Cilk runtime system works.
+
+00:01:36.953 --> 00:01:43.163
+So in the Cilk runtime system, each worker or processor maintains a work deque.
+
+00:01:43.163 --> 00:01:46.973
+Deque stands for double-ended queue, so it&#x27;s just short for double-ended queue.
+
+00:01:46.973 --> 00:01:52.590
+It maintains a work deque of ready strands, and it manipulates the bottom of the
+
+00:01:52.590 --> 00:01:56.873
+deck, just like you would in a stack of a sequential program.
+
+00:01:56.873 --> 00:02:02.593
+So here, I have four processors, and each one of them have their own deques, and
+
+00:02:02.593 --> 00:02:08.528
+they have these things on the stack, these function calls, saves the return address
+
+00:02:08.528 --> 00:02:10.673
+to local variables, and so on.
+
+00:02:10.673 --> 00:02:16.831
+So a processor can call a function, and when it calls a function, it just places
+
+00:02:16.831 --> 00:02:20.603
+that function&#x27;s frame at the bottom of its stack.
+
+00:02:20.603 --> 00:02:25.023
+You can also spawn things, so then it places a spawn frame at the
+
+00:02:25.023 --> 00:02:26.383
+bottom of its stack.
+
+00:02:26.383 --> 00:02:30.126
+And then these things can happen in parallel, so multiple processes can be spawning
+
+00:02:30.126 --> 00:02:31.523
+and calling things in parallel.
+
+00:02:35.033 --> 00:02:39.143
+And you can also return from a spawn or a call.
+
+00:02:39.143 --> 00:02:41.783
+So here, I&#x27;m going to return from a call.
+
+00:02:41.783 --> 00:02:44.143
+Then I return from a spawn.
+
+00:02:44.143 --> 00:02:47.750
+And at this point, I don&#x27;t actually have anything left to do
+
+00:02:47.750 --> 00:02:49.253
+for the second processor.
+
+00:02:49.511 --> 00:02:52.151
+And then there&#x27;s this call to Cilk RTS leave frame.
+
+00:02:52.151 --> 00:02:56.741
+This is magic-- well, not really, but it&#x27;s not obvious.
+
+00:02:56.741 --> 00:02:59.931
+This is a function call that may or may not return.
+
+00:02:59.931 --> 00:03:01.391
+Welcome to the Cilk runtime system.
+
+00:03:01.391 --> 00:03:05.141
+You end up with calls to functions that you may never return from.
+
+00:03:05.141 --> 00:03:08.771
+This happens all the time.
+
+00:03:08.771 --> 00:03:16.163
+And the Cilk RTS leave frame may or may not return, based entirely on what&#x27;s on the
+
+00:03:16.163 --> 00:03:23.021
+status of the deque, what content is currently sitting on the workers&#x27; deque.
+
+00:03:23.021 --> 00:03:27.366
+Anyone have a guess as to why the leave frame routine might not
+
+00:03:27.366 --> 00:03:29.711
+return, in the conventional sense?
+
+00:03:32.281 --> 00:03:38.111
+There&#x27;s nothing else for the worker to do, so it&#x27;ll sit there spinning.
+
+00:03:38.111 --> 00:03:42.191
+If there&#x27;s nothing left to do on the deck, then it&#x27;s going to-- sorry, say again?
+
+00:03:42.191 --> 00:03:46.341
+It&#x27;ll just wait until there&#x27;s work you can steal?
+
+00:03:46.341 --> 00:03:51.691
+Right, if there&#x27;s nothing on the deque, then it has nowhere to return to.
+
+00:03:51.691 --> 00:03:56.729
+And so naturally, as we&#x27;ve seen from Cilk workers in the past, it discovers there&#x27;s
+
+00:03:56.729 --> 00:04:01.646
+nothing on the deque, there&#x27;s no work to do, time to turn to a life of crime, and
+
+00:04:01.646 --> 00:04:03.831
+try to steal work from someone else.
+
+00:04:06.481 --> 00:04:08.031
+So there are two possible scenarios.
+
+00:04:08.031 --> 00:04:13.456
+The pop could succeed and execution continues as normal, or it fails
+
+00:04:13.456 --> 00:04:15.028
+and it becomes a thief.
+
+00:04:15.042 --> 00:04:19.212
+And to maintain high work efficiency, the Cilk runtime system abides by what&#x27;s
+
+00:04:19.212 --> 00:04:24.055
+called the work first principle, which is to optimize the ordinary serial execution
+
+00:04:24.055 --> 00:04:28.140
+of the program, even at the expense of some additional cost to steals.
+
+00:04:31.930 --> 00:04:37.991
+Now at 30,000 feet, the way that the Cilk runtime system implements the work first
+
+00:04:37.991 --> 00:04:43.978
+principle and makes all these components work is by dividing the job between both
+
+00:04:43.978 --> 00:04:47.230
+the compiler and the runtime system library.
+
+00:04:47.230 --> 00:04:53.268
+The compiler uses a handful of small data structures, including workers and stack
+
+00:04:53.268 --> 00:04:59.530
+frames, and implements optimized fast paths for execution of functions, which should
+
+00:04:59.530 --> 00:05:01.990
+be executed when no steals occur.
+
+00:05:01.990 --> 00:05:05.740
+The runtime system library handles issues with the parallel execution.
+
+00:05:05.740 --> 00:05:10.470
+And uses larger data structures that maintain parallel running time state.
+
+00:05:10.470 --> 00:05:16.000
+And it handles slower paths of execution, in particular when seals actually occur.

@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.379
+The Bayesian approach is a tool to one, include mathematically our prior.
+
+00:00:04.379 --> 00:00:07.949
+And our prior belief into statistical procedures.
+
+00:00:07.949 --> 00:00:09.399
+Maybe I have this prior knowledge.
+
+00:00:09.399 --> 00:00:13.600
+But if I&#x27;m a medical doctor, it&#x27;s not clear to me how I&#x27;m going to turn this into
+
+00:00:13.600 --> 00:00:15.779
+some principal way of building estimators.
+
+00:00:15.779 --> 00:00:20.990
+And the second goal is going to be to update this prior belief into a posterior
+
+00:00:20.990 --> 00:00:22.639
+belief by using the data.
+
+00:00:27.569 --> 00:00:29.289
+How do I do this?
+
+00:00:29.289 --> 00:00:33.979
+And at some point, I sort of suggested that there&#x27;s two layers.
+
+00:00:33.979 --> 00:00:37.029
+One is where you draw the parameter at random.
+
+00:00:37.029 --> 00:00:44.689
+And two, once you have the parameter, conditionless parameter, you draw your data.
+
+00:00:44.689 --> 00:00:49.080
+Nobody believed this actually is happening, that nature is just rolling dice for us
+
+00:00:49.080 --> 00:00:50.879
+and choosing parameters at random.
+
+00:00:50.879 --> 00:00:56.240
+But what&#x27;s happening is that, this idea that the parameter comes from some random
+
+00:00:56.240 --> 00:01:00.277
+distribution actually captures, very well, this idea that how
+
+00:01:00.277 --> 00:01:02.329
+you would encompass your prior.
+
+00:01:02.708 --> 00:01:06.019
+How did I get this posterior distribution, given the prior?
+
+00:01:06.019 --> 00:01:10.699
+How do I update This well this is called Bayesian statistics.
+
+00:01:10.699 --> 00:01:13.429
+And you&#x27;ve heard this word, Bayes before.
+
+00:01:13.429 --> 00:01:16.639
+And the way you&#x27;ve heard it is in the Bayes formula.
+
+00:01:16.639 --> 00:01:18.309
+What was the Bayes formula?
+
+00:01:18.309 --> 00:01:24.050
+The Bayes formula was telling you that the probability of A, given B was equal to
+
+00:01:24.050 --> 00:01:28.089
+something that depended on the probability of B, given A.
+
+00:01:28.089 --> 00:01:29.059
+That&#x27;s what it was.
+
+00:01:31.419 --> 00:01:34.879
+You can actually either remember the formula or you can remember the definition.
+
+00:01:34.879 --> 00:01:40.552
+And this is what p of A and B divided by p of B.
+
+00:01:40.552 --> 00:01:44.604
+So this is p of B, given A times p
+
+00:01:44.604 --> 00:01:48.412
+of A divided by p of B.
+
+00:01:48.412 --> 00:01:52.219
+That&#x27;s what Bayes formula is telling you.
+
+00:01:52.333 --> 00:01:57.534
+So the framework in Bayesian estimation is that there is some parameter which is not
+
+00:01:57.534 --> 00:02:00.396
+known, but we have a prior distribution on it.
+
+00:02:00.396 --> 00:02:06.244
+These are beliefs about what this variable might be, and then
+
+00:02:06.244 --> 00:02:09.216
+we&#x27;ll obtain some measurements.
+
+00:02:09.216 --> 00:02:14.406
+And the measurements are affected by the value of that parameter that we don&#x27;t know.
+
+00:02:14.406 --> 00:02:20.608
+And this effect, the fact that X is affected by Theta, is captured by introducing a
+
+00:02:20.608 --> 00:02:26.436
+conditional probability distribution-- the distribution of X depends on Theta.
+
+00:02:26.436 --> 00:02:29.116
+It&#x27;s a conditional probability distribution.
+
+00:02:29.116 --> 00:02:33.291
+So we have formulas for these two densities, the prior density
+
+00:02:33.291 --> 00:02:35.176
+and the conditional density.
+
+00:02:35.176 --> 00:02:39.978
+And given that we have these, if we multiply them we can also get the joint density
+
+00:02:39.978 --> 00:02:40.846
+of X and Theta.
+
+00:02:40.846 --> 00:02:44.296
+So we have everything that&#x27;s there is to know in this second.
+
+00:02:44.296 --> 00:02:47.236
+And now we observe the random variable X.
+
+00:02:47.236 --> 00:02:51.246
+Given this random variable what can we say about Theta?
+
+00:02:51.246 --> 00:02:57.243
+Well, what we can do is we can always calculate the conditional distribution of
+
+00:02:57.243 --> 00:02:58.306
+theta given X.
+
+00:02:58.306 --> 00:03:03.784
+And now that we have the specific value of X we can plot this as
+
+00:03:03.784 --> 00:03:05.496
+a function of Theta.
+
+00:03:05.496 --> 00:03:05.996
+OK.
+
+00:03:05.996 --> 00:03:09.836
+And this is the complete answer to a Bayesian Inference problem.
+
+00:03:09.836 --> 00:03:15.408
+This posterior distribution captures everything there is to say about Theta, that&#x27;s
+
+00:03:15.408 --> 00:03:17.086
+what we know about Theta.
+
+00:03:17.417 --> 00:03:20.922
+And the beauty of Bayesian statistics is that, you don&#x27;t have to take
+
+00:03:20.922 --> 00:03:22.214
+any number in particular.
+
+00:03:22.214 --> 00:03:24.464
+You have an entire posterior distribution.
+
+00:03:24.464 --> 00:03:30.468
+This is not only telling you where theta is, but it&#x27;s actually telling you the
+
+00:03:30.468 --> 00:03:36.164
+difference if you actually give as something that gives you the posterior.
+
+00:03:36.164 --> 00:03:39.254
+Now, let&#x27;s say the theta is p between 0 and 1.
+
+00:03:39.254 --> 00:03:45.974
+If my posterior distribution looks like this, or my posterior distribution looks
+
+00:03:45.974 --> 00:03:50.594
+like this, then those two guys have one, the same mode.
+
+00:03:50.594 --> 00:03:52.184
+This is the same value.
+
+00:03:52.184 --> 00:03:54.614
+And their symmetric, so they&#x27;ll also have the same mean.
+
+00:03:54.614 --> 00:03:58.484
+So these two posterior distributions give me the same summary into one number.
+
+00:03:58.484 --> 00:04:02.004
+However clearly, one is much more confident than the other one.
+
+00:04:02.004 --> 00:04:05.407
+So I might as well just spit it out as a solution.

@@ -1,0 +1,124 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.975
+So among them are things like conditionals, variables, loops, and in this case,
+
+00:00:04.975 --> 00:00:10.172
+importantly, functions, where a function is some piece of code that takes an input
+
+00:00:10.172 --> 00:00:11.757
+and produces some output.
+
+00:00:11.757 --> 00:00:15.826
+You can think of it like a verb that you can actually run inside
+
+00:00:15.826 --> 00:00:17.097
+of your own program.
+
+00:00:17.097 --> 00:00:21.637
+So here, I&#x27;ll go ahead and make a program called hello.py by typing
+
+00:00:21.637 --> 00:00:22.857
+code hello dot py.
+
+00:00:22.857 --> 00:00:23.817
+And I&#x27;ll hit Enter.
+
+00:00:23.817 --> 00:00:25.917
+And I&#x27;ll get this blank Python file.
+
+00:00:25.917 --> 00:00:27.927
+I know because it ends with .py here.
+
+00:00:27.927 --> 00:00:32.667
+And I want to call, or use, my very first function.
+
+00:00:32.667 --> 00:00:38.323
+And one function built into Python is called the print function, where the print
+
+00:00:38.323 --> 00:00:42.989
+function takes some text as input and produces as output this text
+
+00:00:42.989 --> 00:00:44.827
+in my terminal down below.
+
+00:00:44.827 --> 00:00:46.777
+So I&#x27;ll type print here.
+
+00:00:46.777 --> 00:00:49.417
+And I&#x27;ll follow it with parentheses, just like this.
+
+00:00:49.417 --> 00:00:53.375
+And I&#x27;ll type &quot;Hello, world!&quot; like that.
+
+00:00:53.375 --> 00:00:58.792
+Now, to define your own function-- that is, to tell us what code should run when I
+
+00:00:58.792 --> 00:01:04.356
+call or use the function-- you can use the keyword called def, D-E-F, where def
+
+00:01:04.356 --> 00:01:05.765
+stands for &quot;define.&quot;
+
+00:01:05.765 --> 00:01:11.033
+So maybe because this is the main function-- I&#x27;m about to write the main function in
+
+00:01:11.033 --> 00:01:14.795
+my program-- I could just call it main, def main, like this.
+
+00:01:14.795 --> 00:01:18.954
+And I want to include an open parentheses and a closed parentheses,
+
+00:01:18.954 --> 00:01:20.195
+followed by a colon.
+
+00:01:20.195 --> 00:01:26.239
+And that then says I have a new function that I&#x27;ve defined called main that, in this
+
+00:01:26.239 --> 00:01:28.833
+case, won&#x27;t take any particular inputs.
+
+00:01:29.058 --> 00:01:32.948
+And let&#x27;s write a function that takes a number and squares it.
+
+00:01:32.948 --> 00:01:35.708
+So the square of 10 is 10 times 10, or 100.
+
+00:01:35.708 --> 00:01:40.598
+I would like a function that very easily takes a number and returns its square.
+
+00:01:40.598 --> 00:01:43.868
+The way I define a function in Python is using the def keyword.
+
+00:01:43.868 --> 00:01:45.638
+Def, short for define.
+
+00:01:45.638 --> 00:01:50.630
+And here I can say, let me define a function called square and then, in parentheses,
+
+00:01:50.630 --> 00:01:51.878
+what inputs it takes.
+
+00:01:51.878 --> 00:01:54.878
+In this case, square just takes a single input that I&#x27;m going to call x.
+
+00:01:54.878 --> 00:01:58.787
+But if there were multiple inputs, I could separate them with commas, like x, y, z
+
+00:01:58.787 --> 00:02:01.218
+for a function that took three inputs, for example.
+
+00:02:01.218 --> 00:02:04.708
+But in this case, there is just a single input, x.
+
+00:02:04.708 --> 00:02:08.157
+And the square function could have any logic in it indented
+
+00:02:08.157 --> 00:02:09.968
+underneath the square function.
+
+00:02:09.968 --> 00:02:12.228
+But ultimately, this function is fairly simple.
+
+00:02:12.228 --> 00:02:17.653
+All it&#x27;s going to do is return x times x, x multiplied by itself.

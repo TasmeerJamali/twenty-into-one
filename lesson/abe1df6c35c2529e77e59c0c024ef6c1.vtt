@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.936
+Generally you define data attributes inside this init, and this is underscore,
+
+00:00:05.936 --> 00:00:11.298
+underscore, init, underscore, underscore, and it&#x27;s a special method or
+
+00:00:11.298 --> 00:00:12.831
+function in a class.
+
+00:00:12.831 --> 00:00:17.871
+And the special method tells Python, when you implement the special method, it tells
+
+00:00:17.871 --> 00:00:22.011
+Python when you first create an object of this type, call this method
+
+00:00:22.011 --> 00:00:23.331
+or call this function.
+
+00:00:26.791 --> 00:00:28.401
+So how do we do that?
+
+00:00:28.401 --> 00:00:30.081
+So let&#x27;s implement it.
+
+00:00:30.081 --> 00:00:34.611
+So we say df because it&#x27;s just a function.
+
+00:00:34.611 --> 00:00:37.911
+The name is the special name, init.
+
+00:00:37.911 --> 00:00:43.001
+And we give it some parameters, right, just like any other function.
+
+00:00:43.001 --> 00:00:49.029
+These last two parameters are x and y, which are going to represent how
+
+00:00:49.029 --> 00:00:51.661
+you create a coordinate object.
+
+00:00:51.661 --> 00:00:55.113
+So you give it a value for the x-coordinate and you give it a
+
+00:00:55.113 --> 00:00:56.641
+value for the y-coordinate.
+
+00:00:56.641 --> 00:00:59.871
+The self, however, is a little bit trickier.
+
+00:00:59.871 --> 00:01:07.226
+So the self is going to be a parameter when you define this class that represents a
+
+00:01:07.226 --> 00:01:10.151
+particular instance of the class.
+
+00:01:10.151 --> 00:01:14.861
+So we&#x27;re defining this coordinate object in sort of a general way, right?
+
+00:01:14.861 --> 00:01:20.171
+We don&#x27;t have a specific instance yet because we haven&#x27;t created an object yet.
+
+00:01:20.171 --> 00:01:26.726
+But this self is going to be sort of a placeholder for any sort of instance when you
+
+00:01:26.726 --> 00:01:28.131
+create the object.
+
+00:01:28.131 --> 00:01:34.206
+So in the definition of the class, whenever you want to refer to attributes that
+
+00:01:34.206 --> 00:01:37.851
+belong to an instance, you have to use self dot.
+
+00:01:37.851 --> 00:01:39.651
+So this dot notation.
+
+00:01:39.651 --> 00:01:48.741
+And the dot is going to say look for a data attribute x that belongs to this class.
+
+00:01:49.771 --> 00:01:55.686
+Well, when I run some line of code, like on line 11, I again am creating some new
+
+00:01:55.686 --> 00:01:59.411
+instance of this class I&#x27;ve defined called package.
+
+00:01:59.411 --> 00:02:05.171
+And along the way, thanks to Python, this method called dunder init is called.
+
+00:02:05.171 --> 00:02:10.628
+Now, we said here that it takes as input self, which refers to the new instance of
+
+00:02:10.628 --> 00:02:12.691
+the class that we are creating.
+
+00:02:12.691 --> 00:02:18.040
+And it seems like what I&#x27;m doing here is taking in various inputs, like number,
+
+00:02:18.040 --> 00:02:23.051
+sender, recipient, and weight, and assigning them to various attributes or
+
+00:02:23.051 --> 00:02:27.181
+properties of this class, of this instance of the class here.
+
+00:02:27.181 --> 00:02:33.288
+So it turns out that each of these things, self.number, self.sender, and so on, are
+
+00:02:33.288 --> 00:02:35.201
+called instance variables.
+
+00:02:35.201 --> 00:02:39.121
+They&#x27;re variables that belong to some instance of this class.
+
+00:02:39.121 --> 00:02:43.721
+And they are defined for me whenever I call package down below.
+
+00:02:43.751 --> 00:02:49.953
+What I could do instead is try printing, in this case, something like the instance
+
+00:02:49.953 --> 00:02:55.021
+variable that we called number, just to start with, package.number.
+
+00:02:55.021 --> 00:03:00.562
+So if I want to access an instance variable, I can, in this case, refer to the
+
+00:03:00.562 --> 00:03:06.244
+individual instance of the class, package here, followed by dot, followed by the
+
+00:03:06.244 --> 00:03:11.501
+instance variable&#x27;s name, just like we set up above, in this case, number.
+
+00:03:11.501 --> 00:03:15.451
+So if I try this-- I&#x27;ll try Python of packages.py.
+
+00:03:15.451 --> 00:03:16.541
+Hit Enter.
+
+00:03:16.541 --> 00:03:18.791
+We&#x27;ll see 1 and 2.
+
+00:03:18.791 --> 00:03:25.916
+But just to hammer this home, let me try instead 1 and 3 and now hopefully
+
+00:03:25.916 --> 00:03:27.071
+see 1 and 3.
+
+00:03:27.071 --> 00:03:32.918
+So it does seem, as I defined in dunder init, that the input to these various
+
+00:03:32.918 --> 00:03:39.220
+parameters of package, these arguments here, they actually get assigned as instance
+
+00:03:39.220 --> 00:03:42.125
+variables of each instance of my class.
+
+00:03:42.125 --> 00:03:46.640
+Last thing we&#x27;re going to talk about in this class is an idea of-- or in this
+
+00:03:46.640 --> 00:03:49.475
+lecture, is the idea of-- a class variable, OK?
+
+00:03:49.475 --> 00:03:53.084
+So to illustrate this, I&#x27;m going to create yet another subclass of
+
+00:03:53.084 --> 00:03:54.505
+my animal called a rabbit.
+
+00:03:58.125 --> 00:04:03.405
+So class variables-- so so far, we&#x27;ve seen-- sorry, let me back up.
+
+00:04:03.405 --> 00:04:06.795
+So so far, we&#x27;ve seen instance variables, right?
+
+00:04:06.795 --> 00:04:11.055
+So things like self.name, self.age, those are all instance variables.
+
+00:04:11.055 --> 00:04:15.710
+So they&#x27;re variables that are specif-- they are common across all of the instances
+
+00:04:15.710 --> 00:04:16.845
+of the class, right?
+
+00:04:16.845 --> 00:04:20.445
+Every instance of the class has this particular variable.
+
+00:04:20.445 --> 00:04:24.355
+But the value of the variable is going to be different between all
+
+00:04:24.355 --> 00:04:25.955
+of the different instances.
+
+00:04:25.955 --> 00:04:32.240
+So class variables are going to be variables whose values are shared between all of
+
+00:04:32.240 --> 00:04:34.285
+the instances in the class.
+
+00:04:34.285 --> 00:04:40.112
+So if one instance of the class modifies this class variable, then, any other
+
+00:04:40.112 --> 00:04:44.425
+instance of the class is going to see the modified value.
+
+00:04:44.425 --> 00:04:48.250
+So it&#x27;s sort of shared among all of the different instances.

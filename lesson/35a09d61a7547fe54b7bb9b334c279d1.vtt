@@ -1,0 +1,307 @@
+WEBVTT
+
+00:00:00.036 --> 00:00:03.582
+And the first of the algorithms that we&#x27;ll take a look at is known
+
+00:00:03.582 --> 00:00:04.656
+as a &quot;local search.&quot;
+
+00:00:04.656 --> 00:00:08.502
+And local search differs from search algorithms we&#x27;ve seen before in the sense that
+
+00:00:08.502 --> 00:00:12.256
+the search algorithms we&#x27;ve looked at so far, which are things like breadth-first
+
+00:00:12.256 --> 00:00:15.917
+search or A* search, for example, generally maintain a whole bunch of different
+
+00:00:15.917 --> 00:00:19.810
+paths that we&#x27;re simultaneously exploring, and we&#x27;re looking at a bunch of different
+
+00:00:19.810 --> 00:00:22.266
+paths at once trying to find our way to the solution.
+
+00:00:22.266 --> 00:00:26.290
+On the other hand, in local search, this is going to be a search algorithm that&#x27;s
+
+00:00:26.290 --> 00:00:30.463
+really just going to maintain a single node and looking at a single state, and we&#x27;ll
+
+00:00:30.463 --> 00:00:34.239
+generally run this algorithm by maintaining that single node and then moving
+
+00:00:34.239 --> 00:00:37.866
+ourselves to one of the neighboring nodes throughout this search process.
+
+00:00:37.866 --> 00:00:41.800
+And this is generally useful in contexts not like these problems, which we&#x27;ve seen
+
+00:00:41.800 --> 00:00:45.685
+before, like a maze-solving situation where we&#x27;re trying to find our way from the
+
+00:00:45.685 --> 00:00:48.036
+initial state to the goal by following some path.
+
+00:00:48.036 --> 00:00:52.494
+But local search is most applicable when we really don&#x27;t care about the path at all,
+
+00:00:52.494 --> 00:00:54.936
+and all we care about is what the solution is.
+
+00:00:54.936 --> 00:00:57.816
+And in the case of a solving a maze, the solution was always obvious.
+
+00:00:57.816 --> 00:00:59.196
+You could point to the solution.
+
+00:00:59.196 --> 00:01:00.786
+You know exactly what the goal is.
+
+00:01:00.786 --> 00:01:03.516
+And the real question is, what is the path to get there?
+
+00:01:03.516 --> 00:01:07.753
+But local search is going to come up in cases where figuring out exactly what the
+
+00:01:07.753 --> 00:01:10.943
+solution is, exactly what the goal looks like is actually the
+
+00:01:10.943 --> 00:01:12.146
+heart of the challenge.
+
+00:01:12.208 --> 00:01:16.439
+And perhaps the simplest of algorithms that we could use to implement this idea of
+
+00:01:16.439 --> 00:01:19.345
+local search is an algorithm known as &quot;hill climbing.&quot;
+
+00:01:19.345 --> 00:01:24.063
+And the basic idea of hill climbing is, let&#x27;s say, I&#x27;m trying to maximize the value
+
+00:01:24.063 --> 00:01:24.745
+of my state.
+
+00:01:24.745 --> 00:01:26.955
+I&#x27;m trying to figure out where the global maximum is.
+
+00:01:26.955 --> 00:01:28.915
+I&#x27;m going to start in the state.
+
+00:01:28.915 --> 00:01:32.810
+And generally, what hill climbing is going to do is it&#x27;s going to consider the
+
+00:01:32.810 --> 00:01:36.955
+neighbors of that state, that from this state I could go left, or I could go right.
+
+00:01:36.955 --> 00:01:40.205
+And this neighbor happens to be higher, and this neighbor happens to be lower.
+
+00:01:40.205 --> 00:01:44.379
+And in hill climbing, if I&#x27;m trying to maximize the value, I&#x27;ll generally pick the
+
+00:01:44.379 --> 00:01:45.295
+highest one I can.
+
+00:01:45.295 --> 00:01:48.395
+Between the state to the left and right of me, this one is higher.
+
+00:01:48.395 --> 00:01:51.925
+So I&#x27;ll go ahead and move myself to consider that state instead.
+
+00:01:51.925 --> 00:01:55.758
+And then I&#x27;ll repeat this process, continually looking at all of my neighbors and
+
+00:01:55.758 --> 00:01:59.732
+picking the highest neighbor, doing the same thing, looking at my neighbors, picking
+
+00:01:59.732 --> 00:02:03.659
+the highest of my neighbors until I get to a point like right here where I consider
+
+00:02:03.659 --> 00:02:07.255
+both of my neighbors, and both of my neighbors have a lower value than I do.
+
+00:02:07.255 --> 00:02:11.035
+This current state has a value that is higher than any of its neighbors.
+
+00:02:11.035 --> 00:02:12.865
+And at that point, the algorithm terminates.
+
+00:02:12.865 --> 00:02:16.375
+And I can say, all right, here I have now found the solution.
+
+00:02:16.375 --> 00:02:19.942
+And the same thing works in exactly the opposite way for trying to find a global
+
+00:02:19.942 --> 00:02:22.305
+minimum, but the algorithm is fundamentally the same.
+
+00:02:22.305 --> 00:02:26.762
+If I&#x27;m trying to find a global minimum and, say, my current state starts here, I&#x27;ll
+
+00:02:26.762 --> 00:02:31.219
+continually look at my neighbors, pick the lowest value that I possibly can until I
+
+00:02:31.219 --> 00:02:35.568
+eventually, hopefully, find that global minimum, a point at which, when I look at
+
+00:02:35.568 --> 00:02:40.024
+both of my neighbors, they each have a higher value, and I&#x27;m trying to minimize the
+
+00:02:40.024 --> 00:02:43.676
+total score, or cost, or value that I get as a result of calculating
+
+00:02:43.676 --> 00:02:44.568
+some sort of cost function.
+
+00:02:45.091 --> 00:02:48.341
+So we can formulate this graphical idea in terms of pseudocode.
+
+00:02:48.341 --> 00:02:50.761
+And the pseudocode for hill climbing might look like this.
+
+00:02:50.761 --> 00:02:54.848
+We define some function called &quot;hill climb&quot; that takes as input the problem that
+
+00:02:54.848 --> 00:02:55.971
+we&#x27;re trying to solve.
+
+00:02:55.971 --> 00:02:59.391
+And generally, we&#x27;re going to start in some sort of initial state.
+
+00:02:59.391 --> 00:03:03.578
+So I&#x27;ll start with a variable called &quot;current&quot; that is keeping track of my initial
+
+00:03:03.578 --> 00:03:06.131
+state, like an initial configuration of hospitals.
+
+00:03:06.131 --> 00:03:09.105
+And maybe some problems lend themselves to an initial state, some
+
+00:03:09.105 --> 00:03:10.111
+place where you begin.
+
+00:03:10.111 --> 00:03:13.961
+In other cases, maybe not, in which case we might just randomly generate some
+
+00:03:13.961 --> 00:03:18.061
+initial state just by choosing two locations for hospitals at random, for example,
+
+00:03:18.061 --> 00:03:21.061
+and figuring out from there how we might be able to improve.
+
+00:03:21.061 --> 00:03:24.441
+But that initial state, we&#x27;re going to store inside of &quot;current.&quot;
+
+00:03:24.441 --> 00:03:28.400
+And now here comes our loop, some repetitive process we&#x27;re going to do again and
+
+00:03:28.400 --> 00:03:30.231
+again until the algorithm terminates.
+
+00:03:30.231 --> 00:03:35.018
+And what we&#x27;re going to do is first say, let&#x27;s figure out all of the neighbors of
+
+00:03:35.018 --> 00:03:36.081
+the current state.
+
+00:03:36.081 --> 00:03:39.944
+From my state, what are all of the neighboring states for some definition of what it
+
+00:03:39.944 --> 00:03:41.001
+means to be a neighbor?
+
+00:03:41.001 --> 00:03:44.977
+And I&#x27;ll go ahead and choose the highest valued of all of those neighbors and save
+
+00:03:44.977 --> 00:03:47.838
+it inside of this variable called &quot;neighbor,&quot; so keep track
+
+00:03:47.838 --> 00:03:49.341
+of the highest-valued neighbor.
+
+00:03:49.341 --> 00:03:52.011
+This is in the case where I&#x27;m trying to maximize the value.
+
+00:03:52.011 --> 00:03:55.319
+In a case where I&#x27;m trying to minimize the value, you might imagine here you&#x27;ll pick
+
+00:03:55.319 --> 00:03:57.051
+the neighbor with the lowest possible value.
+
+00:03:57.051 --> 00:03:59.811
+But these ideas are really fundamentally interchangeable.
+
+00:03:59.811 --> 00:04:04.129
+And it&#x27;s possible, in some cases, there might be multiple neighbors that each have
+
+00:04:04.129 --> 00:04:07.761
+an equally high value or an equally low value in the minimizing case.
+
+00:04:07.761 --> 00:04:10.341
+And in that case, we can just choose randomly from among them.
+
+00:04:10.341 --> 00:04:13.631
+Just choose one of them, and save it inside of this variable &quot;neighbor.&quot;
+
+00:04:13.631 --> 00:04:19.851
+And then the key question to ask is, is this neighbor better than my current state?
+
+00:04:19.851 --> 00:04:23.887
+And if the neighbor, the best neighbor that I was able to find is not better than my
+
+00:04:23.887 --> 00:04:27.827
+current state, well, then the algorithm is over, and I&#x27;ll just go ahead and return
+
+00:04:27.827 --> 00:04:28.691
+the current state.
+
+00:04:28.691 --> 00:04:32.478
+If none of my neighbors are better, then I may as well stay where I am is the
+
+00:04:32.478 --> 00:04:34.691
+general logic of the hill-climbing algorithm.
+
+00:04:34.691 --> 00:04:38.601
+But otherwise, if the neighbor is better, then I may as well move to that neighbor.
+
+00:04:38.601 --> 00:04:42.252
+So you might imagine setting &quot;current&quot; equal to &quot;neighbor&quot; where the general idea is
+
+00:04:42.252 --> 00:04:45.859
+if I&#x27;m at a current state and I see a neighbor that is better than me, then I&#x27;ll go
+
+00:04:45.859 --> 00:04:46.653
+ahead and move there.
+
+00:04:46.860 --> 00:04:50.920
+And we can reduce that risk by repeating the process multiple times.
+
+00:04:50.920 --> 00:04:55.688
+So one variant of hill climbing is random-restart hill climbing where the general
+
+00:04:55.688 --> 00:04:58.690
+idea is we&#x27;ll conduct hill climbing multiple times.
+
+00:04:58.690 --> 00:05:02.608
+If we apply a steepest-ascent hill climbing, for example, we&#x27;ll start at some random
+
+00:05:02.608 --> 00:05:06.527
+state, try and figure out how to solve the problem, and figure out what is the local
+
+00:05:06.527 --> 00:05:08.160
+maximum or local minimum we get to.
+
+00:05:08.160 --> 00:05:11.645
+And then we&#x27;ll just randomly restart and try again, choose a new starting
+
+00:05:11.645 --> 00:05:15.607
+configuration, try and figure out what the local maximum or minimum is, and do this
+
+00:05:15.607 --> 00:05:16.610
+some number of times.
+
+00:05:16.610 --> 00:05:20.290
+And then after we&#x27;ve done it some number of times, we can pick the best one out of
+
+00:05:20.290 --> 00:05:21.997
+all of the ones that we&#x27;ve taken a look at.

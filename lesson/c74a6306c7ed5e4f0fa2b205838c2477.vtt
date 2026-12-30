@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.275
+Well, it turns out this thing called fetch is polyfilled for us in React Native.
+
+00:00:05.275 --> 00:00:06.715
+What does polyfilled mean?
+
+00:00:06.715 --> 00:00:12.468
+Well, it means that this method may not be natively part of JavaScript, but it&#x27;s
+
+00:00:12.468 --> 00:00:17.215
+implemented to match the usage of the fetch method in the browser.
+
+00:00:17.215 --> 00:00:22.211
+And so fetch is a function that comes in all browsers, and it allows us to make
+
+00:00:22.211 --> 00:00:24.235
+network requests asynchronously.
+
+00:00:24.235 --> 00:00:26.725
+But it&#x27;s not natively part of the JavaScript spec.
+
+00:00:26.725 --> 00:00:31.285
+And so what a polyfill is is basically a reimplementation
+
+00:00:31.285 --> 00:00:33.445
+of that same specification.
+
+00:00:33.445 --> 00:00:38.785
+And so the people who maintain React Native actually re-implemented fetch for us.
+
+00:00:38.785 --> 00:00:44.345
+And puts it in the global scope so that we are allowed to use it
+
+00:00:44.345 --> 00:00:45.458
+anywhere in our React Native.
+
+00:00:45.474 --> 00:00:48.604
+So let&#x27;s first do it with promises, just to practice.
+
+00:00:48.604 --> 00:00:53.234
+And so where might we want to do this?
+
+00:00:53.234 --> 00:00:58.647
+So we want our application to go ahead and fetch all of these random contacts as
+
+00:00:58.647 --> 00:00:59.864
+soon as it starts.
+
+00:00:59.864 --> 00:01:03.284
+But we don&#x27;t want to hold up the application as it&#x27;s fetching.
+
+00:01:03.284 --> 00:01:08.741
+And so how might we hook into this application and get it to send a
+
+00:01:08.741 --> 00:01:10.614
+request when it starts?
+
+00:01:10.614 --> 00:01:12.734
+Does anybody remember what we could use to do that?
+
+00:01:16.494 --> 00:01:17.904
+Yeah?
+
+00:01:17.904 --> 00:01:19.314
+componentDidMount.
+
+00:01:19.314 --> 00:01:23.914
+Yeah, we can use componentDidMount, one of the React lifecycle hooks.
+
+00:01:23.914 --> 00:01:25.754
+And so we can do componentDidMount.
+
+00:01:30.494 --> 00:01:34.364
+And within componentDidMount, we&#x27;re going to want to send out that request.
+
+00:01:34.792 --> 00:01:37.652
+So we know that the data fetching is working.
+
+00:01:37.652 --> 00:01:40.892
+And we&#x27;re doing it in componentDidMount here.
+
+00:01:40.892 --> 00:01:46.682
+For right now, we&#x27;re using this promise, this .then, .then notation.
+
+00:01:46.682 --> 00:01:50.732
+And we can actually modernize a little bit by using this async/await.
+
+00:01:50.732 --> 00:01:54.162
+So how might we want to do that?
+
+00:01:54.162 --> 00:02:00.780
+Well, in order to get from promised to async/await, all we need to do is await this
+
+00:02:00.780 --> 00:02:03.252
+and assign it to some variable.
+
+00:02:03.252 --> 00:02:09.927
+So if we did const repsonse equals this, now response is going to wait for the fetch
+
+00:02:09.927 --> 00:02:16.602
+to come back and wait for that promise to fulfill and then set itself as a variable.
+
+00:02:16.602 --> 00:02:18.602
+Then, what did we want to do with that response?
+
+00:02:18.602 --> 00:02:26.149
+Well, we wanted to do const-- we&#x27;ll just call it results right
+
+00:02:26.149 --> 00:02:29.802
+now equals that response.json.
+
+00:02:29.802 --> 00:02:32.432
+See how that&#x27;s exactly the same as what we were doing before?
+
+00:02:32.432 --> 00:02:35.702
+But if you, again, remember, response.json actually returns of promise.
+
+00:02:35.702 --> 00:02:37.842
+And so what are we going to do with that?
+
+00:02:37.842 --> 00:02:42.392
+Well, we need to wait for that promise to fulfill, utnil we can do await.
+
+00:02:42.392 --> 00:02:47.072
+Or in other words, just wait for that response.json promise to be done.
+
+00:02:47.072 --> 00:02:51.362
+And then, assign that variable, the result, to this variable called results.
+
+00:02:51.362 --> 00:02:53.622
+So that does this.
+
+00:02:53.622 --> 00:02:54.872
+Lastly what, do we want to do?
+
+00:02:54.872 --> 00:02:59.342
+Well, we actually didn&#x27;t care about that object-- that entire object.
+
+00:02:59.342 --> 00:03:01.732
+We only cared about the key called results.
+
+00:03:01.732 --> 00:03:03.812
+So we can go ahead and do this destructuring here.
+
+00:03:03.812 --> 00:03:08.781
+So we say whatever object comes back from response.json after the promise is
+
+00:03:08.781 --> 00:03:13.816
+fulfilled, we just get the key called results and assign this variable called
+
+00:03:13.816 --> 00:03:14.862
+results to that.
+
+00:03:14.862 --> 00:03:17.382
+And lastly, what did we do?
+
+00:03:17.382 --> 00:03:20.462
+Well, we wanted to await-- we wanted to console.log that.
+
+00:03:24.802 --> 00:03:26.052
+So again, the same thing here.
+
+00:03:26.052 --> 00:03:30.792
+And then, go ahead and set the state as so.

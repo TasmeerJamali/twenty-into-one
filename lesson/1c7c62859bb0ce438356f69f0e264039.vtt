@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.219 --> 00:00:04.762
+Now before we get into the details of how we might do this technically, let&#x27;s think
+
+00:00:04.762 --> 00:00:08.759
+about the kinds of relationships we could have between authors and books.
+
+00:00:08.759 --> 00:00:14.159
+Well, maybe, in our world, we have one author that writes one book.
+
+00:00:14.159 --> 00:00:18.329
+And maybe we could say every author only writes one book.
+
+00:00:18.329 --> 00:00:22.769
+And, similarly, one book is always written by one author.
+
+00:00:22.769 --> 00:00:25.529
+This could be true for some books and some authors.
+
+00:00:25.529 --> 00:00:28.679
+But, arguably, it&#x27;s not the best assumption, right?
+
+00:00:28.679 --> 00:00:33.297
+We probably have authors writing more than one book or books being written by more
+
+00:00:33.297 --> 00:00:34.199
+than one author.
+
+00:00:34.199 --> 00:00:37.674
+So as it stands now, we could call this kind of
+
+00:00:37.674 --> 00:00:40.559
+relationship a one-to-one relationship.
+
+00:00:40.559 --> 00:00:45.532
+If this is our idea of authors and books, one author writes one book, and one book
+
+00:00:45.532 --> 00:00:47.049
+is written by one author.
+
+00:00:47.049 --> 00:00:50.530
+This is a one-to-one relationship.
+
+00:00:50.564 --> 00:00:54.764
+Well, as we know, authors can write more than one book.
+
+00:00:54.764 --> 00:00:57.614
+Olga, for example, didn&#x27;t write just Flights.
+
+00:00:57.614 --> 00:00:59.294
+They also wrote another book.
+
+00:00:59.294 --> 00:01:03.674
+And so we could say, well, Olga wrote not just this book up top.
+
+00:01:03.674 --> 00:01:06.444
+They also wrote this book down below.
+
+00:01:06.444 --> 00:01:11.430
+And now we&#x27;re moving from a one-to-one relationship to what we&#x27;ll
+
+00:01:11.430 --> 00:01:13.884
+call a one-to-many relationship.
+
+00:01:13.884 --> 00:01:17.750
+There are many books that one author could write.
+
+00:01:17.750 --> 00:01:20.997
+Some books are only written by one author.
+
+00:01:20.997 --> 00:01:24.237
+But, presumably, some books are written by multiple authors.
+
+00:01:24.237 --> 00:01:27.897
+So we need to enhance our picture even further.
+
+00:01:27.897 --> 00:01:29.247
+Let&#x27;s try that.
+
+00:01:29.247 --> 00:01:31.827
+Let me add another author into the mix here.
+
+00:01:31.827 --> 00:01:36.537
+This author wrote this book along with Olga, let&#x27;s say.
+
+00:01:36.537 --> 00:01:42.982
+So notice how here we have one author writing more than one book, and we also have
+
+00:01:42.982 --> 00:01:46.677
+one book being written by more than one author.
+
+00:01:46.677 --> 00:01:50.997
+Well, this is called a many-to-many relationship.
+
+00:01:50.997 --> 00:01:56.817
+And it&#x27;s called that because we have many books that can be written by many authors.
+
+00:01:56.817 --> 00:02:03.279
+So these, in general, are the kinds of relationships we&#x27;ll have amongst our tables
+
+00:02:03.279 --> 00:02:07.667
+in a relational database-- one-to-one, one-to-many, and many-to-many.

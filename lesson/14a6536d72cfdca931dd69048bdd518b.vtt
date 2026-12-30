@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.667 --> 00:00:06.602
+So these is where I apply to the problem of projecting large image, or a projector
+
+00:00:06.602 --> 00:00:11.667
+in general, but we can apply these exact same concepts to programming.
+
+00:00:11.667 --> 00:00:17.077
+So decomposition is really just the problem of creating structure in your code.
+
+00:00:17.077 --> 00:00:22.247
+In the projector example, we have separate devices working together.
+
+00:00:22.247 --> 00:00:25.900
+In programming, to achieve decomposition you&#x27;re dividing your
+
+00:00:25.900 --> 00:00:27.457
+code into smaller modules.
+
+00:00:27.457 --> 00:00:31.369
+These are going to be self-contained, and you can think of them as
+
+00:00:31.369 --> 00:00:33.087
+sort of little mini-programs.
+
+00:00:33.087 --> 00:00:36.258
+You feed in some input to them, they do a little task, and then
+
+00:00:36.258 --> 00:00:37.717
+they give you something back.
+
+00:00:37.717 --> 00:00:43.357
+They go off and do their thing and then they give back a result.
+
+00:00:43.357 --> 00:00:48.229
+These modules can be used to break up your code, and the important
+
+00:00:48.229 --> 00:00:50.517
+thing is that they&#x27;re reusable.
+
+00:00:50.517 --> 00:00:55.843
+So you write a module once-- a little piece of code that does something once-- you
+
+00:00:55.843 --> 00:00:59.739
+debug it once, and then you can reuse it many, many times in
+
+00:00:59.739 --> 00:01:01.817
+your code with different inputs.
+
+00:01:01.817 --> 00:01:08.347
+Benefit of this is it keeps your code organized and it keeps your code coherent.
+
+00:01:08.347 --> 00:01:13.075
+So functions are going to be used to achieve decomposition and to create structure
+
+00:01:13.075 --> 00:01:13.660
+in our code.
+
+00:01:13.891 --> 00:01:20.898
+But before we do that, I want to pull back and talk about what it is we hope to
+
+00:01:20.898 --> 00:01:26.751
+accomplish by introducing functions into our programming language.
+
+00:01:26.751 --> 00:01:34.430
+We want to provide a mechanism that provides for two
+
+00:01:34.430 --> 00:01:40.041
+things: decomposition and abstraction.
+
+00:01:50.541 --> 00:01:54.731
+What decomposition does, is it creates structure.
+
+00:02:03.911 --> 00:02:09.131
+It allows us to break our program up into something called modules.
+
+00:02:12.511 --> 00:02:18.398
+And the module we&#x27;ll focus on today is function, but later we&#x27;ll see there&#x27;s another
+
+00:02:18.398 --> 00:02:22.041
+important kind of module in Python called the class.
+
+00:02:22.041 --> 00:02:32.041
+And the advantage of a module is it should be self-contained and reusable.
+
+00:02:34.151 --> 00:02:38.350
+So it&#x27;s a self-contained unit of functionality that can be
+
+00:02:38.350 --> 00:02:40.231
+used in multiple contexts.
+
+00:02:43.821 --> 00:02:47.451
+Abstraction suppresses details.
+
+00:02:56.551 --> 00:03:03.211
+It allows us to use a piece of code as if it were a black box.
+
+00:03:03.211 --> 00:03:09.578
+That is, something whose interior details we can&#x27;t see, don&#x27;t need to see, and
+
+00:03:09.578 --> 00:03:11.781
+shouldn&#x27;t even want to see.
+
+00:03:12.500 --> 00:03:17.004
+If you like abstraction and you&#x27;d like to wrap your mind more around what the code
+
+00:03:17.004 --> 00:03:18.675
+is doing, well, let&#x27;s do this.
+
+00:03:18.675 --> 00:03:22.949
+If you&#x27;re not quite clear on what&#x27;s going on, let&#x27;s propose that you implement a
+
+00:03:22.949 --> 00:03:25.245
+function called print row, passing in size.
+
+00:03:25.245 --> 00:03:32.012
+And let me propose that this print row function, it simply take in that width and
+
+00:03:32.012 --> 00:03:36.355
+print out the individual hash times that many times.
+
+00:03:36.355 --> 00:03:41.098
+In other words, here&#x27;s an opportunity for abstraction, whereby, well, what does it
+
+00:03:41.098 --> 00:03:42.255
+mean to print a row?
+
+00:03:42.255 --> 00:03:46.421
+Well, when you&#x27;re implementing print square, I don&#x27;t really care what it means to
+
+00:03:46.421 --> 00:03:50.535
+print a row, I just need to know that someone&#x27;s taking care of printing the row.
+
+00:03:50.535 --> 00:03:53.835
+You can pass the buck to another function altogether.
+
+00:03:53.835 --> 00:03:55.455
+And how does print row work?
+
+00:03:55.455 --> 00:03:59.595
+Well, it could use a for loop, it could use this string multiplication trick.
+
+00:03:59.595 --> 00:04:05.071
+This is a way to take a larger program-- and this is probably the most complicated
+
+00:04:05.071 --> 00:04:10.480
+one we&#x27;ve looked at thus far-- and to decompose it into these smaller components,
+
+00:04:10.480 --> 00:04:13.485
+that once assembled, achieve your final idea.
+
+00:04:13.667 --> 00:04:18.128
+Now, as we&#x27;ve done this, I think you&#x27;re seeing the power of putting this
+
+00:04:18.128 --> 00:04:20.336
+functionality inside of a function.
+
+00:04:20.336 --> 00:04:24.591
+If I hadn&#x27;t done this, if I had had to repeat this code over and over and over
+
+00:04:24.591 --> 00:04:26.936
+again, my code would have been much longer.
+
+00:04:26.936 --> 00:04:31.044
+You can imagine myself repeating that same conditional if else, if else, if else
+
+00:04:31.044 --> 00:04:32.996
+through all of my prompts to the user.
+
+00:04:32.996 --> 00:04:37.646
+But by converting that code into my very own function, I can modularize things.
+
+00:04:37.646 --> 00:04:41.853
+I can make things easier to maintain and update, which is why in the first place we
+
+00:04:41.853 --> 00:04:43.147
+would write functions like these.

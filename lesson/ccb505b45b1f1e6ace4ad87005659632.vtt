@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.559
+The central processing unit is where all of these decisions get made.
+
+00:00:03.559 --> 00:00:08.279
+And these are all the peripherals.
+
+00:00:08.279 --> 00:00:15.265
+The basic machine architecture-- at the heart of every computer there&#x27;s just this
+
+00:00:15.265 --> 00:00:20.699
+basic architecture-- and it contains, I guess, four main parts.
+
+00:00:20.699 --> 00:00:23.489
+The first is the memory.
+
+00:00:23.489 --> 00:00:26.639
+Input and output is the other one.
+
+00:00:26.639 --> 00:00:31.919
+The ALU is where all of the operations are done.
+
+00:00:31.919 --> 00:00:36.966
+And the operations that the ALU can do are really primitive operations, addition,
+
+00:00:36.966 --> 00:00:38.399
+subtraction, and so on.
+
+00:00:38.399 --> 00:00:46.789
+What the memory contains is a bunch of data and your sequence of instructions.
+
+00:00:52.479 --> 00:00:55.809
+Interacting with the Arithmetic Logic Unit is the Control Unit.
+
+00:00:55.809 --> 00:00:59.049
+And the Control Unit contains one program counter.
+
+00:00:59.049 --> 00:01:03.220
+When you load a sequence of instructions, the program counter starts
+
+00:01:03.220 --> 00:01:04.569
+at the first sequence.
+
+00:01:07.479 --> 00:01:10.449
+It starts at the sequence, at the first instruction.
+
+00:01:10.449 --> 00:01:14.139
+It gets what the instruction is, and it sends it to the ALU.
+
+00:01:14.139 --> 00:01:17.929
+The ALU asks, what are we doing operations on here?
+
+00:01:17.929 --> 00:01:19.269
+What&#x27;s happening?
+
+00:01:19.269 --> 00:01:21.089
+It might get some data.
+
+00:01:21.089 --> 00:01:25.239
+If you&#x27;re adding two numbers, it might get two numbers from memory.
+
+00:01:25.239 --> 00:01:26.619
+It might do some operations.
+
+00:01:26.619 --> 00:01:29.589
+And it might store data back into memory.
+
+00:01:29.589 --> 00:01:35.371
+And after it&#x27;s done, the ALU is going to go back, and the program counter is going
+
+00:01:35.371 --> 00:01:39.883
+to increase by 1, which means that we&#x27;re going to go to the next
+
+00:01:39.883 --> 00:01:42.139
+sequence in the instruction set.
+
+00:01:42.139 --> 00:01:45.583
+And it just goes linearly, instruction by instruction.
+
+00:01:45.991 --> 00:01:50.251
+There might be one particular instruction that does some sort of test.
+
+00:01:50.251 --> 00:02:00.610
+It&#x27;s going to say, is this particular value greater or equal to or the same as this
+
+00:02:00.610 --> 00:02:03.481
+other particular value?
+
+00:02:03.481 --> 00:02:05.351
+That&#x27;s a test, an example of a test.
+
+00:02:05.351 --> 00:02:09.781
+And the test is going to either return true or false.
+
+00:02:09.781 --> 00:02:14.920
+And depending on the result of that test, you might either go to the next
+
+00:02:14.920 --> 00:02:20.482
+instruction, or you might set the program counter to go all the way back to the
+
+00:02:20.482 --> 00:02:21.961
+beginning, and so on.
+
+00:02:21.961 --> 00:02:25.621
+You&#x27;re not just linearly stepping through all the instructions.
+
+00:02:25.621 --> 00:02:30.008
+There might be some control flow involved, where you might skip an instruction, or
+
+00:02:30.008 --> 00:02:31.881
+start from the beginning, or so on.
+
+00:02:31.881 --> 00:02:37.683
+And after you&#x27;re done, when you finished executing the last instruction, then you
+
+00:02:37.683 --> 00:02:39.331
+might output something.
+
+00:02:39.331 --> 00:02:44.167
+That&#x27;s really the basic way that a computer works.
+
+00:02:44.167 --> 00:02:47.014
+So the registers is where the processor stores things.
+
+00:02:47.014 --> 00:02:54.889
+And there are a bunch of x86 registers, so many that you don&#x27;t need to
+
+00:02:54.889 --> 00:02:56.914
+know most of them.
+
+00:02:56.914 --> 00:02:58.804
+The ones that are important are these.
+
+00:03:01.684 --> 00:03:04.924
+So first of all, there a general purpose registers.
+
+00:03:04.924 --> 00:03:08.134
+And those typically have width 64.
+
+00:03:08.134 --> 00:03:10.954
+And there are many of those.
+
+00:03:10.954 --> 00:03:17.871
+There is a so-called flags register, called RFLAGS, which keeps track of things like
+
+00:03:17.871 --> 00:03:24.624
+whether there was an overflow, whether the last arithmetic operation resulted in a
+
+00:03:24.624 --> 00:03:29.333
+zero, whether a kid there was a carryout of a word or what have you.
+
+00:03:29.862 --> 00:03:35.492
+So in 6.004, you probably talked about a 5-stage processor.
+
+00:03:35.492 --> 00:03:37.642
+Anybody remember that?
+
+00:03:37.642 --> 00:03:39.542
+OK, 5-stage processor.
+
+00:03:39.542 --> 00:03:41.282
+There&#x27;s an Instruction Fetch.
+
+00:03:41.282 --> 00:03:42.722
+There&#x27;s an Instruction Decode.
+
+00:03:42.722 --> 00:03:44.462
+There&#x27;s an Execute.
+
+00:03:44.462 --> 00:03:48.242
+Then there&#x27;s a Memory Addressing.
+
+00:03:48.242 --> 00:03:50.762
+And then you Write back the values.
+
+00:03:50.762 --> 00:03:55.386
+And this is done as a pipeline, so as to make-- you could do all of this in one
+
+00:03:55.386 --> 00:03:57.962
+thing, but then you have a long clock cycle.
+
+00:03:57.962 --> 00:04:00.042
+And you&#x27;ll only be able to do one thing at a time.
+
+00:04:00.042 --> 00:04:02.732
+Instead, they stack them together.
+
+00:04:02.732 --> 00:04:08.412
+So here&#x27;s a block diagram of the 5-stage processor.
+
+00:04:08.412 --> 00:04:12.312
+We read the instruction from memory in the instruction fetch cycle.
+
+00:04:12.312 --> 00:04:14.352
+Then we decode it.
+
+00:04:14.352 --> 00:04:19.248
+Basically, it takes a look at, what is the opcode, what are the addressing modes, et
+
+00:04:19.248 --> 00:04:22.920
+cetera, and figures out what it actually has to do and actually
+
+00:04:22.920 --> 00:04:24.552
+performs the ALU operations.
+
+00:04:24.552 --> 00:04:26.862
+And then it reads and writes the data memory.
+
+00:04:26.862 --> 00:04:29.232
+And then it writes back the results into registers.
+
+00:04:29.232 --> 00:04:36.163
+That&#x27;s typically a common way that these things go for a 5-stage processor.

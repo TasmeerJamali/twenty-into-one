@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.108
+So let me start with the motivating example.
+
+00:00:02.108 --> 00:00:03.318
+So why do we care about hash?
+
+00:00:05.908 --> 00:00:13.248
+It&#x27;s because we want to create a hash table of, say, n.
+
+00:00:13.248 --> 00:00:14.048
+It has n bins.
+
+00:00:18.558 --> 00:00:26.998
+And we will receive input, say, k0, k1, all the way to k n minus 1. n keys.
+
+00:00:26.998 --> 00:00:32.968
+And we&#x27;ll create a hash function to each of them to map them to one of the bins.
+
+00:00:32.968 --> 00:00:41.151
+That the hope is that if n is theta m, or in the other way, m is theta n, then each
+
+00:00:41.151 --> 00:00:45.588
+bin should contain a constant number of keys.
+
+00:00:48.698 --> 00:00:57.216
+So to complete the picture, all the keys are drawn from a universe that has size u.
+
+00:00:57.216 --> 00:01:00.808
+And this u is usually pretty large.
+
+00:01:00.808 --> 00:01:04.398
+Let&#x27;s say it&#x27;s larger than m squared.
+
+00:01:04.398 --> 00:01:07.138
+It&#x27;s larger than the square of my hash table size.
+
+00:01:08.469 --> 00:01:11.669
+The only question is why would you expect it to be any good?
+
+00:01:11.669 --> 00:01:16.373
+Because, in the worst case, if you fix your hash function here, h, there&#x27;s going to
+
+00:01:16.373 --> 00:01:19.489
+be a whole bunch of keys that all map to the same slot.
+
+00:01:19.489 --> 00:01:23.869
+And so in the worst case, those are the keys that you insert, and they all go here.
+
+00:01:23.869 --> 00:01:25.699
+And then you have this fancy data structure.
+
+00:01:25.699 --> 00:01:29.219
+And in the end, all you have is a linked list of all n items.
+
+00:01:29.219 --> 00:01:37.069
+So the worst case is theta n.
+
+00:01:37.069 --> 00:01:40.639
+And this is going to be true for any hashing scheme, actually.
+
+00:01:40.639 --> 00:01:42.829
+In the worst case, hashing sucks.
+
+00:01:42.829 --> 00:01:45.519
+Yet in practice, it works really, really well.
+
+00:01:45.519 --> 00:01:51.050
+And the reason is randomization, essentially, that this hash function, unless you&#x27;re
+
+00:01:51.050 --> 00:01:56.318
+really unlucky, the hash function will nicely distribute your items, and most of
+
+00:01:56.318 --> 00:01:57.332
+these lists will have constant length.
+
+00:01:58.464 --> 00:02:02.785
+Then the solution is to randomize h.
+
+00:02:02.785 --> 00:02:06.489
+However, I can&#x27;t really randomize h.
+
+00:02:06.489 --> 00:02:08.341
+If h take
+
+00:02:08.341 --> 00:02:18.098
+some key, if my hash function maps a key into a certain bin, well, the next time I
+
+00:02:18.098 --> 00:02:24.404
+call this hash function, it better give the same bin.
+
+00:02:24.404 --> 00:02:28.314
+Otherwise I cannot find that item.
+
+00:02:28.314 --> 00:02:32.264
+So h needs to be deterministic.
+
+00:02:38.124 --> 00:02:47.542
+So now our only choice is to pick a random h.
+
+00:02:47.542 --> 00:02:49.254
+Make sense?
+
+00:02:49.254 --> 00:02:55.189
+Every hash function is deterministic, but we will pick a random one from
+
+00:02:55.189 --> 00:02:57.333
+a family of hash functions.
+
+00:02:57.333 --> 00:03:00.258
+And we&#x27;re going to call it the property universality.
+
+00:03:02.988 --> 00:03:06.008
+Generally you would call it a universal hash family.
+
+00:03:09.808 --> 00:03:13.138
+Just a set of hash functions.
+
+00:03:13.138 --> 00:03:20.261
+What we want is that-- so we&#x27;re choosing our hash function h from H.
+
+00:03:20.261 --> 00:03:21.788
+And among those
+
+00:03:21.788 --> 00:03:30.128
+choices we want the probability that two keys hash to the same value to be small.
+
+00:03:40.738 --> 00:03:53.598
+I&#x27;ll say-- and this is very similar looking to simple uniform hashing.
+
+00:03:53.598 --> 00:03:59.922
+Looks almost the same here except I switched from k1 and k2 to k and
+
+00:03:59.922 --> 00:04:01.688
+k&#x27;, but same thing.
+
+00:04:01.688 --> 00:04:05.146
+But what we&#x27;re taking the probability over, what we&#x27;re assuming
+
+00:04:05.146 --> 00:04:06.408
+is random is different.
+
+00:04:06.408 --> 00:04:10.738
+Here we&#x27;re assuming k1 and k2 a are because h was fixed.
+
+00:04:10.738 --> 00:04:14.038
+This was an assumption about the inputs.
+
+00:04:14.038 --> 00:04:18.188
+Over here we&#x27;re thinking of k and k&#x27; as being fixed.
+
+00:04:18.188 --> 00:04:21.618
+This has to work for every pair of distinct keys.
+
+00:04:21.618 --> 00:04:25.651
+And the probability we&#x27;re considering is the distribution of h.
+
+00:04:25.651 --> 00:04:27.263
+So we&#x27;re trying all
+
+00:04:27.263 --> 00:04:31.548
+the different h&#x27;s Or we&#x27;re trying little h uniformly at random.
+
+00:04:31.548 --> 00:04:38.378
+We want the probability that a random h makes k and k&#x27; collide to be at most 1/m.
+
+00:04:38.378 --> 00:04:42.248
+The other difference is we switch from equals to at most.
+
+00:04:42.248 --> 00:04:44.118
+I mean less would be better.
+
+00:04:44.118 --> 00:04:48.528
+And there are ways to make it less for a couple pairs but it doesn&#x27;t really matter.
+
+00:04:48.528 --> 00:04:52.208
+But of course anything less than or equal to 1/m will be just as good.

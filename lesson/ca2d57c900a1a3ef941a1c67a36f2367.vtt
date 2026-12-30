@@ -1,0 +1,259 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.148
+Let&#x27;s talk about a specific optimization problem called the knapsack problem.
+
+00:00:06.148 --> 00:00:11.115
+The first time I talked about the knapsack problem I neglected to show a picture of
+
+00:00:11.115 --> 00:00:16.081
+a knapsack, and I was 10 minutes into it before I realized most of the class had no
+
+00:00:16.081 --> 00:00:17.578
+idea what a knapsack was.
+
+00:00:17.578 --> 00:00:23.993
+It&#x27;s what we old people used to call a backpack, and they used to look more like
+
+00:00:23.993 --> 00:00:26.078
+that than they look today.
+
+00:00:26.078 --> 00:00:32.355
+So the knapsack problem involves-- usually it&#x27;s told in terms of a burglar who
+
+00:00:32.355 --> 00:00:39.116
+breaks into a house and wants to steal a bunch of stuff but has a knapsack that will
+
+00:00:39.116 --> 00:00:44.428
+only hold a finite amount of stuff that he or she wishes to steal.
+
+00:00:44.428 --> 00:00:51.613
+And so the burglar has to solve the optimization problem of stealing the stuff with
+
+00:00:51.613 --> 00:00:58.798
+the most value while obeying the constraint that it all has to fit in the knapsack.
+
+00:00:58.798 --> 00:01:03.428
+So we have an objective function.
+
+00:01:03.428 --> 00:01:06.218
+I&#x27;ll get the most for this when I fence it.
+
+00:01:06.218 --> 00:01:09.638
+And a constraint, it has to fit in my backpack.
+
+00:01:09.638 --> 00:01:14.268
+And you can guess which of these might be the most valuable items here.
+
+00:01:17.128 --> 00:01:23.578
+So here is in words, written words what I just said orally.
+
+00:01:23.578 --> 00:01:27.840
+There&#x27;s more stuff than you can carry, and you have to choose which stuff to take
+
+00:01:27.840 --> 00:01:29.208
+and which to leave behind.
+
+00:01:30.159 --> 00:01:34.009
+OK, our last problem for today is knapsack.
+
+00:01:36.799 --> 00:01:37.839
+It&#x27;s a practical problem.
+
+00:01:37.839 --> 00:01:39.929
+You&#x27;re going camping.
+
+00:01:39.929 --> 00:01:44.265
+You&#x27;re going backpacking, I should say, and you can only afford to take whatever you
+
+00:01:44.265 --> 00:01:45.349
+can fit on your back.
+
+00:01:45.349 --> 00:01:50.249
+You have some limit to capacity, let&#x27;s say one giant backpack is all you can carry.
+
+00:01:50.249 --> 00:01:54.331
+Let&#x27;s imagine it&#x27;s the size of the backpack that matters, not the weight, but you
+
+00:01:54.331 --> 00:01:56.449
+could reformulate this in terms of weight.
+
+00:01:56.449 --> 00:01:58.449
+And you&#x27;ve got a lot of stuff you want to bring.
+
+00:01:58.449 --> 00:02:02.585
+Ideally you bring everything you own, that would be kind of nice, convenient, but
+
+00:02:02.585 --> 00:02:03.709
+it&#x27;d be kind of heavy.
+
+00:02:03.709 --> 00:02:07.399
+So you&#x27;re limited, you&#x27;re not able to do that.
+
+00:02:07.399 --> 00:02:20.419
+So you have a list of items and each of them has a size, si, and has a desire, a
+
+00:02:20.419 --> 00:02:32.789
+value to you, how much you care about it, how much you need it on this trip.
+
+00:02:32.789 --> 00:02:38.299
+OK, each item has two things, and the sizes are integers.
+
+00:02:38.299 --> 00:02:39.549
+This is going to be important.
+
+00:02:42.729 --> 00:02:44.639
+It won&#x27;t work without that assumption.
+
+00:02:44.639 --> 00:02:50.729
+And we have a knapsack, backpack, whatever, I guess it&#x27;s the British, but I don&#x27;t
+
+00:02:50.729 --> 00:02:52.309
+know, I get confused.
+
+00:02:52.309 --> 00:02:56.229
+Growing up in Canada, I use both, so it&#x27;s very confusing.
+
+00:02:56.229 --> 00:02:58.460
+Knapsack of total size, S.
+
+00:02:58.460 --> 00:03:02.476
+And what you&#x27;d like to do is choose a
+
+00:03:02.476 --> 00:03:04.429
+subset of the items.
+
+00:03:04.429 --> 00:03:07.839
+If you&#x27;re lucky, the sum of the si&#x27;s fit within s, then you bring everything.
+
+00:03:07.839 --> 00:03:12.449
+But if you&#x27;re not lucky, that&#x27;s not possible, you want to choose a subset of the
+
+00:03:12.449 --> 00:03:16.541
+items whose total size is less than or equal to s, in order to maximize
+
+00:03:16.541 --> 00:03:16.938
+the sum of the values.
+
+00:03:16.958 --> 00:03:22.853
+I should point out, by the way, that this version of the knapsack problem that we&#x27;re
+
+00:03:22.853 --> 00:03:26.996
+talking about is typically called the 0/1 knapsack problem.
+
+00:03:34.346 --> 00:03:42.646
+And that&#x27;s because we either have to take the entire item or none of the item.
+
+00:03:42.646 --> 00:03:46.686
+We&#x27;re not allowed to cut the Velvet Elvis in half and take half of it.
+
+00:03:49.286 --> 00:03:53.466
+This is in contrast to the continuous knapsack problem.
+
+00:03:53.466 --> 00:03:59.446
+If you imagine you break into the house and you see a barrel of gold dust, and a
+
+00:03:59.446 --> 00:04:05.650
+barrel of silver dust, and a barrel of raisins, what you would do is you would fill
+
+00:04:05.650 --> 00:04:11.706
+your knapsack with as much gold as you could carry, or until you ran out of gold.
+
+00:04:11.706 --> 00:04:14.896
+And then, you would fill it with as much silver as you could carry.
+
+00:04:14.896 --> 00:04:19.066
+And then, if there&#x27;s any room left, you&#x27;d put in the raisins.
+
+00:04:19.066 --> 00:04:23.367
+For the continuous knapsack problem, a greedy algorithm
+
+00:04:23.367 --> 00:04:25.636
+provides an optimal solution.
+
+00:04:25.636 --> 00:04:32.046
+Unfortunately, most of the problems we actually encounter in life, as we&#x27;ll see, are
+
+00:04:32.046 --> 00:04:33.726
+0/1 knapsack problems.
+
+00:04:33.726 --> 00:04:36.326
+You either take something or you don&#x27;t.
+
+00:04:36.326 --> 00:04:38.748
+And that&#x27;s more complicated.
+
+00:04:39.007 --> 00:04:44.497
+Well, the most obvious solution is brute force.
+
+00:04:44.497 --> 00:04:51.372
+I enumerate all possible combinations of items; that is to say, I generate all
+
+00:04:51.372 --> 00:04:58.512
+subsets of the items that are available-- I don&#x27;t know why it says subjects here,
+
+00:04:58.512 --> 00:05:01.157
+but we should have said items.
+
+00:05:01.157 --> 00:05:04.107
+Let me fix that.
+
+00:05:04.107 --> 00:05:06.807
+This is called the power set.
+
+00:05:06.807 --> 00:05:11.007
+So the power set of a set includes the empty subset.
+
+00:05:11.007 --> 00:05:18.367
+It includes the set that includes everything and everything in between.
+
+00:05:18.367 --> 00:05:23.187
+So subsets of size one, subsets of size two, et cetera.
+
+00:05:23.187 --> 00:05:27.087
+So now I&#x27;ve generated all possible sets of items.
+
+00:05:27.087 --> 00:05:34.153
+I can now go through and sum up the weights and remove all those sets that weigh
+
+00:05:34.153 --> 00:05:36.097
+more than I&#x27;m allowed.
+
+00:05:36.097 --> 00:05:43.027
+And then from the remaining combinations, choose any one whose value is the largest.
+
+00:05:43.027 --> 00:05:46.538
+I say choose any one because there could be ties, in which case I don&#x27;t
+
+00:05:46.538 --> 00:05:47.527
+care which I choose.
+
+00:05:50.377 --> 00:05:56.807
+So it&#x27;s pretty obvious that this is going to give you a correct answer.
+
+00:05:56.807 --> 00:06:00.257
+You&#x27;re considering all possibilities and choosing a winner.
+
+00:06:02.927 --> 00:06:06.917
+Unfortunately, it&#x27;s usually not very practical.
+
+00:06:06.917 --> 00:06:14.057
+What we see here is that&#x27;s what the power set is if you have 100 vec.
+
+00:06:14.057 --> 00:06:19.828
+Not very practical, right, even for a fast computer generating that many
+
+00:06:19.828 --> 00:06:23.837
+possibilities is going to take a rather long time.
+
+00:06:23.837 --> 00:06:25.547
+So kind of disappointing.
+
+00:06:25.547 --> 00:06:28.977
+We look at it and say, well, we got a brute force algorithm.
+
+00:06:28.977 --> 00:06:33.377
+It will solve the problem, but it&#x27;ll take too long.
+
+00:06:33.377 --> 00:06:34.727
+We can&#x27;t actually do it.

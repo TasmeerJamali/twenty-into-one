@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.038 --> 00:00:01.428
+All right, one more acronym.
+
+00:00:01.548 --> 00:00:05.248
+So how do I know what my Mac IP address should be?
+
+00:00:05.308 --> 00:00:08.018
+How do I know what my phone&#x27;s IP address should be?
+
+00:00:08.588 --> 00:00:12.327
+How do I know what the IP address is of the DNS server of whom I should be asking
+
+00:00:12.327 --> 00:00:13.388
+any of these questions?
+
+00:00:13.508 --> 00:00:17.418
+How do I know the IP address of the router to whom to hand my data off to?
+
+00:00:17.558 --> 00:00:21.872
+Like there&#x27;s a lot of assumptions built into the story we&#x27;ve been telling, and the
+
+00:00:21.872 --> 00:00:26.081
+answer is unfortunately yet another acronym DHCP is the solution to all of those
+
+00:00:26.081 --> 00:00:27.080
+problems, and it wasn&#x27;t always back in my day we used to have to manual.
+
+00:00:27.421 --> 00:00:32.206
+So the way that we get an IP address is somewhere between our computer and the
+
+00:00:32.206 --> 00:00:37.114
+internet, that big internet out there, there&#x27;s something called a DHCP server, a
+
+00:00:37.114 --> 00:00:39.751
+Dynamic Host Configuration Protocol server.
+
+00:00:39.751 --> 00:00:41.081
+It&#x27;s a big mouthful of text.
+
+00:00:41.081 --> 00:00:43.791
+But really all it does is it assigns you an IP address.
+
+00:00:43.791 --> 00:00:48.081
+Your DHCP server has a list of addresses that it can validly assign.
+
+00:00:48.081 --> 00:00:49.281
+And it gives you one.
+
+00:00:49.281 --> 00:00:50.861
+That&#x27;s pretty much all there is to it.
+
+00:00:50.861 --> 00:00:56.231
+Now before DHCP, this task of assigning addresses fell to a system administrator.
+
+00:00:56.231 --> 00:01:00.596
+So an actual person would have to manually assign your computer and address when you
+
+00:01:00.596 --> 00:01:01.791
+connected to a network.
+
+00:01:01.791 --> 00:01:05.431
+So DHCP just sort of automates this process of giving you an IP address.
+
+00:01:05.431 --> 00:01:06.511
+But that&#x27;s how you get it.
+
+00:01:06.511 --> 00:01:10.322
+It&#x27;s just a program running somewhere between you and the internet that has a bank
+
+00:01:10.322 --> 00:01:12.041
+of IP addresses that it can give out.
+
+00:01:12.041 --> 00:01:14.291
+And when you connect to the network, it gives you one.
+
+00:01:14.710 --> 00:01:19.450
+DHCP servers also tell your computer what DNS server to use.
+
+00:01:19.450 --> 00:01:22.770
+They give you the IP address of one or more DNS servers to ask questions of.
+
+00:01:22.770 --> 00:01:28.423
+DHCP servers also tell you the IP address of your default gateway, the router that
+
+00:01:28.423 --> 00:01:32.560
+you should use by default to hand one of those envelopes to.
+
+00:01:32.560 --> 00:01:36.521
+And this is indeed why Phyllis probably knew to whom to hand that envelope in the
+
+00:01:36.521 --> 00:01:39.505
+first place, because when she booted up, so to speak, she was
+
+00:01:39.505 --> 00:01:40.630
+assigned an IP address.
+
+00:01:40.630 --> 00:01:45.276
+She was told what default gateway to use and the default gateway, a.k.a., router--
+
+00:01:45.276 --> 00:01:49.980
+these are just synonyms, is the device to which she should hand off data by default
+
+00:01:49.980 --> 00:01:52.411
+in order to get it from point A to point B.
+
+00:01:52.411 --> 00:01:54.400
+So why do we focus on all of these
+
+00:01:54.400 --> 00:01:56.332
+acronyms, all of these technologies?

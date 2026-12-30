@@ -1,0 +1,319 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.912
+And there&#x27;s this feature generally known as command line arguments.
+
+00:00:02.912 --> 00:00:07.919
+This is a feature, not just of Python, but of languages more generally that allow
+
+00:00:07.919 --> 00:00:12.926
+you to provide input not when prompted inside of a program as happens whenever we
+
+00:00:12.926 --> 00:00:14.842
+call the Python function input.
+
+00:00:14.842 --> 00:00:19.205
+But rather, there&#x27;s this feature, command line arguments of programs, that allows
+
+00:00:19.205 --> 00:00:23.675
+you to provide arguments that is input to the program of just when you&#x27;re executing
+
+00:00:23.675 --> 00:00:24.752
+at the command line.
+
+00:00:24.752 --> 00:00:27.836
+So up until now, for instance, recall that we&#x27;ve generally
+
+00:00:27.836 --> 00:00:29.272
+run Python of something.py.
+
+00:00:29.272 --> 00:00:31.642
+For instance, Python of hello.py.
+
+00:00:31.642 --> 00:00:37.785
+And I&#x27;ve never once really executed any words or phrases after the name of the file,
+
+00:00:37.785 --> 00:00:38.662
+but I could.
+
+00:00:38.662 --> 00:00:43.890
+In fact, when you&#x27;re running programs in a command-like environment like we are, you
+
+00:00:43.890 --> 00:00:47.811
+can provide any number of words or numbers or phrases after the
+
+00:00:47.811 --> 00:00:49.492
+command that you&#x27;re typing.
+
+00:00:49.492 --> 00:00:54.302
+And all of those will somehow be passed in as inputs to the program itself.
+
+00:00:54.302 --> 00:00:58.143
+You don&#x27;t have to prompt the user for one thing at a time by
+
+00:00:58.143 --> 00:01:00.512
+manually calling that input function.
+
+00:01:00.708 --> 00:01:05.696
+And I&#x27;d like to use a new module this time that&#x27;s going to give me access to values
+
+00:01:05.696 --> 00:01:08.236
+that have been typed at the command line.
+
+00:01:08.236 --> 00:01:09.796
+But what&#x27;s this module going to be?
+
+00:01:09.796 --> 00:01:11.686
+Well, this one&#x27;s going to be called sys.
+
+00:01:11.686 --> 00:01:16.130
+And sys, short for system, contains a whole lot of functionality that&#x27;s specific to
+
+00:01:16.130 --> 00:01:19.396
+the system itself and the commands that you and I are typing.
+
+00:01:19.396 --> 00:01:22.426
+The documentation for this module is at this URL here.
+
+00:01:22.426 --> 00:01:25.976
+And it lists all of the various functions and variables and the like
+
+00:01:25.976 --> 00:01:27.386
+that come with that module.
+
+00:01:27.386 --> 00:01:30.450
+But we&#x27;re going to focus on something a little more specific,
+
+00:01:30.450 --> 00:01:31.606
+namely this thing here.
+
+00:01:31.606 --> 00:01:37.546
+It turns out in the sys module in Python, there is a variable that just magically
+
+00:01:37.546 --> 00:01:39.526
+exists for you called argv.
+
+00:01:39.526 --> 00:01:44.747
+It stands for argument vector which is a fancy way of describing the list of all of
+
+00:01:44.747 --> 00:01:49.276
+the words that the human typed in at their prompt before they hit Enter.
+
+00:01:49.276 --> 00:01:54.683
+All of those are seemingly magically provided to you via Python in
+
+00:01:54.683 --> 00:01:56.896
+a variable called sys.argv.
+
+00:01:56.896 --> 00:02:01.030
+This variable is a list, which means that the first element is going to be the first
+
+00:02:01.030 --> 00:02:01.966
+word that you type.
+
+00:02:01.966 --> 00:02:04.826
+The second element is going to be the second word that you typed in, so forth.
+
+00:02:05.083 --> 00:02:09.966
+So based on this demonstration alone, I think we can infer exactly what&#x27;s going on
+
+00:02:09.966 --> 00:02:13.095
+in sys.argv even though it sounds certainly at first
+
+00:02:13.095 --> 00:02:15.021
+glance, rather complicated here.
+
+00:02:15.021 --> 00:02:15.741
+Let&#x27;s look up.
+
+00:02:15.741 --> 00:02:19.731
+At sys.argv, I&#x27;m going to bracket1 here.
+
+00:02:19.731 --> 00:02:26.131
+So clearly, sys.argvbracket1 is storing D-A-V-I-D.
+
+00:02:26.131 --> 00:02:27.891
+But it&#x27;s one.
+
+00:02:27.891 --> 00:02:32.601
+In the past when we looked at loops, recall that we said that they were zero index.
+
+00:02:32.601 --> 00:02:34.461
+That is the first element is zero.
+
+00:02:34.461 --> 00:02:36.021
+The next element is one.
+
+00:02:36.021 --> 00:02:38.611
+This next element is two and so forth.
+
+00:02:38.611 --> 00:02:42.891
+And yet, here I am treating it as though my name is at the start of the list one.
+
+00:02:42.891 --> 00:02:49.751
+Well, let me ask this question, what is probably in sys.argv of 0?
+
+00:02:49.751 --> 00:02:57.251
+What is probably in sys.argv of 0-- the very first element actually in that list?
+
+00:02:57.251 --> 00:02:58.931
+Oh, yeah.
+
+00:02:58.931 --> 00:03:04.191
+I think it&#x27;s like in C, the name of program.
+
+00:03:04.191 --> 00:03:05.911
+Indeed, it&#x27;s indeed like in C.
+
+00:03:05.911 --> 00:03:08.321
+Another language is the name of the program.
+
+00:03:08.321 --> 00:03:12.506
+Well, if we consider what it was I typed, I certainly typed Python because that&#x27;s
+
+00:03:12.506 --> 00:03:13.901
+the name of my interpreter.
+
+00:03:13.901 --> 00:03:17.051
+And we don&#x27;t really need to know that because we&#x27;re using Python itself.
+
+00:03:17.051 --> 00:03:19.031
+But after that, I did type two things.
+
+00:03:19.031 --> 00:03:23.567
+I typed name.py as I&#x27;ve done so many times any time I want Python to the interpreter
+
+00:03:23.567 --> 00:03:24.701
+program I&#x27;ve written.
+
+00:03:24.701 --> 00:03:30.096
+And it turns out by convention, what Python does is it stores in sys.argv the name
+
+00:03:30.096 --> 00:03:35.425
+of the file that you&#x27;re executing or interpreting followed by any number of other
+
+00:03:35.425 --> 00:03:36.741
+words that you type.
+
+00:03:36.741 --> 00:03:40.312
+So all this time, we could have been accessing the name of the program, which
+
+00:03:40.312 --> 00:03:41.981
+frankly, isn&#x27;t all that interesting.
+
+00:03:41.981 --> 00:03:47.021
+But we can also now access words that are typed after that prompt as well.
+
+00:03:47.042 --> 00:03:51.291
+Suppose we want to modify this meows program to actually take its input not from the
+
+00:03:51.291 --> 00:03:54.586
+input function in the blinking prompt but from the command line.
+
+00:03:54.586 --> 00:03:58.562
+Recall in our discussion of libraries, that you could use something like sys.argv to
+
+00:03:58.562 --> 00:04:01.401
+get at command line arguments that a human has provided when
+
+00:04:01.401 --> 00:04:02.726
+you&#x27;re running your program.
+
+00:04:02.726 --> 00:04:06.926
+So why don&#x27;t we whip up a version of meow that uses command line arguments instead
+
+00:04:06.926 --> 00:04:07.796
+of, again, input.
+
+00:04:07.796 --> 00:04:10.546
+So I&#x27;m going to go ahead and delete what we&#x27;ve done here thus far.
+
+00:04:10.546 --> 00:04:14.056
+And let me propose that we import sys as we&#x27;ve done in the past.
+
+00:04:14.056 --> 00:04:15.386
+And let&#x27;s do this.
+
+00:04:15.386 --> 00:04:20.236
+How about if the user does not type any command line arguments.
+
+00:04:20.236 --> 00:04:22.807
+Then my program will just meow once, just so that it
+
+00:04:22.807 --> 00:04:24.586
+does something visually interesting.
+
+00:04:24.586 --> 00:04:30.632
+Otherwise, let&#x27;s also give the user an option to specify how many times I want the
+
+00:04:30.632 --> 00:04:31.516
+cat to meow.
+
+00:04:31.516 --> 00:04:32.746
+So let&#x27;s start simple.
+
+00:04:32.746 --> 00:04:34.996
+Let&#x27;s first of all go ahead and do this.
+
+00:04:34.996 --> 00:04:41.662
+If the length of sys.argv equals equals one, that is the user only typed the name of
+
+00:04:41.662 --> 00:04:48.168
+the program and nothing else after the-- in their command, then let&#x27;s go ahead and
+
+00:04:48.168 --> 00:04:50.866
+just print out one meow like this.
+
+00:04:50.866 --> 00:04:54.716
+Else for now, let&#x27;s go ahead and print out something like this.
+
+00:04:54.716 --> 00:04:59.735
+Else go ahead and print out, let&#x27;s say, usage for the program, which will be usage
+
+00:04:59.735 --> 00:05:04.876
+of meows.py, just so that the user knows that the program itself is called meows.py.
+
+00:05:04.876 --> 00:05:08.926
+Now let me go down to my terminal window and start to type Python of meows.py.
+
+00:05:08.926 --> 00:05:13.816
+And at this point, notice that the length of sys.argv should indeed be one.
+
+00:05:13.816 --> 00:05:14.416
+Why?
+
+00:05:14.416 --> 00:05:18.016
+Well, Python the name doesn&#x27;t end up in sys.argv at all ever.
+
+00:05:18.016 --> 00:05:20.986
+But meows.py, the name of the file does.
+
+00:05:20.986 --> 00:05:23.836
+And it&#x27;s going to go in sys.argv zero.
+
+00:05:23.836 --> 00:05:25.106
+But that&#x27;s only one element.
+
+00:05:25.106 --> 00:05:26.566
+So the length of this thing is one.
+
+00:05:26.566 --> 00:05:27.986
+There&#x27;s nothing more to the right.
+
+00:05:27.986 --> 00:05:31.126
+So when I hit Enter now we should see, indeed, one meow.
+
+00:05:31.126 --> 00:05:36.046
+If I don&#x27;t cooperate, suppose I do something like meows three Enter.
+
+00:05:36.046 --> 00:05:39.316
+Then I&#x27;m going to see a reminder that this is how you use the program.
+
+00:05:39.316 --> 00:05:43.401
+And this is a common convention to literally print out the word usage, a colon, then
+
+00:05:43.401 --> 00:05:46.756
+the name of the program, and maybe some explanation of how to use it.
+
+00:05:46.756 --> 00:05:48.586
+So I&#x27;m keeping it very simple.

@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.411 --> 00:00:04.061
+It&#x27;s especially good, and intended for, optimization problems,
+
+00:00:04.061 --> 00:00:05.651
+things like shortest paths.
+
+00:00:05.651 --> 00:00:07.821
+You want to find the best way to do something.
+
+00:00:07.821 --> 00:00:13.151
+Shortest path is you want to find the shortest path, the minimum-length path.
+
+00:00:13.151 --> 00:00:17.128
+You want to minimize, maximize something, that&#x27;s an optimization problem, and
+
+00:00:17.128 --> 00:00:20.641
+typically good algorithms to solve them involve dynamic programming.
+
+00:00:20.641 --> 00:00:22.941
+It&#x27;s a bit of a broad statement.
+
+00:00:22.941 --> 00:00:28.251
+You can also think of dynamic programming as a kind of exhaustive search.
+
+00:00:28.251 --> 00:00:31.811
+Which is usually a bad thing to do because it leads to exponential time.
+
+00:00:31.811 --> 00:00:37.113
+But if you do it in a clever way, via dynamic programming,
+
+00:00:37.113 --> 00:00:40.221
+you typically get polynomial time.
+
+00:00:40.221 --> 00:00:49.721
+So one perspective is that dynamic programming is approximately careful brute force.
+
+00:00:49.721 --> 00:00:52.201
+It&#x27;s kind of a funny combination.
+
+00:00:52.201 --> 00:00:55.891
+A bit of an oxymoron.
+
+00:00:55.891 --> 00:01:00.947
+But we take the idea of brute force, which is, try all possibilities and you do it
+
+00:01:00.947 --> 00:01:03.661
+carefully and you get it to polynomial time.
+
+00:01:03.661 --> 00:01:07.387
+There are a lot of problems where essentially the only known polynomial time
+
+00:01:07.387 --> 00:01:09.201
+algorithm is via dynamic programming.
+
+00:01:09.201 --> 00:01:14.233
+It doesn&#x27;t always work, there&#x27;s some problems where we don&#x27;t think there are
+
+00:01:14.233 --> 00:01:19.250
+polynomial time algorithms, but when it&#x27;s possible DP is a nice, sort of, general
+
+00:01:19.354 --> 00:01:24.045
+The basic idea of dynamic programming is to take a problem, split it into
+
+00:01:24.045 --> 00:01:29.314
+subproblems, solve those subproblems, and reuse the solutions to your subproblems.
+
+00:01:29.314 --> 00:01:32.114
+It&#x27;s like a lesson in recycling.
+
+00:01:32.114 --> 00:01:35.884
+So we&#x27;ll see that in Fibonacci numbers.
+
+00:01:35.884 --> 00:01:38.864
+So you remember Fibonacci numbers, right?
+
+00:01:38.864 --> 00:01:43.034
+The number of rabbits you have on day n, if they reproduce.
+
+00:01:47.614 --> 00:01:52.504
+We&#x27;ve mentioned them before, we&#x27;re talking about AVL trees, I think.
+
+00:01:52.504 --> 00:01:58.762
+So this is the usual-- you can think of it as a recursive definition or recurrence
+
+00:01:58.762 --> 00:02:00.364
+on Fibonacci numbers.
+
+00:02:00.364 --> 00:02:03.484
+It&#x27;s the definition of what the nth Fibonacci number is.
+
+00:02:04.043 --> 00:02:07.729
+But I&#x27;m going to give you a general approach for making bad
+
+00:02:07.729 --> 00:02:09.353
+algorithms like this good.
+
+00:02:09.353 --> 00:02:11.393
+And that general approach is called memoization.
+
+00:02:14.523 --> 00:02:16.953
+We&#x27;ll go over here.
+
+00:02:20.263 --> 00:02:22.253
+And this is a technique of dynamic programming.
+
+00:02:25.063 --> 00:02:29.223
+So I&#x27;m going to call this the memoized dynamic programming algorithm.
+
+00:02:37.193 --> 00:02:44.623
+So did I settle on using memo in the notes?
+
+00:02:44.623 --> 00:02:45.123
+Yeah.
+
+00:02:48.923 --> 00:02:50.873
+The idea is simple.
+
+00:02:50.873 --> 00:02:55.523
+Whenever we compute a Fibonacci number we put it in a dictionary.
+
+00:02:55.523 --> 00:02:58.111
+And then when we need to compute the nth Fibonacci number we check, is
+
+00:02:58.111 --> 00:02:59.183
+it already in the dictionary?
+
+00:02:59.183 --> 00:03:00.593
+Did we already solve this problem?
+
+00:03:00.593 --> 00:03:03.373
+If so, return that answer.
+
+00:03:03.373 --> 00:03:05.443
+Otherwise, computer it.
+
+00:03:05.443 --> 00:03:07.313
+You&#x27;ll see the transformation is very simple.
+
+00:03:07.583 --> 00:03:11.327
+What we looked at is we looked at two properties.
+
+00:03:11.327 --> 00:03:13.257
+The first was optimal substructure.
+
+00:03:23.467 --> 00:03:31.166
+And you recall what this meant is that we can construct a globally optimal solution
+
+00:03:31.166 --> 00:03:35.247
+by combining solutions to local subproblems.
+
+00:03:35.247 --> 00:03:40.585
+So we&#x27;ve looked at a lot of problems already this term that have optimal
+
+00:03:40.585 --> 00:03:46.664
+substructure-- merge sort, for example, which exploits the fact that a list can be
+
+00:03:46.664 --> 00:03:51.557
+sorted by first sorting components of it and then combining those.
+
+00:03:51.557 --> 00:03:54.407
+So merge sort exhibited optimal substructure.
+
+00:03:57.897 --> 00:04:03.367
+The second property we looked at was overlapping subproblems.
+
+00:04:10.967 --> 00:04:19.564
+And what this meant was that in the course of running our algorithm, we would end up
+
+00:04:19.564 --> 00:04:23.657
+solving the same problem more than once.
+
+00:04:23.657 --> 00:04:31.745
+And that is what gave us the power of using memoization, to use table lookup instead
+
+00:04:31.745 --> 00:04:34.537
+of re-computing the solution.
+
+00:04:34.537 --> 00:04:40.767
+Notice that merge_sort does not have overlapping subproblems.
+
+00:04:40.767 --> 00:04:48.087
+There&#x27;s no reason that we would expect, if we&#x27;re sorting a list, that we would ever
+
+00:04:48.087 --> 00:04:50.997
+encounter the same sublist twice.
+
+00:04:50.997 --> 00:04:58.117
+And so in fact, we cannot use dynamic programming to solve sorting.
+
+00:04:58.117 --> 00:05:00.927
+Because it has one of these properties, but not both.

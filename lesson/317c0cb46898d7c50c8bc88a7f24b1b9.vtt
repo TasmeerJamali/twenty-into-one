@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.544
+So let&#x27;s start with the obvious question, what is recursion?
+
+00:00:03.544 --> 00:00:09.554
+If you go to the ultimate source of knowledge, Wikipedia, you get something that
+
+00:00:09.554 --> 00:00:15.864
+says, in essence, recursion is the process of repeating items in a self-similar way.
+
+00:00:15.864 --> 00:00:17.954
+Well that&#x27;s really helpful, right?
+
+00:00:17.954 --> 00:00:22.445
+But we&#x27;re going to see that idea because recursion, as we&#x27;re going to see in a
+
+00:00:22.445 --> 00:00:27.225
+second, is the idea of taking a problem and reducing it to a smaller version of the
+
+00:00:27.225 --> 00:00:30.679
+same problem, and using that idea to actually tackle a bunch
+
+00:00:30.679 --> 00:00:32.464
+of really interesting problems.
+
+00:00:32.750 --> 00:00:36.520
+So it&#x27;s a function that calls itself.
+
+00:00:36.520 --> 00:00:41.073
+And it works by one, identifying a base case, which is
+
+00:00:41.073 --> 00:00:43.940
+the smallest sub-problem possible.
+
+00:00:43.940 --> 00:00:49.278
+And then in the other case, the recursive case, it tries to chunk the problem down
+
+00:00:49.278 --> 00:00:53.510
+into a smaller sub-problem that it then solves by calling itself.
+
+00:00:53.917 --> 00:00:58.126
+Classic problem in recursion is to compute factorial, right? n factorial, or n bang
+
+00:00:58.126 --> 00:01:02.116
+if you like, n exclamation point is n times n minus 1, all the way down to 1.
+
+00:01:02.116 --> 00:01:06.113
+So it&#x27;s the product of all the integers from 1 up to n assuming n
+
+00:01:06.113 --> 00:01:07.466
+is a positive integer.
+
+00:01:07.466 --> 00:01:12.480
+So we can ask the same question if I wanted to solve this recursively what would the
+
+00:01:12.480 --> 00:01:13.256
+base case be?
+
+00:01:13.256 --> 00:01:17.946
+Well, when n is equal to 1, it&#x27;s just 1.
+
+00:01:17.946 --> 00:01:24.973
+In the recursive case, will n times n minus 1 all the way down to 1, that&#x27;s the same
+
+00:01:24.973 --> 00:01:27.566
+as n times n minus 1 factorial.
+
+00:01:27.566 --> 00:01:31.854
+So I can easily write out the base case, and I&#x27;ve got a nice
+
+00:01:31.854 --> 00:01:34.356
+recursive solution to this problem.
+
+00:01:35.127 --> 00:01:51.241
+But in other cases, let&#x27;s say good old Fibonacci, we can write the recursive version
+
+00:01:51.241 --> 00:01:57.187
+and then the iterative version.
+
+00:01:59.957 --> 00:02:01.737
+So here&#x27;s recursive Fibonacci.
+
+00:02:01.737 --> 00:02:05.457
+We have our base case or cases.
+
+00:02:05.457 --> 00:02:08.837
+And then we have our recursive case.
+
+00:02:08.837 --> 00:02:13.907
+You can almost rewrite the mathematical formula from this directly.
+
+00:02:24.817 --> 00:02:26.067
+All right now.
+
+00:02:28.917 --> 00:02:30.237
+Now what was it?
+
+00:02:40.557 --> 00:02:42.727
+So here&#x27;s the iterative version of Fibonacci.
+
+00:02:47.957 --> 00:02:51.547
+We still have our base case.
+
+00:02:51.547 --> 00:02:59.787
+But when we get to what was the recursive case, we have to do a lot of bookkeeping.
+
+00:02:59.787 --> 00:03:06.817
+We have to save off the previous Fibonacci what we&#x27;re currently computing.
+
+00:03:06.817 --> 00:03:17.625
+And then we have to iterate, get the next Fibonacci and then save off the prior
+
+00:03:17.625 --> 00:03:19.677
+versions of it.
+
+00:03:19.677 --> 00:03:24.750
+This is all stuff that in the recursive version gets done for us by virtue of just
+
+00:03:24.750 --> 00:03:26.297
+calling another function.
+
+00:03:28.947 --> 00:03:35.748
+So this is an example of a case where your recursive version is actually a little
+
+00:03:35.748 --> 00:03:37.847
+bit easier to understand.
+
+00:03:37.847 --> 00:03:39.877
+Doesn&#x27;t mean that it&#x27;s more efficient.
+
+00:03:39.917 --> 00:03:44.883
+And I guess while I&#x27;m on the subject of silly little things, I&#x27;ll tell you one more
+
+00:03:44.883 --> 00:03:47.635
+thing before we go back to this algorithm.
+
+00:03:47.635 --> 00:03:56.396
+Down here in the place where I&#x27;m testing it, you&#x27;ll note that I&#x27;ve imported
+
+00:03:56.396 --> 00:04:04.105
+something called sys, and then said sys.setrecursionlimit to 2000.
+
+00:04:04.105 --> 00:04:09.475
+In Python, there&#x27;s a maximum depth of recursion.
+
+00:04:09.475 --> 00:04:15.355
+When this is exceeded, it raises an exception-- depth exceeded.
+
+00:04:15.355 --> 00:04:21.760
+As it happens, the default value for that is some tiny number-- I forget what it
+
+00:04:21.760 --> 00:04:26.724
+is-- such that when I run this on an interesting size example,
+
+00:04:26.724 --> 00:04:28.805
+it crashes that exception.
+
+00:04:28.805 --> 00:04:32.455
+So all I&#x27;m doing here is saying no, I know what I&#x27;m doing.
+
+00:04:32.455 --> 00:04:35.685
+It&#x27;s OK to recurse to a greater depth.
+
+00:04:35.685 --> 00:04:40.115
+And I&#x27;ve set it to 2000 here, which is plenty for what I need.
+
+00:04:40.115 --> 00:04:41.455
+I could set it to 20,000.
+
+00:04:41.455 --> 00:04:44.485
+I could set it to 50,000.
+
+00:04:44.485 --> 00:04:50.049
+Again, if you&#x27;re writing a serious program, you&#x27;ll probably find that the default
+
+00:04:50.049 --> 00:04:55.475
+value for the depth of recursion is not enough, and you might want to reset it.
+
+00:04:55.475 --> 00:04:58.055
+I don&#x27;t expect you to remember how to do this.
+
+00:04:58.055 --> 00:05:00.605
+I expect you to remember that it&#x27;s possible.
+
+00:05:00.605 --> 00:05:06.027
+And if you need to do it, you can Google &quot;recursion limit Python&quot; and it will tell
+
+00:05:06.027 --> 00:05:07.415
+you how to change it.
+
+00:05:07.415 --> 00:05:11.515
+But again, I&#x27;ve found in testing this, the default was too small.

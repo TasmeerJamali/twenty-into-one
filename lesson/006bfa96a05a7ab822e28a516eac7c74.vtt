@@ -1,0 +1,169 @@
+WEBVTT
+
+00:00:00.119 --> 00:00:03.199
+And indeed it&#x27;s representative of what we&#x27;re going to generally call source code.
+
+00:00:03.439 --> 00:00:05.159
+So source code is what programmers write.
+
+00:00:05.179 --> 00:00:05.959
+It&#x27;s what you write.
+
+00:00:06.039 --> 00:00:08.839
+It&#x27;s what you wrote, albeit by dragging and dropping puzzle pieces.
+
+00:00:08.959 --> 00:00:11.735
+This week onward you&#x27;re going to start using your keyboard all the more and you&#x27;re
+
+00:00:11.735 --> 00:00:12.649
+going to write source code.
+
+00:00:12.719 --> 00:00:17.532
+So this is code that we humans can understand with some training and with some
+
+00:00:17.532 --> 00:00:20.679
+practice, but of course per last week what language
+
+00:00:20.679 --> 00:00:22.839
+do computers ultimately understand?
+
+00:00:23.479 --> 00:00:28.092
+Only so binary zeros and ones and so you and I, yes, can write code starting today
+
+00:00:28.092 --> 00:00:32.592
+in a form that looks a little something like this, which admittedly might look a
+
+00:00:32.592 --> 00:00:36.586
+little arcane and cryptic, but it&#x27;s certainly better than a whole bunch
+
+00:00:36.586 --> 00:00:37.599
+of zeros and ones.
+
+00:00:37.639 --> 00:00:41.755
+But we&#x27;re going to write in source code, but the machines that we write code for
+
+00:00:41.755 --> 00:00:46.026
+ultimately only understand these here zeros and ones, which may very well say hello
+
+00:00:46.026 --> 00:00:49.319
+world, but we&#x27;re going to call this moving forward machine code.
+
+00:00:49.359 --> 00:00:53.369
+So machine code is what the the. understand only the zeros and ones.
+
+00:00:53.569 --> 00:00:57.933
+Source code is what you and I understand and actually write, so it stands to reason
+
+00:00:57.933 --> 00:01:01.457
+that we&#x27;re going to have to somehow translate one to the other from
+
+00:01:01.457 --> 00:01:02.929
+source code to machine code.
+
+00:01:03.061 --> 00:01:07.141
+Problem solving programming is really about input becoming output.
+
+00:01:07.141 --> 00:01:10.411
+And we&#x27;ll focus today then on a certain type of input becoming output.
+
+00:01:10.411 --> 00:01:14.493
+Someone has to get the source code, that&#x27;s written in a language like C, into the
+
+00:01:14.493 --> 00:01:18.121
+machine code, the zeros and ones that the computer actually understands.
+
+00:01:18.121 --> 00:01:20.391
+So source code today is going to be our input.
+
+00:01:20.391 --> 00:01:22.171
+Machine code is going to be our output.
+
+00:01:22.171 --> 00:01:27.090
+And we&#x27;re going to give you today a special program called a compiler, whose purpose
+
+00:01:27.090 --> 00:01:29.491
+in life is to translate one to the other.
+
+00:01:29.491 --> 00:01:31.951
+And there&#x27;s compilers for different languages in the world.
+
+00:01:31.951 --> 00:01:35.521
+We&#x27;re going to focus on one that supports today&#x27;s language, known as C.
+
+00:01:35.765 --> 00:01:38.435
+What&#x27;s the difference between hello and hello.c?
+
+00:01:38.435 --> 00:01:40.215
+So hello.c is literally my source code.
+
+00:01:40.215 --> 00:01:43.357
+It is a file that exists somewhere in the cloud that contains all of
+
+00:01:43.357 --> 00:01:44.465
+the code I myself wrote.
+
+00:01:44.465 --> 00:01:51.201
+The hello file is the file that the compiler created for me by converting the source
+
+00:01:51.201 --> 00:01:53.205
+code to the machine code.
+
+00:01:53.205 --> 00:01:56.685
+So inside of hello, theoretically, is a whole bunch of zeros and ones.
+
+00:01:56.685 --> 00:01:58.455
+We can&#x27;t quite see them.
+
+00:01:58.455 --> 00:02:00.545
+But if I do this, let me zoom out.
+
+00:02:00.545 --> 00:02:01.985
+Let me click on hello.
+
+00:02:01.985 --> 00:02:04.035
+And notice that VS Code is going to yell at me.
+
+00:02:04.035 --> 00:02:07.858
+This file-- the file is not displayed in the text editor because it is either
+
+00:02:07.858 --> 00:02:10.638
+binary-- that is zeros and ones-- or uses an unsupported
+
+00:02:10.638 --> 00:02:12.375
+text encoding, whatever that means.
+
+00:02:12.375 --> 00:02:14.895
+If I do open it anyway, but I don&#x27;t recommend this.
+
+00:02:14.895 --> 00:02:16.275
+Like heed these warnings.
+
+00:02:16.275 --> 00:02:20.295
+You won&#x27;t see zeros and ones, but you will see sort of nonsense.
+
+00:02:20.295 --> 00:02:25.292
+And this is because VS Code is trying to interpret those zeros and ones incorrectly,
+
+00:02:25.292 --> 00:02:27.255
+as ASCII text, like English text.
+
+00:02:27.255 --> 00:02:27.995
+But it&#x27;s not.
+
+00:02:27.995 --> 00:02:30.045
+They&#x27;re instructions for the computer.
+
+00:02:30.045 --> 00:02:34.001
+So as soon as you see scary red stuff like this, like undo, close whatever tab you
+
+00:02:34.001 --> 00:02:37.425
+open, because odds are you can only break the program you just created.
+
+00:02:37.425 --> 00:02:38.305
+It&#x27;s not a huge deal.
+
+00:02:38.305 --> 00:02:39.355
+You can recreate it.
+
+00:02:39.355 --> 00:02:42.292
+But that&#x27;s what&#x27;s inside of those files.

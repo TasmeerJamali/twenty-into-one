@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.221
+Well, for the most part, local variables in C are what&#x27;s called passed by value when
+
+00:00:06.221 --> 00:00:08.003
+we make a function call.
+
+00:00:08.003 --> 00:00:08.833
+What does that mean?
+
+00:00:08.833 --> 00:00:13.475
+Well, when a variable is passed by value, the callee, which is another way of saying
+
+00:00:13.475 --> 00:00:17.841
+the function that is receiving the variable that gets passed in as an input, it
+
+00:00:17.841 --> 00:00:20.383
+actually doesn&#x27;t receive that variable itself.
+
+00:00:20.383 --> 00:00:24.403
+It receives its own copy of it to work with.
+
+00:00:24.403 --> 00:00:26.263
+This is a really important distinction.
+
+00:00:26.263 --> 00:00:31.705
+We just saw a second ago that with global variables, if we manipulate the global
+
+00:00:31.705 --> 00:00:36.126
+variable in one function, the effect in that one function carries
+
+00:00:36.126 --> 00:00:38.303
+through to every other function.
+
+00:00:38.303 --> 00:00:40.833
+But with local variables, that&#x27;s not true.
+
+00:00:40.833 --> 00:00:46.371
+Each function when it receives variables as input receive copies of those variables,
+
+00:00:46.371 --> 00:00:48.283
+not the variables themselves.
+
+00:00:48.283 --> 00:00:49.733
+So what is the side effect of that?
+
+00:00:49.733 --> 00:00:54.920
+That means that the variable in the caller, the function that is making the function
+
+00:00:54.920 --> 00:00:57.208
+call, is unchanged unless you override it.
+
+00:00:57.208 --> 00:01:01.187
+So we know that this variable called height is a container for the number I typed
+
+00:01:01.187 --> 00:01:02.212
+in, in this case, 6.
+
+00:01:02.212 --> 00:01:08.950
+So if I want to pass in that same value to print_row for it to print out a row of
+
+00:01:08.950 --> 00:01:15.272
+that length, I could instead say print_row parentheses height and save that.
+
+00:01:15.272 --> 00:01:20.782
+Now I&#x27;ll type make mario, ./mario, and type in a height of 5.
+
+00:01:20.782 --> 00:01:26.152
+Now I get, in this case, five hashes down below.
+
+00:01:26.152 --> 00:01:31.900
+And notice in particular that in this case, the name of the variable that I am, what
+
+00:01:31.900 --> 00:01:37.649
+we call, passing into, or inputting to, this function print_row that is not the same
+
+00:01:37.649 --> 00:01:42.712
+as the variable I said I would get down below, this integer called length.
+
+00:01:42.712 --> 00:01:49.358
+What actually happens is height, we have storing a value, in this case, five down
+
+00:01:49.358 --> 00:01:53.542
+below, that value for height is given to print_row.
+
+00:01:53.542 --> 00:02:00.833
+And as long as I&#x27;m running the code in print_row, that value, 4, will be associated
+
+00:02:00.833 --> 00:02:04.082
+with this name, length, in this case.
+
+00:02:04.082 --> 00:02:08.992
+So I took the value that height stored, 5, I gave it to print_row.
+
+00:02:08.992 --> 00:02:15.111
+And as long as print_row is running, that value, 5, is now called length in the
+
+00:02:15.111 --> 00:02:17.822
+context of this function print_row.
+
+00:02:17.822 --> 00:02:21.208
+We call that this idea of scope in computer science.
+
+00:02:21.208 --> 00:02:24.758
+But let&#x27;s consider what&#x27;s going inside of these stack frames.
+
+00:02:24.758 --> 00:02:28.768
+So here&#x27;s main at the bottom, and it had two variables, x and y.
+
+00:02:28.768 --> 00:02:32.068
+Those variables were one and two, respectively.
+
+00:02:32.068 --> 00:02:36.525
+Main called swap, which had two arguments, a and b, also integers, which are
+
+00:02:36.525 --> 00:02:40.923
+effectively local variables, also, even though you&#x27;re declaring them in the
+
+00:02:40.923 --> 00:02:43.328
+signature, the prototype of the function.
+
+00:02:43.328 --> 00:02:48.418
+So when swap is called, swap is using its frame of memory as follows.
+
+00:02:48.418 --> 00:02:50.848
+Room for a, room for b, room for temp.
+
+00:02:50.848 --> 00:02:52.018
+Not necessarily to scale.
+
+00:02:52.018 --> 00:02:54.388
+I just wanted everything to be a pretty rectangle.
+
+00:02:54.388 --> 00:02:55.828
+What&#x27;s going where?
+
+00:02:55.828 --> 00:03:05.820
+Well, because functions in C pass by value, that is, copy, a is a copy of x, and b
+
+00:03:05.820 --> 00:03:07.648
+is a copy of y.
+
+00:03:07.648 --> 00:03:09.328
+But they&#x27;re separate bytes.
+
+00:03:09.328 --> 00:03:11.578
+This is a different memory location than this.
+
+00:03:11.578 --> 00:03:13.498
+This is a different memory location than this.
+
+00:03:13.498 --> 00:03:16.718
+So we&#x27;re just copying the patterns of bits from one to the other.
+
+00:03:16.718 --> 00:03:18.531
+This is passing by value, a.k.a.
+
+00:03:18.531 --> 00:03:19.438
+Passing by copy.
+
+00:03:19.438 --> 00:03:20.488
+So what then happens?
+
+00:03:20.488 --> 00:03:25.944
+Just like our demonstration, we used temp cleverly, whereby with this code here, we
+
+00:03:25.944 --> 00:03:28.048
+copied the value of a into temp.
+
+00:03:28.048 --> 00:03:30.298
+So that puts the number one here, too.
+
+00:03:30.298 --> 00:03:32.765
+We then changed a to equal b.
+
+00:03:32.765 --> 00:03:34.528
+So that&#x27;s what happened here.
+
+00:03:34.528 --> 00:03:38.518
+We then changed b to equal temp, so that changed the value there.
+
+00:03:38.518 --> 00:03:39.958
+But then swap returned.
+
+00:03:39.958 --> 00:03:44.398
+You went back to your seat, leaving a and b swapped, yes.
+
+00:03:44.398 --> 00:03:48.808
+But what was not swapped was x and y.
+
+00:03:48.808 --> 00:03:52.738
+You did all of this work correctly, but in the wrong scope.
+
+00:03:52.738 --> 00:03:54.908
+You operated on copies thereof.
+
+00:03:54.908 --> 00:03:59.510
+So this swap function, while logically correct, will never solve this problem
+
+00:03:59.510 --> 00:04:02.918
+correctly as written because we&#x27;ve been passing by value.

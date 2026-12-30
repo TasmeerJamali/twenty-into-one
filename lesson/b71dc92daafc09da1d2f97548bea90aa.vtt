@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.309 --> 00:00:07.231
+So we have a singleton lecture today on linear programming, which is general purpose
+
+00:00:07.231 --> 00:00:13.411
+optimization technique that you can use to solve a whole bunch of problems,
+
+00:00:13.411 --> 00:00:18.519
+including ones that we&#x27;ve seen in 6.046 and previously in 006.
+
+00:00:18.519 --> 00:00:21.949
+And most recently, we looked at max flow.
+
+00:00:21.949 --> 00:00:28.049
+We wouldn&#x27;t have had to go through all of that pain we went through to derive a max
+
+00:00:28.049 --> 00:00:34.074
+flow algorithm if you had a linear programming package handy and all you wanted to
+
+00:00:34.074 --> 00:00:36.499
+do was find the optimum solution.
+
+00:00:36.499 --> 00:00:42.906
+You could have just run the linear program with an appropriate input, of course,
+
+00:00:42.906 --> 00:00:45.949
+that is derived from the flow network.
+
+00:00:45.949 --> 00:00:48.199
+And you&#x27;d get your optimal solution.
+
+00:00:48.199 --> 00:00:53.447
+And we&#x27;ll spend a couple of minutes on that as we look at the power of linear
+
+00:00:53.447 --> 00:00:55.559
+programming in today&#x27;s lecture.
+
+00:00:55.559 --> 00:00:56.939
+But it&#x27;s not just max flow.
+
+00:00:56.939 --> 00:00:58.639
+You could do shortest paths.
+
+00:00:58.639 --> 00:01:03.939
+You could do multi commodity max flow, which is more complicated than max flow and a
+
+00:01:03.939 --> 00:01:05.579
+variety of other problems.
+
+00:01:05.579 --> 00:01:07.549
+So that&#x27;s that good news.
+
+00:01:07.549 --> 00:01:12.369
+The bad news is that the algorithms for linear programming are a heck of a lot more
+
+00:01:12.369 --> 00:01:13.879
+complicated than max flow.
+
+00:01:13.879 --> 00:01:18.934
+And you can imagine that that would be the case, because it&#x27;s a more general purpose
+
+00:01:18.934 --> 00:01:20.619
+and more powerful technique.
+
+00:01:20.619 --> 00:01:24.799
+The history really is that it was an open problem.
+
+00:01:24.799 --> 00:01:30.844
+Up until 1979, people did not know if linear programming was polynomial-time
+
+00:01:30.844 --> 00:01:35.935
+solvable until Khachiyan came up with this ellipsoid method, and
+
+00:01:35.935 --> 00:01:38.559
+then there&#x27;s been progress sense.
+
+00:01:38.559 --> 00:01:45.547
+But the algorithm we&#x27;re going to describe today and execute on a example input is a
+
+00:01:45.547 --> 00:01:50.262
+simplex algorithm-- the simplex algorithm-- that runs in
+
+00:01:50.262 --> 00:01:52.619
+worst case exponential time.
+
+00:01:52.619 --> 00:01:54.579
+But it&#x27;s a very efficient in practice.
+
+00:01:54.958 --> 00:02:00.921
+So, for algorithms, there are two types of algorithms, two types of
+
+00:02:00.921 --> 00:02:03.009
+codes that solve these.
+
+00:02:03.009 --> 00:02:17.795
+The older, well-established ones are the-- so one way is the simplex method, which
+
+00:02:17.795 --> 00:02:20.499
+finds a corner.
+
+00:02:20.499 --> 00:02:24.369
+We know the optimum one of the corners.
+
+00:02:24.369 --> 00:02:30.659
+So it will find one corner, and it will go to the next corner.
+
+00:02:33.609 --> 00:02:41.887
+So if it starts at one of these corners, it will travel along an
+
+00:02:41.887 --> 00:02:45.249
+edge that lowers the cost.
+
+00:02:45.249 --> 00:02:48.689
+And it has to stop at the end because it&#x27;s linear.
+
+00:02:48.689 --> 00:02:55.498
+The cost will keep going down and going down until it bumps into the end point, and
+
+00:02:55.498 --> 00:02:57.549
+then it can&#x27;t go further.
+
+00:02:57.549 --> 00:03:01.819
+And then we would, from that next corner, we would go to the next corner.
+
+00:03:06.579 --> 00:03:12.729
+Each time, it&#x27;s like steepest descent on the edges.
+
+00:03:12.729 --> 00:03:17.399
+From the first corner, we go the steepest way till we can&#x27;t go
+
+00:03:17.399 --> 00:03:19.959
+further, we&#x27;ve hit another corner.
+
+00:03:19.959 --> 00:03:27.519
+And we recompute the linear algebra, find which direction is steepest from there.
+
+00:03:27.519 --> 00:03:32.829
+So that&#x27;s the idea of the simplex method, which was invented by Dantzig.
+
+00:03:33.792 --> 00:03:35.340
+It&#x27;s an iterative algorithm.
+
+00:03:35.340 --> 00:03:42.816
+It&#x27;s exponential, unfortunately, because this takes m plus n, choose n iterations in
+
+00:03:42.816 --> 00:03:48.066
+the worst case, where n is the number of variables and m is
+
+00:03:48.066 --> 00:03:50.380
+the number of constraints.
+
+00:03:50.380 --> 00:03:56.149
+Most of the time, it does a lot better, but that&#x27;s the only bound that you can
+
+00:03:56.149 --> 00:03:58.590
+actually prove in the worst case.
+
+00:03:58.590 --> 00:04:02.952
+And so you&#x27;re stuck with an exponential algorithm if you&#x27;re
+
+00:04:02.952 --> 00:04:04.125
+using simplex worst case.

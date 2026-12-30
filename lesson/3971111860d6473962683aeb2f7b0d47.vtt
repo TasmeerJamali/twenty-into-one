@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.270
+It turns out that Python, and some other languages, too, support this notion of
+
+00:00:05.270 --> 00:00:10.870
+operator overloading, whereby you can take very common symbols, like plus or minus
+
+00:00:10.870 --> 00:00:14.900
+or other such syntax on the keyboard, and you can implement
+
+00:00:14.900 --> 00:00:17.085
+your own interpretation thereof.
+
+00:00:17.085 --> 00:00:20.455
+Plus does not have to equal addition.
+
+00:00:20.455 --> 00:00:22.955
+And minus does not have to equal subtraction.
+
+00:00:22.955 --> 00:00:26.359
+And in fact, you and I have already seen another context in
+
+00:00:26.359 --> 00:00:28.205
+which plus means something else.
+
+00:00:28.205 --> 00:00:32.415
+Plus has not always, in Python, meant addition, per se.
+
+00:00:32.415 --> 00:00:36.125
+What else has Python used plus for?
+
+00:00:36.125 --> 00:00:37.125
+Concatenation?
+
+00:00:37.125 --> 00:00:38.545
+For concatenation.
+
+00:00:38.545 --> 00:00:42.545
+For joining two strings, for adding to a list can you use plus as well.
+
+00:00:42.545 --> 00:00:48.205
+So plus has actually been, funny enough, overloaded by the authors of Python for us.
+
+00:00:48.205 --> 00:00:51.989
+And so we can use the same symbol in much the same way as addition but with
+
+00:00:51.989 --> 00:00:54.915
+different data types to solve slightly different problems.
+
+00:00:55.208 --> 00:00:56.885
+So we can do something called concatenation.
+
+00:01:02.215 --> 00:01:06.525
+So concatenation is just a big word for sticking two things together.
+
+00:01:06.525 --> 00:01:22.724
+So if I have s1 and s2 and I want to concatenate them to together, I
+
+00:01:22.724 --> 00:01:27.965
+use the plus operator.
+
+00:01:27.965 --> 00:01:33.526
+So the other thing, too, that I want to point out is that we have
+
+00:01:33.526 --> 00:01:35.665
+a plus operator for ints.
+
+00:01:35.665 --> 00:01:36.935
+We got a plus operator for float.
+
+00:01:36.935 --> 00:01:39.855
+We&#x27;ve got one for strings.
+
+00:01:39.855 --> 00:01:43.535
+I don&#x27;t think they work for bools, but they work for lists and tuples.
+
+00:01:46.275 --> 00:01:48.665
+This is what&#x27;s known as an overloaded operator.
+
+00:01:48.665 --> 00:01:54.254
+So it changes shape or changes its behavior depending on the data
+
+00:01:54.254 --> 00:01:55.738
+types of its operands.
+
+00:01:55.810 --> 00:02:01.102
+If you don&#x27;t like this syntax, whereby you are adding to the scores variable a new
+
+00:02:01.102 --> 00:02:06.394
+score by appending it using the built-in append function or method that comes with
+
+00:02:06.394 --> 00:02:09.040
+any list in Python, you can also do this.
+
+00:02:09.040 --> 00:02:15.746
+You can set scores equal to the existing scores list plus another mini list
+
+00:02:15.746 --> 00:02:18.160
+containing just that score.
+
+00:02:18.160 --> 00:02:22.000
+Or I can condense this a little further and say plus equals score.
+
+00:02:22.000 --> 00:02:26.918
+So it turns out, plus is overloaded in Python in the sense that it&#x27;s not a
+
+00:02:26.918 --> 00:02:30.640
+concatenation per se, like for strings, but it&#x27;s append.
+
+00:02:30.640 --> 00:02:34.735
+You can append more and more things to a list by concatenating two
+
+00:02:34.735 --> 00:02:36.410
+lists together in this way.
+
+00:02:36.410 --> 00:02:40.872
+So, again, it seems the exact same thing, but maybe you prefer the syntax if only
+
+00:02:40.872 --> 00:02:42.800
+because it&#x27;s a little more concise.
+
+00:02:43.403 --> 00:02:47.869
+So recall that early on in the class we looked at plus as a concatenation operator
+
+00:02:47.869 --> 00:02:51.083
+that allows you to join a string on the left and the right.
+
+00:02:51.083 --> 00:02:55.853
+Multiplication is also an overloaded operator for strings.
+
+00:02:55.853 --> 00:03:01.618
+Whereby if you have a string on the left and an int on the right, it will multiply
+
+00:03:01.618 --> 00:03:07.383
+the string, so to speak, by concatenating or joining that many meows all together.
+
+00:03:07.383 --> 00:03:13.052
+So this is a feature of object-oriented programming and an operator overloading as
+
+00:03:13.052 --> 00:03:14.542
+we saw it in the past.
+
+00:03:14.578 --> 00:03:20.358
+The add and subtract are almost the same, so let&#x27;s look at the add for the moment.
+
+00:03:20.358 --> 00:03:21.618
+How do we add two fractions?
+
+00:03:24.688 --> 00:03:30.559
+We&#x27;re going to take self, which is the instance of an object that I want to do the
+
+00:03:30.559 --> 00:03:36.430
+add operation on, and we&#x27;re going to take other, which is the other instance of an
+
+00:03:36.430 --> 00:03:42.372
+object that I want to do the operation on, so the addition, and I&#x27;m going to figure
+
+00:03:42.372 --> 00:03:43.518
+out the new top.
+
+00:03:43.518 --> 00:03:47.328
+So the new top of the resulting fraction.
+
+00:03:47.328 --> 00:03:53.359
+So it&#x27;s my numerator multiplied by the other denominator plus my denominator
+
+00:03:53.359 --> 00:03:59.073
+multiplied by the other numerator and then divided by the multiplication
+
+00:03:59.073 --> 00:04:00.978
+of the two denominators.
+
+00:04:00.978 --> 00:04:04.418
+So the top is going to be that, the bottom is going to be that.
+
+00:04:04.418 --> 00:04:07.118
+Notice that we&#x27;re using self dot, right?
+
+00:04:07.118 --> 00:04:11.628
+Once again, we&#x27;re trying to access the data attributes of each different instance,
+
+00:04:11.628 --> 00:04:14.928
+right, of myself and the other object that I&#x27;m working with.
+
+00:04:14.928 --> 00:04:18.828
+So that&#x27;s why I have to use self dot here.
+
+00:04:18.828 --> 00:04:26.331
+Once I figure out the top and the bottom of the addition, I&#x27;m going to return, and
+
+00:04:26.331 --> 00:04:30.358
+here notice I&#x27;m returning a fraction object.
+
+00:04:30.358 --> 00:04:32.848
+It&#x27;s not a number, it&#x27;s not a float, it&#x27;s not an integer.
+
+00:04:32.848 --> 00:04:39.308
+It&#x27;s a new object that is of the exact same type as the class that I&#x27;m implementing.
+
+00:04:39.308 --> 00:04:45.277
+So as it&#x27;s the same type of object, then on the return value I can do all of the
+
+00:04:45.277 --> 00:04:48.572
+exact same operations that I can do on a regular fraction object.

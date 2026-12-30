@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.386
+So if you&#x27;re thinking of having a portfolio website or your resume or just something
+
+00:00:04.386 --> 00:00:07.680
+fun or personal or professional online statically, there&#x27;s some
+
+00:00:07.680 --> 00:00:08.934
+good websites out there.
+
+00:00:08.934 --> 00:00:13.398
+For instance, GitHub has its own service, which is free, called GitHub Pages, which
+
+00:00:13.398 --> 00:00:17.915
+allows you to use your existing GitHub account, write some HTML files or even things
+
+00:00:17.915 --> 00:00:20.604
+called markdown files, some CSS files, JavaScript.
+
+00:00:20.604 --> 00:00:25.084
+And with the right commands, you can post it to the internet at a domain name either
+
+00:00:25.084 --> 00:00:28.284
+from GitHub itself or one that you buy and use for the same.
+
+00:00:28.284 --> 00:00:32.392
+So these are two such websites via which you can host static
+
+00:00:32.392 --> 00:00:34.514
+websites pretty easily as well.
+
+00:00:35.165 --> 00:00:38.480
+And one final thing worth noting about GitHub is an additional
+
+00:00:38.480 --> 00:00:40.085
+feature known as GitHub Pages.
+
+00:00:40.085 --> 00:00:44.501
+GitHub Pages is a free way that GitHub provides to be able to quickly take a website
+
+00:00:44.501 --> 00:00:48.865
+with HTML, and CSS, and maybe even a little bit of JavaScript, and deploy it to the
+
+00:00:48.865 --> 00:00:50.495
+internet for anyone to look at.
+
+00:00:50.495 --> 00:00:54.601
+And anyone with a GitHub account is allowed to create a GitHub
+
+00:00:54.601 --> 00:00:56.125
+Pages website for free.
+
+00:00:56.125 --> 00:01:01.875
+And in order to do so-- we can demonstrate it now-- all you need to do in GitHub is
+
+00:01:01.875 --> 00:01:07.417
+let&#x27;s create a new repository that we&#x27;ll call-- it should generally be your user
+
+00:01:07.417 --> 00:01:13.167
+name, .github.io is the conventional name for your GitHub Pages site, though it can
+
+00:01:13.167 --> 00:01:14.345
+have other names.
+
+00:01:14.345 --> 00:01:17.445
+You&#x27;ll just have to manually turn on GitHub Pages.
+
+00:01:17.445 --> 00:01:20.595
+And we&#x27;ll go ahead and create this repository now.
+
+00:01:20.595 --> 00:01:25.943
+If you create a get up repository called your username, .github.io, it will
+
+00:01:25.943 --> 00:01:31.648
+automatically be supporting GitHub Pages, and what that means is that I can take
+
+00:01:31.648 --> 00:01:33.645
+this URL and I can clone it.
+
+00:01:33.645 --> 00:01:38.835
+So I can say git clone, followed by this URL.
+
+00:01:38.835 --> 00:01:44.148
+I&#x27;ve cloned an empty repository, but I can go into this repository and add some
+
+00:01:44.148 --> 00:01:44.955
+files to it.
+
+00:01:44.955 --> 00:01:52.537
+I can say, let&#x27;s add, by default, it&#x27;s called an index.html file, and
+
+00:01:52.537 --> 00:01:55.285
+I&#x27;ll create an HTML file.
+
+00:01:55.285 --> 00:01:56.845
+That is my site.
+
+00:01:56.845 --> 00:02:04.465
+And the body of it will just say, &quot;This is my GitHub Pages website.&quot;
+
+00:02:04.465 --> 00:02:07.115
+So something like that, something simple.
+
+00:02:07.115 --> 00:02:10.695
+But it can certainly be more complex if you want it to be.
+
+00:02:10.695 --> 00:02:16.815
+Inside my terminal, I will git add this index.html file, and I&#x27;ll make a commit.
+
+00:02:16.815 --> 00:02:20.789
+And often, the first commit, you&#x27;ll just, in the commit message, write &quot;First
+
+00:02:20.789 --> 00:02:25.022
+commit,&quot; so that we know it was the first commit, and then I&#x27;ll push those changes
+
+00:02:25.022 --> 00:02:25.745
+to GitHub now.

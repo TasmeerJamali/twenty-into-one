@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.962
+Today we&#x27;re going to turn our attention to another category of problems generally
+
+00:00:03.962 --> 00:00:08.368
+known as &quot;optimization problems&quot; where optimization is really all about choosing the
+
+00:00:08.368 --> 00:00:10.623
+best option from a set of possible options.
+
+00:00:10.623 --> 00:00:14.343
+And we&#x27;ve already seen optimization in some contexts, like game playing where we&#x27;re
+
+00:00:14.343 --> 00:00:17.973
+trying to create an AI that chooses the best move out of a set of possible moves.
+
+00:00:17.973 --> 00:00:21.870
+But what we&#x27;ll take a look at today is a category of types of problems and
+
+00:00:21.870 --> 00:00:26.188
+algorithms to solve them that can be used in order to deal with a broader range of
+
+00:00:26.188 --> 00:00:27.873
+potential optimization problems.
+
+00:00:28.250 --> 00:00:31.522
+An optimization model is a very simple thing.
+
+00:00:31.522 --> 00:00:38.642
+We start with an objective function that&#x27;s either to be maximized or minimized.
+
+00:00:38.642 --> 00:00:44.704
+So for, example, if I&#x27;m going from New York to Boston, I might want to find a route
+
+00:00:44.704 --> 00:00:49.232
+by car or plane or train that minimizes the total travel time.
+
+00:00:49.232 --> 00:00:56.877
+So my objective function would be the number of minutes spent in transit getting
+
+00:00:56.877 --> 00:00:58.547
+from a to b.
+
+00:00:58.547 --> 00:01:04.809
+We then often have to layer on top of that objective function a set of
+
+00:01:04.809 --> 00:01:09.682
+constraints, sometimes empty, that we have to obey.
+
+00:01:09.682 --> 00:01:16.000
+So maybe the fastest way to get from New York to Boston is to take a plane, but I
+
+00:01:16.000 --> 00:01:17.872
+only have $100 to spend.
+
+00:01:17.872 --> 00:01:20.012
+So that option is off the table.
+
+00:01:20.012 --> 00:01:25.332
+So I have the constraints there on the amount of money I can spend.
+
+00:01:25.332 --> 00:01:32.216
+Or maybe I have to be in Boston before 5:00 PM and while the bus would get me there
+
+00:01:32.216 --> 00:01:35.782
+for $15, it won&#x27;t get me there before 5:00.
+
+00:01:35.782 --> 00:01:41.172
+And so maybe what I&#x27;m left with is driving, something like that.
+
+00:01:41.172 --> 00:01:48.165
+So objective function, something you&#x27;re either minimizing or maximizing, and a set
+
+00:01:48.165 --> 00:01:51.530
+of constraints that eliminate some solutions.
+
+00:01:51.683 --> 00:01:58.719
+A little more detailed-- the optimization problems, the probably most important
+
+00:01:58.719 --> 00:02:06.112
+takeaway is that many important problems can be formulated in terms of an objective
+
+00:02:06.112 --> 00:02:12.703
+function that you either maximize or minimize and some set of constraints.
+
+00:02:12.703 --> 00:02:18.757
+Once you&#x27;ve done that, there are lots of toolboxes, lots of libraries that you can
+
+00:02:18.757 --> 00:02:20.603
+use to solve the problem.
+
+00:02:20.603 --> 00:02:22.893
+You wrote some optimization code yourself.
+
+00:02:22.893 --> 00:02:25.793
+But most of the time, we don&#x27;t solve them ourselves.
+
+00:02:25.793 --> 00:02:28.703
+We just call a built-in function that does it.
+
+00:02:28.703 --> 00:02:33.383
+So the hard part is not writing the code, but doing the formulation.
+
+00:02:33.542 --> 00:02:39.441
+All right, now let&#x27;s return to the question of complexity.
+
+00:02:39.441 --> 00:02:44.431
+What happens if we implement this in the most straightforward way?
+
+00:02:47.041 --> 00:02:51.871
+What would the most straightforward implementation look like?
+
+00:02:51.871 --> 00:03:11.668
+Well, we could enumerate all possibilities and then choose the best
+
+00:03:11.668 --> 00:03:19.351
+that meets the constraint.
+
+00:03:24.101 --> 00:03:32.621
+So this would be the obvious brute force solution to the optimization problem.
+
+00:03:32.621 --> 00:03:34.231
+Look at all possible solutions.
+
+00:03:34.231 --> 00:03:37.921
+Choose the best one.
+
+00:03:37.921 --> 00:03:41.644
+I think you can see immediately that this is guaranteed to give
+
+00:03:41.644 --> 00:03:43.121
+you the optimal solution.
+
+00:03:43.121 --> 00:03:45.361
+Actually, an optimal solution.
+
+00:03:45.361 --> 00:03:48.901
+Maybe there&#x27;s more than one best.
+
+00:03:48.901 --> 00:03:54.874
+But in that case, you can just choose whichever one you like or whichever comes
+
+00:03:54.874 --> 00:03:55.083
+first, for example.
+
+00:03:55.673 --> 00:04:02.238
+Now, an important thing to think about when we think about optimization problems is
+
+00:04:02.238 --> 00:04:05.243
+how long, how hard, they are to solve.
+
+00:04:05.243 --> 00:04:12.096
+So far, we have looked at problems that, for the most part, have pretty fast
+
+00:04:12.096 --> 00:04:17.957
+solutions, often sub-linear, binary search, sometimes linear, and
+
+00:04:17.957 --> 00:04:21.293
+at worst case, low-order polynomials.
+
+00:04:25.923 --> 00:04:32.473
+Optimization problems, as we&#x27;ll see, are typically much worse than that.
+
+00:04:32.473 --> 00:04:39.266
+In fact, what we&#x27;ll see is there is often no computationally efficient
+
+00:04:39.266 --> 00:04:41.013
+way to solve them.
+
+00:04:41.013 --> 00:04:47.246
+And so we end up dealing with approximate solutions to them, or what people might
+
+00:04:47.246 --> 00:04:49.323
+call best effort solutions.
+
+00:04:49.323 --> 00:04:55.042
+And we see that as an increasing trend in tackling problems.

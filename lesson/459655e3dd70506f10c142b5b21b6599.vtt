@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.165
+So, variables-- they&#x27;re really similar to Python variables and really
+
+00:00:03.165 --> 00:00:04.305
+similar to C variables.
+
+00:00:04.305 --> 00:00:05.775
+No type specifier is required.
+
+00:00:05.775 --> 00:00:09.795
+And if you want a local variable, you preface it with the var keyword.
+
+00:00:09.795 --> 00:00:12.335
+So in Python, we would say something like this-- x equals 44.
+
+00:00:12.335 --> 00:00:15.907
+We don&#x27;t want to do that in JavaScript, because that would actually create a global
+
+00:00:15.907 --> 00:00:18.145
+variable, if you were to put a semicolon at the end.
+
+00:00:18.145 --> 00:00:20.565
+We would want this-- var x equals 44.
+
+00:00:20.565 --> 00:00:26.333
+That creates a local variable called x in JavaScript, and stores the value 44 in it.
+
+00:00:26.333 --> 00:00:30.541
+Well, in Scratch, recall that we might have set a counter equal to an initial value
+
+00:00:30.541 --> 00:00:31.337
+of 0 like this.
+
+00:00:31.337 --> 00:00:33.407
+In JavaScript, there&#x27;s a few ways to do it.
+
+00:00:33.407 --> 00:00:37.397
+But the simplest way to describe this is by using a new keyword, &quot;let,&quot; which is
+
+00:00:37.397 --> 00:00:40.787
+like a very polite way of asking the browser to give you a variable.
+
+00:00:40.787 --> 00:00:46.037
+&quot;Let me have a variable called counter and initialize it to a value of 0.&quot;
+
+00:00:46.037 --> 00:00:47.887
+Semicolons though, are now back.
+
+00:00:47.887 --> 00:00:52.007
+Now, that&#x27;s a bit of an overstatement because JavaScript can actually tolerate the
+
+00:00:52.007 --> 00:00:54.317
+absence of semicolons, at least in many cases.
+
+00:00:54.317 --> 00:00:58.277
+However, for consistency, we and I will continue to use them here.
+
+00:00:58.277 --> 00:01:01.367
+How about if you want to increment that counter by a value of 1?
+
+00:01:01.367 --> 00:01:05.355
+Well, in JavaScript, you can do this by setting counter equals to counter plus 1,
+
+00:01:05.355 --> 00:01:09.097
+the equal sign being, of course, our assignment operator from right to left.
+
+00:01:09.097 --> 00:01:13.217
+You could also do counter plus equals 1, just as in C and in Python.
+
+00:01:13.217 --> 00:01:17.587
+And if you like this in C, plus plus and minus minus are now back.
+
+00:01:17.587 --> 00:01:20.113
+So in JavaScript, you can do that to increment or
+
+00:01:20.113 --> 00:01:21.917
+decrement a variable, respectively.
+
+00:01:22.083 --> 00:01:24.592
+And the way that you declare variables in JavaScript,
+
+00:01:24.592 --> 00:01:26.500
+there&#x27;s actually three different ways.
+
+00:01:26.500 --> 00:01:28.250
+We&#x27;ll talk about that a little more later.
+
+00:01:28.250 --> 00:01:30.650
+But for now, we&#x27;ll just use this keyword called const.
+
+00:01:30.650 --> 00:01:32.840
+So if I want to declare a variable, I&#x27;d say const.
+
+00:01:32.840 --> 00:01:34.600
+So give me a variable called first name.
+
+00:01:39.880 --> 00:01:42.430
+And I can give it any value I want.
+
+00:01:42.430 --> 00:01:44.090
+So let&#x27;s just call it my first name.
+
+00:01:47.390 --> 00:01:49.280
+So you notice I have a string literal there.
+
+00:01:49.280 --> 00:01:55.520
+It&#x27;s using double quotes, and then I end that statement with a semi-colon.
+
+00:01:55.520 --> 00:01:56.720
+I can also do a last name.
+
+00:02:01.730 --> 00:02:04.986
+And if you notice, this time, I still have that string literal, but this time I&#x27;m
+
+00:02:04.986 --> 00:02:05.790
+using single quotes.
+
+00:02:05.790 --> 00:02:09.270
+Because in JavaScript there&#x27;s really no difference between double and single quotes.
+
+00:02:09.270 --> 00:02:12.990
+You also notice I omitted that semi-colon, which in JavaScript is OK.
+
+00:02:12.990 --> 00:02:14.460
+So my colons are actually optional.

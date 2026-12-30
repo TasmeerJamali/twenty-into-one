@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.876
+We can actually solve this directly.
+
+00:00:01.876 --> 00:00:06.398
+In other words, we can get this unknown vector at once,
+
+00:00:06.398 --> 00:00:09.276
+both x-coordinate and y-coordinate.
+
+00:00:12.406 --> 00:00:20.602
+Let&#x27;s recall, if you have a scalar equation like this-- let&#x27;s say a is some constant
+
+00:00:20.602 --> 00:00:23.919
+times x is unknown is equal to b.
+
+00:00:23.919 --> 00:00:27.236
+If a is non-zero, what would be x?
+
+00:00:27.236 --> 00:00:31.946
+So clearly, x should be b over a.
+
+00:00:31.946 --> 00:00:36.485
+I can also write it as a inverse times b.
+
+00:00:36.485 --> 00:00:40.116
+That&#x27;s what we do when we have numbers.
+
+00:00:40.116 --> 00:00:46.766
+So here, what we want to apply is a similar idea but to matrix.
+
+00:00:46.766 --> 00:00:59.539
+What you want to find is a matrix A inverse such that A inverse times A is equal to
+
+00:00:59.539 --> 00:01:04.156
+an identity matrix, which is .
+
+00:01:06.946 --> 00:01:13.478
+This may be new to you, but as you go further into this course, this idea will
+
+00:01:13.478 --> 00:01:15.906
+become more and more natural.
+
+00:01:15.906 --> 00:01:24.036
+If such an inverse matrix exists, then what would be this vector here?
+
+00:01:24.036 --> 00:01:38.096
+Then will simply be A inverse times .
+
+00:01:38.096 --> 00:01:41.042
+That will give you the answer.
+
+00:01:41.157 --> 00:01:43.527
+Now, how do we solve this?
+
+00:01:43.527 --> 00:01:49.513
+Well, can we just divide both sides of that matrix equation,
+
+00:01:49.513 --> 00:01:52.207
+that vector equation, by a?
+
+00:01:52.207 --> 00:01:57.997
+So division is not really defined for matrices, but we can use another trick.
+
+00:01:57.997 --> 00:02:05.127
+We can multiply both sides of this equation by something that makes the a go away.
+
+00:02:05.127 --> 00:02:10.297
+And so that magical thing is called the inverse of A.
+
+00:02:10.297 --> 00:02:15.957
+So we take the inverse of matrix A, denoted by A with this superscript minus 1.
+
+00:02:15.957 --> 00:02:19.427
+And that&#x27;s the standard notation for identifying the inverse.
+
+00:02:19.427 --> 00:02:25.377
+It has the property that A inverse times A equals the identity matrix.
+
+00:02:25.377 --> 00:02:30.797
+So you can sort of think about this as A equals the identity matrix over A.
+
+00:02:30.797 --> 00:02:35.117
+Anyway, don&#x27;t really think of it like that.
+
+00:02:35.117 --> 00:02:41.679
+So to solve this system of equations ax equals c, we multiply both sides
+
+00:02:41.679 --> 00:02:43.957
+by that A inverse matrix.
+
+00:02:43.957 --> 00:02:50.777
+And so that looks like this-- A inverse A times x equals A inverse c.
+
+00:02:50.777 --> 00:02:53.327
+A inverse A is just what?
+
+00:02:53.327 --> 00:02:58.457
+The identity matrix times x equals A inverse c.
+
+00:02:58.457 --> 00:03:03.467
+And we just saw before that identity matrix times x is just x.
+
+00:03:03.467 --> 00:03:10.125
+All right, so there&#x27;s the solution to this system of equations.
+
+00:03:10.125 --> 00:03:12.525
+But for a two-by-two matrix, it&#x27;s actually pretty easy.
+
+00:03:12.525 --> 00:03:16.326
+You can almost just get the answer by looking at the matrix and
+
+00:03:16.326 --> 00:03:17.835
+writing down the inverse.
+
+00:03:17.835 --> 00:03:19.255
+It looks like this.
+
+00:03:19.255 --> 00:03:24.813
+The inverse of a two-by-two square matrix is just given by a slight reordering of
+
+00:03:24.813 --> 00:03:30.098
+the coefficients, of the entries of that matrix, divided by what&#x27;s called the
+
+00:03:30.098 --> 00:03:31.265
+determinant of A.
+
+00:03:31.265 --> 00:03:39.557
+So what you do is you flip-- in a two-by-two matrix, you flip the A and the D, and
+
+00:03:39.557 --> 00:03:44.715
+then you multiply the diagonal elements by minus 1.
+
+00:03:44.715 --> 00:03:46.365
+Now, what is this determinant?
+
+00:03:46.365 --> 00:03:52.785
+The determinant is given by a times d minus b times c.
+
+00:03:52.785 --> 00:03:59.334
+And you can prove that that actually is the inverse, because if we take this and
+
+00:03:59.334 --> 00:04:06.212
+multiply it by A, what you find when you multiply that out is that that&#x27;s just equal
+
+00:04:06.212 --> 00:04:08.095
+to the identity matrix.
+
+00:04:08.095 --> 00:04:15.085
+So a matrix has an inverse if and only if the determinant is not equal to zero.
+
+00:04:15.085 --> 00:04:20.625
+If the determinant is equal to zero, you can see that this thing blows up, and
+
+00:04:20.625 --> 00:04:21.458
+there&#x27;s no inverse.
+
+00:04:21.458 --> 00:04:24.449
+So we have to do it in a more systematic way.
+
+00:04:24.449 --> 00:04:29.685
+So to do that, actually what we do is we start with A, we try to find its inverse,
+
+00:04:29.685 --> 00:04:34.539
+and if in the process we run into something fishy, those are our conditions.
+
+00:04:34.539 --> 00:04:38.199
+So remember how to find the inverse of a matrix?
+
+00:04:38.199 --> 00:04:46.749
+You start by writing a giant matrix that has A and the identity next to it.
+
+00:04:46.749 --> 00:04:54.500
+And then you perform elimination steps until-- let&#x27;s put dots here, because there&#x27;s
+
+00:04:54.500 --> 00:05:00.851
+lots of steps-- and you stop once you&#x27;ve reached the identity matrix
+
+00:05:00.851 --> 00:05:02.439
+on the left side.
+
+00:05:02.439 --> 00:05:07.159
+And when you do that, what you have on the right side will be your A inverse.
+
+00:05:07.159 --> 00:05:07.939
+Easy enough.

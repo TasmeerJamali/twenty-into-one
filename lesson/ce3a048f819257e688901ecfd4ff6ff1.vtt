@@ -1,0 +1,343 @@
+WEBVTT
+
+00:00:01.315 --> 00:00:05.507
+Olivia, we have 2 glasses here for you, and I&#x27;m gonna go ahead and pour some colored
+
+00:00:05.507 --> 00:00:06.355
+liquid into both.
+
+00:00:06.395 --> 00:00:08.545
+So we&#x27;ve got some blue liquid here into this glass.
+
+00:00:09.355 --> 00:00:11.065
+All right, so we&#x27;ll fill this up here.
+
+00:00:12.735 --> 00:00:17.025
+And then in this one we&#x27;re gonna go ahead and pour this orange liquid, and at this
+
+00:00:17.025 --> 00:00:21.366
+point in the story I&#x27;m going to exclaim, oh no, I accidentally put the wrong liquid
+
+00:00:21.366 --> 00:00:23.615
+in the wrong glass so I got this backwards.
+
+00:00:23.725 --> 00:00:28.679
+So what I&#x27;d like you to do is swap the values in these glasses so that the blue goes
+
+00:00:28.679 --> 00:00:32.394
+into that glass and the the orange goes into this glass without
+
+00:00:32.394 --> 00:00:34.045
+mixing it without mixing it.
+
+00:00:34.165 --> 00:00:35.245
+So what you&#x27;re hesitating.
+
+00:00:35.285 --> 00:00:35.655
+Why?
+
+00:00:36.085 --> 00:00:37.365
+Well, it would be hard to do.
+
+00:00:37.555 --> 00:00:42.815
+Unless you can like oh it would be like hard to do um without mixing the two because
+
+00:00:42.815 --> 00:00:45.945
+like you don&#x27;t have anywhere to put the other one.
+
+00:00:46.065 --> 00:00:46.305
+Of course.
+
+00:00:46.385 --> 00:00:49.511
+So in the real world this is not really solvable unless for instance we have a
+
+00:00:49.511 --> 00:00:52.395
+temporary variable if you will, like an empty glass in which to do this.
+
+00:00:52.425 --> 00:00:56.141
+So here is your third variable if you want to go ahead now and get the blue into
+
+00:00:56.141 --> 00:00:58.185
+that one and the orange into that one, yeah.
+
+00:01:00.695 --> 00:01:01.175
+No pressure.
+
+00:01:03.825 --> 00:01:09.509
+All right, so we&#x27;re putting one value into the temporary variable, we&#x27;re putting the
+
+00:01:09.509 --> 00:01:11.945
+other value into the original value.
+
+00:01:15.285 --> 00:01:20.381
+OK, and now you&#x27;re probably gonna take, yep, I&#x27;m guessing the temporary value, put
+
+00:01:20.381 --> 00:01:22.245
+it into the original variable.
+
+00:01:26.585 --> 00:01:27.695
+And that that was very well done.
+
+00:01:27.735 --> 00:01:30.135
+If maybe we can give Olivia a round of applause for just that.
+
+00:01:30.215 --> 00:01:30.705
+Thank you.
+
+00:01:33.165 --> 00:01:34.695
+Little partying before you&#x27;re here too.
+
+00:01:34.905 --> 00:01:35.415
+So.
+
+00:01:36.085 --> 00:01:39.183
+The goal here really being to create a memorable moment of like, oh remember the
+
+00:01:39.183 --> 00:01:41.467
+time Olivia tried to swap two values she needed a temporary
+
+00:01:41.467 --> 00:01:42.435
+variable is the takeaway.
+
+00:01:42.515 --> 00:01:43.285
+So why is that?
+
+00:01:43.315 --> 00:01:47.092
+Well, in code, if we wanted to do the same principle, we&#x27;re going to need somewhere
+
+00:01:47.092 --> 00:01:50.185
+temporary to put one of those values before we can make this happen.
+
+00:01:50.475 --> 00:01:54.352
+The catch is though that if we don&#x27;t do this intelligently, like it&#x27;s just not going
+
+00:01:54.352 --> 00:01:57.675
+to work in C unless we take advantage of some of these new capabilities.
+
+00:01:57.792 --> 00:01:58.903
+That&#x27;s effectively, what it is.
+
+00:01:58.903 --> 00:02:05.042
+Literally just take two tiles, and swap in CS50, where we just take two variables,
+
+00:02:05.042 --> 00:02:11.032
+and get a temp variable that points that one variable, gets its values while the
+
+00:02:11.032 --> 00:02:16.123
+second variable gets the values of that one, or vise versa, I think.
+
+00:02:16.123 --> 00:02:20.741
+This one gets this one&#x27;s values, this one gets this one&#x27;s values, and then this one
+
+00:02:20.741 --> 00:02:22.633
+comes down to this one, basically.
+
+00:02:22.633 --> 00:02:26.713
+There&#x27;s the middleman that keep-- because if this one gets this one&#x27;s values, it&#x27;s
+
+00:02:26.713 --> 00:02:28.903
+going to get overridden by this one&#x27;s value.
+
+00:02:28.903 --> 00:02:31.273
+So there would be no reference to it&#x27;s x, y, or anything.
+
+00:02:31.273 --> 00:02:35.243
+So that&#x27;s why you need to store this one up here, so this one can come here, and
+
+00:02:35.243 --> 00:02:36.683
+this and come back down here.
+
+00:02:36.683 --> 00:02:38.563
+So we&#x27;ve done a swap, effectively.
+
+00:02:38.583 --> 00:02:42.133
+But let&#x27;s consider what&#x27;s going inside of these stack frames.
+
+00:02:42.133 --> 00:02:46.143
+So here&#x27;s main at the bottom, and it had two variables, x and y.
+
+00:02:46.143 --> 00:02:49.443
+Those variables were one and two, respectively.
+
+00:02:49.443 --> 00:02:53.900
+Main called swap, which had two arguments, a and b, also integers, which are
+
+00:02:53.900 --> 00:02:58.298
+effectively local variables, also, even though you&#x27;re declaring them in the
+
+00:02:58.298 --> 00:03:00.703
+signature, the prototype of the function.
+
+00:03:00.703 --> 00:03:05.793
+So when swap is called, swap is using its frame of memory as follows.
+
+00:03:05.793 --> 00:03:08.223
+Room for a, room for b, room for temp.
+
+00:03:08.223 --> 00:03:09.393
+Not necessarily to scale.
+
+00:03:09.393 --> 00:03:11.763
+I just wanted everything to be a pretty rectangle.
+
+00:03:11.763 --> 00:03:13.203
+What&#x27;s going where?
+
+00:03:13.203 --> 00:03:23.195
+Well, because functions in C pass by value, that is, copy, a is a copy of x, and b
+
+00:03:23.195 --> 00:03:25.023
+is a copy of y.
+
+00:03:25.023 --> 00:03:26.703
+But they&#x27;re separate bytes.
+
+00:03:26.703 --> 00:03:28.953
+This is a different memory location than this.
+
+00:03:28.953 --> 00:03:30.873
+This is a different memory location than this.
+
+00:03:30.873 --> 00:03:34.093
+So we&#x27;re just copying the patterns of bits from one to the other.
+
+00:03:34.093 --> 00:03:35.906
+This is passing by value, a.k.a.
+
+00:03:35.906 --> 00:03:36.813
+Passing by copy.
+
+00:03:36.813 --> 00:03:37.863
+So what then happens?
+
+00:03:37.863 --> 00:03:43.319
+Just like our demonstration, we used temp cleverly, whereby with this code here, we
+
+00:03:43.319 --> 00:03:45.423
+copied the value of a into temp.
+
+00:03:45.423 --> 00:03:47.673
+So that puts the number one here, too.
+
+00:03:47.673 --> 00:03:50.140
+We then changed a to equal b.
+
+00:03:50.140 --> 00:03:51.903
+So that&#x27;s what happened here.
+
+00:03:51.903 --> 00:03:55.893
+We then changed b to equal temp, so that changed the value there.
+
+00:03:55.893 --> 00:03:57.333
+But then swap returned.
+
+00:03:57.333 --> 00:04:01.773
+You went back to your seat, leaving a and b swapped, yes.
+
+00:04:01.773 --> 00:04:06.183
+But what was not swapped was x and y.
+
+00:04:06.183 --> 00:04:10.113
+You did all of this work correctly, but in the wrong scope.
+
+00:04:10.113 --> 00:04:12.283
+You operated on copies thereof.
+
+00:04:12.283 --> 00:04:16.885
+So this swap function, while logically correct, will never solve this problem
+
+00:04:16.885 --> 00:04:20.293
+correctly as written because we&#x27;ve been passing by value.
+
+00:04:20.458 --> 00:04:24.111
+And, indeed, if we look at this code now in the context of those, the stack frames,
+
+00:04:24.111 --> 00:04:25.383
+let&#x27;s see what now happens.
+
+00:04:25.383 --> 00:04:27.413
+So here is again the same setup.
+
+00:04:27.413 --> 00:04:30.203
+Main has variables x and y equaling 1 and 2.
+
+00:04:30.203 --> 00:04:33.233
+Swap gets called, but what are a and b?
+
+00:04:33.233 --> 00:04:38.023
+They&#x27;re no longer the values of x and y, but the addresses of x and y.
+
+00:04:38.023 --> 00:04:39.603
+I don&#x27;t care what those addresses are.
+
+00:04:39.603 --> 00:04:41.983
+So I&#x27;m going to abstract it away with some simple arrows.
+
+00:04:41.983 --> 00:04:46.470
+But these are the treasure map I keep referring to, the breadcrumbs, however
+
+00:04:46.470 --> 00:04:51.075
+metaphorically you want to think of it. a and b Now lead to x and y, so you&#x27;re
+
+00:04:51.075 --> 00:04:53.673
+passing things in by reference, so to speak.
+
+00:04:53.673 --> 00:04:56.553
+And, therefore, swap can manipulate those values.
+
+00:04:56.553 --> 00:05:01.999
+Now, as an aside, pass by reference is really the same idea as pass by value, but
+
+00:05:01.999 --> 00:05:07.043
+the values you&#x27;re passing in are the addresses instead of the actual value.
+
+00:05:07.043 --> 00:05:09.963
+So it&#x27;s sort of just context dependent as to how you think about that.
+
+00:05:09.963 --> 00:05:13.703
+But passing by reference means, really, you&#x27;re passing in by address.
+
+00:05:13.703 --> 00:05:17.223
+All right, so, with that said, step by step, what&#x27;s happening?
+
+00:05:17.223 --> 00:05:21.646
+I&#x27;m going to a, which is going to contain the value 1, and I&#x27;m going
+
+00:05:21.646 --> 00:05:23.013
+to store that in tmp.
+
+00:05:23.013 --> 00:05:25.413
+So what I should see in tmp still is 1.
+
+00:05:25.413 --> 00:05:29.523
+Now I&#x27;m going to go to b, and what I should see at b is 2.
+
+00:05:29.523 --> 00:05:32.673
+And I&#x27;m going to put it at * a, which is the same thing as 2 here.
+
+00:05:32.673 --> 00:05:34.923
+Then, lastly, I&#x27;m going to grab tmp, which is 1.
+
+00:05:34.923 --> 00:05:38.428
+And I&#x27;m going to put it at b which is like following that arrow and
+
+00:05:38.428 --> 00:05:39.423
+changing that to 1.
+
+00:05:39.423 --> 00:05:43.806
+And this then pictorially is why my new version of the code
+
+00:05:43.806 --> 00:05:45.663
+indeed works as expected.
+
+00:05:45.663 --> 00:05:51.156
+And, better still, when swap is all done and that frame of memory is taken away--
+
+00:05:51.156 --> 00:05:56.853
+it&#x27;s still physically there, but we don&#x27;t care about it anymore, so we might as well
+
+00:05:56.853 --> 00:06:02.279
+think of it as just disappearing-- the change has, in fact, permanently affected
+
+00:06:02.279 --> 00:06:02.908
+main&#x27;s version of x and y.

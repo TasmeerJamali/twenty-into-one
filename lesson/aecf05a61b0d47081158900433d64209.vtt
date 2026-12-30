@@ -1,0 +1,175 @@
+WEBVTT
+
+00:00:00.075 --> 00:00:04.386
+So what map does is it takes an array, and for every single value in the array it
+
+00:00:04.386 --> 00:00:08.058
+runs it through a function and takes the return value of the function
+
+00:00:08.058 --> 00:00:09.335
+and returns a new array.
+
+00:00:09.335 --> 00:00:17.179
+And so right now, we have imported contacts from contacts, which as we saw, is just
+
+00:00:17.179 --> 00:00:18.975
+an array of people.
+
+00:00:18.975 --> 00:00:23.144
+And if we are able to turn that into an array of elements, we can actually use React
+
+00:00:23.144 --> 00:00:24.385
+to render those elements.
+
+00:00:24.385 --> 00:00:26.825
+And so let&#x27;s actually do that here.
+
+00:00:30.155 --> 00:00:37.115
+So we can do contacts dot map and what do we want to do for each of these contacts?
+
+00:00:44.715 --> 00:00:47.735
+Well, maybe we should render some text to the screen.
+
+00:00:47.735 --> 00:00:52.435
+And so let&#x27;s just start with this, where the text is the contact&#x27;s name.
+
+00:01:01.915 --> 00:01:03.155
+And we see that it&#x27;s rendering.
+
+00:01:03.167 --> 00:01:12.541
+But say rather than adding Yowan to the bottom of the list, say we actually added
+
+00:01:12.541 --> 00:01:15.726
+him to the top of the list.
+
+00:01:21.296 --> 00:01:26.482
+So now when React does it&#x27;s diffing, so when it compares all of the nodes, it says,
+
+00:01:26.482 --> 00:01:31.606
+oh, we used to have Jordan in position one, and now we have Yowan in position one.
+
+00:01:31.606 --> 00:01:32.446
+That&#x27;s not good.
+
+00:01:32.446 --> 00:01:34.306
+We should update this to be Yowan.
+
+00:01:37.636 --> 00:01:38.836
+What&#x27;s in position two?
+
+00:01:38.836 --> 00:01:40.546
+Oh, position two is now Jordan.
+
+00:01:40.546 --> 00:01:41.626
+It used to be David.
+
+00:01:41.626 --> 00:01:43.116
+We better update that.
+
+00:01:46.786 --> 00:01:49.426
+And now we see in the third position here, oh, that&#x27;s new.
+
+00:01:49.426 --> 00:01:50.296
+We better add David.
+
+00:01:55.016 --> 00:01:59.426
+So does anybody see why that might not be ideal?
+
+00:01:59.426 --> 00:02:01.136
+There is actually a shorter route, right?
+
+00:02:01.136 --> 00:02:07.406
+Rather than replacing Yowan for Jordan, and rather than replacing David with Jordan
+
+00:02:07.406 --> 00:02:12.846
+here, we could have just added Yowan to the beginning of the list there.
+
+00:02:12.846 --> 00:02:17.964
+And so if you could imagine, if this list is 1,000 things long, it might not be
+
+00:02:17.964 --> 00:02:22.888
+trivial to know exactly where things should be moved and where things should
+
+00:02:22.888 --> 00:02:25.286
+actually just be replaced or updated.
+
+00:02:25.370 --> 00:02:28.610
+And so React actually implements this by using these things called, keys.
+
+00:02:34.040 --> 00:02:38.450
+And so how can we tell that this Jordan is the same as this Jordan here?
+
+00:02:38.450 --> 00:02:41.160
+What if you have multiple people in the list called, Jordan?
+
+00:02:41.160 --> 00:02:43.640
+And so in our example we have a bunch of contacts.
+
+00:02:43.640 --> 00:02:46.910
+What if a few contacts have the same name?
+
+00:02:46.910 --> 00:02:47.810
+That might be true.
+
+00:02:47.810 --> 00:02:51.375
+We can pretty much guarantee that multiple contacts won&#x27;t have phone numbers, but
+
+00:02:51.375 --> 00:02:53.840
+there&#x27;s no-- won&#x27;t have the same phone numbers, that is.
+
+00:02:53.840 --> 00:02:59.523
+There&#x27;s no way for React to inherently know that oh, this is a unique key in the
+
+00:02:59.523 --> 00:03:01.300
+object that we have here.
+
+00:03:01.300 --> 00:03:06.260
+And so what it has done to solve this, is it actually uses this thing called a key.
+
+00:03:06.260 --> 00:03:10.595
+And so anytime we have a list of data, React says, oh, one of the things in that--
+
+00:03:10.595 --> 00:03:14.825
+one of the props that you should pass for each of the things in the list is this
+
+00:03:14.825 --> 00:03:15.830
+thing called a key.
+
+00:03:15.830 --> 00:03:21.440
+And so if we see here in this example, say we had-- back up a few.
+
+00:03:24.740 --> 00:03:30.420
+Say we had given Jordan and David a key of one and two, and now we
+
+00:03:30.420 --> 00:03:32.400
+added Yowan at the top.
+
+00:03:32.400 --> 00:03:39.278
+React can just see oh, look, what used to be key number one here, we used to be key
+
+00:03:39.278 --> 00:03:41.350
+number two in this place.
+
+00:03:41.350 --> 00:03:45.110
+We can see that they&#x27;ve actually just moved to the second and third places here.
+
+00:03:45.110 --> 00:03:49.910
+And so we can actually use that and just add Yowan here.
+
+00:03:49.910 --> 00:03:55.992
+And so React can do the thing that was actually the most efficient, and the way it
+
+00:03:55.992 --> 00:04:02.148
+does that is by comparing keys rather than trying to figure out exactly which value
+
+00:04:02.148 --> 00:04:03.780
+is the most important.
+
+00:04:03.780 --> 00:04:10.811
+And so that&#x27;s why in this example here, we passed this element, a long list of
+
+00:04:10.811 --> 00:04:18.112
+elements with names, and React is complaining, hey, I can&#x27;t do the most efficient
+
+00:04:18.112 --> 00:04:22.800
+thing because you never told me what keys there are.

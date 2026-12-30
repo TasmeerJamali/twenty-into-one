@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.661
+Null, then, means the-- what is null?
+
+00:00:04.661 --> 00:00:07.971
+It is just an address, and it&#x27;s literally the address zero.
+
+00:00:07.971 --> 00:00:08.971
+So there&#x27;s this theme.
+
+00:00:08.971 --> 00:00:12.381
+N-U-L recall, was the terminating symbol, which just means the string ends here.
+
+00:00:12.381 --> 00:00:16.698
+N-U-L-L, which is not greatly named, but it&#x27;s what humans went with years ago, just
+
+00:00:16.698 --> 00:00:18.571
+means that this is the address zero.
+
+00:00:18.571 --> 00:00:22.467
+And what your computer does is, even though I&#x27;ve been playfully saying that, oh, in
+
+00:00:22.467 --> 00:00:26.081
+the top left is address zero, and then one, and then two, and then three, the
+
+00:00:26.081 --> 00:00:27.301
+address zero is hands off.
+
+00:00:27.301 --> 00:00:32.195
+It&#x27;s kind of a wasted byte that your computer should never use because the computer
+
+00:00:32.195 --> 00:00:35.851
+uses zero as a special sentinel value, null, to signify error.
+
+00:00:35.851 --> 00:00:40.264
+So we&#x27;re spending one byte out of billions nowadays just to make sure that there&#x27;s a
+
+00:00:40.264 --> 00:00:44.571
+special symbol that&#x27;s coming back that can indicate when something has gone wrong.
+
+00:00:44.750 --> 00:00:48.177
+Here is the most important thing to remember as we start working with pointers.
+
+00:00:48.177 --> 00:00:50.417
+A pointer is nothing more than an address.
+
+00:00:50.417 --> 00:00:55.305
+I&#x27;ll say it again because it&#x27;s that important, a pointer is nothing
+
+00:00:55.305 --> 00:00:56.837
+more than an address.
+
+00:00:56.837 --> 00:01:01.867
+Pointers are addresses to locations in memory where variables live.
+
+00:01:01.867 --> 00:01:05.440
+Knowing that it becomes hopefully a little bit easier to work with them.
+
+00:01:05.458 --> 00:01:09.221
+It turns out that just like malloc, things can go wrong when you try to open files.
+
+00:01:09.221 --> 00:01:10.541
+Maybe it doesn&#x27;t exist.
+
+00:01:10.541 --> 00:01:11.591
+Maybe there was a typo.
+
+00:01:11.591 --> 00:01:13.541
+Maybe you are, in fact, out of memory.
+
+00:01:13.541 --> 00:01:17.019
+So here too and for problem set 4 onward, you should get into the
+
+00:01:17.019 --> 00:01:18.731
+habit of checking return values.
+
+00:01:18.731 --> 00:01:21.311
+Don&#x27;t just assume that you&#x27;ve got a valid return value.
+
+00:01:21.311 --> 00:01:26.757
+Check instead per the documentation of this function. if file == null, bad things
+
+00:01:26.757 --> 00:01:32.203
+just happen, something went wrong, and I should probably just get out of here and
+
+00:01:32.203 --> 00:01:34.691
+return 1 or some other value instead.
+
+00:01:34.691 --> 00:01:39.518
+So, again, the lesson today is, any time pointers are involved from malloc, fopen,
+
+00:01:39.518 --> 00:01:44.463
+and other functions as well, do not trust that they are valid until you have checked
+
+00:01:44.463 --> 00:01:45.948
+whether they are null or not.

@@ -1,0 +1,181 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.599
+And let me give you another piece of terminology.
+
+00:00:01.599 --> 00:00:05.487
+These white ovals that take textual input-- in general, those
+
+00:00:05.487 --> 00:00:07.719
+are called parameters or arguments.
+
+00:00:07.719 --> 00:00:11.119
+And they customize the behavior of a function.
+
+00:00:11.119 --> 00:00:15.442
+So a parameter or an argument customizes, modifies the default behavior of a
+
+00:00:15.442 --> 00:00:17.319
+function, like in this case, say.
+
+00:00:17.319 --> 00:00:22.856
+Similarly, in the C code from earlier that we&#x27;ll see next week, the printf function
+
+00:00:22.856 --> 00:00:26.859
+took a quoted phrase like, hello, world, similarly as input.
+
+00:00:27.208 --> 00:00:31.830
+However, when we&#x27;re looking at these arguments in the documentation like this,
+
+00:00:31.830 --> 00:00:35.088
+there&#x27;s technically a different term that we would use.
+
+00:00:35.088 --> 00:00:37.858
+These are technically the parameters to the function.
+
+00:00:37.858 --> 00:00:43.392
+So when you&#x27;re talking about what you can pass to a function and what those inputs
+
+00:00:43.392 --> 00:00:45.618
+are called, those are parameters.
+
+00:00:45.618 --> 00:00:50.885
+When you actually use the function and pass in values inside of those parentheses,
+
+00:00:50.885 --> 00:00:53.518
+those inputs, those values are arguments.
+
+00:00:53.518 --> 00:00:56.838
+So we&#x27;re talking about the exact same thing-- parameters and arguments are
+
+00:00:56.838 --> 00:00:59.754
+effectively the same thing, but the terms you use from looking at
+
+00:00:59.754 --> 00:01:01.458
+the problem from different directions.
+
+00:01:01.665 --> 00:01:07.249
+Just like in C, and just like in Scratch, I can actually let meow() meow a specific
+
+00:01:07.249 --> 00:01:08.325
+number of times.
+
+00:01:08.325 --> 00:01:09.135
+So let me do this.
+
+00:01:09.135 --> 00:01:13.353
+Wouldn&#x27;t it be nice, instead of having my loop in main(), to instead just distill
+
+00:01:13.353 --> 00:01:17.676
+main() into a single line of code and just pass in the number of times you want the
+
+00:01:17.676 --> 00:01:18.405
+thing to meow?
+
+00:01:18.405 --> 00:01:21.795
+What I could do in meow() here is I have to give it a parameter.
+
+00:01:21.795 --> 00:01:23.295
+And I could call it anything I want.
+
+00:01:23.295 --> 00:01:26.155
+I&#x27;m going to call it n for number, which seems fine.
+
+00:01:26.155 --> 00:01:31.946
+And then, in the meow() function, I could do this-- for i in range of, not 3, but n
+
+00:01:31.946 --> 00:01:36.759
+now, I can tell range() to give me a range that is of variable length
+
+00:01:36.759 --> 00:01:38.085
+based on what n is.
+
+00:01:38.085 --> 00:01:41.535
+And then I indent the print() below the loop now.
+
+00:01:41.535 --> 00:01:44.115
+And this should now do what I expect, too.
+
+00:01:44.115 --> 00:01:46.905
+Let me run python of meow.py.
+
+00:01:46.905 --> 00:01:47.685
+Enter.
+
+00:01:47.685 --> 00:01:48.885
+And there&#x27;s 3.
+
+00:01:48.885 --> 00:01:53.225
+But if I change the 3 to a 5 and rerun this, python of meow.py, now
+
+00:01:53.225 --> 00:01:54.708
+I&#x27;m getting five meows.
+
+00:01:54.708 --> 00:01:58.592
+Well, this gives us a brief opportunity to talk about one piece of jargon in the
+
+00:01:58.592 --> 00:02:02.678
+world of Python and certain other languages, which is that all of these parameters
+
+00:02:02.678 --> 00:02:06.763
+or arguments we&#x27;ve been using for weeks, where you just put a comma-separated list
+
+00:02:06.763 --> 00:02:10.848
+of arguments or values inside of parentheses when calling a function to give those
+
+00:02:10.848 --> 00:02:14.684
+functions input, those have, all this time, been called positional parameters
+
+00:02:14.684 --> 00:02:16.577
+because the order has always mattered.
+
+00:02:16.577 --> 00:02:20.505
+The first thing, the second thing, the third thing influences what the function does
+
+00:02:20.505 --> 00:02:21.487
+with those arguments.
+
+00:02:21.487 --> 00:02:25.833
+But, in Python and certain other languages, there&#x27;s also what we&#x27;re going to call
+
+00:02:25.833 --> 00:02:30.340
+named parameters whereby you can actually specify not just a generic comma-separated
+
+00:02:30.340 --> 00:02:32.647
+list of values for which the order matters.
+
+00:02:32.647 --> 00:02:37.227
+You can instead provide the name of a variable and its value, the name of a variable
+
+00:02:37.227 --> 00:02:41.098
+and its value, specifically, the name of a parameter and its value as a
+
+00:02:41.098 --> 00:02:45.623
+comma-separated list, the upside of which is that it&#x27;s a little clearer to you, the
+
+00:02:45.623 --> 00:02:47.967
+reader, you the programmer, what does what?
+
+00:02:47.967 --> 00:02:52.158
+And it&#x27;s also not nearly as vulnerable to you just screwing up the order and getting
+
+00:02:52.158 --> 00:02:56.200
+them slightly out of order and constantly having to check the documentation as to
+
+00:02:56.200 --> 00:02:57.397
+what goes in what order.
+
+00:02:57.397 --> 00:03:01.085
+If you recall using fread or fwrite, for instance, which takes a few arguments, I
+
+00:03:01.085 --> 00:03:02.997
+mean, those two are particularly annoying.
+
+00:03:02.997 --> 00:03:05.497
+And even I always forget which comes first.
+
+00:03:05.497 --> 00:03:08.532
+If I could just use the names of those parameters, it
+
+00:03:08.532 --> 00:03:10.533
+might&#x27;ve eliminated some ambiguity.

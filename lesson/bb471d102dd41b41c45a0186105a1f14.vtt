@@ -1,0 +1,277 @@
+WEBVTT
+
+00:00:00.068 --> 00:00:03.935
+If I go ahead and open that text file that my browser just downloaded, we&#x27;ll see all
+
+00:00:03.935 --> 00:00:07.710
+of this text here, which at first glance might look a bit cryptic, but it actually
+
+00:00:07.710 --> 00:00:08.538
+follows a pattern.
+
+00:00:08.538 --> 00:00:13.098
+Notice this curly brace at the start and notice this closed curly brace at the end.
+
+00:00:13.098 --> 00:00:17.498
+Notice this open square bracket here and notice this closed square bracket here.
+
+00:00:17.498 --> 00:00:22.548
+And in between those pieces of syntax are a whole bunch of strings and values.
+
+00:00:22.548 --> 00:00:24.818
+In fact, a whole bunch of key value pairs.
+
+00:00:24.818 --> 00:00:28.914
+What we&#x27;re looking at here is a standard text format known as JSON-- JavaScript
+
+00:00:28.914 --> 00:00:32.958
+Object Notation, which yes, is technically related to yet, another programming
+
+00:00:32.958 --> 00:00:34.358
+language called JavaScript.
+
+00:00:34.358 --> 00:00:40.100
+But JSON itself is typically used nowadays as a language agnostic format for
+
+00:00:40.100 --> 00:00:42.668
+exchanging data between computers.
+
+00:00:42.668 --> 00:00:45.638
+By language agnostic, I mean you don&#x27;t have to use JavaScript.
+
+00:00:45.638 --> 00:00:49.838
+You can use Python or any other language to read JSON or write it as well.
+
+00:00:49.838 --> 00:00:54.263
+And it&#x27;s a completely text-based format, which means that if I visit that URL with
+
+00:00:54.263 --> 00:00:57.338
+my browser, what gets downloaded is just a bunch of text.
+
+00:00:57.338 --> 00:01:02.472
+But that text is formatted in a standard way using curly braces and square bracket
+
+00:01:02.472 --> 00:01:07.418
+using quotes and some colons that ultimately contains all of the information in
+
+00:01:07.418 --> 00:01:12.551
+Apple&#x27;s database on Weezer&#x27;s song, at least, the first one because I limited it to
+
+00:01:12.551 --> 00:01:13.928
+one in their database.
+
+00:01:13.928 --> 00:01:16.583
+And that&#x27;s an API, an application programming interface.
+
+00:01:16.583 --> 00:01:20.461
+Rather, it&#x27;s more common to get back something called
+
+00:01:20.461 --> 00:01:22.974
+JSON, JavaScript Object Notation.
+
+00:01:22.974 --> 00:01:26.488
+And odds are, for your final project, if you do anything with an API, you&#x27;ll
+
+00:01:26.488 --> 00:01:28.014
+encounter this in the real world.
+
+00:01:28.014 --> 00:01:33.910
+And JSON looks very, very similar to what a dictionary and a list
+
+00:01:33.910 --> 00:01:35.814
+looks like in Python.
+
+00:01:35.814 --> 00:01:38.064
+The syntax is almost the same as you&#x27;ve seen.
+
+00:01:38.064 --> 00:01:43.014
+However, in the world of JSON, JavaScript Object Notation, you have to use double
+
+00:01:43.014 --> 00:01:44.664
+quotes around your strings.
+
+00:01:44.664 --> 00:01:46.584
+You cannot use single quotes.
+
+00:01:46.584 --> 00:01:48.664
+And, generally, it might look like this.
+
+00:01:48.664 --> 00:01:53.800
+So here, for instance, is a response from a more modern version of a server that&#x27;s
+
+00:01:53.800 --> 00:01:56.994
+not sending back li tags and a messy bunch of HTML.
+
+00:01:56.994 --> 00:01:59.694
+It&#x27;s sending back something that&#x27;s more machine readable.
+
+00:01:59.694 --> 00:02:04.500
+So this text, ugly as it is, is much easier for a JSON parser, a function to read,
+
+00:02:04.500 --> 00:02:06.024
+because it&#x27;s all standard.
+
+00:02:06.024 --> 00:02:09.004
+It&#x27;s all square brackets, curly braces, quotes, colons, and all of that.
+
+00:02:09.167 --> 00:02:13.806
+So in VS Code, I&#x27;m going to first go up to the very top and import one last feature
+
+00:02:13.806 --> 00:02:18.333
+from flask, namely a function called jsonify, which as the name kind of suggests,
+
+00:02:18.333 --> 00:02:21.407
+it&#x27;s going to turn into JSON anything you pass into it.
+
+00:02:21.407 --> 00:02:24.500
+So for instance, if I pass to it a list, I&#x27;m going to get back a
+
+00:02:24.500 --> 00:02:25.757
+JSON version of that list.
+
+00:02:25.757 --> 00:02:29.938
+If I pass in a list of dictionaries, I&#x27;m going to get back a JSON version
+
+00:02:29.938 --> 00:02:31.427
+of a list of dictionaries.
+
+00:02:31.427 --> 00:02:34.562
+In short, it converts whatever is in Python&#x27;s memory to
+
+00:02:34.562 --> 00:02:37.127
+the corresponding JavaScript Object Notation.
+
+00:02:37.250 --> 00:02:41.275
+So if I go into shows3, notice I&#x27;m doing the same code as before.
+
+00:02:41.275 --> 00:02:46.045
+I&#x27;m building up a Python list of shows that results from that SQL query.
+
+00:02:46.045 --> 00:02:51.565
+But, instead of passing it into any template, I&#x27;m just jsonifying that text.
+
+00:02:51.565 --> 00:02:55.631
+What that means is that what I&#x27;m essentially going to send from the server to the
+
+00:02:55.631 --> 00:02:59.195
+browser is literally something that looks like this here on the screen.
+
+00:02:59.195 --> 00:03:04.497
+So if I go back to VS Code here and run flask run in this final version, and I go
+
+00:03:04.497 --> 00:03:09.275
+over to my other tab here and reload, I have the same response as before.
+
+00:03:09.275 --> 00:03:10.985
+And it&#x27;s actually going to work the same.
+
+00:03:10.985 --> 00:03:12.815
+Office is going to still work the same.
+
+00:03:12.815 --> 00:03:19.758
+But if I undo that and go to inspect and go to my Network tab here and now search
+
+00:03:19.758 --> 00:03:22.415
+for O, same paradigm as before.
+
+00:03:22.415 --> 00:03:25.725
+There /search?q=o, let&#x27;s click on that.
+
+00:03:25.725 --> 00:03:30.798
+But notice-- and let me make this even bigger on the screen-- this, even though it
+
+00:03:30.798 --> 00:03:34.325
+looks more verbose and it is, it&#x27;s way more standardized.
+
+00:03:34.325 --> 00:03:38.674
+And this is the, quote, unquote, &quot;right way&quot; to send data over the internet when you
+
+00:03:38.674 --> 00:03:42.195
+want two pieces of software to generate and consume it respectively.
+
+00:03:42.195 --> 00:03:46.209
+Here, now, we have not only just the titles of the shows, but I&#x27;ve even been
+
+00:03:46.209 --> 00:03:50.540
+generous and sent the number of episodes, the unique ID, the title, the year, I&#x27;ve
+
+00:03:50.540 --> 00:03:54.765
+essentially sent the entire SQL database in a standard, portable, textual format
+
+00:03:54.765 --> 00:03:56.085
+that my code can now use.
+
+00:03:56.318 --> 00:04:00.182
+Now, honestly, this is such a big blob of text that it&#x27;s going to take me forever to
+
+00:04:00.182 --> 00:04:01.838
+wrap my mind around what I&#x27;m seeing.
+
+00:04:01.838 --> 00:04:07.211
+So let me propose temporarily we use another library in Python that will allow me to
+
+00:04:07.211 --> 00:04:09.578
+format my data a little more cleanly.
+
+00:04:09.578 --> 00:04:14.227
+It turns out that Python also comes with a special library called JSON that allows
+
+00:04:14.227 --> 00:04:18.990
+you to manipulate JSON data and even just printy print it that is formatted in a way
+
+00:04:18.990 --> 00:04:22.278
+that&#x27;s going to be way easier for you and I to understand.
+
+00:04:22.278 --> 00:04:24.638
+So let me go back to my code here.
+
+00:04:24.638 --> 00:04:26.978
+Let me shrink my terminal window.
+
+00:04:26.978 --> 00:04:30.588
+And let me propose that just temporarily again we do this.
+
+00:04:30.588 --> 00:04:34.208
+Let me import this additional library, JSON, which comes with Python.
+
+00:04:34.208 --> 00:04:36.518
+So I don&#x27;t need to install it manually with pip.
+
+00:04:36.518 --> 00:04:41.762
+And let me go ahead now and not just print out response.json which was that big blob
+
+00:04:41.762 --> 00:04:43.448
+of hard-to-understand text.
+
+00:04:43.448 --> 00:04:50.149
+Let me go ahead and use one other function here called json.dumps for dump string
+
+00:04:50.149 --> 00:04:54.948
+and pass to that function that response.json return value.
+
+00:04:54.948 --> 00:04:59.668
+So again, I&#x27;m just introducing another function who I claim has a purpose in life of
+
+00:04:59.668 --> 00:05:03.938
+pretty printing, nicely formatting on the screen the exact same information.
+
+00:05:03.938 --> 00:05:06.758
+And I know this from the documentation having done this before.
+
+00:05:06.758 --> 00:05:08.918
+But I&#x27;d like things to be nicely indented.
+
+00:05:08.918 --> 00:05:13.756
+And according to the documentation, if I pass in a named parameter of indent equals
+
+00:05:13.756 --> 00:05:17.078
+2, that&#x27;s going to indent everything at least two spaces.
+
+00:05:17.078 --> 00:05:18.548
+I could do four or something else.
+
+00:05:18.548 --> 00:05:21.891
+But it&#x27;s going to be enough to help me wrap my mind around what the
+
+00:05:21.891 --> 00:05:23.138
+data is I&#x27;m getting back.

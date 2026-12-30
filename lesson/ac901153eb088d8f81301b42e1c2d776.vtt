@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.053
+It turns out too that there are other changes that we can make in order to optimize
+
+00:00:03.053 --> 00:00:06.096
+our code a little bit more, in order to make it a little bit more succinct.
+
+00:00:06.096 --> 00:00:09.659
+And one way is that in more recent versions of JavaScript, they&#x27;ve introduced a
+
+00:00:09.659 --> 00:00:12.996
+particular notation for functions called the arrow notation for functions.
+
+00:00:12.996 --> 00:00:15.116
+And I&#x27;ll just show it to you because it&#x27;ll come up.
+
+00:00:15.116 --> 00:00:20.540
+But oftentimes instead of using the keyword function before introducing a function,
+
+00:00:20.540 --> 00:00:25.376
+you&#x27;ll just have something like button, and then arrow, then curly braces.
+
+00:00:25.376 --> 00:00:29.854
+And strictly speaking, you don&#x27;t even need the parentheses around the input, where
+
+00:00:29.854 --> 00:00:34.387
+button arrow, and then in these curly braces, some code just means here is going to
+
+00:00:34.387 --> 00:00:38.701
+be a function that takes as input, a variable called button, and then runs this
+
+00:00:38.701 --> 00:00:41.486
+particular block of code when that function is run.
+
+00:00:41.486 --> 00:00:46.102
+And likewise if a function takes no input, like this function up here, you can
+
+00:00:46.102 --> 00:00:50.126
+express it using arrow notation with just parentheses, arrow, block.
+
+00:00:50.126 --> 00:00:52.786
+And so this is often a notation that you&#x27;ll see in JavaScript.
+
+00:00:52.786 --> 00:00:55.384
+So if you ever see it, know that that&#x27;s really just shorthand
+
+00:00:55.384 --> 00:00:56.406
+for creating a function.
+
+00:00:56.406 --> 00:01:00.259
+Whatever it is to the left of the arrow sign is the input to the function and
+
+00:01:00.259 --> 00:01:04.363
+whatever it is to the right of the arrow is what code should actually run when the
+
+00:01:04.363 --> 00:01:07.466
+function body gets executed, when the function is called upon.
+
+00:01:07.774 --> 00:01:22.774
+So set interval requires two arguments, where the first one is a function.
+
+00:01:22.774 --> 00:01:28.064
+So the question was can you go over the arrow notation here?
+
+00:01:28.064 --> 00:01:30.974
+And so set interval expects two arguments.
+
+00:01:30.974 --> 00:01:35.888
+One is a function that it will invoke with no arguments, and so I&#x27;m just declaring
+
+00:01:35.888 --> 00:01:38.584
+an anonymous function here with no arguments.
+
+00:01:38.584 --> 00:01:42.544
+So I&#x27;m saying, here is a function that takes no arguments, and what should I do?
+
+00:01:42.544 --> 00:01:44.254
+Well, I should render this.
+
+00:01:44.254 --> 00:01:52.570
+I could have also written this as this, and it would have
+
+00:01:52.570 --> 00:01:57.384
+functionally been the exact same.
+
+00:01:58.986 --> 00:02:03.906
+So one other way to set this manually is by using ES 6 arrow notation.
+
+00:02:03.906 --> 00:02:08.775
+So ES6 arrow notation will actually bind this to be whatever this is at the time
+
+00:02:08.775 --> 00:02:13.766
+that we declare the function, rather than at the time that we invoke the function.
+
+00:02:17.626 --> 00:02:28.308
+And so if we did const person const new person is somebody with a name and greet is
+
+00:02:28.308 --> 00:02:38.732
+this new arrow notation, which we&#x27;ll talk about or show many more examples in the
+
+00:02:38.732 --> 00:02:45.296
+days to come, and did consol dot log this dot name.
+
+00:02:51.896 --> 00:03:09.914
+If we did new person dot greet here we see what is this dot name at the time that we
+
+00:03:09.914 --> 00:03:15.276
+actually write this here.

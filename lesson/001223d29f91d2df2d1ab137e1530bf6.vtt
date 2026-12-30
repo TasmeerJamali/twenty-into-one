@@ -1,0 +1,295 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.505
+So the first, and I&#x27;ve hinted at this, is what we would call linear search.
+
+00:00:03.505 --> 00:00:06.661
+Anytime you search from left to right or from right to left,
+
+00:00:06.661 --> 00:00:08.555
+it&#x27;s generally called linear search.
+
+00:00:08.555 --> 00:00:09.055
+Why?
+
+00:00:09.055 --> 00:00:12.445
+Because you&#x27;re kind of walking in a line, no matter which direction you&#x27;re going.
+
+00:00:12.445 --> 00:00:17.077
+But now for today&#x27;s purposes, let&#x27;s see if we can&#x27;t truly formalize what our
+
+00:00:17.077 --> 00:00:21.161
+volunteers&#x27; algorithms were by translating them, not necessarily to
+
+00:00:21.161 --> 00:00:22.685
+code yet, but pseudocode.
+
+00:00:22.685 --> 00:00:26.555
+See if we can&#x27;t map it to English-like syntax that gets the ideas across.
+
+00:00:26.555 --> 00:00:30.718
+So I dare say, the first algorithm, even though she went from right to left, then
+
+00:00:30.718 --> 00:00:32.825
+from left to right, might look like this.
+
+00:00:32.825 --> 00:00:37.795
+For each door from left to right, she checked if 50 is behind the door
+
+00:00:37.795 --> 00:00:39.215
+as by looking at it.
+
+00:00:39.215 --> 00:00:42.785
+If it was behind the door, then she returned true.
+
+00:00:42.785 --> 00:00:43.865
+Like, yes, this is the 50.
+
+00:00:43.865 --> 00:00:45.945
+That didn&#x27;t happen on the first iteration, though.
+
+00:00:45.945 --> 00:00:50.042
+So she moved on again and again.
+
+00:00:50.052 --> 00:00:54.531
+You don&#x27;t have to bother telling the compiler how many numbers you want 1234567
+
+00:00:54.531 --> 00:00:59.123
+because it can obviously just count how many numbers are in the curly braces, but
+
+00:00:59.123 --> 00:01:03.602
+you could explicitly say 7 there so long as you&#x27;re counting is in fact correct.
+
+00:01:03.812 --> 00:01:06.732
+So on line 6 this gives me an array of 7 numbers.
+
+00:01:06.822 --> 00:01:10.542
+Initialize to precisely that list of numbers from left to right.
+
+00:01:10.842 --> 00:01:14.876
+All right, let&#x27;s ask the human now what number they want to search for, just as I
+
+00:01:14.876 --> 00:01:19.010
+did our two volunteers and say in N equals get in, then let&#x27;s just ask the user for
+
+00:01:19.010 --> 00:01:21.002
+the number that they want to search for.
+
+00:01:21.212 --> 00:01:22.812
+Then let&#x27;s implement linear search.
+
+00:01:22.982 --> 00:01:27.572
+And if I want to implement linear search in terms of the programming constructs
+
+00:01:27.572 --> 00:01:31.522
+we&#x27;ve seen thus far, like what type, what keyword in C should I use?
+
+00:01:31.892 --> 00:01:34.172
+What programming technique, yeah.
+
+00:01:34.792 --> 00:01:39.462
+Yeah, so maybe a 4 loop or a Y loop, but 4 loop is kind of my go to lately.
+
+00:01:39.502 --> 00:01:43.452
+So let&#x27;s do 4 in I equals 0 because we&#x27;ll start counting from the left.
+
+00:01:43.662 --> 00:01:47.770
+I is less than 7, which isn&#x27;t great to hard code, but I&#x27;m not going to use the 7
+
+00:01:47.770 --> 00:01:50.492
+again, so I think it&#x27;s OK in one place for this demo.
+
+00:01:50.712 --> 00:01:53.652
+Then I + plus, then inside of this array.
+
+00:01:54.232 --> 00:02:00.329
+Let&#x27;s go ahead and ask a question just like Jose was by opening each of the doors by
+
+00:02:00.329 --> 00:02:06.209
+saying if numbers 1 equals equals the number we asked about N, well then let&#x27;s go
+
+00:02:06.209 --> 00:02:11.072
+ahead and print out some informative message like found backslashn.
+
+00:02:11.442 --> 00:02:16.022
+And then for good measure, like last week, let&#x27;s return 0 to signify success.
+
+00:02:16.192 --> 00:02:20.123
+It&#x27;s sort of equivalent to returning true, but in main recall you have
+
+00:02:20.123 --> 00:02:21.022
+to return an in.
+
+00:02:21.432 --> 00:02:26.048
+That&#x27;s why we revealed at the end of week 2 the return type of main is an in because
+
+00:02:26.048 --> 00:02:30.553
+that is what gives the computer its so-called exit status, which is zero if all is
+
+00:02:30.553 --> 00:02:31.872
+well, or anything other.
+
+00:02:32.072 --> 00:02:35.962
+0 if something went wrong, but I think finding the number counts is all is well.
+
+00:02:36.252 --> 00:02:41.419
+But if we get through that whole loop and we still haven&#x27;t printed found or returned
+
+00:02:41.419 --> 00:02:46.524
+0, I think we can go ahead and safely say not found backslashn, and then let&#x27;s just
+
+00:02:46.524 --> 00:02:51.322
+return 1 as our exit status to indicate that we didn&#x27;t find the actual number.
+
+00:02:51.461 --> 00:02:57.052
+But what about the second algorithm here, the second algorithm, whereby he took a
+
+00:02:57.052 --> 00:03:01.607
+divide and conquer approach, starting in the middle and then going
+
+00:03:01.607 --> 00:03:03.401
+right and then going left.
+
+00:03:03.401 --> 00:03:05.821
+Well, it turns out this is generally called binary search.
+
+00:03:05.821 --> 00:03:09.420
+Bi implying two, because you&#x27;re either going with the left half or the right half
+
+00:03:09.420 --> 00:03:10.131
+again and again.
+
+00:03:10.131 --> 00:03:12.967
+This is literally what we&#x27;ve been talking about since week zero when
+
+00:03:12.967 --> 00:03:14.051
+I searched the phone book.
+
+00:03:14.051 --> 00:03:18.191
+That too was binary search, dividing and dividing and dividing in half and half.
+
+00:03:18.486 --> 00:03:21.246
+Now let&#x27;s consider binary search.
+
+00:03:21.246 --> 00:03:27.430
+And recall from the lecture that in order to use binary search, our list of objects
+
+00:03:27.430 --> 00:03:28.696
+has to be sorted.
+
+00:03:28.696 --> 00:03:32.356
+So I spent some time sorting my books.
+
+00:03:32.356 --> 00:03:35.536
+And this is what I ended up with.
+
+00:03:35.536 --> 00:03:39.486
+So I have all my seven books sorted alphabetically.
+
+00:03:39.486 --> 00:03:43.316
+And again, in this case, I&#x27;m looking for a book called Journey.
+
+00:03:43.316 --> 00:03:46.106
+Well, how does binary search work?
+
+00:03:46.106 --> 00:03:50.306
+It is really sort of like divide in half and conquer.
+
+00:03:50.306 --> 00:03:51.096
+Divide and conquer.
+
+00:03:51.096 --> 00:03:52.296
+Divide in half and conquer.
+
+00:03:52.296 --> 00:03:54.966
+So first, what I&#x27;m going to do, I&#x27;m going to look in the middle.
+
+00:03:54.966 --> 00:03:57.096
+I&#x27;m going to look at the book called Inferno.
+
+00:03:57.096 --> 00:04:00.126
+It&#x27;s the fourth book in the order.
+
+00:04:00.126 --> 00:04:01.376
+So the middle.
+
+00:04:01.376 --> 00:04:04.836
+I now see that it&#x27;s not Journey.
+
+00:04:04.836 --> 00:04:11.056
+So then I start thinking, is Journey to the left or to the right?
+
+00:04:11.056 --> 00:04:12.846
+Is J before I or after?
+
+00:04:12.846 --> 00:04:13.836
+I know it is after.
+
+00:04:13.836 --> 00:04:16.446
+So now I&#x27;m going to focus on the right half.
+
+00:04:16.446 --> 00:04:21.216
+And again, I&#x27;m looking at the book in the middle, which is Macbeth.
+
+00:04:21.216 --> 00:04:25.476
+And then once again, it&#x27;s not the book I&#x27;m looking for, it&#x27;s not Journey.
+
+00:04:25.476 --> 00:04:28.596
+So then I&#x27;m going to ask the same question again.
+
+00:04:28.596 --> 00:04:31.496
+Is J before M or after M?
+
+00:04:31.496 --> 00:04:32.436
+It is before.
+
+00:04:32.436 --> 00:04:40.168
+So now I know that I need to look to the left of the current book that I&#x27;m on, and
+
+00:04:40.168 --> 00:04:42.833
+thus I see Journey once again.
+
+00:04:42.833 --> 00:04:43.147
+Why?
+
+00:04:43.387 --> 00:04:47.435
+Because assuming the numbers are sorted, you will be dividing in half and half and
+
+00:04:47.435 --> 00:04:51.384
+half, just like with the phone book in week 0, that problem, and you will get to
+
+00:04:51.384 --> 00:04:52.667
+your solution much faster.
+
+00:04:53.437 --> 00:04:59.467
+Why should you not use binary search though on an unsorted array of lockers?
+
+00:05:00.507 --> 00:05:01.587
+Like a random
+
+00:05:08.127 --> 00:05:08.187
+set of numbers, yeah.
+
+00:05:08.687 --> 00:05:12.763
+Exactly, you&#x27;re making these decisions based on inequalities less than or greater
+
+00:05:12.763 --> 00:05:14.927
+than, but based on like no rhyme or reason.
+
+00:05:14.977 --> 00:05:18.233
+You&#x27;re going left going right, but there&#x27;s no reason to believe that smaller numbers
+
+00:05:18.233 --> 00:05:19.977
+are this way and bigger numbers are that way.
+
+00:05:20.057 --> 00:05:23.097
+So you&#x27;re just making incorrect decision after incorrect decision, so you&#x27;re
+
+00:05:23.097 --> 00:05:24.897
+probably going to miss the number altogether.
+
+00:05:24.977 --> 00:05:28.092
+So binary search on an unsorted array is just incorrect, incorrect
+
+00:05:28.092 --> 00:05:29.177
+usage of the algorithm.

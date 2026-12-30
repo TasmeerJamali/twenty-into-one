@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.829
+So these HTTP responses can be any HTML content.
+
+00:00:03.829 --> 00:00:07.535
+Right now we&#x27;re just using text, but you can imagine adding lists or
+
+00:00:07.535 --> 00:00:08.789
+tables to this as well.
+
+00:00:08.789 --> 00:00:12.787
+But you might imagine that if I have to include an entire HTML page just inside
+
+00:00:12.787 --> 00:00:16.229
+these double quotes, that that&#x27;s going to get unwieldy very quickly.
+
+00:00:16.229 --> 00:00:20.684
+Very quickly we&#x27;re going to find that there is a lot of HTML to just go in a single
+
+00:00:20.684 --> 00:00:22.509
+string inside of a Python program.
+
+00:00:22.509 --> 00:00:26.306
+And if we think back to the principles and the ideas that we&#x27;ve been looking at in
+
+00:00:26.306 --> 00:00:30.010
+this course so far, we&#x27;ve generally tried to separate out different parts of our
+
+00:00:30.010 --> 00:00:31.399
+application wherever possible.
+
+00:00:31.399 --> 00:00:34.711
+And there is a lot of value in that, one, in just keeping things clean, two in
+
+00:00:34.711 --> 00:00:36.749
+making sure that people are able to collaborate.
+
+00:00:36.749 --> 00:00:40.561
+If you want one person working on the Python logic and one person working on the
+
+00:00:40.561 --> 00:00:44.039
+HTML, you&#x27;d rather they not step on each other&#x27;s toes as they&#x27;re working.
+
+00:00:44.039 --> 00:00:50.549
+And so what we can do in Django as well is separate the response, the HTML, from the
+
+00:00:50.549 --> 00:00:53.029
+actual Python code here as well.
+
+00:00:53.029 --> 00:00:57.972
+And so the way we can do that is, instead of returning an HTTP response, I can
+
+00:00:57.972 --> 00:01:03.295
+instead-- let&#x27;s say for this default route, instead of returning an HTTP response of
+
+00:01:03.295 --> 00:01:05.449
+hello, let me go ahead and render.
+
+00:01:05.449 --> 00:01:09.499
+And when I render something I need to pass in the HTTP request.
+
+00:01:09.499 --> 00:01:12.899
+But I&#x27;ll also pass in the name of a template.
+
+00:01:12.899 --> 00:01:15.319
+And I&#x27;ll go ahead and call this template hello/index.html.
+
+00:01:18.859 --> 00:01:23.469
+So if I don&#x27;t want to render just a string, but I want to render an entire HTML
+
+00:01:23.469 --> 00:01:28.197
+file, I can call this render function, pass in the request, but then also pass in
+
+00:01:28.197 --> 00:01:29.539
+the name of a template.
+
+00:01:29.583 --> 00:01:34.585
+And it turns out that these HTML pages, these templates that I can render using
+
+00:01:34.585 --> 00:01:36.844
+Django are parameterizable as well.
+
+00:01:36.844 --> 00:01:42.958
+Maybe I want to implement hello/hermione as some sort of HTML page, an HTML page
+
+00:01:42.958 --> 00:01:45.174
+that says, &quot;Hello, Hermione!&quot;
+
+00:01:45.174 --> 00:01:48.524
+And using HTML out of the box, you can&#x27;t really do stuff like this.
+
+00:01:48.524 --> 00:01:52.799
+HTML is a markup language, not so much a programming language, which means it
+
+00:01:52.799 --> 00:01:56.130
+doesn&#x27;t, by default, have support for things like a variable
+
+00:01:56.130 --> 00:01:57.684
+to represent someone&#x27;s name.
+
+00:01:57.684 --> 00:02:02.997
+But using Django&#x27;s ability to take an HTML page and treat it like a template that we
+
+00:02:02.997 --> 00:02:07.613
+can render, Django has added its own templating language, so to speak, on
+
+00:02:07.613 --> 00:02:09.194
+top of the existing HTML.
+
+00:02:09.194 --> 00:02:14.167
+And I can take advantage of that to be able to render an HTML page that actually has
+
+00:02:14.167 --> 00:02:18.902
+a variable inside of it, or a condition inside of it, or a loop inside of it, as
+
+00:02:18.902 --> 00:02:20.208
+we&#x27;ll see in just a moment as well.
+
+00:02:20.208 --> 00:02:25.108
+And it turns out inside of Django templates, I have access to the request that was
+
+00:02:25.108 --> 00:02:30.120
+used to make this HTTP request, which means I also have access to request.user who
+
+00:02:30.120 --> 00:02:32.626
+is the user associated with that request.
+
+00:02:32.626 --> 00:02:38.596
+And if the user has a first name, I can access request.user.firstname.
+
+00:02:38.596 --> 00:02:40.966
+And in addition to that, I can display other information.
+
+00:02:40.966 --> 00:02:44.746
+Maybe their user name is request.user.username.
+
+00:02:44.746 --> 00:02:48.976
+And maybe their email address is request.user.email.
+
+00:02:48.976 --> 00:02:52.696
+And so I can show the user information about them.
+
+00:02:52.696 --> 00:02:59.055
+Such that if Harry logs in, for example, I sign in as Harry, sign in with Harry&#x27;s
+
+00:02:59.055 --> 00:03:01.096
+credentials, click log in.
+
+00:03:01.096 --> 00:03:04.006
+Well then, Harry sees a page that says welcome Harry.
+
+00:03:04.006 --> 00:03:05.086
+Harry is logged in.
+
+00:03:05.086 --> 00:03:07.066
+They are request.user.
+
+00:03:07.066 --> 00:03:13.450
+And using that information, we can access first name, username, and email as well
+
+00:03:13.450 --> 00:03:16.625
+just by accessing properties of request.user.

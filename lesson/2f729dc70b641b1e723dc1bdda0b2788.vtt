@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.142
+Now what&#x27;s really important about JavaScript, as well as HTML and CSS, which we&#x27;ve
+
+00:00:04.142 --> 00:00:08.458
+discussed in other videos, is that those three languages pretty much make up the
+
+00:00:08.458 --> 00:00:11.209
+core user experience of what it means to be online.
+
+00:00:11.209 --> 00:00:16.041
+So understanding how to use and work with JavaScript, HTML, and CSS will allow you
+
+00:00:16.041 --> 00:00:20.931
+to really create websites that users will enjoy visiting, because you&#x27;ll be able to
+
+00:00:20.931 --> 00:00:24.580
+create a great user experience for them with these three languages.
+
+00:00:24.583 --> 00:00:29.472
+Now, unlike Python, which runs on the server side-- that is, on the side that is
+
+00:00:29.472 --> 00:00:34.364
+hosting the website, JavaScript applications run client side on your own machine
+
+00:00:34.364 --> 00:00:36.320
+when you are visiting a website.
+
+00:00:36.320 --> 00:00:40.130
+To include JavaScript in your HTML, it&#x27;s pretty easy.
+
+00:00:40.130 --> 00:00:43.360
+Just like when we include CSS with style tags, we can include
+
+00:00:43.360 --> 00:00:45.160
+JavaScript in between script tags.
+
+00:00:45.160 --> 00:00:49.769
+So we can have an open script tag and literally start writing JavaScript right in
+
+00:00:49.769 --> 00:00:51.590
+our HTML, which is kind of cool.
+
+00:00:51.590 --> 00:00:56.089
+But also like CSS, where we have link tags, we can write our JavaScript in a
+
+00:00:56.089 --> 00:01:00.410
+different file and connect it using the source attribute of a script tag.
+
+00:01:00.410 --> 00:01:05.139
+In CS50, and really probably more generally, this is definitely the preferred way to
+
+00:01:05.139 --> 00:01:09.812
+go, particularly if you have a JavaScript file that might be used-- or the contents
+
+00:01:09.812 --> 00:01:13.190
+of which might be used-- on different pages of your website.
+
+00:01:13.190 --> 00:01:17.540
+You don&#x27;t have to write the JavaScript between the script tags on every single page.
+
+00:01:17.540 --> 00:01:23.101
+You want to be able to just refer to an outside file and link that
+
+00:01:23.101 --> 00:01:23.903
+in every single time.
+
+00:01:23.917 --> 00:01:27.082
+So, variables-- they&#x27;re really similar to Python variables and really
+
+00:01:27.082 --> 00:01:28.222
+similar to C variables.
+
+00:01:28.222 --> 00:01:29.692
+No type specifier is required.
+
+00:01:29.692 --> 00:01:33.712
+And if you want a local variable, you preface it with the var keyword.
+
+00:01:33.712 --> 00:01:36.252
+So in Python, we would say something like this-- x equals 44.
+
+00:01:36.252 --> 00:01:39.824
+We don&#x27;t want to do that in JavaScript, because that would actually create a global
+
+00:01:39.824 --> 00:01:42.062
+variable, if you were to put a semicolon at the end.
+
+00:01:42.062 --> 00:01:44.482
+We would want this-- var x equals 44.
+
+00:01:44.482 --> 00:01:50.250
+That creates a local variable called x in JavaScript, and stores the value 44 in it.
+
+00:01:50.621 --> 00:01:54.551
+JavaScript, like C, and like Python, are analogous to Python&#x27;s lists.
+
+00:01:54.551 --> 00:01:56.261
+Has arrays, and you can declare an array.
+
+00:01:56.261 --> 00:01:57.471
+It&#x27;s pretty straightforward.
+
+00:01:57.471 --> 00:02:00.461
+For example, var nums creates a local array.
+
+00:02:00.461 --> 00:02:04.486
+And then I have square brackets, and I just have a comma-separated list of all the
+
+00:02:04.486 --> 00:02:06.401
+values that I want to put in the array.
+
+00:02:06.401 --> 00:02:08.221
+I can also mix types.
+
+00:02:08.221 --> 00:02:13.071
+I don&#x27;t have to have all integers, or all floats, or all strings, like I do in C.
+
+00:02:13.071 --> 00:02:16.320
+I can have different types mixed together there.
+
+00:02:16.580 --> 00:02:20.791
+The fields and methods of an object are really similar in spirit to the idea of a
+
+00:02:20.791 --> 00:02:24.170
+dictionary, which you may be familiar with or recall from Python.
+
+00:02:24.170 --> 00:02:29.850
+So we could, for example, have something like this-- var Herbie equals-- curly
+
+00:02:29.850 --> 00:02:35.748
+braces, now, not square brackets, it&#x27;s curly braces-- and then, a comma-separated
+
+00:02:35.748 --> 00:02:41.501
+list of key value pairs, where year 1963 is sort of like saying Herbie dot year
+
+00:02:41.501 --> 00:02:45.360
+equals 1963 in C, and Herbie dot model equals Beetle.
+
+00:02:45.360 --> 00:02:50.081
+This is akin to how we would do the same thing in JavaScript, by creating an object
+
+00:02:50.081 --> 00:02:52.810
+and giving it a couple of properties right away.

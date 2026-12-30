@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.695
+So the idea is to-- what we&#x27;re looking at is a rolling window of t always of size s.
+
+00:00:04.695 --> 00:00:07.990
+And at each time we want to know, is it the same as s?
+
+00:00:07.990 --> 00:00:11.990
+Now, if somehow-- it&#x27;s expensive to check whether a string is equal to a string.
+
+00:00:11.990 --> 00:00:13.940
+There&#x27;s no way getting around that.
+
+00:00:13.940 --> 00:00:18.380
+Well, there are ways, but there isn&#x27;t a way for just given two strings.
+
+00:00:18.380 --> 00:00:22.709
+But if somehow instead of checking the strings we could check a hash function of the
+
+00:00:22.709 --> 00:00:25.080
+strings, because strings are big, potentially.
+
+00:00:25.080 --> 00:00:26.960
+We don&#x27;t know how big s is.
+
+00:00:26.960 --> 00:00:32.080
+And so the universe of strings of length s is potentially very big.
+
+00:00:32.080 --> 00:00:33.450
+It&#x27;s expensive to compare things.
+
+00:00:33.450 --> 00:00:37.459
+If we could just hash it down to some reasonable size, to something that fits in a
+
+00:00:37.459 --> 00:00:41.516
+word, then we can compare whether those two words are equal, whether those two hash
+
+00:00:41.516 --> 00:00:44.400
+values are equal, whether there&#x27;s a collision in the table.
+
+00:00:44.400 --> 00:00:48.240
+That would somehow-- that would make things go faster.
+
+00:00:48.240 --> 00:00:52.680
+We could do that in constant time per operation.
+
+00:00:52.680 --> 00:00:54.500
+How could we do that?
+
+00:00:54.500 --> 00:00:57.830
+That&#x27;s the tricky part, but that is exactly the right idea.
+
+00:00:57.852 --> 00:01:06.740
+The point is to look at-- if you look at an append operation and you think about how
+
+00:01:06.740 --> 00:01:12.982
+this hash function changes when you add a single character.
+
+00:01:12.982 --> 00:01:16.102
+Oh, I should tell you.
+
+00:01:16.102 --> 00:01:21.582
+We&#x27;re going to treat the string x as a multi digit number.
+
+00:01:25.282 --> 00:01:26.852
+This is the sort of prehash function.
+
+00:01:32.112 --> 00:01:34.992
+And the base is the size of your alphabet.
+
+00:01:38.382 --> 00:01:41.552
+So if you&#x27;re using Ascii, it&#x27;s 256.
+
+00:01:41.552 --> 00:01:44.492
+If you&#x27;re using some unique code, it might be larger.
+
+00:01:44.492 --> 00:01:49.690
+But whatever the size of your characters in your string, then when I add a
+
+00:01:49.690 --> 00:01:54.606
+character, this is like taking my number, shifting it over by one, and
+
+00:01:54.606 --> 00:01:56.292
+then adding a new value.
+
+00:01:56.292 --> 00:01:58.022
+So how do I shift over by one?
+
+00:01:58.022 --> 00:02:00.262
+I multiply by a.
+
+00:02:00.262 --> 00:02:08.298
+So if I have some value, some current hash value u, it changes to u times a-- or
+
+00:02:08.298 --> 00:02:13.522
+sorry, this is the number represented by the string.
+
+00:02:13.522 --> 00:02:16.092
+I multiply by a and then I add on the character.
+
+00:02:16.092 --> 00:02:19.252
+Or, in Python you&#x27;d write ord of the character.
+
+00:02:19.252 --> 00:02:23.492
+That&#x27;s the number associated with that character.
+
+00:02:23.492 --> 00:02:24.792
+That gives me the new string.
+
+00:02:25.042 --> 00:02:28.108
+So the number of false positives is 1/P.
+
+00:02:28.108 --> 00:02:29.898
+So what do we want for p?
+
+00:02:29.898 --> 00:02:34.398
+We want p to be the word size, because but if p&#x27;s the word size, then--
+
+00:02:34.398 --> 00:02:37.598
+So p can&#x27;t be the word size, because it has to be prime, right?
+
+00:02:37.598 --> 00:02:42.468
+But we want it to be big, because as p becomes bigger, 1/P becomes smaller.
+
+00:02:42.468 --> 00:02:46.508
+So there are two constraints.
+
+00:02:46.508 --> 00:02:49.798
+We want p to be big so that we don&#x27;t have a lot of false positives.
+
+00:02:49.798 --> 00:02:55.738
+And we want p to be small so that operations don&#x27;t take a lot of time.
+
+00:02:55.738 --> 00:02:58.328
+So in engineering, this is how things work.
+
+00:02:58.328 --> 00:03:03.425
+We call it a tradeoff because there are forces pushing in opposite directions, and
+
+00:03:03.425 --> 00:03:08.523
+it turns out that a reasonable answer to the trade off is you make p fit in a word
+
+00:03:08.523 --> 00:03:12.500
+so that all those operations are still implementable by one CPU instruction.

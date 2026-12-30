@@ -1,0 +1,232 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.108
+We find the probability of a composite event, two things happening, by multiplying
+
+00:00:05.108 --> 00:00:07.933
+probabilities and conditional probabilities.
+
+00:00:07.933 --> 00:00:13.647
+More general version of this, look at any situation, maybe involving
+
+00:00:13.647 --> 00:00:15.663
+lots and lots of events.
+
+00:00:15.663 --> 00:00:20.313
+So here&#x27;s a story that event A may happen or may not happen.
+
+00:00:20.313 --> 00:00:26.163
+Given that A occurred, it&#x27;s possible that B happens or that B does not happen.
+
+00:00:26.163 --> 00:00:33.089
+Given that B also happens, it&#x27;s possible that the event C also happens or that event
+
+00:00:33.089 --> 00:00:34.573
+C does not happen.
+
+00:00:34.573 --> 00:00:39.260
+And somebody specifies for you a model by giving you all these conditional
+
+00:00:39.260 --> 00:00:41.033
+probabilities along the way.
+
+00:00:41.033 --> 00:00:45.493
+Notice what we move along the branches as the tree progresses.
+
+00:00:45.493 --> 00:00:51.853
+Any point in the tree corresponds to certain events having happened.
+
+00:00:51.853 --> 00:00:57.163
+And then, given that this has happened, we specify conditional probabilities.
+
+00:00:57.163 --> 00:01:02.703
+Given that this has happened, how likely is it for that C also occurs?
+
+00:01:02.703 --> 00:01:07.463
+Given a model of this kind, how do we find the probability or for this event?
+
+00:01:07.463 --> 00:01:10.113
+The answer is extremely simple.
+
+00:01:10.113 --> 00:01:16.639
+All that you do is move along with the tree and multiply conditional probabilities
+
+00:01:16.639 --> 00:01:17.753
+along the way.
+
+00:01:17.753 --> 00:01:24.113
+So in terms of frequencies, how often do all three things happen, A, B, and C?
+
+00:01:24.113 --> 00:01:27.253
+You first see how often does A occur.
+
+00:01:27.253 --> 00:01:31.513
+Out of the times that A occurs, how often does B occur?
+
+00:01:31.513 --> 00:01:36.463
+And out of the times where both A and B have occurred, how often does C occur?
+
+00:01:36.463 --> 00:01:40.370
+And you can just multiply those three frequencies with each other.
+
+00:01:40.429 --> 00:01:46.029
+There may be an airplane flying up in the sky, in a particular sector of the sky
+
+00:01:46.029 --> 00:01:47.499
+that you&#x27;re watching.
+
+00:01:47.499 --> 00:01:50.049
+Sometimes there is one sometimes there isn&#x27;t.
+
+00:01:50.049 --> 00:01:55.806
+And from experience you know that when you look up, there&#x27;s five percent probability
+
+00:01:55.806 --> 00:02:00.535
+that the plane is flying above there and 95% probability that there&#x27;s
+
+00:02:00.535 --> 00:02:01.769
+no plane up there.
+
+00:02:01.769 --> 00:02:07.029
+So event A is the event that the plane is flying out there.
+
+00:02:07.029 --> 00:02:11.239
+Now you bought this wonderful radar that&#x27;s looks up.
+
+00:02:11.239 --> 00:02:17.971
+And you&#x27;re told in the manufacturer&#x27;s specs that, if there is a plane out there,
+
+00:02:17.971 --> 00:02:22.683
+your radar is going to register something, a blip on the
+
+00:02:22.683 --> 00:02:25.039
+screen with probability 99%.
+
+00:02:25.039 --> 00:02:29.599
+And it will not register anything with probability one percent.
+
+00:02:29.599 --> 00:02:38.748
+So this particular part of the picture is a self-contained probability model of what
+
+00:02:38.748 --> 00:02:44.629
+your radar does in a world where a plane is out there.
+
+00:02:44.629 --> 00:02:47.479
+So I&#x27;m telling you that the plane is out there.
+
+00:02:47.479 --> 00:02:50.927
+So we&#x27;re now dealing with conditional probabilities because I
+
+00:02:50.927 --> 00:02:53.019
+gave you some particular information.
+
+00:02:53.019 --> 00:02:57.788
+Given this information that the plane is out there, that&#x27;s how your radar is going
+
+00:02:57.788 --> 00:03:02.556
+to behave with probability 99% is going to detect it, with probability one percent
+
+00:03:02.556 --> 00:03:03.719
+is going to miss it.
+
+00:03:03.719 --> 00:03:07.159
+So this piece of the picture is a self-contained probability model.
+
+00:03:07.159 --> 00:03:09.229
+The probabilities add up to one.
+
+00:03:09.229 --> 00:03:12.399
+But it&#x27;s a piece of a larger model.
+
+00:03:12.399 --> 00:03:14.919
+Similarly, there&#x27;s the other possibility.
+
+00:03:14.919 --> 00:03:21.285
+Maybe a plane is not up there and the manufacturer specs tell
+
+00:03:21.285 --> 00:03:24.729
+you something about false alarms.
+
+00:03:24.729 --> 00:03:30.443
+A false alarm is the situation where the plane is not there, but for some reason
+
+00:03:30.443 --> 00:03:35.799
+your radar picked up some noise or whatever and shows a blip on the screen.
+
+00:03:35.799 --> 00:03:38.889
+And suppose that this happens with probability ten percent.
+
+00:03:38.889 --> 00:03:43.115
+Whereas with probability 90% your radar gives the correct answer.
+
+00:03:43.732 --> 00:03:49.388
+Now something that we discuss is that sometimes we use conditional probabilities to
+
+00:03:49.388 --> 00:03:54.158
+describe models, and let&#x27;s do this by looking at a model where we toss
+
+00:03:54.158 --> 00:03:55.452
+a coin three times.
+
+00:03:55.452 --> 00:03:59.932
+And how do we use conditional probabilities to describe the situation?
+
+00:03:59.932 --> 00:04:02.252
+So we have one experiment.
+
+00:04:02.252 --> 00:04:07.182
+But that one experiment consists of three consecutive coin tosses.
+
+00:04:07.182 --> 00:04:13.744
+So the possible outcomes, our sample space, consists of strings of length 3 that
+
+00:04:13.744 --> 00:04:18.502
+tell us whether we had heads, tails, and in what sequence.
+
+00:04:18.502 --> 00:04:22.412
+So three heads in a row is one particular outcome.
+
+00:04:22.412 --> 00:04:27.332
+So what is the meaning of those labels in front of the branches?
+
+00:04:27.332 --> 00:04:32.517
+So this P here, of course, stands for the probability that the
+
+00:04:32.517 --> 00:04:34.942
+first toss resulted in heads.
+
+00:04:34.942 --> 00:04:40.472
+And let me use this notation to denote that the first was heads.
+
+00:04:40.472 --> 00:04:43.872
+I put an H in toss one.
+
+00:04:43.872 --> 00:04:47.652
+How about the meaning of this probability here?
+
+00:04:47.652 --> 00:04:50.972
+Well the meaning of this probability is a conditional one.
+
+00:04:50.972 --> 00:04:58.024
+It&#x27;s the conditional probability that the second toss resulted in heads, given that
+
+00:04:58.024 --> 00:05:00.742
+the first one resulted in heads.
+
+00:05:00.742 --> 00:05:07.485
+And similarly this label here corresponds to the probability that the third toss
+
+00:05:07.485 --> 00:05:14.312
+resulted in heads, given that the first one and the second one resulted in heads.
+
+00:05:14.312 --> 00:05:20.633
+So in this particular model that I wrote down here, those probabilities, P, of
+
+00:05:20.633 --> 00:05:26.872
+obtaining heads remain the same no matter what happened in the previous toss.
+
+00:05:26.872 --> 00:05:33.175
+For example, even if the first toss was tails, we still have the same probability,
+
+00:05:33.175 --> 00:05:38.402
+P, that the second one is heads, given that the first one was tails.

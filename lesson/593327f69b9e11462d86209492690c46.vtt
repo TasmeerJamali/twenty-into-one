@@ -1,0 +1,208 @@
+WEBVTT
+
+00:00:00.378 --> 00:00:06.031
+However, this makes it much harder to write correct programs in C because you have
+
+00:00:06.031 --> 00:00:10.788
+to be careful of memory leaks, dangling pointers, and double freeing.
+
+00:00:10.788 --> 00:00:15.123
+So a memory leak is if you allocate something and you forget to free it and your
+
+00:00:15.123 --> 00:00:19.458
+program keeps running and allocating more and more stuff but without freeing it.
+
+00:00:19.458 --> 00:00:24.168
+Eventually, you&#x27;re going to run out of memory, and your program is going to crash.
+
+00:00:24.168 --> 00:00:28.008
+So you need to be careful of memory leaks.
+
+00:00:28.008 --> 00:00:32.814
+Dangling pointers are pointers to pieces of memory that you have already freed, and
+
+00:00:32.814 --> 00:00:37.678
+if you try to dereference a dangling pointer, the behavior is going to be undefined.
+
+00:00:37.678 --> 00:00:39.738
+So maybe you&#x27;ll get a segmentation fault.
+
+00:00:39.738 --> 00:00:43.915
+Maybe you won&#x27;t see anything until later on in your program because that memory
+
+00:00:43.915 --> 00:00:47.828
+might have been reallocated for something else, and it&#x27;s actually legal to
+
+00:00:47.828 --> 00:00:49.098
+dereference that memory.
+
+00:00:49.098 --> 00:00:52.428
+So dangling pointers are very annoying when you&#x27;re using C.
+
+00:00:52.428 --> 00:00:57.778
+If you&#x27;re lucky, you&#x27;ll get a segfault right away, and you can go fix your bug, but
+
+00:00:57.778 --> 00:01:00.228
+sometimes these are very hard to find.
+
+00:01:00.228 --> 00:01:01.438
+There&#x27;s also double freeing.
+
+00:01:01.438 --> 00:01:04.938
+So this is when you free something more than once.
+
+00:01:04.938 --> 00:01:07.368
+And again, this will lead to undefined behavior.
+
+00:01:07.368 --> 00:01:12.179
+Maybe you&#x27;ll get a segfault, or maybe that piece of memory was allocated for
+
+00:01:12.179 --> 00:01:16.548
+something else, and then when you free it again, it&#x27;s actually legal.
+
+00:01:16.548 --> 00:01:20.617
+But your program is going to be incorrect, so you need to be careful that you don&#x27;t
+
+00:01:20.617 --> 00:01:22.088
+free something more than once.
+
+00:01:22.750 --> 00:01:26.464
+What do you think happens if we try and dereference a pointer whose value is null?
+
+00:01:26.464 --> 00:01:29.674
+Recall that the null pointer points to nothing.
+
+00:01:29.674 --> 00:01:36.103
+So if you try and dereference nothing or go to an address nothing, what
+
+00:01:36.103 --> 00:01:38.004
+do you think happens?
+
+00:01:38.004 --> 00:01:40.834
+Well if you guessed segmentation fault, you&#x27;d be right.
+
+00:01:40.834 --> 00:01:43.934
+If you try and dereference a null pointer, you suffer a segmentation fault.
+
+00:01:43.934 --> 00:01:48.773
+But wait, didn&#x27;t I tell you, that if you&#x27;re not going to set your value of your
+
+00:01:48.773 --> 00:01:52.204
+pointer to something meaningful, you should set to null?
+
+00:01:52.204 --> 00:01:56.494
+I did and actually the segmentation fault is kind of a good behavior.
+
+00:01:56.494 --> 00:01:59.884
+Have you ever declared a variable and not assigned its value immediately?
+
+00:01:59.884 --> 00:02:04.423
+So you just say int x; you don&#x27;t actually assign it to anything and then later on in
+
+00:02:04.423 --> 00:02:08.854
+your code, you print out the value of x, having still not assigned it to anything.
+
+00:02:08.854 --> 00:02:14.159
+Frequently you&#x27;ll get zero, but sometimes you might get some random number, and you
+
+00:02:14.159 --> 00:02:16.204
+have no idea where it came from.
+
+00:02:16.204 --> 00:02:17.954
+Similarly can things happen with pointers.
+
+00:02:17.954 --> 00:02:22.889
+When you declare a pointer int*pk for example, and you don&#x27;t assign it to a value,
+
+00:02:22.889 --> 00:02:24.694
+you get four bytes for memory.
+
+00:02:24.694 --> 00:02:30.174
+Whatever four bytes of memory the system can find that have some meaningful value.
+
+00:02:30.174 --> 00:02:34.098
+And there might have been something already there that is no longer needed by
+
+00:02:34.098 --> 00:02:37.104
+another function, so you just have whatever data was there.
+
+00:02:37.104 --> 00:02:41.494
+What if you tried to do dereference some address that you don&#x27;t- there were already
+
+00:02:41.494 --> 00:02:44.614
+bytes and information in there, that&#x27;s now in your pointer.
+
+00:02:44.614 --> 00:02:48.716
+If you try and dereference that pointer, you might be messing with some memory that
+
+00:02:48.716 --> 00:02:50.594
+you didn&#x27;t intend to mess with it all.
+
+00:02:50.594 --> 00:02:54.887
+And in fact you could do something really devastating, like break another program,
+
+00:02:54.887 --> 00:02:58.813
+or break another function, or do something malicious that you didn&#x27;t intend
+
+00:02:58.813 --> 00:02:59.494
+to do at all.
+
+00:02:59.494 --> 00:03:03.337
+And so that&#x27;s why it&#x27;s actually a good idea to set your pointers to null if you
+
+00:03:03.337 --> 00:03:05.234
+don&#x27;t set them to something meaningful.
+
+00:03:05.234 --> 00:03:09.960
+It&#x27;s probably better at the end of the day for your program to crash then for it to
+
+00:03:09.960 --> 00:03:13.604
+do something that screws up another program or another function.
+
+00:03:13.604 --> 00:03:16.414
+That behavior is probably even less ideal than just crashing.
+
+00:03:17.079 --> 00:03:18.679
+What&#x27;s in argv three?
+
+00:03:18.679 --> 00:03:20.699
+Well again, we don&#x27;t really know, right?
+
+00:03:20.699 --> 00:03:25.280
+We have an array of size three, that&#x27;s how many elements the user typed at the
+
+00:03:25.280 --> 00:03:29.214
+command-line, so if we go to argv three, we&#x27;re now overstepping the
+
+00:03:29.214 --> 00:03:30.389
+bounds of our array.
+
+00:03:30.389 --> 00:03:35.292
+The compiler will let us do this, there&#x27;s no intuitive problem with it, but in terms
+
+00:03:35.292 --> 00:03:38.619
+of actually what&#x27;s going to happen, we don&#x27;t really know.
+
+00:03:38.619 --> 00:03:42.681
+It depends on what is located at the memory where argv three would
+
+00:03:42.681 --> 00:03:43.789
+be expected to be.
+
+00:03:43.789 --> 00:03:46.449
+And so we could end up getting away scot free.
+
+00:03:46.449 --> 00:03:50.085
+More likely than not, particularly when you&#x27;re working with argv as opposed to any
+
+00:03:50.085 --> 00:03:52.657
+other array that&#x27;s in our program, we&#x27;re probably going to
+
+00:03:52.657 --> 00:03:53.899
+suffer a segmentation fault.
+
+00:03:53.899 --> 00:03:59.285
+So again, be sure not to overstep the bounds of your arrays, particularly argv,
+
+00:03:59.285 --> 00:04:02.292
+given its high degree of importance in your programs.

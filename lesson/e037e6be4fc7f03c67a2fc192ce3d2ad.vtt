@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+And we&#x27;ve done so using something that&#x27;s called a function.
+
+00:00:03.500 --> 00:00:07.927
+Now, in languages like R, and lots of others, too, you&#x27;ll have access to these
+
+00:00:07.927 --> 00:00:09.290
+things called functions.
+
+00:00:09.290 --> 00:00:13.467
+And functions let you tell the computer to take some action, do something to solve
+
+00:00:13.467 --> 00:00:14.690
+some particular problem.
+
+00:00:14.690 --> 00:00:17.810
+In this case, our problem was displaying some text.
+
+00:00:17.810 --> 00:00:22.110
+And this function that we saw called print helped us do just that.
+
+00:00:22.110 --> 00:00:24.950
+So let&#x27;s go back and show you this program again.
+
+00:00:24.950 --> 00:00:27.080
+I&#x27;m going to come back to RStudio.
+
+00:00:27.080 --> 00:00:30.020
+We saw that this function is called print.
+
+00:00:30.020 --> 00:00:31.820
+You can probably guess that yourself here.
+
+00:00:31.820 --> 00:00:35.330
+And we know it&#x27;s a function because I used these parentheses here.
+
+00:00:35.330 --> 00:00:41.285
+This is convention in R to denote a function by its name, followed by parentheses,
+
+00:00:41.285 --> 00:00:44.990
+followed by some particular input to that function.
+
+00:00:45.125 --> 00:00:48.444
+So we want to define a function here, but how do we do so?
+
+00:00:48.444 --> 00:00:52.392
+We&#x27;ve certainly used functions before, but to create a function
+
+00:00:52.392 --> 00:00:54.084
+is something else entirely.
+
+00:00:54.084 --> 00:00:58.626
+Well, to create a function in R we&#x27;re going to use this keyword called function
+
+00:00:58.626 --> 00:01:00.294
+followed by some parentheses.
+
+00:01:00.294 --> 00:01:04.732
+Now, you might also think, well, I want to give this function some kind of name that
+
+00:01:04.732 --> 00:01:06.634
+I could reuse throughout my program.
+
+00:01:06.634 --> 00:01:09.924
+So to give a function a name, I could use this syntax here.
+
+00:01:09.924 --> 00:01:13.384
+Maybe get votes is assigned this function here.
+
+00:01:13.384 --> 00:01:18.492
+So get votes now will be the name for my function, because I want this function to,
+
+00:01:18.492 --> 00:01:20.954
+let&#x27;s say, get some votes from the user.
+
+00:01:20.954 --> 00:01:22.474
+Now, this is pretty good.
+
+00:01:22.474 --> 00:01:26.519
+I have a name for our function, but what we also probably want is the ability for
+
+00:01:26.519 --> 00:01:30.414
+our function to take some input, some arguments, and run with those arguments.
+
+00:01:30.414 --> 00:01:35.349
+So if I wanted to change how my function runs, I could supply parameters inside of
+
+00:01:35.349 --> 00:01:36.734
+these parentheses here.
+
+00:01:36.734 --> 00:01:40.904
+I could supply any number of them separated by commas.
+
+00:01:40.904 --> 00:01:46.224
+But then, even with a name and some parameters, our function needs to do something.
+
+00:01:46.224 --> 00:01:50.758
+So essentially what our function actually does-- we&#x27;ll use these curly braces here,
+
+00:01:50.758 --> 00:01:55.348
+in which we can define our function&#x27;s body, that is, the lines of code that will run
+
+00:01:55.348 --> 00:01:56.714
+when our function is run.
+
+00:01:56.714 --> 00:02:00.938
+And down below towards, the end of these curly braces, we&#x27;ll say what our function
+
+00:02:00.938 --> 00:02:04.184
+should return to us, the programmer, after it finishes running.

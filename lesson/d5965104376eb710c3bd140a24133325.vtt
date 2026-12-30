@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.746
+What does an array declaration look like?
+
+00:00:01.746 --> 00:00:05.566
+How do we code an array into existence like we code any other variable?
+
+00:00:05.566 --> 00:00:10.506
+There are three parts to an array declaration-- a type, a name, and a size.
+
+00:00:10.506 --> 00:00:14.928
+This is very similar to a variable declaration, which is just a type and a name, the
+
+00:00:14.928 --> 00:00:19.298
+size element being the special case for an array, because we are getting a bunch of
+
+00:00:19.298 --> 00:00:20.456
+them at the same time.
+
+00:00:20.456 --> 00:00:24.186
+So the type is what kind of variable you want each element of the array to be.
+
+00:00:24.186 --> 00:00:25.776
+Do want it to an array of integers?
+
+00:00:25.776 --> 00:00:27.636
+Then, your data type should be int.
+
+00:00:27.636 --> 00:00:30.386
+Do you want it to be an array of doubles or floats?
+
+00:00:30.386 --> 00:00:33.166
+Data type should be double or float.
+
+00:00:33.166 --> 00:00:35.046
+The name is what you want to call your array.
+
+00:00:35.046 --> 00:00:40.497
+What do you want to name this giant bank of integers or floats or chars or doubles,
+
+00:00:40.497 --> 00:00:41.876
+or whatever have you?
+
+00:00:41.876 --> 00:00:43.326
+What do you want to call it?
+
+00:00:43.326 --> 00:00:44.736
+Pretty self explanatory.
+
+00:00:44.736 --> 00:00:49.302
+Lastly, size, which goes inside of square brackets, is how many elements you would
+
+00:00:49.302 --> 00:00:50.806
+like your array to contain.
+
+00:00:50.806 --> 00:00:52.156
+How many integers do you want?
+
+00:00:52.156 --> 00:00:54.196
+How many floats do you want?
+
+00:00:54.196 --> 00:00:57.696
+So for example, int student grades 40.
+
+00:00:57.696 --> 00:01:04.646
+This declares an array called Student grades, which consists of 40 integers.
+
+00:01:04.646 --> 00:01:06.400
+Pretty self explanatory, I hope.
+
+00:01:06.417 --> 00:01:10.966
+Well, in the context of this program, if I go back to VS code, line 6 here gives me
+
+00:01:10.966 --> 00:01:12.082
+an array of size 2.
+
+00:01:12.892 --> 00:01:14.752
+An array of two strings if you will.
+
+00:01:14.982 --> 00:01:19.631
+The previous example we were playing with, which was my scores,
+
+00:01:19.631 --> 00:01:21.992
+oops, wrong program, wrong file.
+
+00:01:22.122 --> 00:01:28.234
+If I open up scores.c as before, this line here, line 9, gives me an
+
+00:01:28.234 --> 00:01:30.032
+array of N integers.
+
+00:01:31.242 --> 00:01:34.472
+So that is what establishes or creates the array in memory.
+
+00:01:34.612 --> 00:01:37.222
+You specify a name, the size, and the type.
+
+00:01:38.412 --> 00:01:39.002
+That&#x27;s all.
+
+00:01:39.532 --> 00:01:44.231
+And the only thing that&#x27;s new today again is the square bracket notation, which in
+
+00:01:44.231 --> 00:01:48.987
+this context creates an array of that size, but once it exists, you can then access
+
+00:01:48.987 --> 00:01:52.082
+that chunk of memory by using square brackets as well.
+
+00:01:52.625 --> 00:01:54.905
+It turns out that if I want to put 3 values in this, I just
+
+00:01:54.905 --> 00:01:55.998
+need slightly new syntax.
+
+00:01:56.278 --> 00:02:00.278
+I can say scores 0 equals 72 scores.
+
+00:02:00.538 --> 00:02:04.368
+1 equals 73 scores 2 equals 33.
+
+00:02:04.438 --> 00:02:09.149
+So it&#x27;s not all that different from having three variables, but now I technically
+
+00:02:09.149 --> 00:02:14.034
+have one variable and I am indexing into it at different locations locations 01, and
+
+00:02:14.034 --> 00:02:18.048
+2, and it&#x27;s a 0 because we always in computing start counting from 0.
+
+00:02:18.238 --> 00:02:21.948
+So I do scores bracket 0 is going to be my 72 problem set.
+
+00:02:22.118 --> 00:02:25.508
+Scores 1 is my 73 problem set, and scores 2.
+
+00:02:25.568 --> 00:02:29.328
+Is my weakest my 33P sets.
+
+00:02:29.464 --> 00:02:32.874
+But it turns out, you can initialize an array.
+
+00:02:32.874 --> 00:02:38.099
+Without even using get_int or the like, you can just specify an empty square
+
+00:02:38.099 --> 00:02:43.324
+brackets that whole array should equal the following inside of curly braces.
+
+00:02:43.324 --> 00:02:48.462
+So this is one new use of curly braces, but it&#x27;s a handy trick when you want to
+
+00:02:48.462 --> 00:02:53.926
+create an array that has specific values, like 20, 500, 10, 5, 100, 1, and 50, which
+
+00:02:53.926 --> 00:02:58.999
+just happens to be the exact order in which the dollar amounts previously were
+
+00:02:58.999 --> 00:03:00.364
+behind those lockers.
+
+00:03:00.364 --> 00:03:02.944
+So what does this line 6 do at the moment?
+
+00:03:02.944 --> 00:03:09.131
+It creates for me an array of size 7 and initializes it to that sequence of values
+
+00:03:09.131 --> 00:03:10.564
+from left to right.
+
+00:03:10.564 --> 00:03:14.788
+It is not strictly necessary to bother putting 7 there, and it&#x27;s probably best not
+
+00:03:14.788 --> 00:03:18.857
+to because the computer, specifically the compiler, will figure out how big the
+
+00:03:18.857 --> 00:03:22.977
+array should be based on what you typed inside of those curly braces, and you&#x27;re
+
+00:03:22.977 --> 00:03:27.200
+just inviting a mistake if you put a number over here that&#x27;s supposed to match the
+
+00:03:27.200 --> 00:03:28.024
+total over here.
+
+00:03:28.024 --> 00:03:30.083
+At some point, you&#x27;re probably going to error.
+
+00:03:30.083 --> 00:03:37.064
+So if you were to go back to this model of declaring your array, you could specify
+
+00:03:37.064 --> 00:03:43.357
+values for the first three in this array and later on add the other two.
+
+00:03:43.357 --> 00:03:47.455
+Now, you have to be careful, though, because if you don&#x27;t specify what those values
+
+00:03:47.455 --> 00:03:51.257
+should be, those final two values, they could probably be literally anything.
+
+00:03:51.257 --> 00:03:54.632
+So you don&#x27;t want to touch them unless you&#x27;re sure you&#x27;ve already set
+
+00:03:54.632 --> 00:03:55.807
+them from the beginning.
+
+00:03:55.807 --> 00:04:01.010
+Now, if you follow this kind of syntax here, you have to specify every single
+
+00:04:01.010 --> 00:04:02.497
+element of your array.
+
+00:04:02.497 --> 00:04:04.688
+You can&#x27;t leave any out.

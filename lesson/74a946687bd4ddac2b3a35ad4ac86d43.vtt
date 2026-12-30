@@ -1,0 +1,235 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.877
+So it turns out there&#x27;s another way we can solve this problem in a way that&#x27;s even
+
+00:00:03.877 --> 00:00:05.848
+more Pythonic, or at least quite common.
+
+00:00:05.848 --> 00:00:09.508
+And that&#x27;s using a feature known as a list comprehension.
+
+00:00:09.508 --> 00:00:11.528
+And it&#x27;s a big phrase, if you will.
+
+00:00:11.528 --> 00:00:16.359
+But it refers to the ability in Python for you to very easily construct a list on
+
+00:00:16.359 --> 00:00:20.774
+the fly without using a loop, without calling append and append, but to do
+
+00:00:20.774 --> 00:00:23.518
+everything in one, daresay, elegant one-liner.
+
+00:00:23.518 --> 00:00:29.148
+So how can I go about using this notion of a list comprehension?
+
+00:00:29.148 --> 00:00:30.568
+Well, let me go ahead and do this.
+
+00:00:30.568 --> 00:00:35.578
+In yell.py, in VS Code here, let me go ahead and change my approach as follows.
+
+00:00:35.578 --> 00:00:39.742
+Instead of using map, which is perfectly fine and correct in this way, let me just
+
+00:00:39.742 --> 00:00:41.368
+show you this other way as well.
+
+00:00:41.368 --> 00:00:46.483
+A list comprehension is the opportunity to create a list like this, using square
+
+00:00:46.483 --> 00:00:47.698
+brackets like this.
+
+00:00:47.698 --> 00:00:53.130
+But inside of those square brackets to write a Python expression, that in effect is
+
+00:00:53.130 --> 00:00:57.056
+going to dynamically generate a brand new list for you using
+
+00:00:57.056 --> 00:00:58.758
+some logic you&#x27;ve written.
+
+00:00:58.758 --> 00:01:01.278
+And the approach I might take here is this.
+
+00:01:01.278 --> 00:01:10.409
+If I want to store in this list the uppercase version of every word in that words
+
+00:01:10.409 --> 00:01:16.158
+list, I can do this-- word.upper for word in words.
+
+00:01:16.158 --> 00:01:17.868
+Now, this is a mouthful.
+
+00:01:17.868 --> 00:01:22.531
+But I dare say Python programmers love this capability of being able to define on
+
+00:01:22.531 --> 00:01:27.366
+the fly a list inside of which is any number of values that you would ordinarily, at
+
+00:01:27.366 --> 00:01:30.993
+least as we&#x27;ve done it, construct with a loop and again calling
+
+00:01:30.993 --> 00:01:32.778
+append, and append, and append.
+
+00:01:32.778 --> 00:01:35.958
+But that usually takes two, three, four or more lines.
+
+00:01:35.958 --> 00:01:41.273
+This list comprehension that I&#x27;ve highlighted here is now an alternative way to
+
+00:01:41.273 --> 00:01:45.578
+create the exact same thing-- a list inside of which are a whole
+
+00:01:45.578 --> 00:01:47.328
+bunch of uppercased words.
+
+00:01:47.328 --> 00:01:48.138
+Which words?
+
+00:01:48.138 --> 00:01:54.950
+For each word in the words list that was passed into yell is what ends
+
+00:01:54.950 --> 00:01:56.125
+up in this list.
+
+00:01:56.125 --> 00:02:00.914
+I could do that, or I could use a list comprehension.
+
+00:02:00.914 --> 00:02:06.524
+These are great ways to build up a new list from some list you already have.
+
+00:02:06.524 --> 00:02:10.994
+So here I have this list of words, but I want to transform it.
+
+00:02:10.994 --> 00:02:16.349
+I want to take every word in this list and convert it to lowercase, giving myself
+
+00:02:16.349 --> 00:02:18.134
+back a new list at the end.
+
+00:02:18.134 --> 00:02:22.114
+So to make a list comprehension, there are a few pieces of syntax.
+
+00:02:22.114 --> 00:02:26.797
+One is that list syntax here, these brackets, which indicate I&#x27;m
+
+00:02:26.797 --> 00:02:28.334
+making some new list.
+
+00:02:28.334 --> 00:02:34.026
+But inside of this syntax here, you don&#x27;t type your own individual words, like I
+
+00:02:34.026 --> 00:02:38.794
+wouldn&#x27;t type &quot;the&quot; or whatever comes next, &quot;country&quot; for instance.
+
+00:02:38.794 --> 00:02:44.194
+I, instead, use a certain kind of for loop.
+
+00:02:44.194 --> 00:02:49.835
+I&#x27;m going to iterate over every element in my previous list and do some
+
+00:02:49.835 --> 00:02:51.504
+transformation to it.
+
+00:02:51.504 --> 00:02:55.384
+So let&#x27;s see the simplest list comprehension I could make here.
+
+00:02:55.384 --> 00:03:02.104
+I could say word for word in words, a bit like English.
+
+00:03:02.104 --> 00:03:09.335
+What I&#x27;m saying here is I want a list, and this list will be composed of the word
+
+00:03:09.335 --> 00:03:13.174
+element for each word that I have in words.
+
+00:03:13.174 --> 00:03:17.524
+Or another way of putting this is I&#x27;m really getting back the exact same list.
+
+00:03:17.524 --> 00:03:24.538
+I&#x27;m asking for every word that exists in my words list, every element in this list,
+
+00:03:24.538 --> 00:03:28.764
+give me back that element unchanged as a new list.
+
+00:03:28.764 --> 00:03:30.904
+Now, this isn&#x27;t really interesting.
+
+00:03:30.904 --> 00:03:33.954
+It isn&#x27;t really helping me here, but what would help me is this.
+
+00:03:33.954 --> 00:03:38.334
+I could transform this word in any way I want to.
+
+00:03:38.334 --> 00:03:42.234
+I could make it lowercase, for instance, by typing word.lower.
+
+00:03:42.234 --> 00:03:49.250
+In this case, what I&#x27;m now asking for is the lowercase version of each word in the
+
+00:03:49.250 --> 00:03:54.384
+words list as a new list, and this is my list comprehension.
+
+00:03:54.667 --> 00:04:00.346
+Now, list comprehensions, you can also use them to filter your lists, if you&#x27;d like.
+
+00:04:00.346 --> 00:04:05.407
+So let&#x27;s say I don&#x27;t just want every word in this list of words
+
+00:04:05.407 --> 00:04:07.576
+now converted to lowercase.
+
+00:04:07.576 --> 00:04:12.437
+Maybe I only want those that are longer than four letters, for instance, getting to
+
+00:04:12.437 --> 00:04:15.599
+the more interesting words Kennedy spoke about when he
+
+00:04:15.599 --> 00:04:17.356
+gave his inauguration address.
+
+00:04:17.356 --> 00:04:20.496
+I could append here an if statement.
+
+00:04:20.496 --> 00:04:28.039
+If, let&#x27;s say, the length of this word is greater than four, we&#x27;ll only include it
+
+00:04:28.039 --> 00:04:31.626
+in this list if this condition is true.
+
+00:04:31.626 --> 00:04:34.906
+So let&#x27;s read this, again a bit like English.
+
+00:04:34.906 --> 00:04:40.311
+What I&#x27;m asking for here again is every word in this list of words, but I want to
+
+00:04:40.311 --> 00:04:42.646
+tweak every word just a little bit.
+
+00:04:42.646 --> 00:04:48.879
+I want to make every word lowercase, and I only want to include it if the length of
+
+00:04:48.879 --> 00:04:51.206
+that word is greater than four.
+
+00:04:51.206 --> 00:04:52.326
+Let&#x27;s try this.
+
+00:04:52.326 --> 00:04:54.936
+I&#x27;ll run Python of comprehensions.py.
+
+00:04:54.936 --> 00:05:01.461
+I&#x27;ll go back to counts.csv, and now I see here only those words that are greater
+
+00:05:01.461 --> 00:05:03.336
+than four letters long.
+
+00:05:03.336 --> 00:05:08.417
+And so we see here the word &quot;world&quot; appearing eight times, which makes sense because
+
+00:05:08.417 --> 00:05:12.875
+when Kennedy gave his address, he was talking about the US&#x27;s place in the world.

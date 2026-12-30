@@ -1,0 +1,172 @@
+WEBVTT
+
+00:00:00.524 --> 00:00:05.369
+And we can use CSS selectors in more powerful ways too, maybe not just to style a
+
+00:00:05.369 --> 00:00:10.333
+particular element always, but to style an element only under certain conditions or
+
+00:00:10.333 --> 00:00:13.084
+only when an element is in a particular state.
+
+00:00:13.084 --> 00:00:17.180
+And this is very often done for something like when you hover over something, when
+
+00:00:17.180 --> 00:00:21.275
+you hover over a button and something pops out, or you hover over something and it
+
+00:00:21.275 --> 00:00:22.424
+changes color slightly.
+
+00:00:22.424 --> 00:00:27.994
+We can begin to do this by adding what we call a pseudo class to a CSS selector.
+
+00:00:27.994 --> 00:00:33.133
+So let&#x27;s take a look at an example of that to see how we can modify an element when
+
+00:00:33.133 --> 00:00:36.724
+a user hovers their cursor over that element, for example.
+
+00:00:36.724 --> 00:00:42.440
+So I&#x27;ll go ahead and open up a new file, hover.html, where here, I&#x27;ll go ahead and
+
+00:00:42.440 --> 00:00:46.204
+inside the body of the page just give myself a button.
+
+00:00:46.204 --> 00:00:49.744
+This button is going to say, Click Me.
+
+00:00:49.744 --> 00:00:51.734
+And let&#x27;s add some style to the button.
+
+00:00:51.734 --> 00:00:54.592
+By default, buttons show up as fairly simple buttons that just
+
+00:00:54.592 --> 00:00:55.744
+look something like this.
+
+00:00:55.744 --> 00:01:01.487
+I might like to add a little bit more to this button and say, you know what, let&#x27;s
+
+00:01:01.487 --> 00:01:07.021
+add some style to the button, and give it a width of 200 pixels, a height of 50
+
+00:01:07.021 --> 00:01:11.363
+pixels, a font size of 24 pixels, and maybe a background color
+
+00:01:11.363 --> 00:01:12.904
+of green, for example.
+
+00:01:12.904 --> 00:01:17.139
+So I&#x27;ve specified some size information, how big I&#x27;d like the font to be, and also a
+
+00:01:17.139 --> 00:01:21.274
+background color for the button, such that now here&#x27;s what that button looks like.
+
+00:01:21.274 --> 00:01:22.434
+Shrink it down a little bit.
+
+00:01:22.434 --> 00:01:24.124
+It says, Click Me.
+
+00:01:24.124 --> 00:01:28.084
+But many buttons, especially nowadays, they give you a little bit of feedback.
+
+00:01:28.084 --> 00:01:31.174
+You hover over them, and they change their color slightly.
+
+00:01:31.174 --> 00:01:32.354
+How do they do that?
+
+00:01:32.354 --> 00:01:38.736
+Well, often it&#x27;s using a CSS pseudo class, where I can say button colon hover,
+
+00:01:38.736 --> 00:01:45.609
+meaning when I am hovering over a button, then I&#x27;d like you to change the background
+
+00:01:45.609 --> 00:01:49.042
+color to orange, for example, some other color.
+
+00:01:49.080 --> 00:01:51.960
+Suppose I wanted to stylize this link beyond the defaults.
+
+00:01:52.080 --> 00:01:54.470
+Well, let&#x27;s see what it looks like by default.
+
+00:01:54.560 --> 00:01:55.850
+If I go back into Li.H.
+
+00:01:56.160 --> 00:02:00.084
+Now, this is what it looked like before blue and underlined by default for the
+
+00:02:00.084 --> 00:02:04.108
+browser&#x27;s decision, but I can override that in any number of ways to keep things
+
+00:02:04.108 --> 00:02:08.132
+simple, I&#x27;m just going to stay in my same file now rather than be pedantic about
+
+00:02:08.132 --> 00:02:09.440
+moving it to another file.
+
+00:02:09.690 --> 00:02:14.578
+And if I want to stylize the anchor tag just as before, I can say A, and then in
+
+00:02:14.578 --> 00:02:19.588
+some curly braces here I can do something like this color, colon, red if I want to
+
+00:02:19.588 --> 00:02:21.360
+make it crimson-like instead.
+
+00:02:21.570 --> 00:02:26.410
+Let me go back to VS code or my tab, click reload, and now we have a red tab.
+
+00:02:26.530 --> 00:02:31.716
+I can really geek out and if you remember your hexadecimal codes from our discussion
+
+00:02:31.716 --> 00:02:36.099
+of images a few weeks back, I can do has FF0000, which is a lot of red,
+
+00:02:36.099 --> 00:02:37.210
+no green, no blue.
+
+00:02:37.290 --> 00:02:40.820
+And if I go back to my other tab, click reload, same exact thing.
+
+00:02:40.850 --> 00:02:44.200
+You have that much control over even the color codes that you might use.
+
+00:02:44.450 --> 00:02:46.720
+Maybe you don&#x27;t like the underlining in this particular case.
+
+00:02:46.770 --> 00:02:47.370
+Well, that&#x27;s fine.
+
+00:02:47.450 --> 00:02:50.850
+I can do something like text decoration, none.
+
+00:02:51.490 --> 00:02:55.580
+Per the documentation I can reload and gone is that underline.
+
+00:02:55.730 --> 00:02:58.420
+Maybe it&#x27;d be nice to hover over the word and then see the underline.
+
+00:02:58.450 --> 00:02:59.480
+Well, I can do that too.
+
+00:02:59.690 --> 00:03:04.422
+Turns out I can have these pseudo selectors whereby I say the name of the tag, then
+
+00:03:04.422 --> 00:03:08.982
+a keyword like hover, which browsers know to recognize, and when I hover over an
+
+00:03:08.982 --> 00:03:13.600
+anchor, what I want to do is change the text decoration to underline temporarily.
+
+00:03:13.810 --> 00:03:15.330
+If I go back to this tab now.
+
+00:03:15.940 --> 00:03:20.940
+Reload looks the same, but as I move my cursor over, notice that it&#x27;s underlining it
+
+00:03:20.940 --> 00:03:22.130
+for a visual effect.

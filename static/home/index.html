@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twenty into One</title>
+<meta name="description" content="Give it a few tutorials on one topic. It keeps the best take on each step, cuts the repeats, and plays as one lesson.">
+<meta name="theme-color" content="#dfe2df">
+<link rel="icon" href="/static/home/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/static/home/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/static/home/stage.js">
+<link rel="modulepreload" href="/static/home/tapes.js">
+<link rel="modulepreload" href="/static/home/reel.js">
+<link rel="modulepreload" href="/static/home/player.js">
+<link rel="modulepreload" href="/static/home/sound.js">
+<link rel="modulepreload" href="/static/home/chapters.js">
+<link rel="modulepreload" href="/static/home/real.js">
+<link rel="modulepreload" href="/static/home/cut.js">
+<link rel="modulepreload" href="/static/home/twenty.js">
+<link rel="modulepreload" href="/static/home/data.js">
+<link rel="stylesheet" href="/static/home/style.css">
+<link rel="stylesheet" href="/static/home/chapters.css">
+</head>
+<body>
+<a class="skip" href="#lesson">Skip to the example lesson</a>
+<header class="bar">
+  <a class="plate brand" href="#top" aria-label="Twenty into One, back to the top">
+    <svg viewBox="0 0 66 28" width="47" height="20" aria-hidden="true"><path d="M0 28 16.2 0h10L10 28zM14 28 30.200 0h10L24 28zM28 28 44.200 0 66 14z"/></svg><span>Twenty into One</span></a>
+  <div class="tools">
+    <button class="plate quiet" id="sound" type="button" aria-pressed="false">Turn sound on</button>
+    <a class="plate quiet" id="studio" href="/studio">Open the studio</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="stage" id="stage" aria-label="How five tutorials become one lesson">
+    <div class="pin" id="pin">
+      <div class="probe" id="probe"></div>
+      <div class="hero" id="hero">
+        <h1>Watch it<br>once.</h1>
+        <div class="pitch">
+          <p>Type a topic. It finds the best take on each step in hours of free lectures and plays them as one lesson.</p>
+          <form class="question" id="ask" action="/studio" method="get">
+            <input name="topic" type="text" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Recursion, chain rule…" aria-label="What do you want to learn?">
+            <button class="cut" type="submit"><span class="full">Make the lesson</span><span class="brief">Go</span></button>
+          </form>
+          <div class="go">
+            <a class="line" href="#lesson"><span class="wide">Watch a 40-second example</span><span class="slim">Watch an example</span></a>
+            <span class="hint" aria-hidden="true">Scroll to untangle</span>
+          </div>
+        </div>
+      </div>
+      <picture id="still"><source type="image/avif" media="(max-aspect-ratio: 21/20)" srcset="/static/home/img/hero-phone.avif"><source media="(max-aspect-ratio: 21/20)" srcset="/static/home/img/hero-phone.webp"><source type="image/avif" srcset="/static/home/img/hero.avif"><img src="/static/home/img/hero.webp" alt="Five coloured tapes, each printed with frames from a different coding tutorial, tangled across the page" fetchpriority="high" decoding="async"></picture>
+      <canvas id="reel" aria-hidden="true"></canvas>
+      <div class="marks" id="marks" aria-hidden="true"></div>
+      <h2 class="verdict" id="verdict">Two minutes of tutorials.<br>One 40-second lesson.</h2>
+      <div class="screen" id="screen">
+        <video id="film" src="/static/home/media/orbit.mp4" preload="none" muted playsinline poster="/static/home/media/f4.jpg" aria-label="Animate a CSS orbit, a 40-second lesson cut from the five tutorials"></video>
+        <button class="cut play" id="play" type="button">Play the lesson</button>
+      </div>
+      <div class="tape" id="tape"><ol id="pieces" aria-label="The lesson, step by step"></ol><i class="head" id="head" aria-hidden="true"></i></div>
+      <div class="foot" id="foot">
+        <p id="say" aria-live="polite">Scroll to untangle</p>
+        <p class="clock" id="clock"><b id="time">2:00</b> <span id="left">of video</span></p>
+      </div>
+      <div class="tag" id="tag" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="real" id="real" aria-labelledby="realTitle">
+    <div class="opener">
+      <h2 id="realTitle">Four lectures in.<br>Ten minutes out.</h2>
+      <p>This is a real lesson the app made: four Python lectures by Charles Severance, laid out at true length. The bright parts are what it kept.</p>
+    </div>
+    <div class="lay">
+      <div class="tell">
+        <h3>Python loops</h3>
+        <ol class="bars" id="bars" aria-label="The finished lesson, Python loops, in six chapters"></ol>
+        <p class="tally"><b id="kept4">0:00</b> kept of <b id="seen4">0:00</b></p>
+      </div>
+      <div class="four" id="four">
+        <div class="tapes" id="tapes" aria-hidden="true"></div><div class="veil" aria-hidden="true"><i></i></div><div class="keeps" id="keeps" aria-hidden="true"></div><div class="cover" aria-hidden="true"><i></i></div>
+        <div class="rest4" id="rest4"><p><b><span>13:44</span> skipped.</b> The rest of lecture four. None of it made the lesson.</p></div>
+        <div class="rolls" id="anchor4" aria-hidden="true"><canvas id="rolls4"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bench" id="bench" aria-labelledby="benchTitle">
+    <div class="table" id="table">
+      <div class="half a" id="halfA" role="slider" tabindex="0" aria-label="Where to cut the first lecture, in seconds" aria-valuemin="94" aria-valuemax="103" aria-valuenow="101"><div class="run"><div class="band"><canvas></canvas></div><div class="words"></div></div></div>
+      <div class="half b" id="halfB" aria-hidden="true"><div class="run"><div class="band"><canvas></canvas></div><div class="words"></div></div></div>
+      <i class="playline" id="playline" aria-hidden="true"></i>
+      <div class="task"><h2 id="benchTitle">There is one right place to cut.</h2><p id="cutTask"><span class="wide">This is a real join from that lesson: one lecture ends and the next begins. </span>Slide the yellow tape until it ends well.</p><p id="cutMore" hidden>The app cuts here too, at 1:39.46. Its first try was 1:41.00, and it let “So this is a much more” through.</p></div>
+      <div class="reply"><p class="verdict3" id="cutSay" aria-live="polite"></p>
+        <div class="do"><button class="cut" id="hear" type="button">Hear the cut</button><button class="line" id="showCut" type="button">Show me</button></div></div>
+    </div>
+  </section>
+
+  <section class="twenty" id="twenty" aria-labelledby="twentyTitle">
+    <div class="pin20" id="pin20">
+      <h2 class="sr" id="twentyTitle">Twenty clips become one lesson of ten steps</h2>
+      <p class="num20" id="num20" aria-hidden="true">20</p>
+      <div class="run10" id="run10"><ol class="track10" id="track10" aria-label="The ten steps of the finished lesson"></ol></div>
+      <canvas class="reel20" id="reel20" aria-hidden="true"></canvas>
+      <div class="pulltext" id="pulltext"><h3><span>Ten steps.</span> <span>Two minutes.</span></h3><p>Every step was explained in four of the clips. This is the best take on each.</p></div>
+      <div class="foot"><p id="say20" aria-live="polite"></p><p class="clock"><b id="time20"></b> <span id="left20"></span></p></div>
+      <div class="tag" id="tag20" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="keep" id="keep" aria-labelledby="keepTitle">
+    <div class="opener"><h2 id="keepTitle">What you<br>end up with.</h2></div>
+    <article class="label" aria-label="The label of a finished lesson">
+      <div class="face"><svg viewBox="0 0 66 28" aria-hidden="true"><path d="M0 28 16.2 0h10L10 28zM14 28 30.2 0h10L24 28zM28 28 44.2 0 66 14z"/></svg><h3>Python loops</h3><p>9 min 58 s</p><a class="cut" id="watch" href="/studio?lesson=python-loops" hidden>Watch this lesson</a></div>
+      <div class="spine"><p>Python loops</p><i class="mini" id="mini" aria-hidden="true"></i></div>
+      <div class="back">
+        <ol id="contents"></ol>
+        <dl><dt>Video</dt><dd>One MP4 with chapters, 1280 by 720</dd><dt>Sound</dt><dd>Every piece at the same loudness</dd><dt>Captions</dt><dd>A separate text file</dd><dt>Credit</dt><dd>Cut from Python for Everybody, Loops and Iteration, parts 1 to 4, by Charles R. Severance, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></dd></dl>
+      </div>
+    </article>
+    <ul class="plain">
+      <li id="hours" hidden></li>
+      <li>Bring your own videos too, one or sixty-four. None is guaranteed a place.</li>
+      <li>If nothing fits your topic, it says so and makes nothing.</li>
+      <li>YouTube pieces play in YouTube's own player. Files you own can become an MP4.</li>
+      <li>What you make deletes itself after seven days. The app keeps no list of who asked what.</li>
+    </ul>
+  </section>
+
+  <section class="shelf" id="shelf" aria-labelledby="shelfTitle" hidden>
+    <div class="opener">
+      <h2 id="shelfTitle"><span id="shelfCount">Hundreds</span> are<br>ready now.</h2>
+      <p>Every column is a finished lesson. Each colour in it is a different lecture, and its height is how long it takes. Run along them, and press one to watch it.</p>
+    </div>
+    <div class="rack" id="rack">
+      <canvas id="rackView" aria-hidden="true"></canvas>
+      <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Finished lessons" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"></div>
+      <div class="pick" id="pick"><h3 id="pickName"></h3><p id="pickMore"><span></span> <span></span></p><a class="cut" id="pickOpen" href="/studio#new">Watch it</a></div>
+      <ol class="names" id="pickSteps" aria-label="The steps of this lesson"></ol>
+    </div>
+    <div class="map" id="map" aria-hidden="true"><canvas></canvas><i id="mapMark"></i></div>
+    <nav class="subjects" id="subjects" aria-label="Subjects on this shelf" hidden></nav>
+  </section>
+
+  <section class="end" id="end">
+    <div class="ask">
+      <h2>Have a few tabs open on the same thing?</h2>
+      <a class="cut big" href="/studio#new">Make a lesson</a>
+    </div>
+    <div class="tracks" id="tracks" aria-hidden="true"><i></i><i></i></div>
+    <div class="note">
+      <p>The CSS lesson, the Python lesson and the twenty clips on this page are the app's own. The tapes were modelled and rendered in Blender.</p>
+      <p>Lecture pictures and sound: <a href="https://www.py4e.com/lessons/loops">Python for Everybody, Loops and Iteration</a>, parts 1 to 4, copyright Charles R. Severance, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shown as short edited excerpts. No endorsement implied. Tape, scissors and cassette recordings: <a href="https://bigsoundbank.com/">BigSoundBank</a>, CC0.</p>
+      <p id="freely" hidden>Lessons on your own topics are cut from lectures that <a href="https://cs50.harvard.edu/x/license/">Harvard's CS50</a> and <a href="https://ocw.mit.edu/">MIT OpenCourseWare</a> share under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA</a>. Every lesson names its teachers and links to the full lectures. They have nothing to do with this app.</p>
+      <p><a href="/privacy">Privacy and storage</a></p>
+    </div>
+  </section>
+</main>
+<script type="module" src="/static/home/stage.js"></script>
+<script type="module" src="/static/home/chapters.js"></script>
+</body>
+</html>

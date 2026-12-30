@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.503
+The true normal distribution that I have hypothesized, the density that I&#x27;m
+
+00:00:06.503 --> 00:00:12.878
+hypothesizing-- my null hypothesis-- has a certain CDF that I can plot.
+
+00:00:12.878 --> 00:00:21.289
+So supposed that my hypothesis H0 is that the X&#x27;s are normal with our standard
+
+00:00:21.289 --> 00:00:30.240
+normals, and I plot the CDF of the standard normal, which is the sort of continuous
+
+00:00:30.240 --> 00:00:32.288
+looking curve here.
+
+00:00:32.288 --> 00:00:39.238
+Now I get my data, and I plot the empirical CDF.
+
+00:00:39.238 --> 00:00:40.858
+What&#x27;s the empirical CDF?
+
+00:00:40.858 --> 00:00:48.868
+In the empirical CDF you ask the question what fraction of the data fell below 0?
+
+00:00:48.868 --> 00:00:50.378
+You get a number.
+
+00:00:50.378 --> 00:00:53.848
+What fraction of my data fell below 1?
+
+00:00:53.848 --> 00:00:54.658
+I get a number.
+
+00:00:54.658 --> 00:00:58.518
+What fraction of my data fell below 2, and so on.
+
+00:00:58.518 --> 00:01:02.558
+So you&#x27;re talking about fractions of the data that fell
+
+00:01:02.558 --> 00:01:04.688
+below each particular number.
+
+00:01:04.688 --> 00:01:11.312
+And by plotting those fractions as a function of this number you get something that
+
+00:01:11.312 --> 00:01:12.668
+looks like a CDF.
+
+00:01:12.668 --> 00:01:17.598
+And it&#x27;s the CDF suggested by the data.
+
+00:01:17.598 --> 00:01:27.040
+Now the fraction of the data that fall below 0 in my experiment is-- if my
+
+00:01:27.040 --> 00:01:32.398
+hypothesis were true-- expected to be 1/2.
+
+00:01:32.398 --> 00:01:35.208
+1/2 is the value of the true CDF.
+
+00:01:35.208 --> 00:01:40.398
+I look at the fraction that I got, it&#x27;s expected to be that number.
+
+00:01:40.398 --> 00:01:44.228
+But there&#x27;s randomness, so it&#x27;s might be a little different than that.
+
+00:01:44.228 --> 00:01:51.604
+For any particular value, the fraction that I got below a certain number-- the
+
+00:01:51.604 --> 00:01:59.453
+fraction of data that we&#x27;re below, 2, its expectation is the probability of falling
+
+00:01:59.453 --> 00:02:02.668
+below 2, which is the correct CDF.
+
+00:02:03.317 --> 00:02:08.041
+So now this is actually quite nice, because what I&#x27;m trying to do is to find the
+
+00:02:08.041 --> 00:02:12.587
+largest deviation from this guy to the true cumulative distribution function.
+
+00:02:12.587 --> 00:02:16.607
+The true cumulative distribution function, let&#x27;s say it&#x27;s Gaussian, looks like this.
+
+00:02:20.217 --> 00:02:25.508
+It&#x27;s something continuous, for a symmetric distribution it crosses this axis at 1/2,
+
+00:02:25.508 --> 00:02:27.397
+and that&#x27;s what it looks like.
+
+00:02:27.397 --> 00:02:36.838
+And the Kolmogorov-Smirnov test is just telling me how far do those two curves get
+
+00:02:36.838 --> 00:02:39.947
+in the worst possible case?
+
+00:02:39.947 --> 00:02:42.257
+So in particular here, where are they the farthest?
+
+00:02:42.257 --> 00:02:45.607
+Clearly that&#x27;s this point.
+
+00:02:45.607 --> 00:02:49.387
+And so up to rescaling, this is the value I&#x27;m going to be interested in.
+
+00:02:49.387 --> 00:02:54.007
+That&#x27;s how they get as far as possible from each other.
+
+00:02:54.007 --> 00:02:57.277
+Here, something just happened, right?
+
+00:02:57.277 --> 00:03:00.847
+The farthest distance that I got was exactly at one of those dots.
+
+00:03:03.357 --> 00:03:06.477
+It turns out this is enough to look at those dots.
+
+00:03:06.477 --> 00:03:12.897
+And the reason is, well because after this dot and until the next jump, this guy
+
+00:03:12.897 --> 00:03:16.107
+does not change, but this guy increases.
+
+00:03:16.107 --> 00:03:22.182
+And so the only point where they can be the farthest apart is either to the left of
+
+00:03:22.182 --> 00:03:24.597
+a jump or to the right of a jump.
+
+00:03:24.597 --> 00:03:27.417
+That&#x27;s the only place where they can be far from each other.
+
+00:03:27.417 --> 00:03:29.777
+And that means that only one observation.
+
+00:03:29.777 --> 00:03:31.497
+Everybody sees that?
+
+00:03:31.497 --> 00:03:36.340
+The farthest points, the points at which those two curves are the farthest from each
+
+00:03:36.340 --> 00:03:38.877
+other, has to be at one of the observations.
+
+00:03:38.877 --> 00:03:44.579
+And so rather than looking at a sup over all possible t&#x27;s, really all I need to do
+
+00:03:44.579 --> 00:03:47.917
+is to look at a maximum only at my observations.
+
+00:03:48.501 --> 00:03:55.919
+So my test statistic is tn, which is the supremum over t in the real line of square
+
+00:03:55.919 --> 00:04:00.924
+root of n Fn of t minus F of t, sorry, F0 of t.
+
+00:04:00.924 --> 00:04:02.711
+So I can compute everything.
+
+00:04:02.711 --> 00:04:06.981
+I know this from the data, and this is the one that comes from my null hypothesis.
+
+00:04:06.981 --> 00:04:08.991
+As I can compute this thing.
+
+00:04:08.991 --> 00:04:12.242
+And I know that if this is true, this should actually be the supremum
+
+00:04:12.242 --> 00:04:13.231
+of a Brownian bridge.
+
+00:04:13.231 --> 00:04:15.991
+Pretty much.
+
+00:04:15.991 --> 00:04:30.432
+And so the Kolmogorov-Smirnov test is simply, reject if this guy, tn, in absolute
+
+00:04:30.432 --> 00:04:37.741
+value, no actually not in absolute value.
+
+00:04:37.741 --> 00:04:40.641
+This is just already absolute valued.
+
+00:04:40.641 --> 00:04:42.011
+Then this guy should be what?
+
+00:04:42.011 --> 00:04:48.591
+It should be larger than the q alpha over 2 distribution that I have.
+
+00:04:48.591 --> 00:04:56.399
+But now rather than putting N 0, 1, or Tn, this is here whatever notation I have for
+
+00:04:56.399 --> 00:04:59.001
+supremum of Brownian bridge.
+
+00:05:07.911 --> 00:05:10.692
+Just like I did for any pivotal distribution.
+
+00:05:10.708 --> 00:05:13.148
+Now, how would you pick one of such tests?
+
+00:05:13.148 --> 00:05:16.474
+Well, they&#x27;re always are going to-- they&#x27;re always going to
+
+00:05:16.474 --> 00:05:18.728
+have their advantages and disadvantages.
+
+00:05:18.728 --> 00:05:23.634
+And Kolmogorov-Smirnov is definitely the most widely used because-- well, I guess
+
+00:05:23.634 --> 00:05:27.268
+because it&#x27;s a natural notion of distance between functions.
+
+00:05:27.268 --> 00:05:31.645
+You just look for each point how far they can be, and you just look at the farthest
+
+00:05:31.645 --> 00:05:32.858
+they can be everywhere.
+
+00:05:32.858 --> 00:05:35.698
+Now, Cramer-von Mises involves L2 distance.
+
+00:05:35.698 --> 00:05:41.760
+So if you&#x27;re not used to Hilbert spaces or notions of Euclidean spaces, at least
+
+00:05:41.760 --> 00:05:44.108
+it&#x27;s a little more complicated.
+
+00:05:44.108 --> 00:05:46.698
+And then Anderson-Darling is definitely even more complicated.
+
+00:05:46.698 --> 00:05:50.748
+Now, each of these tests is going to be more powerful against other alternatives.
+
+00:05:50.748 --> 00:05:56.082
+So unless you can really guess which alternative you&#x27;re expecting to see, which you
+
+00:05:56.082 --> 00:06:01.480
+probably don&#x27;t, because, again, you&#x27;re in a case where you want to typically declare
+
+00:06:01.480 --> 00:06:04.538
+H0 to be the correct one, then it&#x27;s really a matter of tossing a coin.

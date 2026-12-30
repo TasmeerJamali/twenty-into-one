@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.216 --> 00:00:03.638
+There&#x27;s another challenge with relational databases and with SQL
+
+00:00:03.638 --> 00:00:05.456
+uh itself, namely race conditions.
+
+00:00:05.576 --> 00:00:08.777
+This isn&#x27;t so much a problem when I&#x27;m writing a, a little program here
+
+00:00:08.777 --> 00:00:09.646
+on my own computer.
+
+00:00:10.126 --> 00:00:14.281
+Uh, but when you&#x27;re running SQL code on a database in the real world in the cloud
+
+00:00:14.281 --> 00:00:18.437
+where you have many different servers talking to that database and many different
+
+00:00:18.437 --> 00:00:22.490
+users, uh, talking to those web servers, as is going to be the case at Meta and
+
+00:00:22.490 --> 00:00:26.748
+Google and Microsoft and any number of popular companies nowadays, and even some of
+
+00:00:26.748 --> 00:00:30.955
+CS 50 zone apps uses centralized SQL databases where if multiple people are trying
+
+00:00:30.955 --> 00:00:35.213
+to do the same thing on them at the same time, submit their homework, run Check 50,
+
+00:00:35.213 --> 00:00:37.316
+we too are vulnerable to what are called.
+
+00:00:37.616 --> 00:00:38.386
+Race conditions.
+
+00:00:38.506 --> 00:00:39.466
+So what is a race condition?
+
+00:00:39.506 --> 00:00:43.385
+Well, the way I learned this back in the day when taking a course on databases and
+
+00:00:43.385 --> 00:00:46.696
+operating systems more generally was to think of a scenario like this.
+
+00:00:46.786 --> 00:00:50.079
+Maybe in your dorm you and your roommates have a little dorm fridge and you&#x27;re both
+
+00:00:50.079 --> 00:00:52.976
+in the habit of really liking to drink milk, as the story was told to us.
+
+00:00:53.106 --> 00:00:56.819
+And so maybe one of you comes home from class one day and you get to your room, look
+
+00:00:56.819 --> 00:01:00.532
+in the fridge, there&#x27;s no milk in there, and so you decide to walk across the street
+
+00:01:00.532 --> 00:01:02.256
+to CVS or some other store to get milk.
+
+00:01:02.546 --> 00:01:04.706
+Meanwhile, your roommate comes home from there.
+
+00:01:04.826 --> 00:01:07.546
+Class and opens the fridge and it&#x27;s like, oh, we&#x27;re out of milk.
+
+00:01:07.616 --> 00:01:08.886
+Let me go to the store too.
+
+00:01:08.896 --> 00:01:12.083
+And for the sake of the story they go to a different store altogether so that you
+
+00:01:12.083 --> 00:01:14.286
+don&#x27;t run into each other and the problem solves itself.
+
+00:01:14.496 --> 00:01:16.886
+So now both of you are on your way to a store to get milk.
+
+00:01:17.136 --> 00:01:20.582
+Time passes, you both come home, one of you puts a jug of milk in the fridge, the
+
+00:01:20.582 --> 00:01:23.646
+other one gets home and it&#x27;s like, Oh damn it, like we already got milk.
+
+00:01:24.076 --> 00:01:26.576
+I can&#x27;t fit this milk in the fridge, or now it&#x27;s too much milk.
+
+00:01:26.616 --> 00:01:27.616
+We don&#x27;t really like milk this much.
+
+00:01:27.696 --> 00:01:28.486
+It&#x27;s gonna go bad.
+
+00:01:28.696 --> 00:01:32.046
+Like a very bad outcome here, having too much milk is the moral of the story.
+
+00:01:32.526 --> 00:01:36.056
+But what&#x27;s the stupid story.
+
+00:01:36.246 --> 00:01:39.066
+What&#x27;s the, what&#x27;s the real takeaway?
+
+00:01:39.226 --> 00:01:42.923
+Why did we find ourselves in a situation where we ended up with too
+
+00:01:42.923 --> 00:01:44.026
+milk, too much milk?
+
+00:01:45.066 --> 00:01:49.400
+You know what the other We didn&#x27;t know what the other person was doing, and to
+
+00:01:49.400 --> 00:01:53.678
+really geek out on this, we inspected the state of a variable that was in the
+
+00:01:53.678 --> 00:01:55.956
+process of being updated by someone else.
+
+00:01:56.086 --> 00:01:58.286
+And this is a thing in computing as far back as scratch.
+
+00:01:58.326 --> 00:02:01.917
+Recall with scratch, you could have multiple scripts running at the same time for a
+
+00:02:01.917 --> 00:02:04.426
+single sprite because Scratch in effect is multi-threaded.
+
+00:02:04.708 --> 00:02:08.487
+The first person in the story was on their way to the store so the variable was
+
+00:02:08.487 --> 00:02:12.381
+about to be incremented in terms of quantity of milk, but the other person didn&#x27;t
+
+00:02:12.381 --> 00:02:14.689
+know that yet so they too tried to increment it.
+
+00:02:14.689 --> 00:02:17.019
+And, in that case, we ended up with too much milk.
+
+00:02:17.019 --> 00:02:20.709
+But suppose what might happen here is similar in spirit.
+
+00:02:20.709 --> 00:02:24.819
+Suppose that post, at some point in time, had just 1,000,000 likes.
+
+00:02:24.819 --> 00:02:28.975
+And suppose this line of code got executed for me, for you, and for you after all
+
+00:02:28.975 --> 00:02:30.309
+three of us clicked on it.
+
+00:02:30.309 --> 00:02:33.903
+Well, the value of our likes variable in Meta servers might
+
+00:02:33.903 --> 00:02:36.279
+be 1,000,000, 1,000,000, and 1,000,000.
+
+00:02:36.279 --> 00:02:39.729
+They therefore update 1,000,000 to be 1,000,000 plus one.
+
+00:02:39.729 --> 00:02:44.339
+And so what they update the database to be is 1,000,001, but they do it three times.
+
+00:02:44.339 --> 00:02:46.949
+1,000,001, 1,000,001, 1,000,001.
+
+00:02:46.949 --> 00:02:52.281
+But they&#x27;ve lost two of those likes because they might have inspected the variable
+
+00:02:52.281 --> 00:02:56.769
+while some other server, some other user&#x27;s like, was being processed.
+
+00:02:56.769 --> 00:03:00.990
+So long story short, when you have lots of data on lots of servers, all of which is
+
+00:03:00.990 --> 00:03:04.499
+happening very quickly, you run into these so called race conditions.
+
+00:03:04.499 --> 00:03:08.414
+And code like this can be dangerous, even though it might not look
+
+00:03:08.414 --> 00:03:09.719
+incorrect at a glance.
+
+00:03:09.927 --> 00:03:13.553
+There&#x27;s a bunch of different ways, but conceptually we just want to lock the
+
+00:03:13.553 --> 00:03:17.418
+database when this logic is being executed. such that when one server is updating
+
+00:03:17.418 --> 00:03:20.710
+the number of likes, no one else should be allowed to update the like
+
+00:03:20.710 --> 00:03:21.807
+count at the same time.
+
+00:03:22.017 --> 00:03:25.543
+Now that&#x27;s a little crazy for someone as big as meta because you&#x27;re really just
+
+00:03:25.543 --> 00:03:27.997
+serializing all of these likes and slowing things down.
+
+00:03:28.207 --> 00:03:32.179
+So there&#x27;s more fine grain control nowadays, namely called transactions where you
+
+00:03:32.179 --> 00:03:36.249
+can essentially lock not the whole table and then certainly not the whole database,
+
+00:03:36.249 --> 00:03:38.357
+but just the row in question, for instance.
+
+00:03:38.607 --> 00:03:42.357
+And so you would use commands in SQL like begin transaction.
+
+00:03:42.587 --> 00:03:46.165
+And then execute the lines of code that you want, and then when you&#x27;re ready to
+
+00:03:46.165 --> 00:03:49.969
+commit it, that is save it, you use a commit command, but if something goes wrong or
+
+00:03:49.969 --> 00:03:52.867
+you get interrupted, you can actually roll back the whole thing.
+
+00:03:53.317 --> 00:03:58.207
+And what this kind of code does in effect by using more verbose CS 50 and Python
+
+00:03:58.207 --> 00:04:02.669
+code like this is you can ensure that those three lines of code inside or
+
+00:04:02.669 --> 00:04:07.131
+technically the two database queries inside, will either both be executed
+
+00:04:07.131 --> 00:04:07.987
+or not at all.
+
+00:04:08.067 --> 00:04:12.941
+They will not be interrupted, and that&#x27;s the fundamental solution to this problem
+
+00:04:12.941 --> 00:04:17.635
+analogous to putting a lock on the fridge or by leaving a note or calling your
+
+00:04:17.635 --> 00:04:21.667
+roommate, preventing them from making the same decision themselves.

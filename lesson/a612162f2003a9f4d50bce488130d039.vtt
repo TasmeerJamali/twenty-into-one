@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.884
+And a important function that is going to be probably the most noticeable, the most
+
+00:00:04.884 --> 00:00:08.945
+visibly obvious function we&#x27;ll be using throughout this lecture, is
+
+00:00:08.945 --> 00:00:11.552
+love.graphics.newImage, which takes a path.
+
+00:00:11.552 --> 00:00:15.512
+This function, all it does is load a image file from your disk.
+
+00:00:15.512 --> 00:00:20.464
+You specify it as a string, and you can then use it as an object, and draw anywhere
+
+00:00:20.464 --> 00:00:24.402
+you want at an xy coordinate, and we&#x27;ll see this in practice here.
+
+00:00:24.458 --> 00:00:29.718
+So in order to draw something at some different opacity, it&#x27;s actually
+
+00:00:29.718 --> 00:00:33.242
+love.graphics.setcolor, and we do that here.
+
+00:00:33.242 --> 00:00:38.752
+So recall that Love2D is a state machine, and how it draws things.
+
+00:00:38.752 --> 00:00:45.936
+You can basically set a color onto anything that you draw, whether it&#x27;s a font, an
+
+00:00:45.936 --> 00:00:47.512
+image, or a shape.
+
+00:00:47.512 --> 00:00:53.422
+And if you just pass in 255, 255, 255, that&#x27;s white.
+
+00:00:53.422 --> 00:00:57.544
+And then if you give it an opacity, which is the fourth parameter, which is the
+
+00:00:57.544 --> 00:01:00.882
+alpha component of that, then that&#x27;s how transparent it will be.
+
+00:01:00.882 --> 00:01:03.562
+And so we could have done this with other colors too.
+
+00:01:03.562 --> 00:01:07.035
+We could have done this with like if we wanted to tint it red, and also have it be
+
+00:01:07.035 --> 00:01:07.882
+sort of transparent.
+
+00:01:07.882 --> 00:01:12.002
+We could do that if we just did 25500 bird.opacity.
+
+00:01:12.002 --> 00:01:16.512
+But if you just want to manipulate opacity independent of-- or its transparency or
+
+00:01:16.512 --> 00:01:20.527
+its alpha independent of its color, and keep it the same exact color, you
+
+00:01:20.527 --> 00:01:21.462
+just do it white.
+
+00:01:21.462 --> 00:01:24.125
+If you did it black, nothing would show up.
+
+00:01:24.591 --> 00:01:28.417
+And then make sure to reset the color after that because recall love 2D is sort of
+
+00:01:28.417 --> 00:01:32.102
+like a state machine in its own right, where if you set the color to something,
+
+00:01:32.102 --> 00:01:34.995
+whatever you draw and render after that, be it images or text,
+
+00:01:34.995 --> 00:01:36.021
+will adopt that color.
+
+00:01:36.021 --> 00:01:41.127
+So having everything be 255, 255, 255, 255, which is pure white, completely opaque,
+
+00:01:41.127 --> 00:01:44.511
+has the effect of drawing everything completely opaque.
+
+00:01:44.511 --> 00:01:47.956
+But if you don&#x27;t do that, your images or whatnot that you draw afterwards will be
+
+00:01:47.956 --> 00:01:50.551
+tinted or transparent, which you most of the time don&#x27;t want.

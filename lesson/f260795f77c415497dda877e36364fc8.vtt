@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.118
+So a queue, similar to a stack, is another kind of data structure that we can use to
+
+00:00:04.118 --> 00:00:06.100
+maintain data in an organized way.
+
+00:00:06.100 --> 00:00:10.690
+Similar to a stack, it can be implemented as an array or a linked list.
+
+00:00:10.690 --> 00:00:15.574
+Unlike a stack, the rules that we use to determine when things get added and removed
+
+00:00:15.574 --> 00:00:17.900
+from a queue are a little bit different.
+
+00:00:17.900 --> 00:00:25.695
+Unlike a stack, which is a LIFO structure, last in, first out, a queue is a FIFO
+
+00:00:25.695 --> 00:00:28.958
+structure, FIFO, first in, first out.
+
+00:00:28.958 --> 00:00:33.615
+So a stack is one of those data structures that you may have seen in CS 50.
+
+00:00:33.615 --> 00:00:38.297
+And the example that we give for a stack is something like a deck of cards or a
+
+00:00:38.297 --> 00:00:43.275
+stack of lunch trays where when you add things to the stack, they appear on the top.
+
+00:00:43.275 --> 00:00:47.095
+And so when you want to grab the next thing, whatever you grab first is the most
+
+00:00:47.095 --> 00:00:49.195
+recent thing that you&#x27;ve put onto the stack.
+
+00:00:49.195 --> 00:00:54.685
+So if you imagine a deck of cards, say you have cards called 5, 4, 3, 2, 1, and you
+
+00:00:54.685 --> 00:00:59.977
+place 5, 4, 3, 2, and 1 on the stack, the first thing that you get back is 1 and
+
+00:00:59.977 --> 00:01:01.035
+then 2, 3, 4, 5.
+
+00:01:01.035 --> 00:01:06.276
+As opposed to something like a queue where it&#x27;s like a line of people where the
+
+00:01:06.276 --> 00:01:08.958
+first person in line is the first person who comes out.
+
+00:01:09.018 --> 00:01:13.048
+Similar to a stack, we have two operations that we can perform on queues.
+
+00:01:13.048 --> 00:01:18.864
+The names are enqueue, which is to add a new element to the end of the queue, and
+
+00:01:18.864 --> 00:01:24.248
+dequeue, which is to remove the oldest element from the front of the queue.
+
+00:01:24.248 --> 00:01:29.470
+So we&#x27;re going to add elements onto the end of the queue, and we&#x27;re going to remove
+
+00:01:29.470 --> 00:01:31.798
+elements from the front of the queue.
+
+00:01:31.798 --> 00:01:36.131
+Again, with the stack, we were adding elements to the top of the stack and removing
+
+00:01:36.131 --> 00:01:37.958
+elements from the top of the stack.
+
+00:01:37.958 --> 00:01:42.148
+So with enqueue, it&#x27;s adding to the end, removing from the front.
+
+00:01:42.148 --> 00:01:46.390
+So the oldest thing in there is always the next thing to come out if
+
+00:01:46.390 --> 00:01:47.750
+we try and dequeue something.

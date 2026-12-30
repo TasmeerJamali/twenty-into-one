@@ -1,0 +1,229 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.812
+My name is Carter Zenke, and today we&#x27;ll focus on optimizing-- trying to reduce the
+
+00:00:04.812 --> 00:00:09.807
+time our queries take as well as reducing the storage space our database might use.
+
+00:00:09.807 --> 00:00:12.267
+We&#x27;ll also see how to handle concurrency.
+
+00:00:12.267 --> 00:00:15.607
+That is, many queries all at once.
+
+00:00:15.607 --> 00:00:20.962
+Now we&#x27;ll do all of this in the context of a new database, this one-- the Internet
+
+00:00:20.962 --> 00:00:23.247
+Movies Database, or IMDb for short.
+
+00:00:23.247 --> 00:00:29.013
+If you&#x27;ve been to imdb.com you may have seen this whole big database of movies, and
+
+00:00:29.013 --> 00:00:33.667
+we&#x27;ve compiled that into our very own SQLite database for us today.
+
+00:00:33.792 --> 00:00:39.816
+But this is a lecture on optimizing, so it&#x27;s worth asking how much time did it take
+
+00:00:39.816 --> 00:00:41.457
+for this query to run?
+
+00:00:41.457 --> 00:00:42.687
+Let&#x27;s find out.
+
+00:00:42.687 --> 00:00:46.467
+Well I can use a SQLite command here called timer.
+
+00:00:46.467 --> 00:00:52.167
+I&#x27;ll say .timer on to make sure that I time my future queries.
+
+00:00:52.167 --> 00:00:53.757
+I&#x27;ll hit Enter now.
+
+00:00:53.757 --> 00:00:57.386
+And now if I try selecting again, I&#x27;ll hit the up arrow twice to get
+
+00:00:57.386 --> 00:00:58.347
+back my old query.
+
+00:00:58.347 --> 00:01:05.622
+I can type Enter and I&#x27;ll see not just the results but the time it took
+
+00:01:05.622 --> 00:01:07.467
+to run that query.
+
+00:01:07.467 --> 00:01:10.337
+Now notice, we have several different measures of time here.
+
+00:01:10.337 --> 00:01:14.758
+I have the quote, unquote &quot;real time&quot; which is essentially the stopwatch time,
+
+00:01:14.758 --> 00:01:18.613
+meaning from the time I press Enter to the time I saw these results,
+
+00:01:18.613 --> 00:01:19.917
+how long did that take?
+
+00:01:19.917 --> 00:01:21.797
+But of course you&#x27;re familiar with computers.
+
+00:01:21.797 --> 00:01:25.127
+You know there&#x27;s more involved than just this query running.
+
+00:01:25.127 --> 00:01:28.427
+I also have to wait for the operating system to finish other processes as well.
+
+00:01:28.427 --> 00:01:30.827
+That&#x27;s where user and system time come in.
+
+00:01:30.827 --> 00:01:35.157
+User time is how much time this query particularly took on the CPU.
+
+00:01:35.157 --> 00:01:39.119
+System time is how long I spent waiting around for other processes to finish before
+
+00:01:39.119 --> 00:01:40.217
+I could run this query.
+
+00:01:40.217 --> 00:01:42.287
+For us, we&#x27;ll focus on real time.
+
+00:01:42.287 --> 00:01:46.894
+What was the wall clock time, the stopwatch time, so to speak, between the time I
+
+00:01:46.894 --> 00:01:49.083
+pressed Enter and the time I saw these results.
+
+00:01:49.083 --> 00:01:51.760
+What Oh my goodness, how does SQL do all of these searches?
+
+00:01:51.840 --> 00:01:53.080
+What&#x27;s its time complexity?
+
+00:01:53.120 --> 00:01:54.830
+We&#x27;ll talk about that to the end of today.
+
+00:01:55.120 --> 00:01:59.500
+In the most naive implementation, SQL is essentially just doing linear search from
+
+00:01:59.500 --> 00:02:02.010
+the top of the table all the way to the bottom.
+
+00:02:02.120 --> 00:02:06.097
+However, we as the programmers are going to have the ability to optimize those
+
+00:02:06.097 --> 00:02:10.279
+queries so that the database can actually do something closer to binary search and
+
+00:02:10.279 --> 00:02:13.873
+in general we&#x27;ll be able to achieve much better performance as a result.
+
+00:02:13.921 --> 00:02:18.190
+Other strategies that can be helpful when dealing with SQL tables are optimizations
+
+00:02:18.190 --> 00:02:20.401
+we can make to make queries more efficient.
+
+00:02:20.401 --> 00:02:25.411
+One thing we can do with our tables is to create an index on a particular table.
+
+00:02:25.411 --> 00:02:29.099
+You can think of an index as kind of like the index in the back of a book, for
+
+00:02:29.099 --> 00:02:32.929
+example, where if you wanted to be able to search for a topic in a text book, you
+
+00:02:32.929 --> 00:02:36.853
+could open the textbook and just page by page look for every topic and just try and
+
+00:02:36.853 --> 00:02:38.461
+find the topic you&#x27;re looking for.
+
+00:02:38.461 --> 00:02:42.920
+But often what you&#x27;ll be able to do if the table has an index is go to the index of
+
+00:02:42.920 --> 00:02:47.056
+the book, find the topic you&#x27;re looking for, and that will quickly give you a
+
+00:02:47.056 --> 00:02:50.011
+reference for how to get to the right page in question.
+
+00:02:50.011 --> 00:02:52.651
+An index on a table operates in much the same way.
+
+00:02:52.651 --> 00:02:56.795
+It is an additional data structure that can be constructed, and it does take time
+
+00:02:56.795 --> 00:03:00.938
+and memory to be able to construct this data structure and to maintain it anytime
+
+00:03:00.938 --> 00:03:02.831
+you update the data inside the table.
+
+00:03:02.831 --> 00:03:07.861
+But once it exists it makes querying on a particular column much more efficient.
+
+00:03:07.861 --> 00:03:12.469
+You can very quickly look something up in the index and find the corresponding rows
+
+00:03:12.469 --> 00:03:13.691
+that go along with it.
+
+00:03:13.691 --> 00:03:19.035
+So here we can have a command like create an index that we&#x27;re going to call name
+
+00:03:19.035 --> 00:03:23.911
+index on the passengers table, and in particular on the last name column.
+
+00:03:23.911 --> 00:03:28.428
+I expect that as I query this table, I&#x27;m pretty frequently going to be looking up
+
+00:03:28.428 --> 00:03:30.101
+passengers by their last name.
+
+00:03:30.101 --> 00:03:35.052
+So I would like to create an index on that table to be able to more efficiently
+
+00:03:35.052 --> 00:03:37.915
+search for a passenger based on their last name as well.
+
+00:03:37.917 --> 00:03:42.766
+So we&#x27;ve seen now the trade-off that we get with index, which is they&#x27;re very fast
+
+00:03:42.766 --> 00:03:46.066
+to look up some data but they take up a lot more space.
+
+00:03:46.066 --> 00:03:49.036
+There&#x27;s a lot of redundancy to them here.
+
+00:03:49.036 --> 00:03:54.524
+There&#x27;s also one more trade-off, which is if I want to insert something into this
+
+00:03:54.524 --> 00:03:56.896
+structure, it&#x27;ll take me more time.
+
+00:03:56.896 --> 00:03:58.906
+I have to navigate this structure here.
+
+00:03:58.906 --> 00:04:03.676
+I have to figure out should it come before this value or after this value?
+
+00:04:03.676 --> 00:04:08.759
+And I&#x27;ll have to traverse this tree every time verses without an index I could just
+
+00:04:08.759 --> 00:04:11.086
+add something to the end of this list.
+
+00:04:11.086 --> 00:04:15.545
+But with a B-Tree, with an index, I need to traverse all these nodes and figure out
+
+00:04:15.545 --> 00:04:17.426
+where should that piece of data go?
+
+00:04:17.426 --> 00:04:22.078
+So these trade-offs are something you should keep in mind as you build indexes and
+
+00:04:22.078 --> 00:04:22.397
+optimize your queries.

@@ -1,0 +1,256 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.741
+All right, now to see if this proposition is true, we need to make sure that this
+
+00:00:07.741 --> 00:00:12.080
+predicate is true for every natural number n.
+
+00:00:12.080 --> 00:00:16.470
+So let&#x27;s see if we can check that.
+
+00:00:16.470 --> 00:00:18.450
+Let&#x27;s try some values.
+
+00:00:18.450 --> 00:00:23.540
+So we&#x27;ll try n is 1, 2, 3, and so forth.
+
+00:00:23.540 --> 00:00:27.700
+And we&#x27;ll compute n squared plus n plus 41.
+
+00:00:27.700 --> 00:00:31.200
+And then we&#x27;ll check, is it prime?
+
+00:00:31.200 --> 00:00:37.510
+So for n equals 0, n squared plus n plus 41 is 41.
+
+00:00:37.510 --> 00:00:38.710
+Is 41 prime?
+
+00:00:41.700 --> 00:00:44.760
+Yeah, nothing divides 41 but itself and 1.
+
+00:00:47.290 --> 00:00:48.430
+All right, let&#x27;s try 1.
+
+00:00:48.430 --> 00:00:51.160
+1 squared plus 1 plus 41 is 43.
+
+00:00:51.160 --> 00:00:53.430
+Is 43 prime?
+
+00:00:53.430 --> 00:00:55.710
+Yes.
+
+00:00:55.710 --> 00:00:57.360
+Let&#x27;s try 2.
+
+00:00:57.360 --> 00:01:01.750
+We get 4 plus 2 is 6 plus 41 is 47.
+
+00:01:01.750 --> 00:01:03.540
+Is 47 prime?
+
+00:01:03.540 --> 00:01:04.340
+Yes.
+
+00:01:04.340 --> 00:01:05.960
+Yes.
+
+00:01:05.960 --> 00:01:06.510
+Looking good.
+
+00:01:06.510 --> 00:01:11.950
+3-- I got 9, 12, 53.
+
+00:01:11.950 --> 00:01:13.910
+Is 53 prime?
+
+00:01:13.910 --> 00:01:15.310
+Yeah.
+
+00:01:15.310 --> 00:01:17.120
+And I could keep on going here.
+
+00:01:17.120 --> 00:01:18.860
+I could go down to 20.
+
+00:01:18.860 --> 00:01:22.450
+I get 420-- 461.
+
+00:01:22.450 --> 00:01:25.460
+In fact, that is a prime.
+
+00:01:25.460 --> 00:01:27.720
+And I could just keep on going here.
+
+00:01:27.720 --> 00:01:28.770
+Go down to 39.
+
+00:01:28.770 --> 00:01:32.280
+I get 1,601.
+
+00:01:32.280 --> 00:01:32.860
+You can check.
+
+00:01:32.860 --> 00:01:35.190
+That is a prime.
+
+00:01:35.190 --> 00:01:38.430
+The first 40 values of n, the proposition is true.
+
+00:01:38.430 --> 00:01:40.010
+The predicate is true.
+
+00:01:40.010 --> 00:01:41.950
+It is prime.
+
+00:01:41.950 --> 00:01:48.425
+Now, this is a great example because in a lot of fields-- physics, for example;
+
+00:01:48.425 --> 00:01:52.030
+statistics, often-- you checked 40 examples.
+
+00:01:52.030 --> 00:01:54.350
+That&#x27;s above and beyond the call of duty.
+
+00:01:54.350 --> 00:01:56.130
+It&#x27;s always true.
+
+00:01:56.130 --> 00:02:00.470
+So yeah, this must be true, right?
+
+00:02:00.470 --> 00:02:03.040
+No, wrong.
+
+00:02:03.125 --> 00:02:08.652
+OK, so for the rest of today and the rest of this week, we&#x27;re going to talk about a
+
+00:02:08.652 --> 00:02:12.255
+different kind of proof technique, which is induction.
+
+00:02:12.255 --> 00:02:16.474
+Now, induction is by far the most powerful and commonly used
+
+00:02:16.474 --> 00:02:19.005
+proof technique in computer science.
+
+00:02:19.005 --> 00:02:23.403
+If there&#x27;s one thing you should know by the time you&#x27;re done with this class, it&#x27;s
+
+00:02:23.403 --> 00:02:25.065
+how to do a proof by induction.
+
+00:02:25.065 --> 00:02:29.045
+In fact, if there&#x27;s one thing you will know by the time we&#x27;re done with this class,
+
+00:02:29.045 --> 00:02:30.675
+is how to do a proof by induction.
+
+00:02:30.675 --> 00:02:35.197
+And in some sense, when we get to grading the final, how we measure ourselves as
+
+00:02:35.197 --> 00:02:39.944
+instructors, the first test is, can you do the proof by induction question, and do a
+
+00:02:39.944 --> 00:02:40.905
+good proof there?
+
+00:02:40.905 --> 00:02:47.065
+You will see it on the midterm and the final, probably in multiple instances.
+
+00:02:47.065 --> 00:02:52.010
+Now just to make sure you become intimately familiar with induction, we&#x27;re going to
+
+00:02:52.010 --> 00:02:56.895
+do over a dozen proofs with induction in class, and many more in homework over the
+
+00:02:56.895 --> 00:02:58.265
+next five to six weeks.
+
+00:02:58.265 --> 00:03:02.595
+You&#x27;ll probably be dreaming about induction, if we&#x27;re successful here.
+
+00:03:02.595 --> 00:03:03.785
+Soon.
+
+00:03:03.785 --> 00:03:06.635
+The good news is that induction is very easy.
+
+00:03:06.635 --> 00:03:11.208
+Once you get your mind around it, get some practice, it really is not a hard thing.
+
+00:03:12.023 --> 00:03:14.793
+Let P(n) be a predicate.
+
+00:03:21.813 --> 00:03:41.856
+If P(0) is true, and for all natural numbers n, p of n implies p of n
+
+00:03:41.856 --> 00:03:46.213
+plus 1 is true.
+
+00:03:46.213 --> 00:03:48.923
+So here I&#x27;m saying that this is true for all n.
+
+00:03:54.603 --> 00:03:55.103
+OK.
+
+00:03:57.693 --> 00:04:06.933
+Then for all n, natural numbers, P of n is true.
+
+00:04:11.243 --> 00:04:20.895
+I had another way of saying this without the for alls there, is that if P(0) is
+
+00:04:20.895 --> 00:04:30.181
+true, if P(0) implies P(1) is true, if P(1) implies P(2) is true, and so on,
+
+00:04:30.181 --> 00:04:35.313
+forever, then p of n is true for all that.
+
+00:04:35.313 --> 00:04:44.063
+So then, P(0), P(1), P(2), forever, are true.
+
+00:04:52.833 --> 00:04:54.973
+OK.
+
+00:04:54.973 --> 00:05:02.129
+Now you can sort of see why this is a reasonable axiom, because if P(0) is true, and
+
+00:05:02.129 --> 00:05:09.284
+P(0) implies P(1), then by that modus ponens thing or one of the logical deductions,
+
+00:05:09.284 --> 00:05:10.078
+we know P(1) is true.
+
+00:05:10.586 --> 00:05:15.182
+Now in general, you could start your induction-- you don&#x27;t have to start it at 0,
+
+00:05:15.182 --> 00:05:18.076
+you could start it at some value b, some integer b.
+
+00:05:23.346 --> 00:05:24.546
+Let&#x27;s take a look at that.
+
+00:05:31.786 --> 00:05:41.866
+So you could have for the base case, you could have p of b is true, not p of 0.
+
+00:05:41.866 --> 00:05:53.762
+And then for your induction step you would have for all n bigger than or equal to b,
+
+00:05:53.762 --> 00:05:56.736
+pn implies pn plus 1.
+
+00:05:56.736 --> 00:06:07.526
+And then your conclusion is that for all n bigger than or equal to b, pn is true.
+
+00:06:07.526 --> 00:06:10.366
+So inductions don&#x27;t always have to start at 0.
+
+00:06:10.366 --> 00:06:12.526
+You can pick where you start.
+
+00:06:12.526 --> 00:06:18.609
+Just make sure that you verify the starting point and you verify the implication for
+
+00:06:18.609 --> 00:06:21.506
+all n at that starting point and beyond.

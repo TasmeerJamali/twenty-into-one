@@ -1,0 +1,304 @@
+WEBVTT
+
+00:00:00.079 --> 00:00:07.469
+Now let us abstract from this example and come up with a more general definition.
+
+00:00:07.469 --> 00:00:17.064
+So we have this concept of the state which describes the current situation in the
+
+00:00:17.064 --> 00:00:20.499
+system that we&#x27;re looking at.
+
+00:00:20.499 --> 00:00:27.193
+The current state is random, so we&#x27;re going to think of it as a random variable Xn
+
+00:00:27.193 --> 00:00:32.499
+is the state, and transitions after the system started operating.
+
+00:00:32.499 --> 00:00:38.783
+So the system starts operating at some initial state X0, and after n transitions, it
+
+00:00:38.783 --> 00:00:40.129
+moves to state Xn.
+
+00:00:40.129 --> 00:00:42.959
+Now we have a set of possible states.
+
+00:00:42.959 --> 00:00:49.025
+State 1 state 2, state 3, and in general, state i and state j.
+
+00:00:49.025 --> 00:00:50.325
+To keep things
+
+00:00:50.325 --> 00:00:56.639
+simple, we assume that the set of possible states is a finite set.
+
+00:00:56.639 --> 00:01:00.035
+As you can imagine, we can have systems in which the state space is
+
+00:01:00.035 --> 00:01:01.099
+going to be infinite.
+
+00:01:01.099 --> 00:01:03.179
+It could be discrete, or continuous.
+
+00:01:03.179 --> 00:01:05.809
+But all that is more difficult and more complicated.
+
+00:01:05.809 --> 00:01:11.979
+It makes sense to start from the simplest possible setting where we just deal with
+
+00:01:11.979 --> 00:01:13.709
+the finite state space.
+
+00:01:13.709 --> 00:01:19.714
+And time is discrete, so we can think of this state in the beginning, after 1
+
+00:01:19.714 --> 00:01:22.599
+transition, 2 transitions, and so on.
+
+00:01:22.599 --> 00:01:26.539
+So we&#x27;re in discrete time and we have finite in many states.
+
+00:01:26.539 --> 00:01:32.588
+So the system starts somewhere, and at every time step, the state
+
+00:01:32.588 --> 00:01:34.449
+is, let&#x27;s say, here.
+
+00:01:34.449 --> 00:01:39.789
+A whistle blows, and the state jumps to a random next state.
+
+00:01:39.789 --> 00:01:46.214
+So it may move here, or it may move there, or it may move here, or it
+
+00:01:46.214 --> 00:01:48.449
+might stay in the place.
+
+00:01:48.449 --> 00:01:53.574
+So one possible transition is the transition before you jump, and just land in the
+
+00:01:53.574 --> 00:01:55.290
+same place where you started from.
+
+00:01:55.292 --> 00:01:59.804
+Now we want to describe the statistics of these transitions.
+
+00:01:59.804 --> 00:02:05.281
+If I am at that state, how likely is it to that, next time, I&#x27;m going to find myself
+
+00:02:05.281 --> 00:02:06.194
+at that state?
+
+00:02:06.194 --> 00:02:13.796
+Well, we describe the statistics of this transition by writing down a transition
+
+00:02:13.796 --> 00:02:20.734
+probability, the transition probability of going from state 3 to state 1.
+
+00:02:20.734 --> 00:02:25.274
+So this transition probability is to be thought of as a conditional probability.
+
+00:02:25.274 --> 00:02:33.219
+Given that right now I am at state i what is the probability that next time I find
+
+00:02:33.219 --> 00:02:34.964
+myself at state j?
+
+00:02:34.964 --> 00:02:41.280
+So given that right now I am at state 3, P31 is the probability that the next time
+
+00:02:41.280 --> 00:02:44.054
+I&#x27;m going to find myself at state 1.
+
+00:02:44.054 --> 00:02:50.805
+Similarly here, we would have a probability P3i, which is the probability that given
+
+00:02:50.805 --> 00:02:56.272
+that right now I&#x27;m at state 3, next time I&#x27;m going to find myself at state i.
+
+00:02:56.292 --> 00:02:59.415
+Using today&#x27;s weather, I can come up with a probability
+
+00:02:59.415 --> 00:03:01.461
+distribution for tomorrow&#x27;s weather.
+
+00:03:01.461 --> 00:03:03.341
+And here&#x27;s what this weather might look like.
+
+00:03:03.341 --> 00:03:08.613
+It&#x27;s formatted in terms of a matrix, as you might describe it, as sort of rows and
+
+00:03:08.613 --> 00:03:14.014
+columns of values where on the left-hand side I have today&#x27;s webinar, represented by
+
+00:03:14.014 --> 00:03:15.682
+the variable x sub t.
+
+00:03:15.682 --> 00:03:19.351
+And then over here in the columns, I have tomorrow&#x27;s weather,
+
+00:03:19.351 --> 00:03:24.431
+represented by the variable x sub t plus one, t plus one day&#x27;s weather instead.
+
+00:03:24.431 --> 00:03:29.682
+And what this matrix is saying is if today is sunny, well, then, it&#x27;s more likely
+
+00:03:29.682 --> 00:03:32.081
+than not that tomorrow is also sunny.
+
+00:03:32.081 --> 00:03:35.631
+Oftentimes the weather stays consistent for multiple days in a row.
+
+00:03:35.631 --> 00:03:40.212
+And for example, let&#x27;s say that if today is sunny, our model says that tomorrow,
+
+00:03:40.212 --> 00:03:44.163
+with probability 0.8, it will also be sunny, and with probability 0.2
+
+00:03:44.163 --> 00:03:45.251
+it will be raining.
+
+00:03:45.251 --> 00:03:49.192
+And likewise, if today is raining, then it&#x27;s more likely than not
+
+00:03:49.192 --> 00:03:51.011
+that tomorrow is also raining.
+
+00:03:51.011 --> 00:03:53.261
+With probability 0.7, it&#x27;ll be raining.
+
+00:03:53.261 --> 00:03:56.351
+With probability 0.3, it will be sunny.
+
+00:03:56.351 --> 00:04:00.817
+So this matrix, this description of how it is we transition from one state to the
+
+00:04:00.817 --> 00:04:04.181
+next state, is what we&#x27;re going to call the transition model.
+
+00:04:04.181 --> 00:04:08.810
+And using the transition model, you can begin to construct this Markov chain by just
+
+00:04:08.810 --> 00:04:11.897
+predicting, given today&#x27;s weather, what&#x27;s the likelihood
+
+00:04:11.897 --> 00:04:13.661
+of tomorrow&#x27;s weather happening?
+
+00:04:13.661 --> 00:04:17.760
+And you can imagine doing a similar sampling procedure where you take this
+
+00:04:17.760 --> 00:04:22.081
+information, you sample what tomorrow&#x27;s weather is going to be, using that you
+
+00:04:22.081 --> 00:04:26.568
+sample the next day&#x27;s weather, and the result of that is you can form this Markov
+
+00:04:26.568 --> 00:04:31.111
+chain of x zero, time day zero is sunny, the next day is sunny, maybe the next day
+
+00:04:31.111 --> 00:04:33.881
+it changes to raining, then raining, then raining.
+
+00:04:33.881 --> 00:04:37.985
+And the pattern that this Markov chain follows, given the distribution that we had
+
+00:04:37.985 --> 00:04:41.989
+access to, this transition model here, is that when it&#x27;s sunny, it tends to stay
+
+00:04:41.989 --> 00:04:43.241
+sunny for a little while.
+
+00:04:43.241 --> 00:04:45.741
+The next couple days tend to be sunny too.
+
+00:04:45.741 --> 00:04:49.371
+And when it&#x27;s raining, it tends to be raining as well.
+
+00:04:49.524 --> 00:04:56.324
+So somebody gives you this chain, and our convention is that those arcs that are not
+
+00:04:56.324 --> 00:04:59.724
+shown here corresponds to 0 probabilities.
+
+00:04:59.724 --> 00:05:06.544
+And each one of the arcs that&#x27;s shown has a non-zero probability, and somebody gives
+
+00:05:06.544 --> 00:05:07.274
+it to us.
+
+00:05:07.274 --> 00:05:09.864
+Suppose that the chain starts at state 1.
+
+00:05:09.864 --> 00:05:15.044
+We want to calculate the probability that it follows this particular path.
+
+00:05:15.044 --> 00:05:18.834
+That is, it goes to 2, then to 6, then to 7.
+
+00:05:18.834 --> 00:05:22.494
+How do we calculate the probability of a particular trajectory?
+
+00:05:22.494 --> 00:05:29.351
+Well, this is the probability-- so it&#x27;s the probability of the trajectory from 1
+
+00:05:29.351 --> 00:05:32.694
+that you go to 2, then to 6, then to 7.
+
+00:05:32.694 --> 00:05:37.484
+So the probability of this trajectory is we use the multiplication rule.
+
+00:05:37.484 --> 00:05:42.668
+The probability of several things happening is the probability that the first thing
+
+00:05:42.668 --> 00:05:45.354
+happens, which is a transition from 1 to 2.
+
+00:05:45.354 --> 00:05:52.771
+And then given that we are at state 2, we multiply with a conditional probability
+
+00:05:52.771 --> 00:05:55.334
+that the next event happens.
+
+00:05:55.334 --> 00:06:01.784
+That is, that X2 is equal to 6 given that right now, we are at state 1.
+
+00:06:01.784 --> 00:06:05.974
+And that conditional probability is just P26.
+
+00:06:05.974 --> 00:06:10.591
+And notice that this conditional probability applies no matter how we
+
+00:06:10.591 --> 00:06:11.594
+got to state 2.
+
+00:06:11.594 --> 00:06:13.554
+This is the Markov assumption.
+
+00:06:13.554 --> 00:06:17.334
+So we don&#x27;t care about the fact that we came in in a particular way.
+
+00:06:17.334 --> 00:06:21.286
+Given that we came in here, this probability P26, that the next
+
+00:06:21.286 --> 00:06:22.854
+transition takes us to 6.
+
+00:06:22.854 --> 00:06:27.767
+And then given that all that stuff happened, so given that right now, we are at
+
+00:06:27.767 --> 00:06:32.991
+state 6, we need to multiply with a conditional probability that the next transition
+
+00:06:32.991 --> 00:06:34.234
+takes us to state 7.
+
+00:06:34.234 --> 00:06:38.134
+And this is just the P67.
+
+00:06:38.134 --> 00:06:44.664
+So to find the probability of following a specific trajectory, you just multiply the
+
+00:06:44.664 --> 00:06:49.094
+transition probabilities along the particular trajectory.

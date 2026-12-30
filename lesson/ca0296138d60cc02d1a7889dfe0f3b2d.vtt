@@ -1,0 +1,124 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.707
+The questions that you ask are what we&#x27;ll technically call Boolean expressions named
+
+00:00:04.707 --> 00:00:06.196
+after mathematician Boole.
+
+00:00:06.196 --> 00:00:12.006
+A Boolean expression is a question with a yes or no answer, a true or false answer,
+
+00:00:12.006 --> 00:00:15.226
+a black or white answer, a one or zero answer.
+
+00:00:15.226 --> 00:00:18.886
+There&#x27;s two possibilities, and there&#x27;s a hint of the binary underneath.
+
+00:00:18.886 --> 00:00:23.642
+A Boolean expression is going to tell you yes or no, you should go down
+
+00:00:23.642 --> 00:00:25.116
+that fork in the road.
+
+00:00:25.208 --> 00:00:31.033
+What these mean are these take two operands and compare them.
+
+00:00:31.033 --> 00:00:33.513
+So if I want to see if--
+
+00:00:41.303 --> 00:00:48.153
+if I say a less than b and a is 2 and b is 3, then this is gonna return true.
+
+00:00:48.153 --> 00:00:52.943
+The value of this expression becomes true.
+
+00:00:52.943 --> 00:00:59.383
+And if I say a greater than b, obviously it&#x27;s gonna be false, right.
+
+00:00:59.383 --> 00:01:04.133
+And all of these operators work in basically the same way.
+
+00:01:04.133 --> 00:01:07.323
+They take two operations, and they give you a Boolean value back.
+
+00:01:07.730 --> 00:01:18.575
+So Boolean values-- and this is kind of the last major one we&#x27;re gonna talk about--
+
+00:01:18.575 --> 00:01:23.670
+have three operators, AND, OR, and NOT.
+
+00:01:23.670 --> 00:01:25.070
+Actually, these should be lowercase.
+
+00:01:28.070 --> 00:01:36.420
+These, AND and OR, take two operands, NOT takes one.
+
+00:01:36.420 --> 00:01:49.721
+And what they do is if you have something like a is true, b is true, c is false, if
+
+00:01:49.721 --> 00:02:02.220
+you say like a AND b, then this entire expression is gonna return true, right.
+
+00:02:04.800 --> 00:02:11.110
+If I say a AND c, this will be false.
+
+00:02:11.110 --> 00:02:18.480
+AND returns true, if and only if both operands are true, false otherwise.
+
+00:02:18.480 --> 00:02:32.450
+If you say a OR c, OR returns true if both operands or one operand is true.
+
+00:02:32.450 --> 00:02:34.950
+So if any of them are true or both are true.
+
+00:02:34.950 --> 00:02:36.660
+If they&#x27;re both false, then it returns false.
+
+00:02:39.870 --> 00:02:48.270
+And NOT, all this does is if I say NOT a, it&#x27;ll return false.
+
+00:02:48.270 --> 00:02:49.402
+It reverses it.
+
+00:02:49.484 --> 00:02:53.454
+We can take this one step further with if else.
+
+00:02:53.454 --> 00:02:58.415
+So this Scratch block is pretty similar to the one we saw just a second ago, except
+
+00:02:58.415 --> 00:03:01.464
+it takes two different paths based on what happens.
+
+00:03:01.464 --> 00:03:06.984
+So if the mouse was down, or if x was less than 10, we&#x27;ll do everything that&#x27;s in
+
+00:03:06.984 --> 00:03:09.574
+between that first fork, that first C.
+
+00:03:09.574 --> 00:03:14.486
+, Otherwise, if the mouse is up, or x is not less than 10, we will do everything in
+
+00:03:14.486 --> 00:03:15.374
+the second set.
+
+00:03:15.374 --> 00:03:18.474
+And that&#x27;s analogous to what you see here for C.
+
+00:03:18.474 --> 00:03:22.824
+If Boolean expression, do the stuff between the first set of curly braces.
+
+00:03:22.824 --> 00:03:25.464
+Else, do the stuff between the second set of curly braces.
+
+00:03:25.464 --> 00:03:28.494
+So if the Boolean expression is true, we&#x27;ll do whatever&#x27;s between the first set.
+
+00:03:28.494 --> 00:03:32.666
+If the Boolean expression is false, that would trigger the else, and we would do
+
+00:03:32.666 --> 00:03:35.014
+whatever&#x27;s in the second set of curly braces.
+
+00:03:35.014 --> 00:03:37.958
+Again, top to bottom, all lines in between the braces.

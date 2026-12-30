@@ -1,0 +1,271 @@
+WEBVTT
+
+00:00:00.170 --> 00:00:05.903
+So the standard solution to atomicity is to use what&#x27;s called a mutex lock, or a
+
+00:00:05.903 --> 00:00:07.480
+mutual exclusion lock.
+
+00:00:07.480 --> 00:00:10.870
+And it&#x27;s basically an object with a lock and unlock member functions.
+
+00:00:10.870 --> 00:00:18.088
+And an attempt by a thread to lock an already locked mutex causes the thread to
+
+00:00:18.088 --> 00:00:22.840
+block-- that is, wait-- until the mutex is unlocked.
+
+00:00:22.840 --> 00:00:27.914
+So if somebody grabs the lock, somebody else grabs the lock and it&#x27;s already taken,
+
+00:00:27.914 --> 00:00:29.320
+then they have to wait.
+
+00:00:29.320 --> 00:00:33.990
+And they sit there waiting until this guy says, yes, I&#x27;m going to release it.
+
+00:00:34.542 --> 00:00:40.813
+So the first basic difference in most things is whether the mutex
+
+00:00:40.813 --> 00:00:43.138
+is yielding or spinning.
+
+00:00:43.138 --> 00:00:47.998
+So a yielding mutex returns control to the operating system when it blocks.
+
+00:00:47.998 --> 00:00:53.223
+When a program tries to get-- when it tries to get access, when a thread tries to
+
+00:00:53.223 --> 00:00:58.512
+get access to a given lock, if it is blocked, it doesn&#x27;t just sit there and keep--
+
+00:00:58.512 --> 00:01:03.801
+and spinning, where you&#x27;re basically-- spinning means I just sit there checking it
+
+00:01:03.801 --> 00:01:06.898
+and checking it and checking it and checking it.
+
+00:01:06.898 --> 00:01:10.978
+Instead what it does is it says, oh, I&#x27;m doing useless work here.
+
+00:01:10.978 --> 00:01:13.918
+Let me go and return control to the operating system.
+
+00:01:13.918 --> 00:01:19.015
+Maybe there&#x27;s another thread that can run at the same time, and therefore I&#x27;ll
+
+00:01:19.015 --> 00:01:24.505
+give-- by switching myself out, by yielding my scheduling quantum, I will get better
+
+00:01:24.505 --> 00:01:29.930
+efficiency overall, because somebody-- some other thread that is capable of running
+
+00:01:29.930 --> 00:01:31.125
+can run at that point.
+
+00:01:31.293 --> 00:01:36.933
+Another one is whether the mutex is reentrant or nonreentrant.
+
+00:01:36.933 --> 00:01:42.480
+A reentrant mutex allows a thread that is already holding a lock
+
+00:01:42.480 --> 00:01:44.213
+to acquire it again.
+
+00:01:44.213 --> 00:01:49.848
+A nonreentrant one deadlocks if the thread attempts to require a
+
+00:01:49.848 --> 00:01:51.873
+mutex it already holds.
+
+00:01:51.873 --> 00:01:58.803
+So I grab a lock, and now I go to a piece of code that says grab that lock.
+
+00:01:58.803 --> 00:01:59.583
+So very simple.
+
+00:01:59.583 --> 00:02:04.057
+I can check to see whether I have-- if I want to be reentrant, I can check, do I
+
+00:02:04.057 --> 00:02:05.343
+have that lock already?
+
+00:02:05.343 --> 00:02:08.293
+And if I do, then I don&#x27;t actually have to acquire it.
+
+00:02:08.293 --> 00:02:09.273
+I just keep going.
+
+00:02:09.273 --> 00:02:11.703
+But that&#x27;s extra overhead.
+
+00:02:11.703 --> 00:02:17.149
+It&#x27;s faster for me to have a nonreentrant lock, where I just simply grab the lock,
+
+00:02:17.149 --> 00:02:21.333
+and if somebody has got it, including me, then it&#x27;s a deadlock.
+
+00:02:21.333 --> 00:02:28.231
+But now if there&#x27;s the possibility that I could reacquire a lock, then that might
+
+00:02:28.231 --> 00:02:29.253
+not be safe.
+
+00:02:29.253 --> 00:02:32.683
+You have to worry about-- the program has to worry about that now.
+
+00:02:32.683 --> 00:02:34.620
+Is that clear, that one?
+
+00:02:34.812 --> 00:02:36.762
+So here&#x27;s the thing.
+
+00:02:36.762 --> 00:02:39.882
+It&#x27;s the easiest to think about it in the context of spinning.
+
+00:02:39.882 --> 00:02:47.327
+I have several threads that basically came to the same lock, and we decided they&#x27;re
+
+00:02:47.327 --> 00:02:48.582
+going to spin.
+
+00:02:48.582 --> 00:02:53.808
+They&#x27;re just going to sit there continually checking, waiting for that
+
+00:02:53.808 --> 00:02:55.002
+lock to be free.
+
+00:02:55.002 --> 00:03:00.852
+So when finally the guy who has it unlocks it, maybe I&#x27;ve got a half
+
+00:03:00.852 --> 00:03:03.432
+a dozen threads sitting there.
+
+00:03:03.432 --> 00:03:04.132
+One of them wins.
+
+00:03:07.652 --> 00:03:10.192
+And which one wins?
+
+00:03:10.192 --> 00:03:11.152
+Well, they&#x27;re spinning.
+
+00:03:11.152 --> 00:03:13.862
+It could be any one of them.
+
+00:03:13.862 --> 00:03:15.382
+Then it has one.
+
+00:03:15.382 --> 00:03:22.093
+And so the issue that can go on is you could have what&#x27;s called a starvation
+
+00:03:22.093 --> 00:03:28.892
+problem, where some guy is sitting there for a really long time waiting while
+
+00:03:28.892 --> 00:03:35.602
+everybody else is continually grabbing locks out from under his or her nose.
+
+00:03:35.602 --> 00:03:41.083
+So with a fair mutex, basically what you do is you go for the one that&#x27;s been
+
+00:03:41.083 --> 00:03:43.432
+waiting the longest, essentially.
+
+00:03:43.432 --> 00:03:48.903
+And so, therefore, you never have to wait more than for however many things were
+
+00:03:48.903 --> 00:03:52.322
+there when you got there before you&#x27;re able to go.
+
+00:03:52.322 --> 00:03:54.612
+Question.
+
+00:03:54.612 --> 00:03:56.052
+Why is that better?
+
+00:03:58.212 --> 00:04:03.362
+It can be better because you may freeze out our service if there&#x27;s something
+
+00:04:03.362 --> 00:04:08.647
+that&#x27;s-- you may never get to do the thing that you want to do because there&#x27;s
+
+00:04:08.647 --> 00:04:13.187
+something else always interfering with the ability for that part of
+
+00:04:13.187 --> 00:04:15.152
+the program to make progress.
+
+00:04:15.152 --> 00:04:20.881
+This tends to be more of an issue in concurrent programming, where you have
+
+00:04:20.881 --> 00:04:26.992
+different programs that are trying to accomplish different tasks and you want to
+
+00:04:26.992 --> 00:04:27.000
+accomplish both tasks.
+
+00:04:27.150 --> 00:04:27.940
+Deadlock.
+
+00:04:27.940 --> 00:04:29.490
+I mentioned deadlock earlier.
+
+00:04:29.490 --> 00:04:35.640
+Let&#x27;s talk about what deadlock is and understand this.
+
+00:04:35.640 --> 00:04:41.027
+Once again, I expect some of you have seen this, but I still want to go through it
+
+00:04:41.027 --> 00:04:43.590
+because it&#x27;s hugely important material.
+
+00:04:43.590 --> 00:04:49.020
+And this is the issue, that holding more than one lock at a time can be dangerous.
+
+00:04:49.020 --> 00:04:55.127
+So imagine that thread 1 says, I&#x27;m going to lock A, lock B, execute the critical
+
+00:04:55.127 --> 00:04:59.250
+section, unlock B, unlock A, were A and B are mutexes.
+
+00:04:59.250 --> 00:05:01.920
+And thread 2 does something very similar.
+
+00:05:01.920 --> 00:05:03.410
+It locks B and locks A.
+
+00:05:03.410 --> 00:05:08.975
+Then it does the critical section, then it unlocks A and then unlocks B.
+
+00:05:08.975 --> 00:05:10.830
+So what can happen here?
+
+00:05:10.830 --> 00:05:16.143
+So thread 1 locks A, thread 2 locks B.
+
+00:05:16.143 --> 00:05:20.276
+Thread 1 can&#x27;t go and lock B
+
+00:05:20.276 --> 00:05:23.660
+because thread 2 has it.
+
+00:05:23.660 --> 00:05:27.470
+Thread 2 can&#x27;t go and lock A because thread 1 has it.
+
+00:05:27.470 --> 00:05:29.570
+So they sit there, blocked.
+
+00:05:29.570 --> 00:05:32.120
+I don&#x27;t care if they&#x27;re spinning or yielding.
+
+00:05:32.120 --> 00:05:34.790
+They&#x27;re not going anywhere.
+
+00:05:34.790 --> 00:05:37.470
+So this is the ultimate loss of performance.
+
+00:05:37.470 --> 00:05:40.910
+It&#x27;s like-- it&#x27;s incorrect.
+
+00:05:40.910 --> 00:05:43.292
+It&#x27;s like you&#x27;re stuck, you&#x27;ve deadlocked.

@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.094 --> 00:00:06.796
+Finally the biggest and most common blunder is that you run your linear regression,
+
+00:00:06.796 --> 00:00:10.914
+you get your linear model, and then you say oh, OK.
+
+00:00:10.914 --> 00:00:17.494
+Y is caused by X according to this particular formula.
+
+00:00:17.494 --> 00:00:22.224
+Well, all that we did was to identify a linear relation between X and Y.
+
+00:00:22.224 --> 00:00:24.274
+This doesn&#x27;t tell us anything.
+
+00:00:24.274 --> 00:00:30.640
+Whether it&#x27;s Y that causes X, or whether it&#x27;s X that causes Y, or maybe both X and Y
+
+00:00:30.640 --> 00:00:35.264
+are caused by some other variable that we didn&#x27;t think about.
+
+00:00:35.264 --> 00:00:42.182
+So building a good linear model that has small errors does not tell us anything
+
+00:00:42.182 --> 00:00:46.474
+about causal relations between the two variables.
+
+00:00:46.474 --> 00:00:50.164
+It only tells us that there&#x27;s a close association between the two variables.
+
+00:00:50.164 --> 00:00:54.524
+If you know one you can make predictions about the other.
+
+00:00:54.524 --> 00:01:00.808
+But it doesn&#x27;t tell you anything about the underlying physics, that there&#x27;s some
+
+00:01:00.808 --> 00:01:04.792
+physical mechanism that introduces the relation between those variables.
+
+00:01:04.939 --> 00:01:09.738
+Another nice example, one that was in the news not too long ago, has to
+
+00:01:09.738 --> 00:01:10.819
+do with the flu.
+
+00:01:13.729 --> 00:01:21.039
+This was the cases of flu in New York State in recent years.
+
+00:01:21.039 --> 00:01:27.533
+And you&#x27;ll notice that there was a peak in 2009, and that was the famous swine flu
+
+00:01:27.533 --> 00:01:30.859
+epidemic, which I&#x27;m sure you all remember.
+
+00:01:30.859 --> 00:01:38.794
+Now, if you look at this carefully, or even not too carefully, you&#x27;ll notice a
+
+00:01:38.794 --> 00:01:46.119
+correlation between when schools are in session and when the flu occurs.
+
+00:01:46.119 --> 00:01:53.073
+That in fact, during those months when schools are in session, there are more cases
+
+00:01:53.073 --> 00:01:57.764
+of flu than in the months when school is not in session,
+
+00:01:57.764 --> 00:02:00.529
+high schools, colleges, whatever.
+
+00:02:00.529 --> 00:02:03.709
+Quite a strong correlation, in fact.
+
+00:02:03.709 --> 00:02:09.801
+This led many to conclude that going to school is an important causative factor in
+
+00:02:09.801 --> 00:02:10.989
+getting the flu.
+
+00:02:13.739 --> 00:02:18.457
+And so maybe you shouldn&#x27;t have come to the lectures because you would have just
+
+00:02:18.457 --> 00:02:20.049
+gotten the flu by doing so.
+
+00:02:20.049 --> 00:02:25.745
+And in fact because of this, you had many parents not sending their kids to school
+
+00:02:25.745 --> 00:02:27.829
+during the swine flu epidemic.
+
+00:02:27.829 --> 00:02:32.245
+And in fact, you had many schools closing in some communities because
+
+00:02:32.245 --> 00:02:33.909
+of the swine flu epidemic.
+
+00:02:37.099 --> 00:02:40.359
+Well, let&#x27;s think about it.
+
+00:02:40.359 --> 00:02:47.254
+Just as you could use this correlation to conclude that going to school causes the
+
+00:02:47.254 --> 00:02:53.224
+swine flu, you could have also used it to prove that the flu causes you
+
+00:02:53.224 --> 00:02:54.569
+to go to school.
+
+00:02:54.569 --> 00:02:59.079
+Because more people are in school when the flu season is at it&#x27;s height.
+
+00:02:59.079 --> 00:03:03.959
+And therefore, it&#x27;s the growth of flu that causes people to go to school.
+
+00:03:03.959 --> 00:03:07.229
+That&#x27;s an equally valid statistical assumption from this data.
