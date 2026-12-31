@@ -120,7 +120,8 @@ function setup() {
     m = main;
   if (!seen) for (const r of [main, side]) r?.pause(true);
   opened.then(() => {
-    // then the film; after it the sharp still for the rest in the middle, the viewpoints and the lesson's video
+    // Then the film, roughly, so that scrolling works. Then every second viewpoint, because the first thing many do is move the
+    // mouse. Then the rest of the film, the sharp still for the rest in the middle, the lesson's video and the other viewpoints
     if (g !== G || m !== main) return;
     lastStill(g);
     const rest = () => {
@@ -138,13 +139,18 @@ function setup() {
     };
     if (calm.matches || ask.has("light")) rest();
     else
-      m.load().then(() => {
-        rest();
-        if (m === main && side) {
-          side.at = (G.sides - 1) / 2;
-          side.load();
+      (async () => {
+        await m.rough(4);
+        const views = m === main && side;
+        if (views) {
+          views.at = (g.sides - 1) / 2;
+          await views.rough(2);
+          wake();
         }
-      });
+        await m.load();
+        rest();
+        if (m === main) side?.load();
+      })();
   });
 }
 function layout() {
@@ -227,7 +233,7 @@ function paint() {
   const n = G.frames - 1;
   let live = true;
   if (cur < 0.5) {
-    if (side && pointed && side.fetched > G.sides * 0.8) {
+    if (side && pointed && side.fetched >= G.sides / 2) {
       const s = clamp((sx + 1) / 2) * (G.sides - 1),
         i = Math.floor(s + 0.02),
         part = s - i, // how far on the way to the next view

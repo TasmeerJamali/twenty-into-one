@@ -28,6 +28,14 @@ export const frames = (dir, n) =>
 /** Pictures by number: fetched coarse to fine, decoded only around where you are, and let go again.
  *  Scrolled faster than the browser can decode, it does what a video player does: aims for where you will be when a picture is ready, and leaves some out. */
 const LANES = 3;
+/** How many pictures are fetched side by side. Every one waits a moment for the host, so four at a time took 14 seconds for a
+    first visit over the internet. Where one connection carries many, twelve go at once, but not on a thin line: there the
+    first ones would come later for it. */
+const many = () => {
+  const line = navigator.connection,
+    thin = line && (line.saveData || line.downlink < 3 || (line.effectiveType && line.effectiveType !== "4g"));
+  return /^h[23]/.test(performance.getEntriesByType("navigation")[0]?.nextHopProtocol || "") && !thin ? 12 : 4;
+};
 export class Reel {
   constructor(urls, keep, ready) {
     Object.assign(this, {
@@ -48,17 +56,24 @@ export class Reel {
       when: 0,
     });
   }
+  /** From coarse to fine, down to every `step`-th picture. */
+  order(step) {
+    const n = this.urls.length,
+      steps = [32, 16, 8, 4, 2, 1].filter((s) => s >= step);
+    return [...new Set(steps.flatMap((s) => Array.from({ length: Math.ceil(n / s) }, (_, i) => i * s)))];
+  }
+  /** Every `step`-th picture first, for what has to answer soon. */
+  rough(step) {
+    return (this.first ??= this.round(this.order(step)).then((lost) => this.again(lost)));
+  }
   load() {
     // once; asking again does nothing
-    const n = this.urls.length;
-    return (this.loading ??= this.round([
-      ...new Set(
-        [32, 16, 8, 4, 2, 1].flatMap((s) => Array.from({ length: Math.ceil(n / s) }, (_, i) => i * s)),
-      ),
-    ]).then((lost) => this.again(lost)));
+    return (this.loading ??= Promise.resolve(this.first)
+      .then(() => this.round(this.order(1).filter((i) => !this.blobs[i])))
+      .then((lost) => this.again(lost)));
   }
   async round(list) {
-    // four at a time, so on a slow connection the first ones come soon; returns the ones that did not come
+    // a few at a time, so on a slow connection the first ones come soon; returns the ones that did not come
     const lost = [],
       ending = await kind;
     let k = 0;
@@ -79,7 +94,7 @@ export class Reel {
         }
       }
     };
-    await Promise.all(Array.from({ length: 4 }, lane));
+    await Promise.all(Array.from({ length: many() }, lane));
     return lost;
   }
   again(lost, tries = 0) {
