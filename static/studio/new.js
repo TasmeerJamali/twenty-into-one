@@ -146,6 +146,7 @@ function planView(plan, q) {
           : `The steps most of ${count(plan.looked[0], "tutorial")} on YouTube agree on, picked by the chapter names their makers gave them. It plays in YouTube's own player, so there can be ads, and a pause between two videos.`,
       ),
     );
+  if (plan.engine) box.append(h("p.small", terms()));
   if (plan.kind === "index")
     box.append(
       h(
