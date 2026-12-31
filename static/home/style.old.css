@@ -461,9 +461,16 @@ h1 {
 .tape button {
   position: absolute;
   display: block;
-  transition:
-    transform 0.34s var(--out),
-    filter 0.34s var(--out);
+  transition: transform 0.34s var(--out);
+}
+.tape .dusk {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity 0.34s var(--out);
+  will-change: opacity;
+  pointer-events: none;
 }
 .tape span {
   display: block;
@@ -484,6 +491,7 @@ h1 {
 }
 .dark .tape .cast {
   filter: none !important;
+  transition: none;
 }
 .head {
   position: absolute;
@@ -501,11 +509,17 @@ h1 {
 .dark .head {
   opacity: 1;
 }
-.dark .tape button {
-  filter: brightness(0.5) saturate(0.85);
+.dark .tape .dusk {
+  opacity: 0.52;
 }
-.dark .tape button:is([aria-current], .point, :focus-visible) {
-  filter: none;
+.dark .tape button > b {
+  opacity: 0.5;
+}
+.dark .tape button:is([aria-current], .point, :focus-visible) .dusk {
+  opacity: 0;
+}
+.dark .tape button:is([aria-current], .point, :focus-visible) > b {
+  opacity: 1;
 }
 .dark :focus-visible {
   outline-color: #fff;

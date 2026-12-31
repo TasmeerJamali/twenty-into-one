@@ -502,7 +502,12 @@ function buildTape() {
     const cast = document.createElement("span");
     cast.className = "cast";
     cast.append(pic);
-    b.append(cast);
+    // Lights down is a veil of the same shape that fades in. A filter on five pieces has to be painted anew for every
+    // picture of the change.
+    const dusk = document.createElement("i");
+    dusk.className = "dusk";
+    dusk.style.clipPath = pic.style.clipPath;
+    b.append(cast, dusk);
     if (G.tall) {
       const t = document.createElement("b"),
         from = document.createElement("small");
