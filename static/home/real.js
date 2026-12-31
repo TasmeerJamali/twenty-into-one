@@ -36,6 +36,7 @@ const slides = (part, from, w) =>
   `background-image:${close ? `url(${new URL(`img/course/part${part + 1}.${ext}`, import.meta.url)})` : "none"};background-size:${1.12 * w}px ${LECTURES_CELLS[part] * CELL * PER_SECOND * w}px;background-position:${0.09 * w}px ${-from * PER_SECOND * w}px;background-repeat:no-repeat`;
 const LECTURES_CELLS = [21, 14, 18, 40]; // one slide picture every 27 seconds
 function layout() {
+  if (reel) close = true; // near enough for the slides
   const h = document.getElementById("probe").clientHeight,
     w = document.documentElement.clientWidth;
   v = portrait.matches ? Math.min(w / 7.6, h / 9.5) : Math.min(w / 16, h / 9);
@@ -137,10 +138,25 @@ const wake = () => {
       update(n);
     });
 };
+/** The slides go onto one lecture after the other, unpacked before, in the breaks between two pictures of the scroll. All at
+    once the graphics card had to paint four lectures and twelve pieces in the middle of somebody's scrolling. */
+async function dress() {
+  const pause = () => new Promise((go) => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 500 }) : setTimeout(go, 60)));
+  for (let i = 0; i < LECTURES.length; i++) {
+    const picture = new Image();
+    picture.src = new URL(`img/course/part${i + 1}.${ext}`, import.meta.url);
+    await picture.decode().catch(() => {});
+    await pause();
+    if (close) return; // the window was resized meanwhile, and layout() has done it
+    const slide = `url(${picture.src})`;
+    tapes.querySelectorAll(".tape4")[i].style.backgroundImage = slide;
+    for (const c of CUTS) if (c.part === i) c.piece.firstElementChild.style.backgroundImage = slide;
+  }
+  close = true;
+}
 watchSection(section, {
   near: () => {
-    close = true;
-    layout();
+    dress();
     reel = new Reel(frames("img/rolls/down/", N), 14, wake);
     reel.load();
   },
