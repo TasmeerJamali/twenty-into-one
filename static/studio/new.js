@@ -484,7 +484,7 @@ export function ask(now = false) {
             h(
               "p.none",
               h("b", "The ready lessons can't be reached right now. "),
-              "You can still use your own tutorials.",
+              state.config.free ? "Check your connection, then press Enter to try again." : "You can still use your own tutorials.",
             ),
           );
           tell(box.textContent);

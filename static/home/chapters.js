@@ -61,8 +61,17 @@ watchSection(document.getElementById("end"), {
 /** An address on this site, also where the site lives in a folder of its host. */
 const site = (path) => new URL("../../" + path, import.meta.url).href;
 let stand = "open/shelf";
-const library = fetch(site("config"))
-  .then((r) => r.json())
+/** A file that doesn't come is asked for three more times: without it a whole part of the page would be missing. */
+async function get(path, left = 3) {
+  try {
+    const r = await fetch(site(path));
+    if (r.ok) return await r.json();
+  } catch {} // the connection broke
+  if (!left) throw Error(path);
+  await new Promise((go) => setTimeout(go, [3600, 1200, 400][left - 1]));
+  return get(path, left - 1);
+}
+const library = get("config")
   .then((c) => {
     document.getElementById("watch").hidden = !c.course;
     if (!c.library) return false;
@@ -93,7 +102,7 @@ if (kept("shelf")) {
   many.hidden = false;
 }
 async function stock() {
-  const rows = (await library) ? await (await fetch(site(stand))).json() : [];
+  const rows = (await library) ? await get(stand) : [];
   many.hidden = rows.length < 12;
   if (many.hidden) return void kept("shelf", "");
   count.textContent = kept("shelf", rows.length) ?? rows.length;

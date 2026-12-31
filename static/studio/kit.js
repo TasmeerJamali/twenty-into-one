@@ -80,7 +80,11 @@ export async function api(path, body, method = body ? "POST" : "GET", signal) {
       if (signal?.aborted || i + 1 === tries)
         throw signal?.aborted
           ? e
-          : Error("No connection to the studio. Check that it is running, then try again.");
+          : Error(
+              state.config?.free
+                ? "No connection. Try again in a moment."
+                : "No connection to the studio. Check that it is running, then try again.",
+            );
     }
     await new Promise((r) => setTimeout(r, (200 + Math.random() * 280) * 2 ** i));
   }

@@ -4,10 +4,18 @@
 import { finder } from "./search.js";
 const ask = window.fetch.bind(window),
   HOME = new URL("../..", import.meta.url).pathname.replace(/\/$/, ""), // the site may live in a folder of its host
-  get = async (path) => {
-    const r = await ask(HOME + path);
-    if (!r.ok) throw Object.assign(Error("This lesson isn't here any more. Search for its topic."), { status: r.status });
-    return r.json();
+  // With a thousand people at once GitHub answered up to 73 of them "too many requests", and a weak line drops a connection.
+  // That is asked again, three times in about five seconds. Only "not found" means that something isn't there.
+  get = async (path, left = 3) => {
+    try {
+      const r = await ask(HOME + path, left < 3 ? { cache: "reload" } : {});
+      if (r.ok) return await r.json();
+      if (r.status === 404) left = -1;
+    } catch {} // the connection broke
+    if (left < 0) throw Object.assign(Error("This lesson isn't here any more. Search for its topic."), { status: 404 });
+    if (!left) throw Error("No connection");
+    await new Promise((go) => setTimeout(go, [3600, 1200, 400][left - 1] * (0.7 + Math.random() * 0.6)));
+    return get(path, left - 1);
   },
   once = (make) => {
     let kept = null;
@@ -101,10 +109,10 @@ window.fetch = async (input, init = {}) => {
     method = (init.method ?? input.method ?? "GET").toUpperCase();
   if (url.origin !== location.origin || !/^\/(?:open|jobs|config)(?:\/|$)/.test(url.pathname) || /\.json$/.test(url.pathname))
     return ask(input, init);
-  if (url.pathname === "/config") return ask(HOME + "/config", init);
   const say = (x, status = 200) =>
     new Response(JSON.stringify(x), { status, headers: { "Content-Type": "application/json" } });
   try {
+    if (url.pathname === "/config") return say(await get("/config"));
     const found = await answer(url.pathname, method, init.body ? JSON.parse(init.body) : null);
     init.signal?.throwIfAborted();
     return found === undefined ? say({ detail: "The free site only plays finished lessons." }, 404) : say(found);

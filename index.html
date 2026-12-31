@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; form-action 'self'; media-src 'self' blob: https://twenty-into-one-films.pages.dev https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; connect-src 'self' https://twenty-into-one-films.pages.dev">
+<script src="/twenty-into-one/static/free/start.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Twenty into One</title>
 <meta name="description" content="Type a topic and watch one short lesson, cut from the best parts of free Harvard and MIT lectures. 842 lessons, free, no account, no ads.">
@@ -49,7 +50,7 @@
         <div class="pitch">
           <p>Type a topic. It finds the best take on each step in hours of free lectures and plays them as one lesson.</p>
           <form class="question" id="ask" action="/twenty-into-one/studio" method="get" data-quiet>
-            <input name="topic" type="text" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Recursion, chain rule…" aria-label="What do you want to learn?">
+            <input id="topic" type="text" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Recursion, chain rule…" aria-label="What do you want to learn?">
             <button class="cut" type="submit"><span class="full">Find the lesson</span><span class="brief">Go</span></button>
           </form>
           <div class="go">
