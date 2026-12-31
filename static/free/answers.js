@@ -1,7 +1,7 @@
 // The studio's server, in the visitor's own browser. On the free site every lesson is a finished file, so there is nobody to
 // ask: questions are answered here, and the list of lessons you opened stays in this browser. The pages themselves are the
 // studio's own and don't know the difference.
-import { asJob } from "../studio/engine.js";
+import { asJob } from "../studio/tube.js";
 import { finder } from "./search.js";
 const ask = window.fetch.bind(window),
   HOME = new URL("../..", import.meta.url).pathname.replace(/\/$/, ""), // the site may live in a folder of its host

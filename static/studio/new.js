@@ -20,7 +20,8 @@ import {
 } from "./kit.js";
 import { sound } from "../home/sound.js";
 import { browse } from "./browse.js";
-import { asJob, lesson, poster, wake } from "./engine.js";
+import { lesson, wake } from "./engine.js";
+import { poster } from "./tube.js";
 let mode = null,
   items = [],
   turn = 0,
