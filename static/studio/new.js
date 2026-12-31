@@ -20,6 +20,7 @@ import {
 } from "./kit.js";
 import { sound } from "../home/sound.js";
 import { browse } from "./browse.js";
+import { asJob, lesson, poster, wake } from "./engine.js";
 let mode = null,
   items = [],
   turn = 0,
@@ -61,6 +62,7 @@ const pieces = (plan) => {
     title: c.title,
     c: colour(ids.indexOf(c.video)),
     len: c.end - c.start,
+    still: plan.engine && { backgroundImage: `url(${poster(c.video)})`, backgroundSize: "cover" },
   }));
 };
 const length = (plan) => plan.chapters.reduce((s, c) => s + c.end - c.start, 0);
@@ -72,6 +74,11 @@ async function openPlan(plan, q, button) {
   button.disabled = true;
   button.textContent = "Opening…";
   try {
+    if (plan.engine) {
+      const job = await api("/youtube/open", { lesson: plan.engine });
+      if (same(question(), q)) go.openJob(job.id, job.lesson, clear, true);
+      return;
+    }
     const job =
       plan.kind === "youtube"
         ? await api("/youtube/open", { topic: q.topic, inline: true, receipt: plan.receipt })
@@ -116,7 +123,7 @@ function planView(plan, q) {
         h("h2", plan.title),
         h(
           "p",
-          `${count(plan.chapters.length, "chapter")} from ${count(videos, "video")} ${
+          `${count(plan.chapters.length, plan.engine ? "step" : "chapter")} from ${count(videos, "video")} ${
             yt ? "on YouTube, by " + names(by) : "by " + plan.publisher
           }`,
         ),
@@ -124,7 +131,7 @@ function planView(plan, q) {
       h(
         "button.cut.guideOpen",
         { type: "button", onclick: (e) => openPlan(plan, q, e.currentTarget) },
-        `Open this lesson, ${long(length(plan))}`,
+        `${plan.engine ? "Watch it" : "Open this lesson"}, ${long(length(plan))}`,
       ),
     ),
     tape,
@@ -134,7 +141,9 @@ function planView(plan, q) {
     box.append(
       h(
         "p.small",
-        `The steps most of ${count(plan.looked[0], "tutorial")} on YouTube agree on, picked by the chapter names their makers gave them. It plays in YouTube's own player, so there can be ads, and a pause between two videos.`,
+        plan.engine
+          ? `The best of ${count(plan.looked[0], "tutorial")} and ${count(plan.looked[1], "chapter")}. It plays in YouTube's own player, so there can be ads.`
+          : `The steps most of ${count(plan.looked[0], "tutorial")} on YouTube agree on, picked by the chapter names their makers gave them. It plays in YouTube's own player, so there can be ads, and a pause between two videos.`,
       ),
     );
   if (plan.kind === "index")
@@ -292,6 +301,120 @@ function tube(q, lead) {
   box.append(h("p", lead), look, h("small", "This sends your topic to YouTube."));
   return box;
 }
+// ---- the free site: any question, answered by the engine ----
+const terms = () =>
+  h(
+    "small",
+    "This searches YouTube. With it you agree to ",
+    link("YouTube's Terms of Service", "https://www.youtube.com/t/terms"),
+    ". ",
+    link("Google's Privacy Policy", "https://policies.google.com/privacy"),
+    ".",
+  );
+/** While you type, only what is finished is looked up. Enter or the button asks YouTube. */
+function seek(q, id, now) {
+  const box = $("answer"),
+    ready = () => api("/open/plan", { topic: q.topic }).catch(() => ({ found: false }));
+  if (now) return void make(q, id, ready());
+  wake();
+  timer = setTimeout(async () => {
+    const mine = await ready();
+    if (id !== turn || !same(q, question())) return;
+    box.replaceChildren(
+      h(
+        "div.tube.starter",
+        cut("Make it from YouTube", () => ask(true)),
+        h("p", "Fifty tutorials searched, the best take on each step, one lesson. It takes about five seconds."),
+        terms(),
+      ),
+      ...(mine.found ? [h("h2.quiet.also", "Or watch this one, it's ready"), openView(mine, q)] : []),
+    );
+  }, 260);
+}
+/** The tutorials as they come in. Those that are taken go into the lesson, the others go. */
+async function make(q, id, ready) {
+  const box = $("answer"),
+    line = h("p.none", h("b", "Searching YouTube… ")),
+    wall = h("div.wall", { "aria-hidden": "true" });
+  asking = new AbortController();
+  const signal = asking.signal;
+  box.replaceChildren(line, wall);
+  tell("Searching YouTube");
+  let last;
+  try {
+    last = await lesson(q.topic, {
+      signal,
+      on: (what) => {
+        if (id !== turn || what.step !== "found" || !what.videos.length) return;
+        line.replaceChildren(
+          h("b", `${count(what.videos.length, "tutorial")} found. `),
+          "Choosing the best take on each step…",
+        );
+        wall.replaceChildren(
+          ...what.videos
+            .slice(0, 48)
+            .map((v, k) => h("i", { "data-v": v.id, style: { backgroundImage: `url(${poster(v.id)})`, "--k": k } })),
+        );
+        tell(line.textContent);
+      },
+    });
+  } catch {
+    if (signal.aborted) return;
+    last = { step: "trouble", say: "The connection to the engine broke." };
+  }
+  if (id !== turn || !same(q, question())) return;
+  if (last.step === "lesson") return settle(last, q, id, wall);
+  const at = last.next && new Date(last.next).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
+    [head, more] = {
+      none: ["Nothing there teaches this well. ", "Try it in other words, or a little less exact."],
+      spent: ["Today's searches are used up. ", `YouTube gives a site like this one 100 a day. It goes on at ${at}. Questions that somebody asked before still open at once.`],
+      enough: ["That was a lot of new questions for one day. ", `You can ask new ones again at ${at}. Questions that somebody asked before still open at once.`],
+    }[last.step] ?? [last.say || "That didn't work. ", ""];
+  const mine = await ready;
+  if (id !== turn) return;
+  box.replaceChildren(
+    h("p.none", h("b", head + " "), more),
+    ...(last.step === "trouble" ? [h("div.tube", cut("Try again", () => ask(true)))] : []),
+    ...(mine.found ? [h("h2.quiet.also", "This one is ready"), openView(mine, q)] : [closeBy(mine, "Maybe one of these: ")].filter(Boolean)),
+  );
+  tell(head + more);
+}
+async function settle(made, q, id, wall) {
+  const plan = {
+      kind: "youtube",
+      title: made.title,
+      receipt: made.id,
+      looked: made.looked,
+      chapters: made.chapters.map((c) => ({ ...c, part: 1, date: "" })),
+      engine: made,
+    },
+    taken = new Set(made.chapters.map((c) => c.video)),
+    from = {};
+  if (wall.children.length && !calm.matches) {
+    for (const t of wall.children) t.classList.add(taken.has(t.dataset.v) ? "yes" : "no");
+    await new Promise((go) => setTimeout(go, 520));
+    if (id !== turn) return;
+    for (const t of wall.children) if (taken.has(t.dataset.v)) from[t.dataset.v] = t.getBoundingClientRect();
+  }
+  const view = planView(plan, q),
+    open = view.querySelector(".guideOpen");
+  $("answer").replaceChildren(view);
+  tell(`Your lesson is ready: ${plan.title}. ${open.textContent}.`);
+  open.focus({ preventScroll: true });
+  sound.press();
+  [...view.querySelectorAll(".strip .piece")].forEach((p, i) => {
+    const a = from[plan.chapters[i].video];
+    if (!a) return;
+    const b = p.getBoundingClientRect();
+    p.animate(
+      [
+        { transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px, ${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width}, ${a.height / b.height})`, opacity: 0.2 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: 620, delay: i * 55, easing: "cubic-bezier(.2,.9,.25,1)", fill: "backwards" },
+    );
+  });
+}
 /** Finished videos that come with the studio: [kind, name, [tutorial, seconds] for every piece]. */
 const HERE = [
   [
@@ -439,7 +562,8 @@ export function ask(now = false) {
   if (!mode && !$("topic").value.trim()) return void ideas(id);
   if (!q) return box.replaceChildren();
   if (!q.topic && !q.videos.length) return box.replaceChildren();
-  if (q.topic.length < 3) return box.replaceChildren();
+  if (q.topic.length < (state.config.engine ? 2 : 3)) return box.replaceChildren();
+  if (state.config.engine && !q.videos.length) return seek(q, id, now);
   timer = setTimeout(
     async () => {
       asking = new AbortController();

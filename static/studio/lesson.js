@@ -21,6 +21,7 @@ import {
   title,
   plainly,
 } from "./kit.js";
+import { poster } from "./engine.js";
 import { drawRoll, lively, pace } from "./roll.js";
 import { sound } from "../home/sound.js";
 import { remember, forget } from "./shelf.js";
@@ -374,6 +375,19 @@ function fitPicture(room) {
   return () => removeEventListener("resize", fit);
 }
 
+/** Anybody who gets this link sees the same lesson. */
+function share(r) {
+  const b = plain("Copy link", async () => {
+    try {
+      await navigator.clipboard.writeText(`${location.origin}${location.pathname}#lesson-${r.id}`);
+      b.textContent = "Copied";
+    } catch {
+      b.textContent = "Copy it from the address bar";
+    }
+    setTimeout(() => (b.textContent = "Copy link"), 2200);
+  });
+  return b;
+}
 function play(r) {
   const { sources, cuts, duration, warnings = [], guide } = r.result,
     yt = r.mode === "youtube",
@@ -400,7 +414,9 @@ function play(r) {
           backgroundSize: `${n * 100}% 100%`,
           backgroundPosition: `${n === 1 ? 0 : (i / (n - 1)) * 100}% 0`,
         }
-      : null;
+      : yt && state.config.engine
+        ? { backgroundImage: `url(${poster(sources[cuts[i].source].video)})`, backgroundSize: "cover" }
+        : null;
   const err = h("p.hush", { role: "status" }),
     steps = h("ol.track", { "aria-label": "Steps" });
   const time = timeline({
@@ -452,6 +468,7 @@ function play(r) {
       "div.now",
       h("strong.sr", c.title),
       src(c),
+      s.channel && h("small", `by ${s.channel}`),
       text && (c.spoken ? h("details", h("summary", "What is said here"), h("p", text)) : h("p", text)),
       s.chapter && link("The publisher's chapter list", s.chapter, "ref"),
       s.notebook && link("The Python notebook", s.notebook, "ref"),
@@ -503,6 +520,57 @@ function play(r) {
     time.update(t);
     now.textContent = t > duration - 0.5 ? long(duration) : clock(t);
   };
+  // ---- two of YouTube's players take turns ----
+  // While one plays, the next part lies ready in the other one, and at the cut it swipes in. Safari wants a press in every
+  // single player before it may start, so there one player does it all.
+  const turns = yt && !!state.config.engine && !navigator.vendor.startsWith("Apple");
+  let side = null, // the box of the player you see
+    spare = null, // the other one: { yt, box, ready }
+    lined = -1; // the step that lies ready in it
+  /** The last step of what plays without a cut from here on. */
+  const until = (i) => {
+    let k = i;
+    while (k + 1 < n && cuts[k + 1].source === cuts[i].source && Math.abs(cuts[k].end - cuts[k + 1].start) < 0.001) k++;
+    return k;
+  };
+  const part = (i, into = 0) => ({
+    videoId: sources[cuts[i].source].video,
+    startSeconds: Math.min(cuts[i].end - 0.001, cuts[i].start + into),
+    endSeconds: cuts[until(i)].end,
+  });
+  function line() {
+    const i = last + 1;
+    if (!spare?.ready || i >= n || lined === i) return;
+    lined = i;
+    spare.yt.cueVideoById(part(i));
+  }
+  function swipe(i, into, opt, from) {
+    const old = { yt: player, box: side, ready: true },
+      fresh = spare,
+      W = screen.clientWidth,
+      w = Math.round(W * 0.26),
+      band = h("i.splice", { style: { "--a": from, "--b": col[cuts[i].source], width: w + "px" } });
+    for (const x of screen.querySelectorAll(".splice")) x.remove();
+    if (lined === i && !into) fresh.yt.playVideo();
+    else fresh.yt.loadVideoById(opt);
+    fresh.yt.setPlaybackRate?.(rate);
+    player = fresh.yt;
+    side = fresh.box;
+    spare = old;
+    lined = -1;
+    side.classList.remove("back");
+    screen.append(band);
+    const how = { duration: calm.matches ? 0 : 520, easing: "cubic-bezier(.66,0,.16,1)", fill: "both" },
+      move = (el, a, b) => el.animate([{ transform: `translateX(${a}px)` }, { transform: `translateX(${b}px)` }], how),
+      all = [move(old.box, 0, -W - w), move(band, W, -w), move(side, W + w, 0)];
+    sound.play("cloth", { gain: 0.3 });
+    setTimeout(() => old.yt.pauseVideo?.(), how.duration / 3);
+    Promise.allSettled(all.map((a) => a.finished)).then(() => {
+      band.remove();
+      if (spare === old) old.box.classList.add("back");
+      for (const a of all) a.cancel();
+    });
+  }
   function jump(i, go_ = true, into = 0) {
     if (i < 0 || i >= n) return;
     mark(i);
@@ -519,27 +587,20 @@ function play(r) {
       return;
     } // nothing goes to YouTube before you press its button
     // parts that follow each other in one original play as one; nothing you didn't choose is loaded behind your back
-    first = last = i;
-    playing = false;
-    while (
-      last + 1 < n &&
-      cuts[last + 1].source === c.source &&
-      Math.abs(cuts[last].end - cuts[last + 1].start) < 0.001
-    )
-      last++;
-    const opt = {
-        videoId: sources[c.source].video,
-        startSeconds: Math.min(c.end - 0.001, c.start + into),
-        endSeconds: cuts[last].end,
-      },
+    const before = col[cuts[last].source],
+      opt = part(i, into),
       b = screen.getBoundingClientRect();
+    first = i;
+    last = until(i);
+    playing = false;
     if (
       go_ &&
       document.visibilityState === "visible" &&
       Math.min(innerHeight, b.bottom) - Math.max(0, b.top) > b.height / 2
     ) {
-      err.textContent = "Loading the next part from YouTube…";
-      player.loadVideoById(opt);
+      err.textContent = turns && spare?.ready ? "" : "Loading the next part from YouTube…";
+      if (turns && spare?.ready) swipe(i, into, opt, before);
+      else player.loadVideoById(opt);
     } else {
       player.cueVideoById(opt);
       err.textContent = "Press play in YouTube to start this step.";
@@ -554,11 +615,24 @@ function play(r) {
     next = plain("Next", () => jump(pos + 1), { "aria-label": "Next step" }),
     roll = () =>
       video.play().catch((e) => e.name === "NotAllowedError" && (err.textContent = "Press play to go on.")),
-    playB = cut("Play", () => (video.paused ? roll() : video.pause()), { id: "play" });
-  let speed, cc, full, mute, less;
+    playB = cut(
+      "Play",
+      () => {
+        if (!yt) return video.paused ? roll() : video.pause();
+        if (!ready) return void (screen.dataset.asked || load(true));
+        playing ? player.pauseVideo() : player.playVideo();
+      },
+      { id: "play" },
+    );
+  let speed,
+    cc,
+    full,
+    mute,
+    less,
+    rate = 1;
   const deck = h(
     "div.deck",
-    !yt && playB,
+    (!yt || state.config.engine) && playB,
     prev,
     next,
     h("span.times", now, " of " + long(duration)),
@@ -629,6 +703,28 @@ function play(r) {
     } finally {
       delete less.dataset.on;
     }
+  }
+  /** In YouTube lessons the button in our own bar says what YouTube's player does. */
+  const says = () => {
+    if (!yt || !state.config.engine) return;
+    const words = [...playB.childNodes].find((x) => x.nodeType === 3) ?? playB.querySelector("span") ?? playB;
+    words.textContent = playing ? "Pause" : "Play";
+  };
+  if (yt && state.config.engine) {
+    speed = plain(
+      "1×",
+      () => {
+        const v = [1, 1.25, 1.5, 1.75, 2, 0.75];
+        rate = v[(v.indexOf(rate) + 1) % v.length];
+        player?.setPlaybackRate?.(rate);
+        speed.textContent = rate + "×";
+        speed.setAttribute("aria-label", `Playing speed ${rate}×`);
+      },
+      { "aria-label": "Playing speed 1×", className: "line speed" },
+    );
+    if (document.documentElement.requestFullscreen)
+      full = plain("Full screen", () => (document.fullscreenElement ? document.exitFullscreen() : room.requestFullscreen()));
+    deck.append(h("span.end", speed, full, share(r)));
   }
   if (!yt) {
     speed = plain(
@@ -801,8 +897,12 @@ function play(r) {
       video.removeAttribute("src");
       video.load();
     });
-  } else cleanup.push(() => player?.destroy?.());
-  async function load() {
+  } else
+    cleanup.push(() => {
+      player?.destroy?.();
+      spare?.yt?.destroy?.();
+    });
+  async function load(go_) {
     screen.dataset.asked = "1";
     const lost = screen.contains(document.activeElement);
     screen.replaceChildren(h("p", "Connecting to YouTube…"));
@@ -815,7 +915,8 @@ function play(r) {
       await loadYT();
       if (mine !== turn) return;
       const host = h("div#youtube-player");
-      screen.replaceChildren(host);
+      side = h("div.tv", host);
+      screen.replaceChildren(side);
       player = new YT.Player(host, {
         height: "100%",
         width: "100%",
@@ -826,6 +927,8 @@ function play(r) {
             ready = true;
             const t = setInterval(() => {
               if (!playing || !player?.getCurrentTime) return;
+              if (turns && spare?.ready && last + 1 < n && player.getCurrentTime() >= cuts[last].end - 0.3 && player.getCurrentTime() < cuts[last].end + 1)
+                return jump(last + 1);
               const own = player.getVideoData?.()?.video_id;
               if (own && own !== sources[cuts[first].source].video) return;
               const s = player.getCurrentTime(); // you may click through to something else in there; the tape stays where the lesson is
@@ -836,43 +939,79 @@ function play(r) {
             }, 200);
             cleanup.push(() => clearInterval(t));
             const i = time.indexAt(wanted);
-            jump(i, false, wanted - cuts[i].at);
+            jump(i, go_ === true, wanted - cuts[i].at);
           },
-          onStateChange: (e) => {
-            if (mine !== turn || !ready) return;
-            if (e.data === 1) {
-              playing = true;
-              err.textContent = "";
-            } else if (e.data === 2 && playing) {
-              wanted = at();
-              playing = false;
-              place();
-            } else if (e.data === 3) err.textContent = "Waiting for YouTube…";
-            else if (e.data === 0 && playing) {
-              playing = false;
-              if (last + 1 < n) jump(last + 1);
-              else {
-                mark(last);
-                wanted = duration;
-                place();
-                err.textContent = "That's the whole lesson.";
-              }
-            }
-          },
-          onAutoplayBlocked: () => {
-            playing = false;
-            err.textContent = "Press play in YouTube to go on.";
-          },
-          onError: (e) => {
-            playing = false;
-            err.textContent = `YouTube can't play this part (error ${e.data}). It may be private, restricted or gone. Go on with Next, or open the original.`;
-          },
+          onStateChange: changed,
+          onAutoplayBlocked: blocked,
+          onError: broken,
         },
       });
       setTimeout(() => {
         if (mine === turn && !ready)
           err.textContent = "YouTube doesn't answer. Open the original, or reload the page.";
       }, 12000);
+      /** What the player you see is doing. The other one is only being laid ready. */
+      function changed(e) {
+        if (mine !== turn || !ready || e.target !== player) return;
+        if (e.data === 1) {
+          playing = true;
+          err.textContent = "";
+          if (turns && !spare) prepare();
+          setTimeout(() => mine === turn && playing && line(), 1500);
+        } else if (e.data === 2 && playing) {
+          wanted = at();
+          playing = false;
+          place();
+        } else if (e.data === 3) err.textContent = "Waiting for YouTube…";
+        else if (e.data === 0 && playing) {
+          playing = false;
+          if (last + 1 < n) jump(last + 1);
+          else {
+            mark(last);
+            wanted = duration;
+            place();
+            err.textContent = "That's the whole lesson.";
+          }
+        }
+        says();
+      }
+      function blocked(e) {
+        if (e.target !== player) return;
+        playing = false;
+        says();
+        err.textContent = "Press play to go on.";
+      }
+      function broken(e) {
+        if (e.target !== player) return void (lined = -1);
+        playing = false;
+        says();
+        err.textContent = `YouTube can't play this part (error ${e.data}). It may be private, restricted or gone. Go on with Next, or open the original.`;
+        // A video that its owner has taken away or closed for other sites is left out by itself.
+        const at = pos;
+        if (state.config.engine && [100, 101, 150].includes(e.data) && last + 1 < n)
+          setTimeout(() => mine === turn && pos === at && !playing && jump(last + 1), 1800);
+      }
+      function prepare() {
+        const host = h("div"),
+          box = h("div.tv.back", host);
+        screen.append(box);
+        spare = { box, ready: false };
+        const me = spare;
+        me.yt = new YT.Player(host, {
+          height: "100%",
+          width: "100%",
+          playerVars: { origin: location.origin, playsinline: 1 },
+          events: {
+            onReady: () => {
+              me.ready = true;
+              if (mine === turn && playing) line();
+            },
+            onStateChange: changed,
+            onAutoplayBlocked: blocked,
+            onError: broken,
+          },
+        });
+      }
     } catch {
       screen.replaceChildren(
         h("p", "YouTube's player can't be loaded here. Open the originals from the steps instead."),
@@ -884,7 +1023,7 @@ function play(r) {
       h(
         "div.ask",
         h("p", "This lesson plays in YouTube's own player. It loads when you press the button."),
-        cut("Load the player", load),
+        state.config.engine ? cut("Play the lesson", () => load(true)) : cut("Load the player", load),
       ),
     );
 
@@ -1029,6 +1168,6 @@ function play(r) {
   });
   mark(0);
   requestAnimationFrame(place);
-  if (!yt && starts === r.id) roll();
+  if (starts === r.id) yt ? load(true) : roll();
   starts = null;
 }

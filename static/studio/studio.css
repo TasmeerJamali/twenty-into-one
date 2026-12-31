@@ -537,12 +537,18 @@ code {
 .piece .still + .words {
   left: calc(var(--s) * 0.92 + 104px);
 }
-@container (max-width: 250px) {
+@container (max-width: 300px) {
   .piece .still {
     display: none;
   }
   .piece .still + .words {
     left: calc(var(--s) * 0.92) !important;
+  }
+}
+@container (max-width: 190px) {
+  .piece b {
+    font-size: 14.5px;
+    hyphens: auto;
   }
 }
 @container (max-width: 148px) {
@@ -1173,6 +1179,29 @@ progress::-moz-progress-bar {
 #screen {
   display: grid;
   place-items: center;
+}
+/* Two of YouTube's players take turns. Between them the tape goes by, in the colours of both steps. */
+.tv {
+  position: absolute;
+  inset: 0;
+}
+#screen:has(.tv) {
+  position: relative;
+  overflow: hidden;
+}
+.tv.back {
+  visibility: hidden;
+}
+.tv iframe {
+  position: absolute;
+  inset: 0;
+}
+.splice {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(112deg, var(--a) 49.7%, var(--b) 50.3%);
 }
 .ask {
   display: grid;
@@ -2328,6 +2357,44 @@ html:has(body.dim)::view-transition {
   animation: leave 0.15s ease-in both;
 }
 /* ---------- YouTube, asked for with a button ---------- */
+/* The tutorials the engine found, as they come in. Those it takes stay, the others go. */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(84px, 8.6vw, 132px), 1fr));
+  gap: 7px 3px;
+  margin: 24px var(--m) 0;
+}
+.wall i {
+  aspect-ratio: 16 / 9;
+  background: var(--ink-2) center / cover;
+  clip-path: polygon(13% 0, 100% 0, 87% 100%, 0 100%);
+  animation: come 0.45s calc(var(--k) * 16ms) var(--out) backwards;
+  transition:
+    opacity 0.3s,
+    transform 0.42s var(--out);
+}
+.wall .no {
+  opacity: 0.1;
+  transform: scale(0.86);
+}
+.wall .yes {
+  transform: translateY(-5px) scale(1.05);
+}
+@keyframes come {
+  from {
+    opacity: 0;
+    transform: translateY(22px) skewX(-12deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall i {
+    animation: none;
+  }
+}
+.starter small,
+.tube small {
+  max-width: 66ch;
+}
 .tube {
   display: grid;
   justify-items: start;

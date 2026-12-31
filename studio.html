@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; form-action 'self'; media-src 'self' blob: https://twenty-into-one-films.pages.dev https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; connect-src 'self' https://twenty-into-one-films.pages.dev">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' https://www.youtube.com; frame-src https://www.youtube.com; img-src 'self' https://i.ytimg.com; style-src 'self'; form-action 'self'; media-src 'self' blob: https://twenty-into-one-films.pages.dev https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; connect-src 'self' https://twenty-into-one-films.pages.dev https://twenty-into-one-engine.tasmeerjamali.workers.dev">
 <script src="/twenty-into-one/static/free/start.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Twenty into One</title>
@@ -21,7 +21,7 @@
     <svg viewBox="0 0 66 28" width="47" height="20" aria-hidden="true"><path d="M0 28 16.2 0h10L10 28zM14 28 30.2 0h10L24 28zM28 28 44.2 0 66 14z"/></svg><span>Twenty into One</span></a>
   <div class="tools">
     <button class="plate quiet" id="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 18" width="21" height="16" aria-hidden="true"><path d="M0 18 4 11h4l-4 7zM6 18l6-11h4l-6 11zM12 18 22 0h4l-10 18z"/></svg><span>Turn sound on</span></button>
-    <nav aria-label="Studio" hidden><button class="plate quiet" id="library" type="button">My lessons</button><button class="plate quiet" id="new" type="button" aria-label="Find a lesson">Find<span class="slim">a lesson</span></button></nav>
+    <nav aria-label="Studio" hidden><button class="plate quiet" id="library" type="button">My lessons</button><button class="plate quiet" id="new" type="button" aria-label="New lesson">New<span class="slim">lesson</span></button></nav>
   </div>
 </header>
 
@@ -34,7 +34,7 @@
     <form id="builder" autocomplete="off">
       <div class="asking">
         <h1><label for="topic">What do you want to learn?</label></h1>
-        <div class="blank"><input id="topic" type="text" maxlength="120" required placeholder="Git branches" enterkeyhint="search" spellcheck="false"><button type="button" id="exploreButton" hidden>Browse <b id="catalogCount"></b></button></div>
+        <div class="blank"><input id="topic" type="text" maxlength="120" required placeholder="How to tie a tie" enterkeyhint="search" spellcheck="false"><button type="button" id="exploreButton" hidden>Browse <b id="catalogCount"></b></button></div>
       </div>
       <div id="answer"></div>
 
@@ -88,7 +88,7 @@
 
   <!-- ---------- the shelf ---------- -->
   <section id="shelf" hidden>
-    <div class="head"><h1>My lessons</h1><p id="shelfNotice">The lessons you opened, in this browser only. Each one can be downloaded.</p>
+    <div class="head"><h1>My lessons</h1><p id="shelfNotice">The lessons you opened, in this browser only.</p>
       <div id="accountBar" hidden><button type="button" class="line" id="manageKeys"><span id="memberName">Passkeys</span></button><button type="button" class="line" id="signout">Sign out</button></div></div>
     <ul id="list"></ul>
   </section>
@@ -116,10 +116,12 @@
 
 <dialog id="policy" class="label" aria-labelledby="policyTitle">
   <button type="button" class="line close" id="closePolicy">Close</button><h2 id="policyTitle">Privacy and storage</h2>
-  <p>This site has no accounts, no cookies, no advertising and follows nobody around. What you type is looked up in your own browser and sent to nobody.</p>
+  <p>This site has no accounts, no cookies of its own and no advertising of its own.</p>
+  <p>It uses YouTube API Services. When you ask for a lesson, your question goes to this site's engine at Cloudflare. The engine sends it to YouTube's search and to a language model at Cloudflare that picks the parts. The question and its answer are kept for 28 days, so that the next one who asks the same has it at once. Who asked is not kept: your address is only counted for one day, as a number that nobody can read back, so that one person can't use up everybody's searches.</p>
+  <p>The pictures of the videos and YouTube's own player come from Google, the player only when you press Watch. YouTube may set cookies there, show ads and count the view, as it does on YouTube itself. By asking YouTube here you agree to <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube's Terms of Service</a>. What Google does with the data stands in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
   <p>The list under My lessons is kept in this browser only. Take a lesson off it, or clear this site's data in your browser, and it is gone.</p>
   <p>The pages and films are delivered by GitHub and Cloudflare. Like every host they see your address and which file you ask for. Their privacy policies: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a>.</p>
-  <p>The lessons are shortened and re-cut from lectures that their teachers at Harvard and MIT share under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, and are free to use under the same licence. Every lesson names its teachers and links to the full lectures. The teachers and their universities have nothing to do with this site and do not endorse it.</p>
+  <p>The finished lessons on the shelf are shortened and re-cut from lectures that their teachers at Harvard and MIT share under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, and are free to use under the same licence. Every lesson names its teachers and links to the full lectures. The teachers and their universities have nothing to do with this site and do not endorse it.</p>
   <p>Questions, or something should be removed: <a href="https://github.com/TasmeerJamali">https://github.com/TasmeerJamali</a>.</p>
 </dialog>
 </body>

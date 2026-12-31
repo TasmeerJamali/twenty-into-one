@@ -23,7 +23,7 @@ function show(place, id) {
     $("library").setAttribute("aria-current", place === "shelf" ? "page" : "false");
     $("new").setAttribute("aria-current", place === "compose" ? "page" : "false");
     say();
-    title({ compose: state.config?.free ? "Find a lesson" : "New lesson", shelf: "My lessons" }[place]);
+    title({ compose: state.config?.free && !state.config.engine ? "Find a lesson" : "New lesson", shelf: "My lessons" }[place]);
     scrollTo(0, 0);
     if (place !== "compose") $("main").focus({ preventScroll: true }); // the button you came from is gone
   };

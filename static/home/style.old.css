@@ -1,0 +1,1050 @@
+/* One rule for the whole site: colour means "which tutorial this came from", and nothing else is coloured.
+   One shape: the 60 degree cut. Its lean is height x tan(30) = 0.577 of the height, on the tapes, the
+   buttons and the timeline alike. See DESIGN.md for the numbers. */
+@font-face {
+  font-family: "Mona Sans";
+  src: url(fonts/mona-sans.woff2) format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Mono";
+  src: url(fonts/plex-mono.woff2) format("woff2");
+  font-display: swap;
+}
+:root {
+  --page: #dfe2df;
+  --ink: #161514;
+  --ink-2: #4e5153;
+  --paper: #f5f6f3; /* ink on page 14.0:1, ink-2 on page 6.1:1 */
+  --lean: 0.5774;
+  --u: min(6.25vw, 11.11vh); /* --u: one unit of the 3D page, set by stage.js */
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  background: var(--page);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font:
+    430 18px/1.45 "Mona Sans",
+    system-ui,
+    sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+ol {
+  list-style: none;
+  padding: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+.skip {
+  position: fixed;
+  left: 24px;
+  top: -80px;
+  z-index: 30;
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 18px;
+}
+.skip:focus {
+  top: 16px;
+}
+/* the plates lie over paper and over the dark player: a ring that shows on both */
+.bar .plate:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 0;
+  box-shadow: 0 0 0 7px var(--ink);
+}
+
+/* ---------- the header: two cut plates that stay readable on any tape ---------- */
+.bar {
+  --pad: clamp(8px, calc(0.14 * var(--u)), 18px);
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--pad) clamp(12px, 2vw, 28px);
+  pointer-events: none;
+} /* sits clear of the top track */
+.tools {
+  display: flex;
+}
+.plate {
+  --h: clamp(34px, calc(0.4 * var(--u)), 42px);
+  --s: calc(var(--h) * var(--lean));
+  position: relative;
+  isolation: isolate;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--h);
+  padding: 0 calc(var(--s) + 2px);
+  font-size: 15px;
+  font-weight: 620;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #fff;
+}
+.plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  clip-path: polygon(var(--s) 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%);
+}
+/* The plates lie into each other. Cut to their own shape, each one is pressed only where it is seen. */
+.plate:not(:focus-visible) {
+  clip-path: polygon(var(--s) 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%);
+}
+.plate svg {
+  fill: currentColor;
+  flex: none;
+}
+.plate.quiet {
+  color: var(--ink);
+}
+.plate.quiet::before {
+  background: var(--paper);
+}
+.tools .plate + .plate {
+  margin-left: calc(4px - var(--s));
+}
+.plate.quiet:hover::before {
+  background: #fff;
+}
+.plate.quiet,
+.plate.quiet::before {
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+/* Where the page moves, whatever slides up is gone before it reaches the plates (chapters.js). */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0 -14px; /* from above the edge: Firefox scrolls by parts of a pixel and would show a line there */
+  z-index: -1;
+  background: linear-gradient(var(--page) calc(100% - 14px - var(--pad)), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.bar.onpage::before {
+  opacity: 1;
+  transition-duration: 0.08s;
+}
+
+/* ---------- the main action: a piece with its cut still open; pointing at it closes the splice ---------- */
+.cut {
+  --h: 58px;
+  --s: calc(var(--h) * var(--lean));
+  --end: 32px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: var(--h);
+  padding: 0 calc(var(--s) + var(--end) + 4px) 0 calc(var(--s) + 2px);
+  font-size: 19px;
+  font-weight: 660;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #fff;
+}
+.cut::before,
+.cut::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: -1;
+  background: var(--ink);
+  clip-path: polygon(var(--s) 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%);
+}
+.cut::before {
+  left: 0;
+  right: var(--end);
+}
+.cut::after {
+  right: 0;
+  width: calc(var(--end) - 6px + var(--s));
+  transition: transform 0.28s var(--out);
+}
+.cut:hover::after,
+.cut:focus-visible::after {
+  transform: translateX(-6px);
+}
+.cut:active::after {
+  transform: translateX(-9px);
+  transition-duration: 0.08s;
+}
+.slim,
+.hint {
+  display: none;
+}
+.line {
+  font-weight: 560;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+}
+.line:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* ---------- the stage: the page is the floor the tapes fly over ---------- */
+.stage {
+  height: 818vh;
+}
+.stage,
+.pin {
+  background: var(--page);
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+}
+.stage.dark,
+.dark .pin {
+  background: var(--ink);
+  color: #f2f3f0;
+}
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+}
+.probe {
+  position: absolute;
+  width: 1px;
+  height: 100vh;
+  visibility: hidden;
+} /* the scene is sized to this: a phone's sliding toolbar never rescales it */
+.hero,
+.verdict,
+.marks,
+.tape {
+  position: absolute;
+  left: 50%;
+  top: 50vh;
+}
+.hero {
+  z-index: 1;
+  will-change: transform;
+}
+h1 {
+  position: absolute;
+  left: calc(-7.68 * var(--u));
+  top: calc(-1.2 * var(--u));
+  font-size: calc(2.5 * var(--u));
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 0.85;
+  letter-spacing: -0.022em;
+  white-space: nowrap;
+}
+.pitch {
+  position: absolute;
+  left: calc(-7.56 * var(--u));
+  top: calc(-3.42 * var(--u));
+  width: clamp(300px, calc(5.7 * var(--u)), 560px);
+}
+.pitch p {
+  font-size: clamp(16px, calc(0.222 * var(--u)), 24px);
+  line-height: 1.38;
+  font-weight: 480;
+  text-wrap: pretty;
+}
+/* a blank tape to write the question on, spliced to the button */
+.question {
+  --h: 58px;
+  --s: calc(var(--h) * var(--lean));
+  display: flex;
+  margin-top: clamp(12px, calc(0.22 * var(--u)), 24px);
+  filter: drop-shadow(0 8px 9px rgb(40 46 42 / 0.2));
+}
+.question input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--h);
+  padding: 0 calc(var(--s) + 4px) 0 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%);
+  color: var(--ink);
+  font: inherit;
+  font-size: 19px;
+  font-weight: 640;
+  outline: 0;
+  appearance: none;
+}
+.question input::placeholder {
+  color: rgb(22 21 20 / 0.62);
+  font-weight: 520;
+}
+.question input:focus {
+  background:
+    linear-gradient(var(--ink), var(--ink)) bottom / 100% 4px no-repeat,
+    #fff;
+}
+.question .cut {
+  --h: inherit;
+  margin-left: calc(5px - var(--s));
+}
+.brief {
+  display: none;
+}
+.pitch {
+  container-type: inline-size;
+}
+.pitch.under-440 .full {
+    display: none;
+  }
+.pitch.under-440 .brief {
+    display: inline;
+  }
+.go {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin: clamp(10px, calc(0.17 * var(--u)), 18px) 0 0;
+  white-space: nowrap;
+}
+/* The still's <picture> needs a box of its own: the soft sides of a narrow screen (.narrow) are a mask on it, and a mask
+   on a box of no size hides everything. */
+#still {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+#still img {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50vh;
+  width: calc(20 * var(--u));
+  height: calc(12.5 * var(--u));
+  max-width: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#reel {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+}
+.pin.live #still {
+  visibility: hidden;
+}
+.pin.narrow #reel,
+.pin.narrow #still {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent var(--edge),
+    #000 calc(var(--edge) + var(--u)) calc(100% - var(--edge) - var(--u)),
+    transparent calc(100% - var(--edge))
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent var(--edge),
+    #000 calc(var(--edge) + var(--u)) calc(100% - var(--edge) - var(--u)),
+    transparent calc(100% - var(--edge))
+  );
+}
+/* A window that is nearly square is higher than the picture. */
+.pin.low #reel,
+.pin.low #still {
+  -webkit-mask-image: linear-gradient(
+    transparent var(--rim),
+    #000 calc(var(--rim) + var(--u)) calc(100% - var(--rim) - var(--u)),
+    transparent calc(100% - var(--rim))
+  );
+  mask-image: linear-gradient(
+    transparent var(--rim),
+    #000 calc(var(--rim) + var(--u)) calc(100% - var(--rim) - var(--u)),
+    transparent calc(100% - var(--rim))
+  );
+}
+
+/* pointing at a repeated frame lights the same frame on every tape */
+.marks {
+  z-index: 4;
+  pointer-events: none;
+}
+.marks i {
+  position: absolute;
+  border-radius: calc(0.075 * var(--u));
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 6px var(--ink);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.marks[data-on="hello"] .hello,
+.marks[data-on="recap"] .recap,
+.marks i.one {
+  opacity: 1;
+}
+
+.verdict {
+  z-index: 3;
+  pointer-events: none; /* it waits, unseen, over the first screen's buttons */
+  left: calc(50% - 7.66 * var(--u));
+  top: calc(50vh - 2.98 * var(--u));
+  font-size: calc(1.5 * var(--u));
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 0.95;
+  letter-spacing: -0.022em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.3s,
+    transform 0.5s var(--out);
+}
+.joined .verdict {
+  opacity: calc(1 - var(--a, 0));
+  transform: translateY(calc(var(--a, 0) * -0.7 * var(--u)));
+  transition: none;
+}
+.joined:not(.dark *) .verdict {
+  transition:
+    opacity 0.3s,
+    transform 0.5s var(--out);
+}
+.tape {
+  z-index: 4;
+  visibility: hidden;
+}
+.joined .tape {
+  visibility: visible;
+}
+.joined #reel,
+.joined #still {
+  visibility: hidden;
+}
+.tape button {
+  position: absolute;
+  display: block;
+  transition:
+    transform 0.34s var(--out),
+    filter 0.34s var(--out);
+}
+.tape span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+}
+.tape .cast {
+  filter: drop-shadow(0 calc(0.03 * var(--u)) calc(0.03 * var(--u)) rgb(24 32 42 / 0.32));
+  transition: filter 0.34s var(--out);
+} /* the shadow belongs to the tape, not to the words beside it */
+.tape button:is(.point, :focus-visible) {
+  z-index: 1;
+  transform: translateY(calc(-0.16 * var(--u))) rotate(-0.6deg);
+}
+.tape button:is(.point, :focus-visible) .cast {
+  filter: drop-shadow(0 calc(0.24 * var(--u)) calc(0.16 * var(--u)) rgb(24 32 42 / 0.3));
+}
+.dark .tape .cast {
+  filter: none !important;
+}
+.head {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+/* lights down: the tape is the timeline, the piece that plays stays lit */
+.dark .head {
+  opacity: 1;
+}
+.dark .tape button {
+  filter: brightness(0.5) saturate(0.85);
+}
+.dark .tape button:is([aria-current], .point, :focus-visible) {
+  filter: none;
+}
+.dark :focus-visible {
+  outline-color: #fff;
+}
+.screen {
+  position: absolute;
+  z-index: 3;
+  visibility: hidden;
+  opacity: 0;
+}
+.screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(0.09 * var(--u));
+  background: #000;
+  cursor: pointer;
+}
+.play {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  color: var(--ink);
+}
+.play::before,
+.play::after {
+  background: #fff;
+}
+.playing .play {
+  opacity: 0;
+  pointer-events: none;
+}
+.playing .play:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.foot {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  left: calc(50% - 7.6 * var(--u));
+  right: calc(50% - 7.6 * var(--u));
+  top: calc(50vh + 3.93 * var(--u));
+  height: calc(0.5 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: clamp(16px, calc(0.235 * var(--u)), 25px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.clock {
+  opacity: 0;
+  transition: opacity 0.25s;
+  white-space: nowrap;
+}
+.counting .clock {
+  opacity: 1;
+}
+.clock b {
+  display: inline-block;
+  min-width: 2.1em;
+  text-align: right;
+  font-weight: 780;
+}
+.clock span {
+  font-weight: 480;
+}
+#say {
+  min-height: 1.2em;
+}
+#say.swap {
+  animation: swap 0.2s var(--out);
+}
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+.tag {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px 8px 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 580;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.tag.on {
+  opacity: 1;
+}
+.tag i {
+  width: 22px;
+  height: 16px;
+  background: var(--c);
+  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+
+/* Wide, but not very: the words stand on the headline instead of hanging from a fixed height, so they never meet it.
+   The headline steps down to make them room, and they lie on the tapes. */
+@media (min-aspect-ratio: 21/20) and (max-aspect-ratio: 3/2) and (min-height: 461px) {
+  .hero {
+    z-index: 3;
+  }
+  h1 {
+    top: calc(-0.5 * var(--u));
+  }
+  .pitch {
+    top: auto;
+    bottom: calc(0.5 * var(--u) + 14px);
+  }
+}
+
+/* ---------- the same page turned for a phone: tapes run down the screen ---------- */
+@media (max-aspect-ratio: 21/20) {
+  :root {
+    --u: max(6.25vh, 9.09vw);
+  }
+  #still img {
+    width: calc(9.5 * var(--u));
+    height: calc(16 * var(--u));
+  }
+  .tape button:is(.point, :focus-visible) {
+    transform: translateX(calc(0.1 * var(--u)));
+  }
+  .play {
+    left: 12px;
+    bottom: 12px;
+  }
+  /* Headline and pitch are one column that stands on the scroll hint. The first spacer puts the headline just under the
+     middle; where the words need more room it gives way and the headline rides up into the tapes, never onto the words. */
+  .hero {
+    --floor: 66px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: var(--floor);
+    pointer-events: none;
+  }
+  .hero::before {
+    content: "";
+    flex: 0 1 calc(50vh + 0.95 * var(--u));
+  }
+  .hero::after {
+    content: "";
+    order: 1;
+    flex: 1 0 clamp(10px, calc(0.24 * var(--u)), 24px);
+  }
+  h1 {
+    position: static;
+    flex: none;
+    margin-left: calc(50% - 3.42 * var(--u));
+    font-size: min(calc(1.8 * var(--u)), calc((100vw - 40px) / 3.45)); /* very tall and narrow: the width decides */
+    pointer-events: auto;
+  }
+  .pitch {
+    position: relative;
+    order: 2;
+    flex: none;
+    left: auto;
+    top: auto;
+    margin-left: max(calc(50% - 3.36 * var(--u)), 24px);
+    width: min(calc(6.9 * var(--u)), calc(100vw - 48px));
+    pointer-events: auto;
+  }
+  .pitch p {
+    font-size: clamp(15px, calc(0.32 * var(--u)), 20px);
+    line-height: 1.34;
+  }
+  .question {
+    --h: 50px;
+    margin-top: calc(0.24 * var(--u));
+  }
+  .question input {
+    font-size: 17px;
+  }
+  .go {
+    gap: 18px;
+    margin-top: 10px;
+  }
+  .cut {
+    --h: 50px;
+    --end: 26px;
+    font-size: 17px;
+  }
+  .line {
+    font-size: 16px;
+  }
+  .wide {
+    display: none;
+  }
+  .slim {
+    display: inline;
+  }
+  .verdict {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tape b {
+    position: absolute;
+    left: calc(100% + 16px);
+    top: 50%;
+    transform: translateY(-50%) scale(var(--names, 1));
+    transform-origin: left center;
+    text-align: left;
+    font-size: clamp(21px, 5.9vw, 40px);
+    font-weight: 760;
+    font-stretch: 90%;
+    line-height: 1.04;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  .tape small {
+    display: block;
+    margin-top: 5px;
+    font-size: clamp(15px, 3.9vw, 21px);
+    font-weight: 480;
+    font-stretch: 100%;
+    letter-spacing: 0;
+    opacity: 0.72;
+  }
+  .foot {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    height: auto;
+    min-height: 62px;
+    padding: 12px 20px max(12px, env(safe-area-inset-bottom));
+    background: var(--page);
+    font-size: 17px;
+  }
+  .resting .foot,
+  .joined .foot {
+    background: none;
+  }
+}
+/* On a tablet or a square screen the headline is big enough to lose whole letters under a roll: there the words lie on
+   the tapes. On a phone the tapes keep flying over them. */
+@media (max-aspect-ratio: 21/20) and (min-width: 600px) {
+  .hero {
+    z-index: 3;
+  }
+}
+/* On a phone they step in front with the first movement, so the headline and the field stay whole on their way out. */
+@media (max-aspect-ratio: 21/20) {
+  .hero.lifted {
+    z-index: 3;
+  }
+}
+/* phones: the scroll hint moves up beside the button, and the words stand on the bottom edge */
+@media (max-aspect-ratio: 21/20) and (max-width: 599px) {
+  .hero {
+    --floor: clamp(18px, 4vh, 38px);
+  }
+  h1 {
+    margin-left: 20px;
+  }
+  .pitch {
+    margin-left: 22px;
+    width: calc(100vw - 44px);
+  }
+  .go .line {
+    display: none;
+  }
+  .hint {
+    display: inline;
+    font-size: 16px;
+    font-weight: 580;
+  }
+  .resting #say {
+    visibility: hidden;
+  }
+}
+@media (max-aspect-ratio: 21/20) and (max-height: 700px) {
+  .cut,
+  .question {
+    --h: 46px;
+  }
+  .question {
+    margin-top: 10px;
+  }
+  .go {
+    display: none;
+  }
+  .foot {
+    min-height: 52px;
+    padding: 8px 20px;
+    font-size: 16px;
+  }
+}
+@media (max-aspect-ratio: 21/20) and (max-height: 600px) {
+  .pitch p {
+    font-size: 14px;
+    line-height: 1.28;
+  }
+  @media (max-width: 599px) {
+    .hero {
+      --floor: 14px; /* wider than a phone, the hint keeps the bottom line and the words stay above it */
+    }
+  }
+  .cut,
+  .question {
+    --h: 42px;
+    font-size: 16px;
+  }
+  .question {
+    margin-top: 8px;
+  }
+  .hint {
+    font-size: 15px;
+  }
+}
+@media (max-width: 375px) {
+  .go {
+    gap: 12px;
+  }
+  .hint {
+    font-size: 15px;
+  }
+}
+@media (max-width: 345px) {
+  .hint {
+    display: none;
+  }
+}
+/* a phone on its side */
+@media (min-aspect-ratio: 21/20) and (max-height: 460px) {
+  #studio,
+  .wide {
+    display: none;
+  }
+  .slim {
+    display: inline;
+  }
+  .pitch {
+    top: calc(47px - 50vh);
+    width: 316px;
+  }
+  .pitch p {
+    font-size: 14px;
+    line-height: 1.28;
+  }
+  .go {
+    display: none;
+  }
+  .question {
+    margin-top: 7px;
+  }
+  .question input {
+    font-size: 16px;
+  }
+  .question,
+  .question .cut {
+    --h: 38px;
+    --end: 22px;
+    font-size: 15px;
+  }
+  .line {
+    font-size: 14px;
+  }
+}
+
+/* ---------- the last section: point at the button and five tapes part along one cut ---------- */
+.end {
+  padding: clamp(72px, 9vw, 150px) 0 clamp(36px, 4vw, 64px);
+  overflow: hidden;
+}
+.ask,
+.note {
+  margin-inline: clamp(20px, 6vw, 120px);
+}
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 34px 48px;
+}
+.end h2 {
+  max-width: 17ch;
+  text-wrap: balance;
+  font-size: clamp(42px, 6.6vw, 112px);
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 0.92;
+  letter-spacing: -0.022em;
+}
+.big {
+  --h: 74px;
+  --end: 42px;
+  font-size: 24px;
+  margin-bottom: 0.4em;
+}
+.tracks {
+  --wide: max(100vw, 860px);
+  --tall: calc(var(--wide) * 0.408);
+  --half: calc(var(--tall) * 0.2887);
+  --cut: calc(50% + var(--wide) * -0.0882); /* the one place a 60 degree cut misses all five kept cards */
+  position: relative;
+  height: var(--tall);
+  margin-top: clamp(28px, 3.4vw, 56px);
+}
+.near .tracks i {
+  background-image: url(img/rows.webp);
+  background-image: image-set(url(img/rows.avif) type("image/avif"), url(img/rows.webp) type("image/webp"));
+}
+.tracks i {
+  position: absolute;
+  inset: 0 -40px;
+  background: center / var(--wide) auto no-repeat;
+  transition: transform 0.5s var(--out);
+}
+.tracks i:first-child {
+  clip-path: polygon(0 0, calc(var(--cut) + var(--half)) 0, calc(var(--cut) - var(--half)) 100%, 0 100%);
+}
+.tracks i:last-child {
+  clip-path: polygon(
+    calc(var(--cut) + var(--half)) 0,
+    100% 0,
+    100% 100%,
+    calc(var(--cut) - var(--half)) 100%
+  );
+}
+.tracks.open i:first-child {
+  transform: translateX(-26px);
+}
+.tracks.open i:last-child {
+  transform: translateX(26px);
+}
+.note {
+  margin-top: clamp(28px, 3.4vw, 56px);
+  max-width: 62ch;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .bar {
+    --pad: 12px;
+    padding: var(--pad);
+  }
+  .plate {
+    --h: 38px;
+    font-size: 14px;
+  }
+  #studio {
+    display: none;
+  }
+  .brand svg {
+    width: 40px;
+  }
+  .big {
+    --h: 62px;
+    --end: 34px;
+    font-size: 20px;
+    margin-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    height: 382vh;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+@media (max-aspect-ratio: 21/20) and (max-width: 375px) {
+  .plate {
+    gap: 8px;
+  }
+  .brand svg {
+    width: 36px;
+  }
+  .tools {
+    margin-left: -14px;
+  }
+} /* the two plates lean the same way, so one can tuck under the other */
+@media (max-aspect-ratio: 21/20) and (max-width: 345px) {
+  .bar {
+    padding: 12px 8px;
+  }
+  .plate {
+    --h: 36px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .brand svg {
+    width: 30px;
+  }
+}
+
+/* Windows' own high contrast takes backgrounds away, and with them the mark of the field you are in. */
+@media (forced-colors: active) {
+  .question input:focus {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Safari before 16 doesn't know "clip", Safari before 15.4 no dialogs. See start.js. */
+@supports not (overflow: clip) {
+  html {
+    overflow-x: hidden;
+  }
+}
+dialog:not([open]) {
+  display: none;
+}
+@supports not (height: 1svh) {
+  dialog[open] {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    margin: auto;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+}

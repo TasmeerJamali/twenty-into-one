@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; form-action 'self'; media-src 'self' blob: https://twenty-into-one-films.pages.dev https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; connect-src 'self' https://twenty-into-one-films.pages.dev">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' https://www.youtube.com; frame-src https://www.youtube.com; img-src 'self' https://i.ytimg.com; style-src 'self'; form-action 'self'; media-src 'self' blob: https://twenty-into-one-films.pages.dev https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; connect-src 'self' https://twenty-into-one-films.pages.dev https://twenty-into-one-engine.tasmeerjamali.workers.dev">
 <script src="/twenty-into-one/static/free/start.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Twenty into One</title>
-<meta name="description" content="Type a topic and watch one short lesson, cut from the best parts of free Harvard and MIT lectures. 842 lessons, free, no account, no ads.">
+<meta name="description" content="Type any topic. It searches YouTube, takes the best part for each step and plays them as one short lesson. Free, no account.">
 <meta property="og:title" content="Twenty into One: watch it once">
-<meta property="og:description" content="842 short lessons, cut from 632 hours of free Harvard and MIT lectures. Free, no account, no ads.">
+<meta property="og:description" content="Type any topic. It searches YouTube, takes the best part for each step and plays them as one short lesson. Free, no account.">
 <meta property="og:image" content="https://tasmeerjamali.github.io/twenty-into-one/static/free/share.jpg">
 <meta property="og:url" content="https://tasmeerjamali.github.io/twenty-into-one/">
 <link rel="canonical" href="https://tasmeerjamali.github.io/twenty-into-one/">
@@ -37,7 +37,7 @@
     <svg viewBox="0 0 66 28" width="47" height="20" aria-hidden="true"><path d="M0 28 16.2 0h10L10 28zM14 28 30.200 0h10L24 28zM28 28 44.200 0 66 14z"/></svg><span>Twenty into One</span></a>
   <div class="tools">
     <button class="plate quiet" id="sound" type="button" aria-pressed="false">Turn sound on</button>
-    <a class="plate quiet" id="studio" href="/twenty-into-one/studio">Find a lesson</a>
+    <a class="plate quiet" id="studio" href="/twenty-into-one/studio#new">Make a lesson</a>
   </div>
 </header>
 
@@ -48,10 +48,10 @@
       <div class="hero" id="hero">
         <h1>Watch it<br>once.</h1>
         <div class="pitch">
-          <p>Type a topic. It finds the best take on each step in hours of free lectures and plays them as one lesson.</p>
+          <p>Type a topic. It searches YouTube, finds the best take on each step and plays them as one lesson.</p>
           <form class="question" id="ask" action="/twenty-into-one/studio" method="get" data-quiet>
-            <input id="topic" type="text" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Recursion, chain rule…" aria-label="What do you want to learn?">
-            <button class="cut" type="submit"><span class="full">Find the lesson</span><span class="brief">Go</span></button>
+            <input id="topic" type="text" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Tie a tie, React hooks…" aria-label="What do you want to learn?">
+            <button class="cut" type="submit"><span class="full">Make the lesson</span><span class="brief">Go</span></button>
           </form>
           <div class="go">
             <a class="line" href="#lesson"><span class="wide">Watch a 40-second example</span><span class="slim">Watch an example</span></a>
@@ -130,9 +130,9 @@
     </article>
     <ul class="plain">
       <li id="hours" hidden></li>
-            <li>If there is no lesson on your topic, it says so.</li>
-      <li>Every lesson can be downloaded, with its captions.</li>
-      <li>No account, no cookies, no ads. What you type never leaves your browser.</li>
+      <li>If nothing fits your topic, it says so and makes nothing.</li>
+      <li>The pieces play in YouTube's own player, so their makers keep their views.</li>
+      <li>No account. Your question goes to YouTube's search without your name.</li>
     </ul>
   </section>
 
@@ -154,13 +154,13 @@
   <section class="end" id="end">
     <div class="ask">
       <h2>Have a few tabs open on the same thing?</h2>
-      <a class="cut big" href="/twenty-into-one/studio#new">Find a lesson</a>
+      <a class="cut big" href="/twenty-into-one/studio#new">Make a lesson</a>
     </div>
     <div class="tracks" id="tracks" aria-hidden="true"><i></i><i></i></div>
     <div class="note">
       <p>The CSS lesson, the Python lesson and the twenty clips on this page are the app's own. The tapes were modelled and rendered in Blender.</p>
       <p>Lecture pictures and sound: <a href="https://www.py4e.com/lessons/loops">Python for Everybody, Loops and Iteration</a>, parts 1 to 4, copyright Charles R. Severance, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shown as short edited excerpts. No endorsement implied. Tape, scissors and cassette recordings: <a href="https://bigsoundbank.com/">BigSoundBank</a>, CC0.</p>
-      <p id="freely" hidden>The lessons are cut from lectures that <a href="https://cs50.harvard.edu/x/license/">Harvard's CS50</a> and <a href="https://ocw.mit.edu/">MIT OpenCourseWare</a> share under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA</a>. Every lesson names its teachers and links to the full lectures. They have nothing to do with this app.</p>
+      <p id="freely" hidden>The finished lessons on the shelf are cut from lectures that <a href="https://cs50.harvard.edu/x/license/">Harvard's CS50</a> and <a href="https://ocw.mit.edu/">MIT OpenCourseWare</a> share under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA</a>. Every lesson names its teachers and links to the full lectures. They have nothing to do with this app.</p>
       <p><a href="/twenty-into-one/privacy">Privacy and storage</a></p>
     </div>
   </section>
