@@ -344,8 +344,8 @@ const loadYT = () =>
     only get YouTube's script early and see its still picture there. */
 let warmed = null;
 /** How long a player may take to its first picture. While an advert runs YouTube never says that it plays, it stays at -1: after
-    two seconds that rests. At 3 a video is only loading, and a slow connection gets its time. */
-const PATIENCE = { "-1": 2200, 3: 4500 };
+    three seconds that rests. At 3 a video is only loading, and a slow connection gets its time. */
+const PATIENCE = { "-1": 3000, 3: 4500 };
 export function warm(chapters, place, open) {
   cool();
   if (!Element.prototype.moveBefore || navigator.vendor.startsWith("Apple")) return void loadYT().catch(() => {});
@@ -870,6 +870,8 @@ function play(r) {
         player.seekTo(opt.startSeconds, true);
         player.playVideo();
       } else handOver(i, into, opt, gone);
+      // A player that has waited doesn't tell that it goes on waiting. Nobody should sit before a black picture without a word.
+      setTimeout(() => pos === i && going && !playing && !err.textContent && (err.textContent = "Waiting for YouTube…"), 1500);
     } else {
       withdraw();
       player.cueVideoById(opt);
