@@ -1258,7 +1258,7 @@ progress::-moz-progress-bar {
 }
 .guidePlan:has(.starts) {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(440px, 36vw);
+  grid-template-columns: minmax(0, 1fr) auto;
   column-gap: clamp(24px, 4vw, 64px);
   align-items: start;
   align-content: start;
@@ -1272,6 +1272,7 @@ progress::-moz-progress-bar {
 .guidePlan > .starts {
   grid-column: 2;
   grid-row: 3 / span 8;
+  width: clamp(356px, 31vw, 560px);
   margin: 24px var(--m) 0 0;
 }
 @media (max-width: 980px) {
@@ -1281,6 +1282,7 @@ progress::-moz-progress-bar {
   .guidePlan > .starts {
     grid-column: 1;
     grid-row: 2;
+    width: auto;
     margin: 0 var(--m) 20px;
   }
 }
