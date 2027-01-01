@@ -339,24 +339,36 @@ const loadYT = () =>
         }, 12000);
       }));
 
-/** The first player, made ready while the plan is on the screen, so that the lesson starts when it is opened. It shows nothing
-    and plays nothing. Browsers that can't move it into the lesson without loading it again only get YouTube's script early. */
+/** The first video stands beside the plan, loaded and resting on its first picture, so the lesson is ready before it is opened.
+    place: where it stands. open: somebody has pressed play in it. Browsers that can't move a player without loading it again
+    only get YouTube's script early and see its still picture there. */
 let warmed = null;
-export function warm(chapters) {
+export function warm(chapters, place, open) {
   cool();
-  const [{ video, start }] = chapters;
-  let { end } = chapters[0];
+  if (!Element.prototype.moveBefore || navigator.vendor.startsWith("Apple")) return void loadYT().catch(() => {});
+  const [{ video, start }] = chapters,
+    me = (warmed = { video, start, ready: false, rested: false, on: null, from: null });
+  let { end } = chapters[0],
+    late = 0;
   for (const c of chapters.slice(1)) {
     if (c.video !== video || Math.abs(c.start - end) > 0.001) break;
     end = c.end;
   }
-  if (!Element.prototype.moveBefore || navigator.vendor.startsWith("Apple")) return void loadYT().catch(() => {});
-  const me = (warmed = { video, start, ready: false, on: null });
   loadYT().then(() => {
-    if (warmed !== me) return;
+    if (warmed !== me || !place.isConnected) return;
     const host = h("div");
-    me.box = h("div.tv.warm", host);
-    document.body.append(me.box);
+    me.box = h("div.tv", host);
+    place.append(me.box);
+    // It only loads where it is mostly in sight, without a sound, and stops at its first picture, or at the first of an advert.
+    const look = new IntersectionObserver(
+      ([e]) => {
+        if (e.intersectionRatio < 0.6 || !me.ready || me.loads || me.on) return;
+        me.loads = true;
+        me.yt.mute();
+        me.yt.playVideo();
+      },
+      { threshold: [0, 0.6, 0.9] },
+    );
     me.yt = new YT.Player(host, {
       height: "100%",
       width: "100%",
@@ -366,18 +378,31 @@ export function warm(chapters) {
           me.ready = true;
           me.yt.cueVideoById({ videoId: video, startSeconds: start, endSeconds: end + 2 });
         },
-        onStateChange: (e) => me.on?.onStateChange(e),
+        onStateChange: (e) => {
+          if (me.on) return me.on.onStateChange(e);
+          clearTimeout(late);
+          if (e.data === 5) look.observe(place); // it has the video, so it can be told to load
+          else if (e.data === 1) {
+            if (me.rested) return open();
+            me.rested = true;
+            me.yt.pauseVideo();
+          } else if (me.loads && e.data !== 2) late = setTimeout(() => !me.on && me.yt.getPlayerState() !== 1 && me.yt.pauseVideo(), 900);
+        },
         onAutoplayBlocked: (e) => me.on?.onAutoplayBlocked(e),
         onError: (e) => me.on?.onError(e),
       },
     });
+    me.end = () => (look.disconnect(), clearTimeout(late));
   }, () => {});
 }
 export function cool() {
+  warmed?.end?.();
   warmed?.yt?.destroy?.();
   warmed?.box?.remove();
   warmed = null;
 }
+/** The lesson is being opened: from here it will fly onto the stage. */
+export const lift = () => warmed?.box && (warmed.from = warmed.box.getBoundingClientRect());
 
 /** Beside the steps, the picture is as large as lets it, the tape and the controls fit the window: what a long title or a
     second line of credit takes is measured, not assumed. Set before the first paint, so nothing moves. */
@@ -824,7 +849,10 @@ function play(r) {
       const waits = spare?.out && lined === i && !into;
       if (!state.config.engine || !begun) {
         begun = true;
-        if (warmStart === opt.startSeconds) player.playVideo();
+        if (warmStart === opt.startSeconds) {
+          player.unMute();
+          player.playVideo();
+        }
         else {
           err.textContent = "Loading the next part from YouTube…";
           player.loadVideoById(opt);
@@ -1216,15 +1244,18 @@ function play(r) {
           onError: broken,
         },
         w = warmed;
-      if (w?.ready && w.video === sources[cuts[0].source].video && !wanted) {
+      if (w?.ready && w.box.isConnected && w.video === sources[cuts[0].source].video && !wanted) {
         warmed = null;
+        w.end();
+        w.on = events;
         screen.replaceChildren();
-        screen.moveBefore(w.box, null);
-        w.box.classList.remove("warm");
+        screen.moveBefore(w.box, null); // without loading it again
         side = w.box;
         player = w.yt;
-        w.on = events;
         warmStart = w.start;
+        const a = screen.getBoundingClientRect();
+        if (w.from && !calm.matches)
+          side.animate([{ transform: `translate(${w.from.x - a.x}px, ${w.from.y - a.y}px) scale(${w.from.width / a.width})` }, { transform: "none" }], { duration: 560, easing: "cubic-bezier(.3,1.14,.4,1)" });
         queueMicrotask(events.onReady);
       } else {
         cool();

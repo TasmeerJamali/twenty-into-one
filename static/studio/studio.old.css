@@ -1240,14 +1240,43 @@ progress::-moz-progress-bar {
 .tv.back {
   visibility: hidden;
 }
-/* The first player while it is made ready, before there is a stage for it. */
-.tv.warm {
-  position: fixed;
-  inset: 0 auto auto 0;
-  width: 640px;
-  height: 360px;
-  z-index: -1;
-  visibility: hidden;
+/* The first video of a lesson, beside its plan: loaded before the lesson is opened. */
+.starts {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  background: #000 center / cover;
+}
+.starts iframe {
+  border: 0;
+}
+.guidePlan:has(.starts) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(440px, 36vw);
+  column-gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  align-content: start;
+}
+.guidePlan:has(.starts) > :is(.planHead, .strip) {
+  grid-column: 1 / -1;
+}
+.guidePlan:has(.starts) > p {
+  grid-column: 1;
+}
+.guidePlan > .starts {
+  grid-column: 2;
+  grid-row: 3 / span 8;
+  margin: 24px var(--m) 0 0;
+}
+@media (max-width: 980px) {
+  .guidePlan:has(.starts) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guidePlan > .starts {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0 var(--m) 20px;
+  }
 }
 .tv iframe {
   position: absolute;

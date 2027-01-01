@@ -77,6 +77,7 @@ async function openPlan(plan, q, button) {
   try {
     if (plan.engine) {
       const job = await api("/youtube/open", { lesson: plan.engine });
+      go.lift();
       if (same(question(), q)) go.openJob(job.id, job.lesson, clear, true);
       return;
     }
@@ -137,6 +138,7 @@ function planView(plan, q) {
     ),
     tape,
     now,
+    plan.engine && h("div.starts", { style: { backgroundImage: `url(${poster(plan.chapters[0].video)})` } }),
   );
   if (yt)
     box.append(
@@ -148,7 +150,9 @@ function planView(plan, q) {
                 ? `Made from ${plan.looked[0] === 1 ? "the video" : `the ${plan.looked[0]} videos`} you pasted.`
                 : plan.engine.visited
                   ? `Today's searches are used up, so this comes straight from teachers known for the topic: the best of ${count(plan.looked[0], "tutorial")}.`
-                  : `The best of ${count(plan.looked[0], "tutorial")} and ${count(plan.looked[1], "chapter")}.`
+                  : plan.engine.rare
+                    ? "Few people have watched these videos, so look twice. There is little else on this."
+                    : `The best of ${count(plan.looked[0], "tutorial")} and ${count(plan.looked[1], "chapter")}${plan.engine.plan > 4 ? ", only from videos many people have watched" : ""}.`
             } It plays in YouTube's own player, so there can be ads.`
           : `The steps most of ${count(plan.looked[0], "tutorial")} on YouTube agree on, picked by the chapter names their makers gave them. It plays in YouTube's own player, so there can be ads, and a pause between two videos.`,
       ),
@@ -415,10 +419,10 @@ async function settle(made, q, id, wall) {
     if (id !== turn) return;
     for (const t of wall.children) if (taken.has(t.dataset.v)) from[t.dataset.v] = t.getBoundingClientRect();
   }
-  go.warm(made.chapters);
   const view = planView(plan, q),
     open = view.querySelector(".guideOpen");
   $("answer").replaceChildren(view);
+  go.warm(made.chapters, view.querySelector(".starts"), () => open.click());
   tell(`Your lesson is ready: ${plan.title}. ${open.textContent}.`);
   open.focus({ preventScroll: true });
   sound.press();
