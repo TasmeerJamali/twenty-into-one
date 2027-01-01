@@ -1256,6 +1256,13 @@ progress::-moz-progress-bar {
 .starts iframe {
   border: 0;
 }
+/* While YouTube fetches the video, its still picture stays. Nothing plays before the player is seen. */
+.tv.blank {
+  background: none;
+}
+.tv.blank iframe {
+  opacity: 0;
+}
 .guidePlan:has(.starts) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

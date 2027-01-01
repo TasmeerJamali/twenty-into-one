@@ -103,10 +103,11 @@ async function made(j) {
   // Somebody else's lesson, from a link they sent.
   const { engine } = await get("/config");
   if (!engine) return null;
-  for (let k = 0; k < 4; k++)
+  const { reach } = await import("../studio/reach.js");
+  for (let k = 0; k < 3; k++)
     try {
-      const r = await ask(`${engine}/lesson/${j}`, { signal: AbortSignal.timeout?.(4000) });
-      return r.ok ? asJob(await r.json()) : null;
+      const { r } = await reach(engine, `/lesson/${j}`);
+      if (r.status < 500) return r.ok ? asJob(await r.json()) : null;
     } catch {} // the connection broke
   return null;
 }

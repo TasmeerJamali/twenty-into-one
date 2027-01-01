@@ -97,6 +97,7 @@
       var it = e.target,
         times;
       if (going || !(it instanceof Element) || !it.matches("script, link[rel=stylesheet]")) return;
+      if ((it.src || it.href).indexOf(location.origin + "/") !== 0) return; // what YouTube owes is asked for again by the lesson
       going = true;
       try {
         times = JSON.parse(sessionStorage.getItem(KEY) || "[]").filter(function (at) {

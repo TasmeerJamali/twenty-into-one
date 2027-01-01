@@ -343,6 +343,9 @@ const loadYT = () =>
     place: where it stands. open: somebody has pressed play in it. Browsers that can't move a player without loading it again
     only get YouTube's script early and see its still picture there. */
 let warmed = null;
+/** How long a player may take to its first picture. While an advert runs YouTube never says that it plays, it stays at -1: after
+    two seconds that rests. At 3 a video is only loading, and a slow connection gets its time. */
+const PATIENCE = { "-1": 2200, 3: 4500 };
 export function warm(chapters, place, open) {
   cool();
   if (!Element.prototype.moveBefore || navigator.vendor.startsWith("Apple")) return void loadYT().catch(() => {});
@@ -357,7 +360,7 @@ export function warm(chapters, place, open) {
   loadYT().then(() => {
     if (warmed !== me || !place.isConnected) return;
     const host = h("div");
-    me.box = h("div.tv", host);
+    me.box = h("div.tv.blank", host); // the still picture shows through until YouTube has the video
     place.append(me.box);
     // It only loads where it is mostly in sight, without a sound, and stops at its first picture, or at the first of an advert.
     const look = new IntersectionObserver(
@@ -381,12 +384,14 @@ export function warm(chapters, place, open) {
         onStateChange: (e) => {
           if (me.on) return me.on.onStateChange(e);
           clearTimeout(late);
-          if (e.data === 5) look.observe(place); // it has the video, so it can be told to load
-          else if (e.data === 1) {
+          if (e.data === 5) {
+            me.box.classList.remove("blank");
+            look.observe(place); // it has the video, so it can be told to load
+          } else if (e.data === 1) {
             if (me.rested) return open();
             me.rested = true;
             me.yt.pauseVideo();
-          } else if (me.loads && e.data !== 2) late = setTimeout(() => !me.on && me.yt.getPlayerState() !== 1 && me.yt.pauseVideo(), 900);
+          } else if (me.loads && e.data !== 2) late = setTimeout(() => !me.on && me.yt.getPlayerState() !== 1 && me.yt.pauseVideo(), PATIENCE[e.data]);
         },
         onAutoplayBlocked: (e) => me.on?.onAutoplayBlocked(e),
         onError: (e) => me.on?.onError(e),
@@ -703,7 +708,7 @@ function play(r) {
       if (spare.rested) return jump(last + 1); // somebody has pressed play in it
       spare.rested = true;
       spare.yt.pauseVideo();
-    } else if (now === -1 || now === 3) rest.late = setTimeout(() => spare?.out && spare.yt.getPlayerState() !== 1 && spare.yt.pauseVideo(), 900);
+    } else if (now === -1 || now === 3) rest.late = setTimeout(() => spare?.out && spare.yt.getPlayerState() !== 1 && spare.yt.pauseVideo(), PATIENCE[now]);
   };
   /** The sound goes over from one player to the other, as loud as it was. */
   function fade(from, to) {
@@ -1248,6 +1253,7 @@ function play(r) {
         warmed = null;
         w.end();
         w.on = events;
+        w.box.classList.remove("blank");
         screen.replaceChildren();
         screen.moveBefore(w.box, null); // without loading it again
         side = w.box;
