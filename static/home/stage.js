@@ -145,6 +145,12 @@ function setup() {
     if (calm.matches || ask.has("light")) rest();
     else
       (async () => {
+        await m.rough(8);
+        // It needs nothing of the film, and whoever scrolls soon is the one it is for.
+        if (!rehearsed) {
+          rehearsed = true;
+          rehearse();
+        }
         await m.rough(4);
         const views = m === main && side;
         if (views) {
@@ -154,12 +160,7 @@ function setup() {
         }
         await m.load();
         rest();
-        if (m !== main) return;
-        await side?.load();
-        if (!rehearsed) {
-          rehearsed = true;
-          rehearse();
-        }
+        if (m === main) side?.load();
       })();
   });
 }

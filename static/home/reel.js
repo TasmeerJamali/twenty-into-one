@@ -64,7 +64,9 @@ export class Reel {
   }
   /** Every `step`-th picture first, for what has to answer soon. */
   rough(step) {
-    return (this.first ??= this.round(this.order(step)).then((lost) => this.again(lost)));
+    return (this.first = Promise.resolve(this.first)
+      .then(() => this.round(this.order(step).filter((i) => !this.blobs[i])))
+      .then((lost) => this.again(lost)));
   }
   load() {
     // once; asking again does nothing
