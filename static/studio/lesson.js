@@ -1190,7 +1190,24 @@ function play(r) {
               mark(i);
               place();
             }, 200);
-            cleanup.push(() => clearInterval(t));
+            // Sometimes YouTube hangs without a word. Twelve seconds in which nothing more arrives: load the part again, once.
+            let still = 0,
+              had = 0,
+              helped = -1;
+            const guard = setInterval(() => {
+              const loads = going && !playing && player.getPlayerState?.() === 3,
+                has = loads ? (player.getVideoLoadedFraction?.() ?? 0) : 0;
+              still = loads && has <= had ? still + 1 : 0;
+              had = has;
+              if (still < 12) return;
+              still = 0;
+              if (helped !== pos) {
+                helped = pos;
+                player.loadVideoById(part(pos));
+                err.textContent = "YouTube is slow. Loading this part again…";
+              } else if (state.config.engine && last + 1 < n) jump(last + 1);
+            }, 1000);
+            cleanup.push(() => (clearInterval(t), clearInterval(guard)));
             const i = time.indexAt(wanted);
             jump(i, go_ === true, wanted - cuts[i].at);
           },
@@ -1261,15 +1278,21 @@ function play(r) {
         says();
         err.textContent = "Press play to go on.";
       }
+      /** YouTube couldn't play something. Its player sometimes fails by itself (5): then the part is loaded once more. What has
+          been taken away, is closed for other sites or fails again is left out, and the lesson goes on. */
       function broken(e) {
         if (e.target !== player) return void (lined = -1);
+        const at = pos,
+          soon = (go, ms) => setTimeout(() => mine === turn && pos === at && !playing && go(), ms);
         playing = false;
+        arrive?.(); // no card waits for this one
+        if (e.data === 5 && broken.at !== at) {
+          broken.at = at;
+          return void soon(() => player.loadVideoById(part(at)), 300);
+        }
         says();
-        err.textContent = `YouTube can't play this part (error ${e.data}). It may be private, restricted or gone. Go on with Next, or open the original.`;
-        // A video that its owner has taken away or closed for other sites is left out by itself.
-        const at = pos;
-        if (state.config.engine && [100, 101, 150].includes(e.data) && last + 1 < n)
-          setTimeout(() => mine === turn && pos === at && !playing && jump(last + 1), 1800);
+        err.textContent = `YouTube can't play this part (error ${e.data}).${last + 1 < n ? " On to the next one." : " Open the original instead."}`;
+        if (state.config.engine && last + 1 < n) soon(() => jump(last + 1), 1800);
       }
       function prepare() {
         const host = h("div"),
