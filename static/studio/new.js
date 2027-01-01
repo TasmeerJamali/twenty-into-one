@@ -143,7 +143,13 @@ function planView(plan, q) {
       h(
         "p.small",
         plan.engine
-          ? `The best of ${count(plan.looked[0], "tutorial")} and ${count(plan.looked[1], "chapter")}. It plays in YouTube's own player, so there can be ads.`
+          ? `${
+              plan.engine.given
+                ? `Made from ${plan.looked[0] === 1 ? "the video" : `the ${plan.looked[0]} videos`} you pasted.`
+                : plan.engine.visited
+                  ? `Today's searches are used up, so this comes straight from teachers known for the topic: the best of ${count(plan.looked[0], "tutorial")}.`
+                  : `The best of ${count(plan.looked[0], "tutorial")} and ${count(plan.looked[1], "chapter")}.`
+            } It plays in YouTube's own player, so there can be ads.`
           : `The steps most of ${count(plan.looked[0], "tutorial")} on YouTube agree on, picked by the chapter names their makers gave them. It plays in YouTube's own player, so there can be ads, and a pause between two videos.`,
       ),
     );
@@ -313,10 +319,13 @@ const terms = () =>
     link("Google's Privacy Policy", "https://policies.google.com/privacy"),
     ".",
   );
+/** How many videos somebody pasted links to. The engine makes one lesson out of them, and needs no search for that. */
+const pasted = (text) => new Set([...text.matchAll(/(?:youtu\.be\/|youtube\.com\/(?:shorts|live|embed|v)\/|youtube\.com\/\S*?[?&]v=)([\w-]{11})/g)].map((m) => m[1])).size;
 /** While you type, only what is finished is looked up. Enter or the button asks YouTube. */
 function seek(q, id, now) {
   const box = $("answer"),
-    ready = () => api("/open/plan", { topic: q.topic }).catch(() => ({ found: false }));
+    own = pasted(q.topic),
+    ready = () => (own ? Promise.resolve({ found: false }) : api("/open/plan", { topic: q.topic }).catch(() => ({ found: false })));
   if (now) return void make(q, id, ready());
   wake();
   timer = setTimeout(async () => {
@@ -325,8 +334,8 @@ function seek(q, id, now) {
     box.replaceChildren(
       h(
         "div.tube.starter",
-        cut("Make it from YouTube", () => ask(true)),
-        h("p", "Fifty tutorials searched, the best take on each step, one lesson. It takes about five seconds."),
+        cut(own ? `One lesson from ${own === 1 ? "this video" : `these ${own} videos`}` : "Make it from YouTube", () => ask(true)),
+        h("p", own ? "The best parts, in the order in which they make sense. This needs no search." : "Fifty tutorials searched, the best take on each step, one lesson. It takes about five seconds."),
         terms(),
       ),
       ...(mine.found ? [h("h2.quiet.also", "Or watch this one, it's ready"), openView(mine, q)] : []),
@@ -336,7 +345,8 @@ function seek(q, id, now) {
 /** The tutorials as they come in. Those that are taken go into the lesson, the others go. */
 async function make(q, id, ready) {
   const box = $("answer"),
-    line = h("p.none", h("b", "Searching YouTube… ")),
+    own = pasted(q.topic),
+    line = h("p.none", h("b", own ? "Reading the chapters… " : "Searching YouTube… ")),
     wall = h("div.wall", { "aria-hidden": "true" });
   asking = new AbortController();
   const signal = asking.signal;
@@ -349,7 +359,7 @@ async function make(q, id, ready) {
       on: (what) => {
         if (id !== turn || what.step !== "found" || !what.videos.length) return;
         line.replaceChildren(
-          h("b", `${count(what.videos.length, "tutorial")} found. `),
+          h("b", own ? `${count(what.videos.length, "video")} read. ` : `${count(what.videos.length, "tutorial")} found. `),
           "Choosing the best take on each step…",
         );
         wall.replaceChildren(
@@ -367,19 +377,26 @@ async function make(q, id, ready) {
   if (id !== turn || !same(q, question())) return;
   if (last.step === "lesson") return settle(last, q, id, wall);
   const at = last.next && new Date(last.next).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
-    [head, more] = {
-      none: ["Nothing there teaches this well. ", "Try it in other words, or a little less exact."],
-      spent: ["Today's searches are used up. ", `YouTube gives a site like this one 100 a day. It goes on at ${at}. Questions that somebody asked before still open at once.`],
+    [head, ...more] = {
+      none: own
+        ? ["These can't be played here. ", "They are private, for adults only, or their makers don't allow other sites."]
+        : ["Nothing there teaches this well. ", "Try it in other words, or a little less exact."],
+      spent: [
+        "Today's searches are used up. ",
+        "YouTube gives a site like this one 100 a day, and the teachers it asks instead have nothing on this. Find two to five videos ",
+        link("on YouTube", "https://www.youtube.com/results?search_query=" + encodeURIComponent(q.topic)),
+        ` and paste their links here, that needs no search. Or ask again after ${at}.`,
+      ],
       enough: ["That was a lot of new questions for one day. ", `You can ask new ones again at ${at}. Questions that somebody asked before still open at once.`],
     }[last.step] ?? [last.say || "That didn't work. ", ""];
   const mine = await ready;
   if (id !== turn) return;
   box.replaceChildren(
-    h("p.none", h("b", head + " "), more),
+    h("p.none", h("b", head + " "), ...more),
     ...(last.step === "trouble" ? [h("div.tube", cut("Try again", () => ask(true)))] : []),
     ...(mine.found ? [h("h2.quiet.also", "This one is ready"), openView(mine, q)] : [closeBy(mine, "Maybe one of these: ")].filter(Boolean)),
   );
-  tell(head + more);
+  tell(box.firstChild.textContent);
 }
 async function settle(made, q, id, wall) {
   const plan = {

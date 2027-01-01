@@ -50,7 +50,7 @@
         <div class="pitch">
           <p>Type a topic. It searches YouTube, finds the best take on each step and plays them as one lesson.</p>
           <form class="question" id="ask" action="/twenty-into-one/studio" method="get" data-quiet>
-            <input id="topic" type="text" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Tie a tie, React hooks…" aria-label="What do you want to learn?">
+            <input id="topic" type="text" maxlength="1000" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="Tie a tie, React hooks…" aria-label="What do you want to learn?">
             <button class="cut" type="submit"><span class="full">Make the lesson</span><span class="brief">Go</span></button>
           </form>
           <div class="go">
@@ -130,6 +130,7 @@
     </article>
     <ul class="plain">
       <li id="hours" hidden></li>
+      <li>Have videos in mind already? Paste their links, one to twelve, and it cuts the lesson from those.</li>
       <li>If nothing fits your topic, it says so and makes nothing.</li>
       <li>The pieces play in YouTube's own player, so their makers keep their views.</li>
       <li>No account. Your question goes to YouTube's search without your name.</li>
