@@ -113,6 +113,12 @@ function column(l, cx, w, lift, grown) {
     const [from, seconds] = l.pieces[k],
       h = seconds * scale * grown;
     pen.fillStyle = colour(from);
+    if (!lean) {
+      // Thin columns are upright. Three thousand of them as rectangles cost a fraction of what they cost as shapes.
+      pen.fillRect(cx - w / 2, y - h + gap, w, h - gap);
+      y -= h;
+      continue;
+    }
     pen.beginPath();
     pen.moveTo(cx - w / 2, y - h - lean / 2 + gap);
     pen.lineTo(cx + w / 2, y - h + lean / 2 + gap);

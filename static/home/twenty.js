@@ -97,7 +97,7 @@ function setup() {
   pull = new Reel(frames(PULL.dir, PULL.frames), keep, wake);
   if (wanted) {
     if (!seen) for (const r of [reel, pull]) r.pause(true);
-    reel.load().then(() => pull.load());
+    feed();
   }
 }
 function layout() {
@@ -131,6 +131,14 @@ const camera = () => {
   return { k: k * u, x: vw / 2 + (x - ex * k) * u, y: vh / 2 - (y - ey * k) * u };
 };
 
+/** Both films roughly first, then the rest: whoever scrolls fast would otherwise find the tape without its roll. */
+async function feed() {
+  const [a, b] = [reel, pull];
+  await a.rough(4);
+  await b.rough(8);
+  await a.load();
+  await b.load();
+}
 LESSON10.forEach((l, k) => {
   // the lesson's tape: ten real pieces, each with its card
   const li = document.createElement("li"),
@@ -397,7 +405,7 @@ watchSection(section, {
   near: () => {
     wanted = true;
     for (const r of [reel, pull]) r?.pause(false);
-    reel?.load().then(() => pull.load());
+    if (reel) feed();
   },
   seen: (is) => {
     seen = is;

@@ -83,12 +83,19 @@
 }
 .keep4 {
   position: absolute;
-  transition:
-    transform 0.45s var(--out),
-    filter 0.45s var(--out);
-  filter: drop-shadow(0 0 0 rgb(24 32 42 / 0));
+  transition: transform 0.45s var(--out);
+}
+.keep4 .shade {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.45s var(--out);
+  box-shadow: calc(0.1 * var(--v)) calc(0.072 * var(--v)) calc(0.18 * var(--v)) rgb(24 32 42 / 0.36);
+}
+.keep4.out .shade {
+  opacity: 1;
 }
 .keep4 span {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
@@ -96,7 +103,6 @@
 }
 .keep4.out {
   transform: translateX(calc(-0.2 * var(--v))) rotate(-0.7deg);
-  filter: drop-shadow(calc(0.1 * var(--v)) calc(0.13 * var(--v)) calc(0.09 * var(--v)) rgb(24 32 42 / 0.36));
 }
 .veil,
 .cover,
@@ -483,7 +489,17 @@
   left: calc(var(--k) * 5.5 * var(--z));
   width: calc(6.2506 * var(--z) + 1px);
   height: 100%;
-  filter: drop-shadow(0 3px 3px rgb(24 32 42 / 0.3));
+}
+/* Its shadow. Only the edge below is ever seen, so a gradient does it. Anything blurred on a leaning shape held up the scroll for
+   a quarter of a second when the tape came out. */
+.track10 li::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: var(--s);
+  height: 8px;
+  background: linear-gradient(rgb(24 32 42 / 0.27), rgb(24 32 42 / 0.15) 35%, rgb(24 32 42 / 0.04) 70%, rgb(24 32 42 / 0));
 }
 .track10 li::before {
   content: "";

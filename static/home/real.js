@@ -63,7 +63,12 @@ function layout() {
     piece.className = "keep4";
     piece.style.cssText = `left:${x}px;top:${top}px;width:${W * v}px;height:${hgt}px`;
     face.style.cssText = `clip-path:${shape};--c:${FOUR[c.part]};${slides(c.part, c.from - LEAN / 2 / PER_SECOND, v)}`;
-    piece.append(face);
+    // Its shadow is the shadow of a leaning rectangle of the same shape. A soft shadow made by a filter was a drawing the
+    // graphics card had to learn in the middle of the scroll: 0.6 s of waiting on a first visit.
+    const shade = document.createElement("i");
+    shade.className = "shade";
+    shade.style.cssText = `inset:${cut / 2}px 0;transform:skewY(30deg)`;
+    piece.append(shade, face);
     tapes.append(hole);
     keeps.append(piece);
     c.hole = hole;
@@ -150,7 +155,7 @@ async function dress() {
     if (close) return; // the window was resized meanwhile, and layout() has done it
     const slide = `url(${picture.src})`;
     tapes.querySelectorAll(".tape4")[i].style.backgroundImage = slide;
-    for (const c of CUTS) if (c.part === i) c.piece.firstElementChild.style.backgroundImage = slide;
+    for (const c of CUTS) if (c.part === i) c.piece.lastElementChild.style.backgroundImage = slide;
   }
   close = true;
 }

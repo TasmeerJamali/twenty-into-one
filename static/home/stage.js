@@ -21,6 +21,7 @@ import {
 import { canPlay, sound } from "./sound.js";
 import { player } from "./player.js";
 import { Reel, ext, frames, kind } from "./reel.js";
+import { rehearse } from "./rehearse.js";
 const $ = (id) => document.getElementById(id);
 const stage = $("stage"),
   pin = $("pin"),
@@ -102,6 +103,7 @@ const cam = (p) => {
 };
 const at = (x, y) => (G.tall ? [vw / 2 + y * u, vh / 2 + x * u] : [vw / 2 + x * u, vh / 2 - y * u]);
 
+let rehearsed = false;
 const firstPic = document.querySelector("#still img"),
   shown = firstPic.complete
     ? Promise.resolve()
@@ -125,7 +127,10 @@ function setup() {
     if (g !== G || m !== main) return;
     lastStill(g);
     const rest = () => {
-      $("film").preload = "auto";
+      // Only fetched. Its player starts when somebody presses play: starting it when it came into view held up the scroll.
+      fetch($("film").src, { priority: "low" })
+        .then((r) => r.blob())
+        .catch(() => {});
       fetch(`${g.rows}.${ext}`)
         .then((r) => r.blob())
         .then(createImageBitmap)
@@ -149,7 +154,12 @@ function setup() {
         }
         await m.load();
         rest();
-        if (m === main) side?.load();
+        if (m !== main) return;
+        await side?.load();
+        if (!rehearsed) {
+          rehearsed = true;
+          rehearse();
+        }
       })();
   });
 }
@@ -498,15 +508,17 @@ function buildTape() {
     b.type = "button";
     b.setAttribute("aria-label", `Play step ${k + 1}, ${s.step.toLowerCase()}, from tutorial ${s.id}`);
     b.style.cssText = `left:${x - vw / 2}px;top:${y - vh / 2}px;width:${w}px;height:${h}px`;
-    pic.style.cssText = `background-image:url(${G.last}.${ext});background-size:${W}px ${H}px;background-position:${left - x}px ${top - y}px;clip-path:polygon(${G.tall ? `0 0,100% ${cutAt}px,100% 100%,0 calc(100% - ${cutAt}px)` : `${cutAt}px 0,100% 0,calc(100% - ${cutAt}px) 100%,0 100%`})`;
+    pic.style.cssText = `background-image:url(${G.last}.${ext});background-size:${G.strip[2] * v}px ${G.strip[3] * v}px;background-position:${left + G.strip[0] * v - x}px ${top + G.strip[1] * v - y}px;clip-path:polygon(${G.tall ? `0 0,100% ${cutAt}px,100% 100%,0 calc(100% - ${cutAt}px)` : `${cutAt}px 0,100% 0,calc(100% - ${cutAt}px) 100%,0 100%`})`;
     const cast = document.createElement("span");
     cast.className = "cast";
     cast.append(pic);
-    // Lights down is a veil of the same shape that fades in. A filter on five pieces has to be painted anew for every
-    // picture of the change.
+    // Lights down is a plain sheet of the same shape that fades in: a leaning rectangle, which costs the graphics card nothing.
+    // A filter or a cut shape is a drawing it has to learn first, and the scroll waits for that.
     const dusk = document.createElement("i");
     dusk.className = "dusk";
-    dusk.style.clipPath = pic.style.clipPath;
+    dusk.style.cssText = G.tall
+      ? `inset:${cutAt / 2}px 0;transform:skewY(30deg)`
+      : `inset:0 ${cutAt / 2}px;transform:skewX(-30deg)`;
     b.append(cast, dusk);
     if (G.tall) {
       const t = document.createElement("b"),

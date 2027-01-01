@@ -50,6 +50,8 @@ export const TAPE = 1.3,
   FRAME = [1.6, 0.9],
   WIDE_FRAME = [2.02, 0.96];
 // row: distance between the five tracks. y: where the finished tape was rendered. drop: how far the camera lets it sink.
+// strip: the part of the last picture that is kept as a sharp still, left, top, width and height in units. The whole picture
+// takes 17 MB once unpacked, and the scroll waited for it.
 /** A file of the front page, wherever the page itself is served from. */
 export const at = (path) => new URL(path, import.meta.url).href;
 export const WIDE = {
@@ -63,7 +65,8 @@ export const WIDE = {
   side: at("img/par/"),
   sides: 33,
   rows: at("img/rows"),
-  last: at("img/final"),
+  last: at("img/tape"),
+  strip: [2, 656 / 129.92, 16, 208 / 129.92],
 };
 export const TALL = {
   w: 9.5,
@@ -73,7 +76,8 @@ export const TALL = {
   frames: 72,
   dir: at("img/seqp/"),
   rows: at("img/rows-phone"),
-  last: at("img/final-phone"),
+  last: at("img/tape-phone"),
+  strip: [199 / 132.63, 0, 212 / 132.63, 16],
   tall: true,
 };
 export const MID = 0.42,
