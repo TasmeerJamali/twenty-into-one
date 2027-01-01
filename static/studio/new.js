@@ -148,11 +148,13 @@ function planView(plan, q) {
           ? `${
               plan.engine.given
                 ? `Made from ${plan.looked[0] === 1 ? "the video" : `the ${plan.looked[0]} videos`} you pasted.`
-                : plan.engine.visited
-                  ? `Today's searches are used up, so this comes straight from teachers known for the topic: the best of ${count(plan.looked[0], "tutorial")}.`
-                  : plan.engine.rare
-                    ? "Few people have watched these videos, so look twice. There is little else on this."
-                    : `The best of ${count(plan.looked[0], "tutorial")} and ${count(plan.looked[1], "chapter")}${plan.engine.plan > 4 ? ", only from videos many people have watched" : ""}.`
+                : plan.engine.ruled
+                  ? "Picked without AI today, so this is one good tutorial instead of the best parts of many. Ask again tomorrow."
+                  : plan.engine.visited
+                    ? `Today's searches are used up, so this comes straight from teachers known for the topic: the best of ${count(plan.looked[0], "tutorial")}.`
+                    : plan.engine.rare
+                      ? "Few people have watched these videos, so look twice. There is little else on this."
+                      : `The best of ${count(plan.looked[0], "tutorial")} and ${count(plan.looked[1], "chapter")}${plan.engine.plan > 4 ? ", only from videos many people have watched" : ""}.`
             } It plays in YouTube's own player, so there can be ads.`
           : `The steps most of ${count(plan.looked[0], "tutorial")} on YouTube agree on, picked by the chapter names their makers gave them. It plays in YouTube's own player, so there can be ads, and a pause between two videos.`,
       ),
