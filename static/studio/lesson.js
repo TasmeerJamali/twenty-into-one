@@ -520,13 +520,20 @@ function play(r) {
     time.update(t);
     now.textContent = t > duration - 0.5 ? long(duration) : clock(t);
   };
-  // ---- two of YouTube's players take turns ----
-  // While one plays, the next part lies ready in the other one, and at the cut it swipes in. Safari wants a press in every
-  // single player before it may start, so there one player does it all.
-  const turns = yt && !!state.config.engine && !navigator.vendor.startsWith("Apple");
+  // ---- the cut between two of YouTube's players ----
+  // YouTube's rules shape it: only one plays at a time, none starts where nobody sees it, and nothing lies in front of one.
+  // With room beside the steps the next one lifts off the tape, waits there in plain sight, loaded and resting on its first
+  // picture, and at the cut it takes the stage and plays at once. Elsewhere a card with the next step's name fills the time
+  // YouTube needs. Safari wants a press in every single player before it may start, so there one player does it all.
+  const turns = yt && !!state.config.engine && !navigator.vendor.startsWith("Apple"),
+    EARLY = 14, // seconds before the cut
+    wings = h("div.wings", { "aria-hidden": "true" }, h("p", h("b", "Next"), h("span")));
   let side = null, // the box of the player you see
-    spare = null, // the other one: { yt, box, ready }
-    lined = -1; // the step that lies ready in it
+    spare = null, // the other one: { yt, box, ready, out: it waits beside the steps }
+    lined = -1, // the step that lies ready in it
+    begun = false, // the first part has come without a cut
+    arrive = null, // who waits for the player you see to really play
+    shown = null; // and who waits for it to show its next picture
   /** The last step of what plays without a cut from here on. */
   const until = (i) => {
     let k = i;
@@ -536,43 +543,205 @@ function play(r) {
   const part = (i, into = 0) => ({
     videoId: sources[cuts[i].source].video,
     startSeconds: Math.min(cuts[i].end - 0.001, cuts[i].start + into),
-    endSeconds: cuts[until(i)].end,
+    endSeconds: cuts[until(i)].end + 2, // only a net: a video that reaches its end shows other videos, or an advert
   });
+  const css = ({ x, y, k }) => `translate(${x}px, ${y}px) scale(${k})`,
+    /** Where a step lies on the tape, and the place beside the steps, both as seen from the stage. */
+    piece = (i) => {
+      const a = screen.getBoundingClientRect(),
+        b = time.line.querySelector(".strip").children[i].getBoundingClientRect(),
+        k = b.height / a.height;
+      return { x: b.left + b.width / 2 - a.left - (a.width * k) / 2, y: b.top - a.top, k };
+    },
+    spot = () => {
+      const a = screen.getBoundingClientRect(),
+        b = wings.parentNode.getBoundingClientRect(),
+        k = Math.min(1, b.width / a.width, 400 / a.width);
+      return { x: b.left - a.left, y: b.bottom - a.top - a.height * k, k };
+    },
+    /** YouTube's smallest player is 200 pixels high, so the steps have to be 356 wide. */
+    roomy = () => !calm.matches && !document.fullscreenElement && innerWidth > 980 && wings.parentNode.clientWidth >= 356;
   function line() {
     const i = last + 1;
-    if (!spare?.ready || i >= n || lined === i) return;
-    lined = i;
-    spare.yt.cueVideoById(part(i));
+    if (!spare?.ready || i >= n) return;
+    if (lined !== i) {
+      if (spare.out) withdraw();
+      lined = i;
+      spare.yt.cueVideoById(part(i)); // its title and picture, nothing plays
+    }
+    if (!spare.out && cuts[last].end - player.getCurrentTime() < EARLY && document.visibilityState === "visible" && roomy()) offer(i);
   }
-  function swipe(i, into, opt, from) {
-    const old = { yt: player, box: side, ready: true },
-      fresh = spare,
-      W = screen.clientWidth,
-      w = Math.round(W * 0.26),
-      band = h("i.splice", { style: { "--a": from, "--b": col[cuts[i].source], width: w + "px" } });
-    for (const x of screen.querySelectorAll(".splice")) x.remove();
-    if (lined === i && !into) fresh.yt.playVideo();
-    else fresh.yt.loadVideoById(opt);
-    fresh.yt.setPlaybackRate?.(rate);
-    player = fresh.yt;
-    side = fresh.box;
-    spare = old;
+  function offer(i) {
+    const me = spare,
+      to = spot();
+    me.out = true;
+    me.rested = false;
+    wings.firstChild.lastChild.textContent = cuts[i].title;
+    wings.style.setProperty("--h", `${Math.round(screen.clientHeight * to.k)}px`);
+    wings.classList.add("open");
+    screen.classList.add("open");
+    me.box.classList.remove("back");
+    me.box.style.transform = css(to);
+    const up = me.box.animate([{ transform: css(piece(i)), opacity: 0 }, { opacity: 1, offset: 0.25 }, { transform: css(to), opacity: 1 }], { duration: 640, easing: "cubic-bezier(.2,.9,.25,1)" });
+    up.finished.then(
+      () => {
+        if (spare !== me || !me.out) return;
+        me.yt.mute();
+        me.yt.playVideo(); // rest() stops it at its first picture
+      },
+      () => {},
+    );
+  }
+  /** It was offered for another step, or the room for it is gone. */
+  function withdraw() {
+    if (!spare?.out) return;
+    spare.out = false;
+    spare.yt.pauseVideo();
+    spare.box.style.transform = "";
+    spare.box.classList.add("back");
+    wings.classList.remove("open");
+    screen.classList.remove("open");
     lined = -1;
-    side.classList.remove("back");
-    screen.append(band);
-    const how = { duration: calm.matches ? 0 : 520, easing: "cubic-bezier(.66,0,.16,1)", fill: "both" },
-      move = (el, a, b) => el.animate([{ transform: `translateX(${a}px)` }, { transform: `translateX(${b}px)` }], how),
-      all = [move(old.box, 0, -W - w), move(band, W, -w), move(side, W + w, 0)];
-    sound.play("cloth", { gain: 0.3 });
-    setTimeout(() => old.yt.pauseVideo?.(), how.duration / 3);
-    Promise.allSettled(all.map((a) => a.finished)).then(() => {
-      band.remove();
-      if (spare === old) old.box.classList.add("back");
-      for (const a of all) a.cancel();
+  }
+  /** The window has changed while it waits. */
+  const placed = () => {
+    if (!spare?.out) return;
+    if (!roomy()) return withdraw();
+    const to = spot();
+    wings.style.setProperty("--h", `${Math.round(screen.clientHeight * to.k)}px`);
+    spare.box.style.transform = css(to);
+  };
+  if (turns) {
+    addEventListener("resize", placed);
+    document.addEventListener("fullscreenchange", placed);
+    cleanup.push(() => {
+      removeEventListener("resize", placed);
+      document.removeEventListener("fullscreenchange", placed);
     });
+  }
+  /** It rests as soon as its first picture is there. While an advert plays, YouTube never says that it plays: then it rests too,
+      and the advert comes when the player is on the stage. */
+  const rest = (now) => {
+    clearTimeout(rest.late);
+    if (!spare.out) return;
+    if (now === 1) {
+      if (spare.rested) return jump(last + 1); // somebody has pressed play in it
+      spare.rested = true;
+      spare.yt.pauseVideo();
+    } else if (now === -1 || now === 3) rest.late = setTimeout(() => spare?.out && spare.yt.getPlayerState() !== 1 && spare.yt.pauseVideo(), 900);
+  };
+  /** The sound goes over from one player to the other, as loud as it was. */
+  function fade(from, to) {
+    if (from.isMuted?.()) {
+      to.mute?.();
+      return void from.pauseVideo?.();
+    }
+    const loud = from.getVolume?.() ?? 100,
+      t0 = performance.now();
+    to.setVolume?.(0);
+    to.unMute?.();
+    const t = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / 360);
+      from.setVolume?.(loud * Math.max(0, 1 - 3 * k));
+      to.setVolume?.(loud * k);
+      if (k < 1) return;
+      clearInterval(t);
+      from.pauseVideo?.();
+      from.setVolume?.(loud);
+    }, 40);
+  }
+  /** i comes, gone goes. */
+  function handOver(i, into, opt, gone) {
+    const old = { yt: player, box: side, ready: true },
+      laid = !!spare?.ready && lined === i && !into, // the next player has this part
+      ready_ = laid && spare.out;
+    if (side.contains(document.fullscreenElement)) return void player.loadVideoById(opt); // YouTube's own full screen shows only this player
+    for (const x of screen.querySelectorAll(".card_")) x.remove();
+    arrive = null;
+    if (!ready_) withdraw();
+    const fresh = turns && spare?.ready ? spare : null;
+    sound.play("cloth", { gain: 0.3 });
+    if (fresh) {
+      player = fresh.yt;
+      side = fresh.box;
+      spare = old;
+      lined = -1;
+      player.setPlaybackRate?.(rate);
+    }
+    if (ready_) {
+      fresh.out = false;
+      arrive = () => (arrive = null); // it is about to play: the button keeps saying Pause
+      player.playVideo();
+      fade(old.yt, player);
+      const from = css(spot()),
+        away = css(piece(gone));
+      side.style.transform = "";
+      side.style.zIndex = 2;
+      wings.classList.remove("open");
+      const go = [
+        side.animate([{ transform: from }, { transform: "none" }], { duration: 620, easing: "cubic-bezier(.3,1.14,.4,1)" }),
+        old.box.animate([{ transform: "none", opacity: 1 }, { opacity: 1, offset: 0.7 }, { transform: away, opacity: 0 }], { duration: 560, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" }),
+      ];
+      return void Promise.allSettled(go.map((a) => a.finished)).then(() => {
+        if (spare === old) old.box.classList.add("back");
+        fresh.box.style.zIndex = "";
+        if (!spare?.out) screen.classList.remove("open");
+        go[1].cancel();
+      });
+    }
+    // The card lies under the players, so nothing ever lies in front of one. The old one uncovers it, more than half of the
+    // next one comes in beside it, and that one covers it as soon as it plays.
+    const s = sources[cuts[i].source],
+      me = side,
+      W = screen.clientWidth,
+      slide = (el, a, b, ms, easing = "cubic-bezier(.5,0,.15,1)") =>
+        el.animate([{ transform: `translateX(${a * W}px)` }, { transform: `translateX(${b * W}px)` }], { duration: calm.matches ? 0 : ms, easing, fill: "forwards" }),
+      card = h("div.card_", { style: { "--c": col[cuts[i].source] } }, h("b", String(i + 1)), h("strong", cuts[i].title), s.channel && h("small", `by ${s.channel}`)),
+      start = () => {
+        if (laid || (!fresh && !into)) player.playVideo();
+        else player.loadVideoById(opt);
+        if (fresh) fade(old.yt, player);
+      };
+    screen.prepend(card);
+    const turn_ = (handOver.n = (handOver.n || 0) + 1),
+      here = () => mine === turn && turn_ === handOver.n;
+    arrive = () => {};
+    old.yt.pauseVideo?.();
+    me.classList.remove("back");
+    const out = slide(old.box, 0, -1, fresh ? 340 : 260),
+      come = fresh
+        ? Promise.resolve(slide(me, 1, 0.42, 340))
+        : out.finished.then(() => {
+            player.cueVideoById(opt); // out of sight it changes its picture
+            return Promise.race([new Promise((go) => (shown = go)), new Promise((go) => setTimeout(go, 700))]).then(() => slide(me, 1, 0.42, 420, "cubic-bezier(.2,.8,.2,1)"));
+          });
+    come
+      .then((a) => a.finished)
+      .then(() => {
+        if (!here()) return;
+        start();
+        says();
+        return Promise.race([new Promise((go) => (arrive = go)), new Promise((go) => setTimeout(go, 1700))]);
+      })
+      .then(() => {
+        if (!here()) return;
+        arrive = null;
+        return slide(me, 0.42, 0, 380).finished;
+      })
+      .then(() => {
+        if (!here()) return;
+        card.remove();
+        for (const a of me.getAnimations()) a.cancel();
+        if (fresh && spare === old) {
+          old.box.classList.add("back");
+          for (const a of old.box.getAnimations()) a.cancel();
+        }
+      })
+      .catch(() => {});
   }
   function jump(i, go_ = true, into = 0) {
     if (i < 0 || i >= n) return;
+    const gone = pos;
     mark(i);
     err.textContent = "";
     const c = cuts[i];
@@ -587,8 +756,7 @@ function play(r) {
       return;
     } // nothing goes to YouTube before you press its button
     // parts that follow each other in one original play as one; nothing you didn't choose is loaded behind your back
-    const before = col[cuts[last].source],
-      opt = part(i, into),
+    const opt = part(i, into),
       b = screen.getBoundingClientRect();
     first = i;
     last = until(i);
@@ -598,10 +766,18 @@ function play(r) {
       document.visibilityState === "visible" &&
       Math.min(innerHeight, b.bottom) - Math.max(0, b.top) > b.height / 2
     ) {
-      err.textContent = turns && spare?.ready ? "" : "Loading the next part from YouTube…";
-      if (turns && spare?.ready) swipe(i, into, opt, before);
-      else player.loadVideoById(opt);
+      const waits = spare?.out && lined === i && !into;
+      if (!state.config.engine || !begun) {
+        begun = true;
+        err.textContent = "Loading the next part from YouTube…";
+        player.loadVideoById(opt);
+      } else if (!waits && player.getVideoData?.()?.video_id === opt.videoId) {
+        // another place in the same video needs no other player
+        player.seekTo(opt.startSeconds, true);
+        player.playVideo();
+      } else handOver(i, into, opt, gone);
     } else {
+      withdraw();
       player.cueVideoById(opt);
       err.textContent = "Press play in YouTube to start this step.";
     }
@@ -708,7 +884,7 @@ function play(r) {
   const says = () => {
     if (!yt || !state.config.engine) return;
     const words = [...playB.childNodes].find((x) => x.nodeType === 3) ?? playB.querySelector("span") ?? playB;
-    words.textContent = playing ? "Pause" : "Play";
+    words.textContent = playing || arrive ? "Pause" : "Play";
   };
   if (yt && state.config.engine) {
     speed = plain(
@@ -925,12 +1101,20 @@ function play(r) {
           onReady: () => {
             if (mine !== turn) return;
             ready = true;
+            let due = 0;
             const t = setInterval(() => {
               if (!playing || !player?.getCurrentTime) return;
-              if (turns && spare?.ready && last + 1 < n && player.getCurrentTime() >= cuts[last].end - 0.3 && player.getCurrentTime() < cuts[last].end + 1)
-                return jump(last + 1);
+              if (turns) line();
               const own = player.getVideoData?.()?.video_id;
               if (own && own !== sources[cuts[first].source].video) return;
+              const left = (cuts[last].end - player.getCurrentTime()) / rate;
+              if (state.config.engine && left < 0.45 && left > -2 && !due)
+                due = setTimeout(() => {
+                  due = 0;
+                  if (mine !== turn || !playing || (cuts[last].end - player.getCurrentTime()) / rate > 0.5) return;
+                  if (last + 1 < n) jump(last + 1);
+                  else over();
+                }, Math.max(0, left - 0.08) * 1000);
               const s = player.getCurrentTime(); // you may click through to something else in there; the tape stays where the lesson is
               let i = first;
               while (i < last && s >= cuts[i + 1].start) i++;
@@ -950,34 +1134,44 @@ function play(r) {
         if (mine === turn && !ready)
           err.textContent = "YouTube doesn't answer. Open the original, or reload the page.";
       }, 12000);
+      let slow = 0;
       /** What the player you see is doing. The other one is only being laid ready. */
       function changed(e) {
-        if (mine !== turn || !ready || e.target !== player) return;
+        if (mine !== turn || !ready) return;
+        if (e.target !== player) return void (e.target === spare?.yt && rest(e.data));
+        clearTimeout(slow);
+        if (e.data === 5) setTimeout(() => shown?.(), 150);
         if (e.data === 1) {
           playing = true;
           err.textContent = "";
+          arrive?.();
           if (turns && !spare) prepare();
-          setTimeout(() => mine === turn && playing && line(), 1500);
-        } else if (e.data === 2 && playing) {
+        } else if (e.data === 2 && playing && !arrive) {
           wanted = at();
           playing = false;
           place();
-        } else if (e.data === 3) err.textContent = "Waiting for YouTube…";
+        } else if (e.data === 3)
+          slow = setTimeout(() => mine === turn && !playing && (err.textContent = "Waiting for YouTube…"), 1200);
         else if (e.data === 0 && playing) {
           playing = false;
           if (last + 1 < n) jump(last + 1);
-          else {
-            mark(last);
-            wanted = duration;
-            place();
-            err.textContent = "That's the whole lesson.";
-          }
+          else over();
         }
         says();
+      }
+      function over() {
+        playing = false;
+        player.pauseVideo();
+        mark(last);
+        wanted = duration;
+        place();
+        says();
+        err.textContent = "That's the whole lesson.";
       }
       function blocked(e) {
         if (e.target !== player) return;
         playing = false;
+        arrive = null;
         says();
         err.textContent = "Press play to go on.";
       }
@@ -1004,7 +1198,6 @@ function play(r) {
           events: {
             onReady: () => {
               me.ready = true;
-              if (mine === turn && playing) line();
             },
             onStateChange: changed,
             onAutoplayBlocked: blocked,
@@ -1109,7 +1302,7 @@ function play(r) {
     "div.room",
     h("div.lead", h("h1", r.topic), h("p.facts", facts), credit, ...warnings.map((w) => h("p.warning", w))),
     picture,
-    h("div.side", find.nodes, steps),
+    h("div.side", find.nodes, steps, yt && wings),
     time.line,
     deck,
   );

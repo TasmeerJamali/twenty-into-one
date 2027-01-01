@@ -1174,14 +1174,68 @@ progress::-moz-progress-bar {
   display: grid;
   place-items: center;
 }
-/* Two of YouTube's players take turns. Between them the tape goes by, in the colours of both steps. */
+/* The cut. The next of YouTube's two players waits beside the steps and flies onto the stage, or comes in beside a card. */
 .tv {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  background: #000;
+  transform-origin: 0 0;
 }
 #screen:has(.tv) {
   position: relative;
   overflow: hidden;
+}
+#screen.open {
+  overflow: visible;
+  z-index: 4; /* above the steps and the tape, where it comes from and where the old one goes */
+}
+.wings {
+  flex: none;
+  height: 0;
+  overflow: clip;
+  transition: height 0.45s cubic-bezier(0.3, 0, 0.1, 1);
+}
+.wings.open {
+  height: calc(var(--h) + 42px);
+}
+.wings p {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  height: 42px;
+}
+.wings span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #b9bcb7;
+}
+.card_ {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 0.35em;
+  padding: 0 62% 0 5%; /* the next player comes in over the right of it */
+  background: var(--c);
+  color: #171614;
+  font-size: clamp(13px, 1.9vw, 24px);
+  line-height: 1.15;
+  overflow: hidden;
+}
+.card_ b {
+  font-size: 2.6em;
+  line-height: 0.9;
+}
+.card_ strong {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  font-size: 1.15em;
+}
+.card_ small {
+  color: inherit;
+  font-size: max(12px, 0.72em);
 }
 .tv.back {
   visibility: hidden;
@@ -1189,13 +1243,6 @@ progress::-moz-progress-bar {
 .tv iframe {
   position: absolute;
   inset: 0;
-}
-.splice {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  background: linear-gradient(112deg, var(--a) 49.7%, var(--b) 50.3%);
 }
 .ask {
   display: grid;
