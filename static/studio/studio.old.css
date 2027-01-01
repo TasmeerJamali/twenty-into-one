@@ -1240,6 +1240,15 @@ progress::-moz-progress-bar {
 .tv.back {
   visibility: hidden;
 }
+/* The first player while it is made ready, before there is a stage for it. */
+.tv.warm {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 640px;
+  height: 360px;
+  z-index: -1;
+  visibility: hidden;
+}
 .tv iframe {
   position: absolute;
   inset: 0;
@@ -2095,6 +2104,9 @@ dialog[open] {
   .side {
     contain: none;
     max-height: none;
+  }
+  .wings {
+    order: -1; /* right under the controls, where it can be seen */
   }
   .track,
   .hits {

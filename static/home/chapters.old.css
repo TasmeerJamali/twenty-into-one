@@ -153,7 +153,7 @@
   align-self: start;
   height: 100vh;
   margin-top: -15vh;
-  width: calc(6.7 * var(--u));
+  width: calc(6.9 * var(--u));
   margin-left: max(24px, calc(50vw - 7.6 * var(--u)));
   display: flex;
   flex-direction: column;
@@ -161,7 +161,7 @@
   gap: calc(0.36 * var(--u));
 }
 .tell h3 {
-  font-size: calc(0.62 * var(--u));
+  font-size: calc(1.12 * var(--u));
   font-weight: 800;
   font-stretch: 88%;
   line-height: 1;
@@ -172,17 +172,17 @@
   gap: calc(0.09 * var(--u));
 }
 .bars li {
-  --s: calc(0.56 * var(--u) * var(--lean));
+  --s: calc(0.7 * var(--u) * var(--lean));
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  height: calc(0.56 * var(--u));
-  width: calc(34% + 66% * var(--part));
+  height: calc(0.7 * var(--u));
+  width: calc(40% + 60% * var(--part));
   padding: 0 calc(var(--s) * 1.15);
-  font-size: clamp(14px, calc(0.205 * var(--u)), 22px);
+  font-size: clamp(14px, calc(0.28 * var(--u)), 32px);
   font-weight: 640;
   white-space: nowrap;
   transition: color 0.2s;
@@ -237,7 +237,7 @@
   white-space: nowrap;
 }
 .tally {
-  font-size: clamp(17px, calc(0.27 * var(--u)), 29px);
+  font-size: clamp(17px, calc(0.38 * var(--u)), 42px);
   font-weight: 480;
 }
 .tally b {
@@ -448,6 +448,27 @@
   letter-spacing: -0.04em;
   opacity: 0;
 }
+/* The answer to the 20: when everything lies on one roll, it says so as large. */
+.one20 {
+  position: absolute;
+  left: calc(50% - 7.6 * var(--w));
+  top: 50vh;
+  transform: translateY(-50%);
+  font-size: calc(2.1 * var(--w));
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+@media (max-aspect-ratio: 21/20) {
+  .one20 {
+    left: 20px;
+    top: 19vh;
+    font-size: min(calc(1.72 * var(--w)), calc((100vw - 40px) / 3.45));
+  }
+}
 .reel20 {
   position: absolute;
   z-index: 3;
@@ -577,8 +598,8 @@
 }
 .pulltext p {
   margin-top: calc(0.14 * var(--w));
-  max-width: 44ch;
-  font-size: clamp(16px, calc(0.225 * var(--w)), 24px);
+  max-width: 40ch;
+  font-size: clamp(16px, calc(0.29 * var(--w)), 32px);
   font-weight: 470;
   line-height: 1.36;
 }

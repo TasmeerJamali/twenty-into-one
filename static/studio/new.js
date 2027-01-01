@@ -415,6 +415,7 @@ async function settle(made, q, id, wall) {
     if (id !== turn) return;
     for (const t of wall.children) if (taken.has(t.dataset.v)) from[t.dataset.v] = t.getBoundingClientRect();
   }
+  go.warm(made.chapters);
   const view = planView(plan, q),
     open = view.querySelector(".guideOpen");
   $("answer").replaceChildren(view);

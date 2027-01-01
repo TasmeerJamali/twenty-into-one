@@ -4,7 +4,7 @@ import { $, api, state, say, title } from "./kit.js";
 import { setupGate, enter } from "./account.js";
 import { setupNew, showNew, start, watch } from "./new.js";
 import { setupShelf, shelf, leaveShelf } from "./shelf.js";
-import { setupLesson, leaveLesson, make, build, openJob } from "./lesson.js";
+import { setupLesson, leaveLesson, make, build, openJob, warm } from "./lesson.js";
 import { sound, canPlay } from "../home/sound.js";
 let quiet = false;
 // The address says where you are, so this link must not change it.
@@ -61,7 +61,7 @@ function route(first) {
   quiet = false;
   return null;
 }
-const hooks = { show, compose, library, openJob, make, build };
+const hooks = { show, compose, library, openJob, make, build, warm };
 
 async function begin() {
   try {

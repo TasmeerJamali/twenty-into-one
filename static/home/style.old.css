@@ -583,7 +583,7 @@ h1 {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  font-size: clamp(16px, calc(0.235 * var(--u)), 25px);
+  font-size: clamp(17px, calc(0.3 * var(--u)), 34px);
   font-weight: 600;
   line-height: 1.2;
 }
@@ -595,11 +595,16 @@ h1 {
 .counting .clock {
   opacity: 1;
 }
+/* The running time is the story: two minutes of tutorials, forty seconds to watch. */
 .clock b {
   display: inline-block;
-  min-width: 2.1em;
+  min-width: 2em;
   text-align: right;
-  font-weight: 780;
+  font-size: 2.2em;
+  font-weight: 800;
+  font-stretch: 86%;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
 }
 .clock span {
   font-weight: 480;

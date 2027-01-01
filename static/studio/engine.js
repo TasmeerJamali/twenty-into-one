@@ -2,7 +2,8 @@
 // happens: search, found, and at the end lesson, none, spent, enough or trouble.
 import { state } from "./kit.js";
 const pause = (ms) => new Promise((go) => setTimeout(go, ms));
-/** The first answer of up to six tries. Some lines cut or hold a connection now and then: a new try starts beside the old one
+const MOST = 11;
+/** The first answer of up to eleven tries, about twenty seconds. Some lines cut or hold a connection now and then: a new try starts beside the old one
     when nothing comes for a moment. Asking twice costs nothing, the engine lets both wait for the same answer. */
 function reach(path, init, signal) {
   return new Promise((ok, no) => {
@@ -28,11 +29,11 @@ function reach(path, init, signal) {
           end(ok, { r, stop });
         } catch {
           open--;
-          if (tries < 6) setTimeout(() => !over && go(), 200 * tries);
+          if (tries < MOST) setTimeout(() => !over && go(), 200 * tries);
           else if (!open) end(no, Error("No connection."));
         }
       },
-      clock = setInterval(() => tries < 6 && go(), 1800);
+      clock = setInterval(() => tries < MOST && go(), 1800);
     signal?.addEventListener("abort", () => {
       for (const s of stops) s.abort();
       end(no, new DOMException("No longer wanted", "AbortError"));

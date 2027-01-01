@@ -11,6 +11,7 @@ const $ = (id) => document.getElementById(id),
   track = $("track10"),
   run = $("run10"),
   num = $("num20"),
+  one = $("one20"),
   say = $("say20"),
   time = $("time20"),
   left = $("left20"),
@@ -183,6 +184,7 @@ function paint() {
     p < 0.19 ? 20 : Math.max(9, 20 - [...Array(11).keys()].filter((k) => p > 0.215 + 0.0085 * k).length);
   if (num.textContent !== String(n)) num.textContent = n;
   num.style.opacity = span(p, 0.02, 0.1) * (1 - span(p, 0.325, 0.36));
+  one.style.opacity = end ? 0 : span(p, 0.885, 0.91); // until the next headline takes its place
   caption();
 }
 const fed = () => LESSON10.filter((_, k) => p > FED[0] + FED[1] * k + FED[2] * 0.72).length;
@@ -223,7 +225,7 @@ function caption() {
     b = clock(k * 12);
     c = "of lesson";
   } else {
-    a = p < 0.885 ? "That's everything worth keeping." : p < 0.95 ? "Rewind." : "Twenty into one.";
+    a = p < 0.885 ? "That's everything worth keeping." : p < 0.95 ? "Rewind." : "One roll, and nothing on it twice.";
     b = "2:00";
     c = "of lesson";
   }
